@@ -1,0 +1,334 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace AppWPF
+{
+    public partial class cnRegsPermisGroup : Wpf256.cnRegs
+    {
+        public List<EdlWPF.dgPermissionGroup> _oEntCollection = new List<EdlWPF.dgPermissionGroup>();
+        private ListCollectionView _collectionView;
+
+        public cnRegsPermisGroup()
+        {
+            _oEntContext = new EdlWPF.cmPermissionGroup();
+            Loaded += OnLoaded;
+            InitializeComponent();
+        }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            ToolTip = Environment.NewLine +
+                "Seleccion Grupal, Ctrl + Doble Click Boton Izquierdo, Marca." + Environment.NewLine +
+                "Seleccion Grupal, Ctrl + Click Boton Derecho, Desmarca." + Environment.NewLine +
+                "Seleccion Sobre los Titulos de la Grilla, Se Aplica a Todo el Menu." + Environment.NewLine +
+                "Seleccion Posicionado en un Grupo se Aplica Solamente al mismo." + Environment.NewLine +
+                "Seleccion Sobre la Columna PAD, Aplica Sobre Todos los Permisos." + Environment.NewLine +
+                "Seleccion Sobre la Columna MENU, Aplica Sobre Permisos de Consultas." + Environment.NewLine;
+            DataContext = _oEntContext;
+            Init();
+        }
+        #endregion
+
+        #region Init
+        public override void Init()
+        {
+            try
+            {
+                Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                PadID.IsEnabled = true;
+                UserGroupID.IsEnabled = true;
+                UserLevelID.IsEnabled = true;
+                dtgParent.IsEnabled = false;
+                dtgParent.ItemsSource = "";
+                _oEntCollection.Clear();
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region btnBegin
+        private void btnBegin_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                int PadNameID = Wpf256.InpcHelper.GetValuePropertyInt(_oEntContext, "PadID");
+                int UserGroupNameID = Wpf256.InpcHelper.GetValuePropertyInt(_oEntContext, "UserGroupID");
+                int UserLevelNameID = Wpf256.InpcHelper.GetValuePropertyInt(_oEntContext, "UserLevelID");
+                dtgParent.ItemsSource = "";
+                _oEntCollection.Clear();
+                BrlWPF.brRegsPermissionGroups oBiz = new BrlWPF.brRegsPermissionGroups();
+                oBiz.GetData(_oEntCollection, PadNameID, UserGroupNameID, UserLevelNameID, Wpf256.bcApplication._UserLog);
+                _collectionView = new ListCollectionView(_oEntCollection);
+                _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("PadName"));
+                dtgParent.ItemsSource = _collectionView;
+                if (_oEntCollection.Count == 0)
+                    Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVO NINGUN RESULTADO", "DEBE INGRESAR LOS PARAMETROS DE BUSQUEDA");
+                else
+                {
+                    PadID.IsEnabled = false;
+                    UserGroupID.IsEnabled = false;
+                    UserLevelID.IsEnabled = false;
+                    Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                    if (chw != null)
+                    {
+                        Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                        ucr.btnEnabled(true, true);
+                    }
+                    dtgParent.IsEnabled = true;
+                    dtgParent.SelectedIndex = 0;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                Init();
+            }
+        }
+        #endregion
+
+        #region ValidBeginProcess
+        public override string ValidBeginProcess()
+        {
+            string RetVal = "NO SE HA INGRESADO NINGUN RENGLON VALIDO EN LA GRILLA";
+            try
+            {
+                for (int i = 0; i < _oEntCollection.Count; i++)
+                {
+                    if (_oEntCollection[i].MenuID != 0)
+                    {
+                        RetVal = "";
+                        break;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region Process
+        public override string Process()
+        {
+            string RetVal = "";
+            try
+            {
+                pgbBegin(10);
+                if (_oEntCollection[_oEntCollection.Count - 1].OrdNum == 0)
+                    _oEntCollection.RemoveAt(_oEntCollection.Count - 1);
+                pgbUpdate(5);
+                BrlWPF.brRegsPermissionGroups oBiz = new BrlWPF.brRegsPermissionGroups();
+                int Flag = oBiz.UpdData(_oEntCollection, Wpf256.bcApplication._UserLog);
+                pgbEnd();
+            }
+            catch (Exception exCmd)
+            {
+                throw (exCmd);
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region dtgParent_MouseClick
+        private void dtgParent_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            dtgParent_MouseClick(e, false);
+        }
+
+        private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            dtgParent_MouseClick(e, true);
+        }
+
+        private void dtgParent_MouseClick(MouseButtonEventArgs e, bool Enabled)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                int IndexCol = columnHeader.DisplayIndex;
+                if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
+                {
+                    switch (IndexCol)
+                    {
+                        case 0:
+                            _oEntCollection.ToList().
+                                ForEach(i =>
+                                {
+                                    i.IsVisible = Enabled; i.IsEnabled = Enabled;
+                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
+                                    i.IsEnabledI = Enabled; i.IsEnabledU = Enabled;
+                                    i.IsEnabledD = Enabled; i.IsEnabledS = Enabled;
+                                });
+                            break;
+                        case 1:
+                            _oEntCollection.ToList().
+                                ForEach(i =>
+                                {
+                                    i.IsVisible = Enabled; i.IsEnabled = Enabled;
+                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
+                                });
+                            break;
+                        case 2:
+                            _oEntCollection.ToList().ForEach(i => i.IsVisible = Enabled);
+                            break;
+                        case 3:
+                            _oEntCollection.ToList().ForEach(i => i.IsEnabled = Enabled);
+                            break;
+                        case 4:
+                            _oEntCollection.ToList().ForEach(i => i.IsShortCut = Enabled);
+                            break;
+                        case 6:
+                            _oEntCollection.ToList().ForEach(i => i.IsEnabledQ = Enabled);
+                            break;
+                        case 7:
+                            _oEntCollection.ToList().ForEach(i => i.IsEnabledR = Enabled);
+                            break;
+                        case 8:
+                            _oEntCollection.ToList().ForEach(i => i.IsEnabledI = Enabled);
+                            break;
+                        case 9:
+                            _oEntCollection.ToList().ForEach(i => i.IsEnabledU = Enabled);
+                            break;
+                        case 10:
+                            _oEntCollection.ToList().ForEach(i => i.IsEnabledD = Enabled);
+                            break;
+                        case 11:
+                            _oEntCollection.ToList().ForEach(i => i.IsEnabledS = Enabled);
+                            break;
+                    }
+                }
+                else
+                {
+                    int PadID = _oEntCollection[dtgParent.SelectedIndex].PadID;
+                    switch (IndexCol)
+                    {
+                        case 2:
+                            _oEntCollection.Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.IsVisible = Enabled );
+                            break;
+                        case 3:
+                            _oEntCollection.Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.IsEnabled = Enabled);
+                            break;
+                        case 4:
+                            _oEntCollection.Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.IsShortCut = Enabled);
+                            break;
+                        case 6:
+                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.IsEnabledQ = Enabled);
+                            break;
+                        case 7:
+                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.IsEnabledR = Enabled);
+                            break;
+                        case 8:
+                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.IsEnabledI = Enabled);
+                            break;
+                        case 9:
+                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.IsEnabledU = Enabled);
+                            break;
+                        case 10:
+                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.IsEnabledD = Enabled);
+                            break;
+                        case 11:
+                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.IsEnabledS = Enabled);
+                            break;
+                    }
+                }
+            }
+            else
+            {
+                if (dep is DataGridCell)
+                {
+                    DataGridCell cell = dep as DataGridCell;
+                    int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
+                    int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
+                    switch (IndexCol)
+                    {
+                        case 0:
+                            int PadID = _oEntCollection[IndexRow].PadID;
+                            if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
+                            {
+                                _oEntCollection.Where(w => w.PadID == PadID).ToList().
+                                ForEach(i =>
+                                {
+                                    i.IsVisible = Enabled; i.IsEnabled = Enabled;
+                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
+                                    i.IsEnabledI = Enabled; i.IsEnabledU = Enabled;
+                                    i.IsEnabledD = Enabled; i.IsEnabledS = Enabled;
+                                });
+                            }
+                            else
+                            {
+                                _oEntCollection.Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => {
+                                    i.IsVisible = Enabled; i.IsEnabled = Enabled;
+                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
+                                });
+                            }
+                            break;
+                        case 1:
+                            int MenuID = _oEntCollection[IndexRow].MenuID;
+                            if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
+                            {
+                                _oEntCollection.Where(w => w.MenuID == MenuID).ToList().
+                                ForEach(i =>
+                                {
+                                    i.IsVisible = Enabled; i.IsEnabled = Enabled;
+                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
+                                    i.IsEnabledI = Enabled; i.IsEnabledU = Enabled;
+                                    i.IsEnabledD = Enabled; i.IsEnabledS = Enabled;
+                                });
+                            }
+                            else
+                            {
+                                _oEntCollection.Where(w => w.MenuID == MenuID).ToList().
+                                ForEach(i =>
+                                {
+                                    i.IsVisible = Enabled; i.IsEnabled = Enabled;
+                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
+                                });
+                            }
+                            break;
+                    }
+                }
+            }
+            dtgParent.ItemsSource = "";
+            dtgParent.ItemsSource = _collectionView;
+        }
+        #endregion
+    }
+}

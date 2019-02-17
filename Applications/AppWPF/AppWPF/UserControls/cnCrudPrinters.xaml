@@ -1,0 +1,146 @@
+﻿<ui:cnCRUD x:Class="AppWPF.cnCrudPrinters"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:wpf="clr-namespace:AppWPF"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="PrinterID"
+             cntQueryOrder="Name"
+             cntAllowBtnState="True"
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm"
+        Style="{DynamicResource GridChildFormStyle}">
+        <TabControl x:Name="tabChildForm" Background="Transparent">
+            <cc:bcTabItem x:Name="Tab0" Header="Datos Principales"
+                Style="{DynamicResource TabItemFormStyle}">
+                <Grid x:Name="grdChildForm0" Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10px"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="PrinterID" 
+                            valWidth="25" txtMaxLength="2"
+                            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"  
+                            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+                        <cc:ccLblCheckBox Grid.Row="1" x:Name="Active"  
+                            cntMargin="240,0,10,0" valBinding="True"  
+                            Style="{DynamicResource wpfActiveStyle}"/>
+                        <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
+                            Key="Nombre:" 
+                            valWidth="200" cntIsRequired="true"
+                            cntIsGridQuery="true" valBinding="True"   
+                            Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="3" x:Name="Description" 
+                            Key="Descripcion:" 
+                            valWidth="400" 
+                            cntIsGridQuery="true" valBinding="True"   
+                            Style="{DynamicResource LbvTextBoxStyle}"/>                    
+                        <cc:ccLblSpinner Grid.Row="4" x:Name="Trays" 
+                            Key="Bandejas:" valBinding="true"
+                            valWidth="20" txtMaxLength="1"
+                            txtStringFormatEnabled="#" txtStringFormatDisabled="0;;#"
+                            cntIsRequired="true"                         
+                            Style="{DynamicResource LbvSpinnerStyle}"/>
+                        <cc:ccLblCheckBox Grid.Row="4" x:Name="Maintenance"  
+                            Key="Mantenimiento:" valBinding="True"
+                            cntMargin="185,0,10,0" lblWidth="100"     
+                            Style="{DynamicResource wpfActiveStyle}"/>
+                        <cc:ccLblTextBox Grid.Row="5" x:Name="MacAddress" 
+                            Key="MacAddress:" valBinding="True"
+                            valWidth="90" txtMaxLength="12"
+                            Style="{DynamicResource LbvTextBoxStyle}"/>
+                        <cc:ccLblTextBox Grid.Row="6" x:Name="Driver" 
+                            Key="Driver:" valBinding="True"
+                            valWidth="200" txtMaxLength="50"
+                            Style="{DynamicResource LbvTextBoxStyle}"/>
+                        <cc:ccLblTextBox Grid.Row="7" x:Name="Location" 
+                            Key="Ubicacion:" valBinding="True" 
+                            valWidth="200" txtMaxLength="50"
+                            Style="{DynamicResource LbvTextBoxStyle}"/>
+
+                        <cc:ceDataGrid x:Name="dtgPrinterTrays" Grid.Row="8" 
+                            Margin="10,10,10,10" Width="705" Height="100"
+                            CanUserAddRows="False" CanUserDeleteRows="False"
+                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Tray, ValidatesOnExceptions=True, StringFormat ='{}{00:00}'}"
+                                Header="BAND" Width="30" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                            <DataGridCheckBoxColumn Binding="{Binding Active}" 
+                                Header="ACT" Width="30" IsReadOnly="False"/>
+                            <DataGridCheckBoxColumn Binding="{Binding IsPrivate}" 
+                                Header="PRIV" Width="30" IsReadOnly="False"/>                            
+                            <cc:dgTemplateColumn Header="FORMULARIO" Width="150" IsReadOnly="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding PrintFormName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <wpf:dgCboPrintForms x:Name="cbo" 
+                                            Style="{DynamicResource wpfdgPrintFormStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
+                            <DataGridTextColumn Binding="{Binding PaperSize}" 
+                                Header="TAMAÑO PAPEL" Width="100" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding PaperType}" 
+                                Header="TIPO DE PAPEL" Width="100" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding Orientation}" 
+                                Header="ORIENTACION" Width="100" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding BothSides}" 
+                                Header="AMBAS CARAS" Width="100" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding PagesPerSheet, ValidatesOnExceptions=True, StringFormat ='{}{00:00;;#}'}"
+                                Header="PAG" Width="30" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        </DataGrid.Columns>
+                    </cc:ceDataGrid>
+                </Grid>
+            </cc:bcTabItem>
+            <cc:bcTabItem x:Name="Tab1" Header="Mantenimiento"
+                Style="{DynamicResource TabItemFormStyle}">
+                <Grid x:Name="grdChildForm1" Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10px"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="x_Name" 
+                        Key="Nombre:" valWidth="200" valBinding="True" 
+                        Style="{DynamicResource LbvTextBlockStyle}"/>
+                </Grid>
+            </cc:bcTabItem>
+        </TabControl>
+    </Grid>
+</ui:cnCRUD>

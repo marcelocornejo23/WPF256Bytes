@@ -1,0 +1,96 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace EdlWPF
+{
+    #region enComputer
+    public class enComputer
+    {
+        public int ComputerID { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public string Location { get; set; }
+        public bool Active { get; set; }
+        public bool Maintenance { get; set; }
+    }
+    #endregion
+
+    #region cmComputer
+
+    public class cmComputer : Edl256.cmCRUD
+    {
+        private int _computerid;
+        private string _name;
+        private string _description;
+        private bool? _active;
+        private bool? _enabled;
+        private bool? _maintenance;
+        private int _printserverid;
+        private string _macaddress;
+        private string _location;
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int ComputerID
+        {
+            get { return _computerid; }
+            set { _computerid = value; RaisePropertyChanged("ComputerID"); }
+        }
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public string Description
+        {
+            get { return _description; }
+            set { _description = value; RaisePropertyChanged("Description"); }
+        }
+        public bool? Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public bool? Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public bool? Maintenance
+        {
+            get { return _maintenance; }
+            set { _maintenance = value; RaisePropertyChanged("Maintenance"); }
+        }
+        public int PrintServerID
+        {
+            get { return _printserverid; }
+            set { _printserverid = value; RaisePropertyChanged("PrintServerID"); }
+        }
+        public string MacAddress
+        {
+            get { return _macaddress; }
+            set { _macaddress = value; RaisePropertyChanged("MacAddress"); }
+        }
+        public string Location
+        {
+            get { return _location; }
+            set { _location = value; RaisePropertyChanged("Location"); }
+        }
+    }
+    #endregion
+
+    #region cmCrudComputer
+    public class cmCrudComputer : cmComputer
+    {
+        public Edl256.FullObservableCollection<dgPrinterForms> PrinterForms = new Edl256.FullObservableCollection<dgPrinterForms>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (PrinterForms != null) PrinterForms.Clear();
+        }
+        #endregion
+    }
+    #endregion
+}
