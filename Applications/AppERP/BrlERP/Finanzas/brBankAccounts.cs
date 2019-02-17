@@ -1,0 +1,231 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+
+namespace BrlERP
+{
+    public class brBankAccounts
+    {
+        #region GetList
+        public List<EdlERP.enBankAccount> GetList()
+        {
+            List<EdlERP.enBankAccount> oEntities = new List<EdlERP.enBankAccount>();
+            try
+            {
+                DalERP.daBankAccounts oDal = new DalERP.daBankAccounts();
+                DataTable dt = oDal.GetList();
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enBankAccount oEntity = new EdlERP.enBankAccount();
+                    oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+
+        #region GetList
+        public List<EdlERP.enBankAccount> GetList(string SearchText, bool SearchByID, int BTypeID, string UserLog)
+        {
+            List<EdlERP.enBankAccount> oEntities = new List<EdlERP.enBankAccount>();
+            try
+            {
+                DalERP.daBankAccounts oDal = new DalERP.daBankAccounts();
+                DataTable dt = oDal.GetList(SearchText, SearchByID, BTypeID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enBankAccount oEntity = new EdlERP.enBankAccount();
+                    oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.CBU = dr["CBU"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccPDebID = dr["AccPDebID"].ToString().Trim();
+                    oEntity.AccPCreID = dr["AccPCreID"].ToString().Trim();
+                    oEntity.AccPTraID = dr["AccPTraID"].ToString().Trim();
+                    oEntity.CurrencyID = dr["CurrencyID"].ToString().Trim();
+                    oEntity.Hsa = Convert.ToInt32(dr["Hsa"].ToString());
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
+    public class brCrudBankAccounts : Brl256.brINPC
+    {
+        public brCrudBankAccounts()
+        {
+            _oDal = new DalERP.daBankAccounts();
+        }
+
+        #region GetData
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        {
+            try
+            {
+                DataTable dt = _oDal.GetData(Condition, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.cmBankAccount oEntity = new EdlERP.cmBankAccount();
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
+                    oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
+                    oEntity.Ich = Bdl256.fnHelper.ConvertToBoolean(dr["Ich"]);
+                    oEntity.CurrencyID = Bdl256.fnHelper.ConvertToInt32(dr["CurrencyID"]);
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
+                    oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.CityPostalCode = dr["CityPostalCode"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.BTypeID = Bdl256.fnHelper.ConvertToInt32(dr["BTypeID"]);
+                    oEntity.BTypeName = dr["BTypeName"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccPDebID = dr["AccPDebID"].ToString().Trim();
+                    oEntity.AccPCreID = dr["AccPCreID"].ToString().Trim();
+                    oEntity.AccPTraID = dr["AccPTraID"].ToString().Trim();
+                    oEntity.CBU = dr["CBU"].ToString().Trim();
+                    oEntity.AliasCBU = dr["AliasCBU"].ToString().Trim();
+                    oEntity.BankAccount = dr["BankAccount"].ToString().Trim();
+                    oEntity.Hsa = Bdl256.fnHelper.ConvertToInt32(dr["Hsa"]);
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities.Count;
+        }
+        #endregion
+
+        #region GetTaxes
+        public void GetTaxes(Edl256.FullObservableCollection<EdlERP.dgTaxes> oCollection, int EntityID, string UserLog)
+        {
+            DalERP.daBankAccounts oDal = new DalERP.daBankAccounts();
+            try
+            {
+                Edl256.FullObservableCollection<EdlERP.dgTaxes> oEntities = new Edl256.FullObservableCollection<EdlERP.dgTaxes>();
+                DataTable dt = oDal.GetTaxes(EntityID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgTaxes oEntity = new EdlERP.dgTaxes();
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["BankAccountID"]);
+                    oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
+                    oEntity.TaxTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TaxTypeID"]);
+                    oEntity.TaxName = dr["TaxName"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.TaxTypeID).ThenBy(x => x.TaxName));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region AddData
+        public new string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalERP.daBankAccounts oDal = new DalERP.daBankAccounts();
+            string RetVal = "";
+            try
+            {
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
+                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathTaxes, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region UpdData
+        public new int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalERP.daBankAccounts oDal = new DalERP.daBankAccounts();
+            int Flag = -1;
+            try
+            {
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
+                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathTaxes, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return Flag;
+        }
+        #endregion
+    }
+
+    public class brTaxesBank
+    {
+        #region GetList
+        public List<EdlERP.enTaxes> GetList(int EntityID, string UserLog)
+        {
+            List<EdlERP.enTaxes> oEntities = new List<EdlERP.enTaxes>();
+            try
+            {
+                DalERP.daSuppliers oDal = new DalERP.daSuppliers();
+                DataTable dt = oDal.GetTaxes(EntityID,UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    if (Bdl256.fnHelper.ConvertToBool(dr["Active"]))
+                    {
+                        EdlERP.enTaxes oEntity = new EdlERP.enTaxes();
+                        oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
+                        oEntity.Name = dr["TaxName"].ToString().Trim();
+                        oEntity.ShortName = dr["ShortName"].ToString().Trim();
+                        oEntity.TaxTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TaxTypeID"]);
+                        oEntities.Add(oEntity);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+}

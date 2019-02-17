@@ -1,0 +1,108 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Globalization;
+
+namespace BrlERP
+{
+    public class brParameters : Brl256.brParameters
+    {
+        public brParameters()
+        {
+            _oDal = new DalERP.daParameters();
+        }
+
+        #region GetParameters
+        public override Edl256.enParameters GetParameters(string Condition)
+        {
+            int TaxGroupID = Convert.ToInt32(Condition.Substring(0, 1));
+            string DocTyp = Condition.Substring(1, 2);
+            EdlERP.enParameters oEntity = new EdlERP.enParameters();
+            try
+            {
+                DataTable dt = _oDal.GetParameters(Condition);
+                if (dt.Rows.Count > 0)
+                {
+                    DataRow dp = dt.Rows[0];
+                    oEntity.IvaTasaID = Bdl256.fnHelper.ConvertToInt32(dp["IvaTasaID"]);
+                    oEntity.IvaTasa = Bdl256.fnHelper.ConvertToDecimal(dp["IvaTasa"]);
+                    oEntity.IvaTaxIDPur = Bdl256.fnHelper.ConvertToInt32(dp["IvaTaxIDPur"]);
+                    oEntity.IvaTaxIDSal = Bdl256.fnHelper.ConvertToInt32(dp["IvaTaxIDSal"]);
+                    oEntity.wsAfipFElect= Bdl256.fnHelper.ConvertToBool(dp["wsAfipFElect"]);
+                }
+                DalERP.daDocNums oDan = new DalERP.daDocNums();
+                dt = oDan.GetList(DocTyp);
+                foreach (DataRow dr in dt.Rows)
+                {
+
+                    EdlERP.enDocNum oEntNum = new EdlERP.enDocNum();
+                    oEntNum.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntNum.DocLet = dr["DocLet"].ToString().Trim();
+                    oEntNum.Doc = dr["Doc"].ToString().Trim();
+                    oEntNum.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntNum.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntNum.Cai = dr["Cai"].ToString().Trim();
+                    oEntNum.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
+                    oEntity.DocNums.Add(oEntNum);
+                }
+
+                DalERP.daIvaTasas oDal = new DalERP.daIvaTasas();
+                dt = oDal.GetList(TaxGroupID);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enIvaTasa oEntTas = new EdlERP.enIvaTasa();
+                    oEntTas.IvaTasaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaTasaID"]);
+                    oEntTas.Name = dr["Name"].ToString().Trim();
+                    oEntTas.IvaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IvaTypeID"]);
+                    oEntTas.IvaTypeName = dr["IvaTypeName"].ToString().Trim();
+                    oEntTas.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
+                    oEntity.IvaTasas.Add(oEntTas);
+                }
+
+                DalERP.daTaxes oDac = new DalERP.daTaxes();
+                dt = oDac.GetList(TaxGroupID,0);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enTaxes oEntTax = new EdlERP.enTaxes();
+                    oEntTax.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
+                    oEntTax.Name = dr["Name"].ToString().Trim();
+                    oEntTax.ShortName = dr["ShortName"].ToString().Trim();
+                    oEntTax.TaxTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TaxTypeID"]);
+                    oEntTax.General = Bdl256.fnHelper.ConvertToBool(dr["General"]);
+                    oEntTax.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntTax.AccountName = dr["AccountName"].ToString().Trim();
+                    if ((TaxGroupID == 1 & oEntTax.TaxID == oEntity.IvaTaxIDSal) || (TaxGroupID == 2 & oEntTax.TaxID == oEntity.IvaTaxIDPur))
+                    {
+                        for (int i = 0; i < oEntity.IvaTasas.Count; i++)
+                        {
+                            if (oEntity.IvaTasas[i].Tasa != 0)
+                            {
+                                EdlERP.enTaxes oEntIva = new EdlERP.enTaxes();
+                                oEntIva.TaxID = oEntTax.TaxID;
+                                oEntIva.Name = oEntTax.Name;
+                                oEntIva.ShortName = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(oEntTax.ShortName.ToLower());
+                                oEntIva.TaxTypeID = oEntTax.TaxTypeID;
+                                oEntIva.General = oEntTax.General;
+                                oEntIva.AccountID = oEntTax.AccountID;
+                                oEntIva.AccountName = oEntTax.AccountName;
+                                oEntIva.IvaTasaID = oEntity.IvaTasas[i].IvaTasaID;
+                                oEntIva.Tasa = oEntity.IvaTasas[i].Tasa;
+                                oEntity.Taxes.Add(oEntIva);
+                            }
+                        }
+                    }
+                    else oEntity.Taxes.Add(oEntTax);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntity;
+        }
+        #endregion
+    }
+}

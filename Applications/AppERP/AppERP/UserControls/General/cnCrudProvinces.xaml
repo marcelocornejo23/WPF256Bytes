@@ -1,0 +1,42 @@
+﻿<ui:cnCRUD x:Class="AppERP.cnCrudProvinces"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:local="clr-namespace:AppERP"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="ProvinceID" cntEvalEnable="False"
+             cntQueryOrder="Name"           
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm"
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="ProvinceID" 
+                    Key="ID:" cntTabOrder="1"
+                    cntIsGridQuery="true"     
+                    valWidth="20" 
+                    txtMaxLength="2"     
+                    txtCharacterCasing="Upper" 
+                    cntIsRequired="true"     
+                    valBinding="True" lblWidth="50" cntMargin="0,0,10,0"       
+                    Style="{DynamicResource LbvTextBoxStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
+                    Key="Nombre:" cntTabOrder="2"
+                    cntIsGridQuery="true"     
+                    valWidth="150" txtCharacterCasing="Upper" 
+                    cntIsRequired="true"     
+                    valBinding="True" lblWidth="50" cntMargin="0,0,10,0"       
+                    Style="{DynamicResource LbvTextBoxStyle}"/>
+        <local:ccCboRegions Grid.Row="2" x:Name="RegionID" 
+                    Key="Region:" cntTabOrder="3"
+                    valBinding="true" cntIsRequired="true"
+                    cntIsGridQuery="true" lblWidth="50" cntMargin="0,0,10,0"                   
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+    </Grid>
+</ui:cnCRUD>

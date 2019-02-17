@@ -1,0 +1,460 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using CrystalDecisions.CrystalReports.Engine;
+using Edl256;
+using Wpf256;
+
+namespace AppERP
+{
+    public partial class cnDocsSInvDes : Wpf256.cnDocs
+    {
+        private bool _wsAfipFElect = false;
+        private int SubDiaID = 3;
+        private int _IvaTasaID = 0;
+        private int _CustIvaID = 0;
+        private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
+        private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
+        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
+        public cnDocsSInvDes()
+        {
+            _IsCnDocs = true;
+            _PrintAfterInsert = true;
+            _PrintAfterUpdate = false;
+            _PrintPreview = false;
+            EdlERP.Deudores.cmDocInvDes def = new EdlERP.Deudores.cmDocInvDes();
+            Wpf256.InpcHelper.ResetProperties(def);
+            _oDefContext = def;
+            def.Doc = "FC";
+            def.DocDate = DateTime.Now;
+            def.Concepto = 2;
+            _oNewContext = def;
+            _oEntContext = new EdlERP.Deudores.cmDocInvDes();
+            _oBrl = new BrlERP.Deudores.brDocsInvDes();
+            InitializeComponent();
+            EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+            dtgParent.ItemsSource = obj.Detail;
+            if (App.IvaID != 1)
+            {
+                dtgParent.Columns[2].Visibility = Visibility.Collapsed;
+                dtgParent.Columns[1].Width = Convert.ToDouble(dtgParent.Columns[1].Width.ToString()) +
+                    Convert.ToDouble(dtgParent.Columns[2].Width.ToString()); ;
+            }
+        }
+
+        #region GetParameters
+        public override void GetParameters()
+        {
+            BrlERP.brParameters oBiz = new BrlERP.brParameters();
+            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
+            _wsAfipFElect = _Parameters.wsAfipFElect;
+            _IvaTasaID = bcApplication.IvaID == 1 ? _Parameters.IvaTasaID : 0;
+            _IvaTasas = _Parameters.IvaTasas;
+            _Taxes = _Parameters.Taxes;
+            EdlERP.Deudores.cmDocInvDes def = new EdlERP.Deudores.cmDocInvDes();
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                Wpf256.InpcHelper.ResetProperties(def);
+                def.IvaTaxID = _Parameters.IvaTaxIDSal;
+                def.DocLet = _Parameters.DocNums[0].DocLet;
+                def.DocPto = _Parameters.DocNums[0].DocPto;
+                def.DocNum = _Parameters.DocNums[0].DocNum;
+                def.Cai = _Parameters.DocNums[0].Cai;
+                def.CaiExp = _Parameters.DocNums[0].CaiExp;
+                def.Doc = "FC";
+                def.DocDate = DateTime.Now;
+                def.ExpDate = DateTime.Now;
+                def.FinDate = DateTime.Now;
+                def.DocTypeID = 1;
+            }
+            _oDefContext = def;
+            _oNewContext = def;
+        }
+        #endregion
+
+        #region GetEntity
+        public override void GetEntity(cmBaseINPC oEntity)
+        {
+            EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
+            EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            {
+                //lo debe hacer solo en edicion o consulta y despues edicion
+                if (oCustomer.Name != null)
+                {
+                    obj.CustomerID = oCustomer.CustomerID;
+                    obj.CustomerName = oCustomer.Name;
+                    obj.CustPayID = oCustomer.CustomerID;
+                    obj.AccDeuID = oCustomer.AccDeuID;
+                    obj.AccDeuName = oCustomer.AccDeuName;
+                    obj.AccAcrID = oCustomer.AccAcrID;
+                    obj.AccAcrName = oCustomer.AccAcrName;
+                    obj.Note = oCustomer.NoteInv;
+                    obj.Discount1 = oCustomer.Discount1;
+                    obj.Discount2 = oCustomer.Discount2;
+                    obj.DiscFinc = oCustomer.DiscFinc;
+                    obj.PayTypeID = oCustomer.PayTypeID;
+                    obj.DaysExp = oCustomer.DaysExp;
+                    obj.DaysFin = oCustomer.DaysFin;
+                    obj.ExpDate = obj.DocDate.AddDays(oCustomer.DaysExp);
+                    obj.FinDate = obj.DocDate.AddDays(oCustomer.DaysFin == 0 ? oCustomer.DaysExp : oCustomer.DaysFin);
+                    obj.Cuit = oCustomer.Cuit;
+                    obj.IvaID = oCustomer.IvaID;
+                    obj.Address = oCustomer.Address;
+                    obj.CityName = oCustomer.CityName;
+                    obj.PostalCode = oCustomer.PostalCode;
+                    obj.ProvinceName = oCustomer.ProvinceName;
+                    obj.IvaName = oCustomer.IvaName;
+                    obj.PayTypeName = oCustomer.PayTypeName;
+                    _CustIvaID = oCustomer.IvaID;
+                    GetDocNum(obj,oCustomer.IvaID);
+                }
+                else
+                {
+                    obj.InvTypeID = 0;
+                    obj.FacTypeID = 0;
+                    obj.PayTypeID = 0;
+                }
+                FacTypeID.UpdList(obj.CustomerID, true, true);
+                BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
+                List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, Wpf256.bcApplication._UserLog);
+                for (int i = 0; i < _Taxes.Count; i++)
+                {
+                    if (_Taxes[i].TaxTypeID == 3)
+                        _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
+                }
+            }
+            else
+            {
+                FacTypeID.UpdList(obj.CustomerID, true, false);
+            }
+        }
+        #endregion
+
+        #region DocValueChanged
+        private void Doc_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+            GetDocNum(obj, _CustIvaID);
+        }
+        #endregion
+
+        #region ConceptoValueChanged
+        private void Concepto_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            bool IsRequired = false;
+            EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+            if (obj.Concepto > 1 & (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update))
+            {
+                IsRequired = true;
+            }
+            PerSerIni.cntIsRequired = IsRequired;
+            PerSerEnd.cntIsRequired = IsRequired;
+        }
+        #endregion
+
+        #region GetDocNum
+        private void GetDocNum(EdlERP.Deudores.cmDocInvDes obj, int IvaID)
+        {
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                if (bcApplication.IvaID == 1)
+                {
+                    if (IvaID == 1 || IvaID == 2)
+                    {
+                        for (int i = 0; i < _Parameters.DocNums.Count; i++)
+                        {
+                            if (_Parameters.DocNums[i].DocLet == "A" & _Parameters.DocNums[i].Doc == obj.Doc)
+                            {
+                                obj.DocLet = _Parameters.DocNums[i].DocLet;
+                                obj.Doc = _Parameters.DocNums[i].Doc;
+                                obj.DocPto = _Parameters.DocNums[i].DocPto;
+                                obj.DocNum = _Parameters.DocNums[i].DocNum;
+                                obj.Cai = _Parameters.DocNums[i].Cai;
+                                obj.CaiExp = _Parameters.DocNums[i].CaiExp;
+                                break;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        for (int i = 0; i < _Parameters.DocNums.Count; i++)
+                        {
+                            if (_Parameters.DocNums[i].DocLet == "B" & _Parameters.DocNums[i].Doc == obj.Doc)
+                            {
+                                obj.DocLet = _Parameters.DocNums[i].DocLet;
+                                obj.Doc = _Parameters.DocNums[i].Doc;
+                                obj.DocPto = _Parameters.DocNums[i].DocPto;
+                                obj.DocNum = _Parameters.DocNums[i].DocNum;
+                                obj.Cai = _Parameters.DocNums[i].Cai;
+                                obj.CaiExp = _Parameters.DocNums[i].CaiExp;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region FacTypeID
+        private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            {
+                EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+                if (FacTypeID.oEntity.AccAcrID != null)
+                {
+                    obj.AccAcrID = FacTypeID.oEntity.AccAcrID != "" ? obj.AccAcrID = FacTypeID.oEntity.AccAcrID : obj.AccAcrID;
+                    obj.AccAcrName = FacTypeID.oEntity.AccAcrName != "" ? obj.AccAcrName = FacTypeID.oEntity.AccAcrName : obj.AccAcrName;
+                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTypeID.oEntity.InvTypeID, true);
+                    PayTypeID.UpdList(obj.CustomerID == 0 ? 0 : obj.PayTypeID, true);
+                    obj.UpdEntry();
+                }
+            }
+        }
+        #endregion
+
+        #region dtgParent_DataGridCellValue
+        private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            {
+                obj.ItemsList();
+            }
+            if (_IvaTasas.Count > 0)
+            {
+                obj.IvaTaxID = _Parameters.IvaTaxIDSal;
+                obj.Taxes = _Taxes;
+                int Item = 0;
+                for (int i = 0; i < obj.Detail.Count; i++)
+                {
+                    Item++;
+                    obj.Detail[i].Item = Item;
+                    if (_IvaTasaID != 0)
+                    {
+                        if (obj.Detail[i].IvaTasaID == 0)
+                            obj.Detail[i].IvaTasaID = _IvaTasaID;
+                        obj.Detail[i].IvaTasa = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Tasa).Single();
+                        obj.Detail[i].IvaTypeID = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).Single();
+                        obj.Detail[i].IvaTasaName = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Name).Single();
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region dtgParent_RowDelete
+        private void dtgParent_DataGridRowDelete(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Deudores.cmDocInvDes objDoc = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+            objDoc.Detail.RemoveAt(dtgParent.SelectedIndex);
+            objDoc.ItemsList();
+        }
+        #endregion
+
+        #region ItemDetail
+        public override void ItemDetailShow()
+        {
+            EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+            if (obj.DocID != 0)
+            {
+                obj.IvaTaxID = _Parameters.IvaTaxIDPur;
+                BrlERP.Deudores.brDocsInvDes oBrl = new BrlERP.Deudores.brDocsInvDes();
+                try
+                {
+                    oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally { oBrl = null; }
+                BrlERP.brDocsEntry oBrE = new BrlERP.brDocsEntry();
+                try
+                {
+                    oBrE.GetData(obj, SubDiaID, obj.Doc);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally { oBrE = null; }
+            }
+        }
+        #endregion
+
+        #region SetReport
+        public override void SetReport(Wpf256.cnDocs FormRep)
+        {
+            try
+            {
+                string dsSort = "ComprobanteNumero ASC";
+                Reports.Deudores.dsComFactura.dtDetalleDataTable dtDetail = new Reports.Deudores.dsComFactura.dtDetalleDataTable();
+                Reports.Deudores.dsComFactura.dtTributosDataTable dtTributos = new Reports.Deudores.dsComFactura.dtTributosDataTable();
+                Reports.Deudores.dsComFactura.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComFactura.dtComprobanteDataTable();
+
+                List<EdlERP.Deudores.cmDocInvDes> objDocs = new List<EdlERP.Deudores.cmDocInvDes>();
+                EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+                objDocs.Add(obj);
+                BrlERP.Deudores.brDocFactura oBiz = new BrlERP.Deudores.brDocFactura();
+                List<EdlERP.Deudores.enDocFactura> Comprobantes = oBiz.GetComprobantes(objDocs);
+
+                #region DataTables
+                foreach (EdlERP.Deudores.enDocFactura item in Comprobantes)
+                {
+                    dtParent.AdddtComprobanteRow(
+                        item.DocID,
+                        item.EmpresaRazonSocial,
+                        item.EmpresaNombreFantasia,
+                        item.EmpresaDomicilio,
+                        item.EmpresaLocalidad,
+                        item.EmpresaProvincia,
+                        item.EmpresaCodigoPostal,
+                        item.EmpresaCondicionIva,
+                        item.EmpresaCUIT,
+                        item.EmpresaGLN,
+                        item.EmpresaCondicionIngresosBrutos,
+                        item.EmpresaInscripcionIngresosBrutos,
+                        item.EmpresaFechaInicioActividades,
+                        item.EmpresaLogoCabecera,
+                        item.EmpresaLogoDetalle,
+                        item.ComprobanteConcepto,
+                        item.ComprobanteCopia,
+                        item.ComprobanteLetra,
+                        item.ComprobanteCodigo,
+                        item.Comprobante,
+                        item.ComprobantePuntoVenta,
+                        item.ComprobanteNumero,
+                        item.ComprobanteCodigoBarras,
+                        item.FechaEmision,
+                        item.FechaVencimiento,
+                        item.CondicionVenta,
+                        item.FechaPeriodoDesde,
+                        item.FechaPeriodoHasta,
+                        item.ClienteCodigo,
+                        item.ClienteCondicionIva,
+                        item.ClienteCuit,
+                        item.ClienteGln,
+                        item.ClienteRazonSocial,
+                        item.ClienteDomicilio,
+                        item.ClienteLocalidad,
+                        item.ClienteProvincia,
+                        item.ClienteCodigoPostal,
+                        item.ObservacionesCabecera,
+                        item.ObservacionesPie,
+                        item.SubTotalDetalle,
+                        item.DescuentoFinanciero,
+                        item.DescuentoFinancieroImporte,
+                        item.DescuentoFinancieroLeyenda,
+                        item.DescuentoPorcentaje1,
+                        item.DescuentoImporte1,
+                        item.DescuentoPorcentaje2,
+                        item.DescuentoImporte2,
+                        item.SubTotal,
+                        item.IvaTasa1,
+                        item.IvaImporte1,
+                        item.IvaTasa2,
+                        item.IvaImporte2,
+                        item.PercepcionIva,
+                        item.PercepcionIngresosBrutos,
+                        item.PercepcionMunicipal,
+                        item.OtrosTributos,
+                        item.Total,
+                        item.CAE,
+                        item.CAEFechaVencimiento,
+                        item.CAECodificado,
+                        item.CAECodigoBarras,
+                        item.DetalleTipo,
+                        item.ObsAdicionales1,
+                        item.ObsAdicionales2,
+                        item.ObsAdicionales3,
+                        item.ObsAdicionales4,
+                        item.ObsAdicionales5,
+                        item.ObsAdicionales6,
+                        item.Anulado,
+                        item.Remito);
+                    foreach (EdlERP.Deudores.enFacturaTributo det in item.Tributos)
+                    {
+                        dtTributos.AdddtTributosRow(
+                            det.DocID,
+                            det.Descripcion,
+                            det.Observaciones,
+                            det.BaseImponible,
+                            det.Alicuota,
+                            det.Importe);
+                    }
+                    foreach (EdlERP.Deudores.enFacturaDetalle det in item.Detalle)
+                    {
+                        dtDetail.AdddtDetalleRow(
+                            det.DocID,
+                            det.Item,
+                            det.Descripcion,
+                            det.Observaciones,
+                            det.Precio,
+                            det.Cantidad,
+                            det.Total);
+                    }
+                }
+                #endregion
+
+                DataSet dsSource = new DataSet();
+                dsSource.Tables.Add(dtParent);
+                dsSource.Tables.Add(dtTributos);
+                dsSource.Tables.Add(dtDetail);
+
+                string ReporteFactura= System.Configuration.ConfigurationManager.AppSettings["ReporteFactura"];
+                Type type = Type.GetType(ReporteFactura);
+                ReportClass Report=(ReportClass)Activator.CreateInstance(type, true);
+                FormRep.BuildReport(Report, obj.DocNum, dsSource,
+                    dsSort, obj.PrnDocCopie.ToString(), true);
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region ValidFormSave
+        public override string ValidFormSave()
+        {
+            string RetVal = "";
+            if (_wsAfipFElect)
+            {
+                try
+                {
+                    EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+                    BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+                    RetVal = oBiz.GetCae(obj, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception ex)
+                {
+                    RetVal = ex.Message;
+                }
+            }
+            return RetVal;
+        }
+        #endregion
+
+        public override void Debug()
+        {
+            EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+        }
+    }
+}
+

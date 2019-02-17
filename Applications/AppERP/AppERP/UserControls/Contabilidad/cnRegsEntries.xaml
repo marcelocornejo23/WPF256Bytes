@@ -1,0 +1,125 @@
+﻿<ui:cnRegs x:Class="AppERP.cnRegsEntries"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:erp="clr-namespace:AppERP"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <DataTemplate x:Key="EntryDetailTemplate">
+            <Grid Background="LightGray" HorizontalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccDataGrid x:Name="dtgEntryDetail" Grid.Row="0" HorizontalAlignment="Left"
+                    Width="560" Height="80" Margin="80,0,0,0" 
+                    Style="{DynamicResource DataGridAlternatingTotalStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding AccountID}" 
+                        Header="CODIGO" Width="55" 
+                        CellStyle="{DynamicResource DataGridAlignToCenterTotalDisabledCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding AccountName}" 
+                        Header="CUENTA CONTABLE" Width="305" 
+                        CellStyle="{DynamicResource DataGridAlignToLeftTotalDisabledCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding AmountDeb, StringFormat={}{0:#\,#.00;;#}}" 
+                        Header="DEBE" Width="100" 
+                        CellStyle="{DynamicResource DataGridAlignToRightTotalDisabledCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding AmountHab, StringFormat={}{0:#\,#.00;;#}}"  
+                        Header="HABER" Width="100" 
+                        CellStyle="{DynamicResource DataGridAlignToRightTotalDisabledCellStyle}"/>
+                    </DataGrid.Columns>
+                </cc:ccDataGrid>
+                <!--<cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
+                    lblWidth="0" cntMargin="0,0,10,0"   
+                    valWidth="60" valBinding="True"      
+                    Style="{DynamicResource LbvTextBoxStyle}"/>-->
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>    
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="10,5,10,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <cc:ccLblDatePicker Grid.Column="0" x:Name="DateIni" 
+                Key="Desde:" lblWidth="40" cntMargin="0,0,0,0"
+                cntTabOrder="2" valBinding="True"
+                Style="{DynamicResource wpfDateStyle}"/>
+            <cc:ccLblDatePicker Grid.Column="0" x:Name="DateEnd" 
+                Key="Hasta:" lblWidth="40"
+                cntTabOrder="3" cntMargin="120,0,0,0"
+                valBinding="True" 
+                Style="{DynamicResource wpfDateNowStyle}"/>
+            <erp:ccCboSubDialys Grid.Column="0" x:Name="SubDiaID" 
+                Key="SubDiario:" lblWidth="60"
+                valBinding="true" 
+                valWidth="100" cntMargin="240,-5,0,0"
+                Style="{DynamicResource RbvComboBoxStyle}"/>
+            <cc:ccButton  Grid.Column="2" x:Name="btnSearch"  
+                Content="BUSCAR" Height="22"
+                Width="70" Margin="300,0,0,10"
+                Click="btnSearch_Click"            
+                Style="{DynamicResource ButtonStyle}"/>
+        </Grid>
+        <Grid Grid.Row="1" Margin="10,0,10,5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="770" Height="500" 
+                IsReadOnly="True"
+                MouseDoubleClick="dtgParent_MouseDoubleClick" 
+                RowDetailsTemplate="{StaticResource EntryDetailTemplate}" 
+                RowDetailsVisibilityMode="Collapsed"   
+                RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"                        
+                Style="{DynamicResource DataGridStyle}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding SubDiaName}" 
+                        Header="SUBDIARIO" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                    
+                    <DataGridTextColumn Binding="{Binding EntDate, StringFormat=\{0:dd/MM/yy\}}" 
+                        Header="FECHA" Width="55" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
+                    <DataGridTextColumn Binding="{Binding EntDesc}" 
+                        Header="DESCRIPCION" Width="305" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding AmountDeb, StringFormat={}{0:#\,#.00;;#}}" 
+                        Header="DEBE" Width="100" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding AmountHab, StringFormat={}{0:#\,#.00;;#}}" 
+                        Header="HABER" Width="100" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding Amount, StringFormat={}{0:#\,#.00;;#}}" 
+                        Header="IMPORTE" Width="100" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding Flag}" 
+                        Header="E" Width="10" IsReadOnly="True"
+                        CellStyle="{StaticResource DataGridFlagStyle}"/>
+                </DataGrid.Columns>
+            </cc:ccDataGrid>
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumDeb" 
+                valWidth="100" cntMargin="444,0,0,0" valBinding="True"
+                txtStringFormatDisabled="###,###,###.00;;#"             
+                Style="{DynamicResource LbvDGTotRightStyle}"/>
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumHab" 
+                valWidth="100" cntMargin="544,0,0,0" valBinding="True"
+                txtStringFormatDisabled="###,###,###.00;;#"               
+                Style="{DynamicResource LbvDGTotRightStyle}"/>
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumAmount" 
+                valWidth="100" cntMargin="644,0,0,0" valBinding="True"
+                txtStringFormatDisabled="###,###,###.00;;#"              
+                Style="{DynamicResource LbvDGTotRightStyle}"/>            
+        </Grid>
+    </Grid>
+</ui:cnRegs>
+    

@@ -1,0 +1,200 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspGetFacTypes]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetFacTypes]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspAddCrudFacTypes]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspAddCrudFacTypes]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspUpdCrudFacTypes]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspUpdCrudFacTypes]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspDelCrudFacTypes]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspDelCrudFacTypes]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspActCrudFacTypes]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspActCrudFacTypes]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspGetCrudFacTypes]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetCrudFacTypes]
+GO
+
+Create Procedure [pur].[uspGetFacTypes]
+As
+Begin
+	Select FacTypeID,Name,InvTypeID,Active,AccAcrID
+		From [pur].[FacTypes]
+		Where Enabled=1
+End	
+GO
+
+Create Procedure [pur].[uspAddCrudFacTypes]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20),
+		@RetVal Varchar(100) output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Insert Into [pur].[FacTypes]
+				(Name,Active,InvTypeID,AccAcrID,CreUser)
+				Select Name,Active,InvTypeID,AccAcrID,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (Name char(30),Active bit,InvTypeID tinyint,AccAcrID char(7))
+			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [pur].[uspUpdCrudFacTypes]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [pur].[FacTypes]
+				Set Name=x.Name,Active=x.Active,
+					InvTypeID=x.InvTypeID,AccAcrID=x.AccAcrID,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [pur].[FacTypes] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (FacTypeID int,Name char(30),
+					Active bit,InvTypeID tinyint,AccAcrID char(7)) x
+				Where a.FacTypeID=x.FacTypeID	
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [pur].[uspDelCrudFacTypes] 
+	(
+		@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Delete From [pur].[FacTypes]
+			Where FacTypeID In (Select FacTypeID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (FacTypeID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [pur].[uspActCrudFacTypes] 
+	(
+		@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@Active bit,@Enabled bit,@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Update [pur].[FacTypes] 
+			Set Active=case when @Active is null then Active else @Active end,
+				Enabled=case when @Enabled is null then Enabled else @Enabled end,
+			UpdUser=@UserLog,UpdDate=getdate() 
+			From [pur].[FacTypes]
+			Where FacTypeID In (Select FacTypeID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (FacTypeID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [pur].[uspGetCrudFacTypes] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Set @Source='[pur].[FacTypes]'
+		Set @Columns='FacTypeID,name,active,enabled,InvTypeID,AccAcrID,
+			upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

@@ -1,0 +1,103 @@
+﻿<ui:cnCRUD x:Class="AppERP.cnCrudCheckTBook"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:local="clr-namespace:AppERP"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="TBankID" cntEvalEnable="False"
+             cntQueryOrder="CheckNum" cntAllowBtnAudit="True"          
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm"
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="CheckNum" 
+                    Key="Nº de Cheque:" cntTabOrder="1"
+                    valWidth="55" 
+                    cntIsRequired="true" txtMaxLength="8"    
+                    valBinding="True"      
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="CheckDate" 
+                    Key="Fecha:" cntMargin="185,0,10,0"
+                    cntTabOrder="2"
+                    valBinding="True"            
+                    Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Amount" 
+                    Key="Importe:"     
+                    cntTabOrder="3"
+                    cntIsRequired="true"  
+                    valBinding="True"      
+                    Style="{DynamicResource wpfAmount2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Currency" 
+                    cntTabOrder="4" cntMargin="220,0,10,0"
+                    cntIsRequired="true"  
+                    valBinding="True"      
+                    Style="{DynamicResource finCurrencyStyle}"/>
+        <local:ccCboBanks Grid.Row="2" x:Name="BankID" 
+                    cntTabOrder="5"
+                    valBinding="true" 
+                    cntIsRequired="true"
+                    Style="{DynamicResource finBankStyle}"/>
+        <local:ccCboCities Grid.Row="3" x:Name="CityID" 
+                    cntTabOrder="6"
+                    valBinding="true" 
+                    cntIsRequired="true"
+                    Style="{DynamicResource genCities2Style}"/>
+        <cc:ccLblTextBox Grid.Row="4" x:Name="DocI" 
+                    cntTabOrder="7"
+                    cntIsRequired="true"  
+                    valBinding="True"      
+                    Style="{DynamicResource genDocFullStyle}"/>
+        <cc:ccLblTextBox Grid.Row="4" x:Name="Hsa" 
+                    Key="Hs. Acred:" cntTabOrder="8"
+                    cntIsGridQuery="true"     
+                    valWidth="30" cntMargin="170,0,10,0"
+                    cntIsRequired="true" txtMaxLength="2"    
+                    txtStringFormatEnabled="###" txtStringFormatDisabled="000;;###"      
+                    valBinding="True"   
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="5" x:Name="DepoDate" 
+                    Key="Fecha Deposito:" lblWidth="150" 
+                    cntTabOrder="9"
+                    valBinding="True"            
+                    Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="6" x:Name="BankDate" 
+                    Key="Fecha Acreditacion:" 
+                    cntTabOrder="10" lblWidth="150" 
+                    valBinding="True"            
+                    Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblTextBox Grid.Row="7" x:Name="DocO" 
+                    Key="Acreeditación:"     
+                    cntTabOrder="7"
+                    cntIsRequired="true"  
+                    valBinding="True"      
+                    Style="{DynamicResource genDocFullStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="8" x:Name="TBankID" 
+                    cntTabOrder="11"
+                    valWidth="55" txtMaxLength="8"
+                    txtStringFormatEnabled="########" 
+                    txtStringFormatDisabled="00000000;;########"     
+                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+        <cc:ccLblTextBox Grid.Row="8" x:Name="StdID" lblWidth="110"
+                    Key="Estado:" cntTabOrder="12"
+                    cntIsGridQuery="true"     
+                    valWidth="15" 
+                    cntIsRequired="true" txtMaxLength="1"    
+                    valBinding="True"      
+                    cntMargin="175,0,10,0"     
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+
+    </Grid>
+</ui:cnCRUD>

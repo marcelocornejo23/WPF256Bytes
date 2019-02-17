@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>SqlERP</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{cd0c67ec-37c7-42b1-aa16-688a10fae4c9}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql110DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>SqlERP</RootNamespace>
+    <AssemblyName>SqlERP</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <SccProjectName>SAK</SccProjectName>
+    <SccProvider>SAK</SccProvider>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccLocalPath>SAK</SccLocalPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <!-- VS10 without SP1 will not have VisualStudioVersion set, so do that here -->
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="4-Triggers Foreing Key" />
+    <Folder Include="5-Indexes" />
+    <Folder Include="7-Functions" />
+    <Folder Include="9-Data" />
+    <Folder Include="8-Stored Procedures" />
+    <Folder Include="9-Data\00-Menu" />
+    <Folder Include="9-Data\99-Data" />
+    <Folder Include="8-Stored Procedures\gen" />
+    <Folder Include="8-Stored Procedures\acc" />
+    <Folder Include="8-Stored Procedures\fin" />
+    <Folder Include="8-Stored Procedures\pur" />
+    <Folder Include="4-Triggers Foreing Key\acc" />
+    <Folder Include="8-Stored Procedures\sal" />
+    <Folder Include="4-Triggers Foreing Key\sal" />
+    <Folder Include="4-Triggers Foreing Key\pur" />
+    <Folder Include="0-Data Base" />
+    <Folder Include="1-User Defined Types" />
+    <Folder Include="2-Tables" />
+    <Folder Include="3-Check Constraints" />
+    <Folder Include="2-Tables\acc" />
+    <Folder Include="2-Tables\fin" />
+    <Folder Include="2-Tables\gen" />
+    <Folder Include="2-Tables\pur" />
+    <Folder Include="2-Tables\sal" />
+    <Folder Include="6-Views" />
+    <Folder Include="6-Views\acc" />
+    <Folder Include="6-Views\fin" />
+    <Folder Include="6-Views\gen" />
+    <Folder Include="6-Views\pur" />
+    <Folder Include="6-Views\sal" />
+    <Folder Include="z-Deploy" />
+    <Folder Include="4-Triggers Foreing Key\gen" />
+    <Folder Include="9-Data\01-Data" />
+    <Folder Include="2-Tables\qms" />
+    <Folder Include="6-Views\qms" />
+    <Folder Include="x-Testing" />
+    <Folder Include="2-Tables\dbo" />
+    <Folder Include="9-Afip" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="9-Data\00-Menu\02-MenuPad.sql" />
+    <None Include="9-Data\00-Menu\03-MenuGeneral.sql" />
+    <None Include="9-Data\00-Menu\04-MenuDeudores.sql" />
+    <None Include="9-Data\00-Menu\05-MenuAcreedores.sql" />
+    <None Include="9-Data\00-Menu\06-MenuContabilidad.sql" />
+    <None Include="9-Data\00-Menu\07-MenuFinanzas.sql" />
+    <None Include="9-Data\99-Data\WS02.accData.sql" />
+    <None Include="9-Data\99-Data\WS02.finData.sql" />
+    <None Include="9-Data\99-Data\WS02.purData.sql" />
+    <None Include="9-Data\99-Data\WS02.salData.sql" />
+    <None Include="8-Stored Procedures\gen\gen.spProvinces.sql" />
+    <None Include="8-Stored Procedures\gen\gen.spCities.sql" />
+    <None Include="8-Stored Procedures\gen\gen.spStdCauses.sql" />
+    <None Include="8-Stored Procedures\gen\gen.spAppDocs.sql" />
+    <None Include="8-Stored Procedures\gen\gen.spDocuments.sql" />
+    <None Include="8-Stored Procedures\gen\gen.spHolidays.sql" />
+    <None Include="8-Stored Procedures\gen\gen.spAdmDocs.sql" />
+    <None Include="8-Stored Procedures\gen\gen.spDocNums.sql" />
+    <None Include="8-Stored Procedures\gen\gen.spParameters.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spAccounts.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spSubDialy.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spIva.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spPaymentTypes.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spInscGciasTypes.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spIngBrutosTypes.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spTaxGroups.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spTaxes.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spTaxTypes.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spEntries.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spDocsEntry.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spParIngBrutos.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spIvaTasas.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spTaxesBank.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spTaxesCust.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spTaxesSupp.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spPercepcionesIBCust.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spRetencionesIBSupp.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spCurrencies.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spBankAccountTypes.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spBankAccounts.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spBanks.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spCash.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spBankExpenses.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spTransfTypes.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spChecksBook.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spCheckPBook.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spCheckTBook.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spSupplierTypes.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spPAdmDocTypes.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spAdmDocSupp.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spInvTypes.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spFacTypes.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spFacTypeSupp.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spAdjustmentsAcc.sql" />
+    <None Include="4-Triggers Foreing Key\acc\acc.trEntries.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spInvoices.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spAccountManagement.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spInvDes.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spSuppliers.sql" />
+    <None Include="z-Deploy\256ERP.01-db.sql" />
+    <None Include="z-Deploy\256ERP.02-tes.sql" />
+    <None Include="z-Deploy\256ERP.02-wpf.sql" />
+    <None Include="z-Deploy\256ERP.04.tb.sql" />
+    <None Include="z-Deploy\256ERP.03.df.sql" />
+    <None Include="2-Tables\gen\gen.tbStdWFlows.sql" />
+    <None Include="z-Deploy\256ERP.06.vi.sql" />
+    <None Include="z-Deploy\256ERP.07.sp.sql" />
+    <None Include="z-Deploy\256ERP.05.tr.sql" />
+    <None Include="2-Tables\gen\gen.tbStdDocs.sql" />
+    <None Include="4-Triggers Foreing Key\gen\dbo.fkStdCauses.sql" />
+    <None Include="4-Triggers Foreing Key\gen\dbo.fkStdWFlows.sql" />
+    <None Include="9-Data\99-Data\WS02.dboData.sql" />
+    <None Include="2-Tables\gen\gen.tbDocStates.sql" />
+    <None Include="1-User Defined Types\qms.udDataTypes.sql" />
+    <None Include="2-Tables\qms\qms.tbTicketTypes.sql" />
+    <None Include="2-Tables\qms\qms.tbComplaints.sql" />
+    <None Include="2-Tables\qms\qms.tbComplaintTypes.sql" />
+    <None Include="2-Tables\qms\qms.tbComplaintDocs.sql" />
+    <None Include="2-Tables\qms\qms.tbTicketDocs.sql" />
+    <None Include="6-Views\qms\qms.vComplaintDocs.sql" />
+    <None Include="6-Views\qms\qms.vTicketDocs.sql" />
+    <None Include="9-Data\00-Menu\08-MenuCalidad.sql" />
+    <None Include="6-Views\pur\pur.vInvTypeSupp.sql" />
+    <None Include="6-Views\sal\sal.vInvTypeCust.sql" />
+    <None Include="x-Testing\Auditoria.sql" />
+    <None Include="6-Views\sal\sal.vAdmDocTypes.sql" />
+    <None Include="2-Tables\fin\fin.tbBankBook.sql" />
+    <None Include="2-Tables\fin\fin.tbDeposits.sql" />
+    <None Include="2-Tables\fin\fin.tbPaymentsVarE.sql" />
+    <None Include="2-Tables\fin\fin.tbPaymentsVarI.sql" />
+    <None Include="2-Tables\fin\fin.tbBankTransfers.sql" />
+    <None Include="2-Tables\fin\fin.tbCashTransfers.sql" />
+    <None Include="2-Tables\fin\fin.tbCashBook.sql" />
+    <None Include="2-Tables\fin\fin.tbTransPBook.sql" />
+    <None Include="2-Tables\fin\fin.tbTransTBook.sql" />
+    <None Include="2-Tables\fin\fin.tbTransFBook.sql" />
+    <None Include="2-Tables\fin\fin.tbBankStatements.sql" />
+    <None Include="2-Tables\pur\pur.tbPayments.sql" />
+    <None Include="2-Tables\sal\sal.tbPayments.sql" />
+    <None Include="z-Deploy\256ERP.03.tb.sql" />
+    <None Include="9-Data\00-Menu\01-MenuWpf.sql" />
+    <None Include="9-Data\99-Data\WS02.salInvoices.sql" />
+    <None Include="9-Data\99-Data\WS02.purSuppliers.sql" />
+    <None Include="9-Data\99-Data\WS02.purInvoices.sql" />
+    <None Include="9-Data\99-Data\zzz.Verificacion Contabilidad.sql" />
+    <None Include="9-Data\01-Data\Libros de Iva.sql" />
+    <None Include="6-Views\acc\acc.vIvaLibros.sql" />
+    <None Include="7-Functions\acc.ufnRepIvaSiap.sql" />
+    <None Include="9-Data\99-Data\zzzEntriesCorreccion.sql" />
+    <None Include="9-Data\99-Data\zzz.FacturacionErrores.sql" />
+    <None Include="9-Data\99-Data\zzz.IvaSiap.sql" />
+    <None Include="z-Deploy\256ERP.09-tt.sql" />
+    <None Include="0-Data Base\256ERP.FileGroup.sql" />
+    <None Include="9-Data\01-Data\filData.sql" />
+    <None Include="z-Deploy\256ERP.09-fi.sql" />
+    <None Include="2-Tables\gen\gen.tbEmpresa.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spInvDocs.sql" />
+    <None Include="2-Tables\sal\sal.tbInvDesCheck.sql" />
+    <None Include="6-Views\sal\sal.vInvDesCheck.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spInvDesCheck.sql" />
+    <None Include="2-Tables\dbo\dbo.tbParameters.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spInvoices.sql" />
+    <None Include="9-Afip\1-Afip.sql" />
+    <None Include="2-Tables\gen\gen.tbVarParams.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spRepCtrlNumsInv.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spIvaTasaTypes.sql" />
+    <None Include="4-Triggers Foreing Key\sal\sal.trCustomers.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\sal\sal.spCustomerTypes.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spDocTypes.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spCustomers.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spAdmDocTypes.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spAdmDocCust.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spInvTypes.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacTypes.sql" />
+    <None Include="4-Triggers Foreing Key\pur\pur.trAccountManagement.sql" />
+    <None Include="4-Triggers Foreing Key\pur\pur.trAccounts.sql" />
+    <None Include="4-Triggers Foreing Key\pur\pur.trAccRel.sql" />
+    <None Include="4-Triggers Foreing Key\pur\pur.trAdjumentsAcc.sql" />
+    <None Include="4-Triggers Foreing Key\pur\pur.trFacTypes.sql" />
+    <None Include="4-Triggers Foreing Key\pur\pur.trInvoices.sql" />
+    <None Include="4-Triggers Foreing Key\pur\pur.trSuppliers.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacTypeCust.sql" />
+    <None Include="0-Data Base\256ERP.DBSize.sql" />
+    <None Include="0-Data Base\256ERP.Schemas.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spAdjustmentsAcc.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spSInvoices.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spInvDes.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spAccountManagement.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="4-Triggers Foreing Key\sal\sal.trFacTypes.sql" />
+    <None Include="4-Triggers Foreing Key\sal\sal.trAccounts.sql" />
+    <None Include="4-Triggers Foreing Key\sal\sal.trAccRel.sql" />
+    <None Include="4-Triggers Foreing Key\sal\sal.trAdjumentsAcc.sql" />
+    <None Include="4-Triggers Foreing Key\sal\sal.trInvoices.sql" />
+    <None Include="4-Triggers Foreing Key\sal\sal.trAccountManagement.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="1-User Defined Types\acc.udDataTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="1-User Defined Types\fin.udDataTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="1-User Defined Types\gen.udDataTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="1-User Defined Types\pur.udDataTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="1-User Defined Types\sal.udDataTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbAccounts.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbEntries.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbIngBrutosTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbInscGciasTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbIva.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbIvaTasas.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbIvaTasaTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbParIngBrutos.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbPaymentTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbPercepcionesIBCust.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbRetencionesIBSupp.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbSubDialy.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbTaxBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbTaxes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbTaxesBank.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbTaxesCust.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbTaxesSupp.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbTaxGroups.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\acc\acc.tbTaxTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\fin\fin.tbBankAccounts.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\fin\fin.tbBankAccountTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\fin\fin.tbBankExpenses.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\fin\fin.tbBanks.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\fin\fin.tbCash.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\fin\fin.tbCheckPBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\fin\fin.tbChecksBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\fin\fin.tbCheckTBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\fin\fin.tbCurrencies.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\fin\fin.tbTransfTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\gen\gen.tbAdmDocs.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\gen\gen.tbAppDocs.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\gen\gen.tbCities.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\gen\gen.tbStdCauses.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\gen\gen.tbDocNums.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\gen\gen.tbDocuments.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\gen\gen.tbHolidays.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\gen\gen.tbProvinces.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\gen\gen.tbRegions.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbAccountManagement.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbAccounts.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbAccRel.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbAdmDocSupp.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbAdmDocTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbAdjumentsAcc.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbFacTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbFacTypeSupp.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbInvDesDetail.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbInvoices.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbInvTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbSuppliers.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbSupplierTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbAdmDocTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbAccountManagement.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbAccounts.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbAdmDocCust.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbCustomers.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbCustomerTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbAdjumentsAcc.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbDocTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbFacTypeCust.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbFacTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbInvDesDetail.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbInvoices.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbInvTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbAccRel.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\acc\acc.vEntries.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\acc\acc.vIvaTasas.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\acc\acc.vTaxBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\fin\fin.vBankAccounts.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\fin\fin.vCash.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\fin\fin.vCheckPBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\fin\fin.vChecksBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\fin\fin.vCheckTBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\fin\fin.vCurrencies.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\gen\gen.vCities.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\gen\gen.vProvinces.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\pur\pur.vAdjustmentsAcc.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\pur\pur.vInvoices.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\pur\pur.vSuppliers.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\sal\sal.vCustomers.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\sal\sal.vAdjustmentsAcc.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\sal\sal.vInvoices.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <PostDeploy Include="3-Check Constraints\acc.ckEntries.sql" />
+    <None Include="3-Check Constraints\dbo.ForeignKey.sql" />
+    <None Include="4-Triggers Foreing Key\sal\sal.trInvTypes.sql" />
+    <None Include="4-Triggers Foreing Key\pur\pur.trInvTypes.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spRepEntries.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbCustomerGroups.sql" />
+    <None Include="4-Triggers Foreing Key\sal\sal.trCustomerGroups.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spCustomerGroups.sql" />
+    <None Include="2-Tables\gen\gen.tbAmountGroups.sql" />
+    <None Include="2-Tables\pur\pur.tbSupplierGroups.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spSupplierGroups.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="9-Data\01-Data\accData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="9-Data\01-Data\dboData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="9-Data\01-Data\finData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="9-Data\01-Data\genData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\qms\qms.tbDetours.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\qms\qms.tbDetourTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\qms\qms.tbTickets.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\qms\qms.tbDetourDocs.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\qms\qms.vDetourDocs.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-Deploy\256ERP.08.rp.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\pur\pur.vAdmDocTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\acc\acc.spRegEntries.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spRepIva.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spRepIvaSiap.sql" />
+  </ItemGroup>
+</Project>

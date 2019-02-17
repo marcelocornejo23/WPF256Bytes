@@ -1,0 +1,138 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BrlERP.Deudores
+{
+    public class brDocDebito
+    {
+        public List<EdlERP.Deudores.enDocFactura> GetComprobantes(List<EdlERP.Deudores.cmDocInvCheck> Invoices)
+        {
+            List<EdlERP.Deudores.enDocFactura> Comprobantes = new List<EdlERP.Deudores.enDocFactura>();
+            try
+            {
+                foreach (EdlERP.Deudores.cmDocInvCheck item in Invoices)
+                {
+                    #region Header
+                    EdlERP.Deudores.enDocFactura Comprobante = new EdlERP.Deudores.enDocFactura()
+                    {
+                        DocID = item.DocID,
+                        ComprobanteConcepto = item.Concepto,
+                        Comprobante = item.Doc,
+                        ComprobanteLetra = item.DocLet,
+                        ComprobantePuntoVenta = item.DocPto,
+                        ComprobanteNumero = item.DocNum,
+                        FechaEmision = item.DocDate,
+                        FechaVencimiento = item.ExpDate,
+                        FechaPeriodoDesde = item.PerSerIni,
+                        FechaPeriodoHasta = item.PerSerEnd,
+                        ClienteCodigo = item.CustomerID,
+                        ClienteRazonSocial = item.CustomerName,
+                        ClienteCondicionIva = item.IvaName,
+                        ClienteCuit = item.Cuit,
+                        ClienteDomicilio = item.Address,
+                        ClienteLocalidad = item.CityName,
+                        ClienteProvincia = item.ProvinceName,
+                        ClienteCodigoPostal = item.PostalCode,
+                        CondicionVenta = item.PayTypeName,
+                        ObservacionesCabecera = item.NoteHeader,
+                        ObservacionesPie = item.NoteFooter,
+                        DescuentoPorcentaje1 = item.Discount1,
+                        DescuentoPorcentaje2 = item.Discount2,
+                        DescuentoFinanciero = item.DiscFinc,
+                        ImpuestosInternos = item.AmountIInt,
+                        ImporteIva = item.AmountIva,
+                        PercepcionIva = item.AmountPIva,
+                        PercepcionIngresosBrutos = item.AmountPIBr,
+                        PercepcionMunicipal = item.AmountPMun,
+                        OtrosTributos = item.AmountOTri,
+                        Total = item.Amount,
+                        CAE = item.Cai,
+                        CAEFechaVencimiento = item.CaiExp,
+                        DetalleTipo = item.DocTypeID,
+                        ObsAdicionales1 = item.ObsAdicionales1,
+                        ObsAdicionales2 = item.ObsAdicionales2,
+                        ObsAdicionales3 = item.ObsAdicionales3,
+                        ObsAdicionales4 = item.ObsAdicionales4,
+                        ObsAdicionales5 = item.ObsAdicionales5,
+                        ObsAdicionales6 = item.ObsAdicionales6
+                    };
+                    BrlERP.Comprobantes.ComprobanteHelper.GetEmpresa(Comprobante);
+                    Comprobante.CAECodificado = Comprobante.EmpresaCUIT +
+                        Edl256.Helper.StrZero(Comprobante.ComprobanteCodigo, 3) +
+                        Edl256.Helper.StrZero(Comprobante.ComprobantePuntoVenta, 5) +
+                        Comprobante.CAE +
+                        Edl256.Helper.DateToYYYYMMDD(Comprobante.CAEFechaVencimiento);
+                    string[] RetVal = Edl256.BarCodeHelper.StringToInterleaved2of5(Comprobante.CAECodificado);
+                    Comprobante.CAECodificado = RetVal[0];
+                    Comprobante.CAECodigoBarras = RetVal[1];
+                    #endregion
+
+                    #region Detail
+                    foreach (EdlERP.Deudores.dgInvDesCheck detail in item.Detail)
+                    {
+                        EdlERP.Deudores.enFacturaDesCheck det = new EdlERP.Deudores.enFacturaDesCheck()
+                        {
+                            DocID = item.DocID,
+                            Item = detail.Item,
+                            BankName = detail.BankName,
+                            City=detail.City,
+                            CheckNum=detail.CheckNum,
+                            CheckDate=detail.CheckDate,
+                            Amount=detail.Amount,
+                            AmountExp = item.DocLet == "A" ? detail.AmountExp : detail.AmountExp + Math.Round(detail.AmountExp * detail.IvaTasa / 100, 2)
+                        };
+                        Comprobante.Cheques.Add(det);
+                    }
+                    #endregion
+
+                    #region Taxes
+                    decimal ivatasa1 = 0;
+                    decimal ivaimporte1 = 0;
+                    decimal ivatasa2 = 0;
+                    decimal ivaimporte2 = 0;
+                    foreach (EdlERP.enTaxBook tax in item.TaxBook)
+                    {
+                        EdlERP.Deudores.enFacturaTributo det = new EdlERP.Deudores.enFacturaTributo()
+                        {
+                            DocID = item.DocID,
+                            Descripcion = tax.AccountName == "IVA DEBITO FISCAL" ? "IVA FACTURADO" : tax.AccountName,
+                            Observaciones = "",
+                            BaseImponible = tax.AmountGrav,
+                            Alicuota = tax.Tasa,
+                            Importe = tax.AmountTax
+                        };
+                        if (tax.AccountName.ToLower().Contains("iva") & ivatasa1 == 0)
+                        {
+                            ivatasa1 = tax.Tasa;
+                            ivaimporte1 = tax.AmountTax;
+                        }
+                        else
+                        {
+                            if (tax.AccountName.ToLower().Contains("iva") & ivatasa2 == 0 & item.DocLet == "A")
+                            {
+                                ivatasa2 = tax.Tasa;
+                                ivaimporte2 = tax.AmountTax;
+                            }
+                        }
+                        Comprobante.Tributos.Add(det);
+                    }
+                    Comprobante.IvaTasa1 = ivatasa1;
+                    Comprobante.IvaImporte1 = ivaimporte1;
+                    Comprobante.IvaTasa2 = ivatasa2;
+                    Comprobante.IvaImporte2 = ivaimporte2;
+                    #endregion
+
+                    Comprobantes.Add(Comprobante);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Comprobantes;
+        }
+    }
+}

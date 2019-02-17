@@ -1,0 +1,118 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EdlERP.Deudores
+{
+    #region cmAccount
+    public class cmAccount : Edl256.cmBaseINPC
+    {
+        private int _docid;
+        private string _doc;
+        private int _customerid;
+        private DateTime _docdate;
+        private decimal _amountdoc;
+        private decimal _amountpay;
+        private decimal _amountpan;
+        private string _state;
+        public int DocID
+        {
+            get { return _docid; }
+            set { _docid = value; RaisePropertyChanged("DocID"); }
+        }
+        public string Doc
+        {
+            get { return _doc; }
+            set { _doc = value; RaisePropertyChanged("Doc"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
+        }
+        public decimal AmountDoc
+        {
+            get { return _amountdoc; }
+            set
+            {
+                _amountdoc = value;
+                RaisePropertyChanged("AmountDoc");
+                RaisePropertyChanged("AmountDeu");
+            }
+        }
+        public decimal AmountPay
+        {
+            get { return _amountpay; }
+            set
+            {
+                _amountpay = value;
+                RaisePropertyChanged("AmountPay");
+                RaisePropertyChanged("AmountDeu");
+            }
+        }
+        public decimal AmountPan
+        {
+            get { return _amountpan; }
+            set
+            {
+                _amountpan = value;
+                RaisePropertyChanged("AmountPan");
+                RaisePropertyChanged("AmountDeu");
+            }
+        }
+        public decimal AmountDeu
+        {
+            get { return AmountDoc - AmountPay - AmountPan; }
+        }
+        public string State
+        {
+            get { return _state; }
+            set { _state = value; RaisePropertyChanged("State"); }
+        }
+
+        public string StateName
+        {
+            get
+            {
+                string retval = "";
+                switch (_state)
+                {
+                    case " ":
+                        retval = "PENDIENTE";
+                        break;
+                    case "V":
+                        retval = "REVISION";
+                        break;
+                    case "Q":
+                        retval = "PERDIDA";
+                        break;
+                }
+                return retval;
+            }
+        }
+        public string Flag
+        {
+            get { return _state; }
+        }
+    }
+    #endregion
+
+    #region rfAccount
+    public class rfAccount : Edl256.cmReps
+    {
+        public int CustomerID { get; set; }
+        public int InvTypeID { get; set; }
+        public int PayTypeID { get; set; }
+        public int CustGroupID { get; set; }
+        public int CustTypeID { get; set; }
+        public string ProvinceID { get; set; }
+    }
+    #endregion
+}

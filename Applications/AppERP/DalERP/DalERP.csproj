@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{898D2038-6EA5-4890-9765-C5D3A78B7833}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DalERP</RootNamespace>
+    <AssemblyName>DalERP</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Acreedores\daPAccountManagement.cs" />
+    <Compile Include="Acreedores\daPAdmDocTypes.cs" />
+    <Compile Include="Acreedores\daPFacTypes.cs" />
+    <Compile Include="Acreedores\daPInvDes.cs" />
+    <Compile Include="Acreedores\daPInvTypes.cs" />
+    <Compile Include="Acreedores\daPAdjustmentsAcc.cs" />
+    <Compile Include="Acreedores\daPRepInvoices.cs" />
+    <Compile Include="Acreedores\daSupplierGroups.cs" />
+    <Compile Include="Acreedores\daSuppliers.cs" />
+    <Compile Include="Acreedores\daSupplierTypes.cs" />
+    <Compile Include="Contabilidad\daAccounts.cs" />
+    <Compile Include="Contabilidad\daDocsEntry.cs" />
+    <Compile Include="Contabilidad\daEntries.cs" />
+    <Compile Include="Contabilidad\daIngBrutosTypes.cs" />
+    <Compile Include="Contabilidad\daInscGciasTypes.cs" />
+    <Compile Include="Contabilidad\daIva.cs" />
+    <Compile Include="Contabilidad\daIvaTasas.cs" />
+    <Compile Include="Contabilidad\daParIngBrutos.cs" />
+    <Compile Include="Contabilidad\daRegEntries.cs" />
+    <Compile Include="Contabilidad\daRepEntries.cs" />
+    <Compile Include="Contabilidad\daRepIva.cs" />
+    <Compile Include="Contabilidad\daSubDialy.cs" />
+    <Compile Include="Contabilidad\daTaxes.cs" />
+    <Compile Include="Contabilidad\daTaxGroups.cs" />
+    <Compile Include="Contabilidad\daTaxTypes.cs" />
+    <Compile Include="Deudores\daCustomerGroups.cs" />
+    <Compile Include="Deudores\daSAccountManagement.cs" />
+    <Compile Include="Deudores\daSAdmDocTypes.cs" />
+    <Compile Include="Deudores\daCustomers.cs" />
+    <Compile Include="Deudores\daCustomerTypes.cs" />
+    <Compile Include="Contabilidad\daPaymentTypes.cs" />
+    <Compile Include="Deudores\daDocTypes.cs" />
+    <Compile Include="Deudores\daSFacTypes.cs" />
+    <Compile Include="Deudores\daSInvDocs.cs" />
+    <Compile Include="Deudores\daSInvoices.cs" />
+    <Compile Include="Deudores\daSInvTypes.cs" />
+    <Compile Include="Deudores\daSAdjustmentsAcc.cs" />
+    <Compile Include="Deudores\daSInvDes.cs" />
+    <Compile Include="Deudores\daSInvCheck.cs" />
+    <Compile Include="Deudores\daSRepInvoices.cs" />
+    <Compile Include="Finanzas\daBankAccounts.cs" />
+    <Compile Include="Finanzas\daBankAccountTypes.cs" />
+    <Compile Include="Finanzas\daBankExpenses.cs" />
+    <Compile Include="Finanzas\daBanks.cs" />
+    <Compile Include="Finanzas\daCash.cs" />
+    <Compile Include="Finanzas\daCheckPBook.cs" />
+    <Compile Include="Finanzas\daChecksBook.cs" />
+    <Compile Include="Finanzas\daCheckTBook.cs" />
+    <Compile Include="Finanzas\daCurrencies.cs" />
+    <Compile Include="Finanzas\daTransfTypes.cs" />
+    <Compile Include="General\daAdmDocs.cs" />
+    <Compile Include="General\daAppDocs.cs" />
+    <Compile Include="General\daCities.cs" />
+    <Compile Include="General\daDocCauses.cs" />
+    <Compile Include="General\daDocNums.cs" />
+    <Compile Include="General\daHolidays.cs" />
+    <Compile Include="General\daParameters.cs" />
+    <Compile Include="General\daProvinces.cs" />
+    <Compile Include="General\daRegions.cs" />
+    <Compile Include="General\daVarParams.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Framework\Bdl256\Bdl256.csproj">
+      <Project>{c7219317-b07a-405c-9d6f-459c9958e447}</Project>
+      <Name>Bdl256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Framework\Edl256\Edl256.csproj">
+      <Project>{d74108fa-8678-41b5-afdf-aa5f037b97b2}</Project>
+      <Name>Edl256</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

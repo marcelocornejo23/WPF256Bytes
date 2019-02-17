@@ -1,0 +1,132 @@
+﻿<ui:cnRegs x:Class="AppERP.cnRegsDocNums"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:my="clr-namespace:AppERP"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1" Margin="10,0,10,0"
+            Width="675" Height="400" 
+            UniqueErrorMsg="NO PUEDEN REPETIRSE COMPROBANTES CON LA MISMA LETRA Y PUNTO DE REGISTRACION"
+            DataGridRowDelete="dtgParent_DataGridRowDelete"                         
+            Style="{DynamicResource DataGridEditErrorStyle}">
+            <DataGrid.Columns>
+                <cc:dgTemplateColumn Header="COMPROBANTE" Width="300" IsReadOnly="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Descrip}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <my:dgCboAppDocs Style="{DynamicResource ComboBoxGridStyle}"  
+                                SelectedValuePath="IdStr" cboParentName="Descrip"
+                                cboIsEnabledDoubleClickClearText="False"
+                                SelectedValue="{Binding Path=DocTyp, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridTextColumn Header="L" Width="20" 
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                    <DataGridTextColumn.Binding>
+                        <Binding Path="DocLet" Converter="{StaticResource CaseUpperConverter}" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <cc:StringIsNullOrEmptyValidationRule ErrorMessage="DEBE ESPECIFICAR LA LETRA DEL COMPROBANTE" />
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="DOC" Width="25" 
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                    <DataGridTextColumn.Binding>
+                        <Binding Path="Doc" UpdateSourceTrigger="PropertyChanged">
+                        </Binding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>                
+                <cc:dgTemplateColumn Header="PTO" Width="30">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DocPto, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBoxInteger Style="{DynamicResource dgTemplateTextBoxNumericStyle}" MaxLength="4">
+                                <TextBox.Text>
+                                    <Binding Path="DocPto" StringFormat="{}{0:0;;#}" Converter="{StaticResource EmptyIntConverter}">
+                                        <Binding.ValidationRules>
+                                            <cc:NumericIsNullOrZeroValidationRule ErrorMessage="DEBE INGRESARSE EL PUNTO DE REGISTRACION" />
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </cc:dgTextBoxInteger>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="NUMERO" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DocNum, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBoxInteger Style="{DynamicResource dgTemplateTextBoxNumericStyle}" MaxLength="8">
+                                <TextBox.Text>
+                                    <Binding Path="DocNum" StringFormat="{}{0:0;;#}" Converter="{StaticResource EmptyIntConverter}">
+                                        <Binding.ValidationRules>
+                                            <cc:NumericIsNullOrZeroValidationRule ErrorMessage="EL NUMERO DEL COMPROBANTE DEBE SER MAYOR QUE CERO" />
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </cc:dgTextBoxInteger>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="CAI" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Cai, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBoxInteger Style="{DynamicResource dgTemplateTextBoxNumericStyle}" MaxLength="14">
+                                <TextBox.Text>
+                                    <Binding Path="Cai" StringFormat="{}{0:0;;#}"/>
+                                </TextBox.Text>
+                            </cc:dgTextBoxInteger>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="CAI VTO" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding CaiExp, StringFormat=\{0:dd/MM/yy\}}" HorizontalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:bcDatePicker SelectedDate="{Binding CaiExp}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridCheckBoxColumn Binding="{Binding Active}" 
+                    Header="ACT" Width="30" IsReadOnly="False"/>                
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+    </Grid>
+</ui:cnRegs>
+

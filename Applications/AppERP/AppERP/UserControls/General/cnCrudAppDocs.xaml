@@ -1,0 +1,62 @@
+﻿<ui:cnCRUD x:Class="AppERP.cnCrudAppDocs"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:wpf="clr-namespace:AppWPF;assembly=AppWPF"
+             xmlns:local="clr-namespace:AppERP"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="DocTyp" cntEvalEnable="False"
+             cntQueryOrder="Doc"           
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm"
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="DocTyp" 
+            Key="Comprobante:" cntTabOrder="2"
+            valWidth="25" txtCharacterCasing="Upper" 
+            cntIsRequired="true" txtMaxLength="2"    
+            valBinding="True"  
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
+            Key="Descripcion:" cntTabOrder="3"
+            cntIsGridQuery="true"     
+            valWidth="250" txtCharacterCasing="Upper" 
+            cntIsRequired="true" txtMaxLength="120"    
+            valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="DocType" 
+            Key="Tipo:" cntTabOrder="4"
+            valWidth="120" txtCharacterCasing="Upper" 
+            cntIsRequired="true" txtMaxLength="15"    
+            valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <wpf:ccCboPrintForms Grid.Row="4" x:Name="PrintFormName" 
+            Key="Formulario:" valBinding="true" 
+            cboSelectedValuePath="Name" cboDisplayMemberPath="Name"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ceDataGrid x:Name="dtgStdWFlows" Grid.Row="5" 
+            Margin="10,10,10,10" cntIsRequired="False"
+            Width="317" Height="140" 
+            UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS ETAPA DE PROCESO"  
+            DataGridRowDelete="dtgStdWFlows_DataGridRowDelete"
+            Style="{DynamicResource DataGridEditErrorStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding Name}" 
+                    Header="DESCRIPCION DEL PROCESO" Width="250" IsReadOnly="False"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridCheckBoxColumn Binding="{Binding Active}" IsReadOnly="False"                  
+                    Header="ACT" Width="30"/>
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+    </Grid>
+</ui:cnCRUD>

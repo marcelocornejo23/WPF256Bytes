@@ -1,0 +1,58 @@
+﻿<ui:cnReps x:Class="AppERP.cnRepsPInvoices"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:my="clr-namespace:AppERP"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="DateIni" 
+            Key="Desde:" valBinding="True"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="DateEnd" 
+            Key="Hasta:" valBinding="True"
+            cntMargin="235,0,0,0"
+            Style="{DynamicResource wpfDateNowStyle}"/>
+        <my:ccCboSuppliers Grid.Row="1" x:Name="SupplierID" 
+            valBinding="true" 
+            Style="{DynamicResource gerSupplierStyle}"/>
+        <my:ccCboPInvTypes Grid.Row="2" x:Name="InvTypeID" 
+            Key="Tipo de Compra:" valBinding="true" valWidth="250"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboPaymentTypes Grid.Row="3" x:Name="PayTypeID" 
+                Key="Forma de Pago:" valBinding="true" valWidth="250"
+                Style="{DynamicResource RbvComboBoxStyle}"/>        
+        <my:ccCboSupplierGroups Grid.Row="4" x:Name="SuppGroupID" 
+            Key="Grupo:" valBinding="true" valWidth="250"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboSupplierTypes Grid.Row="5" x:Name="SuppTypeID" 
+            Key="Tipo de Proveedor:" valBinding="true" valWidth="250"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboProvinces Grid.Row="6" x:Name="ProvinceID" 
+            Key="Provincia:" valBinding="true" valWidth="250"
+            cboSelectedValuePath="IdStr"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboDocs Grid.Row="7" x:Name="Doc" 
+            Key="Comprobante:" valBinding="true" valWidth="250"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+    </Grid>
+</ui:cnReps>
+
+
+

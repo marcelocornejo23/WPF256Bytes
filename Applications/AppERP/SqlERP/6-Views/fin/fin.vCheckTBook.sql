@@ -1,0 +1,18 @@
+﻿IF EXISTS(SELECT 1 from sys.views where name='vCheckTBook' and type='v')
+	DROP VIEW [fin].[vCheckTBook]
+GO
+
+Create View [fin].[vCheckTBook]
+As
+	Select a.TBankID,a.bankid,bankname=isnull(b.name,''),
+		a.checknum,a.checkdate,a.depodate,a.bankdate,
+		a.currencyid,d.currency,checktype='T',a.cityID,
+		City=c.provinceid+' '+c.name,
+		AccountID=d.AccountID,d.AccountName,
+		a.hsa,a.amount,a.doci,a.docidi,a.doco,a.docido,a.stdid,
+		a.upduser,a.upddate,a.creuser,a.credate
+		From [fin].[CheckTBook] a
+		Left Outer Join [fin].[Banks] b On a.bankid=b.bankid
+		Left Outer Join [gen].[Cities] c On a.cityid=c.cityid
+		Left Outer Join [fin].[vCurrencies] d On a.currencyid=d.currencyid
+GO

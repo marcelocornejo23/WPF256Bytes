@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{507D0967-3FD3-4790-9EE2-13FD57C55D91}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EdlERP</RootNamespace>
+    <AssemblyName>EdlERP</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Acreedores\cmAdmDocSupp.cs" />
+    <Compile Include="Acreedores\cmPAccountManagement.cs" />
+    <Compile Include="Acreedores\cmPAccounts.cs" />
+    <Compile Include="Acreedores\cmPPayments.cs" />
+    <Compile Include="Acreedores\cmSupplierGroups.cs" />
+    <Compile Include="Comprobantes\enComprobante.cs" />
+    <Compile Include="Comprobantes\enDocPrinted.cs" />
+    <Compile Include="Contabilidad\cmRegEntry.cs" />
+    <Compile Include="Deudores\cmDocSPayments.cs" />
+    <Compile Include="Deudores\enDocFactura.cs" />
+    <Compile Include="Deudores\cmCustomerGroups.cs" />
+    <Compile Include="Contabilidad\cmDocsEntry.cs" />
+    <Compile Include="Acreedores\cmPAdmDocType.cs" />
+    <Compile Include="Acreedores\cmPFacTypes.cs" />
+    <Compile Include="Acreedores\cmPInvTypes.cs" />
+    <Compile Include="Acreedores\cmPAdjustmentsAcc.cs" />
+    <Compile Include="Acreedores\cmPDocInvDes.cs" />
+    <Compile Include="Acreedores\cmPInvoice.cs" />
+    <Compile Include="Acreedores\cmSuppliers.cs" />
+    <Compile Include="Acreedores\cmSupplierTypes.cs" />
+    <Compile Include="Contabilidad\cmAccounts.cs" />
+    <Compile Include="Contabilidad\cmEntry.cs" />
+    <Compile Include="Contabilidad\cmIngBrutos.cs" />
+    <Compile Include="Contabilidad\cmIngBrutosTypes.cs" />
+    <Compile Include="Contabilidad\cmInscGciasTypes.cs" />
+    <Compile Include="Contabilidad\cmIva.cs" />
+    <Compile Include="Contabilidad\cmIvaTasas.cs" />
+    <Compile Include="Contabilidad\cmParIngBrutos.cs" />
+    <Compile Include="Contabilidad\cmSubDialy.cs" />
+    <Compile Include="Contabilidad\cmTaxes.cs" />
+    <Compile Include="Contabilidad\cmTaxGroups.cs" />
+    <Compile Include="Contabilidad\cmTaxTypes.cs" />
+    <Compile Include="Deudores\cmAdmDocCust.cs" />
+    <Compile Include="Deudores\cmSDocInvCheck.cs" />
+    <Compile Include="Deudores\cmSAccountManagement.cs" />
+    <Compile Include="Deudores\cmSAccounts.cs" />
+    <Compile Include="Deudores\cmSAdmDocType.cs" />
+    <Compile Include="Deudores\cmCustomers.cs" />
+    <Compile Include="Deudores\cmCustomerTypes.cs" />
+    <Compile Include="Deudores\cmDocTypes.cs" />
+    <Compile Include="Deudores\cmSDocInvoice.cs" />
+    <Compile Include="Deudores\cmSFacTypes.cs" />
+    <Compile Include="Deudores\cmSInvTypes.cs" />
+    <Compile Include="Deudores\cmSAdjustmentsAcc.cs" />
+    <Compile Include="Contabilidad\cmPaymentTypes.cs" />
+    <Compile Include="Deudores\cmSDocInvDes.cs" />
+    <Compile Include="Deudores\cmSInvoices.cs" />
+    <Compile Include="Deudores\cmSPayments.cs" />
+    <Compile Include="Estadisticas\cmSttReports.cs" />
+    <Compile Include="Finanzas\cmBankAccounts.cs" />
+    <Compile Include="Finanzas\cmBankAccountTypes.cs" />
+    <Compile Include="Finanzas\cmBankExpenses.cs" />
+    <Compile Include="Finanzas\cmBanks.cs" />
+    <Compile Include="Finanzas\cmCash.cs" />
+    <Compile Include="Finanzas\cmCheckPBook.cs" />
+    <Compile Include="Finanzas\cmChecks.cs" />
+    <Compile Include="Finanzas\cmChecksBook.cs" />
+    <Compile Include="Finanzas\cmCheckTBook.cs" />
+    <Compile Include="Finanzas\cmCurrencies.cs" />
+    <Compile Include="Finanzas\cmDocFincBase.cs" />
+    <Compile Include="Finanzas\cmTransfRec.cs" />
+    <Compile Include="Finanzas\cmTransfTypes.cs" />
+    <Compile Include="General\cmAdmDocs.cs" />
+    <Compile Include="General\cmAmountGroups.cs" />
+    <Compile Include="General\cmAppDocs.cs" />
+    <Compile Include="General\cmCities.cs" />
+    <Compile Include="General\cmStates.cs" />
+    <Compile Include="General\cmStdCauses.cs" />
+    <Compile Include="General\cmDocNums.cs" />
+    <Compile Include="General\cmHolidays.cs" />
+    <Compile Include="General\cmParameters.cs" />
+    <Compile Include="General\cmProvinces.cs" />
+    <Compile Include="General\cmRegions.cs" />
+    <Compile Include="General\cmStdDocs.cs" />
+    <Compile Include="General\cmVarParams.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Framework\Edl256\Edl256.csproj">
+      <Project>{d74108fa-8678-41b5-afdf-aa5f037b97b2}</Project>
+      <Name>Edl256</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

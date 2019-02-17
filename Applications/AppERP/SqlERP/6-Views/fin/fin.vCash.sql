@@ -1,0 +1,12 @@
+﻿IF EXISTS(SELECT 1 from sys.views where name='vCash' and type='v')
+	DROP VIEW [fin].[vCash]
+GO
+
+Create View [fin].[vCash]
+As
+	Select a.CashID,a.Name,a.Active,a.Enabled,a.accountid,
+		a.currencyid,currencyname=isnull(b.name,''),
+		a.upduser,a.upddate,a.creuser,a.credate
+		From [fin].[Cash] a
+		Left Outer Join [fin].[Currencies] b On a.currencyid=b.currencyid
+GO

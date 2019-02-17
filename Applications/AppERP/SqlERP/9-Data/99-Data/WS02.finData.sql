@@ -1,0 +1,19 @@
+--Insert Into fin.BankAccounts
+--(name,active,cityid,cbu,currencyid,btypeid,accountid,accpdebid,AccPCreID,AccPTraID,ich,hsa)
+--values ('BCO. MAYO',0,11468,'1234567890123456789012',1,1,'1121000','2430000','1323000','1324000',0,24)
+--Insert Into fin.BankAccounts
+--(name,active,cityid,cbu,currencyid,btypeid,accountid,accpdebid,AccPCreID,accptraid,ich,hsa)
+--values ('BCO. DE BOSTON',0,10130,'1234567890123456789012',1,1,'1122000','2430000','1323000','1324000',0,24)
+--Insert Into fin.BankAccounts
+--(name,active,cityid,cbu,currencyid,btypeid,accountid,accpdebid,AccPCreID,accptraid,ich,hsa)
+--values ('STANDARD BANK',0,12103,'1234567890123456789012',1,1,'1123000','2430000','1323000','1324000',0,24)
+--Insert Into fin.BankAccounts
+--(name,active,cityid,cbu,currencyid,btypeid,accountid,accpdebid,AccPCreID,accptraid,ich,hsa)
+--values ('ICBC',1,11468,'1234567890123456789012',1,1,'1124000','2430000','1323000','1324000',0,24)
+--Insert Into fin.BankAccounts
+--(name,active,cityid,cbu,currencyid,btypeid,accountid,accpdebid,AccPCreID,accptraid,ich,hsa)
+--values ('BCO. MACRO',1,11468,'1234567890123456789012',2,1,'1125000','2430000','1323000','1324000',0,24)
+--Insert Into fin.BankAccounts
+--(name,active,cityid,cbu,currencyid,btypeid,accountid,accpdebid,AccPCreID,accptraid,ich,hsa)
+--values ('BCO. MACRO U$S',1,11468,'1234567890123456789012',2,2,'1125000','2430000','1323000','1324000',0,24)
+--GO

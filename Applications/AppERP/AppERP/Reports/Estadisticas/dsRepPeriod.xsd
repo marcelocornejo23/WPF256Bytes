@@ -1,0 +1,291 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsRepPeriod" targetNamespace="http://tempuri.org/dsRepPeriod.xsd" xmlns:mstns="http://tempuri.org/dsRepPeriod.xsd" xmlns="http://tempuri.org/dsRepPeriod.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsRepPeriod" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsRepPeriod" msprop:Generator_UserDSName="dsRepPeriod">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtMonthly" msprop:Generator_TableClassName="dtMonthlyDataTable" msprop:Generator_TableVarName="tabledtMonthly" msprop:Generator_TablePropName="dtMonthly" msprop:Generator_RowDeletingName="dtMonthlyRowDeleting" msprop:Generator_RowChangingName="dtMonthlyRowChanging" msprop:Generator_RowEvHandlerName="dtMonthlyRowChangeEventHandler" msprop:Generator_RowDeletedName="dtMonthlyRowDeleted" msprop:Generator_UserTableName="dtMonthly" msprop:Generator_RowChangedName="dtMonthlyRowChanged" msprop:Generator_RowEvArgName="dtMonthlyRowChangeEvent" msprop:Generator_RowClassName="dtMonthlyRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ParentID" msprop:Generator_ColumnVarNameInTable="columnParentID" msprop:Generator_ColumnPropNameInRow="ParentID" msprop:Generator_ColumnPropNameInTable="ParentIDColumn" msprop:Generator_UserColumnName="ParentID" type="xs:int" minOccurs="0" />
+              <xs:element name="ParentName" msprop:Generator_ColumnVarNameInTable="columnParentName" msprop:Generator_ColumnPropNameInRow="ParentName" msprop:Generator_ColumnPropNameInTable="ParentNameColumn" msprop:Generator_UserColumnName="ParentName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntityID" msprop:Generator_ColumnVarNameInTable="columnEntityID" msprop:Generator_ColumnPropNameInRow="EntityID" msprop:Generator_ColumnPropNameInTable="EntityIDColumn" msprop:Generator_UserColumnName="EntityID" type="xs:int" minOccurs="0" />
+              <xs:element name="EntityName" msprop:Generator_ColumnVarNameInTable="columnEntityName" msprop:Generator_ColumnPropNameInRow="EntityName" msprop:Generator_ColumnPropNameInTable="EntityNameColumn" msprop:Generator_UserColumnName="EntityName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntityDet" msprop:Generator_ColumnVarNameInTable="columnEntityDet" msprop:Generator_ColumnPropNameInRow="EntityDet" msprop:Generator_ColumnPropNameInTable="EntityDetColumn" msprop:Generator_UserColumnName="EntityDet" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ENE" msprop:Generator_ColumnVarNameInTable="columnENE" msprop:Generator_ColumnPropNameInRow="ENE" msprop:Generator_ColumnPropNameInTable="ENEColumn" msprop:Generator_UserColumnName="ENE" type="xs:decimal" minOccurs="0" />
+              <xs:element name="FEB" msprop:Generator_ColumnVarNameInTable="columnFEB" msprop:Generator_ColumnPropNameInRow="FEB" msprop:Generator_ColumnPropNameInTable="FEBColumn" msprop:Generator_UserColumnName="FEB" type="xs:decimal" minOccurs="0" />
+              <xs:element name="MAR" msprop:Generator_ColumnVarNameInTable="columnMAR" msprop:Generator_ColumnPropNameInRow="MAR" msprop:Generator_ColumnPropNameInTable="MARColumn" msprop:Generator_UserColumnName="MAR" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ABR" msprop:Generator_ColumnVarNameInTable="columnABR" msprop:Generator_ColumnPropNameInRow="ABR" msprop:Generator_ColumnPropNameInTable="ABRColumn" msprop:Generator_UserColumnName="ABR" type="xs:decimal" minOccurs="0" />
+              <xs:element name="MAY" msprop:Generator_ColumnVarNameInTable="columnMAY" msprop:Generator_ColumnPropNameInRow="MAY" msprop:Generator_ColumnPropNameInTable="MAYColumn" msprop:Generator_UserColumnName="MAY" type="xs:decimal" minOccurs="0" />
+              <xs:element name="JUN" msprop:Generator_ColumnVarNameInTable="columnJUN" msprop:Generator_ColumnPropNameInRow="JUN" msprop:Generator_ColumnPropNameInTable="JUNColumn" msprop:Generator_UserColumnName="JUN" type="xs:decimal" minOccurs="0" />
+              <xs:element name="JUL" msprop:Generator_ColumnVarNameInTable="columnJUL" msprop:Generator_ColumnPropNameInRow="JUL" msprop:Generator_ColumnPropNameInTable="JULColumn" msprop:Generator_UserColumnName="JUL" type="xs:decimal" minOccurs="0" />
+              <xs:element name="AGO" msprop:Generator_ColumnVarNameInTable="columnAGO" msprop:Generator_ColumnPropNameInRow="AGO" msprop:Generator_ColumnPropNameInTable="AGOColumn" msprop:Generator_UserColumnName="AGO" type="xs:decimal" minOccurs="0" />
+              <xs:element name="SEP" msprop:Generator_ColumnVarNameInTable="columnSEP" msprop:Generator_ColumnPropNameInRow="SEP" msprop:Generator_ColumnPropNameInTable="SEPColumn" msprop:Generator_UserColumnName="SEP" type="xs:decimal" minOccurs="0" />
+              <xs:element name="OCT" msprop:Generator_ColumnVarNameInTable="columnOCT" msprop:Generator_ColumnPropNameInRow="OCT" msprop:Generator_ColumnPropNameInTable="OCTColumn" msprop:Generator_UserColumnName="OCT" type="xs:decimal" minOccurs="0" />
+              <xs:element name="NOV" msprop:Generator_ColumnVarNameInTable="columnNOV" msprop:Generator_ColumnPropNameInRow="NOV" msprop:Generator_ColumnPropNameInTable="NOVColumn" msprop:Generator_UserColumnName="NOV" type="xs:decimal" minOccurs="0" />
+              <xs:element name="DIC" msprop:Generator_ColumnVarNameInTable="columnDIC" msprop:Generator_ColumnPropNameInRow="DIC" msprop:Generator_ColumnPropNameInTable="DICColumn" msprop:Generator_UserColumnName="DIC" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TOT" msprop:Generator_ColumnVarNameInTable="columnTOT" msprop:Generator_ColumnPropNameInRow="TOT" msprop:Generator_ColumnPropNameInTable="TOTColumn" msprop:Generator_UserColumnName="TOT" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Decimals" msprop:Generator_ColumnVarNameInTable="columnDecimals" msprop:Generator_ColumnPropNameInRow="Decimals" msprop:Generator_ColumnPropNameInTable="DecimalsColumn" msprop:Generator_UserColumnName="Decimals" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="MWeek" msprop:Generator_TableClassName="MWeekDataTable" msprop:Generator_TableVarName="tableMWeek" msprop:Generator_TablePropName="MWeek" msprop:Generator_RowDeletingName="MWeekRowDeleting" msprop:Generator_RowChangingName="MWeekRowChanging" msprop:Generator_RowEvHandlerName="MWeekRowChangeEventHandler" msprop:Generator_RowDeletedName="MWeekRowDeleted" msprop:Generator_UserTableName="MWeek" msprop:Generator_RowChangedName="MWeekRowChanged" msprop:Generator_RowEvArgName="MWeekRowChangeEvent" msprop:Generator_RowClassName="MWeekRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ParentID" msprop:Generator_ColumnVarNameInTable="columnParentID" msprop:Generator_ColumnPropNameInRow="ParentID" msprop:Generator_ColumnPropNameInTable="ParentIDColumn" msprop:Generator_UserColumnName="ParentID" type="xs:int" minOccurs="0" />
+              <xs:element name="ParentName" msprop:Generator_ColumnVarNameInTable="columnParentName" msprop:Generator_ColumnPropNameInRow="ParentName" msprop:Generator_ColumnPropNameInTable="ParentNameColumn" msprop:Generator_UserColumnName="ParentName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntityID" msprop:Generator_ColumnVarNameInTable="columnEntityID" msprop:Generator_ColumnPropNameInRow="EntityID" msprop:Generator_ColumnPropNameInTable="EntityIDColumn" msprop:Generator_UserColumnName="EntityID" type="xs:int" minOccurs="0" />
+              <xs:element name="EntityName" msprop:Generator_ColumnVarNameInTable="columnEntityName" msprop:Generator_ColumnPropNameInRow="EntityName" msprop:Generator_ColumnPropNameInTable="EntityNameColumn" msprop:Generator_UserColumnName="EntityName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntityDet" msprop:Generator_ColumnVarNameInTable="columnEntityDet" msprop:Generator_ColumnPropNameInRow="EntityDet" msprop:Generator_ColumnPropNameInTable="EntityDetColumn" msprop:Generator_UserColumnName="EntityDet" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MesNo" msprop:Generator_ColumnVarNameInTable="columnMesNo" msprop:Generator_ColumnPropNameInRow="MesNo" msprop:Generator_ColumnPropNameInTable="MesNoColumn" msprop:Generator_UserColumnName="MesNo" type="xs:int" minOccurs="0" />
+              <xs:element name="MesName" msprop:Generator_ColumnVarNameInTable="columnMesName" msprop:Generator_ColumnPropNameInRow="MesName" msprop:Generator_ColumnPropNameInTable="MesNameColumn" msprop:Generator_UserColumnName="MesName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="S01" msprop:Generator_ColumnVarNameInTable="columnS01" msprop:Generator_ColumnPropNameInRow="S01" msprop:Generator_ColumnPropNameInTable="S01Column" msprop:Generator_UserColumnName="S01" type="xs:decimal" minOccurs="0" />
+              <xs:element name="S02" msprop:Generator_ColumnVarNameInTable="columnS02" msprop:Generator_ColumnPropNameInRow="S02" msprop:Generator_ColumnPropNameInTable="S02Column" msprop:Generator_UserColumnName="S02" type="xs:decimal" minOccurs="0" />
+              <xs:element name="S03" msprop:Generator_ColumnVarNameInTable="columnS03" msprop:Generator_ColumnPropNameInRow="S03" msprop:Generator_ColumnPropNameInTable="S03Column" msprop:Generator_UserColumnName="S03" type="xs:decimal" minOccurs="0" />
+              <xs:element name="S04" msprop:Generator_ColumnVarNameInTable="columnS04" msprop:Generator_ColumnPropNameInRow="S04" msprop:Generator_ColumnPropNameInTable="S04Column" msprop:Generator_UserColumnName="S04" type="xs:decimal" minOccurs="0" />
+              <xs:element name="S05" msprop:Generator_ColumnVarNameInTable="columnS05" msprop:Generator_ColumnPropNameInRow="S05" msprop:Generator_ColumnPropNameInTable="S05Column" msprop:Generator_UserColumnName="S05" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TOT" msprop:Generator_ColumnVarNameInTable="columnTOT" msprop:Generator_ColumnPropNameInRow="TOT" msprop:Generator_ColumnPropNameInTable="TOTColumn" msprop:Generator_UserColumnName="TOT" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Decimals" msprop:Generator_ColumnVarNameInTable="columnDecimals" msprop:Generator_ColumnPropNameInRow="Decimals" msprop:Generator_ColumnPropNameInTable="DecimalsColumn" msprop:Generator_UserColumnName="Decimals" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="DWeek" msprop:Generator_TableClassName="DWeekDataTable" msprop:Generator_TableVarName="tableDWeek" msprop:Generator_TablePropName="DWeek" msprop:Generator_RowDeletingName="DWeekRowDeleting" msprop:Generator_RowChangingName="DWeekRowChanging" msprop:Generator_RowEvHandlerName="DWeekRowChangeEventHandler" msprop:Generator_RowDeletedName="DWeekRowDeleted" msprop:Generator_UserTableName="DWeek" msprop:Generator_RowChangedName="DWeekRowChanged" msprop:Generator_RowEvArgName="DWeekRowChangeEvent" msprop:Generator_RowClassName="DWeekRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ParentID" msprop:Generator_ColumnVarNameInTable="columnParentID" msprop:Generator_ColumnPropNameInRow="ParentID" msprop:Generator_ColumnPropNameInTable="ParentIDColumn" msprop:Generator_UserColumnName="ParentID" type="xs:int" minOccurs="0" />
+              <xs:element name="ParentName" msprop:Generator_ColumnVarNameInTable="columnParentName" msprop:Generator_ColumnPropNameInRow="ParentName" msprop:Generator_ColumnPropNameInTable="ParentNameColumn" msprop:Generator_UserColumnName="ParentName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntityID" msprop:Generator_ColumnVarNameInTable="columnEntityID" msprop:Generator_ColumnPropNameInRow="EntityID" msprop:Generator_ColumnPropNameInTable="EntityIDColumn" msprop:Generator_UserColumnName="EntityID" type="xs:int" minOccurs="0" />
+              <xs:element name="EntityName" msprop:Generator_ColumnVarNameInTable="columnEntityName" msprop:Generator_ColumnPropNameInRow="EntityName" msprop:Generator_ColumnPropNameInTable="EntityNameColumn" msprop:Generator_UserColumnName="EntityName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntityDet" msprop:Generator_ColumnVarNameInTable="columnEntityDet" msprop:Generator_ColumnPropNameInRow="EntityDet" msprop:Generator_ColumnPropNameInTable="EntityDetColumn" msprop:Generator_UserColumnName="EntityDet" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MesNo" msprop:Generator_ColumnVarNameInTable="columnMesNo" msprop:Generator_ColumnPropNameInRow="MesNo" msprop:Generator_ColumnPropNameInTable="MesNoColumn" msprop:Generator_UserColumnName="MesNo" type="xs:int" minOccurs="0" />
+              <xs:element name="MesName" msprop:Generator_ColumnVarNameInTable="columnMesName" msprop:Generator_ColumnPropNameInRow="MesName" msprop:Generator_ColumnPropNameInTable="MesNameColumn" msprop:Generator_UserColumnName="MesName" type="xs:string" minOccurs="0" />
+              <xs:element name="SemMont" msprop:Generator_ColumnVarNameInTable="columnSemMont" msprop:Generator_ColumnPropNameInRow="SemMont" msprop:Generator_ColumnPropNameInTable="SemMontColumn" msprop:Generator_UserColumnName="SemMont" type="xs:int" minOccurs="0" />
+              <xs:element name="SemYear" msprop:Generator_ColumnVarNameInTable="columnSemYear" msprop:Generator_ColumnPropNameInRow="SemYear" msprop:Generator_ColumnPropNameInTable="SemYearColumn" msprop:Generator_UserColumnName="SemYear" type="xs:int" minOccurs="0" />
+              <xs:element name="LUN" msprop:Generator_ColumnVarNameInTable="columnLUN" msprop:Generator_ColumnPropNameInRow="LUN" msprop:Generator_ColumnPropNameInTable="LUNColumn" msprop:Generator_UserColumnName="LUN" type="xs:decimal" minOccurs="0" />
+              <xs:element name="MAR" msprop:Generator_ColumnVarNameInTable="columnMAR" msprop:Generator_ColumnPropNameInRow="MAR" msprop:Generator_ColumnPropNameInTable="MARColumn" msprop:Generator_UserColumnName="MAR" type="xs:decimal" minOccurs="0" />
+              <xs:element name="MIE" msprop:Generator_ColumnVarNameInTable="columnMIE" msprop:Generator_ColumnPropNameInRow="MIE" msprop:Generator_ColumnPropNameInTable="MIEColumn" msprop:Generator_UserColumnName="MIE" type="xs:decimal" minOccurs="0" />
+              <xs:element name="JUE" msprop:Generator_ColumnVarNameInTable="columnJUE" msprop:Generator_ColumnPropNameInRow="JUE" msprop:Generator_ColumnPropNameInTable="JUEColumn" msprop:Generator_UserColumnName="JUE" type="xs:decimal" minOccurs="0" />
+              <xs:element name="VIE" msprop:Generator_ColumnVarNameInTable="columnVIE" msprop:Generator_ColumnPropNameInRow="VIE" msprop:Generator_ColumnPropNameInTable="VIEColumn" msprop:Generator_UserColumnName="VIE" type="xs:decimal" minOccurs="0" />
+              <xs:element name="SAB" msprop:Generator_ColumnVarNameInTable="columnSAB" msprop:Generator_ColumnPropNameInRow="SAB" msprop:Generator_ColumnPropNameInTable="SABColumn" msprop:Generator_UserColumnName="SAB" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TOT" msprop:Generator_ColumnVarNameInTable="columnTOT" msprop:Generator_ColumnPropNameInRow="TOT" msprop:Generator_ColumnPropNameInTable="TOTColumn" msprop:Generator_UserColumnName="TOT" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Decimals" msprop:Generator_ColumnVarNameInTable="columnDecimals" msprop:Generator_ColumnPropNameInRow="Decimals" msprop:Generator_ColumnPropNameInTable="DecimalsColumn" msprop:Generator_UserColumnName="Decimals" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="MDays" msprop:Generator_TableClassName="MDaysDataTable" msprop:Generator_TableVarName="tableMDays" msprop:Generator_TablePropName="MDays" msprop:Generator_RowDeletingName="MDaysRowDeleting" msprop:Generator_RowChangingName="MDaysRowChanging" msprop:Generator_RowEvHandlerName="MDaysRowChangeEventHandler" msprop:Generator_RowDeletedName="MDaysRowDeleted" msprop:Generator_UserTableName="MDays" msprop:Generator_RowChangedName="MDaysRowChanged" msprop:Generator_RowEvArgName="MDaysRowChangeEvent" msprop:Generator_RowClassName="MDaysRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ParentID" msprop:Generator_ColumnVarNameInTable="columnParentID" msprop:Generator_ColumnPropNameInRow="ParentID" msprop:Generator_ColumnPropNameInTable="ParentIDColumn" msprop:Generator_UserColumnName="ParentID" type="xs:int" minOccurs="0" />
+              <xs:element name="ParentName" msprop:Generator_ColumnVarNameInTable="columnParentName" msprop:Generator_ColumnPropNameInRow="ParentName" msprop:Generator_ColumnPropNameInTable="ParentNameColumn" msprop:Generator_UserColumnName="ParentName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntityID" msprop:Generator_ColumnVarNameInTable="columnEntityID" msprop:Generator_ColumnPropNameInRow="EntityID" msprop:Generator_ColumnPropNameInTable="EntityIDColumn" msprop:Generator_UserColumnName="EntityID" type="xs:int" minOccurs="0" />
+              <xs:element name="EntityName" msprop:Generator_ColumnVarNameInTable="columnEntityName" msprop:Generator_ColumnPropNameInRow="EntityName" msprop:Generator_ColumnPropNameInTable="EntityNameColumn" msprop:Generator_UserColumnName="EntityName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntityDet" msprop:Generator_ColumnVarNameInTable="columnEntityDet" msprop:Generator_ColumnPropNameInRow="EntityDet" msprop:Generator_ColumnPropNameInTable="EntityDetColumn" msprop:Generator_UserColumnName="EntityDet" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MesNo" msprop:Generator_ColumnVarNameInTable="columnMesNo" msprop:Generator_ColumnPropNameInRow="MesNo" msprop:Generator_ColumnPropNameInTable="MesNoColumn" msprop:Generator_UserColumnName="MesNo" type="xs:int" minOccurs="0" />
+              <xs:element name="MesName" msprop:Generator_ColumnVarNameInTable="columnMesName" msprop:Generator_ColumnPropNameInRow="MesName" msprop:Generator_ColumnPropNameInTable="MesNameColumn" msprop:Generator_UserColumnName="MesName" type="xs:string" minOccurs="0" />
+              <xs:element name="D01" msprop:Generator_ColumnVarNameInTable="columnD01" msprop:Generator_ColumnPropNameInRow="D01" msprop:Generator_ColumnPropNameInTable="D01Column" msprop:Generator_UserColumnName="D01" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D02" msprop:Generator_ColumnVarNameInTable="columnD02" msprop:Generator_ColumnPropNameInRow="D02" msprop:Generator_ColumnPropNameInTable="D02Column" msprop:Generator_UserColumnName="D02" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D03" msprop:Generator_ColumnVarNameInTable="columnD03" msprop:Generator_ColumnPropNameInRow="D03" msprop:Generator_ColumnPropNameInTable="D03Column" msprop:Generator_UserColumnName="D03" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D04" msprop:Generator_ColumnVarNameInTable="columnD04" msprop:Generator_ColumnPropNameInRow="D04" msprop:Generator_ColumnPropNameInTable="D04Column" msprop:Generator_UserColumnName="D04" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D05" msprop:Generator_ColumnVarNameInTable="columnD05" msprop:Generator_ColumnPropNameInRow="D05" msprop:Generator_ColumnPropNameInTable="D05Column" msprop:Generator_UserColumnName="D05" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D06" msprop:Generator_ColumnVarNameInTable="columnD06" msprop:Generator_ColumnPropNameInRow="D06" msprop:Generator_ColumnPropNameInTable="D06Column" msprop:Generator_UserColumnName="D06" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D07" msprop:Generator_ColumnVarNameInTable="columnD07" msprop:Generator_ColumnPropNameInRow="D07" msprop:Generator_ColumnPropNameInTable="D07Column" msprop:Generator_UserColumnName="D07" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D08" msprop:Generator_ColumnVarNameInTable="columnD08" msprop:Generator_ColumnPropNameInRow="D08" msprop:Generator_ColumnPropNameInTable="D08Column" msprop:Generator_UserColumnName="D08" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D09" msprop:Generator_ColumnVarNameInTable="columnD09" msprop:Generator_ColumnPropNameInRow="D09" msprop:Generator_ColumnPropNameInTable="D09Column" msprop:Generator_UserColumnName="D09" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D10" msprop:Generator_ColumnVarNameInTable="columnD10" msprop:Generator_ColumnPropNameInRow="D10" msprop:Generator_ColumnPropNameInTable="D10Column" msprop:Generator_UserColumnName="D10" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D11" msprop:Generator_ColumnVarNameInTable="columnD11" msprop:Generator_ColumnPropNameInRow="D11" msprop:Generator_ColumnPropNameInTable="D11Column" msprop:Generator_UserColumnName="D11" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D12" msprop:Generator_ColumnVarNameInTable="columnD12" msprop:Generator_ColumnPropNameInRow="D12" msprop:Generator_ColumnPropNameInTable="D12Column" msprop:Generator_UserColumnName="D12" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D13" msprop:Generator_ColumnVarNameInTable="columnD13" msprop:Generator_ColumnPropNameInRow="D13" msprop:Generator_ColumnPropNameInTable="D13Column" msprop:Generator_UserColumnName="D13" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D14" msprop:Generator_ColumnVarNameInTable="columnD14" msprop:Generator_ColumnPropNameInRow="D14" msprop:Generator_ColumnPropNameInTable="D14Column" msprop:Generator_UserColumnName="D14" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D15" msprop:Generator_ColumnVarNameInTable="columnD15" msprop:Generator_ColumnPropNameInRow="D15" msprop:Generator_ColumnPropNameInTable="D15Column" msprop:Generator_UserColumnName="D15" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D16" msprop:Generator_ColumnVarNameInTable="columnD16" msprop:Generator_ColumnPropNameInRow="D16" msprop:Generator_ColumnPropNameInTable="D16Column" msprop:Generator_UserColumnName="D16" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D17" msprop:Generator_ColumnVarNameInTable="columnD17" msprop:Generator_ColumnPropNameInRow="D17" msprop:Generator_ColumnPropNameInTable="D17Column" msprop:Generator_UserColumnName="D17" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D18" msprop:Generator_ColumnVarNameInTable="columnD18" msprop:Generator_ColumnPropNameInRow="D18" msprop:Generator_ColumnPropNameInTable="D18Column" msprop:Generator_UserColumnName="D18" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D19" msprop:Generator_ColumnVarNameInTable="columnD19" msprop:Generator_ColumnPropNameInRow="D19" msprop:Generator_ColumnPropNameInTable="D19Column" msprop:Generator_UserColumnName="D19" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D20" msprop:Generator_ColumnVarNameInTable="columnD20" msprop:Generator_ColumnPropNameInRow="D20" msprop:Generator_ColumnPropNameInTable="D20Column" msprop:Generator_UserColumnName="D20" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D21" msprop:Generator_ColumnVarNameInTable="columnD21" msprop:Generator_ColumnPropNameInRow="D21" msprop:Generator_ColumnPropNameInTable="D21Column" msprop:Generator_UserColumnName="D21" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D22" msprop:Generator_ColumnVarNameInTable="columnD22" msprop:Generator_ColumnPropNameInRow="D22" msprop:Generator_ColumnPropNameInTable="D22Column" msprop:Generator_UserColumnName="D22" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D23" msprop:Generator_ColumnVarNameInTable="columnD23" msprop:Generator_ColumnPropNameInRow="D23" msprop:Generator_ColumnPropNameInTable="D23Column" msprop:Generator_UserColumnName="D23" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D24" msprop:Generator_ColumnVarNameInTable="columnD24" msprop:Generator_ColumnPropNameInRow="D24" msprop:Generator_ColumnPropNameInTable="D24Column" msprop:Generator_UserColumnName="D24" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D25" msprop:Generator_ColumnVarNameInTable="columnD25" msprop:Generator_ColumnPropNameInRow="D25" msprop:Generator_ColumnPropNameInTable="D25Column" msprop:Generator_UserColumnName="D25" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D26" msprop:Generator_ColumnVarNameInTable="columnD26" msprop:Generator_ColumnPropNameInRow="D26" msprop:Generator_ColumnPropNameInTable="D26Column" msprop:Generator_UserColumnName="D26" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D27" msprop:Generator_ColumnVarNameInTable="columnD27" msprop:Generator_ColumnPropNameInRow="D27" msprop:Generator_ColumnPropNameInTable="D27Column" msprop:Generator_UserColumnName="D27" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D28" msprop:Generator_ColumnVarNameInTable="columnD28" msprop:Generator_ColumnPropNameInRow="D28" msprop:Generator_ColumnPropNameInTable="D28Column" msprop:Generator_UserColumnName="D28" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D29" msprop:Generator_ColumnVarNameInTable="columnD29" msprop:Generator_ColumnPropNameInRow="D29" msprop:Generator_ColumnPropNameInTable="D29Column" msprop:Generator_UserColumnName="D29" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D30" msprop:Generator_ColumnVarNameInTable="columnD30" msprop:Generator_ColumnPropNameInRow="D30" msprop:Generator_ColumnPropNameInTable="D30Column" msprop:Generator_UserColumnName="D30" type="xs:decimal" minOccurs="0" />
+              <xs:element name="D31" msprop:Generator_ColumnVarNameInTable="columnD31" msprop:Generator_ColumnPropNameInRow="D31" msprop:Generator_ColumnPropNameInTable="D31Column" msprop:Generator_UserColumnName="D31" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TOT" msprop:Generator_ColumnVarNameInTable="columnTOT" msprop:Generator_ColumnPropNameInRow="TOT" msprop:Generator_ColumnPropNameInTable="TOTColumn" msprop:Generator_UserColumnName="TOT" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Decimals" msprop:Generator_ColumnVarNameInTable="columnDecimals" msprop:Generator_ColumnPropNameInRow="Decimals" msprop:Generator_ColumnPropNameInTable="DecimalsColumn" msprop:Generator_UserColumnName="Decimals" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="DHour" msprop:Generator_TableClassName="DHourDataTable" msprop:Generator_TableVarName="tableDHour" msprop:Generator_TablePropName="DHour" msprop:Generator_RowDeletingName="DHourRowDeleting" msprop:Generator_RowChangingName="DHourRowChanging" msprop:Generator_RowEvHandlerName="DHourRowChangeEventHandler" msprop:Generator_RowDeletedName="DHourRowDeleted" msprop:Generator_UserTableName="DHour" msprop:Generator_RowChangedName="DHourRowChanged" msprop:Generator_RowEvArgName="DHourRowChangeEvent" msprop:Generator_RowClassName="DHourRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ParentID" msprop:Generator_ColumnVarNameInTable="columnParentID" msprop:Generator_ColumnPropNameInRow="ParentID" msprop:Generator_ColumnPropNameInTable="ParentIDColumn" msprop:Generator_UserColumnName="ParentID" type="xs:string" minOccurs="0" />
+              <xs:element name="ParentName" msprop:Generator_ColumnVarNameInTable="columnParentName" msprop:Generator_ColumnPropNameInRow="ParentName" msprop:Generator_ColumnPropNameInTable="ParentNameColumn" msprop:Generator_UserColumnName="ParentName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntityID" msprop:Generator_ColumnVarNameInTable="columnEntityID" msprop:Generator_ColumnPropNameInRow="EntityID" msprop:Generator_ColumnPropNameInTable="EntityIDColumn" msprop:Generator_UserColumnName="EntityID" type="xs:int" minOccurs="0" />
+              <xs:element name="EntityName" msprop:Generator_ColumnVarNameInTable="columnEntityName" msprop:Generator_ColumnPropNameInRow="EntityName" msprop:Generator_ColumnPropNameInTable="EntityNameColumn" msprop:Generator_UserColumnName="EntityName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntityDet" msprop:Generator_ColumnVarNameInTable="columnEntityDet" msprop:Generator_ColumnPropNameInRow="EntityDet" msprop:Generator_ColumnPropNameInTable="EntityDetColumn" msprop:Generator_UserColumnName="EntityDet" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MesNo" msprop:Generator_ColumnVarNameInTable="columnMesNo" msprop:Generator_ColumnPropNameInRow="MesNo" msprop:Generator_ColumnPropNameInTable="MesNoColumn" msprop:Generator_UserColumnName="MesNo" type="xs:int" minOccurs="0" />
+              <xs:element name="MesName" msprop:Generator_ColumnVarNameInTable="columnMesName" msprop:Generator_ColumnPropNameInRow="MesName" msprop:Generator_ColumnPropNameInTable="MesNameColumn" msprop:Generator_UserColumnName="MesName" type="xs:string" minOccurs="0" />
+              <xs:element name="SemYear" msprop:Generator_ColumnVarNameInTable="columnSemYear" msprop:Generator_ColumnPropNameInRow="SemYear" msprop:Generator_ColumnPropNameInTable="SemYearColumn" msprop:Generator_UserColumnName="SemYear" type="xs:int" minOccurs="0" />
+              <xs:element name="SemMont" msprop:Generator_ColumnVarNameInTable="columnSemMont" msprop:Generator_ColumnPropNameInRow="SemMont" msprop:Generator_ColumnPropNameInTable="SemMontColumn" msprop:Generator_UserColumnName="SemMont" type="xs:int" minOccurs="0" />
+              <xs:element name="DayNo" msprop:Generator_ColumnVarNameInTable="columnDayNo" msprop:Generator_ColumnPropNameInRow="DayNo" msprop:Generator_ColumnPropNameInTable="DayNoColumn" msprop:Generator_UserColumnName="DayNo" type="xs:int" minOccurs="0" />
+              <xs:element name="DayName" msprop:Generator_ColumnVarNameInTable="columnDayName" msprop:Generator_ColumnPropNameInRow="DayName" msprop:Generator_ColumnPropNameInTable="DayNameColumn" msprop:Generator_UserColumnName="DayName" type="xs:string" minOccurs="0" />
+              <xs:element name="H08" msprop:Generator_ColumnVarNameInTable="columnH08" msprop:Generator_ColumnPropNameInRow="H08" msprop:Generator_ColumnPropNameInTable="H08Column" msprop:Generator_UserColumnName="H08" type="xs:decimal" minOccurs="0" />
+              <xs:element name="H09" msprop:Generator_ColumnVarNameInTable="columnH09" msprop:Generator_ColumnPropNameInRow="H09" msprop:Generator_ColumnPropNameInTable="H09Column" msprop:Generator_UserColumnName="H09" type="xs:decimal" minOccurs="0" />
+              <xs:element name="H10" msprop:Generator_ColumnVarNameInTable="columnH10" msprop:Generator_ColumnPropNameInRow="H10" msprop:Generator_ColumnPropNameInTable="H10Column" msprop:Generator_UserColumnName="H10" type="xs:decimal" minOccurs="0" />
+              <xs:element name="H11" msprop:Generator_ColumnVarNameInTable="columnH11" msprop:Generator_ColumnPropNameInRow="H11" msprop:Generator_ColumnPropNameInTable="H11Column" msprop:Generator_UserColumnName="H11" type="xs:decimal" minOccurs="0" />
+              <xs:element name="H12" msprop:Generator_ColumnVarNameInTable="columnH12" msprop:Generator_ColumnPropNameInRow="H12" msprop:Generator_ColumnPropNameInTable="H12Column" msprop:Generator_UserColumnName="H12" type="xs:decimal" minOccurs="0" />
+              <xs:element name="H13" msprop:Generator_ColumnVarNameInTable="columnH13" msprop:Generator_ColumnPropNameInRow="H13" msprop:Generator_ColumnPropNameInTable="H13Column" msprop:Generator_UserColumnName="H13" type="xs:decimal" minOccurs="0" />
+              <xs:element name="H14" msprop:Generator_ColumnVarNameInTable="columnH14" msprop:Generator_ColumnPropNameInRow="H14" msprop:Generator_ColumnPropNameInTable="H14Column" msprop:Generator_UserColumnName="H14" type="xs:decimal" minOccurs="0" />
+              <xs:element name="H15" msprop:Generator_ColumnVarNameInTable="columnH15" msprop:Generator_ColumnPropNameInRow="H15" msprop:Generator_ColumnPropNameInTable="H15Column" msprop:Generator_UserColumnName="H15" type="xs:decimal" minOccurs="0" />
+              <xs:element name="H16" msprop:Generator_ColumnVarNameInTable="columnH16" msprop:Generator_ColumnPropNameInRow="H16" msprop:Generator_ColumnPropNameInTable="H16Column" msprop:Generator_UserColumnName="H16" type="xs:decimal" minOccurs="0" />
+              <xs:element name="H17" msprop:Generator_ColumnVarNameInTable="columnH17" msprop:Generator_ColumnPropNameInRow="H17" msprop:Generator_ColumnPropNameInTable="H17Column" msprop:Generator_UserColumnName="H17" type="xs:decimal" minOccurs="0" />
+              <xs:element name="H18" msprop:Generator_ColumnVarNameInTable="columnH18" msprop:Generator_ColumnPropNameInRow="H18" msprop:Generator_ColumnPropNameInTable="H18Column" msprop:Generator_UserColumnName="H18" type="xs:decimal" minOccurs="0" />
+              <xs:element name="H19" msprop:Generator_ColumnVarNameInTable="columnH19" msprop:Generator_ColumnPropNameInRow="H19" msprop:Generator_ColumnPropNameInTable="H19Column" msprop:Generator_UserColumnName="H19" type="xs:decimal" minOccurs="0" />
+              <xs:element name="HXX" msprop:Generator_ColumnVarNameInTable="columnHXX" msprop:Generator_ColumnPropNameInRow="HXX" msprop:Generator_ColumnPropNameInTable="HXXColumn" msprop:Generator_UserColumnName="HXX" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TOT" msprop:Generator_ColumnVarNameInTable="columnTOT" msprop:Generator_ColumnPropNameInRow="TOT" msprop:Generator_ColumnPropNameInTable="TOTColumn" msprop:Generator_UserColumnName="TOT" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Decimals" msprop:Generator_ColumnVarNameInTable="columnDecimals" msprop:Generator_ColumnPropNameInRow="Decimals" msprop:Generator_ColumnPropNameInTable="DecimalsColumn" msprop:Generator_UserColumnName="Decimals" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Summary" msprop:Generator_TableClassName="SummaryDataTable" msprop:Generator_TableVarName="tableSummary" msprop:Generator_RowChangedName="SummaryRowChanged" msprop:Generator_TablePropName="Summary" msprop:Generator_RowDeletingName="SummaryRowDeleting" msprop:Generator_RowChangingName="SummaryRowChanging" msprop:Generator_RowEvHandlerName="SummaryRowChangeEventHandler" msprop:Generator_RowDeletedName="SummaryRowDeleted" msprop:Generator_RowClassName="SummaryRow" msprop:Generator_UserTableName="Summary" msprop:Generator_RowEvArgName="SummaryRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ParentID" msprop:Generator_ColumnVarNameInTable="columnParentID" msprop:Generator_ColumnPropNameInRow="ParentID" msprop:Generator_ColumnPropNameInTable="ParentIDColumn" msprop:Generator_UserColumnName="ParentID" type="xs:string" minOccurs="0" />
+              <xs:element name="ParentName" msprop:Generator_ColumnVarNameInTable="columnParentName" msprop:Generator_ColumnPropNameInRow="ParentName" msprop:Generator_ColumnPropNameInTable="ParentNameColumn" msprop:Generator_UserColumnName="ParentName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntityID" msprop:Generator_ColumnVarNameInTable="columnEntityID" msprop:Generator_ColumnPropNameInRow="EntityID" msprop:Generator_ColumnPropNameInTable="EntityIDColumn" msprop:Generator_UserColumnName="EntityID" type="xs:string" minOccurs="0" />
+              <xs:element name="EntityName" msprop:Generator_ColumnVarNameInTable="columnEntityName" msprop:Generator_ColumnPropNameInRow="EntityName" msprop:Generator_ColumnPropNameInTable="EntityNameColumn" msprop:Generator_UserColumnName="EntityName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntityDet" msprop:Generator_ColumnVarNameInTable="columnEntityDet" msprop:Generator_ColumnPropNameInRow="EntityDet" msprop:Generator_ColumnPropNameInTable="EntityDetColumn" msprop:Generator_UserColumnName="EntityDet" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Total" msdata:Caption="ENE" msprop:Generator_ColumnVarNameInTable="columnTotal" msprop:Generator_ColumnPropNameInRow="Total" msprop:Generator_ColumnPropNameInTable="TotalColumn" msprop:Generator_UserColumnName="Total" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Decimals" msprop:Generator_ColumnVarNameInTable="columnDecimals" msprop:Generator_ColumnPropNameInRow="Decimals" msprop:Generator_ColumnPropNameInTable="DecimalsColumn" msprop:Generator_UserColumnName="Decimals" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

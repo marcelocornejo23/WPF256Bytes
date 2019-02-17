@@ -1,0 +1,78 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BrlERP
+{
+    public class brRegsParIngBrutos
+    {
+        #region GetData
+        public int GetData(List<EdlERP.dgParIngBrutos> oCollection, string UserLog)
+        {
+            try
+            {
+                List<EdlERP.dgParIngBrutos> oEntities = new List<EdlERP.dgParIngBrutos>();
+                DalERP.daParIngBrutos oDal = new DalERP.daParIngBrutos();
+                DataTable dt = oDal.GetData("", UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgParIngBrutos oEntity = new EdlERP.dgParIngBrutos();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.AccVtaID = dr["AccVtaID"].ToString().Trim();
+                    oEntity.AccVtaName = dr["AccVtaName"].ToString().Trim();
+                    oEntity.AgentPer = Bdl256.fnHelper.ConvertToBool(dr["AgentPer"]);
+                    oEntity.AgentRet = Bdl256.fnHelper.ConvertToBool(dr["AgentRet"]);
+                    oEntity.ExentPer = Bdl256.fnHelper.ConvertToBool(dr["ExentPer"]);
+                    oEntity.ExentRet = Bdl256.fnHelper.ConvertToBool(dr["ExentRet"]);
+                    oEntity.TaxPerID = Bdl256.fnHelper.ConvertToInt32(dr["TaxPerID"]);
+                    oEntity.TaxPerName = dr["TaxPerName"].ToString().Trim();
+                    oEntity.TaxRetID = Bdl256.fnHelper.ConvertToInt32(dr["TaxRetID"]);
+                    oEntity.TaxRetName = dr["TaxRetName"].ToString().Trim();
+                    oEntity.Tasa1Per = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa1Per"]);
+                    oEntity.IMin1Per = Bdl256.fnHelper.ConvertToDecimal(dr["IMin1Per"]);
+                    oEntity.Tasa2Per = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa2Per"]);
+                    oEntity.IMin2Per = Bdl256.fnHelper.ConvertToDecimal(dr["IMin2Per"]);
+                    oEntity.Tasa1Ret = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa1Ret"]);
+                    oEntity.IMin1Ret = Bdl256.fnHelper.ConvertToDecimal(dr["IMin1Ret"]);
+                    oEntity.Tasa2Ret = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa2Ret"]);
+                    oEntity.IMin2Ret = Bdl256.fnHelper.ConvertToDecimal(dr["IMin2Ret"]);
+                    oEntity.Adelanto = Bdl256.fnHelper.ConvertToBool(dr["Adelanto"]);
+                    oEntity.TasaAdel = Bdl256.fnHelper.ConvertToDecimal(dr["TasaAdel"]);
+                    oEntity.CoefAdel = Bdl256.fnHelper.ConvertToDecimal(dr["CoefAdel"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.ProvinceName));
+                oEntities = null;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection.Count;
+        }
+        #endregion
+
+        #region UpdData
+        public int UpdData(List<EdlERP.dgParIngBrutos> oCollection, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                DalERP.daParIngBrutos oDal = new DalERP.daParIngBrutos();
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfDgParIngBrutos/dgParIngBrutos";
+                Flag = oDal.UpdData(XmlPath, XmlCollection, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Flag;
+        }
+        #endregion
+    }
+}

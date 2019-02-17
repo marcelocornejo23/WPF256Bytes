@@ -1,0 +1,168 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace AppERP
+{
+    public partial class cnCrudCustomers : Wpf256.cnCRUD
+    {
+        private bool Tab1Refresh = false;
+        private bool Tab2Refresh = false;
+        public cnCrudCustomers()
+        {
+            _UpdateTabDetail = true;
+            EdlERP.cmCrudCustomer def = new EdlERP.cmCrudCustomer();
+            Wpf256.InpcHelper.ResetProperties(def);
+            def.Active = true;
+            _oNewContext = def;
+            _oEntContext = new EdlERP.cmCrudCustomer();
+            _oBrl = new BrlERP.brCrudCustomers();
+            InitializeComponent();
+            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+            dtgFacTypes.ItemsSource = obj.FacTypes;
+            dtgPercepcionesIB.ItemsSource = obj.PercepcionesIB;
+            dtgAdmDocs.ItemsSource = obj.AdmDocs;
+            dtgTaxes.ItemsSource = obj.Taxes;
+        }
+
+        #region ItemDetails
+        public override void ItemDetailClear()
+        {
+            Tab1Refresh = false;
+            Tab2Refresh = false;
+        }
+        public override void ItemDetailNew()
+        {
+            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+            BrlERP.brCrudCustomers oBrl = new BrlERP.brCrudCustomers();
+            try
+            {
+                oBrl.GetAdmDocs(obj.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetPercepcionesIB(obj.PercepcionesIB, 0, Wpf256.bcApplication._UserLog);
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        public override void ItemDetailShow()
+        {
+            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+            if (obj.CustomerID != 0)
+            {
+                BrlERP.brCrudCustomers oBrl = new BrlERP.brCrudCustomers();
+                try
+                {
+                    if (FormAction == Wpf256.Forms.Action.Update)
+                    {
+                        GetDetail(obj, oBrl, "Tab1");
+                        GetDetail(obj, oBrl, "Tab2");
+                    }
+                    else
+                    {
+                        GetDetail(obj, oBrl, TabName);
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
+        }
+
+        private void GetDetail(EdlERP.cmCrudCustomer obj, BrlERP.brCrudCustomers oBrl, string TabName)
+        {
+            switch (TabName)
+            {
+                case "Tab1":
+                    if (!Tab1Refresh || (obj.AdmDocs.Count == 0 & obj.CustTypeID != 0))
+                        oBrl.GetAdmDocs(obj.AdmDocs, obj.CustomerID, obj.CustTypeID, Wpf256.bcApplication._UserLog);
+                    if (!Tab1Refresh)
+                    {
+                        Tab1Refresh = true;
+                        oBrl.GetFacTypes(obj.FacTypes, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                    }
+                    break;
+                case "Tab2":
+                    if (!Tab2Refresh)
+                    {
+                        Tab2Refresh = true;
+                        oBrl.GetPercepcionesIB(obj.PercepcionesIB, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetTaxes(obj.Taxes, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                    }
+                    break;
+            }
+        }
+        #endregion
+
+        #region ItemSave
+        public override bool ItemSave(int Index)
+        {
+            Boolean Flag = false;
+            if (ValidSave())
+            {
+                BrlERP.brCrudCustomers oBrl = new BrlERP.brCrudCustomers();
+                try
+                {
+                    if (Index > _oEntCollection.Count - 1)
+                    {
+                        _AddRetVal = oBrl.AddData(_oEntContext, Wpf256.bcApplication._UserLog);
+                        AfterAddItem();
+                        Type type = _oEntContext.GetType();
+                        Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)Activator.CreateInstance(type);
+                        Wpf256.InpcHelper.CopyObject(_oEntContext, obj);
+                        // actualiza la coleccion de items buscados para que mantenga los datos actualizados
+                        _oEntCollection.Add(obj);
+                    }
+                    else
+                    {
+                        int Result = oBrl.UpdData(_oEntContext, Wpf256.bcApplication._UserLog);
+                        // actualiza la coleccion de items buscados para que mantenga los datos actualizados
+                        Wpf256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                        AfterUpdItem();
+                    }
+                    Flag = true;
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DE GRABACION", exCmd);
+                }
+            }
+            return Flag;
+        }
+        #endregion
+
+        #region TabFocus
+        public override void TabFocus()
+        {
+            ItemDetailShow();
+        }
+        #endregion
+
+        #region  dtg_RowDelete
+        private void dtgFacTypes_DataGridRowDelete(object sender, RoutedEventArgs e)
+        {
+            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+            obj.FacTypes.RemoveAt(dtgFacTypes.SelectedIndex);
+        }
+        private void dtgTaxes_DataGridRowDelete(object sender, RoutedEventArgs e)
+        {
+            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+            obj.Taxes.RemoveAt(dtgTaxes.SelectedIndex);
+        }
+        #endregion
+    }
+}
+

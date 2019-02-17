@@ -1,0 +1,25 @@
+﻿IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'AppDocs' AND TABLE_SCHEMA = 'gen')
+    DROP TABLE  [gen].[AppDocs]
+GO
+
+CREATE TABLE [gen].[AppDocs](
+	[DocTyp] [gen].[DocTyp] NOT NULL,
+	[Name] [varchar](120) NOT NULL,
+	[DocType] [varchar](20) NOT NULL,
+	[PrintFormName] [varchar](20) NOT NULL DEFAULT('GENERAL'),
+	[UpdUser] [dbo].[UpdUser],
+	[UpdDate] [dbo].[UpdDate],
+	[CreUser] [dbo].[CreUser],
+	[CreDate] [dbo].[CreDate],
+	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
+ CONSTRAINT [PK_gen.AppDocs] PRIMARY KEY CLUSTERED 
+	([DocTyp] ASC)
+	WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90) ON [PRIMARY],
+CONSTRAINT [UQ_gen.AppDocs] UNIQUE NONCLUSTERED 
+	([rowguid] ASC)	
+	WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [gen].[AppDocs] ADD  CONSTRAINT [DF_AppDocs_rowguid]  DEFAULT (newid()) FOR [rowguid]
+GO

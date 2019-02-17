@@ -1,0 +1,163 @@
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspAddCrudProvinces]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspAddCrudProvinces]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspUpdCrudProvinces]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspUpdCrudProvinces]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspDelCrudProvinces]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspDelCrudProvinces]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspActCrudProvinces]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspActCrudProvinces]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspGetCrudProvinces]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspGetCrudProvinces]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspGetProvinces]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspGetProvinces]
+GO
+
+Create Procedure [gen].[uspGetProvinces]
+As
+Begin
+	Select ProvinceID,Name
+		From [gen].[Provinces]
+End	
+GO
+
+Create Procedure [gen].[uspAddCrudProvinces]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20),
+		@RetVal Varchar(100) output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Insert Into [gen].[Provinces]
+				(ProvinceID,Name,RegionID,CreUser)
+				Select ProvinceID,Name,RegionID,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (ProvinceID char(2),Name char(30),RegionID tinyint)
+			Set @RetVal=(Select Top 1 ProvinceID
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (ProvinceID varchar(30)))
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [gen].[uspUpdCrudProvinces]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [gen].[Provinces]
+				Set Name=x.Name,RegionID=x.RegionID,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [gen].[Provinces] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (ProvinceID int,Name char(30),RegionID tinyint) x
+				Where a.ProvinceID=x.ProvinceID	
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [gen].[uspDelCrudProvinces] 
+	(
+		@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Delete From [gen].[Provinces]
+			Where ProvinceID In (Select ProvinceID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (ProvinceID char(2)))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [gen].[uspGetCrudProvinces] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Set @Source='[gen].[vProvinces]'
+		Set @Columns='provinceid,name,regionid,regionname,
+			upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

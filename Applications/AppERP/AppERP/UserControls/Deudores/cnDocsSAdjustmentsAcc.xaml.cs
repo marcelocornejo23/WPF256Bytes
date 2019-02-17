@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace AppERP
+{
+    public partial class cnDocsSAdjustmentsAcc : Wpf256.cnDocs
+    {
+        public cnDocsSAdjustmentsAcc()
+        {
+            _IsCnDocs = true;
+            EdlERP.Deudores.cmAdjustmentsAcc def = new EdlERP.Deudores.cmAdjustmentsAcc();
+            Wpf256.InpcHelper.ResetProperties(def);
+            _oDefContext = def;
+            _oEntContext = new EdlERP.Deudores.cmAdjustmentsAcc();
+            _oBrl = new BrlERP.Deudores.brDocsAdjustmentsAcc();
+            InitializeComponent();
+        }
+
+        #region GetParameters
+        public override void GetParameters()
+        {
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                EdlERP.Deudores.cmAdjustmentsAcc def = new EdlERP.Deudores.cmAdjustmentsAcc();
+                Wpf256.InpcHelper.ResetProperties(def);
+                BrlERP.brParameters oBiz = new BrlERP.brParameters();
+                EdlERP.enParameters oEnt = (EdlERP.enParameters)oBiz.GetParameters("0AV");
+                def.DocLet = oEnt.DocNums[0].DocLet;
+                def.DocPto = oEnt.DocNums[0].DocPto;
+                def.DocNum = oEnt.DocNums[0].DocNum;
+                def.Doc = "FC";
+                def.DocDate = DateTime.Now;
+               _oNewContext = def;
+            }
+        }
+        #endregion
+    }
+}
+

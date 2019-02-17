@@ -1,0 +1,120 @@
+﻿<ui:ucDocDet x:Class="AppERP.cnDetSupplier"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"               
+             xmlns:local="clr-namespace:AppERP"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid Background="{DynamicResource DocEntBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="5px"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="SupplierID" 
+            cntTabOrder="1" cntMargin="50,0,0,0"
+            valWidth="45" txtMaxLength="5"
+            txtStringFormatEnabled="#####" txtStringFormatDisabled="00000;;#####"     
+            Style="{DynamicResource wpfIHAutoIncrementalStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
+            Key="Nombre / Razón Social:" cntTabOrder="3" cntMargin="105,0,0,0"
+            cntIsGridQuery="true" txtMaxLength="40"    
+            valWidth="255" txtCharacterCasing="Upper" 
+            cntIsRequired="true"     
+            valBinding="True"      
+            Style="{DynamicResource LbhTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="AddressStreet" 
+            cntTabOrder="1"
+            valBinding="true" 
+            Style="{DynamicResource genAddressStreetStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="AddressNumber" 
+            Key="Nº:" lblWidth="20"                         
+            cntMargin="280,0,10,0"
+            cntTabOrder="2"
+            valBinding="true" 
+            Style="{DynamicResource genAddressNumberStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="AddressFloor" 
+            Key="P:" lblWidth="15" valWidth="25"
+            cntMargin="360,0,10,0"
+            cntTabOrder="3"
+            valBinding="true" 
+            Style="{DynamicResource genAddressFloorStyle}"/>
+        <local:ccCboCities Grid.Row="4" x:Name="CityID" 
+            cntTabOrder="9"
+            valBinding="true" 
+            cntIsRequired="true"
+            cntIsGridQuery="true"       
+            Style="{DynamicResource genCities1Style}"/>
+        <cc:ccLblTextBox Grid.Row="5" x:Name="Phone" 
+            cntTabOrder="4"
+            valBinding="true" 
+            valWidth="300"
+            Style="{DynamicResource genPhoneStyle}"/>
+        <local:ccCboSupplierTypes Grid.Row="6" x:Name="SuppTypeID" 
+            Key="Tipo:" cntTabOrder="5"
+            valBinding="true" 
+            valWidth="175"
+            cntIsRequired="true"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <local:ccCboAccounts Grid.Row="7" x:Name="AccDeuID" 
+            Key="Cuenta Deudora:" 
+            cntTabOrder="6"
+            valBinding="true" 
+            valWidth="200"
+            cntIsRequired="true"
+            Style="{DynamicResource accAccountStyle}"/>
+        <local:ccCboAccounts Grid.Row="8" x:Name="AccAcrID" 
+            Key="Cuenta Acreedora:" 
+            cntTabOrder="7"
+            valBinding="true" 
+            valWidth="200"
+            cntIsRequired="true"
+            Style="{DynamicResource accAccountStyle}"/>
+        <cc:ccLblTextBox Grid.Row="9" x:Name="Cuit" 
+            cntTabOrder="9"
+            cntIsRequired="true"  
+            valBinding="True"     
+            Style="{DynamicResource accCuitStyle}"/>
+        <local:ccCboIva Grid.Row="9" x:Name="IvaID" 
+            cntMargin="195,0,10,0"
+            cntTabOrder="10"
+            valBinding="true" 
+            valWidth="175"
+            cntIsRequired="true"
+            Style="{DynamicResource accIvaStyle}"/>
+        <cc:ccLblTextBox Grid.Row="10" x:Name="IngBInsc" 
+            cntTabOrder="11"
+            valBinding="True"     
+            Style="{DynamicResource accIngBInscStyle}"/>
+        <local:ccCboIngBrutosTypes Grid.Row="10" x:Name="IngBTypeID" 
+            cntMargin="195,0,10,0"
+            cntTabOrder="12"
+            valBinding="true" 
+            valWidth="175"
+            Style="{DynamicResource accIngBTypeStyle}"/>
+        <cc:ccLblTextBox Grid.Row="11" x:Name="GciaInsc" 
+            cntTabOrder="13"
+            valBinding="True"     
+            Style="{DynamicResource accGciaInscStyle}"/>
+        <local:ccCboInscGciasTypes Grid.Row="11" x:Name="GciaTypeID" 
+            cntMargin="195,0,10,0"
+            cntTabOrder="14"
+            valBinding="true" 
+            valWidth="175"
+            Style="{DynamicResource accGciaTypeStyle}"/>
+    </Grid>
+</ui:ucDocDet>
+

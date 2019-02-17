@@ -1,0 +1,60 @@
+﻿<ui:cnCRUD x:Class="AppERP.cnCrudIvaTasas"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:local="clr-namespace:AppERP"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="IvaTasaID" cntEvalEnable="False"
+             cntQueryOrder="IvaTasaID"
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm"
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="IvaTasaID" 
+                    cntTabOrder="1"
+                    valWidth="25" txtMaxLength="2"
+                    txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
+                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="0" x:Name="ActiveSal" 
+                    cntTabOrder="2" Key="Ventas:"
+                    cntMargin="160,0,10,0"
+                    valBinding="True" lblWidth="45"     
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="0" x:Name="ActivePur" 
+                    cntTabOrder="2" Key="Compras:"
+                    cntMargin="235,0,10,0"
+                    valBinding="True" lblWidth="50"     
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
+                    Key="Descripcion:" cntTabOrder="2"
+                    cntIsGridQuery="true"     
+                    valWidth="200" txtCharacterCasing="Upper" 
+                    cntIsRequired="true"     
+                    valBinding="True"      
+                    Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="Tasa" 
+                    Key="Tasa:" cntTabOrder="2"
+                    cntIsGridQuery="true"     
+                    valWidth="50" 
+                    valBinding="True"    
+                    Style="{DynamicResource wpfAmount2DecStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="2" x:Name="IvaBookGral" 
+                    Key="Libro de Iva Tasa General:" valBinding="True"  
+                    lblWidth="150" cntMargin="135,0,10,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>        
+        <local:ccCboIvaTasaTypes Grid.Row="3" x:Name="IvaTypeID" 
+                    Key="Tipo:" cntTabOrder="3" 
+                    valBinding="true" 
+                    valWidth="200"
+                    cntIsRequired="true"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+    </Grid>
+</ui:cnCRUD>

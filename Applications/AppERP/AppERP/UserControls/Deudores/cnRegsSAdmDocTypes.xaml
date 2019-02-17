@@ -1,0 +1,63 @@
+﻿<ui:cnRegs x:Class="AppERP.cnRegsSAdmDocTypes"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:my="clr-namespace:AppERP"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1" Margin="20,0,10,0"
+            Width="500" Height="200" 
+            MouseDoubleClick="dtgParent_MouseDoubleClick"
+            Style="{DynamicResource DataGridEditErrorStyle}">
+            <DataGrid.Columns>
+                <cc:dgTemplateColumn Header="DOCUMENTO" Width="275">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding AdmDocName}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <my:dgCboAdmDocs Style="{DynamicResource ComboBoxGridStyle}"  
+                                cboParentName="AdmDocName"
+                                cboIsEnabledDoubleClickClearText="False" IsReadOnly="True"
+                                SelectedValue="{Binding Path=AdmDocID, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="TIPO DE CLIENTE" Width="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding CustTypeName}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <my:dgCboCustomerTypes Style="{DynamicResource ComboBoxGridStyle}"  
+                                cboParentName="CustTypeName"
+                                cboIsEnabledDoubleClickClearText="False" IsReadOnly="True"
+                                SelectedValue="{Binding Path=CustTypeID, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridCheckBoxColumn Binding="{Binding IsRequired}" 
+                    Header="REQ" Width="30" IsReadOnly="False"/>
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+    </Grid>
+</ui:cnRegs>
+ 

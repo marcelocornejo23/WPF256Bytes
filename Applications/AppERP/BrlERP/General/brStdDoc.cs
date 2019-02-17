@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+
+namespace BrlERP
+{
+    public class brStdDoc
+    {
+        #region GetList
+        public List<EdlERP.enStdDoc> GetList(string DocTyp)
+        {
+            List<EdlERP.enStdDoc> oEntities = new List<EdlERP.enStdDoc>();
+            oEntities.Add(new EdlERP.enStdDoc { StdID = "R", Name = "RETENIDO" });
+            oEntities.Add(new EdlERP.enStdDoc { StdID = "P", Name = "EN PROCESO" });
+            oEntities.Add(new EdlERP.enStdDoc { StdID = "C", Name = "CANCELADO" });
+            oEntities.Add(new EdlERP.enStdDoc { StdID = "A", Name = "ANULADO" });
+            switch (DocTyp)
+            {
+                case "RV":
+                    oEntities.Add(new EdlERP.enStdDoc { StdID = "F", Name = "FACTURADO"});
+                    break;
+                default:
+                    oEntities.Add(new EdlERP.enStdDoc { StdID = "F", Name = "REGISTRADO" });
+                    break;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+}

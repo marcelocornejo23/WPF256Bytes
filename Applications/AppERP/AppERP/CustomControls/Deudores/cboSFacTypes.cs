@@ -1,0 +1,166 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+
+namespace AppERP
+{
+    public class ccCboSFacTypes : Wpf256.CustomControls.ccLblComboBox
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlERP.Deudores.brFacTypes oBrl = new BrlERP.Deudores.brFacTypes();
+            try
+            {
+                List<EdlERP.Deudores.enFacType> oEntities = oBrl.GetList();
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    foreach (EdlERP.Deudores.enFacType oEntity in oEntities.OrderBy(x => x.Name))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.FacTypeID,
+                            Name = oEntity.Name.ToString(),
+                            Active = oEntity.Active,
+                        });
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+
+    public class dgCboSFacTypes : Wpf256.CustomControls.dgComboBox
+    {
+        #region GetList
+        public override void GetList()
+        {
+            BrlERP.Deudores.brFacTypes oBrl = new BrlERP.Deudores.brFacTypes();
+            try
+            {
+                List<EdlERP.Deudores.enFacType> oEntities = oBrl.GetList();
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                foreach (EdlERP.Deudores.enFacType oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.FacTypeID,
+                        Name = oEntity.Name.ToString(),
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+
+    public class ccCboSFacTypeCust : Wpf256.CustomControls.ccLblComboBox
+    {
+        List<EdlERP.Deudores.enFacTypeCust> oEntities;
+        public EdlERP.Deudores.enFacTypeCust oEntity = new EdlERP.Deudores.enFacTypeCust();
+
+        #region ValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccCboSFacTypeCust));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+
+        public override void ValueChanged(object sender, RoutedEventArgs e)
+        {
+            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+            int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
+            if (EntityID == 0)
+                oEntity = new EdlERP.Deudores.enFacTypeCust();
+            else
+                oEntity = oEntities.Where(x => x.FacTypeID == EntityID).Single();
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+
+        #region UpdList
+        public void UpdList(int EntityID, bool UpdList, bool SelItem)
+        {
+            BrlERP.Deudores.brFacTypeCust oBrl = new BrlERP.Deudores.brFacTypeCust();
+            try
+            {
+                oEntities = oBrl.GetList(EntityID, Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val._oItems.Clear();
+                    foreach (EdlERP.Deudores.enFacTypeCust oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.Name))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.FacTypeID,
+                            Name = oEntity.Name.ToString(),
+                            Active = oEntity.Active,
+                            ValLog1 = oEntity.IsDefault
+                        });
+                    }
+                    val.SelectedValuePath = "IdInt";
+                    val.DisplayMemberPath = "Name";
+                    if (UpdList)
+                    {
+                        val.UpdList();
+                        if (SelItem)
+                        {
+                            if (val._oItems.Count == 1)
+                                val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
+                            else
+                            {
+                                if (val._oItems.Count > 1)
+                                {
+                                    if (val._oItems[0].ValLog1)
+                                        val.SelectedIndex = val.FirstItem;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            UpdList(0, false, false);
+        }
+        #endregion
+    }
+}

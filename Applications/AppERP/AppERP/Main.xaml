@@ -1,0 +1,15 @@
+﻿<ui:bcMainWindow x:Class="AppERP.Main"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"    
+    Height="350" Width="525" 
+    Icon="/256Bytes.ico"
+    VerticalAlignment="Center" HorizontalAlignment="Center" 
+    Style="{DynamicResource SkinWindowStyle}">
+    <Grid>
+        <ui:ucMenuTop x:Name="ucMainMenu" 
+            HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+    </Grid>
+</ui:bcMainWindow>
+<!--<ui:ucMenuTop x:Name="ucMainMenu" Background="{DynamicResource WindowBackgroundBrush}" 
+            HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />-->    

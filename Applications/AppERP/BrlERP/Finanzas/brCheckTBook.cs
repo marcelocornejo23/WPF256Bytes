@@ -1,0 +1,57 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+
+namespace BrlERP
+{
+    public class brCrudCheckTBook : Brl256.brINPC
+    {
+        public brCrudCheckTBook()
+        {
+            _oDal = new DalERP.daCheckTBook();
+        }
+
+        #region GetData
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        {
+            try
+            {
+                DataTable dt = _oDal.GetData(Condition, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.cmCheckTBook oEntity = new EdlERP.cmCheckTBook();
+                    oEntity.TBankID = Convert.ToInt32(dr["TBankID"].ToString());
+                    oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
+                    oEntity.Amount = Convert.ToDecimal(dr["Amount"].ToString());
+                    oEntity.CheckDate = (DateTime)dr["CheckDate"];
+                    oEntity.DepoDate = (DateTime)dr["DepoDate"];
+                    oEntity.BankDate = (DateTime)dr["BankDate"];
+                    oEntity.DocIDI = Convert.ToInt32(dr["DocIDI"].ToString());
+                    oEntity.DocI = dr["DocI"].ToString().Trim();
+                    oEntity.DocIDO = Convert.ToInt32(dr["DocIDO"].ToString());
+                    oEntity.DocO = dr["DocO"].ToString().Trim();
+                    oEntity.Hsa = Convert.ToInt32(dr["Hsa"].ToString());
+                    oEntity.StdID = dr["StdID"].ToString().Trim();
+                    oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
+                    oEntity.CurrencyID = Convert.ToInt32(dr["CurrencyID"].ToString());
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities.Count;
+        }
+        #endregion
+    }
+}

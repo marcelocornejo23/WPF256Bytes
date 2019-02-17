@@ -1,0 +1,433 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EdlERP.Acreedores
+{
+    #region enInvoice
+    public class enInvoice: Edl256.enDocs
+    {
+        public int SupplierID { get; set; }
+        public string SupplierName { get; set; }
+        public string ProvinceID { get; set; }
+        public string CityName { get; set; }
+        public decimal Amount { get; set; }
+    }
+    #endregion
+
+    #region cmInvoice
+    public class cmInvoice : EdlERP.cmDocEntry
+    {
+        private bool? _amountdocismodified;
+        public bool? AmountDocIsModified
+        {
+            get { return _amountdocismodified; }
+            set { _amountdocismodified = value; RaisePropertyChanged("AmountDocIsModified"); }
+        }
+
+        private int _invtypeid;
+        private int _factypeid;
+        private string _doclet;
+        private string _doc;
+        private int _docpto;
+        private int _trans;
+        private DateTime _docdate;
+        private DateTime _expdate;
+        private DateTime _regdate;
+        private DateTime _findate;
+        private int _supplierid;
+        private string _suppliername;
+        private string _provinceid;
+        private string _cityname;
+        private int _supppayid;
+        private int _paytypeid;
+        private int _daysexp;
+        private int _daysfin;
+        private decimal _amount;
+        private decimal _amountgrav;
+        private decimal _amountngra;
+        private decimal _amountiva;
+        private int _ivatasas;
+        private decimal _amountpiva;
+        private decimal _amountpibr;
+        private decimal _amountpmun;
+        private decimal _amountiint;
+        private decimal _amountotri;
+        private decimal _amountifac;
+        private decimal _discount1;
+        private decimal _discount2;
+        private decimal _discfinc;
+        private string _cai;
+        private DateTime _caiexp;
+        private bool? _closed;
+        public int InvTypeID
+        {
+            get { return _invtypeid; }
+            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
+        }
+        public int FacTypeID
+        {
+            get { return _factypeid; }
+            set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
+        }
+        public string DocLet
+        {
+            get { return _doclet; }
+            set { _doclet = value; RaisePropertyChanged("DocLet"); }
+        }
+        public string Doc
+        {
+            get { return _doc; }
+            set
+            {
+                _doc = value;
+                RaisePropertyChanged("Doc");
+                UpdEntry();
+            }
+        }
+        public int DocPto
+        {
+            get { return _docpto; }
+            set {_docpto = value; RaisePropertyChanged("DocPto"); }
+        }
+        public int Trans
+        {
+            get { return _trans; }
+            set { _trans = value; RaisePropertyChanged("Trans"); }
+        }
+        public DateTime RegDate
+        {
+            get { return _regdate; }
+            set { _regdate = value; RaisePropertyChanged("RegDate"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set
+            {
+                _docdate = value;
+                if (_docdate != null)
+                {
+                    _expdate = _docdate.AddDays(_daysexp);
+                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
+                }
+                RaisePropertyChanged("DocDate");
+                RaisePropertyChanged("ExpDate");
+                RaisePropertyChanged("FinDate");
+            }
+        }
+        public DateTime ExpDate
+        {
+            get { return _expdate; }
+            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+        }
+        public DateTime FinDate
+        {
+            get { return _findate; }
+            set { _findate = value; RaisePropertyChanged("FinDate"); }
+        }
+        public int DaysExp
+        {
+            get { return _daysexp; }
+            set
+            {
+                _daysexp = value;
+                if (_docdate != null)
+                {
+                    _expdate = _docdate.AddDays(_daysexp);
+                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
+                }
+                RaisePropertyChanged("DaysExp");
+                RaisePropertyChanged("ExpDate");
+                RaisePropertyChanged("FinDate");
+            }
+        }
+        public int DaysFin
+        {
+            get { return _daysfin; }
+            set
+            {
+                _daysfin = value;
+                if (_docdate != null)
+                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
+                RaisePropertyChanged("DaysFin");
+                RaisePropertyChanged("FinDate");
+            }
+        }
+        public int SupplierID
+        {
+            get { return _supplierid; }
+            set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
+        }
+        public string SupplierName
+        {
+            get { return _suppliername; }
+            set { _suppliername = value; RaisePropertyChanged("SupplierName"); }
+        }
+        public string ProvinceID
+        {
+            get { return _provinceid; }
+            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+        }
+        public string CityName
+        {
+            get { return _cityname; }
+            set { _cityname = value; RaisePropertyChanged("CityName"); }
+        }
+        public int SuppPayID
+        {
+            get { return _supppayid; }
+            set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
+        }
+        public int PayTypeID
+        {
+            get { return _paytypeid; }
+            set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
+        }
+        public decimal Amount
+        {
+            get { return _amount; }
+            set
+            {
+                _amount = value;
+                RaisePropertyChanged("Amount");
+                RaisePropertyChanged("AmountExen");
+                RaisePropertyChanged("AmountFinc");
+                UpdEntry();
+            }
+        }
+        public decimal AmountGrav
+        {
+            get { return _amountgrav; }
+            set
+            {
+                _amountgrav = value;
+                RaisePropertyChanged("AmountGrav");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+
+        public decimal AmountNGra
+        {
+            get { return _amountngra; }
+            set
+            {
+                _amountngra = value;
+                RaisePropertyChanged("AmountNGra");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+        public decimal AmountIva
+        {
+            get { return _amountiva; }
+            set
+            {
+                _amountiva = value;
+                RaisePropertyChanged("AmountIva");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+        public int IvaTasas
+        {
+            get { return _ivatasas; }
+            set { _ivatasas = value; RaisePropertyChanged("IvaTasas"); }
+        }
+        public decimal AmountPIva
+        {
+            get { return _amountpiva; }
+            set
+            {
+                _amountpiva = value;
+                RaisePropertyChanged("AmountPIva");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+        public decimal AmountPIBr
+        {
+            get { return _amountpibr; }
+            set
+            {
+                _amountpibr = value;
+                RaisePropertyChanged("AmountPIBr");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+        public decimal AmountPMun
+        {
+            get { return _amountpmun; }
+            set
+            {
+                _amountpmun = value;
+                RaisePropertyChanged("AmountPMun");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+
+        public decimal AmountIInt
+        {
+            get { return _amountiint; }
+            set
+            {
+                _amountiint = value;
+                RaisePropertyChanged("AmountIInt");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+        public decimal AmountOTri
+        {
+            get { return _amountotri; }
+            set
+            {
+                _amountotri = value;
+                RaisePropertyChanged("AmountOTri");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+        public decimal AmountExen
+        {
+            get
+            {
+                decimal retval = _amount - (_amountgrav + _amountngra + _amountiva + _amountpiva + _amountpibr + _amountpmun + _amountiint + _amountotri);
+                return retval;
+            }
+        }
+        public decimal AmountIFac
+        {
+            get { return _amountifac; }
+            set
+            { _amountifac = value; RaisePropertyChanged("AmountIFac"); }
+        }
+
+        public decimal Discount1
+        {
+            get { return _discount1; }
+            set
+            { _discount1 = value; RaisePropertyChanged("Discount1"); }
+        }
+
+        public decimal Discount2
+        {
+            get { return _discount2; }
+            set
+            { _discount2 = value; RaisePropertyChanged("Discount2"); }
+        }
+        public decimal DiscFinc
+        {
+            get { return _discfinc; }
+            set
+            {
+                _discfinc = value;
+                RaisePropertyChanged("DiscFinc");
+                RaisePropertyChanged("AmountFinc");
+            }
+        }
+        public decimal AmountDiscf
+        {
+            get
+            {
+                return Math.Round(_amount * _discfinc / 100, 2);
+            }
+        }
+        public decimal AmountFinc
+        {
+            get
+            {
+                return _amount - Math.Round(_amount * _discfinc / 100, 2);
+            }
+        }
+        public string Cai
+        {
+            get { return _cai; }
+            set { _cai = value; RaisePropertyChanged("Cai"); }
+        }
+        public DateTime CaiExp
+        {
+            get { return _caiexp; }
+            set { _caiexp = value; RaisePropertyChanged("CaiExp"); }
+        }
+        public bool? Closed
+        {
+            get { return _closed; }
+            set { _closed = value; RaisePropertyChanged("Closed"); }
+        }
+    }
+    #endregion
+
+    #region rfInvoice
+    public class rfInvoice : Edl256.cmReps
+    {
+        public int SupplierID { get; set; }
+        public int InvTypeID { get; set; }
+        public int PayTypeID { get; set; }
+        public int SuppGroupID { get; set; }
+        public int SuppTypeID { get; set; }
+        public string ProvinceID { get; set; }
+        public string Doc { get; set; }
+    }
+    #endregion
+
+    #region rpInvoiceDet
+    public class rpInvoiceDet
+    {
+        public DateTime DocDate { get; set; }
+        public string DocLet { get; set; }
+        public string Doc { get; set; }
+        public int DocPto { get; set; }
+        public int DocNum { get; set; }
+        public string StdID { get; set; }
+        public int SupplierID { get; set; }
+        public string SupplierName { get; set; }
+        public string InvTypeName { get; set; }
+        public string SuppTypeName { get; set; }
+        public string CityName { get; set; }
+        public string ProvinceID { get; set; }
+        public string ProvinceName { get; set; }
+        public decimal Amount { get; set; }
+    }
+    #endregion
+
+    #region rpInvoiceSum
+    public class rpInvoiceSum
+    {
+        public int SupplierID { get; set; }
+        public string SupplierName { get; set; }
+        public int InvTypeID { get; set; }
+        public string InvTypeName { get; set; }
+        public int SuppTypeID { get; set; }
+        public string SuppTypeName { get; set; }
+        public string CityName { get; set; }
+        public string ProvinceID { get; set; }
+        public string ProvinceName { get; set; }
+        public decimal Amount { get; set; }
+    }
+    #endregion
+
+    #region rpInvoiceMen
+    public class rpInvoiceMen
+    {
+        public int SupplierID { get; set; }
+        public string SupplierName { get; set; }
+        public int InvTypeID { get; set; }
+        public string InvTypeName { get; set; }
+        public int SuppTypeID { get; set; }
+        public string SuppTypeName { get; set; }
+        public string CityName { get; set; }
+        public string ProvinceID { get; set; }
+        public string ProvinceName { get; set; }
+        public decimal ENE { get; set; }
+        public decimal FEB { get; set; }
+        public decimal MAR { get; set; }
+        public decimal ABR { get; set; }
+        public decimal MAY { get; set; }
+        public decimal JUN { get; set; }
+        public decimal JUL { get; set; }
+        public decimal AGO { get; set; }
+        public decimal SEP { get; set; }
+        public decimal OCT { get; set; }
+        public decimal NOV { get; set; }
+        public decimal DIC { get; set; }
+    }
+    #endregion
+}

@@ -1,0 +1,31 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace AppERP
+{
+    public partial class cnDocTaxesTBook : Wpf256.ucDocExp
+    {
+        public cnDocTaxesTBook()
+        {
+            InitializeComponent();
+        }
+
+        public override void Set(bool Expand, string Param1, string Param2)
+        {
+            base.Set(Expand, Param1, Param2);
+            dtgDetail.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
+        }
+    }
+}
