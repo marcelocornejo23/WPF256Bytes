@@ -1,0 +1,20 @@
+https://github.com/aspnet/Docs/tree/master/aspnetcore/security/authentication/identity/sample/src/ASPNETCore-IdentityDemoComplete/IdentityDemo
+
+https://docs.microsoft.com/es-es/aspnet/core/index?view=aspnetcore-2.2#how-to-download-a-sample
+
+https://docs.microsoft.com/es-es/aspnet/?view=aspnetcore-2.2#pivot=core
+
+Español
+
+https://www.patreon.com/posts/26-configurando-17960301
+
+Arquitectura
+
+https://dotnet.microsoft.com/learn/dotnet/architecture-guides
+
+file:///C:/Users/marcelo.cornejo/Downloads/Architecting%20Modern%20Web%20Applications%20with%20ASP.NET%20Core%20and%20Azure.pdf
+
+
+Convertir a SGV
+
+https://www.vectorizer.io/
