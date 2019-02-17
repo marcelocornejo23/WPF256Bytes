@@ -1,0 +1,86 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace Wpf256.CustomControls
+{
+    public class ccLblDatePicker : ccLblBase
+    {
+        #region Properties
+        public static DependencyProperty dtpDateNowProperty =
+            DependencyProperty.Register("dtpDateNow", typeof(bool), typeof(ccLblDatePicker), new PropertyMetadata(false));
+        public bool dtpDateNow
+        {
+            get { return (bool)GetValue(dtpDateNowProperty); }
+            set { SetValue(dtpDateNowProperty, value); }
+        }
+        int _valHeight = 20;
+        int _valWidth = 75;
+        #endregion
+
+        #region OnApplyTemplate
+        protected void ctrlGotFocus(object sender, RoutedEventArgs e)
+        {
+            bcDatePicker val = this.Template.FindName("dtp", this) as bcDatePicker;
+            if (val != null)
+            {
+                foreach (bcMaskedTextBox txt in ControlsHelper.FindVisualChildren<bcMaskedTextBox>(val))
+                {
+                    txt.Focus();
+                    break;
+                }
+            }
+        }
+
+        public override void OnApplyTemplate()
+        {
+            GotFocus += ctrlGotFocus;
+            base.OnApplyTemplate();
+            bcDatePicker val = this.Template.FindName("dtp", this) as bcDatePicker;
+            if (val != null)
+            {
+                val.dtpDateNow = dtpDateNow;
+                if (valBinding)
+                {
+                    Binding myBinding = new Binding();
+                    myBinding.Path = new PropertyPath(this.Name);
+                    myBinding.Mode = BindingMode.TwoWay;
+                    myBinding.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
+                    BindingOperations.SetBinding(val, DatePicker.SelectedDateProperty, myBinding);
+                }
+                val.IsEnabled = cntIsEnabled;
+                val.FontSize = valFontSize;
+                val.Width = _valWidth;
+                val.Height = _valHeight;
+            }
+            bcTextBox txt = this.Template.FindName("txt", this) as bcTextBox;
+            if (txt != null)
+            {
+                if (valBinding)
+                {
+                    Binding myBinding = new Binding();
+                    myBinding.Path = new PropertyPath(this.Name);
+                    myBinding.Mode = BindingMode.TwoWay;
+                    myBinding.Converter = new StringDateConverter();
+                    myBinding.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
+                    BindingOperations.SetBinding(txt, TextBox.TextProperty, myBinding);
+                }
+                txt.FontSize = valFontSize;
+                txt.Width = _valWidth;
+                txt.Height = _valHeight;
+            }
+        }
+        #endregion
+    }
+}

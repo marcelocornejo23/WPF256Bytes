@@ -1,0 +1,259 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblCheckBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboMul.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblListBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblDatePicker.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblMaskTextBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBlock.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+   
+    <Style x:Key="proBatchMH1Style" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbhComboMC1Style}">
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL LOTE"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboActiveOnly" Value="False"/>
+        <Setter Property="cboDeviceKeyPressOnly" Value="False"/>
+        <Setter Property="cboIsDeviceKeyPressEnabled" Value="False"/>
+        <Setter Property="cboIsTargetUpdateEnabled" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
+        <Setter Property="cboParameter" Value=""/>
+        <Setter Property="Key" Value="Lote:"/>
+        <Setter Property="lblWidth" Value="40"/>
+        <Setter Property="valWidth" Value="130"/>
+        <Setter Property="Key1" Value="Vto:"/>
+        <Setter Property="val1Path" Value="ValStr1"/>
+        <Setter Property="lbl1Width" Value="22"/>
+        <Setter Property="val1Width" Value="58"/>
+        <Setter Property="val1HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="lote"/>
+        <Setter Property="col1Header" Value="vto"/>
+        <Setter Property="col2Header" Value="producto"/>
+        <Setter Property="col0Width" Value="130"/>
+        <Setter Property="col1Width" Value="55"/>
+        <Setter Property="col2Width" Value="200"/>
+        <Setter Property="value0Path" Value="BatchName"/>
+        <Setter Property="value1Path" Value="VtoDate"/>
+        <Setter Property="value2Path" Value="ProductName"/>
+        <Setter Property="ValQuery" Value="01XX"/>
+    </Style>
+
+    <Style x:Key="proBatchRepStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource proBatchMH1Style}">
+        <Setter Property="valWidth" Value="165"/>
+        <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
+        <Setter Property="cboUnClassifiedID" Value="10000"/>
+    </Style>
+
+    <Style x:Key="proProductMV2Style" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC2Style}">
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PRODUCTO O INGRESANDO SU CODIGO, TROQUEL, CODIGO DE BARRAS O GTIN SEGUIDO DE ENTER"/>
+        <Setter Property="valBinding" Value="True"/>        
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
+        <Setter Property="Key" Value="Producto:"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="valWidth" Value="235"/>
+        <Setter Property="Key1" Value="Lab:"/>
+        <Setter Property="val1Path" Value="ValStr2"/>
+        <Setter Property="lbl1Width" Value="95"/>
+        <Setter Property="val1Width" Value="140"/>
+        <Setter Property="Key2" Value="ID:"/>
+        <Setter Property="val2Path" Value="ValStr0"/>
+        <Setter Property="lbl2Width" Value="30"/>
+        <Setter Property="val2Width" Value="45"/>
+        <Setter Property="val2HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="description"/>
+        <Setter Property="col2Header" Value="laboratorio"/>
+        <Setter Property="col3Header" Value="droga"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="180"/>
+        <Setter Property="col2Width" Value="120"/>
+        <Setter Property="col3Width" Value="155"/>
+        <Setter Property="value0Path" Value="productid"/>
+        <Setter Property="value1Path" Value="description"/>
+        <Setter Property="value2Path" Value="laboratoryname"/>
+        <Setter Property="value3Path" Value="drugname"/>
+    </Style>
+
+    <Style x:Key="proProductRepStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="valWidth" Value="250"/>
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PRODUCTO O INGRESANDO SU CODIGO, TROQUEL, CODIGO DE BARRAS O GTIN SEGUIDO DE ENTER"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="Key" Value="Producto:"/>
+        <Setter Property="cboIsPreLoaded" Value="false"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
+        <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>        
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="valWidth" Value="250"/>
+        <Setter Property="val2HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="description"/>
+        <Setter Property="col2Header" Value="laboratorio"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="230"/>
+        <Setter Property="col2Width" Value="120"/>
+        <Setter Property="value0Path" Value="productid"/>
+        <Setter Property="value1Path" Value="description"/>
+        <Setter Property="value2Path" Value="laboratoryname"/>
+    </Style>
+
+    <Style x:Key="proProdSerialRepStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboSerStyle}">
+        <Setter Property="cboIsPreLoaded" Value="false"/>
+        <Setter Property="cboIsEnterSearch" Value="True"/>
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE INGRESANDO EL NUMERO DE SERIE O TODOS LOS CARACTERES DE LA ETIQUETA DE TRAZABILIDAD SEGUIDO DE ENTER"/>
+        <Setter Property="valWidth" Value="250"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="Key" Value="Serie:"/>
+        <Setter Property="lblWidth" Value="100"/>
+        <Setter Property="valWidth" Value="250"/>
+
+        <Setter Property="Key1" Value="Prod:"/>
+        <Setter Property="val1Path" Value="ValStr1"/>
+        <Setter Property="lbl1Width" Value="130"/>
+        <Setter Property="val1Width" Value="220"/>
+        
+        <Setter Property="Key2" Value="Lote:"/>
+        <Setter Property="val2Path" Value="ValStr2"/>
+        <Setter Property="lbl2Width" Value="130"/>
+        <Setter Property="val2Width" Value="140"/>        
+
+
+        <Setter Property="Key3" Value="Vto:"/>
+        <Setter Property="val3Path" Value="ValStr3"/>
+        <Setter Property="lbl3Width" Value="25"/>
+        <Setter Property="val3Width" Value="50"/>
+        <Setter Property="val3HorizontalAlignment" Value="Center"/>
+
+        <Setter Property="col0Header" Value="serie"/>
+        <Setter Property="col1Header" Value="producto"/>
+        <Setter Property="col2Header" Value="lote"/>
+        <Setter Property="col3Header" Value="vto"/>
+        <Setter Property="col0Width" Value="250"/>
+        <Setter Property="col1Width" Value="180"/>
+        <Setter Property="col2Width" Value="100"/>
+        <Setter Property="col3Width" Value="55"/>
+
+        <Setter Property="value0Path" Value="tracecode"/>
+        <Setter Property="value1Path" Value="productname"/>
+        <Setter Property="value2Path" Value="batchname"/>
+        <Setter Property="value3Path" Value="vtodate"/>
+    </Style>
+
+    <Style x:Key="prodgProductStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=ProductID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="DisplayMemberPath" Value="Name"/>
+        <Setter Property="cboParentName" Value=""/>
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PRODUCTO O INGRESANDO SU CODIGO, TROQUEL, CODIGO DE BARRAS O GTIN SEGUIDO DE ENTER"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="producto"/>
+        <Setter Property="col2Header" Value="presentacion"/>
+        <Setter Property="col3Header" Value="laboratorio"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="200"/>
+        <Setter Property="col2Width" Value="150"/>
+        <Setter Property="col3Width" Value="120"/>
+    </Style>
+
+    <Style x:Key="prodgBatchStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="False"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=BatchID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="DisplayMemberPath" Value="Name"/>
+        <Setter Property="cboParentName" Value=""/>
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL LOTE"/>
+        <Setter Property="col0Header" Value="lote"/>
+        <Setter Property="col1Header" Value="vto"/>
+        <Setter Property="col2Header" Value="producto"/>
+        <Setter Property="col0Width" Value="130"/>
+        <Setter Property="col1Width" Value="55"/>
+        <Setter Property="col2Width" Value="200"/>
+    </Style>
+
+    <Style x:Key="prodgProductFullStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboSetDataGridColumnEdit" Value="True"/>
+        <Setter Property="cboIsEnterSearch" Value="True"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=ProductID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="DisplayMemberPath" Value="Name"/>
+        <Setter Property="cboParentName" Value=""/>
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PRODUCTO O INGRESANDO SU CODIGO, TROQUEL, O CODIGO DE BARRAS SEGUIDO DE ENTER, EN CASO DE SERIES O PACK DEBE LEERSE SU ETIQUETA"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="producto"/>
+        <Setter Property="col2Header" Value="presentacion"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="200"/>
+        <Setter Property="col2Width" Value="150"/>
+    </Style>
+
+    <Style x:Key="prodgWareHouseStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="False"/>
+        <Setter Property="cboMinLengthToSearch" Value="0"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=WareHID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="DisplayMemberPath" Value="Name"/>
+        <Setter Property="cboParentName" Value=""/>
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL DEPOSITO"/>
+        <Setter Property="col0Header" Value="deposito"/>
+        <Setter Property="col0Width" Value="100"/>
+        <Setter Property="col1Header" Value="stock"/>
+        <Setter Property="col1Width" Value="40"/>
+    </Style>
+
+    <Style x:Key="proProductStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboProStyle}">
+        <Setter Property="cboIsPreLoaded" Value="false"/>
+        <Setter Property="cboIsEnterSearch" Value="True"/>
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PRODUCTO O INGRESANDO SU CODIGO, TROQUEL, CODIGO DE BARRAS O GTIN SEGUIDO DE ENTER"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="valWidth" Value="250"/>
+        
+        <Setter Property="Key" Value="Producto:"/>
+        <Setter Property="lblWidth" Value="50"/>
+        <Setter Property="valWidth" Value="250"/>
+
+        <Setter Property="Key1" Value="Lab:"/>
+        <Setter Property="val1Path" Value="ValStr2"/>
+        <Setter Property="lbl1Width" Value="50"/>
+        <Setter Property="val1Width" Value="250"/>
+
+        <Setter Property="Key2" Value="Droga:"/>
+        <Setter Property="val2Path" Value="ValStr3"/>
+        <Setter Property="lbl2Width" Value="50"/>
+        <Setter Property="val2Width" Value="250"/>
+
+        <Setter Property="col0Header" Value="serie"/>
+        <Setter Property="col1Header" Value="producto"/>
+        <Setter Property="col2Header" Value="lote"/>
+        <Setter Property="col3Header" Value="vto"/>
+        <Setter Property="col0Width" Value="250"/>
+        <Setter Property="col1Width" Value="180"/>
+        <Setter Property="col2Width" Value="100"/>
+        <Setter Property="col3Width" Value="55"/>
+
+        <Setter Property="value0Path" Value="tracecode"/>
+        <Setter Property="value1Path" Value="productname"/>
+        <Setter Property="value2Path" Value="batchname"/>
+        <Setter Property="value3Path" Value="vtodate"/>
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,45 @@
+﻿<ui:bcChildWindow x:Class="Wpf256.ucRegs"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:ui="clr-namespace:Wpf256" 
+    xmlns:cc="clr-namespace:Wpf256.CustomControls"
+    Style="{DynamicResource ChildWindowStyle}"                   
+    mc:Ignorable="d" d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildWindow" VerticalAlignment="Top" 
+        KeyboardNavigation.TabNavigation="Contained">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10px"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <ui:cnDockForm Grid.Row="1" HorizontalAlignment="Center">
+            <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="5px"/>
+                    <RowDefinition Height="1px"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0" Name="dkpContainer" VerticalAlignment="Top"/>
+                <DockPanel Grid.Row="2" Background="Black"/>
+                <DockPanel Grid.Row="3" Background="White">
+                    <cc:ccProgressBar x:Name="pgbProcess" Height="25"
+                        Margin="12,0,3,0" Width="10" 
+                        Style="{DynamicResource ProgressBarHiddenStyle}"/>
+                    <cc:ccButton x:Name="btnCancel" 
+                        Content="CANCELAR" ToolTip="Cancelar"       
+                        Width="70" Margin="10,5,0,5"
+                        Click="btnCancel_Click"    
+                        Style="{DynamicResource ButtonStyle}"/>
+                    <cc:ccButton x:Name="btnProcess"  
+                        Content="PROCESAR" ToolTip="Procesar"         
+                        Width="70" Margin="10,5,10,5"
+                        Click="btnProcess_Click"     
+                        Style="{DynamicResource ButtonStyle}"/>
+                </DockPanel>
+                </Grid>
+        </ui:cnDockForm>
+    </Grid>
+</ui:bcChildWindow>
+

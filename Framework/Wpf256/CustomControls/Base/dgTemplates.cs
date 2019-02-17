@@ -1,0 +1,244 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Windows.Controls;
+using System.Windows;
+using System.ComponentModel;
+using System.Windows.Data;
+using System.Collections;
+using System.Windows.Controls.Primitives;
+using System.Collections.Specialized;
+using System.Windows.Input;
+using System.Globalization;
+using Wpf256;
+using System.Text.RegularExpressions;
+using System.Drawing;
+using System.Collections.ObjectModel;
+using System.Windows.Threading;
+using System.Windows.Markup;
+
+namespace Wpf256.CustomControls
+{
+    #region dgTemplateColumn
+    public class dgTemplateColumn : DataGridTemplateColumn
+    {
+        protected override object PrepareCellForEdit(FrameworkElement editingElement, RoutedEventArgs editingEventArgs)
+        {
+            var contentPresenter = editingElement as ContentPresenter;
+            foreach (TextBox txt in ControlsHelper.FindVisualChildren<TextBox>(editingElement))
+            {
+                txt.Focus();
+                txt.SelectAll();
+                break;
+            }
+            return null;
+        }
+    }
+    #endregion
+
+    #region dgTextBox
+    public class dgTextBox : TextBox
+    {
+        #region RaiseLostFocus
+        public static readonly RoutedEvent RaiseLostFocusEvent = EventManager.RegisterRoutedEvent("RaiseLostFocus", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgTextBox));
+        public event RoutedEventHandler RaiseLostFocus
+        {
+            add { AddHandler(RaiseLostFocusEvent, value); }
+            remove { RemoveHandler(RaiseLostFocusEvent, value); }
+        }
+        public static readonly RoutedEvent RaisePreviewKeyDownEvent = EventManager.RegisterRoutedEvent("RaisePreviewKeyDown", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgTextBox));
+        public event RoutedEventHandler RaisePreviewKeyDown
+        {
+            add { AddHandler(RaisePreviewKeyDownEvent, value); }
+            remove { RemoveHandler(RaisePreviewKeyDownEvent, value); }
+        }
+        #endregion
+
+        public double OriginalWidth = 0;
+        public double OriginalFont = 0;
+        public Key LastKey;
+        public dgTextBox()
+        {
+            SizeChanged += OnSizeChanged;
+            Loaded += OnLoaded;
+            LostFocus += OnLostFocus;
+            PreviewKeyDown += OnPreviewKeyDown;
+        }
+
+        #region OnPreviewKeyDown
+        private void OnPreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            LastKey = e.Key;
+            RaiseEvent(new RoutedEventArgs(RaisePreviewKeyDownEvent));
+        }
+        #endregion
+
+        #region OnLostFocus
+        private void OnLostFocus(object sender, RoutedEventArgs e)
+        {
+            RaiseEvent(new RoutedEventArgs(RaiseLostFocusEvent));
+        }
+        #endregion
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            KeyBindingsHelper.AddKeyBinding(this, new WriteTextBoxCommand());
+        }
+        #endregion
+
+        #region SizeChanged
+        private void OnSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            try
+            {
+                Control tmp = sender as Control;
+                if (OriginalWidth == 0 & e.PreviousSize.Width != 0)
+                {
+                    OriginalWidth = e.PreviousSize.Width;
+                    OriginalFont = tmp.FontSize;
+                }
+                if (OriginalWidth != 0)
+                {
+                    double xchange = e.NewSize.Width / OriginalWidth;
+                    tmp.FontSize = OriginalFont * xchange;
+                }
+            }
+            catch (Exception oEx)
+            {
+                CustomControls.TaskDialog.ShowException("RESIZE ERROR BCTEXTBOX", oEx);
+            }
+        }
+        #endregion
+
+        #region OnKeyDown
+        // si se presiona Escape se resetea el contenido del textbox
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            switch (e.Key)
+            {
+                case Key.Escape:
+                    this.Text = "";
+                    break;
+                    // LO TUVE QUE SACAR, PORQUE SI TENGO UN DATATEMPLATE CON UN TEXBOX DE ESTE TIPO
+                    // AL DAR ENTER EN LA ULTIMA COLUMNA EL CURSOR PASA A LA PRIMER COLUMNA DE LA MISMA FILA
+                    // NO CREA UN NUEVO REGISTRO NI PASA A LA OTRA FILA
+
+                    // NO HACE FALTA PORQUE YA CONTROLA EL PASO AL PROXIMO CONTROL EL EVENTO 
+                    // MOVEFOCUSNAVIGATION EN BCDATAGRID
+
+                    //case Key.Enter:
+                    //    // traslada el foco al proximo control
+                    //    FocusNavigationDirection focusDirection = FocusNavigationDirection.Next;
+                    //    TraversalRequest request = new TraversalRequest(focusDirection);
+                    //    UIElement elementWithFocus = Keyboard.FocusedElement as UIElement;
+                    //    if (elementWithFocus != null)
+                    //        elementWithFocus.MoveFocus(request);
+                    //    e.Handled = true;
+                    //    break;
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgTextBoxInteger
+    public class dgTextBoxInteger : dgTextBox
+    {
+        public dgTextBoxInteger()
+        {
+            PreviewTextInput += OnPreviewTextInput;
+            KeyUp += OnKeyUp;
+        }
+
+        #region PreviewTextInput
+        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = new Regex("[^0-9]+").IsMatch(e.Text);
+        }
+        #endregion
+
+        #region OnKeyUp
+        private void OnKeyUp(object sender, KeyEventArgs e)
+        {
+            var uiElement = e.OriginalSource as UIElement;
+            switch (e.Key)
+            {
+                case Key.Left:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Previous));
+                    break;
+                case Key.Right:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+                    break;
+                case Key.Up:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Up));
+                    break;
+                case Key.Down:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Down));
+                    break;
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgTextBoxDecimal
+    public class dgTextBoxDecimal : dgTextBox
+    {
+        public dgTextBoxDecimal()
+        {
+            PreviewTextInput += OnPreviewTextInput;
+            KeyUp += OnKeyUp;
+        }
+
+        #region PreviewTextInput
+        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            bool approvedDecimalPoint = false;
+
+            if (e.Text == ".")
+            {
+                if (!((TextBox)sender).Text.Contains("."))
+                    approvedDecimalPoint = true;
+                ControlsHelper.SendKey(Key.Right);
+            }
+            if (!(char.IsDigit(e.Text, e.Text.Length - 1) || approvedDecimalPoint))
+                e.Handled = true;
+        }
+        #endregion
+
+        #region OnKeyUp
+        private void OnKeyUp(object sender, KeyEventArgs e)
+        {
+            var uiElement = e.OriginalSource as UIElement;
+            switch (e.Key)
+            {
+                case Key.Left:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Previous));
+                    break;
+                case Key.Right:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+                    break;
+                case Key.Up:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Up));
+                    break;
+                case Key.Down:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Down));
+                    break;
+            }
+        }
+        #endregion
+    }
+    #endregion
+}

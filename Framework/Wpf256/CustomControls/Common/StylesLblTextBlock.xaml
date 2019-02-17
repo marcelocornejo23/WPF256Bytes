@@ -1,0 +1,687 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <Style x:Key="GrdTextBlockStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="cntVerticalOrientation" Value="False"/>
+        <Setter Property="cntBottomMargin" Value="0"/>
+        <Setter Property="lblFontStyle" Value="Normal"/>
+        <Setter Property="lblTextAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" VerticalAlignment="Top">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                            <RowDefinition Name="row2"/>
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" BorderThickness="1,1,1,1" Background="Transparent" BorderBrush="Gray"/>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" Margin="1,1,1,1"
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <Border Grid.Row="1" BorderThickness="1,1,1,1" Background="White" BorderBrush="Gray"/>
+                        <cc:bcTextBlock x:Name="txt" Grid.Row="1" HorizontalAlignment="Left" 
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" Background="White"
+                            Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}"                                         
+                            Style="{DynamicResource TextBlockFormStyle}" Margin="1,1,1,1"
+                            VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>    
+    
+    <Style x:Key="LbvTextBlowStyle" TargetType="{x:Type cc:ccLblTextBlow}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlow}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,5,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           TextWrapping="Wrap"        
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                            <cc:bcTextBlock x:Name="txt" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap"
+                            Style="{DynamicResource TextBlowFormStyle}"
+                            VerticalAlignment="Top" Padding="5,0,20,0"/>
+                        </ScrollViewer>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SepTextBlockStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>    
+    
+    <Style x:Key="LbvTextBlockStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,5,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           TextWrapping="Wrap"        
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" Padding="3,2,0,0"
+                            Style="{DynamicResource TextBlockFormStyle}" 
+                            VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbhTextBlockStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="cntVerticalOrientation" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                            <RowDefinition Name="row2"/>
+                        </Grid.RowDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" 
+                           Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="txt" Grid.Row="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}"
+                            Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}"                                         
+                            Style="{DynamicResource TextBlockFormStyle}" 
+                            VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LblRegBlockStyle" TargetType="{x:Type cc:ccLblRegBlock}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblRegBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left" Height="20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Name="spl" Grid.Column="0" Width="15"
+                            Background="{DynamicResource DefaultBackgroundBrush}" 
+                            HorizontalAlignment="Center" VerticalAlignment="Top">
+                            <cc:bcTextBlock x:Name="lbl" HorizontalAlignment="Center" 
+                                Width="10" Height="20" Margin="5,3,0,0"
+                                IsEnabled="False"       
+                                FontSize="9" FontStyle="Normal"
+                                Foreground="{DynamicResource ButtonBaseForeground}"
+                                Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </StackPanel>
+                        <StackPanel Name="spv" Grid.Column="1" Width="205"
+                            HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <cc:bcTextBlock x:Name="txt" Width="200"
+                                Height="20" Margin="5,3,0,0" 
+                                FontSize="9" FontStyle="Normal"
+                                Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                                UpdateSourceTrigger=PropertyChanged}" 
+                                Style="{DynamicResource TextBlockBaseStyle}" 
+                                VerticalAlignment="Top"/>
+                        </StackPanel>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbrRegBlockStyle" TargetType="{x:Type cc:ccLblRegBlock}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblRegBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left" Height="20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col2"/>
+                            <ColumnDefinition Name="col1"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Name="spv" Grid.Column="0" Width="205" 
+                            HorizontalAlignment="Right" VerticalAlignment="Top">
+                            <cc:bcTextBlock x:Name="txt" Width="200"
+                                Height="20" Margin="0,3,5,0" TextAlignment="Right"
+                                FontSize="9" FontStyle="Normal" 
+                                Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                                UpdateSourceTrigger=PropertyChanged}"
+                                Style="{DynamicResource TextBlockBaseStyle}"            
+                                VerticalAlignment="Top"/>
+                        </StackPanel>
+                        <StackPanel Name="spl" Grid.Column="1" Width="15"
+                            Background="{DynamicResource DefaultBackgroundBrush}" 
+                            HorizontalAlignment="Center" VerticalAlignment="Top">
+                            <cc:bcTextBlock x:Name="lbl" HorizontalAlignment="Center" 
+                                Width="10" Height="20" Margin="3,3,0,0"
+                                IsEnabled="False"       
+                                FontSize="9" FontStyle="Normal"
+                                Foreground="{DynamicResource ButtonBaseForeground}"
+                                Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </StackPanel>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbvTextBloxStyle" TargetType="{x:Type cc:ccLblTextBlox}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlox}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,5,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           TextWrapping="Wrap"        
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlox x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{DynamicResource TextBloxStyle}" 
+                            VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbhTextBloxStyle" TargetType="{x:Type cc:ccLblTextBlox}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="cntVerticalOrientation" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlox}">
+                    <Grid Name="grd">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                            <RowDefinition Name="row2"/>
+                        </Grid.RowDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" 
+                           Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlox x:Name="txt" Grid.Row="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}"   
+                            Style="{DynamicResource TextBloxStyle}" 
+                            VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbtTextBlockStyle" TargetType="{x:Type cc:ccLblTotBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTotBlock}">
+                    <Grid Name="grd">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                            <RowDefinition Name="row2"/>
+                        </Grid.RowDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" 
+                           Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlox x:Name="txt" Grid.Row="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}"   
+                            Style="{DynamicResource TextBloxStyle}" 
+                            VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LblProcResultStyle" TargetType="{x:Type cc:ccLblTextBlox}">
+        <Setter Property="Background" Value="Black"/>
+        <Setter Property="lblBackground" Value="Transparent"/>
+        <Setter Property="lblForeground" Value="White"/>
+        <Setter Property="lblTextAlignment" Value="Center"/>
+        <Setter Property="lblFontStyle" Value="Normal"/>        
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="cntVerticalOrientation" Value="False"/>
+        <Setter Property="cntBottomMargin" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlox}">
+                    <Grid Name="grd" Background="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                            <RowDefinition Name="row2"/>
+                        </Grid.RowDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" FontWeight="Bold"
+                           Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlox x:Name="txt" Grid.Row="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}"   
+                            Style="{DynamicResource TextBloxStyle}" 
+                            VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Key" Value="PROCESO EJECUTADO SATISFACTORIAMENTE">
+                <Setter Property="Background" Value="Black"/>
+            </Trigger>
+            <Trigger Property="Key" Value="PROCESO EJECUTADO CON ERRORES">
+                <Setter Property="Background" Value="Red"/>
+            </Trigger>
+        </Style.Triggers>        
+    </Style>
+
+    <Style x:Key="LblProcRunStyle" TargetType="{x:Type cc:ccLblTextBlox}">
+        <Setter Property="Key" Value="P R O C E S A N D O"/>
+        <Setter Property="Background" Value="Black"/>
+        <Setter Property="lblBackground" Value="Transparent"/>
+        <Setter Property="lblForeground" Value="White"/>
+        <Setter Property="lblTextAlignment" Value="Center"/>
+        <Setter Property="lblFontStyle" Value="Normal"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="cntVerticalOrientation" Value="False"/>
+        <Setter Property="cntBottomMargin" Value="0"/>        
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlox}">
+                    <Grid Name="grd" Background="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row2"/>
+                            <RowDefinition Name="row1"/>
+                        </Grid.RowDefinitions>
+                        <cc:bcTextBlox x:Name="txt" Grid.Row="0" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}"   
+                            Style="{DynamicResource TextBloxStyle}" 
+                            VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="1" FontWeight="Bold"
+                           Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Key" Value="P R O C E S A N D O">
+                <Setter Property="Background" Value="{DynamicResource GridHeaderBackground}"/>
+                <Setter Property="Foreground" Value="{DynamicResource GridHeaderForeground}"/>
+            </Trigger>            
+            <Trigger Property="Key" Value="PROCESO EJECUTADO SATISFACTORIAMENTE">
+                <Setter Property="Background" Value="Black"/>
+            </Trigger>
+            <Trigger Property="Key" Value="PROCESO EJECUTADO CON ERRORES">
+                <Setter Property="Background" Value="Red"/>
+            </Trigger>
+            <Trigger Property="Key" Value="ALGUNOS PROCESOS SE EJECUTARON  CON ERRORES">
+                <Setter Property="Background" Value="Red"/>
+            </Trigger>
+            <Trigger Property="Key" Value="EL PROCESO SE EJECUTO CON ERRORES">
+                <Setter Property="Background" Value="Red"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="LbvDGTotLeftStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="Key" Value=""/>
+        <Setter Property="lblWidth" Value="1"/>
+        <Setter Property="lblBackground" Value="#FF688CAF"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                        <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0"  
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           TextWrapping="Wrap"        
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" Padding="0,0,5,0"
+                            FontWeight="Bold" TextAlignment="Right"
+                            Style="{DynamicResource TextBlockBaseStyle}" 
+                            VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbvDGTotRightStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="Key" Value=""/>
+        <Setter Property="lblWidth" Value="1"/>
+        <Setter Property="lblBackground" Value="#FF688CAF"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                            <ColumnDefinition Name="col3"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,0,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           TextWrapping="Wrap"        
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}"
+                            FontWeight="Bold" TextAlignment="Right"  Padding="0,0,5,0"          
+                            Style="{DynamicResource TextBlockBaseStyle}" 
+                            VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="sep" Grid.Column="2" Margin="0,0,0,0" 
+                           Width="1" Background="#FF688CAF" Height="20" />                        
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+
+    <Style x:Key="TextFlagSNTStyle" TargetType="{x:Type TextBlock}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding FlagSNT}" Value="w">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="White"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagSNT}" Value="b">
+                <Setter Property="Background" Value="Blue"/>
+                <Setter Property="Foreground" Value="Blue"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagSNT}" Value="l">
+                <Setter Property="Background" Value="LightGray"/>
+                <Setter Property="Foreground" Value="LightGray"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagSNT}" Value="r">
+                <Setter Property="Background" Value="Red" />
+                <Setter Property="Foreground" Value="Red"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagSNT}" Value="y">
+                <Setter Property="Background" Value="Yellow" />
+                <Setter Property="Foreground" Value="Yellow"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagSNT}" Value="g">
+                <Setter Property="Background" Value="Green"/>
+                <Setter Property="Foreground" Value="Green"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="LbvDGFlagSNTStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Key" Value=""/>
+        <Setter Property="lblWidth" Value="1"/>
+        <Setter Property="lblBackground" Value="#FF688CAF"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                            <ColumnDefinition Name="col3"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,0,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           TextWrapping="Wrap"        
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}"
+                            FontWeight="Bold" TextAlignment="Right"  Padding="0,0,5,0"          
+                            Style="{DynamicResource TextFlagSNTStyle}" 
+                            VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="sep" Grid.Column="2" Margin="0,0,0,0" 
+                           Width="1" Background="#FF688CAF" Height="20" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+  
+    <Style x:Key="LbvTextBlockNumericStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,5,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           TextWrapping="Wrap"        
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            TextAlignment="Right"  Padding="0,0,5,0"            
+                            Style="{DynamicResource TextBlockFormStyle}" 
+                            VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbvTextBlockTotalStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,5,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           TextWrapping="Wrap"        
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            TextAlignment="Right"  Padding="0,0,5,0" FontWeight="Bold"
+                            Background="{DynamicResource GridHeaderBackground}" 
+                            Foreground="{DynamicResource GridHeaderForeground}"
+                            Style="{DynamicResource TextBlockFormStyle}" 
+                            VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbvTextBlockTotDocStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="cntBottomMargin" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}"
+                           HorizontalAlignment="Stretch" VerticalAlignment="Top" 
+                           Padding="0,2,5,0" FontWeight="Bold"/>
+                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Right"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            TextAlignment="Right"  Padding="0,0,5,0" FontWeight="Bold"
+                            Background="{DynamicResource GridHeaderBackground}" 
+                            Foreground="{DynamicResource GridHeaderForeground}"
+                            Style="{DynamicResource TextBlockFormStyle}" 
+                            VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbvTextBlockTitleStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="lblBackground" Value="White"/>
+        <Setter Property="lblForeground" Value="Black"/>
+        <Setter Property="valWidth" Value="0"/>
+        <Setter Property="cntBottomMargin" Value="0"/>
+        <Setter Property="cntMargin" Value="0,0,0,0"/>
+        <Setter Property="lblTextAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,0,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           Padding="0,2,5,0" FontWeight="Bold"      
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="TextFlagOrdStyle" TargetType="{x:Type TextBlock}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding FlagOrd}" Value="w">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="White"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagOrd}" Value="r">
+                <Setter Property="Background" Value="Red" />
+                <Setter Property="Foreground" Value="Red"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagOrd}" Value="y">
+                <Setter Property="Background" Value="Yellow" />
+                <Setter Property="Foreground" Value="Yellow"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagOrd}" Value="g">
+                <Setter Property="Background" Value="Green"/>
+                <Setter Property="Foreground" Value="Green"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="LbvDGFlagOrdStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Key" Value=""/>
+        <Setter Property="lblWidth" Value="1"/>
+        <Setter Property="lblBackground" Value="#FF688CAF"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                            <ColumnDefinition Name="col3"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,0,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           TextWrapping="Wrap"        
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}"
+                            FontWeight="Bold" TextAlignment="Right"  Padding="0,0,5,0"          
+                            Style="{DynamicResource TextFlagOrdStyle}" 
+                            VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="sep" Grid.Column="2" Margin="0,0,0,0" 
+                           Width="1" Background="#FF688CAF" Height="20" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+
+    <Style x:Key="LbvTextBlockTitStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="valWidth" Value="0"/>
+        <Setter Property="cntMargin" Value="0,0,0,0"/>
+        <Setter Property="cntBottomMargin" Value="-5"/>
+        <Setter Property="lblFontStyle" Value="Normal"/>
+        <Setter Property="lblTextAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" VerticalAlignment="Top">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                        </Grid.RowDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" Margin="1,1,1,1" TextWrapping="Wrap"
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
+    

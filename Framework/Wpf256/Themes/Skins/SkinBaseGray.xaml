@@ -1,0 +1,35 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--Colors-->
+    <SolidColorBrush x:Key="ThemeBackgroundColor" Color="Gray"/>
+    <SolidColorBrush x:Key="ThemeForegroundColor" Color="LightGray"/>
+    <Color x:Key="FocusedBackgroundColor">Black</Color>
+    <Color x:Key="FocusedForegroundColor">White</Color>
+    <Color x:Key="SelectedBackgroundColor">DarkGray</Color>
+    <Color x:Key="SelectedForegroundColor">White</Color>
+    <Color x:Key="PressedBackgroundColor">Gray</Color>
+    <Color x:Key="PressedForegroundColor">White</Color>
+    <Color x:Key="MouseOverBackgroundColor">Black</Color>
+    <Color x:Key="MouseOverForegroundColor">White</Color>
+    <Color x:Key="DisabledBackgroundColor">WhiteSmoke</Color>
+    <Color x:Key="DisabledForegroundColor">Black</Color>
+    <!--Menu-->
+    <SolidColorBrush x:Key="TouchMenuBackground" Color="Black"/>
+    <SolidColorBrush x:Key="TouchMenuForeground" Color="White"/>
+    <SolidColorBrush x:Key="MenuIcon1" Color="Black"/>
+    <SolidColorBrush x:Key="MenuIcon2" Color="Gray"/>
+    <SolidColorBrush x:Key="MenuIcon3" Color="White"/>
+    <!--Gradient-->
+    <!--<Color x:Key="GradientWindow1Color">DimGray</Color>
+    <Color x:Key="GradientWindow2Color">Gainsboro</Color>-->
+    <Color x:Key="GradientWindow1Color">#FF918B88</Color>
+    <Color x:Key="GradientWindow2Color">#FF6A6D76</Color>    
+    <Color x:Key="GradientUserCtrl1Color">Silver</Color>
+    <Color x:Key="GradientUserCtrl2Color">Gainsboro</Color>
+    <Color x:Key="GradientEntity1Color">#FFDFDFDE</Color>
+    <Color x:Key="GradientEntity2Color">#FF727164</Color>
+    <Color x:Key="GradientLightColor">White</Color>
+    <Color x:Key="GradientMediumColor">Gray</Color>
+    <Color x:Key="GradientDarkColor">Black</Color>
+    
+</ResourceDictionary>

@@ -1,0 +1,133 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ef="clr-namespace:Wpf256.Forms"
+                    xmlns:cc="clr-namespace:Wpf256.CustomControls"
+                    xmlns:my="clr-namespace:Wpf256">
+
+    <Style TargetType="Rectangle" x:Key="MenuRectStyle">
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Fill" Value="Transparent"/>
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsEnabled" Value="True" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Fill" Value="Silver"/>
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsEnabled" Value="True" />
+                    <Condition Property="IsMouseOver" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Fill" Value="Transparent"/>
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="Rectangle" x:Key="MenuSideStyle">
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Fill" Value="Transparent"/>
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsEnabled" Value="True" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Fill" Value="Transparent"/>
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsEnabled" Value="True" />
+                    <Condition Property="IsMouseOver" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Fill" Value="Transparent"/>
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>    
+    
+    <Style TargetType="Path" x:Key="MenuPathStyle">
+        <Setter Property="Fill" Value="{DynamicResource MenuIcon1}"/>
+        <Setter Property="Stretch" Value="Uniform"/>
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Fill" Value="{DynamicResource MenuIcon3}"/>
+            </Trigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ElementName=IconMnu, Path=Height}" Value="16" />
+                    <Condition Binding="{Binding ElementName=IconMnu, Path=IsEnabled}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Fill" Value="{DynamicResource MenuIcon2}"/>
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="iconMenuItemStyle" TargetType="cc:bcMenuItem">
+        <Setter Property="Width" Value="18"/>
+        <Setter Property="Height" Value="18"/>
+        <Setter Property="Margin" Value="5,5,5,5"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="cc:bcMenuItem">
+                    <Grid>
+                        <Rectangle Style="{DynamicResource MenuRectStyle}"/>
+                        <Path Data="{TemplateBinding IconStyle}"
+                            Style="{DynamicResource MenuPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <Style x:Key="iconMenuBtnStyle" TargetType="cc:bcMenuBtn">
+        <Setter Property="Width" Value="25"/>
+        <Setter Property="Height" Value="25"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="cc:bcMenuBtn">
+                    <Grid>
+                        <Rectangle Style="{DynamicResource MenuRectStyle}"/>
+                        <Path Data="{TemplateBinding IconStyle}"
+                            Style="{DynamicResource MenuPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="iconMenuSidStyle" TargetType="cc:bcMenuBtn">
+        <Setter Property="Width" Value="25"/>
+        <Setter Property="Height" Value="25"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="cc:bcMenuBtn">
+                    <Grid>
+                        <Rectangle Style="{DynamicResource MenuSideStyle}"/>
+                        <Path Data="{TemplateBinding IconStyle}"
+                            Style="{DynamicResource MenuPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>    
+    
+    <Style x:Key="iconMenuVieStyle" TargetType="cc:bcMenuBtn">
+        <Setter Property="Width" Value="19"/>
+        <Setter Property="Height" Value="19"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="cc:bcMenuBtn">
+                    <Grid>
+                        <Rectangle Style="{DynamicResource MenuRectStyle}"/>
+                        <Path Data="{TemplateBinding IconStyle}"
+                            Style="{DynamicResource MenuPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

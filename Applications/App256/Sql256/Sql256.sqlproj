@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>Sql256</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{68bb0916-06aa-427c-a77b-f16dbb9f01cd}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql110DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>Sql256</RootNamespace>
+    <AssemblyName>Sql256</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <SccProjectName>SAK</SccProjectName>
+    <SccProvider>SAK</SccProvider>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccLocalPath>SAK</SccLocalPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <!-- VS10 without SP1 will not have VisualStudioVersion set, so do that here -->
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="0-Data Base" />
+    <Folder Include="4-Triggers Foreign Key" />
+    <Folder Include="7-Functions" />
+    <Folder Include="8-Stored Procedures" />
+    <Folder Include="9-Data" />
+    <Folder Include="2-Tables" />
+    <Folder Include="3-Check Constraints" />
+    <Folder Include="1-User Defined Types" />
+    <Folder Include="5-Indexes" />
+    <Folder Include="6-Views" />
+    <Folder Include="z-Deploy" />
+    <Folder Include="T-Temporal Tables" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-Data Base\256ZZZ.dbSize.sql" />
+    <None Include="8-Stored Procedures\dbo.sp0ErrorLog.sql" />
+    <None Include="8-Stored Procedures\dbo.spTemplates.sql" />
+    <None Include="8-Stored Procedures\dbo.spThemes.sql" />
+    <None Include="8-Stored Procedures\dbo.spMenu.sql" />
+    <None Include="9-Data\dbo.dtThemes.sql" />
+    <None Include="9-Data\dbo.dtUsers.sql" />
+    <None Include="9-Data\dbo.zzTesting.sql" />
+    <None Include="0-Data Base\256ZZZ.dbCreate.sql" />
+    <None Include="T-Temporal Tables\01-Prods.sql" />
+    <None Include="T-Temporal Tables\02-Docs.sql" />
+    <None Include="T-Temporal Tables\03-DocsDetail.sql" />
+    <None Include="T-Temporal Tables\04-Restricciones.sql" />
+    <None Include="T-Temporal Tables\05-Triggers.sql" />
+    <None Include="T-Temporal Tables\06-Testing.sql" />
+    <None Include="z-Deploy\256ZZZ.04.tb.sql" />
+    <None Include="2-Tables\dbo.KeyBindings.sql" />
+    <None Include="7-Functions\dbo.fnMenuUsers.sql" />
+    <None Include="7-Functions\dbo.fnKeyBindings.sql" />
+    <None Include="9-Data\tmp.Documents.sql" />
+    <None Include="z-Deploy\256ZZZ.06-tt.sql" />
+    <None Include="2-Tables\dbo.tbFiles.sql" />
+    <None Include="2-Tables\dbo.tbFileTablesMenu.sql" />
+    <None Include="2-Tables\dbo.tbFileTypes.sql" />
+    <None Include="2-Tables\dbo.tbFileTypesMenu.sql" />
+    <None Include="8-Stored Procedures\dbo.spFiles.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\dbo.spProcess.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <PostDeploy Include="4-Triggers Foreign Key\dbo.fkMenuUsers.sql" />
+    <None Include="4-Triggers Foreign Key\dbo.fkPermissionGroups.sql" />
+    <None Include="4-Triggers Foreign Key\dbo.fkPermissions.sql" />
+    <None Include="2-Tables\dbo.tbAssemblyMenu.sql" />
+    <None Include="4-Triggers Foreign Key\dbo.fkPrinters.sql" />
+    <None Include="4-Triggers Foreign Key\dbo.fkComputers.sql" />
+    <None Include="2-Tables\dbo.tbPrintForms.sql" />
+    <None Include="2-Tables\dbo.tbPaperTypes.sql" />
+    <None Include="2-Tables\dbo.tbPaperSizes.sql" />
+    <None Include="2-Tables\dbo.tbPrinterTrays.sql" />
+    <None Include="4-Triggers Foreign Key\dbo.fkUserGroups.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="4-Triggers Foreign Key\dbo.trUsers.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\dbo.tbComputers.sql" />
+    <None Include="2-Tables\dbo.tbErrorLog.sql" />
+    <None Include="2-Tables\dbo.tbMenu.sql" />
+    <None Include="2-Tables\dbo.tbMenuUsers.sql" />
+    <None Include="2-Tables\dbo.tbPadMenu.sql" />
+    <None Include="2-Tables\dbo.tbParameters.sql" />
+    <None Include="2-Tables\dbo.tbPermissionGroups.sql" />
+    <None Include="2-Tables\dbo.tbPermissions.sql" />
+    <None Include="2-Tables\dbo.tbPrinters.sql" />
+    <None Include="2-Tables\dbo.tbPrintServers.sql" />
+    <None Include="2-Tables\dbo.tbProcess.sql" />
+    <None Include="2-Tables\dbo.tbTemplates.sql" />
+    <None Include="2-Tables\dbo.tbThemes.sql" />
+    <None Include="2-Tables\dbo.tbUserGroups.sql" />
+    <None Include="2-Tables\dbo.tbUserLevels.sql" />
+    <None Include="2-Tables\dbo.tbUsers.sql" />
+    <Build Include="0-Data Base\dbo.Defaults.sql" />
+    <None Include="1-User Defined Types\dbo.udDataTypes.sql" />
+    <None Include="6-Views\dbo.vMenu.sql" />
+    <None Include="6-Views\dbo.vPadMenu.sql" />
+    <None Include="7-Functions\dbo.fnScalar.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-Deploy\256ZZZ.01.db.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-Deploy\256ZZZ.02.df.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-Deploy\256ZZZ.03.tb.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-Deploy\256ZZZ.04.tr.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-Deploy\256ZZZ.05.sp.sql" />
+  </ItemGroup>
+</Project>

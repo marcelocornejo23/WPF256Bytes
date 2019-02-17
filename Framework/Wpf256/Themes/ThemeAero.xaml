@@ -1,0 +1,33 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="{x:Static SystemColors.ActiveBorderBrushKey}" Color="#FFB4B4B4"/>               <!--color of the active window's border-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.ActiveCaptionBrushKey}" Color="#FF99B4D1"/>              <!--color of the background of the active window's title bar-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.ActiveCaptionTextBrushKey}" Color="Black"/>              <!--color of the text in the active window's title bar-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.AppWorkspaceBrushKey}" Color="#FFABABAB"/>               <!--color of the application workspace-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#FFF0F0F0"/>                    <!--face color of a three-dimensional display element-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlDarkBrushKey}" Color="#FFA0A0A0"/>                <!--shadow color of a three-dimensional display element.-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlDarkDarkBrushKey}" Color="DimGray"/>              <!--paints the dark shadow of a three-dimensional display element-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlLightBrushKey}" Color="#FFE3E3E3"/>               <!--light color of a three-dimensional display element-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlLightLightBrushKey}" Color="White"/>              <!--paints the highlight of a three-dimensional display element-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="Black"/>                    <!--color of text in a three-dimensional display element-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.DesktopBrushKey}" Color="Black"/>                        <!--color of the desktop-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.GradientActiveCaptionBrushKey}" Color="#FFB9D1EA"/>      <!--right side color in the gradient of an active window's title bar.-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.GradientInactiveCaptionBrushKey}" Color="#FFD7E4F2"/>    <!--right-side Color in the gradient of an inactive window's title bar.-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.GrayTextBrushKey}" Color="#FF6D6D6D"/>                   <!--color of disabled text-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#FF3399FF"/>                  <!--background of selected items-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="White"/>                  <!--color of the text of selected items-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.HotTrackBrushKey}" Color="#FF0066CC"/>                   <!--color used to designate a hot-tracked item-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveBorderBrushKey}" Color="#FFF4F7FC"/>             <!--color of an inactive window's border-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveCaptionBrushKey}" Color="#FFBFCDDB"/>            <!--background color of an inactive window's title bar-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveCaptionTextBrushKey}" Color="#FF434E54"/>        <!--color of the text of an inactive window's title bar-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.InfoBrushKey}" Color="#FFFFFFE1"/>                       <!--background color for the ToolTip control-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.InfoTextBrushKey}" Color="Black"/>                       <!--color for the ToolTip control.-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuBrushKey}" Color="#FFF0F0F0"/>                       <!--color of a menu's background-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuBarBrushKey}" Color="#FFF0F0F0"/>                    <!--background color for a menu bar-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuHighlightBrushKey}" Color="#FF3399FF"/>              <!--color used to highlight a menu item-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuTextBrushKey}" Color="Black"/>                       <!--color of a menu's text-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.ScrollBarBrushKey}" Color="#FFC8C8C8"/>                  <!--background color of a scroll bar-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="White"/>                         <!--background color in the client area of a window-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowFrameBrushKey}" Color="#FF646464"/>                <!--color of a window frame-->
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="Black" />                    <!--color of the text in the client area of a window.-->
+</ResourceDictionary>

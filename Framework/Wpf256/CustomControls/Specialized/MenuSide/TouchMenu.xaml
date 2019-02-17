@@ -1,0 +1,38 @@
+﻿<UserControl x:Class="Wpf256.CustomControls.TouchMenu"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:cc="clr-namespace:Wpf256.CustomControls"
+             xmlns:ui="clr-namespace:Wpf256"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    
+    <UserControl.Resources>
+        <Style x:Key="btnMenuBackStyle" TargetType="Button" >
+            <Setter Property="ToolTip" Value="Volver"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Path Data="M16,0C24.837036,0 32,7.1629944 32,16 32,24.836975 24.837036,32 16,32 7.1630249,32 0,24.836975 0,16 0,7.1629944 7.1630249,0 16,0z"
+                            Width="17" Height="17" Stretch="Uniform" 
+                            Fill="White"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="{DynamicResource TouchMenuBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+        <Grid x:Name="grdButtons" Grid.Row="0"/>
+        <ui:ccBtnSetting x:Name="btnMenuBack" Grid.Row="1"
+            Click="btnMenuBack_Click" VerticalAlignment="Top"
+            Style="{DynamicResource btnMenuBackStyle}"/>
+    </Grid>
+</UserControl>

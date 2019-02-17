@@ -1,0 +1,32 @@
+﻿<Window x:Class="Wpf256.KeyBindings"
+       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:Wpf256"
+        xmlns:cc="clr-namespace:Wpf256.CustomControls"          
+        WindowStartupLocation="CenterOwner"
+        Title="Combinaciones de Teclas" 
+        WindowStyle="None" 
+        Style="{DynamicResource SkinWindowStyle}" 
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Width="580" Height="553">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" 
+            Width="580" Height="520" CanUserAddRows="False"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding KeyGesture}" 
+                    Header="COMBINACION" Width="100" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding WriteText}" 
+                    Header="TEXTO" Width="458" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+            </DataGrid.Columns>
+        </cc:ccDataGrid>
+    </Grid>
+</Window>

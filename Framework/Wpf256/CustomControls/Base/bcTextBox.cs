@@ -1,0 +1,205 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using System.Globalization;
+
+namespace Wpf256.CustomControls
+{
+    public class bcTextBox : TextBox
+    {
+        public double OriginalWidth = 0;
+        public double OriginalFont = 0;
+
+        public bcTextBox()
+        {
+            SizeChanged += OnSizeChanged;
+            TextChanged += OnTextChanged;
+            Loaded += OnLoaded;
+        }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            KeyBindingsHelper.AddKeyBinding(this, new WriteTextBoxCommand());
+        }
+        #endregion
+
+        #region TextChanged
+        private void OnTextChanged(object sender, TextChangedEventArgs e)
+        {
+            string displayvalue = "";
+            if (!String.IsNullOrWhiteSpace(Text.ToString()))
+            {
+                displayvalue = Text;
+            }
+            ccLblBase ctr = ControlsHelper.FindParentccLblBase(this);
+            if (ctr != null)
+            {
+                ctr.DisplayValue = displayvalue;
+            }
+        }
+        #endregion
+
+        #region SizeChanged
+        private void OnSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            try
+            {
+                Control tmp = sender as Control;
+                if (OriginalWidth == 0 & e.PreviousSize.Width != 0)
+                {
+                    OriginalWidth = e.PreviousSize.Width;
+                    OriginalFont = tmp.FontSize;
+                }
+                if (OriginalWidth != 0)
+                {
+                    double xchange = e.NewSize.Width / OriginalWidth;
+                    tmp.FontSize = OriginalFont * xchange;
+                }
+                //Control tmp = sender as Control;
+                //tmp.FontSize = (e.NewSize.Height - e.NewSize.Height * .05d) / tmp.FontFamily.LineSpacing;
+            }
+            catch (Exception oEx)
+            {
+                CustomControls.TaskDialog.ShowException("RESIZE ERROR BCTEXTBOX", oEx);
+            }
+        }
+        #endregion
+
+        #region OnKeyDown
+        // si se presiona Escape se resetea el contenido del textbox
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            switch (e.Key)
+            {
+                case Key.Escape:
+                    this.Text = "";
+                    break;
+                case Key.Enter:
+                    // traslada el foco al proximo control
+                    FocusNavigationDirection focusDirection = FocusNavigationDirection.Next;
+                    TraversalRequest request = new TraversalRequest(focusDirection);
+                    UIElement elementWithFocus = Keyboard.FocusedElement as UIElement;
+                    if (elementWithFocus != null)
+                        elementWithFocus.MoveFocus(request);
+                    e.Handled = true;
+                    break;
+            }
+        }
+        #endregion
+
+        #region OnGotFocus
+        // al recibir el foco se selecciona todo el contenido del textbox
+        protected override void OnGotFocus(RoutedEventArgs e)
+        {
+            this.SelectAll();
+        }
+        #endregion
+    }
+
+    #region bcTextValid
+    public class bcTextValid : bcTextBox
+    {
+        public bcTextValid()
+        {
+            PreviewTextInput += OnPreviewTextInput;
+        }
+
+        #region PreviewTextInput
+        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            Validation(e);
+        }
+        public virtual void Validation(TextCompositionEventArgs e) { }
+        #endregion
+    }
+    #endregion
+
+    #region bcTextBoxInteger
+    public class bcTextBoxInteger : bcTextValid
+    {
+        /// <summary>
+        /// utilizo tag="0" para blanquear el control en bcApplication MouseDoubleClick
+        /// </summary>
+        public bcTextBoxInteger()
+        {
+            Tag = "0";
+        }
+
+        #region Validation
+        public override void Validation(TextCompositionEventArgs e)
+        {
+            //se convierte a Ascci del la tecla presionada
+            int ascci = Convert.ToInt32(Convert.ToChar(e.Text));
+            //verificamos que se encuentre en ese rango que son entre el 0 y el 9
+            if (ascci >= 48 && ascci <= 57)
+                e.Handled = false;
+            else
+                e.Handled = true;
+        }
+        #endregion
+    }
+    #endregion
+
+    #region bcTextBoxDecimal
+    public class bcTextBoxDecimal : bcTextBox
+    {
+        public bcTextBoxDecimal()
+        {
+            Tag = "0";
+            PreviewTextInput += OnPreviewTextInput;
+        }
+
+        #region PreviewTextInput
+        private void OnPreviewTextInput(object sender, System.Windows.Input.TextCompositionEventArgs e)
+        {
+            bool approvedDecimalPoint = false;
+
+            if (e.Text == ".")
+            {
+                if (!((TextBox)sender).Text.Contains("."))
+                    approvedDecimalPoint = true;
+                ControlsHelper.SendKey(Key.Right);
+            }
+            if (!(char.IsDigit(e.Text, e.Text.Length - 1) || approvedDecimalPoint))
+                e.Handled = true;
+        }
+        #endregion
+    }
+    #endregion
+
+    #region WriteTextBoxCommand
+    public class WriteTextBoxCommand : ICommand
+    {
+        public void Execute(object parameter)
+        {
+            try
+            {
+                object[] param = (object[])parameter;
+                TextBox txt = (TextBox)param[0];
+                txt.Text = param[1].ToString();
+                txt.SelectionStart = txt.Text.Length;
+            }
+            catch { }
+        }
+
+        public bool CanExecute(object parameter)
+        {
+            return true;
+        }
+
+        public event EventHandler CanExecuteChanged;
+    }
+    #endregion
+}

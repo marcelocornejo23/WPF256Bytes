@@ -1,0 +1,133 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using System.Speech.Synthesis;
+
+namespace Wpf256
+{
+    public partial class ucRegs : bcChildWindow
+    {
+        public ucRegs()
+        {
+            Loaded += OnLoaded;
+            Unloaded += base.ucUnLoaded;
+            InitializeComponent();
+        }
+
+        #region Loaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            base.ucLoaded(sender, e);
+            pgbProcess.Width = this.ActualWidth - 180;
+            pgbProcess.OriginalWidth = pgbProcess.Width;
+            Init();
+        }
+        #endregion
+
+        #region Init
+        public void Init()
+        {
+            dkpContainer.IsEnabled = true;
+            btnEnabled(false, false);
+            foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
+            {
+                if (cnp._oEntContext != null)
+                {
+                    if (cnp._oDefContext != null)
+                        Wpf256.InpcHelper.CopyObject(cnp._oDefContext, cnp._oEntContext);
+                    else
+                        Wpf256.InpcHelper.ResetProperties(cnp._oEntContext);
+                }
+                break;
+            }
+        }
+        #endregion
+
+        #region btnCancel
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            if (CustomControls.TaskDialog.ShowNoYes("DESEA CANCELAR ESTE PROCESO") == MessageBoxResult.Yes)
+            {
+                Init();
+                foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
+                {
+                    cnp.Init();
+                    break;
+                }
+            }
+        }
+        #endregion
+
+        #region btnProcess
+        private void btnProcess_Click(object sender, RoutedEventArgs e)
+        {
+            bool IsValid = true;
+            string ValidRequired = "";
+            string ValidBegin = "";
+            foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
+            {
+                ValidRequired = cnp.ValidRequired();
+                if (ValidRequired == "")
+                    ValidBegin = cnp.ValidBeginProcess();
+                break;
+            }
+            if (ValidRequired.Length != 0 || ValidBegin.Length != 0)
+            {
+                IsValid = false;
+                if (ValidRequired.Length != 0)
+                    CustomControls.TaskDialog.ShowWarning("DEBEN COMPLETARSE LOS SIGUIENTES DATOS", ValidRequired);
+                else
+                {
+                    if (ValidBegin.Substring(0, 1) == "*")
+                    {
+                        IsValid = true;
+                        ValidBegin = ValidBegin.Substring(1, ValidBegin.Length - 1);
+                    }
+                    else
+                        CustomControls.TaskDialog.ShowWarning("NO PUEDE INICIARSE ESTE PROCESO", ValidBegin);
+                }
+            }
+            if (IsValid)
+            {
+                if (CustomControls.TaskDialog.ShowNoYes("DESEA EJECUTAR ESE PROCESO", ValidBegin) == MessageBoxResult.Yes)
+                {
+                    btnEnabled(false, false);
+                    string RetVal = "";
+                    try
+                    {
+                        foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
+                        {
+                            cnp.Execute();
+                            break;
+                        }
+                    }
+                    catch (Exception exCmd)
+                    {
+                        RetVal = exCmd.Message;
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region btnEnabled
+        public void btnEnabled(bool canEnabled, bool proEnabled, string ErrMsg="")
+        {
+            btnCancel.IsEnabled = canEnabled;
+            btnProcess.IsEnabled = proEnabled;
+        }
+        #endregion
+    }
+}
+

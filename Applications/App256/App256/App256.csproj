@@ -1,0 +1,318 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{FBA313F9-CB52-4822-8E44-0EF8BB84C1F3}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>App256</RootNamespace>
+    <AssemblyName>App256</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>C:\256Bytes\Deploy\App256\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>3</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Verde.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>6C3BE897DC64CAD6E839D74D7A3D4AC2A14DD687</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>App256_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>true</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup />
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WPFToolkit">
+      <HintPath>..\Wpf256\DLL\WPFToolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="Afip\brAfipCae.cs" />
+    <Compile Include="Clipper\enFactura.cs" />
+    <Compile Include="UserControls\ucTesting1.xaml.cs">
+      <DependentUpon>ucTesting1.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ucTesting2.xaml.cs">
+      <DependentUpon>ucTesting2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ucTesting3.xaml.cs">
+      <DependentUpon>ucTesting3.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ucTesting4.xaml.cs">
+      <DependentUpon>ucTesting4.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ucTesting5.xaml.cs">
+      <DependentUpon>ucTesting5.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ucTesting6.xaml.cs">
+      <DependentUpon>ucTesting6.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ucTesting7.xaml.cs">
+      <DependentUpon>ucTesting7.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ucTesting8.xaml.cs">
+      <DependentUpon>ucTesting8.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ucTesting9.xaml.cs">
+      <DependentUpon>ucTesting9.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Main.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Main.xaml.cs">
+      <DependentUpon>Main.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="UserControls\ucTesting1.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\ucTesting2.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\ucTesting3.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\ucTesting4.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\ucTesting5.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\ucTesting6.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\ucTesting7.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\ucTesting8.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\ucTesting9.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="App256_TemporaryKey.pfx" />
+    <None Include="Certificates\AfipTest\256bytes.crt" />
+    <None Include="Certificates\AfipTest\256bytes.pfx" />
+    <None Include="Certificates\AfipTest\256bytesCSR" />
+    <None Include="Certificates\AfipTest\pioletpetzl15" />
+    <None Include="Certificates\Afip\256bytes.pfx" />
+    <None Include="Certificates\Afip\256bytesCSR" />
+    <None Include="Certificates\Afip\256Bytes_5e08f0e0ea5fc663.crt" />
+    <None Include="Certificates\Afip\pioletpetzl15" />
+    <None Include="Docs\AfipWS\Afip_manualwssrwsconstanciainscripcionv2.0.pdf" />
+    <None Include="Docs\AfipWS\FacturadorMovilTablasCodificacion.xls" />
+    <None Include="Docs\AfipWS\ManualDelDesarrolladorWSCDCV1.pdf" />
+    <None Include="Docs\AfipWS\manual_desarrollador_COMPG_v2_fev1.pdf" />
+    <None Include="Docs\AfipWS\wsaaProduccion.pdf" />
+    <None Include="Docs\AfipWS\wsAfip1-Homologacion.docx" />
+    <None Include="Docs\AfipWS\wsAfip2-Produccion.docx" />
+    <None Include="Docs\AfipWS\wsAfip3-ConsultaCAE.docx" />
+    <None Include="Docs\AfipWS\wsaaHomologacion.pdf" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Framework\Bdl256\Bdl256.csproj">
+      <Project>{c7219317-b07a-405c-9d6f-459c9958e447}</Project>
+      <Name>Bdl256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Framework\Brl256\Brl256.csproj">
+      <Project>{ef3e80d6-7431-4248-9ac6-1e4d29d64f9c}</Project>
+      <Name>Brl256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Framework\Dal256\Dal256.csproj">
+      <Project>{91cba0c3-59c6-4929-b785-3a6b98317ebd}</Project>
+      <Name>Dal256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Framework\Edl256\Edl256.csproj">
+      <Project>{d74108fa-8678-41b5-afdf-aa5f037b97b2}</Project>
+      <Name>Edl256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Framework\Wpf256\Wpf256.csproj">
+      <Project>{26f2a65f-48fb-4e4d-b7b1-3eb8764bf6b9}</Project>
+      <Name>Wpf256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebServices\WslAfipCdCae\WslAfipCdCae.csproj">
+      <Project>{a7d326cd-7ecc-4120-add7-58660de9ad7e}</Project>
+      <Name>WslAfipCdCae</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebServices\WslAfipFElect\WslAfipFElect.csproj">
+      <Project>{6769ec7f-e5fa-4ea8-b3ca-fdaa38b9cbc3}</Project>
+      <Name>WslAfipFElect</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebServices\WslAfipPCuit\WslAfipPCuit.csproj">
+      <Project>{63d65b5a-aa54-42d8-9a6e-db913a2cc364}</Project>
+      <Name>WslAfipPCuit</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebServices\WslSNT\WslSNT.csproj">
+      <Project>{14a02959-4986-40f5-b533-043e418f739b}</Project>
+      <Name>WslSNT</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Splash256Bytes.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.5.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <PublishFile Include="log4net">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\AfipWS\solicitarcae.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="256Bytes.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Verde.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="IWshRuntimeLibrary">
+      <Guid>{F935DC20-1CF0-11D0-ADB9-00C04FD58A0B}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

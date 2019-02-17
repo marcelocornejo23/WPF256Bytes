@@ -1,0 +1,76 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Data;
+using System.Linq;
+using System.Management;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+
+namespace Wpf256.CustomControls
+{
+    public class ccCboPrinterTrays : Wpf256.CustomControls.ccLblComboMul
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            UpdList(cboParameter);
+        }
+        #endregion
+
+        #region UpdList
+        public void UpdList(string PrintFormName)
+        {
+            if (String.IsNullOrWhiteSpace(PrintFormName))
+                PrintFormName = "GENERAL";
+            cboParameter = PrintFormName;
+            Brl256.brPrinterTrays oBrl = new Brl256.brPrinterTrays();
+            try
+            {
+                List<Edl256.edPrinterTray> oEntities = oBrl.GetList(PrintFormName,
+                   Wpf256.bcApplication._UserLog, Wpf256.bcApplication._ComputerName);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val._oItems.Clear();
+                    if (PrintFormName == "GENERAL" & !String.IsNullOrEmpty(bcApplication._PDFPrinterInstalled))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = 0,
+                            Name = bcApplication._PDFPrinterInstalled,
+                            ValStr0 = bcApplication._PDFPrinterInstalled,
+                            ValStr1 = "",
+                        });
+                    }
+                    foreach (Edl256.edPrinterTray oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenBy(x => x.Location))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.PrintTrayID,
+                            Name = oEntity.PrinterTrayName.ToString().Replace(@"\\" + Wpf256.bcApplication._ComputerName + @"\", ""),
+                            ValStr0 = oEntity.PrinterTrayName.ToString(),
+                            ValStr1 = oEntity.Location.ToString(),
+                        });
+                    }
+                    val.SelectedValuePath = "Name";
+                    val.DisplayMemberPath = "Name";
+                    val.UpdList();
+                    val.SelectedIndex = val._oItems.Count == 0 ? 0 : 1;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+}

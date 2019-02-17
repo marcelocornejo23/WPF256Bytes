@@ -1,0 +1,272 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="clr-namespace:Wpf256"
+                    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Wpf256;component/Themes/Styles/StylesDataGridCell.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/Themes/Styles/StylesDataGridEdit.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/Themes/Styles/StylesDataGridHeader.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/Themes/Styles/StylesDataGridRow.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/Themes/Styles/StylesDataGridTemplates.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <SolidColorBrush x:Key="GridBackground" Color="WhiteSmoke"/>
+    <SolidColorBrush x:Key="GridLines" Color="Black"/>
+    <SolidColorBrush x:Key="GridAlternatingRowBackground" Color="LightGray"/>
+    <SolidColorBrush x:Key="GridAlternatingRowForeground" Color="Black"/>
+    <SolidColorBrush x:Key="GridColumnTotalBackground" Color="LightGray"/>
+    <SolidColorBrush x:Key="GridColumnTotalForeground" Color="Black"/>
+
+    <Style x:Key="DataGridBaseStyle" TargetType="{x:Type DataGrid}">
+        <Setter Property="RowHeaderWidth" Value="0"/>
+        <Setter Property="AutoGenerateColumns" Value="False"/>
+        <Setter Property="CanUserResizeColumns" Value="False"/>
+        <Setter Property="GridLinesVisibility" Value="All"/>
+        <Setter Property="SelectionUnit" Value="FullRow"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource GridLines}"/>
+        <Setter Property="Background" Value="{DynamicResource GridBackground}"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="Visible"/>
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridColumnHeaderStyle}"/>
+        <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle}"/>
+        <Setter Property="CellStyle" Value="{StaticResource DatagridCellStyle}"/>
+        <Setter Property="MinColumnWidth" Value="5"/>
+        <Setter Property="IsTabStop" Value="True"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="EnableColumnVirtualization" Value="True"/>
+        <Setter Property="EnableRowVirtualization" Value="True"/>
+        <Setter Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="True"/>
+        <Setter Property="VirtualizingPanel.ScrollUnit" Value="Item"/>
+        <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling"/>
+    </Style>
+
+    <Style x:Key="DataGridStyle" TargetType="{x:Type DataGrid}"
+        BasedOn="{StaticResource DataGridBaseStyle}">
+        <!--<Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling"/>-->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type DataGrid}">
+                    <Border Background="{TemplateBinding Background}"
+					        BorderBrush="{TemplateBinding BorderBrush}"
+					        BorderThickness="2"
+					        CornerRadius="5"
+					        Padding="{TemplateBinding Padding}"
+					        SnapsToDevicePixels="True">
+                        <ScrollViewer x:Name="DG_ScrollViewer" Focusable="false">
+                            <ScrollViewer.Template>
+                                <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Button Width="{Binding CellsPanelHorizontalOffset,
+										                        RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"
+										        Command="{x:Static DataGrid.SelectAllCommand}"
+										        Focusable="false"
+										        Style="{DynamicResource {ComponentResourceKey ResourceId=DataGridSelectAllButtonStyle,
+										                                                      TypeInTargetAssembly={x:Type DataGrid}}}"
+										        Visibility="{Binding HeadersVisibility,
+										                             ConverterParameter={x:Static DataGridHeadersVisibility.All},
+										                             Converter={x:Static DataGrid.HeadersVisibilityConverter},
+										                             RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                                        <DataGridColumnHeadersPresenter x:Name="PART_ColumnHeadersPresenter"
+										                                Grid.Column="1"
+										                                Visibility="{Binding HeadersVisibility,
+										                                                     ConverterParameter={x:Static DataGridHeadersVisibility.Column},
+										                                                     Converter={x:Static DataGrid.HeadersVisibilityConverter},
+										                                                     RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                                        <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"
+										                        Grid.Row="1"
+										                        Grid.ColumnSpan="2"
+										                        CanContentScroll="{TemplateBinding CanContentScroll}" />
+                                        <ScrollBar x:Name="PART_VerticalScrollBar"
+										           Grid.Row="1"
+										           Grid.Column="2"
+										           Maximum="{TemplateBinding ScrollableHeight}"
+										           Orientation="Vertical"
+										           Style="{DynamicResource MyScrollBar}"
+										           ViewportSize="{TemplateBinding ViewportHeight}"
+										           Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
+										           Value="{Binding VerticalOffset,
+										                           Mode=OneWay,
+										                           RelativeSource={RelativeSource TemplatedParent}}" />
+                                        <Grid Grid.Row="2" Grid.Column="1">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="{Binding NonFrozenColumnsViewportHorizontalOffset, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <ScrollBar x:Name="PART_HorizontalScrollBar"
+											           Grid.Column="1"
+											           Maximum="{TemplateBinding ScrollableWidth}"
+											           Orientation="Horizontal"
+											           ViewportSize="{TemplateBinding ViewportWidth}"
+											           Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}"
+											           Value="{Binding HorizontalOffset,
+											                           Mode=OneWay,
+											                           RelativeSource={RelativeSource TemplatedParent}}" />
+                                        </Grid>
+                                    </Grid>
+                                </ControlTemplate>
+                            </ScrollViewer.Template>
+                            <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </ScrollViewer>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DataGridDetailStyle" TargetType="{x:Type DataGrid}"
+        BasedOn="{StaticResource DataGridStyle}">           
+        <Setter Property="RowStyle" Value="{StaticResource DataGridRowBaseStyle}"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
+    </Style>    
+    
+    <Style x:Key="DataGridQueryStyle" TargetType="{x:Type DataGrid}"
+        BasedOn="{StaticResource DataGridStyle}">
+        <Setter Property="RowHeaderWidth" Value="0"/>
+        <Setter Property="IsReadOnly" Value="True"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="CanUserDeleteRows" Value="False"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="CanUserReorderColumns" Value="False"/>
+        <Setter Property="CanUserSortColumns" Value="False"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
+    </Style>
+
+    <Style x:Key="DataGridProcStyle" TargetType="{x:Type DataGrid}"
+        BasedOn="{StaticResource DataGridStyle}">
+        <Setter Property="IsReadOnly" Value="True"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="CanUserDeleteRows" Value="False"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="CanUserReorderColumns" Value="False"/>
+        <Setter Property="CanUserSortColumns" Value="False"/>
+        <Setter Property="GridLinesVisibility" Value="All"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridColumnHeaderWrapStyle}"/>
+    </Style>
+
+    <Style x:Key="DataGridEditBaseStyle" TargetType="{x:Type DataGrid}"
+        BasedOn="{StaticResource DataGridStyle}">
+        <Setter Property="SelectionUnit" Value="FullRow"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="Cycle"/>
+        <Setter Property="IsReadOnly" Value="False"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="CanUserDeleteRows" Value="True"/>
+        <Setter Property="CanUserAddRows" Value="True"/>
+        <Setter Property="CanUserReorderColumns" Value="False"/>
+        <Setter Property="CanUserSortColumns" Value="False"/>
+        <Setter Property="GridLinesVisibility" Value="All"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
+        <!--<Setter Property="RowHeaderStyle" Value="{StaticResource DataGridRowHeaderEditStyle}"/>
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridColumnHeaderWrapStyle}"/>-->
+    </Style>    
+    
+    <Style x:Key="DataGridEditStyle" TargetType="{x:Type DataGrid}"
+        BasedOn="{StaticResource DataGridStyle}">
+        <Setter Property="SelectionUnit" Value="FullRow"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="Cycle"/>
+        <Setter Property="IsReadOnly" Value="False"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="CanUserDeleteRows" Value="True"/>
+        <Setter Property="CanUserAddRows" Value="True"/>
+        <Setter Property="CanUserReorderColumns" Value="False"/>
+        <Setter Property="CanUserSortColumns" Value="False"/>
+        <Setter Property="GridLinesVisibility" Value="All"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
+        <Setter Property="RowHeaderStyle" Value="{StaticResource DataGridRowHeaderEditStyle}"/>
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridColumnHeaderWrapStyle}"/>
+    </Style>
+
+    <Style x:Key="DataGridEditErrorStyle" TargetType="{x:Type DataGrid}"
+        BasedOn="{StaticResource DataGridEditStyle}">
+        <Setter Property="RowValidationErrorTemplate">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Style="{DynamicResource DataGridBorRowHeaderStyle}" Height="20">
+                        <TextBlock  Width="15"
+                            ToolTip="{Binding RelativeSource={RelativeSource
+                                FindAncestor, AncestorType={x:Type DataGridRow}},
+                                Path=(Validation.Errors)[0].ErrorContent}">
+                            <Path Margin="2,2,2,2"
+				                HorizontalAlignment="Center"
+				                VerticalAlignment="Center"
+				                Data="M5.1163335,0C6.4203386,-9.1704351E-08,7.7243743,0.4009941,8.7273803,1.4039678L16.150495,8.1248624 23.27359,1.704927C25.27963,-0.10003502 28.489671,-0.10003502 30.495712,1.704927 32.502731,3.5109269 32.502731,6.4198744 30.495712,8.2258736L23.373596,14.745721 30.094705,20.864637C32.100749,22.670576 32.100749,25.579523 30.094705,27.385523 28.088663,29.190485 24.878623,29.190485 22.871604,27.385523L16.150495,21.26563 9.1293941,27.585531C7.122345,29.39147 3.9123056,29.39147 1.9062939,27.585531 -0.099748187,25.780569 -0.099748187,22.870584 1.9062939,21.065622L8.9283719,14.745721 1.5052868,7.9248535C-0.50176227,6.1188537 -0.50176227,3.2099065 1.5052868,1.4039678 2.5082927,0.50200556 3.8122978,-9.1704351E-08 5.1163335,0z"
+				                Fill="Red">
+                                <Path.LayoutTransform>
+                                    <ScaleTransform ScaleX="0.3" ScaleY="0.3"/>
+                                </Path.LayoutTransform>                
+                            </Path>
+                        </TextBlock>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DataGridAlternatingTotalStyle" TargetType="{x:Type DataGrid}">
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="Hidden"/>
+        <Setter Property="RowHeaderWidth" Value="0"/>
+        <Setter Property="AutoGenerateColumns" Value="False"/>
+        <Setter Property="CanUserResizeColumns" Value="false"/>
+        <Setter Property="CanUserDeleteRows" Value="False"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="CanUserReorderColumns" Value="False"/>
+        <Setter Property="CanUserSortColumns" Value="False"/>
+        <Setter Property="GridLinesVisibility" Value="All"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="SelectionUnit" Value="FullRow"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource GridLines}"/>
+        <Setter Property="Background" Value="{DynamicResource GridBackground}"/>
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridColumnHeaderStyle}"/>
+        <Setter Property="RowStyle" Value="{DynamicResource DatagridRowAlternatingRowPathStyle}"/>
+    </Style>
+
+    <Style x:Key="DataGridTemplateBaseStyle" TargetType="{x:Type DataGrid}">
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="Hidden"/>
+        <Setter Property="RowHeaderWidth" Value="0"/>
+        <Setter Property="AutoGenerateColumns" Value="False"/>
+        <Setter Property="CanUserResizeColumns" Value="false"/>
+        <Setter Property="CanUserDeleteRows" Value="False"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="CanUserReorderColumns" Value="False"/>
+        <Setter Property="CanUserSortColumns" Value="False"/>
+        <Setter Property="GridLinesVisibility" Value="All"/>
+        <Setter Property="FontSize" Value="9"/>
+        <Setter Property="SelectionUnit" Value="FullRow"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource GridLines}"/>
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridTemplateHeaderStyle}"/>
+        <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle}"/>
+    </Style>    
+    
+    <Style x:Key="DataGridRowDetailTempBaseStyle" TargetType="{x:Type DataGrid}"
+        BasedOn="{StaticResource DataGridBaseStyle}">
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridColumnHeaderTemplateStyle}"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="Visible"/>
+    </Style>
+    
+    <Style x:Key="DataGridRowDetailTempEditStyle" TargetType="{x:Type DataGrid}"
+        BasedOn="{StaticResource DataGridRowDetailTempBaseStyle}">
+        <Setter Property="VerticalScrollBarVisibility" Value="Hidden"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>        
+        <Setter Property="Height" Value="40"/>
+    </Style>    
+
+</ResourceDictionary>

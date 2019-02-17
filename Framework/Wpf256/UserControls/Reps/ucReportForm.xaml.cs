@@ -1,0 +1,126 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace Wpf256
+{
+    public partial class ucReportForm : UserControl
+    {
+        public string ParentFormID;
+        public double WinWidth;
+        public double WinHeight;
+        public int ZoomFactor;
+        public bool Report;
+
+        public ucReportForm()
+        {
+            InitializeComponent();
+            Loaded += OnLoaded;
+        }
+
+        #region Loaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            this.Width = WinWidth;
+            this.Height = WinHeight;
+            SetReport();
+        }
+        #endregion
+
+        #region TabReport
+        public void TabReport()
+        {
+            SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer rv = new SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer();
+            //rv.ViewerCore.EnableDrillDown = false;
+            rv.ViewerCore.ZoomFactor = ZoomFactor;
+            rv.Height = this.Height-20;
+            rv.Width = this.Width;
+            rv.EnableToolTips = false;
+            rv.ToggleSidePanel = SAPBusinessObjects.WPF.Viewer.Constants.SidePanelKind.None;
+            rv.ShowCopyButton = false;
+            rv.ShowExportButton = true;
+            rv.ShowGoToPageButton = true;
+            rv.ShowLogo = false;
+            rv.ShowNextPageButton = true;
+            rv.ShowOpenFileButton = false;
+            rv.ShowPrevPageButton = true;
+            rv.ShowPrintButton = true;
+            rv.ShowRefreshButton = false;
+            rv.ShowSearchTextButton = true;
+            rv.ShowStatusbar = true;
+            rv.ShowToggleSidePanelButton = false;
+            foreach (FrameworkElement tc in ControlsHelper.FindLogicalChildren<FrameworkElement>(rv))
+            {
+                if (tc is TabControl)
+                {
+                    TabControl var = (TabControl)tc;
+                    Style s = new Style();
+                    s.Setters.Add(new Setter(UIElement.VisibilityProperty, Visibility.Collapsed));
+                    var.ItemContainerStyle = s;
+                    break;
+                }
+            }
+            CustomControls.bcTabItem ti = new CustomControls.bcTabItem();
+            ti.Style = (Style)FindResource("TabItemRepsStyle");
+            ti.Content = rv;
+            int j = tabChildReps.Items.Count;
+            tabChildReps.Items.Add(ti);
+            tabChildReps.SelectedItem = ti;
+         }
+        #endregion
+
+        #region SetReport
+        private void SetReport()
+        {
+            bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+            if (Win != null)
+            {
+                var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                if (Men != null)
+                {
+                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                    if (Con != null)
+                    {
+                        for (int i = 0; i < Con.Children.Count; i++)
+                        {
+                            Wpf256.MdiChild mdiChild = Con.Children[i];
+                            if (mdiChild is MdiForm)
+                            {
+                                if (mdiChild.FormID == ParentFormID)
+                                {
+                                    if (Report)
+                                    {
+                                        foreach (ucReps rep in ControlsHelper.FindVisualChildren<ucReps>(mdiChild))
+                                        {
+                                            rep.PreviewReport(this);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        foreach (cnDocs rep in ControlsHelper.FindVisualChildren<cnDocs>(mdiChild))
+                                        {
+                                            rep.PreviewReport(this);
+                                        }
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
+    }
+}

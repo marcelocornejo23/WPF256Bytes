@@ -1,0 +1,1026 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Reflection;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Drawing;
+using System.Runtime.Remoting.Metadata.W3cXsd2001;
+using System.Windows.Media.Imaging;
+using System.Drawing.Imaging;
+
+namespace Edl256
+{
+    public class Helper
+    {
+        #region StrZero
+        public static string StrZero(int i, int Lenght)
+        {
+            string result = i.ToString();
+            result = result.Trim();
+            if (result.Length >= Lenght)
+                return result.Substring(0, Lenght);
+            else
+            {
+                string zeros = "";
+                for (int j = 1; j <= Lenght - result.Length; j++)
+                {
+                    zeros = zeros + "0";
+                }
+                return zeros + result;
+            }
+        }
+        #endregion
+
+        #region GS1Code
+        public static string GS1Code(string TraceCode, int SerieLength = 0, int BatchLength = 0)
+        {
+            /// 01077953830004352109227282, 0, 0
+            /// 0107790375000097171807101116071110BPUK21BPUK001634, 0, 4
+            /// 01077912345678901012341711111121123411101010, 4, 4
+            /// 4147798168090003211234567
+            string Result = "";
+            try
+            {
+                string GS1Code = TraceCode;
+                int i = 0;
+                while (true)
+                {
+                    i++;
+                    if (i == 200)
+                    {
+                        Result = "";
+                        break;
+                    }
+                    string PartCode = GS1Part(GS1Code, SerieLength, BatchLength);
+                    if (PartCode.Length == 0)
+                        break;
+                    Result = Result + (Result.Length != 0 ? " " : "") + PartCode;
+                    GS1Code = GS1Code.Substring(PartCode.Length - 3, GS1Code.Length - (PartCode.Length - 3));
+                }
+            }
+            catch { }
+            return Result;
+        }
+
+        private static string GS1Part(string PartCode, int SerieLength, int BatchLength)
+        {
+            string Result = "";
+            try
+            {
+                switch (PartCode.Substring(0, 2))
+                {
+                    case "01":  // serie gtin
+                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 14);
+                        break;
+                    case "02":  // pack gtin
+                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 14);
+                        break;
+                    case "41":  // serie gln
+                        Result = "(" + PartCode.Substring(0, 3) + ") " + PartCode.Substring(3, 13);
+                        break;
+                    case "11":  // fecha de produccion
+                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 6);
+                        break;
+                    case "17":  // fecha de vencimiento
+                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 6);
+                        break;
+                    case "21":  // numero de serie
+                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, (SerieLength != 0 ? SerieLength : PartCode.Length - 2));
+                        break;
+                    case "10":  // numero de lote
+                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, (BatchLength != 0 ? BatchLength : PartCode.Length - 2));
+                        break;
+                }
+            }
+            catch { }
+            return Result;
+        }
+        #endregion
+
+        #region GS1CodeSeparators
+        public static string GS1CodeSeparators(string TraceCode, int Separator1 = 0, int Separator2 = 0)
+        {
+            /// 01077953830004352109227282, 0, 0
+            /// 0107790375000097171807101116071110BPUK21BPUK001634, 38, 0
+            /// 01077912345678901012341711111121123411101010, 22, 36
+            /// 4147798168090003211234567
+            string Result = "";
+            try
+            {
+                string GS1Code = TraceCode;
+                if (Separator1 != 0 & TraceCode.Length > Separator1)
+                {
+                    GS1Code = TraceCode.Substring(0, Separator1) + "*";
+                    if (Separator2 != 0 & TraceCode.Length > Separator2)
+                        GS1Code = GS1Code + TraceCode.Substring(Separator1, Separator2 - Separator1) + "*" +
+                            TraceCode.Substring(Separator2, TraceCode.Length - Separator2);
+                    else
+                        GS1Code = GS1Code +
+                            TraceCode.Substring(Separator1, TraceCode.Length - Separator1);
+                }
+                GS1Code = GS1Code + "*";
+                int i = 0;
+                while (true)
+                {
+                    i++;
+                    if (i == 200)
+                    {
+                        Result = "";
+                        break;
+                    }
+                    string PartCode = GS1PartSeparators(GS1Code);
+                    if (PartCode.Length == 0)
+                        break;
+                    Result = Result + (Result.Length != 0 ? " " : "") + PartCode.Replace("*", "");
+                    GS1Code = GS1Code.Substring(PartCode.Length - 3, GS1Code.Length - (PartCode.Length - 3));
+                }
+            }
+            catch { }
+            return Result;
+        }
+
+        private static string GS1PartSeparators(string PartCode)
+        {
+            string Result = "";
+            try
+            {
+                switch (PartCode.Substring(0, 2))
+                {
+                    case "01":  // serie gtin
+                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 14);
+                        break;
+                    case "02":  // pack gtin
+                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 14);
+                        break;
+                    case "41":  // serie gln
+                        Result = "(" + PartCode.Substring(0, 3) + ") " + PartCode.Substring(3, 13);
+                        break;
+                    case "11":  // fecha de produccion
+                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 6);
+                        break;
+                    case "17":  // fecha de vencimiento
+                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 6);
+                        break;
+                    case "21":  // numero de serie
+                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, PartCode.IndexOf("*") - 1);
+                        break;
+                    case "10":  // numero de lote
+                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, PartCode.IndexOf("*") - 1);
+                        break;
+                }
+            }
+            catch { }
+            return Result;
+        }
+        #endregion
+
+        #region ConvertToInteger
+        public static Int32 ConvertToInt32(string Value)
+        {
+            Int32 Result = 0;
+            try
+            {
+                if (!String.IsNullOrEmpty(Value))
+                    Result = Convert.ToInt32(Value);
+            }
+            catch { }
+            return Result;
+        }
+
+        public static Int32 ConvertToInt32(object Value)
+        {
+            Int32 Result = 0;
+            try
+            {
+                if (!String.IsNullOrEmpty(Value.ToString()))
+                    Result = Convert.ToInt32(Value);
+            }
+            catch { }
+            return Result;
+        }
+
+        public static Int16 ConvertToInt16(object Value)
+        {
+            Int16 Result = 0;
+            try
+            {
+                if (!String.IsNullOrEmpty(Value.ToString()))
+                    Result = Convert.ToInt16(Value);
+            }
+            catch { }
+            return Result;
+        }
+
+        public static Int64 ConvertToInt64(object Value)
+        {
+            Int64 Result = 0;
+            try
+            {
+                if (!String.IsNullOrEmpty(Value.ToString()))
+                    Result = Convert.ToInt64(Value);
+            }
+            catch { }
+            return Result;
+        }
+        #endregion
+
+        #region ConverToBoolean
+        public static bool? ConvertToBoolean(object Value)
+        {
+            bool? Result = null;
+            try
+            {
+                if (!String.IsNullOrEmpty(Value.ToString()))
+                    Result = Convert.ToBoolean(Value);
+            }
+            catch { }
+            return Result;
+        }
+
+        public static bool ConvertToBool(object Value)
+        {
+            bool Result = false;
+            try
+            {
+                if (!String.IsNullOrEmpty(Value.ToString()))
+                    Result = Convert.ToBoolean(Value);
+            }
+            catch { }
+            return Result;
+        }
+        #endregion
+
+        #region ConvertDate
+        public static string DateToYYMM(DateTime Date)
+        {
+            string retval = "";
+            if (Date.Year > 2001)
+                retval = StrZero(Date.Year, 4).Substring(2, 2) + StrZero(Date.Month, 2);
+            return retval;
+        }
+        public static string DateToDDMMYY(DateTime Date)
+        {
+            string retval = "";
+            if (Date.Year > 2001)
+                retval = StrZero(Date.Day, 2) + StrZero(Date.Month, 2) + StrZero(Date.Year, 4).Substring(2, 2);
+            return retval;
+        }
+        public static string DateToDDMMYYYY(DateTime Date)
+        {
+            string retval = "";
+            if (Date.Year > 2001)
+                retval = StrZero(Date.Day, 2) + StrZero(Date.Month, 2) + StrZero(Date.Year, 4);
+            return retval;
+        }
+        public static string DateToYYYYMMDD(DateTime Date)
+        {
+            string retval = "";
+            if (Date.Year > 2001)
+                retval = StrZero(Date.Year, 4) + StrZero(Date.Month, 2) + StrZero(Date.Day, 2);
+            return retval;
+        }
+        #endregion
+
+        #region Calculate
+        public static bool IsDivisble(int x, int n)
+        {
+            bool Result = false;
+            if (x > 0 & n > 0)
+            {
+                Result = (x % n) == 0;
+            }
+            return Result;
+        }
+
+        public static bool IsDivisbleAndApproximate(int x, int y, int n)
+        {
+            bool Result = false;
+            if (x > 0 & y > 0 & n > 0)
+            {
+                Result = (x % n) == 0;
+                if (Result)
+                {
+                    if (x > y)
+                        Result = (x / n) - (y / n) <= 1 ? true : false;
+                    else
+                        Result = (y / n) - (x / n) <= 1 ? true : false;
+                }
+            }
+            return Result;
+        }
+
+        public static int CalculateApproximate(int x, int n, bool add)
+        {
+            int Result = 0;
+            if (x > 0 & n > 0)
+            {
+                if ((x % n) == 0)
+                {
+                    Result = x;
+                }
+                else
+                {
+                    int d = x / n;
+                    if (add)
+                    {
+                        Result = (d + 1) * n;
+                    }
+                    else
+                    {
+                        Result = d * n;
+                    }
+                }
+            }
+            return Result;
+        }
+        #endregion
+
+        #region IsNumeric
+        public static Boolean IsNumeric(string stringToTest)
+        {
+            return Regex.IsMatch(stringToTest, @"^\d+$");
+        }
+        #endregion
+
+        #region FileDelete
+        public static void DeleteFile(string FilePath)
+        {
+            try
+            {
+                if (File.Exists(FilePath))
+                {
+                    File.Delete(FilePath);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+    }
+
+    public class InpcHelper
+    {
+        #region ResetProperty
+        public static void ResetProperty(INotifyPropertyChanged obj, string PropertyName)
+        {
+            if (obj != null)
+            {
+                Type type = obj.GetType();
+                PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                    BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+                foreach (PropertyInfo item in properties)
+                {
+                    if (item.Name.ToLower() == PropertyName.ToLower())
+                    {
+                        switch (item.PropertyType.FullName)
+                        {
+                            case "System.String":
+                                item.SetValue(obj, "");
+                                break;
+                            case "System.Boolean":
+                                item.SetValue(obj, false);
+                                break;
+                            case "System.Decimal":
+                                item.SetValue(obj, 0);
+                                break;
+                            case "System.Int16":
+                                item.SetValue(obj, 0);
+                                break;
+                            case "System.Int32":
+                                item.SetValue(obj, 0);
+                                break;
+                            case "System.Int64":
+                                item.SetValue(obj, 0);
+                                break;
+                            case "System.DateTime":
+                                item.SetValue(obj, new DateTime(2001, 01, 01));
+                                break;
+                            default:
+                                item.SetValue(obj, null);
+                                break;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region ResetProperties
+        public static void ResetProperties(INotifyPropertyChanged obj)
+        {
+            Type type = obj.GetType();
+
+            Edl256.cmBaseINPC obl = (Edl256.cmBaseINPC)obj;
+            if (obl != null) obl.ResetList();
+
+            PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+            foreach (PropertyInfo item in properties)
+            {
+                switch (item.PropertyType.FullName)
+                {
+                    case "System.String":
+                        item.SetValue(obj, "");
+                        break;
+                    case "System.Boolean":
+                        item.SetValue(obj, false);
+                        break;
+                    case "System.Decimal":
+                        item.SetValue(obj, (decimal)0);
+                        break;
+                    case "System.Int16":
+                        item.SetValue(obj, 0);
+                        break;
+                    case "System.Int32":
+                        item.SetValue(obj, 0);
+                        break;
+                    case "System.Int64":
+                        item.SetValue(obj, 0);
+                        break;
+                    case "System.DateTime":
+                        item.SetValue(obj, new DateTime(2001, 01, 01));
+                        break;
+                    default:
+                        item.SetValue(obj, null);
+                        break;
+                }
+            }
+        }
+        #endregion
+
+        #region GetPropertyInfo
+        public static PropertyInfo GetPropertyInfo(INotifyPropertyChanged obj, string propertyname)
+        {
+            PropertyInfo RetVal = null;
+            try
+            {
+                Type type = obj.GetType();
+                RetVal = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                                BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).Where(x => x.Name.ToLower() == propertyname).First();
+            }
+            catch { }
+            return RetVal;
+        }
+        #endregion
+
+        #region GetCustomAttibutePropertyInfo
+        public static PropertyInfo GetCustomAttributePropertyInfo(INotifyPropertyChanged obj, string HelpText)
+        {
+            PropertyInfo RetVal = null;
+            try
+            {
+                PropertyInfo[] properties = obj.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                    BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null &&
+                    p.GetCustomAttributes(typeof(HelpAttribute), true).Length > 0).ToArray();
+                foreach (PropertyInfo prop in properties)
+                {
+                    object[] attrs = prop.GetCustomAttributes(true);
+                    foreach (object attr in attrs)
+                    {
+                        HelpAttribute helpAttr = attr as HelpAttribute;
+                        if (helpAttr != null)
+                        {
+                            if (HelpText == helpAttr.HelpText)
+                            {
+                                RetVal = prop;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
+            return RetVal;
+        }
+        #endregion
+
+        #region GetValuePrimaryKey
+        public static int GetValuePrimaryKey(INotifyPropertyChanged obj)
+        {
+            int Value = 0;
+            PropertyInfo PrimaryKey = GetCustomAttributePropertyInfo(obj, "PrimaryKey");
+            if (PrimaryKey != null)
+            {
+                if (PrimaryKey.GetValue(obj) != null)
+                    Value = (int)PrimaryKey.GetValue(obj);
+            }
+            return Value;
+        }
+        #endregion
+
+        #region CopyObject
+        public static void CopyObject(INotifyPropertyChanged objSource, INotifyPropertyChanged objTarget)
+        {
+            Edl256.cmBaseINPC obl = (Edl256.cmBaseINPC)objTarget;
+            if (obl != null) obl.ResetList();
+            var propInfo = objSource.GetType().GetProperties();
+            foreach (var item in propInfo)
+            {
+                if (item.CanWrite)
+                {
+                    objTarget.GetType().GetProperty(item.Name).SetValue(objTarget, item.GetValue(objSource, null), null);
+                }
+            }
+        }
+        #endregion
+
+        #region SetProperty
+        public static void SetProperty(INotifyPropertyChanged obj, string PropertyName, string Value)
+        {
+            Type type = obj.GetType();
+            PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+            foreach (PropertyInfo item in properties)
+            {
+                if (item.Name.ToLower() == PropertyName.ToLower())
+                {
+                    item.SetValue(obj, Value);
+                    break;
+                }
+            }
+        }
+        public static void SetProperty(INotifyPropertyChanged obj, string PropertyName, bool Value)
+        {
+            Type type = obj.GetType();
+            PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+            foreach (PropertyInfo item in properties)
+            {
+                if (item.Name.ToLower() == PropertyName.ToLower())
+                {
+                    item.SetValue(obj, Value);
+                    break;
+                }
+            }
+        }
+        public static void SetProperty(INotifyPropertyChanged obj, string PropertyName, int Value)
+        {
+            Type type = obj.GetType();
+            PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+            foreach (PropertyInfo item in properties)
+            {
+                if (item.Name.ToLower() == PropertyName.ToLower())
+                {
+                    item.SetValue(obj, Value);
+                    break;
+                }
+            }
+        }
+        public static void SetProperty(INotifyPropertyChanged obj, string PropertyName, double Value)
+        {
+            Type type = obj.GetType();
+            PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+            foreach (PropertyInfo item in properties)
+            {
+                if (item.Name.ToLower() == PropertyName.ToLower())
+                {
+                    item.SetValue(obj, Value);
+                    break;
+                }
+            }
+        }
+        public static void SetProperty(INotifyPropertyChanged obj, string PropertyName, DateTime Value)
+        {
+            Type type = obj.GetType();
+            PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+            foreach (PropertyInfo item in properties)
+            {
+                if (item.Name.ToLower() == PropertyName.ToLower())
+                {
+                    item.SetValue(obj, Value);
+                    break;
+                }
+            }
+        }
+        #endregion
+
+        #region ValidEmptyProperty
+        public static bool ValidEmptyProperty(INotifyPropertyChanged obj, string PropertyName)
+        {
+            bool Result = false;
+            Type type = obj.GetType();
+            PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+            foreach (PropertyInfo item in properties)
+            {
+                if (item.Name.ToLower() == PropertyName.ToLower())
+                {
+                    switch (item.PropertyType.FullName)
+                    {
+                        case "System.String":
+                            string valstr = (string)item.GetValue(obj);
+                            Result = string.IsNullOrEmpty(valstr);
+                            break;
+                        case "System.Decimal":
+                            decimal valdec = (decimal)item.GetValue(obj);
+                            if (valdec == 0) Result = true;
+                            break;
+                        case "System.Int16":
+                            Int16 valint16 = (Int16)item.GetValue(obj);
+                            if (valint16 == 0) Result = true;
+                            break;
+                        case "System.Int32":
+                            Int32 valint32 = (Int32)item.GetValue(obj);
+                            if (valint32 == 0) Result = true;
+                            break;
+                        case "System.Int64":
+                            Int64 valint64 = (Int64)item.GetValue(obj);
+                            if (valint64 == 0) Result = true;
+                            break;
+                        case "System.DateTime":
+                            DateTime valDT = (DateTime)item.GetValue(obj);
+                            if (valDT == new DateTime(2001, 01, 01)) Result = true;
+                            break;
+                    }
+                    break;
+                }
+            }
+            return Result;
+        }
+        #endregion
+
+        #region GetValueProperty
+        public static string GetValueProperty(INotifyPropertyChanged obj, string PropertyName)
+        {
+            string Value = "";
+            if (obj != null)
+            {
+                Type type = obj.GetType();
+                PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                    BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+                foreach (PropertyInfo item in properties)
+                {
+                    if (item.Name.ToLower() == PropertyName.ToLower())
+                    {
+                        if (item.GetValue(obj) != null)
+                            Value = item.GetValue(obj).ToString();
+                        break;
+                    }
+                }
+            }
+            return Value;
+        }
+
+        public static string GetValueProperty(INotifyPropertyChanged obj, string PropertyName, bool IncludeReadOnly)
+        {
+            string Value = "";
+            if (obj != null)
+            {
+                Type type = obj.GetType();
+                PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                    BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null).ToArray();
+                foreach (PropertyInfo item in properties)
+                {
+                    if (item.Name.ToLower() == PropertyName.ToLower())
+                    {
+                        if (item.GetValue(obj) != null)
+                            Value = item.GetValue(obj).ToString();
+                        break;
+                    }
+                }
+            }
+            return Value;
+        }
+
+        public static bool GetValuePropertyBool(INotifyPropertyChanged obj, string PropertyName)
+        {
+            bool Value = false;
+            if (obj != null)
+            {
+                Type type = obj.GetType();
+                PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                    BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null).ToArray();
+                //BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+                foreach (PropertyInfo item in properties)
+                {
+                    if (item.Name.ToLower() == PropertyName.ToLower())
+                    {
+                        if (item.GetValue(obj) != null)
+                            Value = (bool)item.GetValue(obj);
+                        break;
+                    }
+                }
+            }
+            return Value;
+        }
+        public static int GetValuePropertyInt(INotifyPropertyChanged obj, string PropertyName)
+        {
+            int Value = 0;
+            if (obj != null)
+            {
+                Type type = obj.GetType();
+                PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                    BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+                foreach (PropertyInfo item in properties)
+                {
+                    if (item.Name.ToLower() == PropertyName.ToLower())
+                    {
+                        if (item.GetValue(obj) != null)
+                            Value = (int)item.GetValue(obj);
+                        break;
+                    }
+                }
+            }
+            return Value;
+        }
+        public static double GetValuePropertyDouble(INotifyPropertyChanged obj, string PropertyName)
+        {
+            double Value = 0;
+            if (obj != null)
+            {
+                Type type = obj.GetType();
+                PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                    BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+                foreach (PropertyInfo item in properties)
+                {
+                    if (item.Name.ToLower() == PropertyName.ToLower())
+                    {
+                        if (item.GetValue(obj) != null)
+                            Value = (double)item.GetValue(obj);
+                        break;
+                    }
+                }
+            }
+            return Value;
+        }
+        public static DateTime GetValuePropertyDateTime(INotifyPropertyChanged obj, string PropertyName)
+        {
+            DateTime Value = new DateTime(2001, 01, 01);
+            if (obj != null)
+            {
+                Type type = obj.GetType();
+                PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                    BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+                foreach (PropertyInfo item in properties)
+                {
+                    if (item.Name.ToLower() == PropertyName.ToLower())
+                    {
+                        if (item.GetValue(obj) != null)
+                            Value = (DateTime)item.GetValue(obj);
+                        break;
+                    }
+                }
+            }
+            return Value;
+        }
+        #endregion
+
+        #region TypeHelper
+        public static class TypeHelper
+        {
+            public static object GetPropertyValue(object obj, string name)
+            {
+                return obj == null ? null : obj.GetType()
+                                               .GetProperty(name)
+                                               .GetValue(obj, null);
+            }
+        }
+        #endregion
+
+        #region GetNewObject
+        //var objNew = Edl256.InpcHelper.GetNewObject(dgRow.Item.GetType());
+        public static object GetNewObject(Type t)
+        {
+            try
+            {
+                return t.GetConstructor(new Type[] { }).Invoke(new object[] { });
+            }
+            catch
+            {
+                return null;
+            }
+        }
+        #endregion
+
+        #region ResetObject
+        public static Edl256.dgRow ResetObject(Edl256.dgRow obj)
+        {
+            var objNew = GetNewObject(obj.GetType());
+            return (Edl256.dgRow)objNew;
+        }
+        #endregion
+    }
+
+    public class BarCodeHelper
+    {
+        #region AscChar
+        public static int Asc(char src)
+        {
+            return (System.Text.Encoding.GetEncoding("iso-8859-1").GetBytes(src +
+            "")[0]);
+        }
+        public static int Asc(string str)
+        {
+            char src = Convert.ToChar(str);
+            return (System.Text.Encoding.GetEncoding("iso-8859-1").GetBytes(src +
+            "")[0]);
+        }
+
+        public static char Chr(byte src)
+        {
+            return (System.Text.Encoding.GetEncoding("iso-8859-1").GetChars(new byte[]
+            {src})[0]);
+        }
+        #endregion
+
+        #region StringToInterleaved2of5
+        private static string Interleaved2of5WithCheckDigit(string Data)
+        {
+            string RetVal = Data;
+            // sumar el valor de los caracteres pares e impares
+            int TotalPares = 0;
+            int TotalImpares = 0;
+            for (int i = 1; i < RetVal.Length + 1; i++)
+            {
+                if (i % 2 == 0)
+                    TotalPares = TotalPares + Convert.ToInt32(RetVal.Substring(i - 1, 1));
+                else
+                    TotalImpares = TotalImpares + Convert.ToInt32(RetVal.Substring(i - 1, 1));
+            }
+            // multiplicar la suma de impares por tres
+            TotalImpares = 3 * TotalImpares;
+            // sumar pares e impares
+            int Total = TotalPares + TotalImpares;
+            // buscar el menor numero que sumado al total sea multiplo de 10
+            int Digito = 10 - (Total % 10);
+            Digito = Digito == 10 ? 0 : Digito;
+            RetVal = RetVal + Digito.ToString();
+            return RetVal;
+        }
+        public static string[] StringToInterleaved2of5(string Data)
+        {
+            string[] RetVal = new string[2];
+            // si el dato es impar se asume que no contiene
+            // el digito verificador y lo obtiene
+            if (Data.Length % 2 != 0)
+            {
+                Data = Interleaved2of5WithCheckDigit(Data);
+            }
+            RetVal[0] = Data;
+            string Result = "";
+            string Start = Chr(40).ToString();
+            string Stop = Chr(41).ToString();
+            // convierto los pares a caracteres
+            for (int i = 0; i < Data.Length; i++)
+            {
+                int par = Convert.ToInt16(Data.Substring(i, 2));
+                if (par < 50)
+                {
+                    byte dat = (byte)(par + 48);
+                    Result = Result + Chr(dat).ToString();
+                }
+                else
+                {
+                    byte dat = (byte)(par + 142);
+                    Result = Result + Chr(dat).ToString();
+                }
+                i++;
+            }
+            RetVal[1] = Start + Result + Stop;
+            return RetVal;
+        }
+        #endregion
+
+        #region StringToEAN128B
+
+
+        public static string StringToEAN128B(string Data)
+        {
+            string RetVal = Data;
+            string Start = Chr(40 + 32).ToString();
+            string Stop = Chr(41 + 32).ToString();
+            int CheckSum = Asc(Start) - 32;
+            int Long = Data.Length;
+            for (int i = 0; i < Long - 1; i++)
+            {
+                int asc = Asc(RetVal.Substring(i, 1)) - 32;
+                if (asc < 0 || asc > 99)
+                {
+                    RetVal = RetVal.Substring(i, 1) + Chr(32).ToString();
+                    if (i < Data.Length - 1)
+                        RetVal = RetVal + RetVal.Substring(i + 1, Data.Length - i);
+                    asc = Asc(RetVal.Substring(i, 1)) - 32;
+                }
+                CheckSum = CheckSum + (asc * (i + 1));
+            }
+            byte rest = Convert.ToByte(CheckSum % 103 + 32);
+            string Check = Chr(rest).ToString();
+            RetVal = Start + RetVal + Check + Stop;
+            return RetVal;
+        }
+        #endregion
+
+        //    Function _StrTo128B(tcString)
+        //    Local lcStart, lcStop, lcRet, lcCheck, ;
+        //    lnLong, lnI, lnCheckSum, lnAsc
+        //lcStart = Chr(104 + 32)
+        //    lcStop = Chr(106 + 32)
+        //    lnCheckSum = Asc(lcStart) - 32
+        //    lcRet = tcString
+        //    lnLong = Len(lcRet)
+        //    For lnI = 1 To lnLong
+
+        //        lnAsc = Asc(Subs(lcRet, lnI,1)) - 32
+        //    	If Not Between(lnAsc,0,99)
+
+        //            lcRet = Stuff(lcRet, lnI,1, Chr(32))
+        //    		lnAsc = Asc(Subs(lcRet, lnI,1)) - 32
+        //    	Endif
+        //        lnCheckSum = lnCheckSum + (lnAsc * lnI)
+        //    Endfor
+        //    lcCheck = Chr(Mod(lnCheckSum, 103) + 32)
+        //    lcRet = lcStart + lcRet + lcCheck + lcStop
+        //    *--- Esto es para cambiar los espacios y caracteres invalidos
+        //    lcRet = Strtran(lcRet, Chr(32), Chr(232))
+        //    lcRet = Strtran(lcRet, Chr(127),Chr(192))
+        //    lcRet = Strtran(lcRet, Chr(128),Chr(193))
+        //    Return lcRet
+        //    ENDFUNC
+
+
+
+    }
+
+    #region HelpAttribute
+    public class HelpAttribute : Attribute
+    {
+        public string HelpText { get; set; }
+    }
+    #endregion
+
+    #region ImgString
+    public class ImgString
+    {
+        public string ImageToBase64(Image image, System.Drawing.Imaging.ImageFormat format)
+        {
+            using (MemoryStream ms = new MemoryStream())
+            {
+                // Convert Image to byte[]
+                image.Save(ms, format);
+                byte[] imageBytes = ms.ToArray();
+
+                // Convert byte[] to Base64 String
+                string base64String = Convert.ToBase64String(imageBytes);
+                return base64String;
+            }
+        }
+
+        public Image Base64ToImage(string base64String)
+        {
+            // Convert Base64 String to byte[]
+            byte[] imageBytes = Convert.FromBase64String(base64String);
+            MemoryStream ms = new MemoryStream(imageBytes, 0,
+              imageBytes.Length);
+
+            // Convert byte[] to Image
+            ms.Write(imageBytes, 0, imageBytes.Length);
+            Image image = Image.FromStream(ms, true);
+            return image;
+        }
+
+        public string SoapHexBinary(string path)
+        {
+            string shb = new SoapHexBinary(File.ReadAllBytes(path)).ToString();
+            return shb;
+        }
+
+        public static byte[] StringToByteArray(string hexString)
+        {
+            return Enumerable.Range(0, hexString.Length)
+                 .Where(x => x % 2 == 0)
+                 .Select(x => Convert.ToByte(hexString.Substring(x, 2), 16))
+                 .ToArray();
+        }
+
+        public static byte[] ImageToByteArray(Image image, ImageFormat format)
+        {
+            using (var ms = new MemoryStream())
+            {
+                image.Save(ms, format);
+                return ms.ToArray();
+            }
+        }
+
+        public Bitmap ByteArrayToImage(byte[] blob)
+        {
+            MemoryStream mStream = new MemoryStream();
+            byte[] pData = blob;
+            mStream.Write(pData, 0, Convert.ToInt32(pData.Length));
+            Bitmap bm = new Bitmap(mStream, false);
+            mStream.Dispose();
+            return bm;
+        }
+    }
+    #endregion
+}

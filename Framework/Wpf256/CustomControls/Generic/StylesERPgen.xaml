@@ -1,0 +1,364 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblCheckBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboMul.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblListBox.xaml"/>        
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblDatePicker.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblMaskTextBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBlock.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style x:Key="genAddressStreetStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxStyle}">
+        <Setter Property="Key" Value="Calle:"/>
+        <Setter Property="lblWidth" Value="40"/>
+        <Setter Property="valWidth" Value="175"/>
+        <Setter Property="txtMaxLength" Value="80"/>
+    </Style>
+
+    <Style x:Key="genAddressNumberStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxStyle}">
+        <Setter Property="Key" Value="Nro:"/>
+        <Setter Property="lblWidth" Value="30"/>
+        <Setter Property="valWidth" Value="55"/>
+        <Setter Property="txtMaxLength" Value="10"/>
+    </Style>
+
+    <Style x:Key="genAddressFloorStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxStyle}">
+        <Setter Property="Key" Value="Piso:"/>
+        <Setter Property="lblWidth" Value="25"/>
+        <Setter Property="valWidth" Value="20"/>
+        <Setter Property="txtStringFormatEnabled" Value="##"/>
+        <Setter Property="txtStringFormatDisabled" Value="00;;##"/>
+    </Style>
+
+    <Style x:Key="genAddressDeptStyle" TargetType="{x:Type cc:ccLblMaskedTextBox}" 
+        BasedOn="{StaticResource LbvMaskedTextBoxStyle}">
+        <Setter Property="Key" Value="Depto:"/>
+        <Setter Property="lblWidth" Value="35"/>
+        <Setter Property="valWidth" Value="15"/>
+        <Setter Property="txtMask" Value="L"/>
+    </Style>
+
+    <Style x:Key="genPostalCodeStyle" TargetType="{x:Type cc:ccLblMaskedTextBox}" 
+        BasedOn="{StaticResource LbvMaskedTextBoxStyle}">
+        <Setter Property="Key" Value="Código Postal:"/>
+        <Setter Property="lblWidth" Value="80"/>
+        <Setter Property="valWidth" Value="55"/>
+        <Setter Property="txtCharacterCasing" Value="Upper"/>
+        <Setter Property="txtMask" Value="L0000LLL"/>
+    </Style>
+
+    <Style x:Key="genPostalCode2Style" TargetType="{x:Type cc:ccLblMaskedTextBox}" 
+        BasedOn="{StaticResource LbvMaskedTextBoxStyle}">
+        <Setter Property="Key" Value="CP:"/>
+        <Setter Property="lblWidth" Value="20"/>
+        <Setter Property="valWidth" Value="55"/>
+        <Setter Property="txtCharacterCasing" Value="Upper"/>
+        <Setter Property="txtMask" Value="L0000LLL"/>
+    </Style>
+
+    <Style x:Key="genPhoneStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxStyle}">
+        <Setter Property="Key" Value="Teléfono:"/>
+        <Setter Property="lblWidth" Value="60"/>
+        <Setter Property="valWidth" Value="320"/>
+        <Setter Property="txtMaxLength" Value="200"/>
+    </Style>
+
+    <Style x:Key="genPhoneHStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbhTextBoxStyle}">
+        <Setter Property="Key" Value="Teléfono:"/>
+        <Setter Property="valWidth" Value="320"/>
+        <Setter Property="txtMaxLength" Value="200"/>
+    </Style>
+
+    <Style x:Key="genEmailStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxStyle}">
+        <Setter Property="Key" Value="Email:"/>
+        <Setter Property="lblWidth" Value="50"/>
+        <Setter Property="valWidth" Value="320"/>
+        <Setter Property="txtMaxLength" Value="200"/>
+        <Setter Property="txtValidationRule" Value="EmailValidationRule"/>
+    </Style>
+
+    <Style x:Key="genNoteStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxStyle}">
+        <Setter Property="Key" Value="Observaciones:"/>
+        <Setter Property="valWidth" Value="320"/>
+        <Setter Property="txtHeight" Value="60"/>
+        <Setter Property="txtMaxLength" Value="250"/>
+    </Style>
+
+    <Style x:Key="genNoteHStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbhTextBoxStyle}">
+        <Setter Property="Key" Value="Observaciones:"/>
+        <Setter Property="valWidth" Value="320"/>
+        <Setter Property="txtHeight" Value="40"/>
+        <Setter Property="txtMaxLength" Value="250"/>
+    </Style>
+
+    <Style x:Key="genCities0Style" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbhComboMC1Style}">
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="lblTextAlignment" Value="Right"/>
+        <Setter Property="Key" Value="Localidad:"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="valWidth" Value="175"/>
+        <Setter Property="Key1" Value="Pcia:"/>
+        <Setter Property="val1Path" Value="ValStr1"/>
+        <Setter Property="lbl1Width" Value="0"/>
+        <Setter Property="val1Width" Value="30"/>
+        <Setter Property="val1HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="localidad"/>
+        <Setter Property="col1Header" Value="pcia"/>
+        <Setter Property="col2Header" Value="  c.p."/>
+        <Setter Property="col0Width" Value="200"/>
+        <Setter Property="col1Width" Value="25"/>
+        <Setter Property="col2Width" Value="40"/>
+        <Setter Property="value0Path" Value="CityName"/>
+        <Setter Property="value1Path" Value="ProvinceID"/>
+        <Setter Property="value2Path" Value="CityPostalCode"/>
+        <Setter Property="value3Path" Value="ProvinceName"/>
+        <Setter Property="ValQuery" Value="01XX"/>
+    </Style>    
+    
+    <Style x:Key="genCities1Style" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbhComboMC1Style}">
+        <Setter Property="lblTextAlignment" Value="Right"/>
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="Key" Value="Localidad:"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="valWidth" Value="175"/>
+        <Setter Property="Key1" Value="Pcia:"/>
+        <Setter Property="val1Path" Value="ValStr1"/>
+        <Setter Property="lbl1Width" Value="30"/>
+        <Setter Property="val1Width" Value="30"/>
+        <Setter Property="val1HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="localidad"/>
+        <Setter Property="col1Header" Value="pcia"/>
+        <Setter Property="col2Header" Value="  c.p."/>
+        <Setter Property="col0Width" Value="200"/>
+        <Setter Property="col1Width" Value="25"/>
+        <Setter Property="col2Width" Value="40"/>
+        <Setter Property="value0Path" Value="CityName"/>
+        <Setter Property="value1Path" Value="ProvinceID"/>
+        <Setter Property="value2Path" Value="CityPostalCode"/>
+        <Setter Property="value3Path" Value="ProvinceName"/>
+        <Setter Property="ValQuery" Value="01XX"/>
+    </Style>
+
+    <Style x:Key="genCities2Style" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC2Style}">
+        <Setter Property="lblTextAlignment" Value="Right"/>
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="Key" Value="Localidad:"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="Key1" Value="Pcia:"/>
+        <Setter Property="val1Path" Value="ValStr3"/>
+        <Setter Property="lbl1Width" Value="100"/>
+        <Setter Property="val1Width" Value="115"/>
+        <Setter Property="Key2" Value="CP:"/>
+        <Setter Property="val2Path" Value="ValStr2"/>
+        <Setter Property="lbl2Width" Value="20"/>
+        <Setter Property="val2Width" Value="35"/>
+        <Setter Property="val2HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="localidad"/>
+        <Setter Property="col1Header" Value="pcia"/>
+        <Setter Property="col2Header" Value="  c.p."/>
+        <Setter Property="col0Width" Value="200"/>
+        <Setter Property="col1Width" Value="25"/>
+        <Setter Property="col2Width" Value="40"/>
+        <Setter Property="value0Path" Value="CityName"/>
+        <Setter Property="value1Path" Value="ProvinceID"/>
+        <Setter Property="value2Path" Value="CityPostalCode"/>
+        <Setter Property="value3Path" Value="ProvinceName"/>
+        <Setter Property="ValQuery" Value="01XX"/>
+        <!--agrega las columnas cityname y luego provinceid al form query-->
+    </Style>
+
+
+    <Style x:Key="genDocIDStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="valWidth" Value="60"/>
+        <Setter Property="txtMaxLength" Value="8"/>
+        <Setter Property="txtStringFormatEnabled" Value="########"/>
+        <Setter Property="txtStringFormatDisabled" Value="00000000;;########"/>
+        <Setter Property="cntIsReadOnly" Value="True"/>
+    </Style>
+
+    <Style x:Key="genPrice2DecStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
+        <Setter Property="Key" Value="Precio:"/>
+        <Setter Property="lblWidth" Value="65"/>
+        <Setter Property="valWidth" Value="80"/>
+        <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="txtStringFormatDisabled" Value="0.00;;#"/>
+        <Setter Property="txtStringFormatEnabled" Value="0.00;;#"/>
+    </Style>
+
+    <Style x:Key="genPrice3DecStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
+        <Setter Property="Key" Value="Precio:"/>
+        <Setter Property="lblWidth" Value="65"/>
+        <Setter Property="valWidth" Value="80"/>
+        <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="txtStringFormatDisabled" Value="0.000;;#"/>
+        <Setter Property="txtStringFormatEnabled" Value="0.000;;#"/>
+    </Style>
+
+
+    <Style x:Key="genDocFullStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxStyle}">
+        <Setter Property="Key" Value="Comprobante:"/>
+        <Setter Property="lblWidth" Value="80"/>
+        <Setter Property="valWidth" Value="100"/>
+    </Style>
+
+    <Style x:Key="genDocLetStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="Key" Value="Comprobante:"/>
+        <Setter Property="cntKeyQuery" Value="L"/>
+        <Setter Property="valQueryWidth" Value="20"/>
+        <Setter Property="valWidth" Value="45"/>
+        <Setter Property="cboSelectedValuePath" Value="IdStr"/>
+    </Style>
+    
+    <Style x:Key="genDocsStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="Key" Value="Comprobante:"/>
+        <Setter Property="cntKeyQuery" Value="Com"/>
+        <Setter Property="valQueryWidth" Value="25"/>
+        <Setter Property="lblWidth" Value="0"/>
+        <Setter Property="valWidth" Value="130"/>
+        <Setter Property="cboSelectedValuePath" Value="IdStr"/>
+    </Style>
+
+    <Style x:Key="genDocPtoStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="Key" Value="Pto:"/>
+        <Setter Property="cntKeyQuery" Value="Pto"/>
+        <Setter Property="lblWidth" Value="0"/>
+        <Setter Property="valWidth" Value="35"/>
+        <Setter Property="txtMaxLength" Value="4"/>
+        <Setter Property="txtStringFormatEnabled" Value="####"/>
+        <Setter Property="txtStringFormatDisabled" Value="0000;;####"/>
+    </Style>
+
+    <Style x:Key="genDocNumStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="Key" Value="Nro:"/>
+        <Setter Property="cntKeyQuery" Value="Numero"/>
+        <Setter Property="lblWidth" Value="0"/>
+        <Setter Property="valWidth" Value="60"/>
+        <Setter Property="txtMaxLength" Value="8"/>
+        <Setter Property="txtStringFormatEnabled" Value="########"/>
+        <Setter Property="txtStringFormatDisabled" Value="00000000;;########"/>
+    </Style>
+
+    <Style x:Key="genDocPacStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="valWidth" Value="65"/>
+        <Setter Property="txtMaxLength" Value="9"/>
+        <Setter Property="txtStringFormatEnabled" Value="#########"/>
+        <Setter Property="txtStringFormatDisabled" Value="000000000;;#########"/>
+    </Style>    
+    
+    <Style x:Key="genStateStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="Key" Value="Estado:"/>
+        <Setter Property="lblWidth" Value="50"/>
+        <Setter Property="valWidth" Value="60"/>
+        <Setter Property="cntIsReadOnly" Value="True"/>
+        <Setter Property="cboSelectedValuePath" Value="IdStr"/>
+    </Style>
+
+    <Style x:Key="genPriorityStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="Key" Value="Prioridad:"/>
+        <Setter Property="lblWidth" Value="55"/>
+        <Setter Property="valWidth" Value="45"/>
+        <Setter Property="cntIsReadOnly" Value="True"/>
+    </Style>    
+
+    <Style x:Key="genEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC5Style}">
+        <Setter Property="Key" Value="Nombre:"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="lblTextAlignment" Value="Right"/>
+        <Setter Property="valWidth" Value="318"/>
+        <Setter Property="Key1" Value="Código:"/>
+        <Setter Property="val1Path" Value="ValStr0"/>
+        <Setter Property="lbl1Width" Value="73"/>
+        <Setter Property="val1Width" Value="40"/>
+        <Setter Property="Key2" Value="Localidad:"/>
+        <Setter Property="val2Path" Value="ValStr3"/>
+        <Setter Property="lbl2Width" Value="50"/>
+        <Setter Property="val2Width" Value="188"/>
+        <Setter Property="Key3" Value="P:"/>
+        <Setter Property="val3Path" Value="ValStr2"/>
+        <Setter Property="lbl3Width" Value="15"/>
+        <Setter Property="val3Width" Value="25"/>
+        <Setter Property="Key4" Value="Telefono:"/>
+        <Setter Property="val4Path" Value="ValStr4"/>
+        <Setter Property="lbl4Width" Value="70"/>
+        <Setter Property="val4Width" Value="250"/>
+        <Setter Property="val3HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="nombre"/>
+        <Setter Property="col2Header" Value="pcia"/>
+        <Setter Property="col3Header" Value="localidad"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="250"/>
+        <Setter Property="col2Width" Value="25"/>
+        <Setter Property="col3Width" Value="200"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value3Path" Value="cityname"/>
+    </Style>
+
+    <Style x:Key="gehEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbhComboMulStyle}">
+        <Setter Property="valWidth" Value="200"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="nombre"/>
+        <Setter Property="col2Header" Value="pcia"/>
+        <Setter Property="col3Header" Value="localidad"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="250"/>
+        <Setter Property="col2Width" Value="25"/>
+        <Setter Property="col3Width" Value="200"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value3Path" Value="cityname"/>
+    </Style>
+   
+    <Style x:Key="gendgEntityStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="DisplayMemberPath" Value="Name"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="nombre"/>
+        <Setter Property="col2Header" Value="pcia"/>
+        <Setter Property="col3Header" Value="localidad"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="250"/>
+        <Setter Property="col2Width" Value="25"/>
+        <Setter Property="col3Width" Value="200"/>
+    </Style>
+
+</ResourceDictionary>

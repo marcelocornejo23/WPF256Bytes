@@ -1,0 +1,78 @@
+﻿<ui:bcChildWindow x:Class="Wpf256.ucProc"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:ui="clr-namespace:Wpf256" 
+    xmlns:cc="clr-namespace:Wpf256.CustomControls"
+    Style="{DynamicResource ChildWindowStyle}"                   
+    mc:Ignorable="d" d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildWindow" VerticalAlignment="Top" 
+        KeyboardNavigation.TabNavigation="Contained">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10px"/>                
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="10px"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <ui:cnDockForm Grid.Row="1">
+            <Grid x:Name="grdChildForm"
+                Style="{DynamicResource GridChildFormStyle}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0" Name="dkpProcess">
+                    <cc:ccLblComboLis x:Name="ProcID" 
+                        Key="Tipo de Proceso:" valWidth="250"
+                        Style="{DynamicResource LbvComboLisStyle}"/>
+                </DockPanel>
+                <DockPanel Grid.Row="1" Name="dkpContainer" 
+                    VerticalAlignment="Top" 
+                    HorizontalAlignment="Stretch"/>
+                <DockPanel Grid.Row="2"
+                    VerticalAlignment="Top" HorizontalAlignment="Stretch" >
+                    <cc:ccButton x:Name="btnClose" 
+                        Content="CERRAR" ToolTip="Cerrar"       
+                        Width="70" Margin="105,0,10,0" 
+                        Click="btnClose_Click"            
+                        Style="{DynamicResource ButtonStyle}"/>                    
+                    <cc:ccButton x:Name="btnProcess"  
+                        Content="PROCESAR" ToolTip="Ejecuta el Proceso Seleccionado"         
+                        Width="70"  Margin="100,0,10,0" 
+                        Click="btnProcess_Click"            
+                        Style="{DynamicResource ButtonStyle}"/>                    
+                </DockPanel>
+                <cc:ccProgressBar Grid.Row="3" x:Name="pgbProcess" 
+                    Width="335" Margin="20,10,10,0"
+                    Style="{DynamicResource ProgressBarCollapsedStyle}"/>
+                <cc:bcDockPanel Grid.Row="4" x:Name="dkpResult" 
+                    Visibility="Collapsed"
+                    VerticalAlignment="Top" HorizontalAlignment="Stretch" >
+                    <Grid x:Name="grdProcResult">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="10"/>                            
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="5"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <cc:ccLblTextBlox x:Name="LblProcess" Grid.Row="1" 
+                            valWidth="250" txtHeight="60"
+                            Style="{DynamicResource LblProcResultStyle}"/>
+                        <cc:ccButton x:Name="btnContinue" Grid.Row="3"
+                            Content="PRESIONE AQUI PARA CONTINUAR"  
+                            Width="250" Margin="105,0,10,0" 
+                            Height="20" HorizontalContentAlignment="Center"          
+                            Click="btnContinue_Click"            
+                            Style="{DynamicResource ButtonStyle}"/>                        
+                    </Grid>
+                </cc:bcDockPanel>
+            </Grid>
+        </ui:cnDockForm>
+    </Grid>
+</ui:bcChildWindow>
+

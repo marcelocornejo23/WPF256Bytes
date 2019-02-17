@@ -1,0 +1,47 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <Style x:Key="LbvSpinnerStyle" TargetType="{x:Type cc:ccLblSpinner}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblSpinner}">
+                    <Grid Name="grd" HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                            <ColumnDefinition Name="col3"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,5,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBox x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{DynamicResource TextBoxBaseStyle}" 
+                            VerticalAlignment="Top" VerticalContentAlignment="Center"/>
+                        <Grid Grid.Column="2" x:Name="GridRoot" Width="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}" Background="{TemplateBinding Background}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition MaxHeight="18"/>
+                                <RowDefinition Height="0.00001*"/>
+                                <RowDefinition MaxHeight="18"/>
+                            </Grid.RowDefinitions>
+                            <RepeatButton x:Name="IncreaseRepeat" Command="ScrollBar.LineDownCommand" Focusable="False">
+                                <Grid>
+                                    <Path x:Name="IncreaseArrow" Stroke="{TemplateBinding Foreground}" StrokeThickness="1" Data="M 0 4 L 8 4 L 4 0 Z"/>
+                                </Grid>
+                            </RepeatButton>
+                            <RepeatButton Grid.Row="2" x:Name="DecreaseRepeat" Command="ScrollBar.LineUpCommand" Focusable="False">
+                                <Grid>
+                                    <Path x:Name="DecreaseArrow" Stroke="{TemplateBinding Foreground}" StrokeThickness="1" Data="M 0 0 L 4 4 L 8 0 Z"/>
+                                </Grid>
+                            </RepeatButton>
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

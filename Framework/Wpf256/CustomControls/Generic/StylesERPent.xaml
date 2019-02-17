@@ -1,0 +1,272 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblCheckBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboMul.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblListBox.xaml"/>        
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblDatePicker.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblMaskTextBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBlock.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style x:Key="genCities0Style" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbhComboMC1Style}">
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="lblTextAlignment" Value="Right"/>
+        <Setter Property="Key" Value="Localidad:"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="valWidth" Value="175"/>
+        <Setter Property="Key1" Value="Pcia:"/>
+        <Setter Property="val1Path" Value="ValStr1"/>
+        <Setter Property="lbl1Width" Value="0"/>
+        <Setter Property="val1Width" Value="30"/>
+        <Setter Property="val1HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="localidad"/>
+        <Setter Property="col1Header" Value="pcia"/>
+        <Setter Property="col2Header" Value="  c.p."/>
+        <Setter Property="col0Width" Value="200"/>
+        <Setter Property="col1Width" Value="25"/>
+        <Setter Property="col2Width" Value="40"/>
+        <Setter Property="value0Path" Value="CityName"/>
+        <Setter Property="value1Path" Value="ProvinceID"/>
+        <Setter Property="value2Path" Value="CityPostalCode"/>
+        <Setter Property="value3Path" Value="ProvinceName"/>
+        <Setter Property="ValQuery" Value="01XX"/>
+    </Style>    
+    
+    <Style x:Key="genCities1Style" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbhComboMC1Style}">
+        <Setter Property="lblTextAlignment" Value="Right"/>
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="Key" Value="Localidad:"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="valWidth" Value="175"/>
+        <Setter Property="Key1" Value="Pcia:"/>
+        <Setter Property="val1Path" Value="ValStr1"/>
+        <Setter Property="lbl1Width" Value="30"/>
+        <Setter Property="val1Width" Value="30"/>
+        <Setter Property="val1HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="localidad"/>
+        <Setter Property="col1Header" Value="pcia"/>
+        <Setter Property="col2Header" Value="  c.p."/>
+        <Setter Property="col0Width" Value="200"/>
+        <Setter Property="col1Width" Value="25"/>
+        <Setter Property="col2Width" Value="40"/>
+        <Setter Property="value0Path" Value="CityName"/>
+        <Setter Property="value1Path" Value="ProvinceID"/>
+        <Setter Property="value2Path" Value="CityPostalCode"/>
+        <Setter Property="value3Path" Value="ProvinceName"/>
+        <Setter Property="ValQuery" Value="01XX"/>
+    </Style>
+
+    <Style x:Key="genCities2Style" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC2Style}">
+        <Setter Property="lblTextAlignment" Value="Right"/>
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="Key" Value="Localidad:"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="Key1" Value="Pcia:"/>
+        <Setter Property="val1Path" Value="ValStr3"/>
+        <Setter Property="lbl1Width" Value="100"/>
+        <Setter Property="val1Width" Value="115"/>
+        <Setter Property="Key2" Value="CP:"/>
+        <Setter Property="val2Path" Value="ValStr2"/>
+        <Setter Property="lbl2Width" Value="20"/>
+        <Setter Property="val2Width" Value="35"/>
+        <Setter Property="val2HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="localidad"/>
+        <Setter Property="col1Header" Value="pcia"/>
+        <Setter Property="col2Header" Value="  c.p."/>
+        <Setter Property="col0Width" Value="200"/>
+        <Setter Property="col1Width" Value="25"/>
+        <Setter Property="col2Width" Value="40"/>
+        <Setter Property="value0Path" Value="CityName"/>
+        <Setter Property="value1Path" Value="ProvinceID"/>
+        <Setter Property="value2Path" Value="CityPostalCode"/>
+        <Setter Property="value3Path" Value="ProvinceName"/>
+        <Setter Property="ValQuery" Value="01XX"/>
+        <!--agrega las columnas cityname y luego provinceid al form query-->
+    </Style>
+
+    <Style x:Key="gendgCitiesStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=CityID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="DisplayMemberPath" Value="Name"/>
+        <Setter Property="cboParentName" Value="CityName"/>
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="col0Header" Value="localidad"/>        
+        <Setter Property="col1Header" Value="pcia"/>
+        <Setter Property="col2Header" Value="c.p."/>
+        <Setter Property="col0Width" Value="200"/>
+        <Setter Property="col1Width" Value="25"/>
+        <Setter Property="col2Width" Value="40"/>
+    </Style>
+
+
+    <Style x:Key="genEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC5Style}">
+        <Setter Property="Key" Value="Nombre:"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="lblTextAlignment" Value="Right"/>
+        <Setter Property="valWidth" Value="318"/>
+        <Setter Property="Key1" Value="Código:"/>
+        <Setter Property="val1Path" Value="ValStr0"/>
+        <Setter Property="lbl1Width" Value="73"/>
+        <Setter Property="val1Width" Value="40"/>
+        <Setter Property="Key2" Value="Localidad:"/>
+        <Setter Property="val2Path" Value="ValStr3"/>
+        <Setter Property="lbl2Width" Value="60"/>
+        <Setter Property="val2Width" Value="188"/>
+        <Setter Property="Key3" Value="P:"/>
+        <Setter Property="val3Path" Value="ValStr2"/>
+        <Setter Property="lbl3Width" Value="15"/>
+        <Setter Property="val3Width" Value="25"/>
+        <Setter Property="Key4" Value="Telefono:"/>
+        <Setter Property="val4Path" Value="ValStr4"/>
+        <Setter Property="lbl4Width" Value="70"/>
+        <Setter Property="val4Width" Value="250"/>
+        <Setter Property="val3HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="nombre"/>
+        <Setter Property="col2Header" Value="pcia"/>
+        <Setter Property="col3Header" Value="localidad"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="250"/>
+        <Setter Property="col2Width" Value="25"/>
+        <Setter Property="col3Width" Value="200"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value3Path" Value="cityname"/>
+    </Style>
+
+    <Style x:Key="gehEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbhComboMulStyle}">
+        <Setter Property="valWidth" Value="200"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="nombre"/>
+        <Setter Property="col2Header" Value="pcia"/>
+        <Setter Property="col3Header" Value="localidad"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="250"/>
+        <Setter Property="col2Width" Value="25"/>
+        <Setter Property="col3Width" Value="200"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value3Path" Value="cityname"/>
+    </Style>
+   
+    <Style x:Key="gendgEntityStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="DisplayMemberPath" Value="Name"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="nombre"/>
+        <Setter Property="col2Header" Value="localidad"/>
+        <Setter Property="col3Header" Value="pcia"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="250"/>
+        <Setter Property="col2Width" Value="200"/>
+        <Setter Property="col3Width" Value="25"/>
+    </Style>
+
+    <Style x:Key="worEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC7Style}">
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
+        <Setter Property="lblWidth" Value="60"/>
+        <Setter Property="valWidth" Value="270"/>
+        <Setter Property="lblTextAlignment" Value="Right"/>
+        <Setter Property="Key1" Value=""/>
+        <Setter Property="Key2" Value=""/>
+        <Setter Property="Key3" Value=""/>
+        <Setter Property="lbl1Width" Value="63"/>
+        <Setter Property="val1Width" Value="40"/>
+        <Setter Property="lbl2Width" Value="1"/>
+        <Setter Property="val2Width" Value="200"/>
+        <Setter Property="lbl3Width" Value="1"/>
+        <Setter Property="val3Width" Value="25"/>
+        <Setter Property="val1Path" Value="ValStr0"/>
+        <Setter Property="val2Path" Value="ValStr3"/>
+        <Setter Property="val3Path" Value="ValStr2"/>
+        <Setter Property="val3HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="nombre"/>
+        <Setter Property="col2Header" Value="pcia"/>
+        <Setter Property="col3Header" Value="localidad"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="250"/>
+        <Setter Property="col2Width" Value="25"/>
+        <Setter Property="col3Width" Value="200"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value3Path" Value="cityname"/>
+    </Style>
+
+
+    <Style x:Key="regEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC2Style}">
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="valWidth" Value="270"/>
+        <Setter Property="Key1" Value="Código:"/>
+        <Setter Property="val1Path" Value="ValStr0"/>
+        <Setter Property="lbl1Width" Value="72"/>
+        <Setter Property="val1Width" Value="40"/>
+        <Setter Property="Key2" Value="Localidad:"/>
+        <Setter Property="val2Path" Value="ValStr3"/>
+        <Setter Property="lbl2Width" Value="55"/>
+        <Setter Property="val2Width" Value="170"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="nombre"/>
+        <Setter Property="col2Header" Value="pcia"/>
+        <Setter Property="col3Header" Value="localidad"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="250"/>
+        <Setter Property="col2Width" Value="25"/>
+        <Setter Property="col3Width" Value="200"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value3Path" Value="cityname"/>
+    </Style>
+
+    <Style x:Key="sttEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="valWidth" Value="200"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="nombre"/>
+        <Setter Property="col2Header" Value="pcia"/>
+        <Setter Property="col3Header" Value="localidad"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="250"/>
+        <Setter Property="col2Width" Value="25"/>
+        <Setter Property="col3Width" Value="200"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value3Path" Value="cityname"/>
+    </Style>    
+    
+</ResourceDictionary>

@@ -1,0 +1,70 @@
+﻿<ui:bcChildWindow  x:Class="App256.ucTesting3"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
+    xmlns:my="clr-namespace:App256"             
+    mc:Ignorable="d">
+
+    <Grid Name="GridParent" Background="{DynamicResource UserControlBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10px"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="Testing" 
+                cntTabOrder="2" Key="Testing:"
+                cntMargin="0,-5,0,0"
+                valBinding="True"      
+                Style="{DynamicResource wpfActiveStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="2" x:Name="CuitEmisor" 
+            Key="Cuit Emisor:"
+             lblWidth="100"  valBinding="True"     
+            Style="{DynamicResource accCuitStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="3" x:Name="DocL" 
+            Key="Comprobante:" valWidth="20" valBinding="True"
+            txtTextAlignment="Center" txtMaxLength="1"
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="3" x:Name="Doc" 
+            valWidth="25" valBinding="True"
+            cntMargin="125,0,0,0" lblWidth="0"
+            txtTextAlignment="Center" txtMaxLength="2"
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="DocPto" 
+                valBinding="True" cntMargin="155,0,0,0" 
+                Style="{DynamicResource genDocPtoStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="DocNum" 
+                valBinding="True" cntMargin="195,0,0,0" 
+                Style="{DynamicResource genDocNumStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="4" x:Name="DocDate" 
+                Key="Fecha:" lblWidth="50" valBinding="True"
+                Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblTextBox Grid.Row="5" x:Name="CuitReceptor" 
+            Key="Cuit Cliente:"
+            lblWidth="100"  valBinding="True"     
+            Style="{DynamicResource accCuitStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="6" x:Name="Importe" 
+                Key="Importe:" valBinding="True" 
+                Style="{DynamicResource wpfAmount2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="7" x:Name="Cae" 
+            Key="CAE:" valWidth="100" valBinding="True"
+            txtTextAlignment="Center" txtMaxLength="14"
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+
+        <Button Grid.Row="8" x:Name="btnCae" Margin="-65,0,0,10"
+            Width="100" Height="20" Content="Consultar Cae" 
+            Click="btnCae_Click" />
+    </Grid>
+</ui:bcChildWindow>

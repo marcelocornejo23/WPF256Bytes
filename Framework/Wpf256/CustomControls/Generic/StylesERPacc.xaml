@@ -1,0 +1,80 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblCheckBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboMul.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblListBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblMaskTextBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBlock.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+
+    <Style x:Key="accCuitStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="Key" Value="Cuit:"/>
+        <Setter Property="lblWidth" Value="30"/>
+        <Setter Property="valWidth" Value="90"/>
+        <Setter Property="txtMaxLength" Value="11"/>
+        <Setter Property="txtTextAlignment" Value="Left"/>  
+    </Style>    
+    
+    <Style x:Key="accIvaStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="Key" Value="Iva:"/>
+        <Setter Property="lblWidth" Value="30"/>
+    </Style>
+
+    <Style x:Key="accGciaInscStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="Key" Value="Ganancia.Insc:"/>
+        <Setter Property="lblWidth" Value="80"/>
+        <Setter Property="valWidth" Value="90"/>
+        <Setter Property="txtMaxLength" Value="10"/>
+        <Setter Property="txtTextAlignment" Value="Left"/>
+    </Style>    
+    
+    <Style x:Key="accGciaTypeStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="Key" Value="Tipo:"/>
+        <Setter Property="lblWidth" Value="30"/>
+    </Style>
+
+    <Style x:Key="accIngBInscStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="Key" Value="Ing.Brutos.Insc:"/>
+        <Setter Property="lblWidth" Value="100"/>
+        <Setter Property="valWidth" Value="90"/>
+        <Setter Property="txtMaxLength" Value="10"/>
+        <Setter Property="txtTextAlignment" Value="Left"/>
+    </Style>
+
+    <Style x:Key="accIngBTypeStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="Key" Value="Tipo:"/>
+        <Setter Property="lblWidth" Value="30"/>
+    </Style>
+
+    <Style x:Key="accCaiStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="Key" Value="Cai:"/>
+        <Setter Property="lblWidth" Value="20"/>
+        <Setter Property="valWidth" Value="100"/>
+        <Setter Property="txtMaxLength" Value="14"/>
+        <Setter Property="txtTextAlignment" Value="Left"/>
+    </Style>
+
+    <Style x:Key="accAccountStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="Key" Value="Cuenta Contable:"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="descripcion"/>
+        <Setter Property="col0Width" Value="60"/>
+        <Setter Property="col1Width" Value="200"/>
+        <Setter Property="cboSelectedValuePath" Value="IdStr"/>
+    </Style>
+  
+</ResourceDictionary>

@@ -1,0 +1,1017 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Wpf256</RootNamespace>
+    <AssemblyName>Wpf256</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportAppServer.ClientDoc, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.Controllers, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.ReportDefModel, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.Office.Interop.Outlook, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Outlook.15.0.4797.1003\lib\net20\Microsoft.Office.Interop.Outlook.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.Office.Tools.Outlook, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="PresentationFramework.Aero2" />
+    <Reference Include="SAPBusinessObjects.WPF.Viewer, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win32_x86\dotnet\SAPBusinessObjects.WPF.Viewer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Management.Instrumentation" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Speech" />
+    <Reference Include="System.Windows" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WPFToolkit.Extended">
+      <HintPath>DLL\WPFToolkit.Extended.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BaseClass\bcApplication.cs" />
+    <Compile Include="BaseClass\bcChildWindow.cs" />
+    <Compile Include="BaseClass\bcMainWindow.cs" />
+    <Compile Include="BaseClass\bcQueryWindow.cs" />
+    <Compile Include="BaseClass\bcLogonWindow.cs" />
+    <Compile Include="CustomControls\Base\bcListBox.cs" />
+    <Compile Include="CustomControls\Base\bcMaskTextBox.cs" />
+    <Compile Include="CustomControls\Base\bcPopup.cs" />
+    <Compile Include="CustomControls\Base\bcValidateRules.cs" />
+    <Compile Include="CustomControls\Base\bcProgresBar.cs" />
+    <Compile Include="CustomControls\Base\bcScrollViewer.cs" />
+    <Compile Include="CustomControls\Base\dgComboBox.cs" />
+    <Compile Include="CustomControls\Base\bcComboBox.cs" />
+    <Compile Include="CustomControls\Base\dgTemplates.cs" />
+    <Compile Include="CustomControls\ccCboPrinterCops.cs" />
+    <Compile Include="CustomControls\ccCboColors.cs" />
+    <Compile Include="CustomControls\ccCboFileTypes.cs" />
+    <Compile Include="CustomControls\ccCboPrinterTrays.cs" />
+    <Compile Include="CustomControls\ccCboScreenResolutions.cs" />
+    <Compile Include="CustomControls\Common\ccBase.cs" />
+    <Compile Include="CustomControls\Common\ccBtnPanelGrid.cs" />
+    <Compile Include="CustomControls\Common\ccCommon.cs" />
+    <Compile Include="CustomControls\Common\ccLblBase.cs" />
+    <Compile Include="CustomControls\Common\ccLblCheckBox.cs" />
+    <Compile Include="CustomControls\Common\ccLblComboBox.cs" />
+    <Compile Include="CustomControls\Common\ccLblDatePicker.cs" />
+    <Compile Include="CustomControls\Common\ccLblListBox.cs" />
+    <Compile Include="CustomControls\Common\ccLblMaskTextBox.cs" />
+    <Compile Include="CustomControls\Common\ccLblSpinner.cs" />
+    <Compile Include="CustomControls\Common\ccLblTextBlock.cs" />
+    <Compile Include="CustomControls\Common\ccLblTextBox.cs" />
+    <Compile Include="CustomControls\Specialized\MenuSide\TouchMenu.xaml.cs">
+      <DependentUpon>TouchMenu.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControls\Specialized\MenuSide\TouchButton.xaml.cs">
+      <DependentUpon>TouchButton.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControls\UserControls\ucCtrlBase.cs" />
+    <Compile Include="CustomControls\UserControls\ucFileDialog.xaml.cs">
+      <DependentUpon>ucFileDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControls\UserControls\ucFolderDialog.xaml.cs">
+      <DependentUpon>ucFolderDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\AppTimer.cs" />
+    <Compile Include="Helpers\ConverterHelper.cs" />
+    <Compile Include="Helpers\EmailHelper.cs" />
+    <Compile Include="Helpers\FilesHelper.cs" />
+    <Compile Include="Helpers\KeyBindingsHelper.cs" />
+    <Compile Include="Helpers\ReportHelper.cs" />
+    <Compile Include="Helpers\ScreenHelper..cs" />
+    <Compile Include="KeyBindings.xaml.cs">
+      <DependentUpon>KeyBindings.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Docs\ucDocDet.cs" />
+    <Compile Include="UserControls\Docs\ucDocExp.cs" />
+    <Compile Include="WinLogin.xaml.cs">
+      <DependentUpon>WinLogin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MDI\MdiFiles.cs" />
+    <Compile Include="MDI\MdiReport.cs" />
+    <Compile Include="Reports\rpGeneralHFooter.cs">
+      <DependentUpon>rpGeneralHFooter.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\rpGeneralHHeader.cs">
+      <DependentUpon>rpGeneralHHeader.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\rpGeneralVFooter.cs">
+      <DependentUpon>rpGeneralVFooter.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="About.xaml.cs">
+      <DependentUpon>About.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\dsReports.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsReports.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\rpGeneralVHeader.cs">
+      <DependentUpon>rpGeneralVHeader.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\rpSetting.cs" />
+    <Compile Include="Themes\Styles\StylesWindow.cs" />
+    <Compile Include="ucValidateUser.xaml.cs">
+      <DependentUpon>ucValidateUser.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Common\cnChildForm.cs" />
+    <Compile Include="UserControls\Docs\ucBasView.cs" />
+    <Compile Include="UserControls\Docs\ucDocViews.xaml.cs">
+      <DependentUpon>ucDocViews.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Common\cnINPC.cs" />
+    <Compile Include="UserControls\Common\cnPopup.cs" />
+    <Compile Include="UserControls\Common\ucPopStd.xaml.cs">
+      <DependentUpon>ucPopStd.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Common\ucPopTit.xaml.cs">
+      <DependentUpon>ucPopTit.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Common\ucPopTot.xaml.cs">
+      <DependentUpon>ucPopTot.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Common\ucPopup.cs" />
+    <Compile Include="UserControls\Common\ucPopEnt.xaml.cs">
+      <DependentUpon>ucPopEnt.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Docs\ucDocEntity.xaml.cs">
+      <DependentUpon>ucDocEntity.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Procs\cnBaseProc.cs" />
+    <Compile Include="UserControls\Procs\cnProf.cs" />
+    <Compile Include="UserControls\Common\cnChildToolBar.cs" />
+    <Compile Include="UserControls\Crud\ucCrud.xaml.cs">
+      <DependentUpon>ucCrud.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Crud\ucTBCrud.xaml.cs">
+      <DependentUpon>ucTBCrud.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Docs\ucDocs.xaml.cs">
+      <DependentUpon>ucDocs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Docs\ucTBDocs.xaml.cs">
+      <DependentUpon>ucTBDocs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Common\Enums.cs" />
+    <Compile Include="UserControls\Procs\cnProc.cs" />
+    <Compile Include="UserControls\Procs\cnProm.cs" />
+    <Compile Include="UserControls\Procs\ucProc.xaml.cs">
+      <DependentUpon>ucProc.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Procs\ucProm.xaml.cs">
+      <DependentUpon>ucProm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Regs\cnRegs.cs" />
+    <Compile Include="UserControls\Regs\ucRegs.xaml.cs">
+      <DependentUpon>ucRegs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Reps\cnReps.cs" />
+    <Compile Include="UserControls\Reps\ucReportForm.xaml.cs">
+      <DependentUpon>ucReportForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Reps\ucReps.xaml.cs">
+      <DependentUpon>ucReps.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Procs\ucProf.xaml.cs">
+      <DependentUpon>ucProf.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Common\ucQueryForm.xaml.cs">
+      <DependentUpon>ucQueryForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Common\ucToolBar.cs" />
+    <Compile Include="UserControls\Menu\ucMenuFly.xaml.cs">
+      <DependentUpon>ucMenuFly.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Menu\ucMenuTop.xaml.cs">
+      <DependentUpon>ucMenuTop.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Menu\ucMenuWin.xaml.cs">
+      <DependentUpon>ucMenuWin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Menu\ucPanelFly.xaml.cs">
+      <DependentUpon>ucPanelFly.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Menu\ucPanelSet.xaml.cs">
+      <DependentUpon>ucPanelSet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Common\ucFlyout.cs" />
+    <Compile Include="UserControls\Common\ucFilesForm.xaml.cs">
+      <DependentUpon>ucFilesForm.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CustomControls\Base\bcButton.cs" />
+    <Compile Include="CustomControls\Base\bcCheckBox.cs" />
+    <Compile Include="CustomControls\Base\bcDataGrid.cs" />
+    <Compile Include="CustomControls\Base\bcDatePicker.cs" />
+    <Compile Include="CustomControls\Base\bcDocPanel.cs" />
+    <Compile Include="CustomControls\Base\bcLabel.cs" />
+    <Compile Include="CustomControls\Base\bcListView.cs" />
+    <Compile Include="CustomControls\Base\bcMenu.cs" />
+    <Compile Include="CustomControls\Base\bcTabControl.cs" />
+    <Compile Include="CustomControls\Base\bcTextBlock.cs" />
+    <Compile Include="CustomControls\Base\bcTextBox.cs" />
+    <Compile Include="CustomControls\ccCboThemes.cs" />
+    <Compile Include="CustomControls\ccPasswordBox.cs" />
+    <Compile Include="CustomControls\ccSlider.cs" />
+    <Compile Include="CustomControls\Specialized\MenuSide\Enums.cs" />
+    <Compile Include="CustomControls\Specialized\MenuSide\MenuButton.xaml.cs">
+      <DependentUpon>MenuButton.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControls\Specialized\MenuSide\MenuSide.xaml.cs">
+      <DependentUpon>MenuSide.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControls\Specialized\MenuSide\MenuStack.xaml.cs">
+      <DependentUpon>MenuStack.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControls\Specialized\TaskDialog\DataTemplateSelectors.cs" />
+    <Compile Include="CustomControls\Specialized\TaskDialog\Enums.cs" />
+    <Compile Include="CustomControls\Specialized\TaskDialog\InteropHelper.cs" />
+    <Compile Include="CustomControls\Specialized\TaskDialog\InteropWindow.cs" />
+    <Compile Include="CustomControls\Specialized\TaskDialog\TaskDialog.cs" />
+    <Compile Include="CustomControls\Specialized\TaskDialog\TaskDialogCommandButton.cs" />
+    <Compile Include="CustomControls\Specialized\TaskDialog\TaskDialogCommands.cs" />
+    <Compile Include="CustomControls\Specialized\TaskDialog\TaskDialogEventArgs.cs" />
+    <Compile Include="CustomControls\Specialized\TaskDialog\TaskDialogException.cs" />
+    <Compile Include="CustomControls\Specialized\TaskDialog\TaskDialogToggleButtonTexts.cs" />
+    <Compile Include="CustomControls\Specialized\TaskDialog\TaskDialogWindow.xaml.cs">
+      <DependentUpon>TaskDialogWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\ADHelper.cs" />
+    <Compile Include="Helpers\BaseHelper.cs" />
+    <Compile Include="Helpers\ControlsHelper.cs" />
+    <Compile Include="Helpers\DataGridHelper.cs" />
+    <Compile Include="Helpers\InpcHelper.cs" />
+    <Compile Include="Helpers\ValidationRules.cs" />
+    <Compile Include="MDI\ClosingEventArgs.cs" />
+    <Compile Include="MDI\MdiChild.cs" />
+    <Compile Include="MDI\MdiContainer.cs" />
+    <Compile Include="MDI\MdiForm.cs" />
+    <Compile Include="MDI\MdiLayout.cs" />
+    <Compile Include="MDI\MdiQuery.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Include="Reports\rpGeneralHFooter.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpGeneralHFooter.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rpGeneralHHeader.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpGeneralHHeader.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\rpGeneralVFooter.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpGeneralVFooter.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <AppDesigner Include="Properties\" />
+    <EmbeddedResource Include="Reports\rpGeneralVHeader.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpGeneralVHeader.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="CustomControls\Common\StylesLblComboBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Common\StylesLblComboMul.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Common\StylesLblCheckBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Common\StylesLblDatePicker.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Common\StylesLblMaskTextBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Common\StylesLblSpinner.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomControls\Common\StylesLblTextBlock.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Common\StylesLblTextBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Common\StylesLblListBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Generic\StylesERPsal.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Specialized\MenuSide\TouchMenu.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomControls\Specialized\MenuSide\TouchButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomControls\Generic\StylesERPpur.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Generic\StylesERPent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Generic\StylesDROsto.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Generic\StylesDROlog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Generic\StylesDROsnt.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Generic\StylesDROalf.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\UserControls\ucFileDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomControls\UserControls\ucFolderDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomControls\Generic\StylesDROpro.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Generic\StylesERPacc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Generic\StylesERPfin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Generic\StylesERPgen.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Generic\StylesWPFdbo.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Specialized\MenuSide\MenuButton.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Specialized\MenuSide\MenuSide.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Specialized\MenuSide\MenuStack.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Specialized\StylesMenuIcon.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Specialized\StylesPassword.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Specialized\StylesProgressBar.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Specialized\StylesSlider.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Specialized\StylesToolBar.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Specialized\TaskDialog\StylesTaskButton.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Specialized\TaskDialog\StylesTaskDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Specialized\TaskDialog\TaskDialogWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="KeyBindings.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="WinLogin.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="About.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBlackBlue.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBlackViolet.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBlackRed.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBlackOrange.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBlackMaroon.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBlackGreen.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBaseSkyBlue.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBaseViolet.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBaseGold.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBaseMaroon.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBlackGold.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinGrayGold.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinGrayMaroon.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinLogo256Bytes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinWhiteGreen.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinWhiteMaroon.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinWhiteOrange.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinWhiteViolet.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinWhiteBlue.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinWhiteGold.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinWhiteSkyBlue.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesListBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesDataGridHeader.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesDataGridEdit.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesDataGridCell.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesDataGridRow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesScrollViewer.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\ThemeBase.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesTextBlock.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\ThemeAero.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBlackSkyBlue.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinLogoBosch.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinGraySkyBlue.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinFlagFrance.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinWhiteRed.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinFlagMexico.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinFlagArgentina.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBaseBlue.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinGrayBlue.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBaseGray.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBaseGreen.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinGrayGreen.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBaseOrange.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinGrayOrange.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinBaseRed.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinGrayRed.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Skins\SkinGrayViolet.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesDataGridTemplates.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesBaseControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesButton.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesCheckBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesComboBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesCustomControls.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesDataGrid.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesDatePicker.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesFlyout.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesLabel.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesListView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesProgressBar.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesTabControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesTextBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesToolTip.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Themes\Styles\StylesWindowChild.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ucValidateUser.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Docs\ucDocViews.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Common\ucPopStd.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Common\ucPopTit.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Common\ucPopTot.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Common\ucPopEnt.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Crud\ucCrud.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Crud\ucTBCrud.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Docs\ucDocEntity.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Docs\ucDocs.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Docs\ucTBDocs.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Procs\ucProc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Procs\ucProm.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Regs\ucRegs.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Reps\ucReportForm.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Reps\ucReps.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Procs\ucProf.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Common\ucQueryForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Menu\ucMenuFly.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Menu\ucMenuTop.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Menu\ucMenuWin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Menu\ucPanelFly.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Menu\ucPanelSet.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Common\ucFilesForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\MenuIcon\Accounting.png" />
+    <Resource Include="Resources\Images\MenuIcon\AddToCart.png" />
+    <Resource Include="Resources\Images\MenuIcon\Bank.png" />
+    <Resource Include="Resources\Images\MenuIcon\Bank01.png" />
+    <Resource Include="Resources\Images\MenuIcon\BusinessMan.png" />
+    <Resource Include="Resources\Images\MenuIcon\Crud.png" />
+    <Resource Include="Resources\Images\MenuIcon\Default.png" />
+    <Resource Include="Resources\Images\MenuIcon\Finance.png" />
+    <Resource Include="Resources\Images\MenuIcon\Gear.png" />
+    <Resource Include="Resources\Images\MenuIcon\Pinned.png" />
+    <Resource Include="Resources\Images\MenuIcon\Team02.png" />
+    <Resource Include="Resources\Images\MenuIcon\UserGroup.png" />
+    <Resource Include="Resources\Images\MenuSide\Dark24.png" />
+    <Resource Include="Resources\Images\MenuSide\Light24.png" />
+    <Resource Include="Resources\Images\Splash\Icon256BytesGRBT.png" />
+    <Resource Include="Resources\Images\Splash\Icon256BytesGRBW.png" />
+    <Resource Include="Resources\Images\Splash\Splash256BytesGRBT.png" />
+    <Resource Include="Resources\Images\Splash\Splash256BytesGRBW.png" />
+    <Resource Include="Resources\Images\TaskDialog\Information16.png" />
+    <Resource Include="Resources\Images\TaskDialog\Information32.png" />
+    <Resource Include="Resources\Images\TaskDialog\Question16.png" />
+    <Resource Include="Resources\Images\TaskDialog\Question32.png" />
+    <Resource Include="Resources\Images\TaskDialog\Shield16.png" />
+    <Resource Include="Resources\Images\TaskDialog\Shield32.png" />
+    <Resource Include="Resources\Images\TaskDialog\Stop16.png" />
+    <Resource Include="Resources\Images\TaskDialog\Stop32.png" />
+    <Resource Include="Resources\Images\TaskDialog\Warning16.png" />
+    <Resource Include="Resources\Images\TaskDialog\Warning32.png" />
+    <Resource Include="Resources\Images\Splash\Splash256BytesR.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Resources\256Bytes\" />
+    <Folder Include="Resources\Images\z\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Brl256\Brl256.csproj">
+      <Project>{ef3e80d6-7431-4248-9ac6-1e4d29d64f9c}</Project>
+      <Name>Brl256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Edl256\Edl256.csproj">
+      <Project>{d74108fa-8678-41b5-afdf-aa5f037b97b2}</Project>
+      <Name>Edl256</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Splash\Icon256BytesGRBT.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Splash\Splash256BytesGRWT.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Splash\Icon256BytesGRCT.png" />
+    <Resource Include="Resources\Images\Splash\Icon256BytesGRCW.png" />
+    <Resource Include="Resources\Images\Splash\Splash256BytesGRCT.png" />
+    <Resource Include="Resources\Images\Splash\Splash256BytesGRCW.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Icon256Bytes.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Sinclair1000\Sinclair1000Keyboard20.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Sinclair1000\sinclair-zx81-usa-personal-computer-vintage-rare.jpg" />
+    <Resource Include="Resources\Images\Sinclair1000\Sinclair1000Keyboard.png" />
+    <Resource Include="Resources\Images\Sinclair1000\Sinclair1000Keyboard30.png" />
+    <Resource Include="Resources\Images\Sinclair1000\Sinclair1000KeyboardSmall.png" />
+    <Resource Include="Resources\Images\Sinclair1000\Zx81-timex-manipulated.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="Reports\dsReports.xsc">
+      <DependentUpon>dsReports.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsReports.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsReports.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\dsReports.xss">
+      <DependentUpon>dsReports.xsd</DependentUpon>
+    </None>
+    <None Include="Resources\Help\appWPF.chm" />
+    <None Include="Resources\Help\AppWPF.gui" />
+    <None Include="Tasks\Comprobantes.docx" />
+    <None Include="Tasks\Controles.docx" />
+    <None Include="Tasks\Errores.docx" />
+    <None Include="Tasks\Proyectos.docx" />
+    <None Include="Tasks\Prioridad Alta.docx" />
+    <None Include="Tasks\Prioridad Baja.docx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\ImageBank\binarycode1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="DLL\Excel.dll" />
+    <Content Include="DLL\WPFToolkit.dll" />
+    <Content Include="DLL\WPFToolkit.Extended.dll" />
+    <Content Include="Resources\Images\Splash\Icon256BytesA.png" />
+    <None Include="Resources\Images\TaskDialog\Key16.png" />
+    <None Include="Resources\Images\TaskDialog\Key32.png" />
+    <None Include="Resources\Key32.bmp" />
+    <Resource Include="Resources\Images\Splash\Splash256BytesA.png" />
+    <Resource Include="Resources\Images\Splash\Icon256BytesR.png" />
+    <Resource Include="Resources\Splash256Bytes.png" />
+    <Resource Include="Resources\Reports\Splash256Bytes.png" />
+    <Resource Include="Resources\Reports\Bosch\Logo Reportes Externos.png" />
+    <Resource Include="Resources\Reports\Bosch\Logo Reportes Externos H.png" />
+    <Resource Include="Resources\Reports\White\A4HHeaderWhite.png" />
+    <Resource Include="Resources\Reports\Bosch\A4HFooterBosch.png" />
+    <Resource Include="Resources\Reports\Bosch\A4HHeaderBosch.png" />
+    <Resource Include="Resources\Reports\Bosch\A4VFooterBosch.png" />
+    <Resource Include="Resources\Reports\Bosch\A4VHeaderBosch.png" />
+    <Resource Include="Resources\Reports\256Bytes\A4HFooter256Bytes.png" />
+    <Resource Include="Resources\Reports\White\A4HFooterWhite.png" />
+    <Resource Include="Resources\Reports\256Bytes\A4HHeader256Bytes.png" />
+    <Resource Include="Resources\Reports\256Bytes\A4VFooter256Bytes.png" />
+    <Resource Include="Resources\Reports\White\A4VFooterWhite.png" />
+    <Resource Include="Resources\Reports\256Bytes\A4VHeader256Bytes.png" />
+    <Resource Include="Resources\Reports\White\A4VHeaderWhite.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="IWshRuntimeLibrary">
+      <Guid>{F935DC20-1CF0-11D0-ADB9-00C04FD58A0B}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

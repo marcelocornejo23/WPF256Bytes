@@ -1,0 +1,132 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <Style x:Key="LbvComboBoxStyle" TargetType="{x:Type cc:ccLblComboBox}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>        
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblComboBox}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,5,0" Style="{DynamicResource ComboBoxStyle}"
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcComboBox x:Name="cbo" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{DynamicResource ComboBoxBaseStyle}"           
+                            ItemContainerStyle="{DynamicResource ComboBoxItemBaseStyle}"
+                            VerticalAlignment="Top" VerticalContentAlignment="Center">
+                        </cc:bcComboBox>    
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbhComboBoxStyle" TargetType="{x:Type cc:ccLblComboBox}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>        
+        <Setter Property="cntVerticalOrientation" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblComboBox}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                            <RowDefinition Name="row2"/>
+                        </Grid.RowDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcComboBox x:Name="cbo" Grid.Row="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}"
+                            Style="{DynamicResource ComboBoxBaseStyle}"           
+                            ItemContainerStyle="{DynamicResource ComboBoxItemBaseStyle}"
+                            VerticalAlignment="Top" VerticalContentAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbvComboLisStyle" TargetType="{x:Type cc:ccLblComboLis}">
+        <Setter Property="cboIsPreLoaded" Value="True"/>
+        <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
+        <Setter Property="cboIsEnabledDoubleClickClearText" Value="False"/>
+        <Setter Property="cboIsReadOnly" Value="True"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblComboLis}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,5,0" 
+                           Style="{DynamicResource ComboBoxStyle}"
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcComboBox x:Name="cbo" Grid.Column="1" HorizontalAlignment="Left"
+                            SelectedValue="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{DynamicResource ComboLisBaseStyle}"           
+                            ItemContainerStyle="{DynamicResource ComboBoxItemBaseStyle}"
+                            VerticalAlignment="Top" VerticalContentAlignment="Center">
+                        </cc:bcComboBox>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbhComboLisStyle" TargetType="{x:Type cc:ccLblComboLis}">
+        <Setter Property="cboIsPreLoaded" Value="True"/>
+        <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
+        <Setter Property="cboIsEnabledDoubleClickClearText" Value="False"/>
+        <Setter Property="cboIsReadOnly" Value="True"/>
+        <Setter Property="valBinding" Value="True"/>        
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="cntVerticalOrientation" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblComboLis}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                            <RowDefinition Name="row2"/>
+                        </Grid.RowDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" 
+                           Style="{DynamicResource ComboBoxStyle}"
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcComboBox x:Name="cbo" Grid.Row="1" HorizontalAlignment="Left"
+                            SelectedValue="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{DynamicResource ComboLisBaseStyle}"           
+                            ItemContainerStyle="{DynamicResource ComboBoxItemBaseStyle}"
+                            VerticalAlignment="Top" VerticalContentAlignment="Center">
+                        </cc:bcComboBox>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="RbvComboBoxStyle" TargetType="{x:Type cc:ccLblComboBox}"
+           BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
+    </Style>
+
+    <Style x:Key="RbhComboBoxStyle" TargetType="{x:Type cc:ccLblComboBox}"
+           BasedOn="{StaticResource LbhComboBoxStyle}">
+        <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
+    </Style>
+    
+</ResourceDictionary>

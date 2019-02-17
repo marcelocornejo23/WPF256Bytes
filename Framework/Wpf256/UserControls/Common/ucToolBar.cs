@@ -1,0 +1,718 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using System.Globalization;
+
+namespace Wpf256
+{
+    public class ucToolBar : ToolBar
+    {
+        #region BgW_DoWork
+        BackgroundWorker oBgW = new BackgroundWorker();
+        private void BgW_DoWork(object sender, DoWorkEventArgs e)
+        {
+            this.Dispatcher.Invoke(() =>
+            {
+                cnChild.BgDoWork();
+            });
+        }
+        #endregion
+
+        bool _CtrlsEnabled = false;
+        int _ItemCount = 0;
+        public int _ItemIndex = 0;
+        private int _ItemDetailHide = 1;
+        private cnChildToolBar cnChild;
+
+        public ucToolBar()
+        {
+            Loaded += OnLoaded;
+        }
+
+        #region Loaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            UserControl ucParentToolBar = ControlsHelper.FindParentUserControl(this);
+            if (ucParentToolBar != null)
+            {
+                UserControl ucParentChildWindow = ControlsHelper.FindParentUserControl(ucParentToolBar);
+                if (ucParentChildWindow != null)
+                {
+                    var dpParent = (DockPanel)ucParentChildWindow.FindName("dkpContainer");
+                    if (dpParent != null)
+                    {
+                        foreach (cnChildToolBar cnc in ControlsHelper.FindLogicalChildren<cnChildToolBar>(dpParent))
+                        {
+                            cnChild = cnc;
+                            break;
+                        }
+                    }
+                }
+            }
+            oBgW.DoWork += new System.ComponentModel.DoWorkEventHandler(BgW_DoWork);
+            oBgW.RunWorkerAsync();
+            ToolBar toolBar = sender as ToolBar;
+            var overflowGrid = toolBar.Template.FindName("OverflowGrid", toolBar) as FrameworkElement;
+            if (overflowGrid != null)
+            {
+                overflowGrid.Visibility = Visibility.Collapsed;
+            }
+            var mainPanelBorder = toolBar.Template.FindName("MainPanelBorder", toolBar) as FrameworkElement;
+            if (mainPanelBorder != null)
+            {
+                mainPanelBorder.Margin = new Thickness(0);
+            }
+            SetBtnVisible();
+            SetBtnEnabled(Forms.Action.Init);
+            SetCtrEnabled(Forms.Action.Init, false);
+
+
+        }
+        #endregion
+
+        #region SetBtnVisible
+        private void SetBtnVisible()
+        {
+            Visibility btnVisibilityNew = Visibility.Visible;
+            Visibility btnVisibilityEdit = Visibility.Visible;
+            Visibility btnVisibilityDuplicate = Visibility.Visible;
+            Visibility btnVisibilityReport = Visibility.Visible;
+            Visibility btnVisibilityAudit = Visibility.Visible;
+            Visibility btnVisibilityAttachment = Visibility.Visible;
+            Visibility btnVisibilitySave = Visibility.Visible;
+            Visibility btnVisibilityState = Visibility.Visible;
+            Visibility btnVisibilityDelete = Visibility.Visible;
+            Visibility btnVisibilityApprove = Visibility.Visible;
+            Visibility btnVisibilityFinalize = Visibility.Visible;
+            UserControl ucParentToolBar = ControlsHelper.FindParentUserControl(this);
+            if (ucParentToolBar != null)
+            {
+                bcChildWindow ucParentChildWindow = ControlsHelper.FindParentChildWindow(ucParentToolBar);
+                if (ucParentChildWindow != null)
+                {
+                    if (ucParentChildWindow._oPermission.IsEnabledI == false & ucParentChildWindow._oPermission.IsEnabledU == false)
+                        btnVisibilitySave = Visibility.Collapsed;
+                    if (ucParentChildWindow._oPermission.IsEnabledS == false)
+                        btnVisibilityState = Visibility.Collapsed;
+                    if (ucParentChildWindow._oPermission.IsEnabledD == false)
+                        btnVisibilityDelete = Visibility.Collapsed;
+                    if (cnChild != null)
+                    {
+                        if (cnChild.cntAllowBtnNew == false || ucParentChildWindow._oPermission.IsEnabledI == false)
+                            btnVisibilityNew = Visibility.Collapsed;
+                        if (cnChild.cntAllowBtnEdit == false || ucParentChildWindow._oPermission.IsEnabledU == false)
+                            btnVisibilityEdit = Visibility.Collapsed;
+                        if (cnChild.cntAllowBtnState == false || ucParentChildWindow._oPermission.IsEnabledS == false)
+                            btnVisibilityState = Visibility.Collapsed;
+                        if (cnChild.cntAllowBtnDelete == false || ucParentChildWindow._oPermission.IsEnabledD == false)
+                            btnVisibilityDelete = Visibility.Collapsed;
+                        if (cnChild.cntAllowBtnDuplicate == false || ucParentChildWindow._oPermission.IsEnabledI == false)
+                            btnVisibilityDuplicate = Visibility.Collapsed;
+                        if (cnChild.cntAllowBtnReport == false || ucParentChildWindow._oPermission.IsEnabledR == false)
+                            btnVisibilityReport = Visibility.Collapsed;
+                        if (cnChild.cntAllowBtnAudit == false)
+                            btnVisibilityAudit = Visibility.Collapsed;
+                        if (ucParentChildWindow._oPermission.Attachments == false)
+                            btnVisibilityAttachment = Visibility.Collapsed;
+                        if (cnChild.cntAllowBtnApprove == false)
+                            btnVisibilityApprove = Visibility.Collapsed;
+                        if (cnChild.cntAllowBtnFinalize == false)
+                            btnVisibilityFinalize = Visibility.Collapsed;
+                    }
+                }
+            }
+            foreach (ccBtnToolBar tbBtn in ControlsHelper.FindVisualChildren<ccBtnToolBar>(this))
+            {
+                switch (tbBtn.Name)
+                {
+                    case "tbNew":
+                        tbBtn.Visibility = btnVisibilityNew;
+                        break;
+                    case "tbEdit":
+                        tbBtn.Visibility = btnVisibilityEdit;
+                        break;
+                    case "tbSave":
+                        tbBtn.Visibility = btnVisibilitySave;
+                        break;
+                    case "tbDuplicate":
+                        tbBtn.Visibility = btnVisibilityDuplicate;
+                        break;
+                    case "tbApprove":
+                        tbBtn.Visibility = btnVisibilityApprove;
+                        break;
+                    case "tbFinalize":
+                        tbBtn.Visibility = btnVisibilityFinalize;
+                        break;
+                    case "tbUndo":
+                        tbBtn.Visibility = btnVisibilitySave;
+                        break;
+                    case "tbCancel":
+                        tbBtn.Visibility = btnVisibilitySave;
+                        break;
+                    case "tbState":
+                        tbBtn.Visibility = btnVisibilityState;
+                        break;
+                    case "tbEnable":
+                        tbBtn.Visibility = btnVisibilityState;
+                        break;
+                    case "tbDelete":
+                        tbBtn.Visibility = btnVisibilityDelete;
+                        break;
+                    case "tbReport":
+                        tbBtn.Visibility = btnVisibilityReport;
+                        break;
+                    case "tbPrinter":
+                        tbBtn.Visibility = btnVisibilityReport;
+                        foreach (CustomControls.ccCboPrinterTrays cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterTrays>(this))
+                        {
+                            if (cbo.Name == "PrnTrayName") cbo.Visibility = btnVisibilityReport;
+                        }
+                        foreach (CustomControls.ccCboPrinterCops cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterCops>(this))
+                        {
+                            if (cbo.Name == "PrnCopies") cbo.Visibility = btnVisibilityReport;
+                        }
+                        break;
+                    case "tbAudit":
+                        tbBtn.Visibility = btnVisibilityAudit;
+                        break;
+                    case "tbAttachment":
+                        tbBtn.Visibility = btnVisibilityAttachment;
+                        break;
+                    default:
+                        tbBtn.Visibility = Visibility.Visible;
+                        break;
+                }
+            }
+        }
+        #endregion
+
+        #region SetBtnEnabled
+        private void SetBtnEnabled(Forms.Action FormAction)
+        {
+            foreach (ccBtnToolBar tbBtn in ControlsHelper.FindVisualChildren<ccBtnToolBar>(this))
+            {
+                bool btnEnabled = false;
+                switch (tbBtn.Name)
+                {
+                    case "tbFirst":
+                        if (_CtrlsEnabled == false & _ItemCount > 1 & _ItemIndex != 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbPrior":
+                        if (_CtrlsEnabled == false & _ItemCount > 1 & _ItemIndex != 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbNext":
+                        if (_CtrlsEnabled == false & _ItemCount > 1 & _ItemIndex + 1 < _ItemCount)
+                            btnEnabled = true;
+                        break;
+                    case "tbLast":
+                        if (_CtrlsEnabled == false & _ItemCount > 1 & _ItemIndex + 1 < _ItemCount)
+                            btnEnabled = true;
+                        break;
+                    case "tbNew":
+                        if (FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Query)
+                            btnEnabled = true;
+                        break;
+                    case "tbEdit":
+                        if (_CtrlsEnabled == false & _ItemCount > 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbSave":
+                        if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+                            btnEnabled = true;
+                        break;
+                    case "tbDuplicate":
+                        if (FormAction != Wpf256.Forms.Action.Search & _ItemCount > 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbUndo":
+                        if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update || FormAction == Wpf256.Forms.Action.Search)
+                            btnEnabled = true;
+                        break;
+                    case "tbCancel":
+                        if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update || FormAction == Wpf256.Forms.Action.Search)
+                            btnEnabled = true;
+                        break;
+                    case "tbState":
+                        if (_CtrlsEnabled == false & _ItemCount > 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbEnable":
+                        if (_CtrlsEnabled == false & _ItemCount > 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbDelete":
+                        if (_CtrlsEnabled == false & _ItemCount > 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbSearch":
+                        if (FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Query)
+                            btnEnabled = true;
+                        break;
+                    case "tbQuery":
+                        if (FormAction == Wpf256.Forms.Action.Search)
+                            btnEnabled = true;
+                        break;
+                    case "tbRefresh":
+                        if ((FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbReport":
+                        if (FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Query)
+                            btnEnabled = true;
+                        break;
+                    case "tbRepDoc":
+                        if ((FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbPrinter":
+                        bool enabled = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Init 
+                            || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0);
+                        btnEnabled = enabled;
+                        foreach (CustomControls.ccCboPrinterTrays cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterTrays>(this))
+                        {
+                            if (cbo.Name == "PrnTrayName")
+                            {
+                                cbo.IsEnabled = enabled;
+                                CustomControls.bcComboMul val = cbo.Template.FindName("cbo", cbo) as CustomControls.bcComboMul;
+                                val.SelectedIndex = enabled ? val.FirstItem : -1;
+                            }
+                        }
+                        foreach (CustomControls.ccCboPrinterCops cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterCops>(this))
+                        {
+                            if (cbo.Name == "PrnDocCopie")
+                            {
+                                cbo.IsEnabled = enabled;
+                                CustomControls.bcComboBox val = cbo.Template.FindName("cbo", cbo) as CustomControls.bcComboBox;
+                                val.SelectedIndex = enabled ? 1 : -1;
+                            }
+                        }
+                        break;
+                    case "tbPhoto":
+                        if ((FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbAudit":
+                        if ((FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbAttachment":
+                        if ((FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbExit":
+                        if (FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query)
+                            btnEnabled = true;
+                        break;
+                }
+                tbBtn.IsEnabled = btnEnabled;
+            }
+        }
+        #endregion
+
+        #region SetCtrEnabled
+        private void SetCtrEnabled(Forms.Action FormAction, bool ctrlsEnabled)
+        {
+            _CtrlsEnabled = ctrlsEnabled;
+            if (cnChild != null)
+            {
+                cnChild.SetCtrEnabled(FormAction, ctrlsEnabled);
+                cnChild.SetView(FormAction);
+                ucBasViews uc = (ucBasViews)cnChild.FindName("DocView0");
+                if (uc != null) uc.SetView(FormAction);
+                uc = (ucBasViews)cnChild.FindName("DocViewP");
+                if (uc != null) uc.SetView(FormAction);
+                uc = (ucBasViews)cnChild.FindName("DocViewL");
+                if (uc != null) uc.SetView(FormAction);
+                uc = (ucBasViews)cnChild.FindName("DocViewR");
+                if (uc != null) uc.SetView(FormAction);
+                uc = (ucBasViews)cnChild.FindName("DocViewT");
+                if (uc != null) uc.SetView(FormAction);
+                uc = (ucBasViews)cnChild.FindName("DocViewD");
+                if (uc != null) uc.SetView(FormAction);
+            }
+        }
+        #endregion
+
+        #region ToolBarEvents
+        public void btnClick(string tbBtnName, string tbBtnTag)
+        {
+            bool Flag = false;
+            string Msg = "";
+            if (cnChild != null)
+            {
+                switch (tbBtnName)
+                {
+                    case "tbQueryForm":
+                        cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        Flag = cnChild.ItemShow(_ItemIndex);
+                        SetBtnEnabled(cnChild.FormAction);
+                        break;
+                    case "tbFirst":
+                        cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        _ItemIndex = 0;
+                        Flag = cnChild.ItemShow(_ItemIndex);
+                        SetBtnEnabled(cnChild.FormAction);
+                        cnChild.QueryFormRefresh(_ItemIndex);
+                        break;
+                    case "tbPrior":
+                        cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        _ItemIndex--;
+                        Flag = cnChild.ItemShow(_ItemIndex);
+                        SetBtnEnabled(cnChild.FormAction);
+                        cnChild.QueryFormRefresh(_ItemIndex);
+                        break;
+                    case "tbNext":
+                        cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        _ItemIndex++;
+                        Flag = cnChild.ItemShow(_ItemIndex);
+                        SetBtnEnabled(cnChild.FormAction);
+                        cnChild.QueryFormRefresh(_ItemIndex);
+                        break;
+                    case "tbLast":
+                        cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        _ItemIndex = _ItemCount - 1;
+                        Flag = cnChild.ItemShow(_ItemIndex);
+                        SetBtnEnabled(cnChild.FormAction);
+                        cnChild.QueryFormRefresh(_ItemIndex);
+                        break;
+                    case "tbNew":
+                        cnChild.QueryClose();
+                        cnChild.FormAction = Wpf256.Forms.Action.Insert;
+                        _ItemCount = 1;
+                        _ItemIndex = 0;
+                        _ItemDetailHide = -1;
+                        Flag = cnChild.ItemNew();
+                        cnChild.SetEdition(true);
+                        SetCtrEnabled(cnChild.FormAction, true);
+                        SetBtnEnabled(cnChild.FormAction);
+                        break;
+                    case "tbDuplicate":
+                        if (_CtrlsEnabled == true)
+                            Msg = "Desea Grabar el Registro Actual y Duplicarlo";
+                        else
+                            Msg = "Desea Duplicar este Registro";
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
+                        {
+                            Flag = true;
+                            if (_CtrlsEnabled == true)
+                                Flag = cnChild.ItemSave(_ItemIndex);
+                            if (Flag)
+                            {
+                                cnChild.FormAction = Wpf256.Forms.Action.Insert;
+                                _ItemCount++;
+                                _ItemIndex = _ItemCount - 1;
+                                Flag = cnChild.ItemDuplicate();
+                                cnChild.SetEdition(true);
+                                SetCtrEnabled(cnChild.FormAction, true);
+                                SetBtnEnabled(cnChild.FormAction);
+                            }
+                        }
+                        break;
+                    case "tbEdit":
+                        cnChild.FormAction = Wpf256.Forms.Action.Update;
+                        cnChild.GetParameters();
+                        cnChild.SetEdition(true);
+                        SetCtrEnabled(cnChild.FormAction, true);
+                        SetBtnEnabled(cnChild.FormAction);
+                        if (_ItemIndex != _ItemDetailHide)
+                        {
+                            cnChild.ItemDetailHide();
+                            _ItemDetailHide = _ItemIndex;
+                        }
+                        if (cnChild._UpdateTabDetail)
+                        {
+                            //actualiza las otras ventanas del formulario TabControls
+                            cnChild.ItemDetailShow();
+                        }
+                        break;
+                    case "tbDelete":
+                        cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes("Desea Eliminar este Registro") == MessageBoxResult.Yes)
+                        {
+                            Flag = cnChild.ItemDelete(_ItemIndex);
+                            if (Flag)
+                            {
+                                _ItemCount--;
+                                if (_ItemIndex > _ItemCount - 1)
+                                    _ItemIndex = _ItemCount - 1;
+                                if (_ItemCount > 0)
+                                    Flag = cnChild.ItemShow(_ItemIndex);
+                            }
+                        }
+                        break;
+                    case "tbEnable":
+                        cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        switch (tbBtnTag)
+                        {
+                            case "Disabled":
+                                Msg = "Desea Deshabilitar este Registro";
+                                break;
+                            case "Enabled":
+                                Msg = "Desea Habilitar este Registro";
+                                break;
+                        }
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
+                        {
+                            switch (tbBtnTag)
+                            {
+                                case "Enabled":
+                                    Flag = cnChild.ItemEnable(_ItemIndex);
+                                    break;
+                                case "Disabled":
+                                    Flag = cnChild.ItemDisable(_ItemIndex);
+                                    break;
+                            }
+                        }
+                        SetBtnEnabled(cnChild.FormAction);
+                        break;
+                    case "tbState":
+                        cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        switch (tbBtnTag)
+                        {
+                            case "Annul":
+                                Msg = "Desea Anular este Registro";
+                                break;
+                            case "UnAnnul":
+                                Msg = "Desea Revertir la Anulacion este Registro";
+                                break;
+                            case "Deactivate":
+                                Msg = "Desea Desactivar este Registro";
+                                break;
+                            case "Activate":
+                                Msg = "Desea Activar este Registro";
+                                break;
+                        }
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
+                        {
+                            switch (tbBtnTag)
+                            {
+                                case "Annul":
+                                    Flag = cnChild.ItemAnnul(_ItemIndex);
+                                    break;
+                                case "UnAnnul":
+                                    Flag = cnChild.ItemUnAnnul(_ItemIndex);
+                                    break;
+                                case "Deactivate":
+                                    Flag = cnChild.ItemDeactive(_ItemIndex);
+                                    break;
+                                case "Activate":
+                                    Flag = cnChild.ItemActive(_ItemIndex);
+                                    break;
+                            }
+                        }
+                        SetBtnEnabled(cnChild.FormAction);
+                        break;
+                    case "tbSearch":
+                        cnChild.QueryClose();
+                        cnChild.FormAction = Wpf256.Forms.Action.Search;
+                        _ItemCount = 1;
+                        _ItemIndex = 0;
+                        _ItemDetailHide = -1;
+                        Flag = cnChild.ItemSearch();
+                        SetCtrEnabled(cnChild.FormAction, true);
+                        SetBtnEnabled(cnChild.FormAction);
+                        break;
+                    case "tbQuery":
+                        cnChild.FormAction = Wpf256.Forms.Action.Query;
+                        _ItemCount = cnChild.ItemQuery();
+                        if (_ItemCount > 0)
+                        {
+                            _ItemIndex = 0;
+                            SetBtnEnabled(cnChild.FormAction);
+                            Flag = cnChild.ItemShow(_ItemIndex);
+                        }
+                        SetCtrEnabled(cnChild.FormAction, false);
+                        SetBtnEnabled(cnChild.FormAction);
+                        break;
+                    case "tbSave":
+                        cnChild.QueryClose();
+                        Flag = cnChild.ItemSave(_ItemIndex);
+                        if (Flag)
+                        {
+                            cnChild.FormAction = Wpf256.Forms.Action.Init;
+                            SetCtrEnabled(cnChild.FormAction, false);
+                            SetBtnEnabled(cnChild.FormAction);
+                            // limpia la pantalla despues de grabar
+                            // es necesario en docs pero no en crud
+                            if (cnChild._IsCnDocs)
+                            {
+                                cnChild.ItemSearch();
+                            }
+                        }
+                        break;
+                    case "tbReport":
+                        cnChild.QueryClose();
+                        cnChild.FormAction = Wpf256.Forms.Action.Report;
+                        if (_ItemIndex != _ItemDetailHide)
+                        {
+                            cnChild.ItemDetailHide();
+                            _ItemDetailHide = _ItemIndex;
+                        }
+                        break;
+                    case "tbRepDoc":
+                        cnChild.FormAction = Wpf256.Forms.Action.Report;
+                        cnChild.ItemPrint(true);
+                        break;
+                    case "tbPrinter":
+                        cnChild.FormAction = Wpf256.Forms.Action.Report;
+                        cnChild.ItemPrint(false);
+                        break;
+                    case "tbCancel":
+                        cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        cnChild.QueryClose();
+                        if (cnChild._IsCnDocs)
+                        {
+                            cnChild.ItemCancel();
+                            _ItemCount = 0;
+                            cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        }
+                        else
+                        {
+                            cnChild.FormAction = cnChild.ItemShow(_ItemIndex) ?
+                                Wpf256.Forms.Action.Query : Wpf256.Forms.Action.Init;
+                        }
+                        SetCtrEnabled(cnChild.FormAction, false);
+                        SetBtnEnabled(cnChild.FormAction);
+                        break;
+                    case "tbAttachment":
+                        cnChild.FilesShow(_ItemIndex);
+                        break;
+                    case "tbUndo":
+                        cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        cnChild.ItemUndo(_ItemIndex);
+                        break;
+                }
+            }
+        }
+        #endregion
+    }
+
+    public class ccBtnToolBar : CustomControls.bcBtnPath
+    {
+        #region Properties
+        public static DependencyProperty IconStyleProperty =
+            DependencyProperty.Register("IconStyle", typeof(System.Windows.Media.Geometry), typeof(ccBtnToolBar));
+        public System.Windows.Media.Geometry IconStyle
+        {
+            get { return (System.Windows.Media.Geometry)base.GetValue(IconStyleProperty); }
+            set { SetValue(IconStyleProperty, value); }
+        }
+        #endregion
+
+        public ccBtnToolBar()
+        {
+            Click += OnClick;
+            Loaded += OnLoaded;
+        }
+
+        #region Events
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            base.SetPath(IconName, PathStyle);
+        }
+        private void OnClick(object sender, RoutedEventArgs e)
+        {
+            var tbBase = (ucToolBar)this.FindName("tbBase");
+            if (tbBase != null)
+                tbBase.btnClick(this.Name.ToString(), this.Tag.ToString());
+        }
+        #endregion
+
+    }
+
+    #region ChildToolBarCommand
+
+    public class ChildToolBarCommand : ICommand
+    {
+        public void Execute(object parameter)
+        {
+            try
+            {
+                object[] param = (object[])parameter;
+                bcChildWindow chw = (bcChildWindow)param[0];
+                foreach (ucToolBar utb in ControlsHelper.FindVisualChildren<ucToolBar>(chw))
+                {
+                    foreach (ccBtnToolBar btn in ControlsHelper.FindVisualChildren<ccBtnToolBar>(utb))
+                    {
+                        if (btn.Name == param[1].ToString() & btn.IsEnabled)
+                        {
+                            utb.btnClick(btn.Name, btn.Tag.ToString());
+                        }
+                    }
+                }
+            }
+            catch { }
+        }
+
+        public bool CanExecute(object parameter)
+        {
+            return true;
+        }
+
+        public event EventHandler CanExecuteChanged;
+    }
+    #endregion
+
+    #region HelpToolBarCommand
+    public class HelpToolBarCommand
+    {
+        private static void AddKeyBinding(bcChildWindow chw, string tbParameter, Key key, ModifierKeys mdfKey)
+        {
+            object[] param = new object[2];
+            param[0] = chw;
+            param[1] = tbParameter;
+            KeyBinding kb = new KeyBinding()
+            {
+                Command = new ChildToolBarCommand(),
+                CommandParameter = param,
+                Key = key,
+                Modifiers = mdfKey
+            };
+            chw.InputBindings.Add(kb);
+        }
+        /// <summary>
+        /// SetKeyBindings es llamado desde el evento ucLoaded de bcChildWindows
+        /// </summary>
+        /// <param name="chw"></param>
+        public static void SetKeyBindings(bcChildWindow chw)
+        {
+            AddKeyBinding(chw, "tbFirst", Key.Up, ModifierKeys.None);
+            AddKeyBinding(chw, "tbPrior", Key.Left, ModifierKeys.None);
+            AddKeyBinding(chw, "tbNext", Key.Right, ModifierKeys.None);
+            AddKeyBinding(chw, "tbLast", Key.Down, ModifierKeys.None);
+            AddKeyBinding(chw, "tbSearch", Key.PageUp, ModifierKeys.None);
+            AddKeyBinding(chw, "tbQuery", Key.PageDown, ModifierKeys.None);
+            AddKeyBinding(chw, "tbNew", Key.Home, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbEdit", Key.Insert, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbDelete", Key.Delete, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbSave", Key.End, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbDuplicate", Key.D, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbCancel", Key.Q, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbUndo", Key.Z, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbPhoto", Key.K, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbAudit", Key.T, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbAttachment", Key.A, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbReport", Key.R, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbEnable", Key.H, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbState", Key.S, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbPrint", Key.I, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbApprove", Key.P, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbFinalize", Key.F, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbRefresh", Key.F5, ModifierKeys.Control);
+        }
+    }
+    #endregion
+}

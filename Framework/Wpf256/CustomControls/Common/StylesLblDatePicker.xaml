@@ -1,0 +1,72 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <cc:StringDateConverter x:Key="StringDateConverter"/>
+    
+    <Style x:Key="LbvDatePickerStyle" TargetType="{x:Type cc:ccLblDatePicker}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblDatePicker}">
+                    <Grid Name="grd" HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,5,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcDatePicker x:Name="dtp" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{DynamicResource DatePickerStyle}" 
+                            VerticalAlignment="Top" VerticalContentAlignment="Center"/>
+                        <cc:bcTextBox x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Center"
+                            Style="{DynamicResource TextBoxBaseStyle}" 
+                            VerticalAlignment="Top" VerticalContentAlignment="Center"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="dtp" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="txt" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="True">
+                            <Setter TargetName="dtp" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="txt" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        
+    </Style>
+
+    <Style x:Key="LbhDatePickerStyle" TargetType="{x:Type cc:ccLblDatePicker}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>        
+        <Setter Property="cntVerticalOrientation" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblDatePicker}">
+                    <Grid Name="grd" VerticalAlignment="Top">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                            <RowDefinition Name="row2"/>
+                        </Grid.RowDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcDatePicker x:Name="dtp" Grid.Row="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}"
+                            Style="{DynamicResource DatePickerStyle}" 
+                            VerticalAlignment="Top" VerticalContentAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

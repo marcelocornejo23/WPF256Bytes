@@ -1,0 +1,93 @@
+﻿<UserControl x:Class="Wpf256.CustomControls.TouchButton"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:cc="clr-namespace:Wpf256.CustomControls"
+             xmlns:ui="clr-namespace:Wpf256"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <Style TargetType="Rectangle" x:Key="btnMenuTouchRectStyle">
+            <Setter Property="Width" Value="37"/>
+            <Setter Property="Height" Value="37"/>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Fill" Value="Transparent"/>
+                </Trigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="True" />
+                        <Condition Property="IsMouseOver" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Fill" Value="Gainsboro"/>
+                </MultiTrigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="True" />
+                        <Condition Property="IsMouseOver" Value="False" />
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Fill" Value="Transparent"/>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Path" x:Key="btnMenuTouchPathStyle">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Fill" Value="Gray"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="True">
+                    <Setter Property="Fill" Value="{DynamicResource DefaultBackgroundBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="btnMenuTouchStyle" TargetType="cc:bcMenuBtn">
+            <Setter Property="Width" Value="42"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Margin" Value="1,0,1,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="cc:bcMenuBtn">
+                        <Grid>
+                            <Rectangle Style="{DynamicResource btnMenuTouchRectStyle}"/>
+                            <Path Data="{TemplateBinding IconStyle}" 
+                                Style="{DynamicResource btnMenuTouchPathStyle}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MenuTouchBorder" TargetType="Border">
+            <Setter Property="CornerRadius" Value="5,5,5,5" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="DimGray" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+    </UserControl.Resources>
+
+        <Grid Width="87" Height="103">
+            <Grid Width="75" Height="98" Margin="5,5,5,5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="60"/>
+                    <RowDefinition Height="30"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Style="{DynamicResource MenuTouchBorder}">
+                <cc:bcMenuBtn x:Name="IconMnu" Click="IconMnu_Click"
+                    Style="{DynamicResource btnMenuTouchStyle}"/>
+            </Border>
+                <TextBlock x:Name="txt" Grid.Row="1" FontSize="9"
+                    Width="75" Height="25" Margin="0,5,0,0" 
+                    Foreground="{DynamicResource TouchMenuForeground}"
+                    VerticalAlignment="Top" HorizontalAlignment="Center" 
+                    TextAlignment="Center" TextWrapping="Wrap" />
+            </Grid>
+        </Grid>
+</UserControl>

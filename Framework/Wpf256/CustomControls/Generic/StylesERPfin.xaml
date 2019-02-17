@@ -1,0 +1,46 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblCheckBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboMul.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblListBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblMaskTextBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBlock.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style x:Key="finBankStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="Key" Value="Banco:"/>
+        <Setter Property="col0Header" Value="cod"/>
+        <Setter Property="col1Header" Value="nombre"/>
+        <Setter Property="col0Width" Value="30"/>
+        <Setter Property="col1Width" Value="200"/>
+    </Style>
+
+    <Style x:Key="finCBUStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="Key" Value="CBU:"/>
+        <Setter Property="lblWidth" Value="30"/>
+        <Setter Property="valWidth" Value="175"/>
+        <Setter Property="txtMaxLength" Value="22"/>
+    </Style>
+
+    <Style x:Key="finBankAccountStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="Key" Value="Numero de Cuenta:"/>
+        <Setter Property="valWidth" Value="135"/>
+        <Setter Property="txtMaxLength" Value="16"/>
+    </Style>
+
+    <Style x:Key="finCurrencyStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxStyle}">
+        <Setter Property="Key" Value="Moneda:"/>
+        <Setter Property="lblWidth" Value="50"/>
+        <Setter Property="valWidth" Value="30"/>
+    </Style>
+
+</ResourceDictionary>

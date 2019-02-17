@@ -1,0 +1,91 @@
+﻿<UserControl x:Class="Wpf256.ucTBDocs"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:my="clr-namespace:Wpf256"    
+             xmlns:cc="clr-namespace:Wpf256.CustomControls"  
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid VerticalAlignment="Center" Background="White">
+        <ToolBarTray x:Name="tb" Background="Transparent" IsLocked="True"  Height="27">
+            <my:ucToolBar x:Name="tbBase" Background="Transparent" Margin="3,0,3,0">
+                <my:ccBtnToolBar x:Name="tbFirst"
+                    ToolTip="Primer Registro [Flecha Arriba]" IconName="iconArrowFirst"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbPrior" 
+                    ToolTip="Registro Anterior [Flecha Izquierda]" IconName="iconArrowPrior"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbNext" 
+                    ToolTip="Proximo Registro [Flecha Derecha]" IconName="iconArrowNext"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbLast"
+                    ToolTip="Ultimo Registro [Flecha Abajo]" IconName="iconArrowLast"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <Separator Margin="3,0,3,0"/>
+                <my:ccBtnToolBar x:Name="tbEdit" 
+                    ToolTip="Editar [Ctrl+Insertar]" IconName="iconEdit"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbNew" 
+                    ToolTip="Nuevo [Ctrl+Inicio]" IconName="iconNew"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbSave"
+                    ToolTip="Guardar [Ctrl+Fin]" IconName="iconSave"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbDuplicate" 
+                    ToolTip="Duplicar [Ctrl+D]" IconName="iconDuplicate"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbApprove" 
+                    ToolTip="Aprobar [Ctrl+P]" IconName="iconApprove"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbFinalize" 
+                    ToolTip="Finalizar [Ctrl+F]" IconName="iconFinalize"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbUndo" 
+                    ToolTip="Deshacer [Ctrl+Z]" IconName="iconUndo"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbCancel" 
+                    ToolTip="Cancelar [Ctrl+Q]" IconName="iconCancel"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbState" Tag="Annul" 
+                    Style="{DynamicResource btnToolBarStateStyle}"/>
+                <my:ccBtnToolBar x:Name="tbDelete" 
+                    ToolTip="Eliminar [Ctrl+Suprimir]" IconName="iconDelete"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <Separator Margin="3,0,3,0"/>
+                <my:ccBtnToolBar x:Name="tbSearch"
+                    ToolTip="Buscar [RePag]" IconName="iconSearch"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbQuery" 
+                    ToolTip="Consultar [AvPag]" IconName="iconQuery"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <!--<my:ccBtnToolBar x:Name="tbRefresh"
+                    ToolTip="Actualizar [Ctrl+F5]" IconName="iconRefresh"                
+                    Style="{DynamicResource btnToolBarStyle}"/>-->
+                <Separator Margin="3,0,3,0"/>
+                <cc:ccCboPrinterTrays x:Name="PrnTrayName" 
+                    cntMargin="0,2,0,0" valBinding="True"
+                    Style="{DynamicResource wpfPrintToolBarStyle}"/>
+                <cc:ccCboPrinterCops x:Name="PrnDocCopie" cntHeight="18"
+                    lblWidth="0" valWidth="90" valBinding="True" 
+                    Style="{DynamicResource LbvComboBoxStyle}"/>                
+                <my:ccBtnToolBar x:Name="tbPrinter" Margin="-5,0,0,0"
+                    ToolTip="Imprimir Comprobante [Ctrl+I]" IconName="iconPrinter"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbRepDoc" 
+                    ToolTip="Vista Previa Comprobante [Ctrl+R]" IconName="iconReport"                
+                    Style="{DynamicResource btnToolBarStyle}"/>                
+                <!--<my:ccBtnToolBar x:Name="tbPhoto" 
+                    ToolTip="Fotografiar [Ctrl+K]" IconName="iconPhoto"                
+                    Style="{DynamicResource btnToolBarStyle}"/>-->
+                <!--<my:ccBtnToolBar x:Name="tbAudit"
+                    ToolTip="Auditoria [Ctrl+T]" IconName="iconAudit"                
+                    Style="{DynamicResource btnToolBarStyle}"/>-->
+                <Separator Margin="3,0,3,0"/>                
+                <my:ccBtnToolBar x:Name="tbAttachment"
+                    ToolTip="Adjuntar Archivos [Ctrl+A]" IconName="iconAttachment"                
+                    Style="{DynamicResource btnToolBarStyle}"/>
+            </my:ucToolBar>
+        </ToolBarTray>
+    </Grid>
+</UserControl>

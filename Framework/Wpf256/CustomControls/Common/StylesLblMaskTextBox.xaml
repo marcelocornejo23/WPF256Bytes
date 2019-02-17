@@ -1,0 +1,154 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:wpfx="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit/extended"                    
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <Style x:Key="LbvMaskTextBoxStyle" TargetType="{x:Type cc:ccLblMaskTextBox}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblMaskTextBox}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,5,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcMaskTextBox x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{DynamicResource TextBoxBaseStyle}" 
+                            VerticalAlignment="Top" VerticalContentAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbhMaskTextBoxStyle" TargetType="{x:Type cc:ccLblMaskTextBox}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="cntVerticalOrientation" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblMaskTextBox}">
+                    <Grid Name="grd">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                            <RowDefinition Name="row2"/>
+                        </Grid.RowDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcMaskTextBox x:Name="txt" Grid.Row="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}"
+                            Style="{DynamicResource TextBoxBaseStyle}" 
+                            VerticalAlignment="Top" VerticalContentAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbvMaskedTextBoxStyle" TargetType="{x:Type cc:ccLblMaskedTextBox}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblMaskedTextBox}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock Name="lbl" Grid.Column="0" Margin="0,0,5,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:ccMaskedTextBox Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}" 
+                            Style="{DynamicResource TextBoxBaseStyle}" 
+                            VerticalAlignment="Top" VerticalContentAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="LbhMaskedTextBoxStyle" TargetType="{x:Type cc:ccLblMaskedTextBox}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="cntVerticalOrientation" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblMaskedTextBox}">
+                    <Grid Name="grd">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                            <RowDefinition Name="row2"/>
+                        </Grid.RowDefinitions>
+                        <cc:bcTextBlock Name="lbl" Grid.Row="0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:ccMaskedTextBox Name="txt" Grid.Row="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}"
+                            Style="{DynamicResource TextBoxBaseStyle}" 
+                            VerticalAlignment="Top" VerticalContentAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="accMaskedCuitStyle" TargetType="{x:Type cc:ccLblMaskedTextBox}" 
+        BasedOn="{StaticResource LbvMaskedTextBoxStyle}">
+        <Setter Property="Key" Value="Cuit:"/>
+        <Setter Property="lblWidth" Value="30"/>
+        <Setter Property="valWidth" Value="90"/>
+        <Setter Property="txtMask" Value="00-00000000-0"/>
+    </Style>
+
+    <Style x:Key="finMaskedCBUStyle" TargetType="{x:Type cc:ccLblMaskedTextBox}" 
+        BasedOn="{StaticResource LbvMaskedTextBoxStyle}">
+        <Setter Property="Key" Value="CBU:"/>
+        <Setter Property="lblWidth" Value="30"/>
+        <Setter Property="valWidth" Value="175"/>
+        <Setter Property="txtMaxLength" Value="22"/>
+        <Setter Property="txtMask" Value="000-0000-0-0000000000000-0"/>
+    </Style>
+
+    <Style x:Key="finMaskedBankAccountStyle" TargetType="{x:Type cc:ccLblMaskedTextBox}" 
+        BasedOn="{StaticResource LbvMaskedTextBoxStyle}">
+        <Setter Property="Key" Value="Numero de Cuenta:"/>
+        <Setter Property="valWidth" Value="135"/>
+        <Setter Property="txtMaxLength" Value="16"/>
+        <Setter Property="txtMask" Value="000-00-0000000000-0"/>
+    </Style>
+
+    <Style x:Key="accMaskCuitStyle" TargetType="{x:Type cc:ccLblMaskTextBox}" 
+        BasedOn="{StaticResource LbvMaskTextBoxStyle}">
+        <Setter Property="Key" Value="Cuil:"/>
+        <Setter Property="lblWidth" Value="30"/>
+        <Setter Property="valWidth" Value="90"/>
+        <Setter Property="txtMask" Value="00-00000000-0"/>
+    </Style>
+
+    <Style x:Key="finMaskCBUStyle" TargetType="{x:Type cc:ccLblMaskTextBox}" 
+        BasedOn="{StaticResource LbvMaskTextBoxStyle}">
+        <Setter Property="Key" Value="CBU:"/>
+        <Setter Property="lblWidth" Value="30"/>
+        <Setter Property="valWidth" Value="175"/>
+        <Setter Property="txtMaxLength" Value="22"/>
+        <Setter Property="txtMask" Value="000-0000-0-0000000000000-0"/>
+    </Style>
+
+    <Style x:Key="finMaskBankAccountStyle" TargetType="{x:Type cc:ccLblMaskTextBox}" 
+        BasedOn="{StaticResource LbvMaskTextBoxStyle}">
+        <Setter Property="Key" Value="Numero de Cuenta:"/>
+        <Setter Property="valWidth" Value="135"/>
+        <Setter Property="txtMaxLength" Value="16"/>
+        <Setter Property="txtMask" Value="000-00-0000000000-0"/>
+    </Style>
+    
+</ResourceDictionary>

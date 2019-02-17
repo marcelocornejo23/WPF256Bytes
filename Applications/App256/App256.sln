@@ -1,0 +1,144 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.421
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "App256", "App256\App256.csproj", "{FBA313F9-CB52-4822-8E44-0EF8BB84C1F3}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "Sql256", "Sql256\Sql256.sqlproj", "{68BB0916-06AA-427C-A77B-F16DBB9F01CD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bdl256", "..\..\Framework\Bdl256\Bdl256.csproj", "{C7219317-B07A-405C-9D6F-459C9958E447}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Brl256", "..\..\Framework\Brl256\Brl256.csproj", "{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dal256", "..\..\Framework\Dal256\Dal256.csproj", "{91CBA0C3-59C6-4929-B785-3A6B98317EBD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Edl256", "..\..\Framework\Edl256\Edl256.csproj", "{D74108FA-8678-41B5-AFDF-AA5F037B97B2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wpf256", "..\..\Framework\Wpf256\Wpf256.csproj", "{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wsl256", "..\..\Framework\Wsl256\Wsl256.csproj", "{3D97AB2D-4409-4689-B3B9-2053043CF8AA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslAfipCdCae", "..\..\WebServices\WslAfipCdCae\WslAfipCdCae.csproj", "{A7D326CD-7ECC-4120-ADD7-58660DE9AD7E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslAfipFElect", "..\..\WebServices\WslAfipFElect\WslAfipFElect.csproj", "{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslAfipPCuit", "..\..\WebServices\WslAfipPCuit\WslAfipPCuit.csproj", "{63D65B5A-AA54-42D8-9A6E-DB913A2CC364}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslSNT", "..\..\WebServices\WslSNT\WslSNT.csproj", "{14A02959-4986-40F5-B533-043E418F739B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslAfipLogin", "..\..\WebServices\WslAfipLogin\WslAfipLogin.csproj", "{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FBA313F9-CB52-4822-8E44-0EF8BB84C1F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FBA313F9-CB52-4822-8E44-0EF8BB84C1F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FBA313F9-CB52-4822-8E44-0EF8BB84C1F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FBA313F9-CB52-4822-8E44-0EF8BB84C1F3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{68BB0916-06AA-427C-A77B-F16DBB9F01CD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{68BB0916-06AA-427C-A77B-F16DBB9F01CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{68BB0916-06AA-427C-A77B-F16DBB9F01CD}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{68BB0916-06AA-427C-A77B-F16DBB9F01CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{68BB0916-06AA-427C-A77B-F16DBB9F01CD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{68BB0916-06AA-427C-A77B-F16DBB9F01CD}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{C7219317-B07A-405C-9D6F-459C9958E447}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7219317-B07A-405C-9D6F-459C9958E447}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7219317-B07A-405C-9D6F-459C9958E447}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7219317-B07A-405C-9D6F-459C9958E447}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3D97AB2D-4409-4689-B3B9-2053043CF8AA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3D97AB2D-4409-4689-B3B9-2053043CF8AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3D97AB2D-4409-4689-B3B9-2053043CF8AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3D97AB2D-4409-4689-B3B9-2053043CF8AA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7D326CD-7ECC-4120-ADD7-58660DE9AD7E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7D326CD-7ECC-4120-ADD7-58660DE9AD7E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7D326CD-7ECC-4120-ADD7-58660DE9AD7E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7D326CD-7ECC-4120-ADD7-58660DE9AD7E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{63D65B5A-AA54-42D8-9A6E-DB913A2CC364}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{63D65B5A-AA54-42D8-9A6E-DB913A2CC364}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{63D65B5A-AA54-42D8-9A6E-DB913A2CC364}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{63D65B5A-AA54-42D8-9A6E-DB913A2CC364}.Release|Any CPU.Build.0 = Release|Any CPU
+		{14A02959-4986-40F5-B533-043E418F739B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{14A02959-4986-40F5-B533-043E418F739B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{14A02959-4986-40F5-B533-043E418F739B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{14A02959-4986-40F5-B533-043E418F739B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5ECE689F-BD2C-4DBA-9E90-B01CAEACAAB5}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 14
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = App256\\App256.csproj
+		SccProjectName1 = App256
+		SccLocalPath1 = App256
+		SccProjectUniqueName2 = Sql256\\Sql256.sqlproj
+		SccProjectName2 = Sql256
+		SccLocalPath2 = Sql256
+		SccProjectUniqueName3 = ..\\..\\Framework\\Bdl256\\Bdl256.csproj
+		SccProjectName3 = ../../Framework/Bdl256
+		SccLocalPath3 = ..\\..\\Framework\\Bdl256
+		SccProjectUniqueName4 = ..\\..\\Framework\\Brl256\\Brl256.csproj
+		SccProjectName4 = ../../Framework/Brl256
+		SccLocalPath4 = ..\\..\\Framework\\Brl256
+		SccProjectUniqueName5 = ..\\..\\Framework\\Dal256\\Dal256.csproj
+		SccProjectName5 = ../../Framework/Dal256
+		SccLocalPath5 = ..\\..\\Framework\\Dal256
+		SccProjectUniqueName6 = ..\\..\\Framework\\Edl256\\Edl256.csproj
+		SccProjectName6 = ../../Framework/Edl256
+		SccLocalPath6 = ..\\..\\Framework\\Edl256
+		SccProjectUniqueName7 = ..\\..\\Framework\\Wpf256\\Wpf256.csproj
+		SccProjectName7 = ../../Framework/Wpf256
+		SccLocalPath7 = ..\\..\\Framework\\Wpf256
+		SccProjectUniqueName8 = ..\\..\\Framework\\Wsl256\\Wsl256.csproj
+		SccProjectName8 = ../../Framework/Wsl256
+		SccLocalPath8 = ..\\..\\Framework\\Wsl256
+		SccProjectUniqueName9 = ..\\..\\WebServices\\WslAfipCdCae\\WslAfipCdCae.csproj
+		SccProjectName9 = ../../WebServices/WslAfipCdCae
+		SccLocalPath9 = ..\\..\\WebServices\\WslAfipCdCae
+		SccProjectUniqueName10 = ..\\..\\WebServices\\WslAfipFElect\\WslAfipFElect.csproj
+		SccProjectName10 = ../../WebServices/WslAfipFElect
+		SccLocalPath10 = ..\\..\\WebServices\\WslAfipFElect
+		SccProjectUniqueName11 = ..\\..\\WebServices\\WslAfipLogin\\WslAfipLogin.csproj
+		SccProjectName11 = ../../WebServices/WslAfipLogin
+		SccLocalPath11 = ..\\..\\WebServices\\WslAfipLogin
+		SccProjectUniqueName12 = ..\\..\\WebServices\\WslAfipPCuit\\WslAfipPCuit.csproj
+		SccProjectName12 = ../../WebServices/WslAfipPCuit
+		SccLocalPath12 = ..\\..\\WebServices\\WslAfipPCuit
+		SccProjectUniqueName13 = ..\\..\\WebServices\\WslSNT\\WslSNT.csproj
+		SccProjectName13 = ../../WebServices/WslSNT
+		SccLocalPath13 = ..\\..\\WebServices\\WslSNT
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,108 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows;
+using System.Globalization;
+
+namespace Wpf256
+{
+    #region CaseConverter
+    public class CaseConverter : IValueConverter
+    {
+        public CharacterCasing Case { get; set; }
+
+        public CaseConverter()
+        {
+            Case = CharacterCasing.Upper;
+        }
+
+        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            var str = value as string;
+            if (str != null)
+            {
+                switch (Case)
+                {
+                    case CharacterCasing.Lower:
+                        return str.ToLower();
+                    case CharacterCasing.Normal:
+                        return str;
+                    case CharacterCasing.Upper:
+                        return str.ToUpper();
+                    default:
+                        return str;
+                }
+            }
+            return string.Empty;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+    #endregion
+
+    #region ConverterExample
+    public class dgDecimalColorConverter : IValueConverter
+    {
+        public Color ZeroColor { get; set; }
+        public Color NoZeroColor { get; set; }
+
+        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            if ((System.Drawing.Color)value == System.Drawing.Color.Azure)
+                return NoZeroColor;
+
+            return ZeroColor;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+    //<DataGrid.Resources>
+    //    <cc:dgDecimalColorConverter x:Key="myColorConverter" ZeroColor="Yellow" NoZeroColor="Orange" />
+    //</DataGrid.Resources>
+    //Foreground="{Binding Background, Converter={StaticResource myColorConverter}}"
+    #endregion
+
+    public class VisbilityToBooleanConverter : IValueConverter
+    {
+        #region IValueConverter Members
+
+        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            return (Visibility)value == Visibility.Visible;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            return (bool)value ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        #endregion
+    }
+
+    [ValueConversion(typeof(bool), typeof(bool))]
+    public class InvertBoolConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            bool booleanValue = (bool)value;
+            return !booleanValue;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            bool booleanValue = (bool)value;
+            return !booleanValue;
+        }
+    }
+}

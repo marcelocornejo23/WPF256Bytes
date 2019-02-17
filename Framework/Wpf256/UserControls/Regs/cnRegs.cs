@@ -1,0 +1,226 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace Wpf256
+{
+    public class cnRegs : cnChildForm
+    {
+        public CustomControls.ccProgressBar pgb;
+        public System.ComponentModel.BackgroundWorker RunProcess = new System.ComponentModel.BackgroundWorker();
+        public bool ShowPass = false;
+        public string RetValHeader = "";
+        public string RetVal = "";
+        public string ErrMsg = "";
+        public bool OkMsg = false;
+        public bool ShowErr = false;
+        public bool InitAfterProcess = true;
+        public Edl256.cmBaseINPC _oDefContext;
+        public virtual void GetEntity(Edl256.cmBaseINPC oEntity) { }
+        public cnRegs()
+        {
+            Loaded += OnLoaded;
+            RunProcess.DoWork += new System.ComponentModel.DoWorkEventHandler(RunProcess_DoWork);
+            RunProcess.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(RunProcess_RunWorkerCompleted);
+        }
+
+        #region Loaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            DockPanel dpParent = Wpf256.ControlsHelper.FindParent<DockPanel>(this);
+            if (dpParent != null)
+            {
+                Wpf256.bcChildWindow ucParent = Wpf256.ControlsHelper.FindParent<Wpf256.bcChildWindow>(dpParent);
+                if (ucParent != null)
+                {
+                    ucParent.DataContext = _oEntContext;
+                }
+                foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(dpParent))
+                {
+                    if (ctrl.cntIsRequired)
+                    {
+                        ctrl.SetLblForeground(Brushes.Red);
+                        ctrl.ToolTip = "Este Campo es Obligatorio";
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region Begin
+        public void Begin()
+        {
+            bcChildWindow chw = ControlsHelper.FindParentChildWindow(this);
+            if (chw != null)
+            {
+                ucRegs ucr = (ucRegs)chw;
+                ucr.dkpContainer.IsEnabled = false;
+                ucr.btnEnabled(true, true);
+            }
+        }
+        #endregion
+
+        #region Init
+        public virtual void Init() { }
+        public virtual void ReInit() { }
+        #endregion
+
+        #region Process
+        public virtual string Process() { return ""; }
+        #endregion
+
+        #region RunProcess_DoWork
+        public void Execute()
+        {
+            RunProcess.RunWorkerAsync();
+        }
+        public void RunProcess_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e)
+        {
+            ShowErr = false;
+            ErrMsg = "";
+            RetVal = "";
+            try
+            {
+                RetVal = Process();
+            }
+            catch (Exception exCmd)
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    pgbEnd();
+                    CustomControls.TaskDialog.ShowException("PROCESO FINALIZADO CON ERRORES",exCmd);
+                    ShowErr = true;
+                });
+                ErrMsg = exCmd.Message;
+            }
+        }
+        #endregion
+
+        #region RunProcess_RunWorkerCompleted
+        public void RunProcess_RunWorkerCompleted(object sender, System.ComponentModel.RunWorkerCompletedEventArgs e)
+        {
+            bcChildWindow chw = ControlsHelper.FindParentChildWindow(this);
+            if (chw != null)
+            {
+                ucRegs ucr = (ucRegs)chw;
+                if (ErrMsg == "")
+                {
+                    if (!String.IsNullOrEmpty(RetValHeader))
+                    {
+                        if (ShowPass)
+                            CustomControls.TaskDialog.ShowPassword(this, RetValHeader, RetVal);
+                        else
+                            CustomControls.TaskDialog.ShowWarning(RetValHeader, RetVal);
+                    }
+                    else
+                    {
+                        if (OkMsg)
+                            CustomControls.TaskDialog.Show("PROCESO FINALIZADO SATISFACTORIAMENTE");
+                    }
+                    if (InitAfterProcess)
+                    {
+                        ucr.Init();
+                        Init();
+                    }
+                    else
+                    {
+                        ReInit();
+                    }
+                }
+                else
+                {
+                    if(!ShowErr)
+                        CustomControls.TaskDialog.ShowWarning("PROCESO FINALIZADO CON ERRORES");
+                    ucr.btnEnabled(true, false, ErrMsg);
+                }
+            }
+        }
+        #endregion
+
+        #region ProgressBar
+        public void pgbBegin(double Value)
+        {
+            Dispatcher.Invoke(() =>
+            {
+                bcChildWindow chw = ControlsHelper.FindParentChildWindow(this);
+                if (chw != null)
+                {
+                    pgb = (CustomControls.ccProgressBar)chw.FindName("pgbProcess");
+                    if (pgb != null) pgb.Begin(Value);
+                }
+            });
+        }
+
+        public void pgbUpdate(double Value)
+        {
+            Dispatcher.Invoke(() =>
+            {
+                pgb.Update(Value);
+            });
+        }
+
+        public void pgbEnd()
+        {
+            Dispatcher.Invoke(() =>
+            {
+                pgb.End();
+            });
+        }
+        #endregion
+
+        #region ValidBeginProcess
+        public string ValidRequired()
+        {
+            string MsgEmpty = "";
+            DockPanel dpParent = Wpf256.ControlsHelper.FindParent<DockPanel>(this);
+            if (dpParent != null)
+            {
+                foreach (Wpf256.CustomControls.ceDataGrid ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ceDataGrid>(dpParent))
+                {
+                    if (ctrl.cntIsRequired & ctrl.cntMsgRequired != "")
+                    {
+                        bool IsEmpty = true;
+                        List<Edl256.dgRow> obj = ctrl.ItemsSource.Cast<Edl256.dgRow>().ToList();
+                        for (int i = 0; i < obj.Count; i++)
+                        {
+                            if (obj[i].UniqueID.Replace("0", "").Replace("*","") != "")
+                            {
+                                IsEmpty = false;
+                                break;
+                            }
+                        }
+                        if (IsEmpty)
+                        {
+                            MsgEmpty = MsgEmpty + ctrl.cntMsgRequired + ", ";
+                        }
+                    }
+                }
+                foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(dpParent))
+                {
+                    if (ctrl.cntIsRequired)
+                    {
+                        if (InpcHelper.ValidEmptyProperty(_oEntContext, ctrl.Name.ToString()))
+                        {
+                            MsgEmpty = MsgEmpty + ctrl.Key.Replace(":", ", ");
+                        }
+                    }
+                }
+            }
+            MsgEmpty = MsgEmpty == "" ? "" : MsgEmpty.Substring(0, MsgEmpty.Length - 2).ToUpper();
+            return MsgEmpty;
+        }
+        public virtual string ValidBeginProcess() { return ""; }
+        #endregion
+    }
+}

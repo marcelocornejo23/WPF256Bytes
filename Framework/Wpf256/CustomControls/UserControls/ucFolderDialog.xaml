@@ -1,0 +1,64 @@
+﻿<cc:ucCtrlBase x:Class="Wpf256.CustomControls.ucFolderDialog"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:cc="clr-namespace:Wpf256.CustomControls"
+             mc:Ignorable="d" Style="{DynamicResource FolderDialogStyle}"
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <Style x:Key="FolderDialogStyle" TargetType="{x:Type cc:ucFolderDialog}">
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Height" Value="25"/>
+            <Setter Property="Text" Value="Carpeta"/>
+            <Setter Property="Description" Value="Seleccione la Carpeta que Contenga los Archivos a Procesar"/>
+        </Style>
+
+        <Style TargetType="Rectangle" x:Key="rectBtn">
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Fill" Value="Transparent"/>
+                </Trigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="True" />
+                        <Condition Property="IsMouseOver" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Fill" Value="{DynamicResource DefaultBackgroundBrush}"/>
+                </MultiTrigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="True" />
+                        <Condition Property="IsMouseOver" Value="False" />
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Fill" Value="{DynamicResource ButtonMouseOverBackground}"/>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="btnFolderOpenStyle" TargetType="Button" BasedOn="{StaticResource tbBase}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border BorderThickness="1" BorderBrush="#FFB8B9BC"/>
+                            <Rectangle Style="{DynamicResource rectBtn}" Width="20" Height="20"/>
+                            <Path Data="M7.5160018,7.0210069L32,7.0210069 26.112001,21.280001 2.2460016,21.280001z M0,0L9.2969996,0 11.158,4.0930236 26.091997,4.0930236 26.087999,5.3469933 6.3500015,5.3469933 0.46300124,21.280001 0,21.280001z" 
+                            Width="18" Height="18" Stretch="Uniform" 
+                            Style="{DynamicResource pathTB}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+    
+    <DockPanel>
+        <cc:ccButton x:Name="btn" Margin="0" Padding="0" DockPanel.Dock="Right" Width="20" Height="20" VerticalAlignment="Top" Click="BrowseFolder"
+                     Style="{DynamicResource btnFolderOpenStyle}"/>
+        <cc:bcTextBox x:Name="txt" Height="20" HorizontalAlignment="Stretch" DockPanel.Dock="Right" VerticalAlignment="Top"
+           Text="{Binding Text, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}" />
+    </DockPanel>
+</cc:ucCtrlBase>

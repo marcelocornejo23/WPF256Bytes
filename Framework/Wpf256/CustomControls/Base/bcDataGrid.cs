@@ -1,0 +1,851 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Windows.Controls;
+using System.Windows;
+using System.ComponentModel;
+using System.Windows.Data;
+using System.Collections;
+using System.Windows.Controls.Primitives;
+using System.Collections.Specialized;
+using System.Windows.Input;
+using System.Globalization;
+using Wpf256;
+using System.Windows.Media;
+using System.Reflection;
+using System.Resources;
+
+namespace Wpf256.CustomControls
+{
+    public class bcDataGrid : DataGrid
+    {
+        #region Properties
+        public bool AddValidationRules;
+        public bool DeleteRow;
+        public List<Edl256.edComboBox> cboExcludeItems = new List<Edl256.edComboBox>();
+        public bool ExecGetPostList = false;
+        public bool cboExecSelectionChanged;
+        // REVISAR //
+        /// <summary>
+        /// puedo utilizar esta propiedad para no permitir que se ejecute el evento
+        /// selectionchanged de los combos para que no se ejecute luego valuechanged
+        /// en ajustes negativos de stock al cargar un producto leyendo su serie
+        /// en su evento valuechanged determina ya el valor del lote y deposito
+        /// por lo tanto no tiene sentido que se ejecute los eventos selectionchanged
+        /// de estos dos combobox
+        /// </summary>
+        public double _RowHeight = 20;
+        public double _BarVerticalWidth = 15;
+        public Forms.Action _Action = Forms.Action.Init;
+        public virtual void IsReadOnlyChanged() { }
+        public virtual void SetValidationRules() { }
+        public bool IsEnabledKeyEnterMoveFocus = true;
+        /// <summary dgCboItems #DESARROLLAR#>
+        /// se deberia utilizar para cargar listas cuyos datos no tengan  
+        /// gran variabilidad durante la vida del comprobante, las mismas
+        /// no pueden ser grandes colecciones, no se utilizaria en productos
+        /// lotes o series, si podria ser en localidades y en colecciones
+        /// menores, la coleccion se solicita desde la grilla y la primera
+        /// vez debe cargar la coleccion completa en esta propiedad, el
+        /// store procedure en la bd debe permitir devolver la coleccion
+        /// completa si no se enviaron parametros de busqueda, a partir de
+        /// alli en el control dgCbo debe aplicar linq sobre esta propiedad
+        /// para resolver las busquedas por caracters, numeros o id
+        /// esta propiedad es una coleccion que debera tener colecciones a
+        /// su vez para cada combo de la grilla
+        /// desarrollarlo en CrudCustomerGroups en los combos dgCboUsers,
+        /// dgCboUserGroups, dgCboUserLevels
+        /// la coleccion se puede cargar en background si se utiliza
+        /// desde el comprobante BgDoWork
+        /// </summary>
+        public List<Edl256.dgComboBox> dgCboItems = new List<Edl256.dgComboBox>();
+        public int FirstColumnEditable = -1;
+        public int LastColumnEditable = 0;
+        #endregion
+
+        #region RoutedEvents
+        public static readonly RoutedEvent DataGridColumEditEvent = EventManager.RegisterRoutedEvent("DataGridColumEdit", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(bcDataGrid));
+        public event RoutedEventHandler DataGridColumEdit
+        {
+            add { AddHandler(DataGridColumEditEvent, value); }
+            remove { RemoveHandler(DataGridColumEditEvent, value); }
+        }
+        #endregion
+
+        #region Build
+        public void Build(List<ecDataGridColumn> oCollection)
+        {
+            double dtgWidth = _BarVerticalWidth;
+            if (oCollection != null)
+            {
+                foreach (var item in oCollection.OrderBy(x => x.ordnum).ToList())
+                {
+                    if (item.classname.ToString().ToLower().Contains("checkbox"))
+                    {
+                        if (item.name.ToLower() == "active")
+                        {
+                            DataGridTextColumn oCol = new DataGridTextColumn();
+                            oCol.Header = item.header;
+                            oCol.Width = 10;
+                            Binding myBinding = new Binding();
+                            myBinding.Path = new PropertyPath("Flag");
+                            oCol.Binding = myBinding;
+                            oCol.CellStyle = this.FindResource("DataGridFlagStyle") as Style;
+                            Columns.Add(oCol);
+                            dtgWidth = dtgWidth + 10;
+                        }
+                        else
+                        {
+                            DataGridCheckBoxColumn oCol = new DataGridCheckBoxColumn();
+                            oCol.Header = item.header;
+                            oCol.Width = 20;
+                            Binding myBinding = new Binding();
+                            myBinding.Path = new PropertyPath(item.name);
+                            oCol.Binding = myBinding;
+                            Columns.Add(oCol);
+                            dtgWidth = dtgWidth + 20;
+                        }
+                    }
+                    else
+                    {
+                        DataGridTextColumn oCol = new DataGridTextColumn();
+                        oCol.Header = item.header;
+                        string stylename = "";
+                        switch (item.alignment)
+                        {
+                            case TextAlignment.Left:
+                                stylename = "DataGridAlignToLeftCellStyle";
+                                break;
+                            case TextAlignment.Center:
+                                stylename = "DataGridAlignToCenterCellStyle";
+                                break;
+                            case TextAlignment.Right:
+                                stylename = "DataGridAlignToRightCellStyle";
+                                break;
+                        }
+                        double colwidth = item.width;
+                        if (item.name.ToLower() == "state" || item.name.ToLower() == "stdid")
+                        {
+                            colwidth = 10;
+                            stylename = "DataGridFlagStyle";
+                        }
+                        if (item.stringformat == "dd/MM/yy")
+                        {
+                            colwidth = 55;
+                            stylename = "DataGridAlignToCenterCellStyle";
+                        }
+                        oCol.Width = colwidth;
+                        oCol.CellStyle = this.FindResource(stylename) as Style;
+                        Binding myBinding = new Binding();
+                        myBinding.Path = new PropertyPath(item.name);
+                        myBinding.StringFormat = item.stringformat;
+                        oCol.Binding = myBinding;
+                        Columns.Add(oCol);
+                        dtgWidth = dtgWidth + colwidth;
+                    }
+                }
+                this.Width = dtgWidth + this.RowHeaderWidth + 25;
+            }
+        }
+        #endregion
+
+        #region GetFirstColumnEditable
+        public void GetFirstColumnEditable()
+        {
+            FirstColumnEditable = -1;
+            foreach (DataGridColumn dc in Columns)
+            {
+                if (!dc.IsReadOnly & dc.Visibility==Visibility.Visible)
+                {
+                    if (FirstColumnEditable == -1)
+                        FirstColumnEditable = dc.DisplayIndex;
+                    LastColumnEditable = dc.DisplayIndex;
+                }
+            }
+        }
+        #endregion
+
+        #region MoveFocusNavigation
+        public void MoveFocusNavigation(KeyEventArgs e)
+        {
+            var uiElement = e.OriginalSource as UIElement;
+            if (uiElement != null)
+            {
+                if (IsEnabledKeyEnterMoveFocus)
+                {
+                    if (CurrentCell.Column.DisplayIndex == LastColumnEditable)
+                    {
+                        DataGridCell cell = this.GetCell(SelectedIndex, FirstColumnEditable);
+                        if (cell != null) cell.Focus();
+                    }
+                    else
+                    {
+                        e.Handled = true;
+                        uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+                    }
+                    if (!IsReadOnly)
+                    {
+                        DataGridCell cell = DataGridHelper.GetSelectedCell(this);
+                        if (cell != null)
+                        {
+                            cell.IsEditing = false;
+                            BeginEdit();
+                        }
+                    }
+                }
+            }
+        }
+
+        public void MoveFocusNavigation(RoutedEventArgs e)
+        {
+            var uiElement = e.OriginalSource as UIElement;
+            if (IsEnabledKeyEnterMoveFocus)
+            {
+                if (CurrentCell.Column.DisplayIndex == LastColumnEditable)
+                {
+                    DataGridCell cell = this.GetCell(SelectedIndex, FirstColumnEditable);
+                    if (cell != null) cell.Focus();
+                }
+                else
+                {
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+                }
+                if (!IsReadOnly)
+                {
+                    DataGridCell cell = DataGridHelper.GetSelectedCell(this);
+                    if (cell != null)
+                    {
+                        cell.IsEditing = false;
+                        BeginEdit();
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region SetDecimals
+        public void SetDecimals(int Decimals)
+        {
+            foreach (TextBlock txt in ControlsHelper.FindVisualChildren<TextBlock>(this))
+            {
+                switch (txt.Name)
+                {
+                    case "txt2dec":
+                        txt.Visibility = Decimals == 3 ? Visibility.Collapsed : Visibility.Visible;
+                        break;
+                    case "txt3dec":
+                        txt.Visibility = Decimals == 3 ? Visibility.Visible : Visibility.Collapsed;
+                        break;
+                }
+            }
+            foreach (TextBox txt in ControlsHelper.FindVisualChildren<TextBox>(this))
+            {
+                switch (txt.Name)
+                {
+                    case "txt2dec":
+                        txt.Visibility = Decimals == 3 ? Visibility.Collapsed : Visibility.Visible;
+                        break;
+                    case "txt3dec":
+                        txt.Visibility = Decimals == 3 ? Visibility.Visible : Visibility.Collapsed;
+                        break;
+                }
+            }
+        }
+        #endregion
+
+        #region SetDataGridColumnEdit
+        protected bool SettingColumnEdit = false;
+        public Edl256.edComboBox cboEntity;
+        public bool cboAlternativeSearch;
+        public void SetDataGridColumnEdit(Edl256.edComboBox oEntity)
+        {
+            SettingColumnEdit = true;
+            cboEntity = oEntity;
+            RaiseEvent(new RoutedEventArgs(DataGridColumEditEvent));
+            GetFirstColumnEditable();
+        }
+        #endregion
+    }
+
+    public class ccDataGrid : bcDataGrid
+    {
+        public double OriginalWidth = 0;
+        public double OriginalFont = 0;
+        public double OriginalLeft = 0;
+        public double OriginalRowHeight = 0;
+        public double SFactor = 1;
+
+        public ccDataGrid()
+        {
+            IsSynchronizedWithCurrentItem = true;
+            SizeChanged += OnSizeChanged;
+            LoadingRow += OnLoadingRow;
+        }
+
+        #region OnApplyTemplate
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+            OriginalWidth = Width;
+            OriginalFont = FontSize;
+            OriginalLeft = Margin.Left;
+        }
+        #endregion
+
+        #region SizeChanged
+        private void OnSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            try
+            {
+                Control tmp = sender as Control;
+                if (OriginalWidth == 0 & e.PreviousSize.Width != 0)
+                {
+                    OriginalWidth = e.PreviousSize.Width;
+                    OriginalFont = tmp.FontSize;
+                }
+                if (OriginalWidth != 0)
+                {
+                    double sChange = e.NewSize.Width / OriginalWidth;
+                    double PreviousSize = tmp.FontSize;
+                    tmp.FontSize = OriginalFont * sChange;
+                    SFactor = tmp.FontSize / PreviousSize;
+                }
+                ReSizeRow();
+                ReSizeCol();
+            }
+            catch (Exception oEx)
+            {
+                CustomControls.TaskDialog.ShowException("RESIZE ERROR BCDATAGRID", oEx);
+            }
+        }
+
+        private void OnLoadingRow(object sender, DataGridRowEventArgs e)
+        {
+            ReSizeRow();
+        }
+
+        public void ReSizeRow()
+        {
+            if (!Double.IsNaN(OriginalWidth))
+            {
+                double sChange = ActualWidth / OriginalWidth;
+                var itemsSource = this.ItemsSource as IEnumerable;
+                if (itemsSource != null & sChange != 0)
+                {
+                    foreach (var item in itemsSource)
+                    {
+                        var row = this.ItemContainerGenerator.ContainerFromItem(item) as DataGridRow;
+                        if (row != null)
+                        {
+                            if (OriginalRowHeight == 0) OriginalRowHeight = row.Height;
+                            row.FontSize = OriginalFont * sChange;
+                            row.Height = OriginalRowHeight * sChange;
+                        }
+
+                    }
+                }
+            }
+        }
+
+        public void ReSizeCol()
+        {
+            for (int i = 0; i < Columns.Count; i++)
+            {
+                if (Columns[i].MaxWidth != 0)
+                {
+                    Columns[i].Width = Columns[i].Width.Value * SFactor;
+                    DataGridColumnHeader colHeader = DataGridHelper.GetHeader(Columns[i], this);
+                    if (colHeader != null)
+                    {
+                        colHeader.FontSize = colHeader.FontSize * SFactor;
+                        colHeader.Height = colHeader.Height * SFactor;
+                    }
+                }
+            }
+            foreach (FrameworkElement cc in ControlsHelper.FindVisualChildren<FrameworkElement>(this))
+            {
+                if (cc.Name.Contains("Scroll"))
+                {
+                    cc.Height = cc.ActualHeight * SFactor;
+                    cc.Width = cc.ActualWidth * SFactor;
+                }
+            }
+        }
+        #endregion
+    }
+
+    public class ceDataGrid : ccDataGrid
+    {
+        public bool AlertInvalid = true;
+        public string ValidErrorMsg = "";
+        public string CellValue;
+        public string[] RowValue;
+        private bool IsEditing;
+        private bool IsCanUserAddRows;
+        public int RowIndex;
+
+        #region Properties
+        public static DependencyProperty cntColSetColumnEditProperty =
+            DependencyProperty.Register("cntColSetColumnEdit", typeof(int), typeof(bcDataGrid), new UIPropertyMetadata(-1));
+        public int cntColSetColumnEdit
+        {
+            get { return (int)base.GetValue(cntColSetColumnEditProperty); }
+            set { SetValue(cntColSetColumnEditProperty, value); }
+        }
+        public static DependencyProperty cntColAddEnterEventProperty =
+            DependencyProperty.Register("cntColAddEnterEvent", typeof(int), typeof(bcDataGrid), new UIPropertyMetadata(-1));
+        public int cntColAddEnterEvent
+        {
+            get { return (int)base.GetValue(cntColAddEnterEventProperty); }
+            set { SetValue(cntColAddEnterEventProperty, value); }
+        }
+        public static DependencyProperty cntColSubEnterEventProperty =
+            DependencyProperty.Register("cntColSubEnterEvent", typeof(int), typeof(bcDataGrid), new UIPropertyMetadata(-1));
+        public int cntColSubEnterEvent
+        {
+            get { return (int)base.GetValue(cntColSubEnterEventProperty); }
+            set { SetValue(cntColSubEnterEventProperty, value); }
+        }
+        public static DependencyProperty cntIsRequiredProperty =
+            DependencyProperty.Register("cntIsRequired", typeof(bool), typeof(bcDataGrid), new UIPropertyMetadata(true));
+        public bool cntIsRequired
+        {
+            get { return (bool)base.GetValue(cntIsRequiredProperty); }
+            set { SetValue(cntIsRequiredProperty, value); }
+        }
+        public static DependencyProperty cntMsgRequiredProperty =
+            DependencyProperty.Register("cntMsgRequired", typeof(string), typeof(bcDataGrid),
+                new UIPropertyMetadata("NO HA INGRESADO DATOS VALIDOS EN LA GRILLA"));
+        public string cntMsgRequired
+        {
+            get { return (string)base.GetValue(cntMsgRequiredProperty); }
+            set { SetValue(cntMsgRequiredProperty, value); }
+        }
+
+        public static DependencyProperty UniqueErrorMsgProperty =
+            DependencyProperty.Register("UniqueErrorMsg", typeof(string), typeof(ceDataGrid), new UIPropertyMetadata(""));
+        public string UniqueErrorMsg
+        {
+            get { return (string)base.GetValue(UniqueErrorMsgProperty); }
+            set { SetValue(UniqueErrorMsgProperty, value); }
+        }
+        #endregion
+
+        #region RoutedEvents
+        public static readonly RoutedEvent DataGridAddRowValEvent = EventManager.RegisterRoutedEvent("DataGridAddRowVal", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ceDataGrid));
+        public event RoutedEventHandler DataGridAddRowVal
+        {
+            add { AddHandler(DataGridAddRowValEvent, value); }
+            remove { RemoveHandler(DataGridAddRowValEvent, value); }
+        }
+        public static readonly RoutedEvent DataGridPKeyEnterEvent = EventManager.RegisterRoutedEvent("DataGridPKeyEnter", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ceDataGrid));
+        public event RoutedEventHandler DataGridPKeyEnter
+        {
+            add { AddHandler(DataGridPKeyEnterEvent, value); }
+            remove { RemoveHandler(DataGridPKeyEnterEvent, value); }
+        }
+        public static readonly RoutedEvent DataGridBeginEditEvent = EventManager.RegisterRoutedEvent("DataGridBeginEdit", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ceDataGrid));
+        public event RoutedEventHandler DataGridBeginEdit
+        {
+            add { AddHandler(DataGridBeginEditEvent, value); }
+            remove { RemoveHandler(DataGridBeginEditEvent, value); }
+        }
+        public static readonly RoutedEvent DataGridCellValueEvent = EventManager.RegisterRoutedEvent("DataGridCellValue", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ceDataGrid));
+        public event RoutedEventHandler DataGridCellValue
+        {
+            add { AddHandler(DataGridCellValueEvent, value); }
+            remove { RemoveHandler(DataGridCellValueEvent, value); }
+        }
+        public static readonly RoutedEvent DataGridRowDeleteEvent = EventManager.RegisterRoutedEvent("DataGridRowDelete", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ceDataGrid));
+        public event RoutedEventHandler DataGridRowDelete
+        {
+            add { AddHandler(DataGridRowDeleteEvent, value); }
+            remove { RemoveHandler(DataGridRowDeleteEvent, value); }
+        }
+        public static readonly RoutedEvent DataGridCellValidEvent = EventManager.RegisterRoutedEvent("DataGridCellValid", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ceDataGrid));
+        public event RoutedEventHandler DataGridCellValid
+        {
+            add { AddHandler(DataGridCellValidEvent, value); }
+            remove { RemoveHandler(DataGridCellValidEvent, value); }
+        }
+        #endregion
+        public ceDataGrid()
+        {
+            if (!IsReadOnly)
+            {
+                PreviewKeyDown += OnPreviewKeyDown;
+                BeginningEdit += OnBeginningEdit;
+                CellEditEnding += OnCellEditEnding;
+                CurrentCellChanged += OnCurrentCellChanged;
+                LoadingRow += OnLoadingRow;
+                Loaded += OnLoaded;
+                MouseDoubleClick += OnMouseDoubleClick;
+                IsEnabledChanged += OnIsEnabledChanged;
+                IsCanUserAddRows = CanUserAddRows;
+                SelectionChanged += OnSelectionChanged;
+                MouseRightButtonDown += OnMouseRightButtonDown;
+            }
+        }
+
+        #region OnMouseRightButtonDown
+        private void OnMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                DataGridRow dgRow = (DataGridRow)ItemContainerGenerator.ContainerFromItem(CurrentItem);
+                if (dgRow != null)
+                {
+                    string rowError = Validation.GetHasError(dgRow) ? dgRow.ToolTip.ToString() : "";
+                    Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
+                    if (obj != null)
+                    {
+                        if (!obj.IsValid)
+                        {
+                            rowError = dgRow.ToolTip.ToString();
+                        }
+                    }
+                    if (rowError != "")
+                        CustomControls.TaskDialog.ShowWarning("ESTE RENGLON ES INVALIDO", rowError);
+                }
+            }
+            catch { }
+        }
+        #endregion
+
+        #region OnCurrentCellChanged
+        private void OnCurrentCellChanged(object sender, EventArgs e)
+        {
+            if (SelectedIndex > -1 & Items.Count > SelectedIndex)
+                RaiseEvent(new RoutedEventArgs(DataGridCellValidEvent));
+        }
+        #endregion
+
+        #region OnSelectionChanged
+        private void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (CurrentCell.Column != null)
+            {
+                if ((CurrentCell.Column.DisplayIndex == cntColSetColumnEdit || SettingColumnEdit) & SelectedIndex > -1 & Items.Count > SelectedIndex + 1)
+                {
+                    cboEntity = null;
+                    RaiseEvent(new RoutedEventArgs(DataGridColumEditEvent));
+                    GetFirstColumnEditable();
+                }
+            }
+        }
+        #endregion
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            RowValue = new string[Columns.Count];
+            SetValidationRules();
+        }
+        #endregion
+
+        #region IsEnabledChanged
+        private void OnIsEnabledChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (IsEnabled)
+                SetValidationRules();
+        }
+        #endregion
+
+        #region SetValidationRules
+        public override void SetValidationRules()
+        {
+            AddValidationRules = false;
+            RowValidationRules.Clear();
+            if (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update)
+            {
+                //Comprueba los errores de validación provocados por la implementación de IDataErrorInfo.
+                RowValidationRules.Add(new DataErrorValidationRule());
+            }
+            if (IsCanUserAddRows)
+            {
+                RowValidationRules.Add(new dgUniqueRowValidationRule(UniqueErrorMsg));
+                if (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update)
+                {
+                    RaiseEvent(new RoutedEventArgs(DataGridAddRowValEvent));
+                    AddValidationRules = true;
+                }
+            }
+        }
+        #endregion
+
+        #region OnLoadingRow
+        private void OnLoadingRow(object sender, DataGridRowEventArgs e)
+        {
+            //if (CanUserAddRows & RowValidationRules.Count > 0)
+            //{
+            //    var rv = (CustomControls.dgUniqueRowValidationRule)RowValidationRules[RowValidationRules.Count > 1 ? 1: 0];
+            //    rv.Collection = ItemsSource.Cast<Edl256.dgRow>().ToList();
+            //    RaiseEvent(new RoutedEventArgs(DataGridAddRowValEvent));
+            //}
+            //if (FirstColumnEditable == -1)
+            //    GetFirstColumnEditable();
+            //// agregue canuseraddrows porque sino me falla en shipmentfiles 
+            //// dtgShipmentFileSum.ScrollIntoView(dtgShipmentFileSum.SelectedItem);
+            //if (!IsReadOnly & CanUserAddRows)
+            //{
+            //    UpdateRowHeaderTemplate("LoadingRow", e.Row);
+            //}
+
+            if (RowValidationRules.Count > 0)
+            {
+                var rv = (CustomControls.dgUniqueRowValidationRule)RowValidationRules[RowValidationRules.Count > 1 ? 1 : 0];
+                rv.Collection = ItemsSource.Cast<Edl256.dgRow>().ToList();
+                RaiseEvent(new RoutedEventArgs(DataGridAddRowValEvent));
+            }
+            if (FirstColumnEditable == -1)
+                GetFirstColumnEditable();
+            UpdateRowHeaderTemplate("LoadingRow", e.Row);
+        }
+        #endregion
+
+        #region OnBeginingEdit
+        private void OnBeginningEdit(object sender, DataGridBeginningEditEventArgs e)
+        {
+            RowIndex = DataGridHelper.GetRowIndex(e.Row);
+            Edl256.dgRow obj = (Edl256.dgRow)e.Row.Item;
+            if (obj != null)
+            {
+                obj.IsFormEditing = ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & !IsReadOnly) ? true : false;
+                if (obj.IsLocked) e.Cancel = true;
+            }
+            UpdateRowHeaderTemplate("BeginningEdit", e.Row);
+            RaiseEvent(new RoutedEventArgs(DataGridBeginEditEvent));
+        }
+        #endregion
+
+        #region OnCellEditEnding
+        private void OnCellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
+        {
+            ValidErrorMsg = "";
+            Edl256.dgRow obj = (Edl256.dgRow)e.Row.Item;
+            if (obj != null)
+            {
+                if (obj.IsValid)
+                {
+                    RaiseEvent(new RoutedEventArgs(DataGridCellValueEvent));
+                    if (ValidErrorMsg != "")
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", ValidErrorMsg);
+                        e.Cancel = true;
+                    }
+                }
+                else
+                {
+                    RaiseEvent(new RoutedEventArgs(DataGridCellValueEvent));
+                    if (AlertInvalid & !String.IsNullOrWhiteSpace(obj.Error))
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", obj.Error);
+                        e.Cancel = true;
+                        AlertInvalid = false;   // esto evita que el cartel aparezca dos veces
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region UpdateRowHeaderTemplate
+        private void UpdateRowHeaderTemplate(string EventName, DataGridRow dgRow)
+        {
+            bool OneRow = Items.Count > 1 & ItemsSource.Cast<Edl256.dgRow>().ToList().Count > 1 ? false : true;
+            IsEditing = false;
+            string RowHeaderTemplate = "RowHeaderTemplateDefault";
+            if (!IsReadOnly)
+            {
+                bool IsValid = true;
+                bool IsLocked = false;
+                if (dgRow.Item != CollectionView.NewItemPlaceholder)
+                {
+                    Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
+                    if (obj != null)
+                    {
+                        IsLocked = obj.IsLocked;
+                        IsValid = obj.IsValid;
+                    }
+                }
+                if (!IsValid)
+                {
+                    RowHeaderTemplate = "RowHeaderTemplateError";
+                }
+                else
+                {
+                    switch (EventName)
+                    {
+                        case "LoadingRow":
+                            if (dgRow.Item == CollectionView.NewItemPlaceholder)
+                            {
+                                if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update))
+                                    RowHeaderTemplate = "RowHeaderTemplateAdd";
+                            }
+                            else
+                                RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
+                                    CanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateEditBegin";
+                            break;
+                        case "BeginningEdit":
+                            IsEditing = true;
+                            RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" : "RowHeaderTemplateEditBegin";
+                            break;
+                        case "CellEditEnding":
+                            RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
+                                CanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
+                            break;
+                        case "IsReadOnlyChanged":
+                            RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
+                                CanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
+                            break;
+                    }
+                }
+            }
+            dgRow.HeaderTemplate = (DataTemplate)this.FindResource(RowHeaderTemplate);
+            dgRow.UpdateLayout();
+        }
+        #endregion
+
+        #region IsReadOnlyChanged
+        public override void IsReadOnlyChanged()
+        {
+            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update))
+            {
+                foreach (DataGridRow row in DataGridHelper.GetDataGridRows(this))
+                {
+                    if (row != null)
+                    {
+                        UpdateRowHeaderTemplate("IsReadOnlyChanged", row);
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region OnPreviewKeyDown
+        private void OnPreviewKeyDown(object sender, KeyEventArgs e)
+        {
+
+            if (CurrentCell.Column != null)
+            {
+                if (CanUserDeleteRows & e.Key == Key.Delete & CurrentCell.Column.DisplayIndex == FirstColumnEditable & !IsEditing)
+                {
+                    RowDelete();
+                }
+                else
+                {
+                    if (CurrentCell.Column != null)
+                    {
+                        #region Move Next Control When Pressed Key Enter 
+                        var uiElement = e.OriginalSource as UIElement;
+                        /// presionando la tecla +/- sobre una columna predeterminada se ejecuta el evento datagridpkeyenterevent 
+                        /// ej carga de producto alternativo presionando sobre el numero de renglon
+                        /// tiene la limitacion que solo se puede aplicar sobre una sola columna de la grilla y contemplar solo
+                        /// dos variantes determinadas por haber presionado la tecla + o la tecla -
+                        if ((e.Key == Key.Enter) || (e.Key == Key.Return)
+                            || (e.Key == Key.Add & CurrentCell.Column.DisplayIndex == cntColAddEnterEvent)
+                            || (e.Key == Key.Subtract & CurrentCell.Column.DisplayIndex == cntColSubEnterEvent))
+                        {
+                            if ((e.Key == Key.Add & CurrentCell.Column.DisplayIndex == cntColAddEnterEvent)
+                                || (e.Key == Key.Subtract & CurrentCell.Column.DisplayIndex == cntColSubEnterEvent))
+                            {
+                                cboExecSelectionChanged = false;
+                                RaiseEvent(new RoutedEventArgs(DataGridPKeyEnterEvent));
+                                cboExecSelectionChanged = true;
+                            }
+                            MoveFocusNavigation(e);
+                        }
+                        else
+                        {
+                            if (CurrentCell.Column.DisplayIndex == FirstColumnEditable)
+                            {
+                                BeginEdit();
+                            }
+                        }
+                        #endregion
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region OnMouseDoubleClick
+        private void OnMouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridRowHeader) & !(dep is DataGridCell))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            DataGridCell cell = DataGridHelper.GetSelectedCell(this);
+            if (CanUserDeleteRows & dep is DataGridRowHeader)
+            {
+                RowDelete();
+            }
+        }
+        #endregion
+
+        #region RowDelete
+        private void RowDelete()
+        {
+            DataGridRow dgRow = (DataGridRow)ItemContainerGenerator.ContainerFromItem(CurrentItem);
+            if (dgRow != null)
+            {
+                try
+                {
+                    Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
+                    if (obj != null)
+                    {
+                        if (!obj.IsLocked)
+                        {
+                            DeleteRow = (SelectedIndex < ItemsSource.Cast<Edl256.dgRow>().ToList().Count - 1) ? true : false;
+                            //sino se pueden agregar filas entonces no se blanquea la ultima y se trata en el evento ruteado
+                            //esto lo utilizo en la grilla de los archivos adjuntos
+                            if (DeleteRow || !CanUserAddRows)
+                            {
+                                RaiseEvent(new RoutedEventArgs(DataGridRowDeleteEvent));
+                            }
+                            else
+                            {
+                                RowReset();
+                            }
+                        }
+                    }
+                }
+                catch { }
+            }
+        }
+        #endregion
+
+        #region RowReset
+        public void RowReset()
+        {
+            DataGridRow dgRow = (DataGridRow)ItemContainerGenerator.ContainerFromItem(CurrentItem);
+            if (dgRow != null)
+            {
+                try
+                {
+                    Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
+                    cboExecSelectionChanged = false;
+                    var itemsSource = this.ItemsSource as IEnumerable;
+                    this.ItemsSource = "";
+                    Edl256.InpcHelper.ResetProperties(obj);
+                    this.ItemsSource = itemsSource;
+                    cboExecSelectionChanged = true;
+                }
+                catch { }
+            }
+        }
+        #endregion
+    }
+}

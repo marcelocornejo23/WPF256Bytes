@@ -1,0 +1,60 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <Style x:Key="SliderBaseStyle" TargetType="{x:Type cc:ccSlider}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccSlider}">
+                    <DockPanel x:Name="dkp" VerticalAlignment="Center">
+                        <TextBlock x:Name="tb1" Text="-" Width="5"/>
+                        <cc:SliderNoDragUpdates x:Name="sli" TickPlacement="BottomRight" 
+                            TickFrequency="10" IsSnapToTickEnabled="True"/>
+                        <TextBlock x:Name="tb2" Text="+" Width="10"/>
+                        <cc:bcTextBox x:Name="txt" 
+                            Text="{Binding ElementName=sli, Path=Value, UpdateSourceTrigger=PropertyChanged}" 
+                            Width="20" FontSize="11"  
+                            BorderThickness="0"
+                            TextAlignment="Center" 
+                            VerticalContentAlignment="Top" 
+                            Background="Transparent"/>
+                        <TextBlock x:Name="tb3" Text="%" Width="15"/>
+                    </DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SliderFormStyle" TargetType="{x:Type cc:ccSliderForm}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccSliderForm}">
+                    <DockPanel x:Name="dkp" VerticalAlignment="Center">
+                        <TextBlock x:Name="tb1" Text="-" Width="5"/>
+                        <cc:SliderNoDragUpdates x:Name="sli" TickPlacement="BottomRight" 
+                            TickFrequency="10" IsSnapToTickEnabled="True"/>
+                        <TextBlock x:Name="tb2" Text="+" Width="10"/>
+                        <cc:bcTextBox x:Name="txt" 
+                            Text="{Binding ElementName=sli, Path=Value, UpdateSourceTrigger=PropertyChanged}" 
+                            Width="20" FontSize="11"  
+                            BorderThickness="0"
+                            TextAlignment="Center" 
+                            VerticalContentAlignment="Top" 
+                            Background="Transparent"/>
+                        <TextBlock x:Name="tb3" Text="%" Width="15"/>
+                    </DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>    
+ 
+    <Style x:Key="SliderChildStyle" TargetType="{x:Type cc:ccSliderForm}" 
+        BasedOn="{StaticResource SliderFormStyle}">
+        <Setter Property="cntHeight" Value="20"/>
+        <Setter Property="sliValue" Value="100"/>
+        <Setter Property="sliMinimum" Value="70"/>
+        <Setter Property="sliMaximum" Value="200"/>
+        <Setter Property="sliWidth" Value="75"/>
+    </Style>
+    
+</ResourceDictionary>

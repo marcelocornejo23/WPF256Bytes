@@ -1,0 +1,43 @@
+﻿<ui:bcChildWindow x:Class="Wpf256.ucCrud"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:ui="clr-namespace:Wpf256" 
+    xmlns:cc="clr-namespace:Wpf256.CustomControls"  
+    FocusManager.IsFocusScope="True"
+    ui:InputBindingsBehavior.TakesInputBindingPrecedence="True"                  
+    Style="{DynamicResource CrudWindowStyle}"                  
+    mc:Ignorable="d" d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildWindow" VerticalAlignment="Top"
+        KeyboardNavigation.TabNavigation="Contained">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="1px"/>
+            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="1px"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="1px"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Name="sp0" Background="WhiteSmoke" VerticalAlignment="Top">
+            <ui:ucTBCrud x:Name="ucToolBar" HorizontalAlignment="Stretch" VerticalAlignment="Top" />
+        </DockPanel>
+        <DockPanel Grid.Row="1" Background="Black"/>
+        <DockPanel Grid.Row="2" Height="10px"/>
+        <DockPanel Grid.Row="3" Name="dkpContainer" VerticalAlignment="Top" HorizontalAlignment="Center"/>
+        <DockPanel Grid.Row="4" Height="5px"/>
+        <DockPanel Grid.Row="5" Background="Black"/>
+        <DockPanel Grid.Row="6" Background="White">
+            <cc:ccLblRegBlock x:Name="CreData" Key="R" HorizontalAlignment="Left" 
+                Margin="0,0,0,0" ToolTip="Registro Inicial"
+                Style="{DynamicResource LblRegBlockStyle}"/>
+            <cc:ccLblRegBlock x:Name="UpdData" Key="A" HorizontalAlignment="Right"
+                Margin="0,0,0,0" ToolTip="Ultima Actualizacion"
+                Style="{DynamicResource LbrRegBlockStyle}"/>
+        </DockPanel>
+        <DockPanel Grid.Row="7" Background="Black"/>
+    </Grid>
+</ui:bcChildWindow>
+

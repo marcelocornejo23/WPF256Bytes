@@ -1,0 +1,175 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblCheckBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboMul.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblListBox.xaml"/>        
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblDatePicker.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblMaskTextBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBlock.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style x:Key="wpfIDAutoIncrementalStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="Key" Value="ID:"/>
+        <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+        <Setter Property="cntTipNote" Value="El ID del registro es un campo autoincremental controlado por la aplicacion"/>
+        <Setter Property="valBinding" Value="true"/>
+        <Setter Property="cntIsGridQuery" Value="true"/>
+        <Setter Property="cntIsReadOnly" Value="true"/>
+    </Style>
+
+    <Style x:Key="wpfIHAutoIncrementalStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbhTextBoxIntegerStyle}">
+    <Setter Property="Key" Value="ID:"/>
+    <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+    <Setter Property="cntTipNote" Value="El ID del registro es un campo autoincremental controlado por la aplicacion"/>
+    <Setter Property="valBinding" Value="true"/>
+    <Setter Property="cntIsGridQuery" Value="true"/>
+    <Setter Property="cntIsReadOnly" Value="true"/>
+    </Style>
+
+    <Style x:Key="wpfThemeStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbhComboBoxStyle}">
+        <Setter Property="Key" Value="Temas:"/>
+        <Setter Property="lblWidth" Value="40"/>
+    </Style>
+
+    <Style x:Key="wpfScreenResolutionsStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="cntMargin" Value="10,4,10,0"/>
+        <Setter Property="valWidth" Value="85"/>
+        <Setter Property="lblWidth" Value="0"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="cboSelectedValuePath" Value="IdStr"/>
+    </Style>
+
+    <Style x:Key="wpfActiveStyle" TargetType="{x:Type cc:ccLblCheckBox}" 
+        BasedOn="{StaticResource LblCheckBoxStyle}">
+        <Setter Property="Key" Value="Activo:"/>
+        <Setter Property="lblWidth" Value="45"/>
+        <!--<Setter Property="cntIsReadOnly" Value="True"/>-->
+    </Style>  
+    
+    <Style x:Key="wpfDateStyle" TargetType="{x:Type cc:ccLblDatePicker}" 
+        BasedOn="{StaticResource LbvDatePickerStyle}">
+        <Setter Property="Key" Value="Fecha:"/>
+        <Setter Property="lblWidth" Value="40"/>
+        <Setter Property="valWidth" Value="80"/>
+        <Setter Property="txtStringFormatDisabled" Value="dd/MM/yy"/>
+        <Setter Property="txtStringFormatEnabled" Value="dd/MM/yy"/>
+    </Style>
+
+    <Style x:Key="wpfDateNowStyle" TargetType="{x:Type cc:ccLblDatePicker}" 
+        BasedOn="{StaticResource wpfDateStyle}">
+        <Setter Property="dtpDateNow" Value="True"/>
+    </Style>
+
+    <Style x:Key="wpfAmount2DecStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
+        <Setter Property="valWidth" Value="90"/>
+        <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="txtStringFormatDisabled" Value="0.00;;#"/>
+        <Setter Property="txtStringFormatEnabled" Value="0.00;;#"/> 
+    </Style>
+
+    <Style x:Key="wpfAmount3DecStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
+        <Setter Property="Key" Value="Importe:"/>
+        <Setter Property="valWidth" Value="90"/>
+        <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="txtStringFormatDisabled" Value="0.000;;#"/>
+        <Setter Property="txtStringFormatEnabled" Value="0.000;;0.000"/>
+    </Style>
+
+    <Style x:Key="wpfDisc2DecStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
+        <Setter Property="valWidth" Value="35"/>
+        <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="txtStringFormatDisabled" Value="0.00;;#"/>
+        <Setter Property="txtStringFormatEnabled" Value="0.00;;#"/>
+    </Style>
+
+    <Style x:Key="wpfdgPrintFormStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="SelectedValue" Value="{Binding Path=PrintFormID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="DisplayMemberPath" Value="Name"/>
+        <Setter Property="col0Header" Value="formulario"/>
+        <Setter Property="col1Header" Value="tamaño papel"/>
+        <Setter Property="col2Header" Value="tipo de papel"/>
+        <Setter Property="col3Header" Value="orientacion"/>
+        <Setter Property="col4Header" Value="ambascaras"/>
+        <Setter Property="col5Header" Value="pag"/>
+        <Setter Property="col0Width" Value="150"/>
+        <Setter Property="col1Width" Value="150"/>
+        <Setter Property="col2Width" Value="120"/>
+        <Setter Property="col3Width" Value="100"/>
+        <Setter Property="col4Width" Value="80"/>
+        <Setter Property="col5Width" Value="30"/>
+    </Style>
+
+    <Style x:Key="wpfdgPrinterTrayStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="SelectedValue" Value="{Binding Path=PrintTrayID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="DisplayMemberPath" Value="PrinterName"/>
+        <Setter Property="col0Header" Value="descripcion"/>
+        <Setter Property="col1Header" Value="ubicacion"/>
+        <Setter Property="col0Width" Value="200"/>
+        <Setter Property="col1Width" Value="140"/>
+    </Style>
+
+    <Style x:Key="wpfPrintToolBarStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="cntHeight" Value="18"/>
+        <Setter Property="Key" Value="Impresora:"/>
+        <Setter Property="lblWidth" Value="55"/>
+        <Setter Property="valWidth" Value="200"/>
+        <Setter Property="col0Header" Value="impresora"/>
+        <Setter Property="col1Header" Value="ubicacion"/>
+        <Setter Property="col0Width" Value="220"/>
+        <Setter Property="col1Width" Value="140"/>
+        <Setter Property="value0Path" Value="printertrayname"/>
+        <Setter Property="value1Path" Value="location"/>
+    </Style>    
+    
+    <Style x:Key="wpfPrinterTrayStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="Key" Value="Impresora:"/>
+        <Setter Property="lblWidth" Value="60"/>
+        <Setter Property="valWidth" Value="200"/>
+        <Setter Property="col0Header" Value="impresora"/>
+        <Setter Property="col1Header" Value="ubicacion"/>
+        <Setter Property="col0Width" Value="220"/>
+        <Setter Property="col1Width" Value="140"/>
+        <Setter Property="value0Path" Value="printertrayname"/>
+        <Setter Property="value1Path" Value="location"/>
+    </Style>
+
+    <Style x:Key="repPrinterTrayStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbhComboMulStyle}">
+        <Setter Property="Key" Value="Impresora:"/>
+        <Setter Property="valWidth" Value="242"/>
+        <Setter Property="col0Header" Value="impresora"/>
+        <Setter Property="col1Header" Value="ubicacion"/>
+        <Setter Property="col0Width" Value="230"/>
+        <Setter Property="col1Width" Value="140"/>
+        <Setter Property="value0Path" Value="printertrayname"/>
+        <Setter Property="value1Path" Value="location"/>
+    </Style>
+
+    <Style x:Key="wpfRepTargetStyle" TargetType="{x:Type cc:ccLblListLis}" 
+        BasedOn="{StaticResource LbhListLisStyle}">
+        <Setter Property="Key" Value="  Destino"/>
+        <Setter Property="ctrList" Value="VISTA PREVIA,IMPRESION,ARCHIVOS"/>
+        <Setter Property="valWidth" Value="85"/>
+        <Setter Property="txtHeight" Value="68"/>
+    </Style>
+
+</ResourceDictionary>
+
+  

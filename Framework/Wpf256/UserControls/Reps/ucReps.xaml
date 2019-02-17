@@ -1,0 +1,371 @@
+﻿<ui:bcChildWindow x:Class="Wpf256.ucReps"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:ui="clr-namespace:Wpf256" 
+    xmlns:cc="clr-namespace:Wpf256.CustomControls"
+    Style="{DynamicResource ChildWindowStyle}"                   
+    mc:Ignorable="d" d:DesignHeight="300" d:DesignWidth="300">
+    
+   <ui:bcChildWindow.Resources>
+        <Style TargetType="Rectangle" x:Key="rectRep">
+            <Setter Property="Tag" Value="{Binding Tag, RelativeSource={RelativeSource
+                                 Mode=FindAncestor, AncestorType=Button}}"/>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Fill" Value="Transparent"/>
+                </Trigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="True" />
+                        <Condition Property="IsMouseOver" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Fill" Value="Black"/>
+                </MultiTrigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="True" />
+                        <Condition Property="IsMouseOver" Value="False" />
+                        <Condition Property="Tag" Value="True"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Fill" Value="{DynamicResource DefaultBackgroundBrush}"/>
+                </MultiTrigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsEnabled" Value="True" />
+                        <Condition Property="IsMouseOver" Value="False" />
+                        <Condition Property="Tag" Value="False"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Fill" Value="Transparent"/>
+                </MultiTrigger>                
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="btnFileTXTStyle" TargetType="Button" BasedOn="{StaticResource tbBase}">
+            <Setter Property="Tag" Value="False"/>
+            <Setter Property="ToolTip" Value="Archivo TXT"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border Margin="1,1,1,1" BorderThickness="1" 
+                            CornerRadius="4,4,4,4" 
+                            Style="{DynamicResource bordTB}"/>
+                            <Rectangle Style="{DynamicResource rectRep}" 
+                            Width="18" Height="18"/>
+                            <Path Data="M3.3169894,18.909973L3.3169894,20.480957 14.341993,20.480957 14.341993,18.909973z M3.3169894,12.10199L3.3169894,13.672974 19.114001,13.672974 19.114001,12.10199z M16.406999,1.1129761L21.374013,6.3989868 17.453996,6.3989868C16.875993,6.3989868,16.406999,5.9299927,16.406999,5.3519897z M2.2689838,0L14.893996,0 14.893996,5.6429443C14.893996,6.8959961,15.910995,7.9119873,17.163987,7.9119873L22.457999,7.9119873 22.457999,29.730957C22.457999,30.983948,21.442006,32,20.189015,32L2.2689838,32C1.0159922,32,4.4543413E-08,30.983948,0,29.730957L0,2.2689819C4.4543413E-08,1.0159912,1.0159922,0,2.2689838,0z" 
+                            Width="16" Height="16" Stretch="Uniform" 
+                            Style="{DynamicResource pathTB}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="btnFileXLSStyle" TargetType="Button" BasedOn="{StaticResource tbBase}">
+            <Setter Property="ToolTip" Value="Archivo Excel"/>
+            <Setter Property="Tag" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border Margin="1,1,1,1" BorderThickness="1" 
+                            CornerRadius="4,4,4,4" 
+                            Style="{DynamicResource bordTB}"/>
+                            <Rectangle Style="{DynamicResource rectRep}" 
+                            Width="18" Height="18"/>
+                            <Path Data="M24.699997,22L24.699997,25.200012 30,25.200012 30,22z M24.699997,17.800003L24.699997,21 30,21 30,17.800003z M24.699997,13.700012L24.699997,16.900009 30,16.900009 30,13.700012z M10.799995,9.6000061L9.1999969,13.600006 7.7999954,10 5.6999969,10 7.9000015,15.200012 5.5,20.400009 7.5999985,20.400009 9.1999969,16.700012 10.799995,20.700012 13.099998,20.700012 10.400002,15 12.900002,9.6000061z M24.699997,9.5L24.699997,12.700012 30,12.700012 30,9.5z M24.699997,5.3000031L24.699997,8.5 30,8.5 30,5.3000031z M19,3.5L31.599998,3.5C31.799995,3.5,32,3.7000122,32,4L32,26.800003C32,27,31.799995,27.200012,31.599998,27.200012L19,27.200012 19,25.200012 23.699997,25.200012 23.699997,22 19,22 19,21 23.699997,21 23.699997,17.800003 19,17.800003 19,16.800003 23.699997,16.800003 23.699997,13.600006 19,13.600006 19,12.600006 23.699997,12.600006 23.699997,9.5 19,9.5 19,8.5 23.699997,8.5 23.699997,5.3000031 19,5.3000031z M18.400002,0L18.400002,31 0,27.800003 0,3.2000122z" 
+                            Width="16" Height="16" Stretch="Uniform" 
+                            Style="{DynamicResource pathTB}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="btnFilePDFStyle" TargetType="Button" BasedOn="{StaticResource tbBase}">
+            <Setter Property="Tag" Value="False"/>            
+            <Setter Property="ToolTip" Value="Archivo PDF"/>            
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border Margin="1,1,1,1" BorderThickness="1" 
+                            CornerRadius="4,4,4,4" 
+                            Style="{DynamicResource bordTB}"/>
+                            <Rectangle Style="{DynamicResource rectRep}" 
+                            Width="18" Height="18"/>
+                            <Path Data="M7.2649498,23.217675C7.2649498,23.217675 4.2689362,23.904692 2.0199886,25.850695 2.0199886,25.850695 0.51694635,27.511721 1.7809763,27.259705 1.7809763,27.259705 4.9459339,26.876706 7.2649498,23.217675z M24.655738,20.626698C24.588002,20.626984,24.520009,20.628273,24.451789,20.630616L24.450812,20.630616C24.450812,20.630616 25.950803,23.910675 29.09678,23.365687 29.09678,23.365687 30.158784,23.035666 29.537755,22.306656 29.364783,22.102675 29.297767,22.007641 29.280799,21.963635 29.452796,22.062634 29.567784,22.139662 29.567784,22.139662 29.567784,22.139662 29.237769,21.854624 29.280799,21.963635 28.607516,21.572264 26.75553,20.617825 24.655738,20.626698z M14.896858,12.847583C14.310864,15.794571,11.529876,20.680664,11.529876,20.680664L19.894874,19.204638C17.90685,18.031592,14.896858,12.847583,14.896858,12.847583z M11.347988,2.6056115C10.969022,2.5808589 11.046907,3.8365132 11.046907,3.8365132 11.052889,6.1415276 12.873861,8.5495085 12.873861,8.5495085 12.808921,4.770482 11.689909,2.8584768 11.689909,2.8584771 11.547225,2.685223 11.435442,2.6113235 11.347988,2.6056115z M11.698649,0.0004385177C11.953246,-0.00850315 12.256566,0.1185393 12.616905,0.45147205 12.616905,0.45147202 15.536869,2.0264379 14.770883,9.9435648 14.770883,9.9435648 20.920867,18.263588 23.441848,19.628653 23.441848,19.628653 28.477765,19.004624 31.729758,22.505633 31.729758,22.505633 32.894788,24.902687 30.377776,25.353682 30.377776,25.353682 24.931829,25.829699 21.698817,21.164616L10.673924,22.88967C10.673924,22.88967,4.1779337,30.392729,0.39298472,28.236704L0.39396126,28.237681C0.39396131,28.245737 -0.91901853,27.24469 1.2489364,24.981669 1.2489363,24.981669 4.2079625,22.708638 8.8749247,21.422675 8.8749247,21.422675 12.606895,16.882594 13.103902,10.543546 13.103902,10.543546 9.7739058,8.046513 10.450903,2.1634631 10.450903,2.1634631 10.699843,0.03551713 11.698649,0.0004385177z" 
+                            Width="16" Height="16" Stretch="Uniform" 
+                            Style="{DynamicResource pathTB}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="btnFileZIPStyle" TargetType="Button" BasedOn="{StaticResource tbBase}">
+            <Setter Property="Tag" Value="False"/>            
+            <Setter Property="ToolTip" Value="Comprimir Archivos"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border Margin="1,1,1,1" BorderThickness="1" 
+                            CornerRadius="4,4,4,4" 
+                            Style="{DynamicResource bordTB}"/>
+                            <Rectangle Style="{DynamicResource rectRep}" 
+                            Width="18" Height="18"/>
+                            <Path Data="M15.417986,25.649994C16.055986,25.649994 16.446977,25.951004 16.446977,26.513992 16.446977,27.108002 16.025987,27.445999 15.334978,27.445999 15.14699,27.445999 14.996966,27.438004 14.88399,27.408005L14.88399,25.694992C14.981981,25.673004,15.161974,25.649994,15.417986,25.649994z M11.79598,24.981995L11.79598,30.044998 12.71999,30.044998 12.71999,24.981995z M7.2489869,24.981003L7.2489869,25.748001 9.6079933,25.748001 9.6079933,25.770004 7.0159852,29.533997 7.0159852,30.044998 10.846976,30.044998 10.846976,29.278 8.2549974,29.278 8.2549974,29.248001 10.808981,25.522995 10.808981,24.981003z M15.379992,24.944C14.756976,24.944,14.298969,24.988998,13.967975,25.048996L13.967975,30.044998 14.88399,30.044998 14.88399,28.136993C15.004992,28.158997 15.161974,28.166992 15.334978,28.166992 15.98897,28.166992 16.566972,27.994003 16.934983,27.625992 17.219957,27.354996 17.370958,26.957001 17.370958,26.475998 17.370958,26.002991 17.17595,25.604996 16.874986,25.358002 16.551988,25.08699 16.055986,24.944 15.379992,24.944z M8.7809984,17.639999C8.1209948,17.639999 7.5879757,18.173996 7.5879757,18.832993 7.5879757,19.490997 8.1209948,20.026001 8.7809984,20.026001 9.439994,20.026001 9.9729835,19.490997 9.9729835,18.832993 9.9729835,18.173996 9.439994,17.639999 8.7809984,17.639999z M8.5529711,11.636002L8.854973,11.638C9.4999916,11.703003,9.741996,12.072998,10.351981,14.084L11.684987,18.748001C11.684987,20.35199 10.384971,21.653 8.7809984,21.653 7.1769959,21.653 5.876002,20.35199 5.876002,18.748001L7.045984,14.216995C7.6649715,12.543991,7.5879757,11.636002,8.5529711,11.636002z M6.5589849,9.2610016L10.771994,9.2610016 10.771994,10.470993 6.5589849,10.470993z M6.5589849,6.8619995L10.771994,6.8619995 10.771994,8.072998 6.5589849,8.072998z M6.5589849,4.4649963L10.771994,4.4649963 10.771994,5.6759949 6.5589849,5.6759949z M2.2839941,2.4179993L2.2839941,22.778 22.124982,22.778 22.124982,8.5029907 15.837969,8.5029907 15.837969,2.4179993z M0,0L15.837969,0 17.129991,0 24.408,7.125 24.408,32 0,32z" 
+                            Width="16" Height="16" Stretch="Uniform" 
+                            Style="{DynamicResource pathTB}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="btnEmailStyle" TargetType="Button" BasedOn="{StaticResource tbBase}">
+            <Setter Property="Tag" Value="False"/>            
+            <Setter Property="ToolTip" Value="Enviar EMail"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border Margin="1,1,1,1" BorderThickness="1" 
+                            CornerRadius="4,4,4,4" 
+                            Style="{DynamicResource bordTB}"/>
+                            <Rectangle Style="{DynamicResource rectRep}" 
+                            Width="18" Height="18"/>
+                            <Path Data="M0,4.3000031L14.200005,14.600006C16.200005,16.200012,17.700005,14.700012,17.700005,14.700012L32,4.3000031 32,23.5 0,23.5z M0,0L31.900002,0 31.900002,1.9000092 16.400002,13.100006C16.400002,13.100006,15.900002,13.5,15.5,13.200012L0,1.7000122z" 
+                            Width="16" Height="16" Stretch="Uniform" 
+                            Style="{DynamicResource pathTB}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </ui:bcChildWindow.Resources>
+
+    <Grid x:Name="grdChildWindow" VerticalAlignment="Top" 
+        KeyboardNavigation.TabNavigation="Contained">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10px"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="10px"/>            
+        </Grid.RowDefinitions>
+        <ui:cnDockForm Grid.Row="1" HorizontalAlignment="Stretch">
+            <Grid x:Name="grdChildForm"
+                Style="{DynamicResource GridChildFormStyle}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0" Name="dkpReports">
+                    <cc:ccLblComboLis x:Name="Report" 
+                        Key="Tipo de Reporte:" 
+                        valWidth="250"
+                        HandlerValueChanged="Report_ValueChanged"
+                        Style="{DynamicResource LbvComboLisStyle}"/>
+                </DockPanel>
+                <DockPanel Grid.Row="1" Name="dkpOrders">
+                    <cc:ccLblComboLis x:Name="Orders" 
+                        Key="Ordenado Por:"
+                        valWidth="250"
+                        Style="{DynamicResource LbvComboLisStyle}"/>
+                </DockPanel>
+                <DockPanel Grid.Row="2" Name="dkpDetail">
+                    <cc:ccLblComboLis x:Name="Detail" 
+                        Key="Detallado Por:"
+                        valWidth="250"
+                        Style="{DynamicResource LbvComboLisStyle}"/>
+                </DockPanel>
+                <DockPanel Grid.Row="3" Name="dkpGroups">
+                    <cc:ccLblComboLis x:Name="Groups" 
+                        Key="Agrupado Por:"
+                        valWidth="250" 
+                        Style="{DynamicResource LbvComboLisStyle}"/>
+                </DockPanel>
+                <DockPanel Grid.Row="4" Name="dkpFilter">
+                    <cc:ccLblComboLis x:Name="Filter" 
+                        Key="Filtrado Por:"
+                        valWidth="250"
+                        Style="{DynamicResource LbvComboLisStyle}"/>
+                </DockPanel>
+                <DockPanel Grid.Row="5" Name="dkpContainer" 
+                    VerticalAlignment="Top" 
+                    HorizontalAlignment="Center"/>
+                <DockPanel Grid.Row="6" 
+                    VerticalAlignment="Top" 
+                    HorizontalAlignment="Stretch">
+                    <Grid Background="LightGray" Margin="5,0,10,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="5px"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>                            
+                            <RowDefinition Height="5px"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="1" VerticalAlignment="Top"
+                            HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <cc:ccLblListLis Grid.Column="0" x:Name="RepTarget" 
+                                cntMargin="5,0,5,0" valBinding="True"
+                                ValueChanged="RepTarget_ValueChanged"
+                                Style="{DynamicResource wpfRepTargetStyle}"/>
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <DockPanel Grid.Row="0" VerticalAlignment="Top" 
+                                    HorizontalAlignment="Stretch" >
+                                    <cc:ccButton x:Name="btnClose" 
+                                        Content="CERRAR" ToolTip="Cerrar"       
+                                        Width="70" Margin="5,0,105,0" 
+                                        Click="btnClose_Click"            
+                                        Style="{DynamicResource ButtonStyle}"/>
+                                    <cc:ccButton x:Name="btnProcess"  
+                                        Content="PROCESAR" 
+                                        ToolTip="Ejecuta el Reporte Seleccionado"         
+                                        Width="70"  Margin="0,0,0,0" 
+                                        Click="btnProcess_Click"            
+                                        Style="{DynamicResource ButtonStyle}"/>
+                                </DockPanel>
+                                <Grid Grid.Row="1" x:Name="grdPrint" 
+                                    VerticalAlignment="Top"
+                                    HorizontalAlignment="Left" 
+                                    Visibility="Visible">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <cc:ccCboPrinterTrays Grid.Row="0" x:Name="PrnTrays" 
+                                        IsEnabled="False" cntMargin="5,0,0,5"
+                                        Style="{DynamicResource repPrinterTrayStyle}"/>
+                                    <DockPanel Grid.Row="1" VerticalAlignment="Top" 
+                                        HorizontalAlignment="Stretch">
+                                        <cc:ccLblCheckBox  x:Name="PrnParcial" 
+                                            cntMargin="-2,0,0,0" IsEnabled="False"
+                                            valBinding="true" lblWidth="0" 
+                                            ValueChanged="PrnParcial_ValueChanged"
+                                            ToolTip="HABILITAR IMPRESION PARCIAL"
+                                            Style="{DynamicResource LblCheckBoxStyle}"/>
+                                        <cc:ccLblSpinner x:Name="PrnPageIni" 
+                                            Key="de:" cntMargin="5,0,0,0"
+                                            valBinding="true" lblWidth="15" 
+                                            valWidth="25" txtMaxLength="3"
+                                            txtStringFormatEnabled="###" 
+                                            txtStringFormatDisabled="000;;###"
+                                            ToolTip="PAGINA INICIAL" IsEnabled="False"
+                                            Style="{DynamicResource LbvSpinnerStyle}"/>
+                                        <cc:ccLblSpinner x:Name="PrnPageEnd" 
+                                            Key="a:" cntMargin="5,0,0,0"
+                                            valBinding="true" lblWidth="10" 
+                                            valWidth="25" txtMaxLength="3"
+                                            txtStringFormatEnabled="###" 
+                                            txtStringFormatDisabled="000;;###"
+                                            ToolTip="PAGINA FINAL" IsEnabled="False"
+                                            Style="{DynamicResource LbvSpinnerStyle}"/>
+                                        <cc:ccLblSpinner x:Name="PrnCopies" 
+                                            Key="Copias:" cntMargin="2,0,0,0"
+                                            valBinding="true" lblWidth="42" 
+                                            valWidth="25" txtMaxLength="3"
+                                            txtStringFormatEnabled="###" 
+                                            txtStringFormatDisabled="000;;###"
+                                            ToolTip="CANTIDAD DE COPIAS" IsEnabled="False"
+                                            Style="{DynamicResource LbvSpinnerStyle}"/>
+                                    </DockPanel>
+                                </Grid>
+                                <Grid Grid.Row="1" x:Name="grdFiles" 
+                                    VerticalAlignment="Top"
+                                    HorizontalAlignment="Left" 
+                                    Visibility="Collapsed">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <cc:ccLblTextBox Grid.Row="0" x:Name="FileName" 
+                                        Key="Nombre de Archivo y Carpeta:" cntMargin="5,0,0,5"
+                                        valWidth="170" valBinding="True" 
+                                        Style="{DynamicResource LbhTextBoxStyle}"/>
+                                    <DockPanel Grid.Row="0" Margin="180,0,0,0">
+                                        <Button Name="btnFileTXT" Margin="0,5,0,0"
+                                            Click="btnFileTXT_Click"
+                                            Style="{DynamicResource btnFileTXTStyle}"/>
+                                        <Button Name="btnFileXLS" Margin="2,5,0,0"
+                                            Click="btnFileXLS_Click"
+                                            Style="{DynamicResource btnFileXLSStyle}"/>
+                                        <Button Name="btnFilePDF"  Margin="2,5,0,0"
+                                            Click="btnFilePDF_Click"
+                                            Style="{DynamicResource btnFilePDFStyle}"/>
+                                    </DockPanel>
+                                    <cc:ucFolderDialog Grid.Row="1" x:Name="Folder" 
+                                        Margin="5,-5,0,5" Width="195" 
+                                        Background="#FFD3D3D3" Height="20"/>
+                                    <DockPanel Grid.Row="1" Margin="205,0,0,0">
+                                        <Button Name="btnFileZIP" Margin="0,-8,0,0"
+                                            Click="btnFileZIP_Click" IsEnabled="False"
+                                            Style="{DynamicResource btnFileZIPStyle}"/>
+                                        <Button Name="btnEmail" Margin="2,-8,0,0"
+                                            Click="btnEmail_Click" IsEnabled="False"
+                                            Style="{DynamicResource btnEmailStyle}"/>
+                                    </DockPanel>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="2" x:Name="grdTxt" VerticalAlignment="Top"
+                            HorizontalAlignment="Left" Visibility="Collapsed">
+                            <cc:ccLblCheckBox x:Name="TxtHeader" 
+                                Key="TXT   Encabezado:" lblWidth="90" 
+                                valBinding="True" cntMargin="5,0,0,0"
+                                Style="{DynamicResource LblCheckBoxStyle}"/>
+                            <cc:ccLblCheckBox x:Name="TxtSchema" 
+                                Key="Esquema:" lblWidth="50" 
+                                valBinding="True" cntMargin="120,0,0,0"
+                                Style="{DynamicResource LblCheckBoxStyle}"/>
+                            <cc:ccLblCheckBox x:Name="TxtFixed" 
+                                Key="Ancho Fijo:" lblWidth="65" 
+                                valBinding="True" cntMargin="185,0,0,0"
+                                Style="{DynamicResource LblCheckBoxStyle}"/>
+                            <cc:ccLblTextBox x:Name="TxtSeparator" 
+                                Key="Separador:" lblWidth="65" cntMargin="260,0,0,0"
+                                valWidth="15" valBinding="True" txtMaxLength="1"
+                                Style="{DynamicResource LbvTextBoxStyle}"/>
+
+                        </Grid>                        
+                        <Grid Grid.Row="3" x:Name="grdEmail" VerticalAlignment="Top"
+                            HorizontalAlignment="Left" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <cc:ccLblTextBox Grid.Row="0" x:Name="EmailToAddress" 
+                                Key="Enviar a:" lblWidth="42" cntMargin="5,0,0,0"
+                                valWidth="292" valBinding="True" lblForeground="Red"
+                                Style="{DynamicResource LbvTextBoxStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="1" x:Name="EmailSubject" 
+                                Key="Asunto:" lblWidth="42" cntMargin="5,0,0,0"
+                                valWidth="292" valBinding="True" lblForeground="Red"
+                                Style="{DynamicResource LbvTextBoxStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="2" x:Name="EmailBody" 
+                                Key="Mensaje:" cntMargin="5,0,0,0"
+                                valBinding="true" lblWidth="42" 
+                                valWidth="292" txtHeight="40"
+                                Style="{DynamicResource genNoteStyle}"/>
+                        </Grid>
+                        <cc:ccProgressBar Grid.Row="4" x:Name="pgbProcess" 
+                            Width="325" Margin="10,5,10,0"
+                            Style="{DynamicResource ProgressBarCollapsedStyle}"/>
+                    </Grid>
+                </DockPanel>
+            </Grid>
+        </ui:cnDockForm>
+    </Grid>
+</ui:bcChildWindow>

@@ -1,0 +1,137 @@
+﻿<UserControl x:Class="Wpf256.ucMenuFly"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <Color x:Key="MenuFlyBackgroundBrushGradient1">#FFDFDFDE</Color>
+        <Color x:Key="MenuFlyBackgroundBrushGradient2">#FF727164</Color>
+        <LinearGradientBrush x:Key="MenuFlyBackgroundBrush" EndPoint="0.2,1" StartPoint="0.5,0">
+            <GradientStop Color="{StaticResource MenuFlyBackgroundBrushGradient1}" />
+            <GradientStop Color="{StaticResource MenuFlyBackgroundBrushGradient2}" Offset="1" />
+        </LinearGradientBrush>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <DockPanel Grid.Column="0" VerticalAlignment="Top">
+            <Grid x:Name="grdWin">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="27"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Background="{DynamicResource MenuFlyBackgroundBrush}" VerticalAlignment="Top" >
+                    <ui:ucMenuWin x:Name="ucMWin" 
+                        HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                    <ui:ucFlyout x:Name="ucUserSetting" VerticalAlignment="Top" 
+                        Margin="0,0,0,0" Panel.ZIndex="99"
+                        Style="{DynamicResource SlideRPanelStyle}"/>
+                </Grid>
+                <Grid Grid.Row="1" Background="Gray" VerticalAlignment="Top" Height="27">
+                    <Grid VerticalAlignment="Center" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="13px"/>
+                            <ColumnDefinition Width="23px"/>
+                            <ColumnDefinition Width="23px"/>
+                            <ColumnDefinition Width="23px"/>
+                            <ColumnDefinition Width="53px"/>
+                            <ColumnDefinition Width="22px"/>
+                        </Grid.ColumnDefinitions>
+                        <ui:ccBtnWindowCascade x:Name="btnWindowCascade" 
+                            Grid.Column="1" IconName="iconWindowCascade"
+                            ToolTip="Ventanas en Cascada"                   
+                            Style="{DynamicResource winToolBarStyle}"/>
+                        <ui:ccBtnWindowHorizontal x:Name="btnWindowHorizontal" 
+                            Grid.Column="2" IconName="iconWindowHorizontal"
+                            ToolTip="Ventanas Horizontalmente"                      
+                            Style="{DynamicResource winToolBarStyle}"/>
+                        <ui:ccBtnWindowVertical x:Name="btnWindowVertical" 
+                            Grid.Column="3" IconName="iconWindowVertical"
+                            ToolTip="Ventanas Verticalmente"                    
+                            Style="{DynamicResource winToolBarStyle}"/>
+                        <ui:ccBtnWindowCloseAll x:Name="btnWindowCloAll" 
+                            Grid.Column="5" IconName="iconWindowCloseAll"
+                            ToolTip="Cerrar Todas las Ventanas"                    
+                            Style="{DynamicResource winToolBarStyle}"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </DockPanel>
+        <DockPanel Grid.Column="1">
+            <Grid x:Name="grdFly" VerticalAlignment="Top">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30px"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="27px"/>
+                </Grid.RowDefinitions>
+                <Grid x:Name="grdUser" Grid.Row="0"  VerticalAlignment="Top" Height="30">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30px"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="30px"/>
+                        </Grid.ColumnDefinitions>
+                        <DockPanel Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Left">
+                            <Grid>
+                                <Grid Name="backgroundGrid">
+                                    <Ellipse Fill="Transparent" Name="Fill"/>
+                                </Grid>
+                                <Path Data="M14,2.0000019C9.5750105,2.0000019 5.9750196,5.5940018 5.9750196,
+                                10.011003 5.9750196,14.358988 9.4633896,17.908522 13.793194,18.018383L13.999398,
+                                18.020997 14,18.020989 14.000602,18.020997 14.206806,18.018383C18.53661,
+                                17.908522 22.024981,14.358988 22.024981,10.011003 22.024981,5.5940018 18.42499,
+                                2.0000019 14,2.0000019z M14,0C19.527987,0 24.024975,4.4910021 24.024975,
+                                10.011003 24.024975,13.806004 21.899445,17.114168 18.774664,18.811166L18.720785,
+                                18.839587 18.808857,18.870622C24.166975,20.833318,28,25.978122,28,31.99999L26,
+                                31.99999C26,25.498198,20.783909,20.189227,14.309253,20.024909L14.000621,20.020997 14,
+                                20.021005 13.999379,20.020997 13.690747,20.024909C7.2160913,20.189227,2.0000002,
+                                25.498198,2.0000004,31.99999L0,31.99999C1.7881237E-07,25.978122,3.8330259,
+                                20.833318,9.1911432,18.870622L9.279215,18.839587 9.2253363,18.811166C6.1005546,
+                                17.114168 3.9750246,13.806004 3.9750249,10.011003 3.9750246,4.4910021 8.4720137,0 14,0z" 
+                                Stretch="Uniform" Fill="#FFFFFFFF" Width="22" Height="22" 
+                                Margin="5,0,0,0" RenderTransformOrigin="0.5,0.5">
+                                </Path>
+                            </Grid>
+                        </DockPanel>
+                        <DockPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock x:Name="UserLog" 
+                                Margin="5,0,0,0"
+                                FontWeight="Normal" Foreground="White" />
+                        </DockPanel>
+                        <DockPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                            <ui:ccBtnSetting x:Name="btnSetting" 
+                                Style="{DynamicResource btnSettingStyle}" 
+                                Margin="0,0,5,0" />
+                        </DockPanel>
+                    </Grid>
+                </Grid>
+                <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Top">
+                    <cc:MenuSide HorizontalAlignment="Left" x:Name="MenuFly" 
+                        FlowDirection="RightToLeft"
+                        State="Visible" 
+                        ButtonForeground="Dark"
+                        ButtonHeight="30"
+                        ButtonBackground="GhostWhite"
+                        ButtonHover="White"
+                        ShadowBackground="LightGray">
+                        <cc:MenuSide.Menu>
+                            <cc:bcScrollViewer VerticalScrollBarVisibility="Auto"  FlowDirection="LeftToRight">
+                                <cc:MenuStack/>
+                            </cc:bcScrollViewer>
+                        </cc:MenuSide.Menu>
+                    </cc:MenuSide>
+                </Grid>
+                <Grid x:Name="grdArea" Grid.Row="2" VerticalAlignment="Top" Height="27">
+                    <TextBlock Text="AREA DE NOTIFICACIONES" Foreground="White" FontSize="9"
+                         VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                </Grid>
+            </Grid>
+        </DockPanel>
+    </Grid>
+</UserControl>

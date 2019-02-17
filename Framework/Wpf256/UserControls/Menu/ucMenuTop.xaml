@@ -1,0 +1,42 @@
+﻿<UserControl x:Class="Wpf256.ucMenuTop"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             xmlns:ui="clr-namespace:Wpf256"
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid>
+        <Grid VerticalAlignment="Top">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30px"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" VerticalAlignment="Top">
+                <Grid Height="30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="78"/>
+                    </Grid.ColumnDefinitions>
+                    <DockPanel Grid.Column="0">
+                        <Menu DockPanel.Dock="Top" x:Name="MenuTop"/>
+                    </DockPanel>
+                    <DockPanel Grid.Column="1" Width="78" 
+                        Background="{DynamicResource {x:Static SystemColors.MenuBrushKey}}">
+                        <ui:ccBtnMenu x:Name="btnMenuFly" 
+                            Margin="0,0,0,0" 
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left" 
+                            Style="{DynamicResource btnMenuStyle}"/>
+                    </DockPanel>
+                </Grid>
+            </Grid>
+            <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Top">
+                <ui:ucPanelFly x:Name="ucPanel" Panel.ZIndex="2"
+                    panUserControl="Wpf256.ucMenuFly,Wpf256" panType="T"
+                    HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                <ui:MdiContainer x:Name="cntMain" Background="Transparent"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

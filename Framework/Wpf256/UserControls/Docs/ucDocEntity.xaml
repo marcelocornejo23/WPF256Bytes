@@ -1,0 +1,53 @@
+﻿<ui:cnPopup x:Class="Wpf256.ucDocEntity"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:ui="clr-namespace:Wpf256" 
+    xmlns:cc="clr-namespace:Wpf256.CustomControls"  
+    mc:Ignorable="d" 
+    d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <Style x:Key="btnDocEntity" TargetType="Button">
+            <Setter Property="Content" Value="═╬═"/>
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="15"/>
+            <Setter Property="FontSize" Value="8"/>
+            <Setter Property="FontWeight" Value="ExtraBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource DefaultForegroundBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource DefaultBackgroundBrush}"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource DefaultBackgroundBrush}"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource DefaultBackgroundBrush}"/>
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource DefaultBackgroundBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid Background="{DynamicResource DocEntBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10px"/>            
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Name="dkpContainer" VerticalAlignment="Top"/>
+        <DockPanel Grid.Row="1" Name="dkpButtons" VerticalAlignment="Top" HorizontalAlignment="Left">
+            <cc:bcButton x:Name="btnEdit" Click="btnEdit_Click"
+                Content="EDITAR" Width="60" Height="20" Margin="105,0,0,0"
+                Style="{DynamicResource ButtonBaseStyle}"/>
+            <cc:bcButton x:Name="btnCancel" Click="btnCancel_Click"
+                Content="CANCELAR" Width="60" Height="20" Margin="10,0,0,0"
+                Style="{DynamicResource ButtonBaseStyle}"/>
+            <cc:bcButton x:Name="btnSave" Click="btnSave_Click"
+                Content="GUARDAR" Width="60" Height="20" Margin="12,0,0,0"
+                Style="{DynamicResource ButtonBaseStyle}"/>            
+        </DockPanel>
+    </Grid>
+</ui:cnPopup>

@@ -1,0 +1,833 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Edl256
+{
+    #region cmBaseINot
+    public abstract class cmBaseINot : INotifyPropertyChanged
+    {
+        #region Implementacion INotifyPropertyChanged
+        protected void RaisePropertyChanged(string propertyName)
+        {
+            var handler = PropertyChanged;
+
+            if (handler != null)
+            {
+                handler(this,
+                        new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        #endregion
+    }
+    #endregion
+
+    #region cmBaseINPC
+    public abstract class cmBaseINPC : INotifyPropertyChanged, ICloneable, IDataErrorInfo
+    {
+        #region Implementacion INotifyPropertyChanged
+        protected void RaisePropertyChanged(string propertyName)
+        {
+            var handler = PropertyChanged;
+
+            if (handler != null)
+            {
+                handler(this,
+                        new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        #endregion
+
+        #region Implementacion ICloneable
+        public object Clone()
+        {
+            return this.MemberwiseClone();
+        }
+        #endregion
+
+        #region Implementacion IDataErrorInfo
+        public string this[string columnName]
+        {
+            get
+            {
+                return CheckColumns(columnName);
+            }
+        }
+        public virtual string CheckColumns(string ColumnName) { return ""; }
+        public string Error
+        {
+            get
+            {
+                StringBuilder error = new StringBuilder();
+                PropertyDescriptorCollection props = TypeDescriptor.GetProperties(this);
+                foreach (PropertyDescriptor prop in props)
+                {
+                    string propertyError = this[prop.Name];
+                    if (propertyError != string.Empty)
+                    {
+                        error.Append((error.Length != 0 ? Environment.NewLine : "") + propertyError);
+                    }
+                }
+                error = CompareColumns(error);
+                return error.ToString();
+            }
+        }
+
+        public virtual StringBuilder CompareColumns(StringBuilder error) { return error; }
+
+        public bool IsValid
+        {
+            get
+            {
+                PropertyDescriptorCollection props = TypeDescriptor.GetProperties(this);
+                foreach (PropertyDescriptor prop in props)
+                {
+                    if (CheckColumns(prop.DisplayName.ToString()) != "")
+                        return false;
+                }
+                return true;
+            }
+        }
+
+        public bool RowEmpty;
+        public bool RowInvalid;
+        #endregion
+
+        public virtual void ItemsList() { }
+        public virtual void ResetList() { }
+
+        public virtual void RemoveInvalidItems() { }
+
+        public bool IsFormEditing;
+
+        public virtual string ChildrenQueryCondition() { return ""; }
+
+        private bool? _inedition;
+        public bool? InEdition
+        {
+            get { return _inedition; }
+            set { _inedition = value; RaisePropertyChanged("InEdition"); }
+        }
+        public int Index { get; set; }
+    }
+    #endregion
+
+    #region enParameters
+    public class enParameters
+    {
+        public string SRVFileName { get; set; }
+        public string SRVFilePath { get; set; }
+    }
+    #endregion
+
+    #region cmCrud
+    public class cmCRUD : cmBaseINPC
+    {
+        private string _creuser;
+        private DateTime _credate;
+        private string _upduser;
+        private DateTime _upddate;
+
+        public string CreUser
+        {
+            get { return _creuser; }
+            set
+            {
+                _creuser = value;
+                RaisePropertyChanged("CreUser");
+                RaisePropertyChanged("CreData");
+            }
+        }
+        public DateTime CreDate
+        {
+            get { return _credate; }
+            set
+            {
+                _credate = value;
+                RaisePropertyChanged("CreDate");
+                RaisePropertyChanged("CreData");
+            }
+        }
+        public string UpdUser
+        {
+            get { return _upduser; }
+            set
+            {
+                _upduser = value;
+                RaisePropertyChanged("UpdUser");
+                RaisePropertyChanged("UpdData");
+            }
+        }
+        public DateTime UpdDate
+        {
+            get { return _upddate; }
+            set
+            {
+                _upddate = value;
+                RaisePropertyChanged("UpdDate");
+                RaisePropertyChanged("UpdData");
+            }
+        }
+
+        public string CreData
+        {
+            get
+            {
+                string retval = "";
+                if (CreUser != null)
+                    if (CreUser.Length > 0)
+                        retval = CreUser.TrimEnd() + " " + CreDate.ToString("dd/MM/yy hh:mm:ss");
+                return retval;
+            }
+        }
+
+        public string UpdData
+        {
+            get
+            {
+                string retval = "";
+                if (!String.IsNullOrEmpty(UpdUser))
+                    if (UpdUser.Length > 0)
+                        retval = UpdUser.TrimEnd() + " " + UpdDate.ToString("dd/MM/yy hh:mm:ss");
+                return retval;
+            }
+        }
+    }
+    #endregion
+
+    #region cmDocs
+    public class cmDocs : cmBaseINPC
+    {
+        public cmBaseINPC Entity;
+        private int _docid;
+        private int _docnum;
+        private string _doctyp;
+        private string _note;
+        private string _creuser;
+        private DateTime _credate;
+        private string _upduser;
+        private DateTime _upddate;
+        private string _stdid;
+        private int _stdcauseid;
+        private string _stdnote;
+        private int _stdwflowid;
+        private int _detourid;
+        private string _detour;
+        private int _complaintid;
+        private string _complaint;
+        private int _ticketid;
+        private string _ticket;
+        private int _stddocid;
+        private string _stddoc;
+
+        #region Properties
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int DocID
+        {
+            get { return _docid; }
+            set { _docid = value; RaisePropertyChanged("DocID"); }
+        }
+        public int DocNum
+        {
+            get { return _docnum; }
+            set { _docnum = value; RaisePropertyChanged("DocNum"); }
+        }
+        public string DocTyp
+        {
+            get { return _doctyp; }
+            set { _doctyp = value; RaisePropertyChanged("DocTyp"); }
+        }
+        public string CreUser
+        {
+            get { return _creuser; }
+            set
+            {
+                _creuser = value;
+                RaisePropertyChanged("CreUser");
+                RaisePropertyChanged("CreData");
+            }
+        }
+        public DateTime CreDate
+        {
+            get { return _credate; }
+            set
+            {
+                _credate = value;
+                RaisePropertyChanged("CreDate");
+                RaisePropertyChanged("CreData");
+            }
+        }
+        public string UpdUser
+        {
+            get { return _upduser; }
+            set
+            {
+                _upduser = value;
+                RaisePropertyChanged("UpdUser");
+                RaisePropertyChanged("UpdData");
+            }
+        }
+        public DateTime UpdDate
+        {
+            get { return _upddate; }
+            set
+            {
+                _upddate = value;
+                RaisePropertyChanged("UpdDate");
+                RaisePropertyChanged("UpdData");
+            }
+        }
+
+        public string CreData
+        {
+            get
+            {
+                string retval = "";
+                if (CreUser != null)
+                    if (CreUser.Length > 0)
+                        retval = CreUser.TrimEnd() + " " + CreDate.ToString("dd/MM/yy hh:mm:ss");
+                return retval;
+            }
+        }
+
+        public string UpdData
+        {
+            get
+            {
+                string retval = "";
+                if (UpdUser != null)
+                    if (UpdUser.Length > 0)
+                        retval = UpdUser.TrimEnd() + " " + UpdDate.ToString("dd/MM/yy hh:mm:ss");
+                return retval;
+            }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
+        public string StdID
+        {
+            get { return _stdid; }
+            set { _stdid = value; RaisePropertyChanged("StdID"); }
+        }
+        public int StdCauseID
+        {
+            get { return _stdcauseid; }
+            set { _stdcauseid = value; RaisePropertyChanged("StdCauseID"); }
+        }
+        public int StdWFlowID
+        {
+            get { return _stdwflowid; }
+            set { _stdwflowid = value; RaisePropertyChanged("StdWFlowID"); }
+        }
+        public string StdNote
+        {
+            get { return _stdnote; }
+            set { _stdnote = value; RaisePropertyChanged("StdNote"); }
+        }
+        public int DetourID
+        {
+            get { return _detourid; }
+            set { _detourid = value; RaisePropertyChanged("DetourID"); }
+        }
+        public string Detour
+        {
+            get { return _detour; }
+            set { _detour = value; RaisePropertyChanged("Detour"); }
+        }
+        public int ComplaintID
+        {
+            get { return _complaintid; }
+            set { _complaintid = value; RaisePropertyChanged("ComplaintID"); }
+        }
+        public string Complaint
+        {
+            get { return _complaint; }
+            set { _complaint = value; RaisePropertyChanged("Complaint"); }
+        }
+        public int TicketID
+        {
+            get { return _ticketid; }
+            set { _ticketid = value; RaisePropertyChanged("TicketID"); }
+        }
+        public string Ticket
+        {
+            get { return _ticket; }
+            set { _ticket = value; RaisePropertyChanged("Ticket"); }
+        }
+        public int StdDocID
+        {
+            get { return _stddocid; }
+            set { _stddocid = value; RaisePropertyChanged("StdDocID"); }
+        }
+        public string StdDoc
+        {
+            get { return _stddoc; }
+            set { _stddoc = value; RaisePropertyChanged("StdDoc"); }
+        }
+        public string Flag
+        {
+            get { return _stdid; }
+        }
+        public bool Active
+        {
+            get { return _stdid == "A" ? false : true; }
+        }
+        #endregion
+
+        private string _prntrayname;
+        private string _prndoccopie;
+        public string PrnTrayName
+        {
+            get { return _prntrayname; }
+            set { _prntrayname = value; RaisePropertyChanged("PrnTrayName"); }
+        }
+        public string PrnDocCopie
+        {
+            get { return _prndoccopie; }
+            set { _prndoccopie = value; RaisePropertyChanged("PrnDocCopie"); }
+        }
+    }
+    #endregion
+
+    #region cmRegs
+    public class cmRegs : cmBaseINPC
+    {
+        public cmBaseINPC Entity;
+
+        private string _creuser;
+        private DateTime _credate;
+
+        public string CreUser
+        {
+            get { return _creuser; }
+            set { _creuser = value; RaisePropertyChanged("CreUser"); }
+        }
+        public DateTime CreDate
+        {
+            get { return _credate; }
+            set { _credate = value; RaisePropertyChanged("CreDate"); }
+        }
+    }
+    #endregion
+
+    #region cmProc
+    public class cmProc : cmBaseINPC
+    {
+        private int _procid;
+        private DateTime _dateini;
+        private DateTime _dateend;
+        public int ProcID
+        {
+            get { return _procid; }
+            set { _procid = value; RaisePropertyChanged("ProcID"); }
+        }
+        public DateTime DateIni
+        {
+            get { return _dateini; }
+            set { _dateini = value; RaisePropertyChanged("DateIni"); }
+        }
+        public DateTime DateEnd
+        {
+            get { return _dateend; }
+            set { _dateend = value; RaisePropertyChanged("DateEnd"); }
+        }
+    }
+    #endregion
+
+    #region cmReps
+    public class cmReps : cmBaseINPC
+    {
+        private int _report;
+        private int _orders;
+        private int _detail;
+        private int _groups;
+        private int _filter;
+        private int _reptarget = 1;
+        private bool _prnparcial;
+        private int _prnpageini = 1;
+        private int _prnpageend = 1;
+        private int _prncopies = 1;
+        private string _folder;
+        private string _filename;
+        private bool _filetxt;
+        private bool _filexls;
+        private bool _filepdf;
+        private bool _filezip;
+        private bool _email;
+        private string _emailtoaddress = "";
+        private string _emailsubject = "";
+        private string _emailbody = "";
+        private DateTime _dateini = DateTime.Now;
+        private DateTime _dateend = DateTime.Now;
+        private bool _txtheader = true;
+        private bool _txtschema = false;
+        private bool _txtfixed = true;
+        private string _txtseparator = "";
+        private bool _verticalorientation = true;
+        public int Report
+        {
+            get { return _report; }
+            set { _report = value; RaisePropertyChanged("Report"); }
+        }
+        public int Orders
+        {
+            get { return _orders; }
+            set { _orders = value; RaisePropertyChanged("Orders"); }
+        }
+        public int Detail
+        {
+            get { return _detail; }
+            set { _detail = value; RaisePropertyChanged("Detail"); }
+        }
+        public int Groups
+        {
+            get { return _groups; }
+            set { _groups = value; RaisePropertyChanged("Groups"); }
+        }
+        public int Filter
+        {
+            get { return _filter; }
+            set { _filter = value; RaisePropertyChanged("Filter"); }
+        }
+        public int RepTarget
+        {
+            get { return _reptarget; }
+            set { _reptarget = value; RaisePropertyChanged("RepTarget"); }
+        }
+        public bool PrnParcial
+        {
+            get { return _prnparcial; }
+            set { _prnparcial = value; RaisePropertyChanged("PrnParcial"); }
+        }
+        public int PrnPageIni
+        {
+            get { return _prnpageini; }
+            set { _prnpageini = value; RaisePropertyChanged("PrnPageIni"); }
+        }
+        public int PrnPageEnd
+        {
+            get { return _prnpageend; }
+            set { _prnpageend = value; RaisePropertyChanged("PrnPageEnd"); }
+        }
+        public int PrnCopies
+        {
+            get { return _prncopies; }
+            set { _prncopies = value; RaisePropertyChanged("PrnCopies"); }
+        }
+        public DateTime DateIni
+        {
+            get { return _dateini; }
+            set { _dateini = value; RaisePropertyChanged("DateIni"); }
+        }
+        public DateTime DateEnd
+        {
+            get { return _dateend; }
+            set { _dateend = value; RaisePropertyChanged("DateEnd"); }
+        }
+        public string FileName
+        {
+            get { return _filename; }
+            set { _filename = value; RaisePropertyChanged("FileName"); }
+        }
+        public string Folder
+        {
+            get { return _folder; }
+            set { _folder = value; RaisePropertyChanged("Folder"); }
+        }
+        public bool FileTXT
+        {
+            get { return _filetxt; }
+            set
+            {
+                _filetxt = value;
+                RaisePropertyChanged("FileTXT");
+                RaisePropertyChanged("Files");
+            }
+        }
+        public bool FileXLS
+        {
+            get { return _filexls; }
+            set
+            {
+                _filexls = value;
+                RaisePropertyChanged("FileXLS");
+                RaisePropertyChanged("Files");
+
+            }
+        }
+        public bool FilePDF
+        {
+            get { return _filepdf; }
+            set
+            {
+                _filepdf = value;
+                RaisePropertyChanged("FilePDF");
+                RaisePropertyChanged("Files");
+
+            }
+        }
+        public bool FileZIP
+        {
+            get { return _filezip; }
+            set { _filezip = value; RaisePropertyChanged("FileZIP"); }
+        }
+        public bool Email
+        {
+            get { return _email; }
+            set { _email = value; RaisePropertyChanged("Email"); }
+        }
+        public string EmailToAddress
+        {
+            get { return _emailtoaddress; }
+            set { _emailtoaddress = value; RaisePropertyChanged("EmailToAddress"); }
+        }
+        public string EmailSubject
+        {
+            get { return _emailsubject; }
+            set { _emailsubject = value; RaisePropertyChanged("EmailSubject"); }
+        }
+        public string EmailBody
+        {
+            get { return _emailbody; }
+            set { _emailbody = value; RaisePropertyChanged("EmailBody"); }
+        }
+        public bool Files
+        {
+            get
+            {
+                bool retval = false;
+                if (FileTXT == true || FileXLS == true || FilePDF == true)
+                    retval = true;
+                return retval;
+            }
+        }
+        public bool TxtHeader
+        {
+            get { return _txtheader; }
+            set { _txtheader = value; RaisePropertyChanged("TxtHeader"); }
+        }
+        public bool TxtSchema
+        {
+            get { return _txtschema; }
+            set { _txtschema = value; RaisePropertyChanged("TxtSchema"); }
+        }
+        public bool TxtFixed
+        {
+            get { return _txtfixed; }
+            set { _txtfixed = value; RaisePropertyChanged("TxtFixed"); }
+        }
+        public string TxtSeparator
+        {
+            get { return _txtseparator; }
+            set { _txtseparator = value; RaisePropertyChanged("TxtSeparator"); }
+        }
+        public bool VerticalOrientation
+        {
+            get { return _verticalorientation; }
+            set { _verticalorientation = value; RaisePropertyChanged("VerticalOrientation"); }
+        }
+    }
+    #endregion
+
+    #region FullObservaCollection
+    /// <summary>
+    /// ObservableCollection nofifica cuando en la coleccion se agregan, remueven items, etc
+    /// pero no cuando cambia el valor de alguna propiedad dentro del item
+    /// Esta clase extiende la funcionalidad basica para que tambien notifique ante cambios
+    /// dentro de los items de la coleccion
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    public sealed class FullObservableCollection<T> : ObservableCollection<T>
+        where T : INotifyPropertyChanged
+    {
+        public FullObservableCollection()
+        {
+            CollectionChanged += FullObservableCollectionCollectionChanged;
+        }
+
+        #region NotifyPropertyChanged
+        public FullObservableCollection(IEnumerable<T> pItems) : this()
+        {
+            foreach (var item in pItems)
+            {
+                this.Add(item);
+            }
+        }
+
+        private void FullObservableCollectionCollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            //PUEDO SABER CUANDO SE AGREGA UNA FILA A LA COLECCION
+            //switch (e.Action)
+            //{
+            //    case NotifyCollectionChangedAction.Add:
+            //        break;
+            //    case NotifyCollectionChangedAction.Move:
+            //        break;
+            //    case NotifyCollectionChangedAction.Remove:
+            //        break;
+            //    case NotifyCollectionChangedAction.Replace:
+            //        break;
+            //    case NotifyCollectionChangedAction.Reset:
+            //        break;
+            //    default:
+            //        break;
+            //}
+
+            if (e.NewItems != null)
+            {
+                foreach (Object item in e.NewItems)
+                {
+                    ((INotifyPropertyChanged)item).PropertyChanged += ItemPropertyChanged;
+                }
+            }
+            if (e.OldItems != null)
+            {
+                foreach (Object item in e.OldItems)
+                {
+                    ((INotifyPropertyChanged)item).PropertyChanged -= ItemPropertyChanged;
+                }
+            }
+        }
+
+        private void ItemPropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            NotifyCollectionChangedEventArgs args = new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Replace, sender, sender, IndexOf((T)sender));
+            OnCollectionChanged(args);
+        }
+        #endregion
+
+        #region AddRange
+        public void AddRange(IEnumerable<T> collection)
+        {
+            if (collection == null) throw new ArgumentNullException("collection");
+
+            foreach (var i in collection) Items.Add(i);
+            OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
+        }
+        #endregion
+
+        #region RemmoveRange
+        public void RemoveRange(IEnumerable<T> collection)
+        {
+            if (collection == null) throw new ArgumentNullException("collection");
+
+            foreach (var i in collection) Items.Remove(i);
+            OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgRow 
+    public class dgRow : cmBaseINPC
+    {
+        private int _alternationindex;
+        public int AlternationIndex
+        {
+            get { return _alternationindex; }
+            set { _alternationindex = value; RaisePropertyChanged("AlternationIndex"); }
+        }
+
+        private bool _islocked;
+        public bool IsLocked
+        {
+            get { return _islocked; }
+            set { _islocked = value; RaisePropertyChanged("IsLocked"); }
+        }
+        private bool _validate;
+        public bool Validate
+        {
+            get { return _validate; }
+            set { _validate = value; RaisePropertyChanged("Validate"); }
+        }
+        public virtual string UniqueID
+        {
+            get { return ""; }
+        }
+    }
+    #endregion
+
+    #region dgRowCrud
+    public class dgRowCrud : dgRow
+    {
+        private int _entityid;
+        private string _upduser;
+        private DateTime _upddate;
+        public int EntityID
+        {
+            get { return _entityid; }
+            set { _entityid = value; RaisePropertyChanged("EntityID"); }
+        }
+        public string UpdUser
+        {
+            get { return _upduser; }
+            set { _upduser = value; RaisePropertyChanged("UpdUser"); }
+        }
+        public DateTime UpdDate
+        {
+            get { return _upddate; }
+            set { _upddate = value; RaisePropertyChanged("UpdDate"); }
+        }
+    }
+    #endregion
+
+    #region dgDocDetail
+    public class dgDocDetail : dgRow
+    {
+        public int DocID { get; set; }
+
+        private int _item;
+        public int Item
+        {
+            get { return _item; }
+            set { _item = value; RaisePropertyChanged("Item"); }
+        }
+    }
+    #endregion
+
+    #region enDocs
+    public class enDocs
+    {
+        public int DocID { get; set; }
+        public string DocLet { get; set; }
+        public string Doc { get; set; }
+        public int DocPto { get; set; }
+        public int DocNum { get; set; }
+        public DateTime DocDate { get; set; }
+        public string StdID { get; set; }
+        public string Detour { get; set; }
+        public string Complaint { get; set; }
+        public string Ticket { get; set; }
+    }
+    #endregion
+
+    #region enKeyBinding
+    public class enKeyBinding: Edl256.cmBaseINPC
+    {
+        private string _keygesture;
+        private string _writetext;
+
+        public string KeyGesture
+        {
+            get { return _keygesture; }
+            set { _keygesture = value; RaisePropertyChanged("KeyGesture"); }
+        }
+        public string WriteText
+        {
+            get { return _writetext; }
+            set { _writetext = value; RaisePropertyChanged("WriteText"); }
+        }
+    }
+    #endregion
+}

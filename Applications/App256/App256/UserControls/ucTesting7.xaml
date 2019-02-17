@@ -1,0 +1,31 @@
+﻿<ui:bcChildWindow  x:Class="App256.ucTesting7"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+            xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
+             xmlns:local="clr-namespace:App256"          
+xmlns:dg="http://schemas.microsoft.com/wpf/2008/toolkit"                   
+             mc:Ignorable="d" Width="650" Height="500">
+    <Grid>
+        <Button Grid.Row="0" Margin="10,10,10,10" Height="20" Width="60" Click="Button_Click"/>
+
+        <dg:DataGrid  Name="myDataGrid" AutoGenerateColumns="False" ItemsSource="{Binding PersonList}" CanUserAddRows="True">
+
+            <dg:DataGrid.Resources>
+                <Style TargetType="{x:Type dg:DataGridCell}">
+                    <Setter Property="TextBlock.ToolTip" Value="{Binding Error}" />
+                </Style>
+
+            </dg:DataGrid.Resources>
+            <dg:DataGrid.Columns>
+                <dg:DataGridTextColumn Header="FirstName" Binding="{Binding Path=FirstName, ValidatesOnDataErrors=True}" Width="*" />
+                <dg:DataGridTextColumn Header="LastName" Binding="{Binding Path=LastName, ValidatesOnDataErrors=True}" Width="*" />
+                <dg:DataGridCheckBoxColumn Header="Job Flag" Binding="{Binding Path=HasJob, ValidatesOnDataErrors=True}" Width="*" />
+                <dg:DataGridTextColumn Header="Job's Name" Binding="{Binding Path=JobName, ValidatesOnDataErrors=True}" Width="*" />
+            </dg:DataGrid.Columns>
+
+        </dg:DataGrid>
+    </Grid>
+</ui:bcChildWindow>

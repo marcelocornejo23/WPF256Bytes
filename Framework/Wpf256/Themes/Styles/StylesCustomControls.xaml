@@ -1,0 +1,79 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblCheckBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblComboMul.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblDatePicker.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblSpinner.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblMaskTextBox.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBlock.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
+
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Generic/StylesDROalf.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Generic/StylesDROlog.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Generic/StylesDROpro.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Generic/StylesDROsnt.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Generic/StylesDROsto.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Generic/StylesERPacc.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Generic/StylesERPent.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Generic/StylesERPfin.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Generic/StylesERPgen.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Generic/StylesERPpur.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Generic/StylesERPsal.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Generic/StylesWPFdbo.xaml"/>
+
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Specialized/StylesMenuIcon.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Specialized/StylesPassword.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Specialized/StylesSlider.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Specialized/StylesToolBar.xaml"/>
+        <ResourceDictionary Source="/Wpf256;component/CustomControls/Specialized/TaskDialog/StylesTaskDialog.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style x:Key="LblBaseStyle" TargetType="{x:Type Label}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Margin" Value="0,0,5,0"/>
+        <Setter Property="Width" Value="95"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="VerticalContentAlignment" Value="Top"/>
+        <Setter Property="HorizontalContentAlignment" Value="Right"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="FontStyle" Value="Italic"/>
+    </Style>
+    <Style x:Key="errorStyle" TargetType="TextBlock">
+        <Setter Property="FontStyle" Value="Italic" />
+        <Setter Property="Foreground" Value="Red" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Margin" Value="0,1" />
+    </Style>
+
+    <Style x:Key="TxtBaseStyle" TargetType="{x:Type TextBox}"
+        BasedOn="{StaticResource TextBoxBaseStyle}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="TextAlignment" Value="Left"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="FontStyle" Value="Normal"/>
+    </Style>
+
+    <Style x:Key="CboBaseStyle" TargetType="{x:Type ComboBox}"
+        BasedOn="{StaticResource ComboBoxBaseStyle}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="FontStyle" Value="Normal"/>
+    </Style>    
+    
+</ResourceDictionary>
+
