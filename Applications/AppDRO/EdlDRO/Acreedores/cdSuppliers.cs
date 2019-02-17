@@ -1,0 +1,204 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace EdlDRO
+{
+    #region cdSupplier
+    public class cdSupplier : EdlERP.cmSupplier
+    {
+        private int _atypeid;
+        private string _gln;
+        private bool? _glnactive;
+        private bool? _invprod;
+        private int _invtypeid;
+        private string _notedoc;
+        private int _panelgroupid;
+        public int ATypeID
+        {
+            get { return _atypeid; }
+            set { _atypeid = value; RaisePropertyChanged("AtypeID"); }
+        }
+        public string Gln
+        {
+            get { return _gln; }
+            set { _gln = value; RaisePropertyChanged("Gln"); }
+        }
+        public bool? GlnActive
+        {
+            get { return _glnactive; }
+            set { _glnactive = value; RaisePropertyChanged("GlnActive"); }
+        }
+        public bool? InvProd
+        {
+            get { return _invprod; }
+            set { _invprod = value; RaisePropertyChanged("InvProd"); }
+        }
+        public int InvTypeID
+        {
+            get { return _invtypeid; }
+            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
+        }
+        public string NoteDoc
+        {
+            get { return _notedoc; }
+            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
+        }
+        public int PanelGroupID
+        {
+            get { return _panelgroupid; }
+            set { _panelgroupid = value; RaisePropertyChanged("PanelGroupID"); }
+        }
+    }
+    #endregion
+
+    #region cmCrudSupplier
+    public class cmCrudSupplier : cdSupplier
+    {
+        public Edl256.FullObservableCollection<EdlERP.dgFacTypeSupp> FacTypes = new Edl256.FullObservableCollection<EdlERP.dgFacTypeSupp>();
+        public Edl256.FullObservableCollection<EdlERP.dgAdmDocSupp> AdmDocs = new Edl256.FullObservableCollection<EdlERP.dgAdmDocSupp>();
+        public Edl256.FullObservableCollection<EdlERP.dgTaxes> Taxes = new Edl256.FullObservableCollection<EdlERP.dgTaxes>();
+        public Edl256.FullObservableCollection<EdlERP.dgRetencionesIBSupp> RetencionesIB = new Edl256.FullObservableCollection<EdlERP.dgRetencionesIBSupp>();
+        public Edl256.FullObservableCollection<EdlDRO.dgLogAgentSupp> LogAgents = new Edl256.FullObservableCollection<EdlDRO.dgLogAgentSupp>();
+        public Edl256.FullObservableCollection<EdlDRO.dgLaboratoriesSupp> Laboratories = new Edl256.FullObservableCollection<EdlDRO.dgLaboratoriesSupp>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (FacTypes != null) FacTypes.Clear();
+            if (AdmDocs != null) AdmDocs.Clear();
+            if (RetencionesIB != null) RetencionesIB.Clear();
+            if (Taxes != null) Taxes.Clear();
+            if (LogAgents != null) LogAgents.Clear();
+            if (Laboratories != null) Laboratories.Clear();
+        }
+        #endregion
+
+        #region RemoveInvalidItems
+        public override void RemoveInvalidItems()
+        {
+            List<Edl256.dgRow> dgRow = new List<Edl256.dgRow>();
+            dgRow.AddRange(FacTypes.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
+            int j = 0;
+            for (int i = 0; i < dgRow.Count; i++)
+            {
+                if (dgRow[i].RowInvalid)
+                {
+                    FacTypes.RemoveAt(j);
+                    j--;
+                }
+                j++;
+            }
+            dgRow.Clear();
+            dgRow.AddRange(AdmDocs.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
+            j = 0;
+            for (int i = 0; i < dgRow.Count; i++)
+            {
+                if (dgRow[i].RowInvalid)
+                {
+                    AdmDocs.RemoveAt(j);
+                    j--;
+                }
+                j++;
+            }
+            dgRow.Clear();
+            dgRow.AddRange(Taxes.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
+            j = 0;
+            for (int i = 0; i < dgRow.Count; i++)
+            {
+                if (dgRow[i].RowInvalid)
+                {
+                    Taxes.RemoveAt(j);
+                    j--;
+                }
+                j++;
+            }
+            dgRow.Clear();
+            dgRow.AddRange(LogAgents.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
+            j = 0;
+            for (int i = 0; i < dgRow.Count; i++)
+            {
+                if (dgRow[i].RowInvalid)
+                {
+                    LogAgents.RemoveAt(j);
+                    j--;
+                }
+                j++;
+            }
+            dgRow.Clear();
+            dgRow.AddRange(Laboratories.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
+            j = 0;
+            for (int i = 0; i < dgRow.Count; i++)
+            {
+                if (dgRow[i].RowInvalid)
+                {
+                    Laboratories.RemoveAt(j);
+                    j--;
+                }
+                j++;
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region rfSupplier
+    public class rfSupplier : Edl256.cmReps
+    {
+        public int InvTypeID { get; set; }
+        public int SuppGroupID { get; set; }
+        public int ATypeID { get; set; }
+        public int SuppTypeID { get; set; }
+        public int PayTypeID { get; set; }
+        public int CityID { get; set; }
+        public string ProvinceID { get; set; }
+        public int IvaID { get; set; }
+        public int IngBTypeID { get; set; }
+        public int GciaTypeID { get; set; }
+    }
+    #endregion
+
+    #region rpSupplier
+    public class rpSupplier : cdSupplier
+    {
+        private string _atypename;
+        private string _ivaname;
+        private string _supptypename;
+        private string _paytypename;
+        private string _ingbtypename;
+        private string _gciatypename;
+        public string ATypeName
+        {
+            get { return _atypename; }
+            set { _atypename = value; RaisePropertyChanged("ATypeName"); }
+        }
+        public string IvaName
+        {
+            get { return _ivaname; }
+            set { _ivaname = value; RaisePropertyChanged("IvaName"); }
+        }
+        public string SuppTypeName
+        {
+            get { return _supptypename; }
+            set { _supptypename = value; RaisePropertyChanged("SuppTypeName"); }
+        }
+        public string PayTypeName
+        {
+            get { return _paytypename; }
+            set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
+        }
+        public string GciaTypeName
+        {
+            get { return _gciatypename; }
+            set { _gciatypename = value; RaisePropertyChanged("GciaTypeName"); }
+        }
+        public string IngBTypeName
+        {
+            get { return _ingbtypename; }
+            set { _ingbtypename = value; RaisePropertyChanged("IngBTypeName"); }
+        }
+    }
+    #endregion
+}
+

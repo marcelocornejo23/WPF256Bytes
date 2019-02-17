@@ -1,0 +1,169 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+
+namespace AppDRO
+{
+    public class ccCboProducts : Wpf256.CustomControls.ccLblComboMul
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlDRO.brProducts oBrl = new BrlDRO.brProducts();
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    if (val.SearchText != null)
+                    {
+                        List<EdlDRO.enProduct> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        foreach (EdlDRO.enProduct oEntity in oEntities.OrderBy(x => x.Name).ThenBy(x => x.Detail))
+                        {
+                            val._oItems.Add(new Edl256.edComboBox()
+                            {
+                                IdInt = oEntity.ProductID,
+                                Name = oEntity.Description.ToString(),
+                                Active = oEntity.Active,
+                                ValStr0 = oEntity.ProductID.ToString(),
+                                ValStr1 = oEntity.Description.ToString(),
+                                ValStr2 = oEntity.LaboratoryName.ToString(),
+                                ValStr3 = oEntity.DrugName.ToString(),
+                            });
+                        }
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+
+    public class dgCboProducts : Wpf256.CustomControls.dgComboMul
+    {
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgCboProducts));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList()
+        {
+            BrlDRO.brProducts oBrl = new BrlDRO.brProducts();
+            try
+            {
+                List<EdlDRO.enProduct> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                foreach (EdlDRO.enProduct oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.ProductID,
+                        IdStr = oEntity.ProductID.ToString(),
+                        Name = oEntity.Name.ToString(),
+                        Active = oEntity.Active,
+                        ValStr0 = oEntity.ProductID.ToString(),
+                        ValStr1 = oEntity.Name.ToString(),
+                        ValStr2 = oEntity.Detail.ToString(),
+                        ValInt3 = oEntity.LaboratoryID,
+                        ValStr3 = oEntity.LaboratoryName.ToString(),
+                        ValInt4 = oEntity.DrugID,
+                        ValStr4 = oEntity.DrugName.ToString(),
+                        ValLog0 = oEntity.SNTInf,
+                        ValLog1 = oEntity.Serialized,
+                        ValLog2 = oEntity.Labelled,
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlDRO.dgProductDetail obj = (EdlDRO.dgProductDetail)dgParent.Items[dgParent.SelectedIndex];
+            obj.ProductName = oEntity.ValStr1;
+            obj.Detail = oEntity.ValStr2;
+            obj.LaboratoryID = oEntity.ValInt3;
+            obj.LaboratoryName = oEntity.ValStr3;
+            obj.DrugID = oEntity.ValInt4;
+            obj.DrugName = oEntity.ValStr4;
+            obj.SNTInf = oEntity.ValLog0;
+            obj.Serialized = oEntity.ValLog1;
+            obj.Labelled = oEntity.ValLog2;
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+    }
+
+    public class ccCboRegProducts : ccCboProducts
+    {
+        #region ValueChanged
+        public override void ValueChanged(object sender, RoutedEventArgs e)
+        {
+            Wpf256.cnRegs ucParent = Wpf256.ControlsHelper.FindParentcnRegs(this);
+            if (ucParent != null)
+            {
+                EdlDRO.cmProduct oEntity = new EdlDRO.cmProduct();
+                BrlDRO.brDocProducts oBrl = new BrlDRO.brDocProducts();
+                try
+                {
+                    Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                    string value = val.SelectedValue == null || val.SelectedIndex == -1 ? "" : val.SelectedValue.ToString();
+                    value = value == "0" || value == "Edl256.edComboBox" ? "" : value.Trim();
+                    if (value != "")
+                        oEntity = (EdlDRO.cmProduct)oBrl.GetData(value, Wpf256.bcApplication._UserLog);
+                    else
+                        oEntity = new EdlDRO.cmProduct();
+                    Wpf256.CustomControls.ccPopupExpander pop = Wpf256.ControlsHelper.FindParentccPopupExpander(this);
+                    if (pop != null)
+                    {
+                        foreach (Wpf256.CustomControls.bcPopupExpander pp in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcPopupExpander>(pop))
+                        {
+                            Edl256.cmRegs obj = (Edl256.cmRegs)ucParent._oEntContext;
+                            obj.Entity = oEntity;
+                            pp._oEntContext = obj.Entity;
+                        }
+                    }
+                    ucParent.GetEntity(oEntity);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                }
+                finally
+                {
+                    oBrl = null;
+                }
+            }
+        }
+        #endregion
+    }
+}

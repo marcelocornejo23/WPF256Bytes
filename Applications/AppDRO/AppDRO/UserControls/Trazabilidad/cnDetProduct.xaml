@@ -1,0 +1,80 @@
+﻿<ui:ucDocDet x:Class="AppDRO.cnDetProduct"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"               
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
+             xmlns:dro="clr-namespace:AppDRO" 
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid Background="{DynamicResource DocEntBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="5px"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="ProductID" 
+            cntTabOrder="1" cntMargin="50,0,0,0"
+            valWidth="45" txtMaxLength="5"
+            txtStringFormatEnabled="#####" txtStringFormatDisabled="00000;;#####"     
+            Style="{DynamicResource wpfIHAutoIncrementalStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
+            Key="Nombre:" cntTabOrder="3" cntMargin="105,0,10,0"
+            cntIsGridQuery="true" txtMaxLength="40"    
+            valWidth="300" txtCharacterCasing="Upper" 
+            cntIsRequired="true"     
+            valBinding="True"      
+            Style="{DynamicResource LbhTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="Detail" 
+            Key="Presentacion:" cntTabOrder="4" 
+            cntIsGridQuery="true" txtMaxLength="50"    
+            valWidth="270" txtCharacterCasing="Upper" 
+            cntIsRequired="true"     
+            valBinding="True" 
+            valQueryWidth="150"     
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <dro:ccCboProdSaleTypes Grid.Row="4" x:Name="HTypeID" 
+            Key="Comercializacion:" cntTabOrder="6"
+            valBinding="true" valWidth="220"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboLaboratories Grid.Row="5" x:Name="LaboratoryID" 
+            Key="Laboratorio:" cntTabOrder="5" 
+            valBinding="true" valWidth="220"
+            cntIsRequired="true" 
+            cntIsGridQuery="true" valQueryWidth="100"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboDrugs Grid.Row="6" x:Name="DrugID" 
+            Key="Droga:" cntTabOrder="6"
+            valBinding="true" valWidth="220"
+            cntIsRequired="true"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboProductTypes Grid.Row="7" x:Name="PTypeID" 
+            Key="Tipo de Producto:" cntTabOrder="6"
+            valBinding="true" valWidth="220"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="8" x:Name="BarCode" 
+            cntTabOrder="6"
+            valBinding="true"
+            Style="{DynamicResource proBarCodeStyle}"/>
+        <cc:ccLblTextBox Grid.Row="8" x:Name="Troquel" 
+            cntTabOrder="7"
+            valBinding="true" 
+            cntMargin="205,0,10,0"                            
+            Style="{DynamicResource proTroquelStyle}"/>
+        <cc:ccLblTextBox Grid.Row="9" x:Name="Gtin" 
+            cntTabOrder="8"
+            valBinding="true" 
+            Style="{DynamicResource proGtinStyle}"/>
+    </Grid>
+</ui:ucDocDet>

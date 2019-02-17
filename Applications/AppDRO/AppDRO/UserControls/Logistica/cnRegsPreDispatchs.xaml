@@ -1,0 +1,246 @@
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsPreDispatchs"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:wpf="clr-namespace:AppWPF;assembly=AppWPF"           
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"           
+             xmlns:dro="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="1px"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0" HorizontalAlignment="Left">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>                
+            </Grid.RowDefinitions>
+            <dro:ccCboPreDispatchCarriers Grid.Row="0" x:Name="CarrierID" 
+                Key="Comisionista:" cntTabOrder="1"
+                valBinding="true" cntIsRequired="true"
+                valWidth="200" cntMargin="-25,0,0,0"
+                RaiseValueChanged="CarrierID_RaiseValueChanged"
+                Style="{DynamicResource RbvComboBoxStyle}"/>
+            <dro:ccCboCarrierZones Grid.Row="0" x:Name="CarrierZoneID" 
+                Key="Zona de Reparto:" cntTabOrder="1"
+                valBinding="true" cntIsRequired="true" 
+                valWidth="200" cntMargin="285,0,0,0" 
+                Style="{DynamicResource RbvComboBoxStyle}"/>
+            <cc:ccLblDatePicker Grid.Row="0" x:Name="CreDate" 
+                cntIsEnabled="False" valBinding="True"
+                cntMargin="600,0,0,0"           
+                Style="{DynamicResource wpfDateStyle}"/>
+            <cc:ccButton Grid.Row="0" x:Name="btnSearch" 
+                Content="BUSCAR" ToolTip="Buscar"  
+                Click="btnSearch_Click"
+                Width="70" Margin="730,0,0,0"
+                Style="{DynamicResource ButtonStyle}"/>
+            <Grid Grid.Row="1" Margin="10,5,10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>                    
+                </Grid.RowDefinitions>
+                <cc:ccDataGrid x:Name="dtgPackagesDetail" Grid.Row="0" 
+                    Width="800" Height="600"  IsReadOnly="True"
+                    Style="{DynamicResource DataGridStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="TEMP" Width="30"
+                        Binding="{Binding ColdTypeName}"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        <cc:dgTemplateColumn Header="RING" Width="30">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding ReEntry, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Header="ENTIDAD" Width="170"
+                        Binding="{Binding EntityName}"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Header="DESTINO" Width="182"
+                        Binding="{Binding LogAgentName}"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Header="PCIA" Width="25"
+                        Binding="{Binding ProvinceID}"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        <DataGridTextColumn Header="LOCALIDAD" Width="130"
+                        Binding="{Binding CityName}"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Header="NRO DE GUIA" Width="80"
+                        Binding="{Binding PackCode}"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        <cc:dgTemplateColumn Header="CAJ" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Boxes, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="DES" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding BoxDes, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="FAL" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding BoxFal, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Header="E" Width="10"
+                        Binding="{Binding Flag}"
+                        CellStyle="{DynamicResource DataGridFlagStyle}"/>
+                    </DataGrid.Columns>
+                </cc:ccDataGrid>
+                <cc:ccLblTextBlock Grid.Row="1" 
+                    Key="Envios:" lblWidth="35" 
+                    valWidth="0" cntMargin="21,0,0,0"           
+                    Style="{DynamicResource LbvTextBlockStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SumPacks" 
+                    valWidth="40" cntMargin="61,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SumPacDes" 
+                    valWidth="40" cntMargin="101,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SumPacFal" 
+                    valWidth="40" cntMargin="141,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="1" 
+                    Key="Bultos:" lblWidth="40" 
+                    valWidth="0" cntMargin="603,0,0,0"           
+                    Style="{DynamicResource LbvTextBlockStyle}"/>                
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SumBoxes" 
+                    valWidth="40" cntMargin="648,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SumBoxDes" 
+                    valWidth="40" cntMargin="688,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SumBoxFal" 
+                    valWidth="40" cntMargin="728,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+            </Grid>
+        </Grid>
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>                
+            </Grid.RowDefinitions>
+            <cc:ccLblTextBox Grid.Row="0" x:Name="DCarrierName" 
+                Key="Transporte:" cntIsEnabled="False"
+                valWidth="270" valBinding="True"
+                cntMargin="-35,0,0,0" cntIsRequired="True"    
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+            <cc:ccLblTextBox Grid.Row="1" x:Name="DCarrierZone" 
+                Key="Zona:" cntIsEnabled="False"
+                valWidth="270" valBinding="True"
+                cntMargin="-35,0,0,0" cntIsRequired="True"    
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+            <cc:ccLblTextBox Grid.Row="2" x:Name="Address" 
+                Key="Direccion:" cntIsEnabled="False"
+                valWidth="270" valBinding="True"
+                cntMargin="-35,0,0,0" cntIsRequired="True"              
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+            <cc:ccLblTextBox Grid.Row="3" x:Name="CityName" 
+                Key="Localidad:" cntIsEnabled="False"
+                valWidth="210" valBinding="True"
+                cntMargin="-35,0,0,0" cntIsRequired="True"              
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+            <cc:ccLblTextBox Grid.Row="3" x:Name="ProvinceID" 
+                Key="Pcia:" cntIsEnabled="False"
+                txtTextAlignment="Center" cntIsRequired="True"    
+                valWidth="25" valBinding="True"
+                lblWidth="35"  cntMargin="275,0,0,0"           
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+            <Grid Grid.Row="4" Margin="10,5,10,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>                    
+                </Grid.RowDefinitions>
+                <cc:ccBtnPanelGrid Grid.Row="0" x:Name="btnPanel"
+                    cntLblTitle1="D E S P A C H O S"
+                    cntLblTitle2="R E I N G R E S O S"
+                    BtnClick="btnPanel_Click" cntWidth="300"
+                    Style="{DynamicResource BtnPanelGridStyle}"/>
+                <Grid Grid.Row="1">
+                    <ui:ucPanelFly x:Name="ucPanel" Panel.ZIndex="2"
+                        panUserControl="AppDRO.ucPanelReEntry,AppDRO" 
+                        panType="T" panHeight="480" panWidth="330" 
+                        panBorderBrush="Transparent" panHeightAdjust="0"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                    <cc:ceDataGrid x:Name="dtgPackagesBoxCod" 
+                        Width="330" Height="480" CanUserDeleteRows="False" 
+                        UniqueErrorMsg="ESTA ETIQUETA YA HA SIDO LEIDA"  
+                        DataGridCellValue="dtgPackagesBoxCod_DataGridCellValue"
+                        cntIsRequired="true" 
+                        cntMsgRequired="NO SE HA INGRESADO NINGUN ENVIO PARA DESPACHAR"
+                        Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="CODIGO DE BARRAS" Width="100" 
+                            Binding="{Binding PackCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}">
+                                <DataGridTextColumn.EditingElementStyle>
+                                    <Style TargetType="TextBox" 
+                                    BasedOn="{StaticResource DataGridTextBoxErrorStyle}">
+                                        <Setter Property="MaxLength" Value="13" />
+                                    </Style>
+                                </DataGridTextColumn.EditingElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="DESTINO" Width="200" 
+                            Binding="{Binding LogAgentName}" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        </DataGrid.Columns>
+                    </cc:ceDataGrid>                    
+                </Grid>                
+            </Grid>
+            <cc:ccCboPrinterTrays Grid.Row="5" x:Name="PrintDoc" 
+                Key="Planilla:" cboParameter="GENERAL"
+                cntIsRequired="true" 
+                valWidth="230" cntMargin="-20,0,0,0"
+                Style="{DynamicResource wpfPrinterTrayStyle}"/>
+            <cc:ccLblTextBlock Grid.Row="5" 
+                Key="Bultos:" lblWidth="40"
+                txtTextAlignment="Center"
+                valWidth="0" lblForeground="Red"
+                cntMargin="290,0,0,0"           
+                Style="{DynamicResource LbvTextBlockStyle}"/>            
+            <cc:ccCboPrinterTrays Grid.Row="6" x:Name="PrintLabel" 
+                Key="Etiquetas:" cboParameter="ETIQDESP"
+                cntIsRequired="true" 
+                valWidth="230" cntMargin="-20,0,0,0"
+                Style="{DynamicResource wpfPrinterTrayStyle}"/>
+            <cc:ccLblSpinner Grid.Row="6" x:Name="Boxes" 
+                Key="Cantidad de Bultos:" cntTabOrder="5" cntMargin="290,0,0,0"
+                valBinding="true" lblWidth="0" 
+                valWidth="25" txtMaxLength="2"
+                txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
+                cntIsRequired="true"                         
+                Style="{DynamicResource LbvSpinnerStyle}"/>
+        </Grid>        
+    </Grid>
+</ui:cnRegs>

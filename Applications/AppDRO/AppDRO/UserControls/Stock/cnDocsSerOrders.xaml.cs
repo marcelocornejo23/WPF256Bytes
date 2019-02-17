@@ -1,0 +1,56 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using Wpf256;
+
+namespace AppDRO
+{
+    public partial class cnDocsSerOrders : Wpf256.cnDocs
+    {
+        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
+        public cnDocsSerOrders()
+        {
+            _IsCnDocs = true;
+            EdlDRO.cmDocSerOrders def = new EdlDRO.cmDocSerOrders();
+            Wpf256.InpcHelper.ResetProperties(def);
+
+            _oDefContext = def;
+            _oEntContext = new EdlDRO.cmDocSerOrders();
+            _oBrl = new BrlDRO.brDocsSerOrders();
+            InitializeComponent();
+            EdlDRO.cmDocSerOrders obj = (EdlDRO.cmDocSerOrders)_oEntContext;
+            dtgDViewS.ItemsSource = obj.Series;
+        }
+
+        #region ItemDetail
+        public override void ItemDetailShow()
+        {
+            EdlDRO.cmDocSerOrders obj = (EdlDRO.cmDocSerOrders)_oEntContext;
+            if (obj.DocID != 0)
+            {
+                BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
+                try
+                {
+                    sBrl.GetSeries(obj.Series, obj.Doc, obj.DocID, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
+        }
+        #endregion
+    }
+}
+

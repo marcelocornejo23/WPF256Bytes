@@ -1,0 +1,167 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EdlDRO.Trazabilidad
+{
+    #region erTransmission
+    public class erTransmission : Edl256.cmRegs
+    {
+        private int _filttype;
+        private string _findtype;
+        private string _proctype;
+        private string _doc;
+        private int _docpto;
+        private int _docnum;
+        private long _transnum;
+        private int _slogagentid;
+        private int _plogagentid;
+        private string _cuit;
+        private string _gln;
+        private int _atypeid;
+        private int _productid;
+        private string _gtin;
+        private int _serialid;
+        private string _note;
+        private int _errorid;
+
+        #region Properties
+        public int FiltType
+        {
+            get { return _filttype; }
+            set { _filttype = value; RaisePropertyChanged("FiltType"); }
+        }
+        public string FindType
+        {
+            get { return _findtype; }
+            set { _findtype = value; RaisePropertyChanged("FindType"); }
+        }
+        public string ProcType
+        {
+            get { return _proctype; }
+            set { _proctype = value; RaisePropertyChanged("ProcType"); }
+        }
+        public string Doc
+        {
+            get { return _doc; }
+            set { _doc = value; RaisePropertyChanged("Doc"); }
+        }
+        public int DocPto
+        {
+            get { return _docpto; }
+            set { _docpto = value; RaisePropertyChanged("DocPto"); }
+        }
+        public int DocNum
+        {
+            get { return _docnum; }
+            set { _docnum = value; RaisePropertyChanged("DocNum"); }
+        }
+        public long TransNum
+        {
+            get { return _transnum; }
+            set { _transnum = value; RaisePropertyChanged("TransNum"); }
+        }
+        public int SLogAgentID
+        {
+            get { return _slogagentid; }
+            set { _slogagentid = value; RaisePropertyChanged("SLogAgentID"); }
+        }
+        public int PLogAgentID
+        {
+            get { return _plogagentid; }
+            set { _plogagentid = value; RaisePropertyChanged("PLogAgentID"); }
+        }
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        public string Gln
+        {
+            get { return _gln; }
+            set { _gln = value; RaisePropertyChanged("Gln"); }
+        }
+        public int ATypeID
+        {
+            get { return _atypeid; }
+            set { _atypeid = value; RaisePropertyChanged("ATypeID"); }
+        }
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public string Gtin
+        {
+            get { return _gtin; }
+            set { _gtin = value; RaisePropertyChanged("Gtin"); }
+        }
+        public int SerialID
+        {
+            get { return _serialid; }
+            set { _serialid = value; RaisePropertyChanged("SerialID"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
+        public int ErrorID
+        {
+            get { return _errorid; }
+            set { _errorid = value; RaisePropertyChanged("ErrorID"); }
+        }
+        #endregion
+    }
+    #endregion
+    public class rgTransacErr : erTransmission
+    {
+        #region Detail
+        public Edl256.FullObservableCollection<SntDRO.dgTransmission> Detail = new Edl256.FullObservableCollection<SntDRO.dgTransmission>();
+        public rgTransacErr()
+        {
+            Detail.CollectionChanged += Detail_CollectionChanged;
+        }
+        private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQtyReg");
+            RaisePropertyChanged("SumQtyPro");
+            RaisePropertyChanged("SumQtyErr");
+            RaisePropertyChanged("SumQtyEok");
+            RaisePropertyChanged("SumQtyFal");
+        }
+        #endregion
+
+        #region SubTotales
+        public int SumQtyReg
+        {
+            get { return Detail.Count(); }
+        }
+        public int SumQtyPro
+        {
+            get { return Detail.Where(x => x.InfTransNum != 0).Count(); }
+        }
+        public int SumQtyErr
+        {
+            get { return Detail.Where(x => !String.IsNullOrWhiteSpace(x.InfErrMsg)).Count(); }
+        }
+        public int SumQtyEok
+        {
+            get { return Detail.Where(x => String.IsNullOrWhiteSpace(x.InfErrMsg)).Count(); }
+        }
+        public int SumQtyFal
+        {
+            get { return Detail.Where(x => x.InfTransNum == 0).Count(); }
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Detail != null) Detail.Clear();
+        }
+        #endregion
+    }
+}

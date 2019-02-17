@@ -1,0 +1,456 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspGetDocsPricesListProducts]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetDocsPricesListProducts]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspUpdDocsPricesListProducts]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspUpdDocsPricesListProducts]
+GO	
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspGetPricesList]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetPricesList]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspAddDocsPricesList]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspAddDocsPricesList]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspUpdDocsPricesList]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspUpdDocsPricesList]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspDelDocsPricesList]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspDelDocsPricesList]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspActDocsPricesList]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspActDocsPricesList]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspGetDocsPricesList]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetDocsPricesList]
+GO
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspGetDocsPricesListProds]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetDocsPricesListProds]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspGetDocsPricesListPFile]') AND type in (N'P', N'PC'))
+    DROP PROCEDURE [pur].[uspGetDocsPricesListPFile]
+GO
+
+Create Procedure [pur].[uspGetDocsPricesListProducts]
+	(
+		@DocID int,@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocID,a.Item,a.ProductID,
+			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
+			a.LabProdID,a.AlfaBetaID,a.LabCode,a.DisCode,a.BarCode,
+			a.Troquel,a.Gtin,a.Certificate,a.LabProduct,a.LabDetail,
+			a.PriceDroSI,a.PriceDroCI,a.PricePubSI,a.PricePubCI,
+			a.PricePurSI,a.PricePurCI,a.PriceUniSI,a.PriceUniCI,
+			a.PriceUnlSI,a.PriceUnlCI,a.UnitPack,
+			a.Iva,a.ImpInt,a.Note,a.DatAdic,a.DatVar1,a.DatVar2,
+			a.Discontinued,a.TempLack,a.IvaExento,
+			a.PPriceLis,a.PDisc1,a.PDisc2,a.PDisc3,a.PDisc4,
+			a.PQtyIng,a.PQtyPay,a.PPriceFix,
+			a.LPriceLis,a.LDisc1,a.LDisc2,a.LDisc3,a.LDisc4,
+			a.LQtyIng,a.LQtyPay,a.LPriceFix,a.UpdPrice
+			From [pur].[PricesListProducts] a
+			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+			Where a.DocID=@DocID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [pur].[uspUpdDocsPricesListProducts]
+(
+	@XmlPath varchar(100),@XmlCollection nvarchar(max),
+	@DocID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete From [pur].[PricesListProducts]
+				Where DocID=@DocID
+			Insert Into [pur].[PricesListProducts]
+				(DocID,Item,ProductID,LabProdID,AlfaBetaID,LabCode,DisCode,
+					BarCode,Troquel,Gtin,Certificate,LabProduct,
+					LabDetail,UnitPack,Iva,ImpInt,
+					PriceDroSI,PriceDroCI,PricePubSI,PricePubCI,
+					PricePurSI,PricePurCI,PriceUniSI,PriceUniCI,
+					PriceUnlSI,PriceUnlCI,
+					Note,DatAdic,DatVar1,DatVar2,
+					Discontinued,TempLack,IvaExento,
+					PPriceLis,PDisc1,PDisc2,PDisc3,PDisc4,
+					PQtyIng,PQtyPay,PPriceFix,
+					LPriceLis,LDisc1,LDisc2,LDisc3,LDisc4,
+					LQtyIng,LQtyPay,LPriceFix,UpdPrice)
+				Select @DocID,x.Item,x.ProductID,x.LabProdID,x.AlfaBetaID,
+					isnull(x.LabCode,''),isnull(x.DisCode,''),
+					isnull(x.BarCode,''),isnull(x.Troquel,''),
+					isnull(x.Gtin,''),isnull(x.Certificate,''),
+					isnull(x.LabProduct,''),isnull(x.LabDetail,''),x.UnitPack,
+					x.Iva,x.ImpInt,
+					x.PriceDroSI,x.PriceDroCI,x.PricePubSI,x.PricePubCI,
+					x.PricePurSI,x.PricePurCI,x.PriceUniSI,x.PriceUniCI,
+					x.PriceUnlSI,x.PriceUnlCI,
+					isnull(x.Note,''),isnull(x.DatAdic,''),
+					isnull(x.DatVar1,''),isnull(x.DatVar2,''),
+					x.Discontinued,x.TempLack,x.IvaExento,
+					x.PPriceLis,x.PDisc1,x.PDisc2,x.PDisc3,x.PDisc4,
+					x.PQtyIng,x.PQtyPay,x.PPriceFix,
+					x.LPriceLis,x.LDisc1,x.LDisc2,x.LDisc3,x.LDisc4,
+					x.LQtyIng,x.LQtyPay,x.LPriceFix,x.UpdPrice
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (Item int,ProductID int,LabProdID int,AlfaBetaID int,
+						LabCode varchar(20),DisCode varchar(20),
+						BarCode varchar(13),Troquel varchar(8),
+						Gtin varchar(14),Certificate varchar(8),
+						LabProduct varchar(100),LabDetail varchar(100),
+						PriceDroSI money,PriceDroCI money,
+						PricePubSI money,PricePubCI money,
+						PricePurSI money,PricePurCI money,
+						PriceUniSI money,PriceUniCI money,
+						PriceUnlSI money,PriceUnlCI money,
+						UnitPack int,Iva Money,ImpInt money,
+						Note varchar(250),DatAdic varchar(100),
+						DatVar1 varchar(100),DatVar2 varchar(100),
+						Discontinued bit,TempLack bit,IvaExento bit,
+						PPriceLis money,PDisc1 decimal(10,7),
+						PDisc2 decimal(10,7),PDisc3 decimal(10,7),
+						PDisc4 decimal(10,7),PQtyIng int,PQtyPay int,
+						PPriceFix money,
+						LPriceLis money,LDisc1 decimal(10,7),
+						LDisc2 decimal(10,7),LDisc3 decimal(10,7),
+						LDisc4 decimal(10,7),LQtyIng int,LQtyPay int,
+						LPriceFix money,UpdPrice bit) x
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+Create Procedure [pur].[uspGetDocsPricesListProds]
+(
+	@LaboratoryID int,@CostID int
+)
+As
+Select a.ProductID,ProductName=a.Name,a.Detail,a.AlfaBetaID,a.Troquel,
+	a.BarCode,a.Gtin,a.Certificate,a.Units,
+	LabProduct=a.Name,LabDetail=a.Detail,
+	UnitPack=0,ImpInt=0,Iva=0,
+	PricePubCI=0,PricePubSI=0,PriceDroCI=0,PriceDroSI=0,
+	PricePurCI=0,PricePurSI=0,PriceUniSI=0,PriceUniCI=0,
+	PriceUnlSI=0,PriceUnlCI=0,
+	LabProdID=a.ProductID,Discontinued=0,TempLack=0,IvaExento=0,
+	PPriceLis=isnull(b.PriceLis,0),
+	PDisc1=isnull(b.Disc1,0),PDisc2=isnull(b.Disc2,0),
+	PDisc3=isnull(b.Disc3,0),PDisc4=isnull(b.Disc4,0),
+	PQtyIng=isnull(b.QtyIng,0),PQtyPay=isnull(b.QtyPay,0),
+	PPriceFix=isnull(b.PriceFix,0),
+	LPriceLis=0,LDisc1=0,LDisc2=0,LDisc3=0,LDisc4=0,
+	LQtyIng=0,LQtyPay=0,PPriceFix=0,UpdPrice=0
+	From [pro].[Products] a
+	Left Outer Join [pur].[ProductCost] b On a.ProductID=b.ProductID and b.CostID=@CostID
+	Where a.LaboratoryID=@LaboratoryID 
+		--and a.Active=1
+GO
+
+Create Procedure [pur].[uspGetDocsPricesListPFile]
+(
+	@CostID int,@XmlPath varchar(50),@XmlCollection nvarchar(max)
+)
+As
+Begin
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try	
+		Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Select a.Item,b.ProductID,ProductName=b.Name,b.Detail,b.Troquel,
+			b.AlfaBetaID,b.BarCode,b.Gtin,b.Certificate,b.Active,b.Units,
+			PriceLis=isnull(e.PriceLis,0),PriceFix=isnull(e.PriceFix,0),
+			Disc1=isnull(e.Disc1,0),Disc2=isnull(e.Disc2,0),
+			Disc3=isnull(e.Disc3,0),Disc4=isnull(e.Disc4,0),
+			QtyIng=isnull(e.QtyIng,0),QtyPay=isnull(e.QtyPay,0)
+			From OpenXml (@iDoc,@XmlPath,2) 
+				With (Item int,LaboratoryID int,LabCode varchar(20),DisCode varchar(20),
+					AlfaBetaID int,BarCode varchar(13),Troquel varchar(8),
+					Gtin varchar(14),Certificate varchar(8),
+					LabProduct varchar(100),LabDetail varchar(100)) a
+			Left Outer Join [pro].[Products] b On 		
+				case when a.AlfaBetaID<>0 and a.AlfaBetaID=b.AlfaBetaID then 1 else 0 end=1	Or
+				case when b.BarCode<>'' and isnull(a.BarCode,'')=b.BarCode then 1 else 0 end=1 Or
+				case when b.Gtin<>'' and isnull(a.Gtin,'')=b.Gtin then 1 else 0 end=1
+			Left Outer Join [pur].[vProductCost] e On b.ProductID=e.ProductID and e.CostID=@CostID
+			Where b.ProductID is not null	
+		Union
+		Select a.Item,d.ProductID,ProductName=d.Name,d.Detail,d.Troquel,
+			d.AlfaBetaID,d.BarCode,d.Gtin,d.Certificate,d.Active,d.Units,
+			PriceLis=isnull(e.PriceLis,0),PriceFix=isnull(e.PriceFix,0),
+			Disc1=isnull(e.Disc1,0),Disc2=isnull(e.Disc2,0),
+			Disc3=isnull(e.Disc3,0),Disc4=isnull(e.Disc4,0),
+			QtyIng=isnull(e.QtyIng,0),QtyPay=isnull(e.QtyPay,0)
+			From OpenXml (@iDoc,@XmlPath,2) 
+				With (Item int,LaboratoryID int,LabCode varchar(20),DisCode varchar(20),
+					AlfaBetaID int,BarCode varchar(13),Troquel varchar(8),
+					Gtin varchar(14),Certificate varchar(8),
+					LabProduct varchar(100),LabDetail varchar(100)) a
+			Left Outer Join [pro].[Products] b On 		
+				case when a.AlfaBetaID<>0 and a.AlfaBetaID=b.AlfaBetaID then 1 else 0 end=1	Or
+				case when b.BarCode<>'' and isnull(a.BarCode,'')=b.BarCode then 1 else 0 end=1 Or
+				case when b.Gtin<>'' and isnull(a.Gtin,'')=b.Gtin then 1 else 0 end=1
+			Left Outer Join [pur].[PricesListLabProds] c On c.LaboratoryID=a.LaboratoryID and
+				((case when c.LabCode<>'' and isnull(a.LabCode,'')=c.LabCode then 1 else 0 end=1 Or
+					case when c.DisCode<>'' and isnull(a.DisCode,'')=c.DisCode then 1 else 0 end=1 Or
+					case when c.BarCode<>'' and isnull(a.BarCode,'')=c.BarCode then 1 else 0 end=1 Or
+					case when c.Gtin<>'' and isnull(a.Gtin,'')=c.Gtin then 1 else 0 end=1) OR
+				(a.AlfaBetaID=c.AlfaBetaID 
+					and isnull(a.LabCode,'')=c.LabCode 
+					and isnull(a.DisCode,'')=c.DisCode 
+					and isnull(a.BarCode,'')=c.BarCode 
+					and isnull(a.Troquel,'')=c.Troquel 
+					and isnull(a.Gtin,'')=c.Gtin 
+					and ISNULL(a.LabProduct,'')=c.LabProduct 
+					and isnull(a.LabDetail,'')=c.LabDetail))
+			Left Outer Join [pro].[Products] d On c.ProductID=d.ProductID
+			Left Outer Join [pur].[vProductCost] e On d.ProductID=e.ProductID and e.CostID=@CostID
+			Where b.ProductID is null and d.ProductID is not null
+		Exec sp_xml_removedocument @iDoc		
+	End Try
+	Begin Catch
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch			
+End
+GO
+
+Create Procedure [pur].[uspGetPricesList]
+As
+Begin
+	Select a.*
+		From [pur].[vPricesList] a
+End	
+GO
+
+Create Procedure [pur].[uspAddDocsPricesList]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathDetail varchar(100),
+		@UserLog varchar(20),@RetVal Varchar(100) output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @DocID int
+			Insert Into [pur].[PricesList]
+				(LaboratoryID,PTypeID,PListID,CostID,DocDate,ListNum,
+					Disc1,Disc2,Disc3,Disc4,Formula,Note,CreUser)
+				Select LaboratoryID,PTypeID,PListID,CostID,DocDate,ListNum,
+					Disc1,Disc2,Disc3,Disc4,Formula,Note,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (LaboratoryID int,PTypeID int,PListID int,
+						CostID int,DocDate date,ListNum varchar(20),
+						Disc1 smallmoney,Disc2 smallmoney,
+						Disc3 smallmoney,Disc4 smallmoney,
+						Formula varchar(250),Note varchar(250))		
+			Set @DocID=(Select Scope_Identity())								
+			Set @RetVal=Convert(char(12),@DocID)
+			Exec sp_xml_removedocument @iDoc
+			Exec [pur].[uspUpdDocsPricesListProducts] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [pur].[uspUpdDocsPricesList]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathDetail varchar(100),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int,@DocID int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int))
+			Update [pur].[PricesList]
+				Set LaboratoryID=x.LaboratoryID,PTypeID=x.PTypeID,
+					PListID=x.PListID,CostID=x.CostID,DocDate=x.DocDate,
+					Disc1=x.Disc1,Disc2=x.Disc2,Disc3=x.Disc3,Disc4=x.Disc4,
+					Formula=x.Formula,Note=x.Note,
+					StdID=x.StdID,UpdUser=@UserLog,UpdDate=GETDATE()
+				From [pur].[PricesList] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,LaboratoryID int,PTypeID int,PListID int,
+						CostID int,DocDate date,ListNum varchar(20),
+						Disc1 smallmoney,Disc2 smallmoney,
+						Disc3 smallmoney,Disc4 smallmoney,
+						StdID char(1),Formula varchar(250),Note varchar(250))  x
+				Where a.DocID=x.DocID	
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+			Exec [pur].[uspUpdDocsPricesListProducts] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [pur].[uspDelDocsPricesList] 
+	(
+		@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Delete From [pur].[PricesList]
+			Where DocID In (Select DocID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [pur].[uspGetDocsPricesList] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Sql varchar(1000)
+		Set @Source='[pur].[vPricesList]'
+		Set @Sql='Select * From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [pur].[uspActDocsPricesList] 
+	(
+		@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@Active bit,@Enabled bit,@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Update [pur].[PricesList] 
+			Set StdID=case when @Active=0 then 'A' else ' ' end,
+				UpdUser=@UserLog,UpdDate=getdate() 
+			From [pur].[PricesList]
+			Where DocID In (Select DocID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+

@@ -1,0 +1,96 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+
+namespace AppDRO
+{
+    public class ccCboLaboratories : Wpf256.CustomControls.ccLblComboBox
+    {
+
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccCboLaboratories));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+
+        #region ValueChanged
+        public override void ValueChanged(object sender, RoutedEventArgs e)
+        {
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlDRO.AlfaBeta.brLaboratories oBrl = new BrlDRO.AlfaBeta.brLaboratories();
+            try
+            {
+                List<EdlDRO.AlfaBeta.enLaboratory> oEntities = oBrl.GetList();
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    foreach (EdlDRO.AlfaBeta.enLaboratory oEntity in oEntities.OrderBy(x => x.Name))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.LaboratoryID,
+                            Name = oEntity.Name.ToString(),
+                            Active = oEntity.Active,
+                        });
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+
+    public class dgCboLaboratories : Wpf256.CustomControls.dgComboBox
+    {
+        #region GetList
+        public override void GetList()
+        {
+            BrlDRO.AlfaBeta.brLaboratories oBrl = new BrlDRO.AlfaBeta.brLaboratories();
+            try
+            {
+                List<EdlDRO.AlfaBeta.enLaboratory> oEntities = oBrl.GetList();
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                foreach (EdlDRO.AlfaBeta.enLaboratory oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.LaboratoryID,
+                        Name = oEntity.Name.ToString(),
+                        Active = oEntity.Active == oEntity.Active,
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+}

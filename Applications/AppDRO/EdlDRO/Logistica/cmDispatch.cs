@@ -1,0 +1,150 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EdlDRO
+{
+    #region cmShipment
+    public class cmShipment : Edl256.cmCRUD
+    {
+        private int _shipid;
+        private int _carrierid;
+        private string _carriername;
+        private int _carrierzoneid;
+        private string _carrierzonename;
+        private int _dpersonid;
+        private string _dpersonname;
+        private bool _owncarrier;
+        private bool _dirdispatch;
+        private int _boxes;
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int ShipID
+        {
+            get { return _shipid; }
+            set { _shipid = value; RaisePropertyChanged("ShipID"); }
+        }
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+        }
+        public string CarrierName
+        {
+            get { return _carriername; }
+            set { _carriername = value; RaisePropertyChanged("CarrierName"); }
+        }
+        public int CarrierZoneID
+        {
+            get { return _carrierzoneid; }
+            set { _carrierzoneid = value; RaisePropertyChanged("CarrierZoneID"); }
+        }
+        public string CarrierZoneName
+        {
+            get { return _carrierzonename; }
+            set { _carrierzonename = value; RaisePropertyChanged("CarrierZoneName"); }
+        }
+        public int DPersonID
+        {
+            get { return _dpersonid; }
+            set { _dpersonid = value; RaisePropertyChanged("DPersonID"); }
+        }
+        public string DPersonName
+        {
+            get { return _dpersonname; }
+            set { _dpersonname = value; RaisePropertyChanged("DPersonName"); }
+        }
+        public bool OwnCarrier
+        {
+            get { return _owncarrier; }
+            set { _owncarrier = value; RaisePropertyChanged("OwnCarrier"); }
+        }
+        public bool DirDispatch
+        {
+            get { return _dirdispatch; }
+            set { _dirdispatch = value; RaisePropertyChanged("DirDispatch"); }
+        }
+        public int Boxes
+        {
+            get { return _boxes; }
+            set { _boxes = value; RaisePropertyChanged("Boxes"); }
+        }
+    }
+    #endregion
+    public class cmDispatch : cmShipment
+    {
+        #region Packages
+        public Edl256.FullObservableCollection<dgPackage> PackagesDetail = new Edl256.FullObservableCollection<dgPackage>();
+        public Edl256.FullObservableCollection<dgPackCod> PackagesBoxCod = new Edl256.FullObservableCollection<dgPackCod>();
+        public Edl256.FullObservableCollection<dgPackRen> PackagesReEnt = new Edl256.FullObservableCollection<dgPackRen>();
+        public cmDispatch()
+        {
+            PackagesDetail.CollectionChanged += PendPackages_CollectionChanged;
+        }
+
+        public void UpdateSum()
+        {
+            RaisePropertyChanged("SumPacDes");
+            RaisePropertyChanged("SumPacFal");
+            RaisePropertyChanged("SumBoxDes");
+            RaisePropertyChanged("SumBoxFal");
+        }
+        private void PendPackages_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumPacks");
+            RaisePropertyChanged("SumPacDes");
+            RaisePropertyChanged("SumPacFal");
+            RaisePropertyChanged("SumBoxes");
+            RaisePropertyChanged("SumBoxDes");
+            RaisePropertyChanged("SumBoxFal");
+        }
+        #endregion
+
+        #region SubTotales
+        public int SumPacks
+        {
+            get { return PackagesDetail.Where(x => x.PackID != 0).Count(); }
+        }
+        public int SumPacDes
+        {
+            get { return PackagesDetail.Where(x => x.PackID != 0 & x.Boxes == x.BoxDes).Count(); }
+        }
+        public int SumPacFal
+        {
+            get { return PackagesDetail.Where(x => x.PackID != 0 & x.Boxes > x.BoxDes).Count(); }
+        }
+        public int SumBoxes
+        {
+            get { return PackagesDetail.Where(x => x.PackID != 0).Select(x => x.Boxes).Sum(); }
+        }
+        public int SumBoxDes
+        {
+            get { return PackagesDetail.Where(x => x.PackID != 0).Select(x => x.BoxDes).Sum(); }
+        }
+        public int SumBoxFal
+        {
+            get { return PackagesDetail.Where(x => x.PackID != 0).Select(x => x.Boxes - x.BoxDes).Sum(); }
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (PackagesDetail != null) PackagesDetail.Clear();
+            if (PackagesBoxCod != null) PackagesBoxCod.Clear();
+            if (PackagesReEnt != null) PackagesReEnt.Clear();
+        }
+        #endregion
+    }
+
+    #region rfDispatch
+    public class rfDispatch : Edl256.cmReps
+    {
+        public int ShipID { get; set; }
+        public int CarrierID { get; set; }
+        public int CarrierZoneID { get; set; }
+    }
+    #endregion
+}

@@ -1,0 +1,34 @@
+﻿Delete From [gen].[VarParams]
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('Clipper','PathData',EncryptByPassPhrase(@ClaveEncriptacion,'C:\BOSCHCLIP\'))
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('Clipper','RunClipper',EncryptByPassPhrase('Xochiyáoyotl, Guerra Florida','NO'))
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('Clipper','DOSFilePath',EncryptByPassPhrase('Xochiyáoyotl, Guerra Florida','Z:\WSRV\Clipper'))
+
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('WsAfip','Testing',EncryptByPassPhrase(@ClaveEncriptacion,'0'))
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('WsAfip','Cuit',EncryptByPassPhrase(@ClaveEncriptacion,'33695415139'))
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('WsAfip','IvaID',EncryptByPassPhrase(@ClaveEncriptacion,'4'))
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('WsAfip','PtoVta',EncryptByPassPhrase(@ClaveEncriptacion,'3'))
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('WsAfip','CertificatePath',EncryptByPassPhrase(@ClaveEncriptacion,'Z:\WSRV\Certificado\DrogBosch.pfx'))
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('WsAfip','CertificatePathTest',EncryptByPassPhrase(@ClaveEncriptacion,'Z:\WSRV\Certificado\DrogBosch.pfx'))
+GO
+
+
+

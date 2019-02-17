@@ -1,0 +1,126 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+
+namespace BrlDRO
+{
+    public class brProductsInf
+    {
+        #region GetList
+        public List<EdlDRO.cmProduct> GetList(string SearchText, bool SearchByID, string UserLog)
+        {
+            List<EdlDRO.cmProduct> oEntities = new List<EdlDRO.cmProduct>();
+            try
+            {
+                DalDRO.daProductsInf oDal = new DalDRO.daProductsInf();
+                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.cmProduct oEntity = new EdlDRO.cmProduct();
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.Power = dr["Power"].ToString().Trim();
+                    oEntity.Gtin = dr["Gtin"].ToString().Trim();
+                    oEntity.BarCode = dr["BarCode"].ToString().Trim();
+                    oEntity.Troquel = dr["Troquel"].ToString().Trim();
+                    oEntity.Certificate = dr["Certificate"].ToString().Trim();
+                    oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oEntity.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);
+                    oEntity.DrugName = dr["DrugName"].ToString().Trim();
+                    oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
+                    oEntity.DosageName = dr["DosageName"].ToString().Trim();
+                    oEntity.DosageUnit = dr["DosageUnit"].ToString().Trim();
+                    oEntity.MUnitID = Bdl256.fnHelper.ConvertToInt32(dr["MUnitID"]);
+                    oEntity.MUnitName = dr["MUnitName"].ToString().Trim();
+                    oEntity.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);
+                    oEntity.CTypeName = dr["CTypeName"].ToString().Trim();
+                    oEntity.STypeID = Bdl256.fnHelper.ConvertToInt32(dr["STypeID"]);
+                    oEntity.STypeName = dr["STypeName"].ToString().Trim();
+                    oEntity.UTypeID = Bdl256.fnHelper.ConvertToInt32(dr["UTypeID"]);
+                    oEntity.UTypeName = dr["UTypeName"].ToString().Trim();
+                    oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
+                    oEntity.CTempName = dr["CTempName"].ToString().Trim();
+                    oEntity.CTempNote = dr["CTempNote"].ToString().Trim();
+                    oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
+                    oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
+                    oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                    oEntity.TempLack = Bdl256.fnHelper.ConvertToBool(dr["TempLack"]);
+                    oEntity.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);
+                    oEntity.PDrugID = Bdl256.fnHelper.ConvertToInt32(dr["PDrugID"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+
+        #region GetProdExpDisp
+        public void GetProdExpDisp(Edl256.FullObservableCollection<EdlDRO.dgProdExpSto> oCollection, 
+            int StockID, int ProductID, string UserLog)
+        {
+            oCollection.Clear();
+            List<EdlDRO.enProdExpSto> oEntities = new List<EdlDRO.enProdExpSto>();
+            try
+            {
+                DalDRO.Stock.daProducts oDal = new DalDRO.Stock.daProducts();
+                DataTable dt = oDal.GetProdExpDisp(StockID, ProductID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enProdExpSto oEntity = new EdlDRO.enProdExpSto();
+                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.ExpDate = dr["ExpDate"].ToString().Trim();
+                    oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDisp"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            var SortedList = oEntities.OrderBy(x => x.ExpDate).ToList();
+            EdlDRO.dgProdExpSto oEntSto = new EdlDRO.dgProdExpSto();
+            for (int i = 0; i < SortedList.Count; i++)
+            {
+                switch(i)
+                {
+                    case 0:
+                        oEntSto.VtoDat0 = SortedList[i].ExpDate;
+                        oEntSto.VtoQty0 = SortedList[i].QtyDisp;
+                        break;
+                    case 1:
+                        oEntSto.VtoDat1 = SortedList[i].ExpDate;
+                        oEntSto.VtoQty1 = SortedList[i].QtyDisp;
+                        break;
+                    case 2:
+                        oEntSto.VtoDat2 = SortedList[i].ExpDate;
+                        oEntSto.VtoQty2 = SortedList[i].QtyDisp;
+                        break;
+                    case 3:
+                        oEntSto.VtoDat3 = SortedList[i].ExpDate;
+                        oEntSto.VtoQty3 = SortedList[i].QtyDisp;
+                        break;
+                    default:
+                        oEntSto.VtoDat4 = i + 1 > 4 ? "VARIOS" : SortedList[i].ExpDate;
+                        oEntSto.VtoQty4 = oEntSto.VtoQty4 + SortedList[i].QtyDisp;
+                        break;
+                }
+            }
+            oCollection.Add(oEntSto);
+        }
+        #endregion
+    }
+}

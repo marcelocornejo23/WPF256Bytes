@@ -1,0 +1,166 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace EdlDRO.AlfaBeta
+{
+    #region enLaboratory
+    public class enLaboratory
+    {
+        public int LaboratoryID { get; set; }
+        public string Name { get; set; }
+        public bool Active { get; set; }
+        public int SuppPayID { get; set; }
+    }
+    #endregion
+
+    #region cmLaboratory
+    public class cmLaboratory : Edl256.cmCRUD
+    {
+        private int _laboratoryid;
+        private string _name;
+        private bool? _active;
+        private bool? _enabled;
+        private int  _supplierid;
+        private int _suppinvid;
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int LaboratoryID
+        {
+            get { return _laboratoryid; }
+            set { _laboratoryid = value; RaisePropertyChanged("LaboratoryID"); }
+        }
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public bool? Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public bool? Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public int SupplierID
+        {
+            get { return _supplierid; }
+            set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
+        }
+        public int SuppInvID
+        {
+            get { return _suppinvid; }
+            set { _suppinvid = value; RaisePropertyChanged("SuppInvID"); }
+        }
+
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (_active != true) retval = "D";
+                return retval;
+            }
+        }
+    }
+    #endregion
+
+    #region cmCrudLaboratory
+    public class cmCrudLaboratory: cmLaboratory
+    {
+        public Edl256.FullObservableCollection<EdlDRO.dgPPriceList> PriceList = new Edl256.FullObservableCollection<EdlDRO.dgPPriceList>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (PriceList != null) PriceList.Clear();
+        }
+        #endregion
+
+        #region RemoveInvalidItems
+        public override void RemoveInvalidItems()
+        {
+            List<Edl256.dgRow> dgRow = new List<Edl256.dgRow>();
+            dgRow.AddRange(PriceList.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
+            int j = 0;
+            for (int i = 0; i < dgRow.Count; i++)
+            {
+                if (dgRow[i].RowInvalid)
+                {
+                    PriceList.RemoveAt(j);
+                    j--;
+                }
+                j++;
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgLaboratory
+    public class dgLaboratory : Edl256.dgRowCrud
+    {
+        private int _laboratoryid;
+        private string _laboratoryname;
+        private bool _include;
+        private bool _exclude;
+
+        #region Properties
+        public string LaboratoryName
+        {
+            get { return _laboratoryname; }
+            set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
+        }
+        public bool Include
+        {
+            get { return _include; }
+            set { _include = value; RaisePropertyChanged("Include"); }
+        }
+        public bool Exclude
+        {
+            get { return _exclude; }
+            set { _exclude = value; RaisePropertyChanged("Exclude"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public int LaboratoryID
+        {
+            get { return _laboratoryid; }
+            set
+            {
+                _laboratoryid = value;
+                RaisePropertyChanged("LaboratoryID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return LaboratoryID.ToString();
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "LaboratoryID":
+                    if (LaboratoryID == 0)
+                        ErrorMsg = "DEBE SELECCIONARSE EL LABORATORIO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+    }
+    #endregion
+}

@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{566B5170-964B-4B1A-B24E-FB1D1F375F7F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EdlDRO</RootNamespace>
+    <AssemblyName>EdlDRO</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Acreedores\cdPFacTypes.cs" />
+    <Compile Include="Acreedores\cmPLogAgent.cs" />
+    <Compile Include="Acreedores\cdSuppliers.cs" />
+    <Compile Include="AlfaBeta\cmDrugDosagePower.cs" />
+    <Compile Include="AlfaBeta\cmProductDrug.cs" />
+    <Compile Include="AlfaBeta\cmUpdAlaBeta.cs" />
+    <Compile Include="Compras\cmCost.cs" />
+    <Compile Include="Compras\cmDevOrdTypes.cs" />
+    <Compile Include="Compras\cmDocPur.cs" />
+    <Compile Include="Compras\cmPanelGroups.cs" />
+    <Compile Include="Compras\cmPDevolutions.cs" />
+    <Compile Include="Compras\cmPDevOrders.cs" />
+    <Compile Include="Compras\cmPOrder.cs" />
+    <Compile Include="Compras\cmPPricesBase.cs" />
+    <Compile Include="Compras\cmPPriceList.cs" />
+    <Compile Include="Compras\cmPPricesList.cs" />
+    <Compile Include="Compras\cmPQuoteRequest.cs" />
+    <Compile Include="Compras\cmPReceiving.cs" />
+    <Compile Include="Deudores\cmAccountsManagers.cs" />
+    <Compile Include="Deudores\cdCustomers.cs" />
+    <Compile Include="Deudores\cmRegsNCClipper.cs" />
+    <Compile Include="Deudores\cmSalesManagers.cs" />
+    <Compile Include="Deudores\cmSalesPersons.cs" />
+    <Compile Include="Deudores\cdSFacTypes.cs" />
+    <Compile Include="Deudores\cmSLogAgent.cs" />
+    <Compile Include="Deudores\enDocFactura.cs" />
+    <Compile Include="General\cmParameters.cs" />
+    <Compile Include="General\enDocPrinted.cs" />
+    <Compile Include="Logistica\cmBoxes.cs" />
+    <Compile Include="Logistica\cmBoxTypes.cs" />
+    <Compile Include="Logistica\cmCarriers.cs" />
+    <Compile Include="Logistica\cmCarrierZones.cs" />
+    <Compile Include="Logistica\cmDeliveryPerson.cs" />
+    <Compile Include="Logistica\cmPackages.cs" />
+    <Compile Include="Logistica\cmPanelGroups.cs" />
+    <Compile Include="Logistica\cmPreDispatch.cs" />
+    <Compile Include="Logistica\cmReEntries.cs" />
+    <Compile Include="Logistica\cmSchedules.cs" />
+    <Compile Include="Logistica\cmServiceTypes.cs" />
+    <Compile Include="Logistica\cmDispatch.cs" />
+    <Compile Include="Logistica\cmShipmentsFiles.cs" />
+    <Compile Include="Logistica\cmShipTypes.cs" />
+    <Compile Include="AlfaBeta\cmAdministrationMethods.cs" />
+    <Compile Include="Productos\cmBatchs.cs" />
+    <Compile Include="AlfaBeta\cmControlTypes.cs" />
+    <Compile Include="AlfaBeta\cmDosageForms.cs" />
+    <Compile Include="AlfaBeta\cmDrugs.cs" />
+    <Compile Include="AlfaBeta\cmLaboratories.cs" />
+    <Compile Include="AlfaBeta\cmUnitsOfMeasurement.cs" />
+    <Compile Include="AlfaBeta\cmMultiDrugs.cs" />
+    <Compile Include="Productos\cmConservationTemps.cs" />
+    <Compile Include="Productos\cmDocs.cs" />
+    <Compile Include="Productos\cmProdSerials.cs" />
+    <Compile Include="Productos\cmProdPacks.cs" />
+    <Compile Include="Productos\cmProductGroups.cs" />
+    <Compile Include="Productos\cmProducts.cs" />
+    <Compile Include="Productos\cmProductTypes.cs" />
+    <Compile Include="AlfaBeta\cmSaleTypes.cs" />
+    <Compile Include="AlfaBeta\cmSizeTypes.cs" />
+    <Compile Include="AlfaBeta\cmTherapeuticClass.cs" />
+    <Compile Include="AlfaBeta\cmUnitTypes.cs" />
+    <Compile Include="Productos\cmSaleTypes.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Stock\cmAdjustmentsNeg.cs" />
+    <Compile Include="Stock\cmAdjustmentsPos.cs" />
+    <Compile Include="Stock\cmDesOrders.cs" />
+    <Compile Include="Stock\cmDestructions.cs" />
+    <Compile Include="Stock\cmDocsStock.cs" />
+    <Compile Include="Stock\cmLosses.cs" />
+    <Compile Include="Stock\cmSerie.cs" />
+    <Compile Include="Stock\cmSerOrders.cs" />
+    <Compile Include="Stock\cmStock.cs" />
+    <Compile Include="Stock\cmStockExps.cs" />
+    <Compile Include="Stock\cmStockProducts.cs" />
+    <Compile Include="Stock\cmStockSerials.cs" />
+    <Compile Include="Stock\cmTransfers.cs" />
+    <Compile Include="Stock\cmWareHouse.cs" />
+    <Compile Include="Stock\cmInventories.cs" />
+    <Compile Include="Trazabilidad\cmAgentTypes.cs" />
+    <Compile Include="Trazabilidad\cmAnexos.cs" />
+    <Compile Include="Trazabilidad\cmErrorTypes.cs" />
+    <Compile Include="Trazabilidad\cmEventGroups.cs" />
+    <Compile Include="Trazabilidad\cmEventTypes.cs" />
+    <Compile Include="Trazabilidad\cmEvents.cs" />
+    <Compile Include="Trazabilidad\cmIncludeTypes.cs" />
+    <Compile Include="Trazabilidad\cmPanelGroups.cs" />
+    <Compile Include="Trazabilidad\cmTransmissions.cs" />
+    <Compile Include="Trazabilidad\erTransmissions.cs" />
+    <Compile Include="Trazabilidad\rpTransacInf.cs" />
+    <Compile Include="Vendedores\cmBusinessAgents.cs" />
+    <Compile Include="Vendedores\cmBusinessAgentTypes.cs" />
+    <Compile Include="Ventas\cmDevOrderTypes.cs" />
+    <Compile Include="Ventas\cmDocSal.cs" />
+    <Compile Include="Ventas\cmPanelGroups.cs" />
+    <Compile Include="Ventas\cmSDispatchNotes.cs" />
+    <Compile Include="Ventas\cmSDocInvoices.cs" />
+    <Compile Include="Deudores\cmSDocInvProds.cs" />
+    <Compile Include="Ventas\cmSOrders.cs" />
+    <Compile Include="Ventas\cmSTenders.cs" />
+    <Compile Include="Ventas\cmTenderTypes.cs" />
+    <Compile Include="Ventas\cmSPriceList.cs" />
+    <Compile Include="Ventas\cmWorkOrders.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Framework\Edl256\Edl256.csproj">
+      <Project>{d74108fa-8678-41b5-afdf-aa5f037b97b2}</Project>
+      <Name>Edl256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\AppERP\EdlERP\EdlERP.csproj">
+      <Project>{507d0967-3fd3-4790-9ee2-13fd57c55d91}</Project>
+      <Name>EdlERP</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SntDRO\SntDRO.csproj">
+      <Project>{48d727e3-976d-4faf-9402-9c325f9f29b0}</Project>
+      <Name>SntDRO</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

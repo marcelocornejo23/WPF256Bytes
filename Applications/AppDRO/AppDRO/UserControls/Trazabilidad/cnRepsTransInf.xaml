@@ -1,0 +1,54 @@
+﻿<ui:cnReps x:Class="AppDRO.cnRepsTransacInf"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:my="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <my:ccCboSNTDocs Grid.Row="0" x:Name="Doc" 
+            Key="Comprobante:" valWidth="250" valBinding="True"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        
+        <my:ccCboErpProdSerials Grid.Row="1" x:Name="SerialID" 
+            valBinding="True"
+            Style="{DynamicResource proProdSerialRepStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="1" x:Name="DocPto" 
+            valBinding="True" Key="Número:" 
+            lblWidth="60" valWidth="35"
+            txtStringFormatDisabled="####" txtMaxLength="4"
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="DocNum" 
+            valBinding="True" lblWidth="0" Key=""
+            cntMargin="140,0,0,0" valWidth="60" txtMaxLength="8"
+            txtStringFormatDisabled="#########"
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+      
+        <cc:ccLblTextBox Grid.Row="1" x:Name="TransNum" 
+            valBinding="True" valWidth="80"
+            Key="Nº Transaccion:" lblWidth="80" 
+            txtStringFormatDisabled="#############" txtMaxLength="12"
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
+
+        <cc:ccLblDatePicker Grid.Row="1" x:Name="DateIni" 
+            Key="Desde:" valBinding="True"
+            Style="{DynamicResource wpfDateNowStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="1" x:Name="DateEnd" 
+            Key="Hasta:" valBinding="True"
+            cntMargin="235,0,0,0"
+            Style="{DynamicResource wpfDateNowStyle}"/>
+    </Grid>
+</ui:cnReps>

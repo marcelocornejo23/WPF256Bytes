@@ -1,0 +1,1674 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace EdlDRO
+{
+    #region enProduct
+    public class enProduct
+    {
+        public int ProductID { get; set; }
+        public string Name { get; set; }
+        public string Detail { get; set; }
+        public bool Active { get; set; }
+        public bool SNTInf { get; set; }
+        public bool Serialized { get; set; }
+        public bool Labelled { get; set; }
+        public int LaboratoryID { get; set; }
+        public string LaboratoryName { get; set; }
+        public int DrugID { get; set; }
+        public string DrugName { get; set; }
+        public string Description
+        {
+            get { return Name.Trim() + " " + Detail.Trim(); }
+        }
+        public int QtyDisp { get; set; }
+        public int DStoSeg { get; set; }
+    }
+    #endregion
+
+    #region cmProduct
+    public class cmProduct : Edl256.cmCRUD
+    {
+        private int _productid;
+        private string _name;
+        private string _detail;
+        private bool? _active;
+        private bool? _enabled;
+        private int _laboratoryid;
+        private string _laboratoryname;
+        private int _pdrugid;
+        private int _drugid;
+        private string _drugname;
+        private string _troquel;
+        private string _barcode;
+        private string _gtin;
+        private string _certificate;
+        private int _ptypeid;
+        private int _htypeid;
+        private int _alfabetaid;
+        private int _amethid;
+        private int _dosageid;
+        private string _dosagename;
+        private string _dosageunit;
+        private int _ctypeid;
+        private string _ctypename;
+        private int _stypeid;
+        private string _stypename;
+        private int _utypeid;
+        private string _utypename;
+        private int _ztypeid;
+        private string _power;
+        private int _munitid;
+        private string _munitname;
+        private int _tclassid;
+        private int _ctempid;
+        private string _ctempname;
+        private string _ctempnote;
+        private int _ivatasaid;
+        private int _units;
+        private int _unitfrac;
+        private int _unitpack;
+        private int _unititem;
+        private bool? _sntinf;
+        private int _anexoid;
+        private bool? _pricelist;
+        private bool? _discontinued;
+        private bool? _templack;
+        private bool? _serialized;
+        private bool? _labelled;
+        private bool? _imported;
+        private bool? _fragile;
+        private decimal _pprice;
+        private DateTime _ppricedate;
+        private decimal _uprice;
+        private DateTime _upricedate;
+        private decimal _lastcost;
+        private DateTime _lastcostdate;
+        private decimal _averagecost;
+        private decimal _especialcost;
+        private DateTime _especialcostdate;
+
+        private int _sizeheight;
+        private int _sizelength;
+        private int _sizeweight;
+        private int _sizewidth;
+        private string _alfuser;
+        private DateTime _alfdate;
+        private bool? _priceunit;
+        private decimal _tasaiva;
+        private decimal _tasaimpint;
+
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public string Name
+        {
+            get { return _name; }
+            set
+            {
+                _name = value;
+                RaisePropertyChanged("Name");
+                RaisePropertyChanged("ProdDesc");
+                RaisePropertyChanged("ProdUnid");
+                RaisePropertyChanged("ProdUnit");
+            }
+        }
+        public string Detail
+        {
+            get { return _detail; }
+            set
+            {
+                _detail = value;
+                RaisePropertyChanged("Detail");
+                RaisePropertyChanged("ProdDesc");
+                RaisePropertyChanged("ProdUnid");
+                RaisePropertyChanged("ProdUnit");
+            }
+        }
+        public string ProdDesc
+        {
+            get
+            {
+                string RetVal = "";
+                if (!String.IsNullOrEmpty(_name) & !String.IsNullOrEmpty(_detail))
+                    RetVal = _name.Trim() + " " + _detail;
+                return RetVal;
+            }
+        }
+        public string ProdUnid
+        {
+            get
+            {
+                string retval = "";
+                if (!string.IsNullOrEmpty(_name)) retval = _name.TrimEnd();
+                if (!string.IsNullOrEmpty(_power)) retval = retval + " " + _power.TrimEnd();
+                if (!string.IsNullOrEmpty(_munitname)) retval = retval + " " + _munitname.TrimEnd();
+                if (!string.IsNullOrEmpty(_units.ToString()) & _units > 0) retval = retval + " X " + _units.ToString();
+                if (!string.IsNullOrEmpty(_dosagename)) retval = retval + " " + _dosagename.TrimEnd();
+                return retval;
+            }
+        }
+        public string ProdUnit
+        {
+            get
+            {
+                string retval = "";
+                if (!string.IsNullOrEmpty(_name)) retval = _name.TrimEnd();
+                if (!string.IsNullOrEmpty(_power)) retval = retval + " " + _power.TrimEnd();
+                if (!string.IsNullOrEmpty(_munitname)) retval = retval + " " + _munitname.TrimEnd();
+                if (!string.IsNullOrEmpty(_dosageunit)) retval = retval + " " + _dosageunit.TrimEnd();
+                return retval;
+            }
+        }
+        public int LaboratoryID
+        {
+            get { return _laboratoryid; }
+            set { _laboratoryid = value; RaisePropertyChanged("LaboratoryID"); }
+        }
+        public string LaboratoryName
+        {
+            get { return _laboratoryname; }
+            set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
+        }
+
+        public int PDrugID
+        {
+            get { return _pdrugid; }
+            set { _pdrugid = value; RaisePropertyChanged("PDrugID"); }
+        }
+        public int DrugID
+        {
+            get { return _drugid; }
+            set { _drugid = value; RaisePropertyChanged("DrugID"); }
+        }
+        public string DrugName
+        {
+            get { return _drugname; }
+            set { _drugname = value; RaisePropertyChanged("DrugName"); }
+        }
+        public int AlfaBetaID
+        {
+            get { return _alfabetaid; }
+            set { _alfabetaid = value; RaisePropertyChanged("AlfaBetaID"); }
+        }
+        public bool? Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public bool? Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public string Troquel
+        {
+            get { return _troquel; }
+            set { _troquel = value; RaisePropertyChanged("Troquel"); }
+        }
+        public string BarCode
+        {
+            get { return _barcode; }
+            set { _barcode = value; RaisePropertyChanged("BarCode"); }
+        }
+        public string Gtin
+        {
+            get { return _gtin; }
+            set { _gtin = value; RaisePropertyChanged("Gtin"); }
+        }
+        public string Certificate
+        {
+            get { return _certificate; }
+            set { _certificate = value; RaisePropertyChanged("Certificate"); }
+        }
+        public int PTypeID
+        {
+            get { return _ptypeid; }
+            set { _ptypeid = value; RaisePropertyChanged("PTypeID"); }
+        }
+        public int HTypeID
+        {
+            get { return _htypeid; }
+            set
+            {
+                _htypeid = value;
+                RaisePropertyChanged("HTypeID");
+                RaisePropertyChanged("SaleType");
+            }
+        }
+        public string SaleType
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_htypeid)
+                {
+                    case 2:
+                        RetVal = "H";
+                        break;
+                    case 3:
+                        RetVal = "I";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public int CTempID
+        {
+            get { return _ctempid; }
+            set { _ctempid = value; RaisePropertyChanged("CTempID"); }
+        }
+        public string CTempName
+        {
+            get { return _ctempname; }
+            set { _ctempname = value; RaisePropertyChanged("CTempName"); }
+        }
+        public string CTempNote
+        {
+            get { return _ctempnote; }
+            set { _ctempnote = value; RaisePropertyChanged("CTempNote"); }
+        }
+        public int AMethID
+        {
+            get { return _amethid; }
+            set { _amethid = value; RaisePropertyChanged("AMethID"); }
+        }
+        public int TClassID
+        {
+            get { return _tclassid; }
+            set { _tclassid = value; RaisePropertyChanged("TClassID"); }
+        }
+        public int DosageID
+        {
+            get { return _dosageid; }
+            set { _dosageid = value; RaisePropertyChanged("DosageID"); }
+        }
+        public string DosageName
+        {
+            get { return _dosagename; }
+            set
+            {
+                _dosagename = value; RaisePropertyChanged("DosageName");
+                RaisePropertyChanged("ProdUnid");
+            }
+        }
+        public string DosageUnit
+        {
+            get { return _dosageunit; }
+            set
+            {
+                _dosageunit = value; RaisePropertyChanged("DosageUnit");
+                RaisePropertyChanged("ProdUnit");
+            }
+        }
+        public int CTypeID
+        {
+            get { return _ctypeid; }
+            set { _ctypeid = value; RaisePropertyChanged("CTypeID"); }
+        }
+        public string CTypeName
+        {
+            get { return _ctypename; }
+            set { _ctypename = value; RaisePropertyChanged("CTypeName"); }
+        }
+        public int STypeID
+        {
+            get { return _stypeid; }
+            set { _stypeid = value; RaisePropertyChanged("STypeID"); }
+        }
+        public string STypeName
+        {
+            get { return _stypename; }
+            set { _stypename = value; RaisePropertyChanged("STypeName"); }
+        }
+        public int UTypeID
+        {
+            get { return _utypeid; }
+            set { _utypeid = value; RaisePropertyChanged("UTypeID"); }
+        }
+        public string UTypeName
+        {
+            get { return _utypename; }
+            set { _utypename = value; RaisePropertyChanged("UTypeName"); }
+        }
+        public int ZTypeID
+        {
+            get { return _ztypeid; }
+            set { _ztypeid = value; RaisePropertyChanged("ZTypeID"); }
+        }
+        public string Power
+        {
+            get { return _power; }
+            set
+            {
+                _power = value; RaisePropertyChanged("Power");
+                RaisePropertyChanged("ProdUnid");
+                RaisePropertyChanged("ProdUnit");
+            }
+        }
+        public int MUnitID
+        {
+            get { return _munitid; }
+            set { _munitid = value; RaisePropertyChanged("MUnitID"); }
+        }
+        public string MUnitName
+        {
+            get { return _munitname; }
+            set
+            {
+                _munitname = value; RaisePropertyChanged("MUnitName");
+                RaisePropertyChanged("ProdUnid");
+                RaisePropertyChanged("ProdUnit");
+            }
+        }
+        public int IvaTasaID
+        {
+            get { return _ivatasaid; }
+            set { _ivatasaid = value; RaisePropertyChanged("IvaTasaID"); }
+        }
+        public int Units
+        {
+            get { return _units; }
+            set
+            {
+                _units = value; RaisePropertyChanged("Units");
+                RaisePropertyChanged("ProdUnid");
+            }
+        }
+        public int UnitPack
+        {
+            get { return _unitpack; }
+            set { _unitpack = value; RaisePropertyChanged("UnitPack"); }
+        }
+        public int UnitFrac
+        {
+            get { return _unitfrac; }
+            set { _unitfrac = value; RaisePropertyChanged("UnitFrac"); }
+        }
+        public int UnitItem
+        {
+            get { return _unititem; }
+            set { _unititem = value; RaisePropertyChanged("UnitItem"); }
+        }
+        public bool? SNTInf
+        {
+            get { return _sntinf; }
+            set { _sntinf = value; RaisePropertyChanged("SNTInf"); }
+        }
+        public int AnexoID
+        {
+            get { return _anexoid; }
+            set { _anexoid = value; RaisePropertyChanged("AnexoID"); }
+        }
+        public bool? Discontinued
+        {
+            get { return _discontinued; }
+            set { _discontinued = value; RaisePropertyChanged("Discontinued"); }
+        }
+        public bool? TempLack
+        {
+            get { return _templack; }
+            set { _templack = value; RaisePropertyChanged("TempLack"); }
+        }
+        public bool? Serialized
+        {
+            get { return _serialized; }
+            set { _serialized = value; RaisePropertyChanged("Serialized"); }
+        }
+        public bool? Labelled
+        {
+            get { return _labelled; }
+            set { _labelled = value; RaisePropertyChanged("Labelled"); }
+        }
+        public bool? Imported
+        {
+            get { return _imported; }
+            set { _imported = value; RaisePropertyChanged("Imported"); }
+        }
+        public bool? Fragile
+        {
+            get { return _fragile; }
+            set { _fragile = value; RaisePropertyChanged("Fragile"); }
+        }
+        public bool? PriceList
+        {
+            get { return _pricelist; }
+            set { _pricelist = value; RaisePropertyChanged("PriceList"); }
+        }
+        public decimal PPrice
+        {
+            get { return _pprice; }
+            set { _pprice = value; RaisePropertyChanged("PPrice"); }
+        }
+        public DateTime PPriceDate
+        {
+            get { return _ppricedate; }
+            set { _ppricedate = value; RaisePropertyChanged("PPriceDate"); }
+        }
+        public decimal UPrice
+        {
+            get { return _uprice; }
+            set { _uprice = value; RaisePropertyChanged("UPrice"); }
+        }
+        public DateTime UPriceDate
+        {
+            get { return _upricedate; }
+            set { _upricedate = value; RaisePropertyChanged("UPriceDate"); }
+        }
+        public decimal LastCost
+        {
+            get { return _lastcost; }
+            set { _lastcost = value; RaisePropertyChanged("LastCost"); }
+        }
+        public DateTime LastCostDate
+        {
+            get { return _lastcostdate; }
+            set { _lastcostdate = value; RaisePropertyChanged("LastCostDate"); }
+        }
+        public decimal AverageCost
+        {
+            get { return _averagecost; }
+            set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
+        }
+        public decimal EspecialCost
+        {
+            get { return _especialcost; }
+            set { _especialcost = value; RaisePropertyChanged("EspecialCost"); }
+        }
+        public DateTime EspecialCostDate
+        {
+            get { return _especialcostdate; }
+            set { _especialcostdate = value; RaisePropertyChanged("EspecialCostDate"); }
+        }
+        public int SizeHeight
+        {
+            get { return _sizeheight; }
+            set { _sizeheight = value; RaisePropertyChanged("SizeHeight"); }
+        }
+        public int SizeLength
+        {
+            get { return _sizelength; }
+            set { _sizelength = value; RaisePropertyChanged("SizeLength"); }
+        }
+        public int SizeWeight
+        {
+            get { return _sizeweight; }
+            set { _sizeweight = value; RaisePropertyChanged("SizeWeight"); }
+        }
+        public int SizeWidth
+        {
+            get { return _sizewidth; }
+            set { _sizewidth = value; RaisePropertyChanged("SizeWidth"); }
+        }
+        public string AlfUser
+        {
+            get { return _alfuser; }
+            set { _alfuser = value; RaisePropertyChanged("AlfUser"); }
+        }
+        public DateTime AlfDate
+        {
+            get { return _alfdate; }
+            set { _alfdate = value; RaisePropertyChanged("AlfDate"); }
+        }
+
+        public bool? PriceUnit
+        {
+            get { return _priceunit; }
+            set { _priceunit = value; RaisePropertyChanged("PriceUnit"); }
+        }
+        public decimal TasaIva
+        {
+            get { return _tasaiva; }
+            set { _tasaiva = value; RaisePropertyChanged("TasaIva"); }
+        }
+        public decimal TasaImpInt
+        {
+            get { return _tasaimpint; }
+            set { _tasaimpint = value; RaisePropertyChanged("TasaImpInt"); }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (_active != true) retval = "D";
+                return retval;
+            }
+        }
+    }
+    #endregion
+
+    #region dgProductDetail
+    public class dgProductDetail : Edl256.dgDocDetail
+    {
+        #region Producto
+        private int _productid;
+        private bool _active;
+        private string _productname;
+        private string _detail;
+        private int _htypeid;
+        private string _troquel;
+        private string _barcode;
+        private string _gtin;
+        private string _certificate;
+        private bool _sntinf;
+        private bool _serialized;
+        private bool _labelled;
+        private string _ctempname;
+        private int _ctempid;
+        private string _ctempnote;
+        private int _laboratoryid;
+        private string _laboratoryname;
+        private int _drugid;
+        private string _drugname;
+
+        #region Validation Unique
+        public virtual void UpdateProductID() { }
+        public int ProductID
+        {
+            get { return _productid; }
+            set
+            {
+                _productid = value;
+                RaisePropertyChanged("ProductID");
+                RaisePropertyChanged("UniqueID");
+                UpdateProductID();
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return ProductID.ToString();
+            }
+        }
+        #endregion
+        public bool Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+
+        public int HTypeID
+        {
+            get { return _htypeid; }
+            set
+            {
+                _htypeid = value;
+                RaisePropertyChanged("HTypeID");
+                RaisePropertyChanged("SaleType");
+            }
+        }
+        public string SaleType
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_htypeid)
+                {
+                    case 2:
+                        RetVal = "H";
+                        break;
+                    case 3:
+                        RetVal = "I";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+
+        public string ProductName
+        {
+            get { return _productname; }
+            set
+            {
+                _productname = value;
+                RaisePropertyChanged("ProductName");
+                RaisePropertyChanged("ProdDesc");
+                RaisePropertyChanged("ProdUnit");
+            }
+        }
+        public string Detail
+        {
+            get { return _detail; }
+            set
+            {
+                _detail = value;
+                RaisePropertyChanged("Detail");
+                RaisePropertyChanged("ProdDesc");
+            }
+        }
+        public string ProdDesc
+        {
+            get
+            {
+                return (!String.IsNullOrEmpty(_productname) ? _productname.Trim() : "") +
+                    (!String.IsNullOrEmpty(_detail) ? " " + _detail : "");
+            }
+        }
+        public virtual string ProdUnit { get { return ""; } }
+        public virtual void UpdateTroquel() { }
+        public string Troquel
+        {
+            get { return _troquel; }
+            set
+            {
+                _troquel = value;
+                RaisePropertyChanged("Troquel");
+                UpdateTroquel();
+            }
+        }
+
+        public virtual void UpdateBarCode() { }
+        public string BarCode
+        {
+            get { return _barcode; }
+            set
+            {
+                _barcode = value;
+                RaisePropertyChanged("BarCode");
+                UpdateBarCode();
+            }
+        }
+        public string Certificate
+        {
+            get { return _certificate; }
+            set { _certificate = value; RaisePropertyChanged("Certificate"); }
+        }
+        public virtual void UpdateGtin() { }
+        public string Gtin
+        {
+            get { return _gtin; }
+            set
+            {
+                _gtin = value;
+                RaisePropertyChanged("Gtin");
+                UpdateGtin();
+            }
+        }
+        public bool SNTInf
+        {
+            get { return _sntinf; }
+            set
+            {
+                _sntinf = value;
+                RaisePropertyChanged("SNTInf");
+                RaisePropertyChanged("SNTLet");
+            }
+        }
+        public string SNTLet
+        {
+            get
+            {
+                return _sntinf ? "T" : " ";
+            }
+        }
+
+        public bool Serialized
+        {
+            get { return _serialized; }
+            set { _serialized = value; RaisePropertyChanged("Serialized"); }
+        }
+        public bool Labelled
+        {
+            get { return _labelled; }
+            set { _labelled = value; RaisePropertyChanged("Labelled"); }
+        }
+        public int CTempID
+        {
+            get { return _ctempid; }
+            set
+            {
+                _ctempid = value;
+                RaisePropertyChanged("CTempID");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempName
+        {
+            get { return _ctempname; }
+            set
+            {
+                _ctempname = value;
+                RaisePropertyChanged("CTempName");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctempid)
+                {
+                    case 1:
+                        RetVal = "N";
+                        break;
+                    case 2:
+                        RetVal = "F";
+                        break;
+                    case 3:
+                        RetVal = "C";
+                        break;
+                    default:
+                        if (!String.IsNullOrEmpty(_ctempname))
+                            RetVal = _ctempname.Substring(0, 1);
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public string CTempNote
+        {
+            get { return _ctempnote; }
+            set { _ctempnote = value; RaisePropertyChanged("CTempNote"); }
+        }
+        public int LaboratoryID
+        {
+            get { return _laboratoryid; }
+            set { _laboratoryid = value; RaisePropertyChanged("LaboratoryID"); }
+        }
+        public string LaboratoryName
+        {
+            get { return _laboratoryname; }
+            set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
+        }
+        public int DrugID
+        {
+            get { return _drugid; }
+            set { _drugid = value; RaisePropertyChanged("DrugID"); }
+        }
+        public string DrugName
+        {
+            get { return _drugname; }
+            set { _drugname = value; RaisePropertyChanged("DrugName"); }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgProdStoDetail
+    public class dgProdStoDetail : dgProductDetail
+    {
+        #region Lote
+        private int _batchid;
+        private string _batch;
+        private DateTime _vtodate;
+        private string _expdate = "";
+        public int BatchID
+        {
+            get { return _batchid; }
+            set
+            {
+                _batchid = value;
+                RaisePropertyChanged("BatchID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public string Batch
+        {
+            get { return _batch; }
+            set
+            {
+                _batch = value;
+                RaisePropertyChanged("Batch");
+                RaisePropertyChanged("BatchLength");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public int BatchLength
+        {
+            get
+            {
+                int RetVal = 0;
+                if (!String.IsNullOrEmpty(_batch))
+                {
+                    RetVal = _batch.Length;
+                }
+                return RetVal;
+            }
+        }
+        public DateTime VtoDate
+        {
+            get { return _vtodate; }
+            set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
+        }
+        public string ExpDate
+        {
+            get { return _expdate; }
+            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+        }
+        #endregion
+
+        #region Stock
+        private int _stockid;
+        private string _stockname;
+        private int _warehid;
+        private string _warehname;
+        private int _qtydisp;
+        public int StockID
+        {
+            get { return _stockid; }
+            set { _stockid = value; RaisePropertyChanged("StockID"); }
+        }
+        public string StockName
+        {
+            get { return _stockname; }
+            set { _stockname = value; RaisePropertyChanged("StockName"); }
+        }
+        public int WareHID
+        {
+            get { return _warehid; }
+            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+        }
+        public string WareHName
+        {
+            get { return _warehname; }
+            set { _warehname = value; RaisePropertyChanged("WareHName"); }
+        }
+        public int QtyDisp
+        {
+            get { return _qtydisp; }
+            set { _qtydisp = value; RaisePropertyChanged("QtyDisp"); }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgProdFulDetail
+    public class dgProdFulDetail : dgProdStoDetail
+    {
+        #region UpdateBarcode
+        public override void UpdateBarCode()
+        {
+            RaisePropertyChanged("Label");
+            RaisePropertyChanged("LabelGS1");
+            RaisePropertyChanged("TraceGS1");
+            RaisePropertyChanged("FlagLabel");
+        }
+        #endregion
+
+        #region Serie
+        private int _serialid;
+        private string _tracecode;
+        private string _labelcode;
+        private Int64 _transnum;
+        private int _serielength;
+        private int _unititem;
+        public int SerialID
+        {
+            get { return _serialid; }
+            set
+            {
+                _serialid = value;
+                RaisePropertyChanged("SerialID");
+                RaisePropertyChanged("Label");
+                RaisePropertyChanged("LabelGS1");
+                RaisePropertyChanged("TraceGS1");
+                RaisePropertyChanged("FlagLabel");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int SerieLength
+        {
+            get { return _serielength; }
+            set
+            {
+                _serielength = value;
+                RaisePropertyChanged("SerieLength");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public int UnitItem
+        {
+            get { return _unititem; }
+            set { _unititem = value; RaisePropertyChanged("UnitItem"); }
+        }
+        public string TraceCode
+        {
+            get { return _tracecode; }
+            set
+            {
+                _tracecode = value;
+                RaisePropertyChanged("TraceCode");
+                RaisePropertyChanged("TraceGS1");
+            }
+        }
+        public string LabelCode
+        {
+            get { return _labelcode; }
+            set
+            {
+                _labelcode = value;
+                RaisePropertyChanged("LabelCode");
+                RaisePropertyChanged("Label");
+            }
+        }
+
+        public string Label
+        {
+            get
+            {
+                string RetVal = "";
+                if (PackID != 0)
+                    RetVal = _labelpack;
+                else
+                {
+                    if (SerialID != 0)
+                        RetVal = _labelcode;
+                    else
+                        RetVal = BarCode;
+                }
+                return RetVal;
+            }
+        }
+
+        public string TraceGS1
+        {
+            get
+            {
+                string RetVal = "";
+                if (PackID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_labelpack);
+                else
+                {
+                    if (SerialID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_tracecode);
+                    else
+                        RetVal = BarCode;
+                }
+                return RetVal;
+            }
+        }
+        public string LabelGS1
+        {
+            get
+            {
+                string RetVal = "";
+                if (PackID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_labelpack);
+                else
+                {
+                    if (SerialID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
+                    else
+                        RetVal = BarCode;
+                }
+                return RetVal;
+            }
+        }
+
+        public int FlagLabel
+        {
+            get
+            {
+                int RetVal = 0;
+                if (PackID != 0)
+                    RetVal = 3;
+                else
+                {
+                    if (SerialID != 0)
+                        RetVal = 2;
+                    else
+                        RetVal = BarCode != "" ? 1 : 0;
+                }
+                return RetVal;
+            }
+        }
+        public Int64 TransNum
+        {
+            get { return _transnum; }
+            set { _transnum = value; RaisePropertyChanged("TransNum"); }
+        }
+        #endregion
+
+        #region Pack
+        private int _packid;
+        private string _labelpack;
+        public int PackID
+        {
+            get { return _packid; }
+            set
+            {
+                _packid = value;
+                RaisePropertyChanged("PackID");
+                RaisePropertyChanged("Label");
+                RaisePropertyChanged("LabelGS1");
+                RaisePropertyChanged("TraceGS1");
+                RaisePropertyChanged("FlagLabel");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public string LabelPack
+        {
+            get { return _labelpack; }
+            set
+            {
+                _labelpack = value;
+                RaisePropertyChanged("LabelPack");
+                RaisePropertyChanged("Label");
+                RaisePropertyChanged("TraceGS1");
+            }
+        }
+        #endregion
+
+        #region Precio
+        private int _decprice = 2;
+        private decimal _unitprice;
+        private decimal _disc1;
+        private decimal _disc2;
+        public decimal UnitPrice
+        {
+            get { return _unitprice; }
+            set
+            {
+                _unitprice = value;
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("Price");
+                UpdTotPrice();
+            }
+        }
+        public decimal Disc1
+        {
+            get { return _disc1; }
+            set
+            {
+                _disc1 = value;
+                RaisePropertyChanged("Disc1");
+                RaisePropertyChanged("Price");
+                UpdTotPrice();
+            }
+        }
+        public decimal Disc2
+        {
+            get { return _disc2; }
+            set
+            {
+                _disc2 = value;
+                RaisePropertyChanged("Disc2");
+                RaisePropertyChanged("Price");
+                UpdTotPrice();
+            }
+        }
+        public int DecPrice
+        {
+            get { return _decprice; }
+            set
+            {
+                _decprice = value;
+                RaisePropertyChanged("DecPrice");
+                RaisePropertyChanged("Price");
+                UpdTotPrice();
+            }
+        }
+        public decimal Price
+        {
+            get
+            {
+                decimal RetVal = 0;
+                RetVal = UnitPrice - Math.Round(UnitPrice * Disc1 / 100, DecPrice);
+                RetVal = RetVal - Math.Round(RetVal * Disc2 / 100, DecPrice);
+                return RetVal;
+            }
+        }
+        public virtual void UpdTotPrice() { }
+        #endregion
+    }
+    #endregion
+
+    #region dgProdInfDetail
+    public class dgProdInfDetail : dgProductDetail
+    {
+        public Edl256.FullObservableCollection<dgProductAlt> ProdsAlt = new Edl256.FullObservableCollection<dgProductAlt>();
+        public Edl256.FullObservableCollection<dgProdExpSto> ProdsSto = new Edl256.FullObservableCollection<dgProdExpSto>();
+
+        #region Producto
+        private int _entityid;
+        private int _units;
+        private string _expdate;
+        private bool _templack;
+        private bool _fragile;
+        private int _dosageid;
+        private string _dosagename;
+        private string _dosageunit;
+        private string _power;
+        private int _munitid;
+        private string _munitname;
+        private int _pdrugid;
+        private int _ctypeid;
+        private string _ctypename;
+        private int _stypeid;
+        private string _stypename;
+        private int _utypeid;
+        private string _utypename;
+        private string _note;
+        private int _rownum;
+        public int EntityID
+        {
+            get { return _entityid; }
+            set
+            {
+                _entityid = value;
+                RaisePropertyChanged("EntityID");
+            }
+        }
+        public int Units
+        {
+            get { return _units; }
+            set
+            {
+                _units = value;
+                RaisePropertyChanged("Units");
+            }
+        }
+        public override string ProdUnit
+        {
+            get
+            {
+                string retval = "";
+                if (!string.IsNullOrEmpty(ProductName)) retval = ProductName.TrimEnd();
+                if (!string.IsNullOrEmpty(_power)) retval = retval + " " + _power.TrimEnd();
+                if (!string.IsNullOrEmpty(_munitname)) retval = retval + " " + _munitname.TrimEnd();
+                if (!string.IsNullOrEmpty(_dosageunit)) retval = retval + " " + _dosageunit.TrimEnd();
+                return retval;
+            }
+        }
+        public string ExpDate
+        {
+            get { return _expdate; }
+            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+        }
+        public bool TempLack
+        {
+            get { return _templack; }
+            set { _templack = value; RaisePropertyChanged("TempLack"); }
+        }
+        public bool Fragile
+        {
+            get { return _fragile; }
+            set { _fragile = value; RaisePropertyChanged("Fragile"); }
+        }
+        public int DosageID
+        {
+            get { return _dosageid; }
+            set { _dosageid = value; RaisePropertyChanged("DosageID"); }
+        }
+        public string DosageName
+        {
+            get { return _dosagename; }
+            set { _dosagename = value; RaisePropertyChanged("DosageName"); }
+        }
+        public string DosageUnit
+        {
+            get { return _dosageunit; }
+            set
+            {
+                _dosageunit = value;
+                RaisePropertyChanged("DosageUnit");
+                RaisePropertyChanged("ProdUnit");
+            }
+        }
+        public string Power
+        {
+            get { return _power; }
+            set
+            {
+                _power = value;
+                RaisePropertyChanged("Power");
+                RaisePropertyChanged("PowerName");
+                RaisePropertyChanged("ProdUnit");
+            }
+        }
+        public int MUnitID
+        {
+            get { return _munitid; }
+            set { _munitid = value; RaisePropertyChanged("MUnitID"); }
+        }
+        public string MUnitName
+        {
+            get { return _munitname; }
+            set
+            {
+                _munitname = value;
+                RaisePropertyChanged("MUnitName");
+                RaisePropertyChanged("PowerName");
+                RaisePropertyChanged("ProdUnit");
+            }
+        }
+        public string PowerName
+        {
+            get
+            {
+                string RetVal = "";
+                if (!String.IsNullOrEmpty(_power))
+                    RetVal = _power.Trim();
+                if (!String.IsNullOrEmpty(_munitname))
+                    RetVal = RetVal + " " + _munitname.Trim();
+                return RetVal;
+            }
+        }
+        public int PDrugID
+        {
+            get { return _pdrugid; }
+            set
+            {
+                _pdrugid = value;
+                RaisePropertyChanged("PDrugID");
+            }
+        }
+        public int CTypeID
+        {
+            get { return _ctypeid; }
+            set { _ctypeid = value; RaisePropertyChanged("CTypeID"); }
+        }
+        public string CTypeName
+        {
+            get { return _ctypename; }
+            set { _ctypename = value; RaisePropertyChanged("CTypeName"); }
+        }
+        public string PscLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctypeid)
+                {
+                    case 2:
+                        RetVal = "II";
+                        break;
+                    case 3:
+                        RetVal = "III";
+                        break;
+                    case 4:
+                        RetVal = "IV";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public string EstLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctypeid)
+                {
+                    case 5:
+                        RetVal = "I";
+                        break;
+                    case 6:
+                        RetVal = "II";
+                        break;
+                    case 7:
+                        RetVal = "III";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public int STypeID
+        {
+            get { return _stypeid; }
+            set
+            {
+                _stypeid = value;
+                RaisePropertyChanged("STypeID");
+                RaisePropertyChanged("PscLet");
+                RaisePropertyChanged("EstLet");
+            }
+        }
+        public string STypeName
+        {
+            get { return _stypename; }
+            set { _stypename = value; RaisePropertyChanged("STypeName"); }
+        }
+
+        public int UTypeID
+        {
+            get { return _utypeid; }
+            set { _utypeid = value; RaisePropertyChanged("UTypeID"); }
+        }
+        public string UTypeName
+        {
+            get { return _utypename; }
+            set { _utypename = value; RaisePropertyChanged("UTypeName"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
+        public int RowNum
+        {
+            get { return _rownum; }
+            set { _rownum = value; RaisePropertyChanged("RowNum"); }
+        }
+        #endregion
+
+        #region Precio
+        private bool _utiprice;
+        private bool _uniprice;
+        private int _decprice;
+
+        private decimal _baseprice;
+        private decimal _basepunid;
+        private decimal _disc1;
+        private decimal _disc2;
+        private decimal _basepcost;
+        private decimal _unidpcost;
+        private decimal _putil;
+        private decimal _unitprice;
+        private decimal _unidprice;
+
+        public bool UtiPrice
+        {
+            get { return _utiprice; }
+            set
+            {
+                _utiprice = value;
+                RaisePropertyChanged("UtiPrice");
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("UnidPrice");
+            }
+        }
+        public bool UniPrice
+        {
+            get { return _uniprice; }
+            set
+            {
+                _uniprice = value;
+                RaisePropertyChanged("UniPrice");
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("UnidPrice");
+            }
+        }
+        public decimal BasePrice
+        {
+            get { return _baseprice; }
+            set
+            {
+                _baseprice = value;
+                RaisePropertyChanged("BasePrice");
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("UnidPrice");
+                UpdTotPrice();
+            }
+        }
+        public decimal BasePUnid
+        {
+            get
+            {
+                decimal RetVal = 0;
+                if (Units > 0)
+                    RetVal = Math.Round(BasePrice / Units, DecPrice);
+                _basepunid = RetVal;
+                return RetVal;
+            }
+            set
+            {
+                _basepunid = value;
+                _baseprice = Math.Round(_basepunid * Units, DecPrice);
+                RaisePropertyChanged("BasePUnid");
+                RaisePropertyChanged("BasePrice");
+            }
+        }
+        public decimal Disc1
+        {
+            get { return _disc1; }
+            set
+            {
+                _disc1 = value;
+                RaisePropertyChanged("Disc1");
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("UnidPrice");
+                UpdTotPrice();
+            }
+        }
+        public decimal Disc2
+        {
+            get { return _disc2; }
+            set
+            {
+                _disc2 = value;
+                RaisePropertyChanged("Disc2");
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("UnidPrice");
+                UpdTotPrice();
+            }
+        }
+        public int DecPrice
+        {
+            get { return _decprice; }
+            set
+            {
+                _decprice = value;
+                RaisePropertyChanged("DecPrice");
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("UnidPrice");
+                UpdTotPrice();
+            }
+        }
+        public decimal BasePCost
+        {
+            get { return _basepcost; }
+            set
+            {
+                _basepcost = value;
+                RaisePropertyChanged("BasePCost");
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("UnidPCost");
+                UpdTotPrice();
+            }
+        }
+        public decimal UnidPCost
+        {
+            get
+            {
+                decimal RetVal = 0;
+                if (Units > 0)
+                    RetVal = Math.Round(BasePCost / Units, DecPrice);
+                _unidpcost = RetVal;
+                return RetVal;
+            }
+            set
+            {
+                _unidpcost = value;
+                _basepcost = Math.Round(_unidpcost * Units, DecPrice);
+                RaisePropertyChanged("UnidPCost");
+                RaisePropertyChanged("BasePCost");
+            }
+        }
+        public decimal PUtil
+        {
+            get { return _putil; }
+            set
+            {
+                _putil = value;
+                RaisePropertyChanged("PUtil");
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("UnidPrice");
+                UpdTotPrice();
+            }
+        }
+        public decimal UnitPrice
+        {
+            get
+            {
+                decimal RetVal = 0;
+                if (UtiPrice)
+                {
+                    RetVal = BasePCost + BasePCost * PUtil / 100;
+                }
+                else
+                {
+                    RetVal = BasePrice - BasePrice * Disc1 / 100;
+                    RetVal = RetVal - (RetVal * Disc2 / 100);
+                }
+                RetVal = Math.Round(RetVal, DecPrice);
+                _unitprice = RetVal;
+                return RetVal;
+            }
+            set
+            {
+                _unitprice = value;
+                _disc1 = BasePrice > 0 ? ((100 * _unitprice / BasePrice) - 100) * -1 : 0;
+                _disc2 = 0;
+                _unidprice = Units > 0 ? Math.Round(_unitprice / Units, DecPrice) : 0;
+                _putil = BasePCost > 0 ? (100 * _unitprice / BasePCost) - 100 : 0;
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("Disc1");
+                RaisePropertyChanged("Disc2");
+                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("PUtil");
+            }
+        }
+
+        public decimal UnidPrice
+        {
+            get
+            {
+                decimal RetVal = 0;
+                if (UtiPrice)
+                {
+                    RetVal = UnidPCost + UnidPCost * PUtil / 100;
+                }
+                else
+                {
+                    RetVal = BasePUnid - BasePUnid * Disc1 / 100;
+                    RetVal = RetVal - (RetVal * Disc2 / 100);
+                }
+                RetVal = Math.Round(RetVal, DecPrice);
+                _unidprice = RetVal;
+                return RetVal;
+            }
+            set
+            {
+                _unidprice = value;
+                _disc1 = BasePUnid > 0 ? ((100 * _unidprice / BasePUnid) - 100) * -1 : 0;
+                _disc2 = 0;
+                _unitprice = Units > 0 ? Math.Round(_unidprice * Units, DecPrice) : 0;
+                _putil = BasePCost > 0 ? (100 * _unitprice / BasePCost) - 100 : 0;
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("Disc1");
+                RaisePropertyChanged("Disc2");
+                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("PUtil");
+            }
+        }
+
+        public virtual void UpdTotPrice() { }
+        #endregion
+    }
+    #endregion
+
+    #region rfProduct
+    public class rfProduct : Edl256.cmReps
+    {
+        public int LaboratoryID { get; set; }
+        public int DrugID { get; set; }
+        public int PTypeID { get; set; }
+        public int CTempID { get; set; }
+        public int ProdGroupID { get; set; }
+    }
+    #endregion
+
+    #region rpProduct
+    public class rpProduct : cmProduct
+    {
+        private string _ptypename;
+        public string PTypeName
+        {
+            get { return _ptypename; }
+            set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
+        }
+    }
+    #endregion
+
+    #region enProdExpSto
+    public class enProdExpSto
+    {
+        public int StockID;
+        public int ProductID;
+        public string ExpDate;
+        public int QtyDisp;
+    }
+    public class dgProdExpSto : Edl256.dgRow
+    {
+        private string _vtodat0 = "";
+        private int _vtoqty0;
+        private string _vtodat1 = "";
+        private int _vtoqty1;
+        private string _vtodat2 = "";
+        private int _vtoqty2;
+        private string _vtodat3 = "";
+        private int _vtoqty3;
+        private string _vtodat4 = "";
+        private int _vtoqty4;
+
+        public string VtoDat0
+        {
+            get { return _vtodat0; }
+            set { _vtodat0 = value; RaisePropertyChanged("VtoDat0"); }
+        }
+        public int VtoQty0
+        {
+            get { return _vtoqty0; }
+            set { _vtoqty0 = value; RaisePropertyChanged("VtoQty0"); }
+        }
+        public string VtoDat1
+        {
+            get { return _vtodat1; }
+            set { _vtodat1 = value; RaisePropertyChanged("VtoDat1"); }
+        }
+        public int VtoQty1
+        {
+            get { return _vtoqty1; }
+            set { _vtoqty1 = value; RaisePropertyChanged("VtoQty1"); }
+        }
+        public string VtoDat2
+        {
+            get { return _vtodat2; }
+            set { _vtodat2 = value; RaisePropertyChanged("VtoDat2"); }
+        }
+        public int VtoQty2
+        {
+            get { return _vtoqty2; }
+            set { _vtoqty2 = value; RaisePropertyChanged("VtoQty2"); }
+        }
+        public string VtoDat3
+        {
+            get { return _vtodat3; }
+            set { _vtodat3 = value; RaisePropertyChanged("VtoDat3"); }
+        }
+        public int VtoQty3
+        {
+            get { return _vtoqty3; }
+            set { _vtoqty3 = value; RaisePropertyChanged("VtoQty3"); }
+        }
+        public string VtoDat4
+        {
+            get { return _vtodat4; }
+            set { _vtodat4 = value; RaisePropertyChanged("VtoDat4"); }
+        }
+        public int VtoQty4
+        {
+            get { return _vtoqty4; }
+            set { _vtoqty4 = value; RaisePropertyChanged("VtoQty4"); }
+        }
+    }
+    #endregion
+
+    #region dgProductAlt
+    public class dgProductAlt : EdlDRO.dgProdInfDetail
+    {
+
+    }
+    #endregion
+}

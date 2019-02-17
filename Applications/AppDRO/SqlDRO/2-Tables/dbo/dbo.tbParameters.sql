@@ -1,0 +1,46 @@
+﻿Alter Table dbo.Parameters
+	Add SNTDateIni DateTime Null
+Alter Table dbo.Parameters
+	Add SNTPassword VarBinary(500) Null
+Alter Table dbo.Parameters
+	Add SNTMaxTransmits int null
+Alter Table dbo.Parameters
+	Add GastoAdmFactura money null
+Alter Table dbo.Parameters
+	Add GastoAdmCheques money null
+Alter Table dbo.Parameters
+	Add ObsAdicionales1 varchar(500) null
+Alter Table dbo.Parameters
+	Add ObsAdicionales2 varchar(500) null
+Alter Table dbo.Parameters
+	Add ObsAdicionales3 varchar(500) null
+Alter Table dbo.Parameters
+	Add ObsAdicionales4 varchar(500) null
+Alter Table dbo.Parameters
+	Add ObsAdicionales5 varchar(500) null
+Alter Table dbo.Parameters
+	Add ObsAdicionales6 varchar(500) null
+GO
+
+Update dbo.Parameters 
+	Set SNTDateIni='20170101',SNTMaxTransmits=1000,GastoAdmFactura=150,GastoAdmCheques=250,
+		SNTPassword=EncryptByPassPhrase('Serre-Montauban 24 de julio de 1916','1234*Indico')
+	From dbo.Parameters
+GO
+
+Select SNTDateIni,SNTMaxTransmits,GastoAdmFactura,GastoAdmCheques,
+	SNTPassword=Convert(varchar(257),DecryptByPassPhrase(
+			'Serre-Montauban 24 de julio de 1916',SNTPassword)) 
+	From dbo.Parameters
+GO
+
+Update dbo.Parameters 
+	Set ObsAdicionales1='Los cheques deben emitirse a la orden de',
+		ObsAdicionales2='Vencido el plazo de pago se devengará un interes punitorio equivalente a 2 (dos) veces la tasa activa para operaciones de descuentos de documentos a 30 (treinta) días del Banco Nacion capitalizable mensualmente mas 150.00 $ por gastos administrativos.',
+		ObsAdicionales3='Para todos los efectos judiciales derivados de la presente las partes se someten a la juridiscción de los tribunales ordinarios de Rosario (Santa Fe) con renuncia a cualquier otro fuero inclusive el federal.',
+		ObsAdicionales4='(F) Cadena de Frio, (T) Temperatura Controlada, (E) Estupefaciente, (P) Psicofarmacos, (S) Informados al SNT',
+		ObsAdicionales5='',
+		ObsAdicionales6='IMPORTE A ABONAR POR PAGO ANTES DEL ',
+		wsAfipFElect=1
+	From dbo.Parameters
+GO

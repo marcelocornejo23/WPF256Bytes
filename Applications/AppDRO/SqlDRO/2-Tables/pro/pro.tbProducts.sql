@@ -1,0 +1,113 @@
+﻿IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_proProducts_ID_PERIOD_COLUMNS' 
+    AND object_id = OBJECT_ID('[his].[proProducts]'))
+	DROP INDEX [IX_proProducts_ID_PERIOD_COLUMNS] ON [his].[proProducts]
+GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'Products' AND TABLE_SCHEMA = 'pro')
+	BEGIN
+		ALTER TABLE [pro].[Products] SET (SYSTEM_VERSIONING = OFF) 
+		DROP TABLE  [pro].[Products]
+	END
+GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'proProducts' AND TABLE_SCHEMA = 'his')
+    DROP TABLE  [his].[proProducts]
+GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'Products' AND TABLE_SCHEMA = 'pro')
+    DROP TABLE  [pro].[Products]
+GO
+
+CREATE TABLE [pro].[Products](
+	[ProductID] [pro].[ProductID] IDENTITY(1,1) NOT NULL,
+	[Name] [varchar](50) NOT NULL,
+	[Detail] [varchar](50) NOT NULL,
+	[Active] [dbo].[Active],
+	[Enabled] [bit] NOT NULL default (1),
+	[Troquel] [pro].[Troquel] NOT NULL,
+	[BarCode] [pro].[BarCode] NOT NULL,
+	[Gtin] [pro].[Gtin] NOT NULL,
+	[Certificate] [pro].[Certificate] NOT NULL,
+	[AlfaBetaID] [alf].[AlfaBetaID] NOT NULL DEFAULT (0),
+	[PTypeID] [pro].[PTypeID] NOT NULL DEFAULT (0),
+	[HTypeID] [pro].[HTypeID] NOT NULL DEFAULT (1),
+	[LaboratoryID] [alf].[LaboratoryID] NOT NULL DEFAULT (0),
+	[DrugID] [alf].[DrugID] NOT NULL DEFAULT (0),
+	[DosageID] [alf].[DosageID] NOT NULL DEFAULT (0),
+	[AMethID] [alf].[AMethID] NOT NULL DEFAULT (0),
+	[TClassID] [alf].[TClassID] NOT NULL DEFAULT (0),
+	[MUnitID] [alf].[MUnitID] NOT NULL DEFAULT (0),
+	[CTypeID] [alf].[CTypeID] NOT NULL DEFAULT (0),
+	[STypeID] [alf].[STypeID] NOT NULL DEFAULT (0),
+	[UTypeID] [alf].[UTypeID] NOT NULL DEFAULT (0),
+	[ZTypeID] [alf].[ZTypeID] NOT NULL DEFAULT (0),
+	[Power] [alf].[Power] NOT NULL DEFAULT (''),
+	[CTempID] [pro].[CTempID] NOT NULL,
+	[CTempNote] [varchar](50) NOT NULL DEFAULT(''),
+	[Fragile] [pro].[Fragile] NOT NULL,
+	[Units] [pro].[Units] NOT NULL,
+	[UnitPack] [pro].[UnitPack] NOT NULL,
+	[UnitItem] [pro].[UnitItem] NOT NULL,
+	[UnitFrac] [pro].[UnitFrac] NOT NULL,
+	[AnexoID] [snt].[AnexoID] NOT NULL DEFAULT (0),
+	[SNTInf] [snt].[SNTInf] NOT NULL DEFAULT (0),
+	[IvaTasaID] [tinyint] NOT NULL DEFAULT (1),
+	[PriceList] [bit] NOT NULL DEFAULT (0),
+	[PPrice] [money] NOT NULL DEFAULT (0),
+	[PPriceDate] [date] NULL,
+	[UPrice] [money] NOT NULL DEFAULT (0),
+	[UPriceDate] [date] NULL,
+	[LastCost] [money] NOT NULL DEFAULT (0),
+	[LastCostDate] [date] NULL,
+	[AverageCost] [money] NOT NULL DEFAULT (0),
+	[EspecialCost] [money] NOT NULL DEFAULT (0),
+	[EspecialCostDate] [date] NULL,
+	[SizeHeight] [int] NOT NULL DEFAULT (0),
+	[SizeLength] [int] NOT NULL DEFAULT (0),
+	[SizeWeight] [int] NOT NULL DEFAULT (0),
+	[SizeWidth] [int] NOT NULL DEFAULT (0),
+	[Discontinued] [bit] NOT NULL DEFAULT (0),
+	[TempLack] [bit] NOT NULL DEFAULT (0),
+	[Labelled] [bit] NOT NULL DEFAULT (0),
+	[Serialized] [bit] NOT NULL DEFAULT (0),
+	[Imported] [bit] NOT NULL DEFAULT (0),
+	[AlfUser] [varchar](20) NULL,
+	[AlfDate] [datetime] NULL,
+	[PriceUnit] [bit] NOT NULL DEFAULT (0),
+	[TasaIva] [smallmoney] NOT NULL DEFAULT (0),
+	[TasaImpInt] [smallmoney] NOT NULL DEFAULT (0),
+	[UpdUser] [dbo].[UpdUser],
+	[UpdDate] [dbo].[UpdDate],
+	[CreUser] [dbo].[CreUser],
+	[CreDate] [dbo].[CreDate],
+	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
+ CONSTRAINT [PK_pro.Products] PRIMARY KEY CLUSTERED 
+([ProductID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
+ CONSTRAINT [UQ_pro.Products] UNIQUE NONCLUSTERED 
+(	[rowguid] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [pro].[Products] ADD CONSTRAINT [DF_Products_rowguid]  
+	DEFAULT (newid()) FOR [rowguid]
+GO
+
+ALTER TABLE [pro].[Products]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [pro].[Products]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.proProducts))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_proProducts_ID_PERIOD_COLUMNS   
+   ON his.proProducts (ValidFrom, ValidTo, ProductID);   
+GO
+

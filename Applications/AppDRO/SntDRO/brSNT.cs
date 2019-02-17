@@ -1,0 +1,253 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using WsConnector;
+using WsConnector.ServiceReference;
+
+namespace SntDRO
+{
+    public class brTransInf
+    {
+        #region GetPendTransmissions
+        public void GetPendTransmissions(Edl256.FullObservableCollection<dgTransmission> oCollection,
+            DateTime DateIni, DateTime DateEnd, int EventGroupID, int TransTypeID, string UserLog)
+        {
+            string dateIni = Bdl256.fnHelper.DateToYYYYMMDD(DateIni);
+            string dateEnd = Bdl256.fnHelper.DateToYYYYMMDD(DateEnd);
+            daTransInf oDal = new daTransInf();
+            try
+            {
+                switch (EventGroupID)
+                {
+                    case 1:
+                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfIC(dateIni, dateEnd, UserLog));
+                        break;
+                    case 2:
+                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfRV(dateIni, dateEnd, UserLog));
+                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfFV(dateIni, dateEnd, UserLog));
+                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfDC(dateIni, dateEnd, UserLog));
+                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfDE(dateIni, dateEnd, UserLog));
+                        break;
+                    case 3:
+                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfDV(dateIni, dateEnd, UserLog));
+                        break;
+                    case 4:
+                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfPE(dateIni, dateEnd, UserLog));
+                        break;
+                    case 5:
+                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfRV(dateIni, dateEnd, UserLog));
+                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfFV(dateIni, dateEnd, UserLog));
+                        break;
+                    case 6:
+                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfDC(dateIni, dateEnd, UserLog));
+                        break;
+                    case 7:
+                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfDE(dateIni, dateEnd, UserLog));
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+    }
+
+    public class brTransHelper
+    {
+        #region GetParameter
+        public static edParameter GetParameters()
+        {
+            edParameter oEntity = new edParameter();
+            try
+            {
+                daBaseHelper oDal = new daBaseHelper();
+                DataTable dt = oDal.GetParameters();
+                DataRow dr=dt.Rows[0];
+                oEntity.SNTDateIni = Bdl256.fnHelper.ConvertToDateTime(dr["SNTDateIni"]);
+                oEntity.SNTPassword= dr["SNTPassword"].ToString().Trim();
+                oEntity.SNTMaxTransmits= Bdl256.fnHelper.ConvertToInt32(dr["SNTMaxTransmits"]);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntity;
+        }
+        #endregion
+
+        #region GetTransCollection
+        public static void GetTransCollection(Edl256.FullObservableCollection<dgTransmission> oCollection, DataTable dt)
+        {
+            Edl256.FullObservableCollection<dgTransmission> oEntities = new Edl256.FullObservableCollection<dgTransmission>();
+            try
+            {
+                foreach (DataRow dr in dt.Rows)
+                {
+                    dgTransmission oEntity = new dgTransmission();
+                    oEntity.Doc =  dr["DocTyp"].ToString().Trim();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
+                    oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                    oEntity.EventName = dr["EventName"].ToString().Trim();
+                    oEntity.EventType = dr["EventType"].ToString().Trim();
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                    oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                    oEntity.LogAgentID = Bdl256.fnHelper.ConvertToInt32(dr["LogAgentID"]);
+                    oEntity.LogAgentName = dr["LogAgentName"].ToString().Trim();
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.f_evento = Bdl256.fnHelper.ConvertToDD_MM_YYYY(dr["DocDate"]);
+                    oEntity.h_evento = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]).ToString("hh:mm");
+                    if (oEntity.Doc == "IC" || oEntity.Doc == "DV")
+                    {
+                        oEntity.gln_origen = dr["Gln"].ToString().Trim();
+                        oEntity.cuit_origen = dr["Cuit"].ToString().Trim();
+                        oEntity.gln_destino = System.Configuration.ConfigurationManager.AppSettings["EmpresaGLN"];
+                        oEntity.cuit_destino = System.Configuration.ConfigurationManager.AppSettings["EmpresaCUIT"];
+                    }
+                    else
+                    {
+                        oEntity.gln_origen = System.Configuration.ConfigurationManager.AppSettings["EmpresaGLN"];
+                        oEntity.cuit_origen = System.Configuration.ConfigurationManager.AppSettings["EmpresaCUIT"];
+                        oEntity.gln_destino = dr["Gln"].ToString().Trim();
+                        oEntity.cuit_destino = dr["Cuit"].ToString().Trim();
+                    }
+                    oEntity.id_evento = dr["EventID"].ToString().Trim();
+                    oEntity.n_remito = dr["RemLet"].ToString().Trim() == "" ? "" : dr["RemLet"].ToString().Trim() +
+                        Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["RemPto"]), 4) +
+                        Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["RemNum"]), 8);
+                    oEntity.n_factura = dr["InvLet"].ToString().Trim() == "" ? "" : dr["InvLet"].ToString().Trim() +
+                        Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["InvPto"]), 4) +
+                        Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["InvNum"]), 8);
+                    oEntity.gtin = dr["Gtin"].ToString().Trim();
+                    oEntity.numero_serial = dr["SerialNum"].ToString().Trim();
+                    oEntity.vencimiento = dr["VtoDate"].ToString().Trim().Substring(4, 2) + "/" +
+                        dr["VtoDate"].ToString().Trim().Substring(2, 2) + "/20" +
+                        dr["VtoDate"].ToString().Trim().Substring(0, 2);
+                    oEntity.lote = dr["Batch"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.DocDate).ThenBy(x => x.numero_serial));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+    }
+
+    public class brTransUpd
+    {
+        #region InfData
+        public void InfData(string ProcType, List<dgTransmission> objTrans,
+            string UserLog)
+        {
+            string[] Result = new string[2];
+            string RetVal = "";
+            try
+            {
+                medicamentosDTO[] medicamentos = new medicamentosDTO[objTrans.Count];
+                int index = 0;
+                foreach (dgTransmission obj in objTrans)
+                {
+                    medicamentosDTO medicamento = new medicamentosDTO();
+                    medicamento.f_evento = obj.f_evento;
+                    medicamento.h_evento = obj.h_evento;
+                    medicamento.gln_origen = obj.gln_origen;
+                    medicamento.cuit_origen = obj.cuit_origen;
+                    medicamento.gln_destino = obj.gln_destino;
+                    medicamento.cuit_destino = obj.cuit_destino;
+                    medicamento.n_remito = obj.n_remito;
+                    medicamento.n_factura = obj.n_factura;
+                    medicamento.vencimiento = obj.vencimiento;
+                    medicamento.gtin = obj.gtin;
+                    medicamento.lote = obj.lote;
+                    medicamento.numero_serial = obj.numero_serial;
+                    medicamento.id_evento = obj.id_evento;
+                    medicamentos[index] = medicamento;
+                    index += 1;
+                }
+                Result = WsSNTHelper.SendTransc(medicamentos);
+                foreach (dgTransmission obj in objTrans)
+                {
+                    obj.InfTransNum = Bdl256.fnHelper.ConvertToInt64(Result[0]);
+                    obj.InfErrMsg = Result[1];
+                }
+                RetVal = UpdData(ProcType, objTrans, UserLog);
+                if (RetVal != "")
+                {
+                    foreach (dgTransmission obj in objTrans)
+                    {
+                        obj.InfErrMsg = obj.InfErrMsg != "" ? obj.InfErrMsg + Environment.NewLine + RetVal : RetVal;
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                throw (exCmd);
+            }
+        }
+        #endregion
+
+        #region AnuData
+        public void AnuData(List<dgTransmission> objTrans,
+            string UserLog)
+        {
+            string[] Result = new string[2];
+            string RetVal = "";
+            try
+            {
+                foreach (dgTransmission obj in objTrans)
+                {
+                    Result = WsSNTHelper.CancTransc(Convert.ToInt64(obj.TransNum));
+                    obj.InfTransNum = Bdl256.fnHelper.ConvertToInt64(Result[0]);
+                    obj.InfErrMsg = Result[1];
+                }
+                RetVal = UpdData("A", objTrans, UserLog);
+                if (RetVal != "")
+                {
+                    foreach (dgTransmission obj in objTrans)
+                    {
+                        obj.InfErrMsg = obj.InfErrMsg != "" ? obj.InfErrMsg + Environment.NewLine + RetVal : RetVal;
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                throw (exCmd);
+            }
+        }
+        #endregion
+
+        #region UpdData
+        private string UpdData(string ProcType, List<dgTransmission> objTrans, string UserLog)
+        {
+            daTransInf oDal = new daTransInf();
+            string RetVal = "";
+            try
+            {
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(objTrans);
+                string XmlPath = "ArrayOfDgTransmission/dgTransmission";
+                RetVal = oDal.UpdData(ProcType, XmlPath, XmlCollection, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal;
+        }
+        #endregion
+    }
+}

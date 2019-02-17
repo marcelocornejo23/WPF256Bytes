@@ -1,0 +1,63 @@
+﻿<UserControl x:Class="AppDRO.cnTempSInvoice"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"               
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
+             xmlns:dro="clr-namespace:AppDRO"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid Background="{DynamicResource DocEntBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10px"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
+            valBinding="True" lblWidth="75"
+            valWidth="300" txtHeight="50"            
+            Style="{DynamicResource genNoteStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="12" x:Name="DecPrice" 
+            cntTabOrder="10" Key="Decimales:" 
+            cntMargin="0,0,0,0" 
+            valBinding="True" valWidth="20" txtMaxLength="1"
+            txtStringFormatEnabled="#" txtStringFormatDisabled="#;;#"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+
+
+        <cc:ccLblTextBox Grid.Row="15" x:Name="InvCopies" 
+            cntTabOrder="18" Key="Copias Facturas:" cntIsRequired="True"
+            valBinding="True" valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="15" x:Name="InvCopDif" 
+            cntTabOrder="19" Key="Nº de Copia Impresion Diferida:" 
+            cntMargin="135,0,0,0" lblWidth="160"
+            valBinding="True" valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+
+    </Grid>
+</UserControl>

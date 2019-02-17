@@ -1,0 +1,246 @@
+﻿IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[pur].[fdReceivings]'))
+	Drop Trigger [pur].[fdReceivings]
+IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[pur].[fuReceivings]'))
+	Drop Trigger [pur].[fuReceivings]
+IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[pur].[fiReceivingsDetail]'))
+	Drop Trigger [pur].[fiReceivingsDetail]
+IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[pur].[fdReceivingsDetail]'))
+	Drop Trigger [pur].[fdReceivingsDetail]
+IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[pur].[fuReceivingsDetail]'))
+	Drop Trigger [pur].[fuReceivingsDetail]
+GO
+
+Create Trigger [pur].[fdReceivings] On [pur].[Receivings] For Delete As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Delete From [pur].[ReceivingsDetail] Where DocID In 
+			(Select docid From Deleted)
+		Delete From [pur].[OrdersCancel] Where DocID In
+			(Select docid From Deleted)	
+		Delete From [sal].[SegOrders] Where DocID In
+			(Select docid From Deleted)			
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Trigger [pur].[fuReceivings] On [pur].[Receivings] For Update As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		If Update(StockID)
+			Begin
+				Update [sto].[Movements]
+					Set StockID=z.StockID
+					From [sto].[Movements] y,
+					(Select DocID,StockID From Inserted) z
+					Where y.Doc='IC' and y.DocID=z.DocID
+			End
+		If Update(StdID)
+			Begin
+				Delete From [pur].[OrdersCancel] Where DocID In
+					(Select i.DocID From Inserted i
+						Left Outer Join Deleted d On i.DocID=d.DocID
+						Where i.StdID='A' and d.StdID<>'A')
+				Delete From [sal].[SegOrders] Where DocID In
+					(Select i.DocID From Inserted i
+						Left Outer Join Deleted d On i.DocID=d.DocID
+						Where i.StdID='A' and d.StdID<>'A')
+				Delete From [sto].[Movements] Where Doc='IC' and DocID In
+					(Select i.DocID From Inserted i
+						Left Outer Join Deleted d On i.DocID=d.DocID
+						Where i.StdID='A' and d.StdID<>'A')
+			End
+		If Update(RemPto) or Update(RemNum) or Update(SupplierID)
+			Update [pur].[DispatchNotes]
+				Set DocPto=z.RemPto,DocNum=z.RemNum,SupplierID=z.SupplierID
+				From [pur].[DispatchNotes] y,
+				(Select r.DocID,i.RemPto,i.RemNum,i.SupplierID
+					From Inserted i
+					Left Outer Join Deleted d On i.DocID=d.DocID
+					Left Outer Join [pur].[DispatchNotes] r On 
+						d.SupplierID=r.SupplierID and d.DocDate=r.DocDate
+						and d.RemPto=r.DocPto and d.RemNum=r.DocNum) z
+				Where y.DocID=z.DocID
+		If Update(InvLet) or Update(InvPto) or Update(InvNum) 
+			or Update(SupplierID) or Update(SuppPayID)
+			Update [pur].[Invoices]
+				Set DocLet=z.InvLet,DocPto=z.InvPto,DocNum=z.InvNum,
+					SupplierID=z.SupplierID,SuppPayID=z.SuppPayID
+				From [pur].[Invoices] y,
+				(Select r.DocID,i.InvLet,i.InvPto,i.InvNum,
+					i.SupplierID,i.SuppayID
+					From Inserted i
+					Left Outer Join Deleted d On i.DocID=d.DocID
+					Left Outer Join [inv].[Invoices] r On 
+						d.SupplierID=r.SupplierID and d.DocDate=r.DocDate
+						and d.InvPto=r.DocPto and d.InvNum=r.DocNum) z
+				Where y.DocID=z.DocID
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Trigger [pur].[fiReceivingsDetail] On [pur].[ReceivingsDetail] For Insert As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @WareHID tinyint=1 -- CONTROL DE INGRESO
+	Begin Try
+		Insert Into [sto].[Movements]
+			(StockID,WareHID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf)
+			Select a.StockID,@WareHID,i.ProductID,i.BatchID,a.DocTyp,
+				i.DocID,i.QtyRem,a.CreDate,i.SNTInf
+				From Inserted i
+				Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
+				Where a.StdID<>'R'
+		Update [pur].[Receivings]
+			Set StdID=z.StdID
+			From [pur].[Receivings] y,
+			(Select a.DocID,StdID=case when sum(a.QtyIng)>sum(case 
+					when b.SntInf=1 then a.QtySnt 
+					when b.Serialized=1 then a.QtySer else a.QtyIng end)
+				then ' ' else 'X' end
+				From [pur].[ReceivingsDetail] a
+				Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+				Where a.DocID In (Select DocID From Inserted)
+				Group By a.DocID) z
+			Where y.DocID=z.DocID
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Trigger [pur].[fdReceivingsDetail] On [pur].[ReceivingsDetail] For Delete As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Delete From [sto].[Movements] 
+			From [sto].[Movements] y,
+			(Select	DocID,ProductID,BatchID
+				From Deleted
+				Group By DocID,ProductID,BatchID) z
+			Where y.Doc='IC' and y.DocID=z.DocID and 
+				y.ProductID=z.ProductID	and y.BatchID=z.BatchID
+
+		Delete From [sto].[Movements] 
+			From [sto].[Movements] y,
+			(Select	DocID,ProductID,BatchID
+				From Deleted
+				Group By DocID,ProductID,BatchID) z
+			Where y.Ing='IC' and y.IngID=z.DocID and 
+				y.ProductID=z.ProductID	and y.BatchID=z.BatchID
+
+		Update [pur].[Receivings]
+			Set StdID=z.StdID
+			From [pur].[Receivings] y,
+			(Select a.DocID,StdID=case when sum(a.QtyIng)>sum(case 
+					when b.SntInf=1 then a.QtySnt 
+					when b.Serialized=1 then a.QtySer else a.QtyIng end)
+				then ' ' else 'X' end
+				From [pur].[ReceivingsDetail] a
+				Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+				Where a.DocID In (Select DocID From Deleted)
+				Group By a.DocID) z
+			Where y.DocID=z.DocID
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Trigger [pur].[fuReceivingsDetail] On [pur].[ReceivingsDetail] For Update As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		If Update(QtyRem)
+			Begin
+				Update [sto].[Movements]
+					Set Quantity=z.QtyRem
+					From [sto].[Movements] y,
+					(Select	Doc='IC',DocID,ProductID,BatchID,QtyRem
+						From Inserted) z
+					Where y.Doc=z.Doc and y.DocID=z.DocID
+						and y.ProductID=z.ProductID
+						and y.BatchID=z.BatchID
+			End
+
+		If UpDate(Controlled)
+			Begin
+				Delete From [sto].[Movements] 
+					From [sto].[Movements] y,
+					(Select	DocID,ProductID,BatchID
+						From Inserted 
+						Where Controlled=0
+						Group By DocID,ProductID,BatchID) z
+					Where y.Doc='CI' and y.DocID=z.DocID and 
+						y.ProductID=z.ProductID	and y.BatchID=z.BatchID
+				Declare @WStoCon tinyint=01 -- CONTROL DE INGRESO
+				Declare @WStoRet tinyint=14 -- INGRESO RETENIDO
+				Declare @WStoEti tinyint=02	-- ETIQUETADO
+				Declare @WStoSer tinyint=03 -- SERIALIZADO
+				Declare @WStoMan tinyint=07 -- DISTRIBUCION
+				Insert Into [sto].[Movements]
+					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,Ing,IngID,WareHID)
+					Select a.StockID,i.ProductID,i.BatchID,'CI',
+						i.DocID,i.QtyRem*-1,i.ConDate,i.SNTInf,'IC',i.DocID,@WStoCon
+						From Inserted i 
+						Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
+						Where i.Controlled=1
+				Insert Into [sto].[Movements]
+					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,Ing,IngID,WareHID)
+					Select a.StockID,i.ProductID,i.BatchID,'CI',
+						i.DocID,i.QtyIng,DateAdd(s,1,i.ConDate),i.SNTInf,'IC',i.DocID,
+						case when i.Retained=1 then @WStoRet
+							when i.Labelled=1 then @WStoEti
+							when i.Serialized=1 then @WStoSer else @WStoMan end
+						From Inserted i 
+						Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
+						Where i.Controlled=1
+			End
+
+		Update [pur].[Receivings]
+			Set StdID=z.StdID
+			From [pur].[Receivings] y,
+			(Select a.DocID,StdID=case when sum(a.QtyIng)>sum(case 
+					when b.SntInf=1 then a.QtySnt 
+					when b.Serialized=1 then a.QtySer else a.QtyIng end)
+				then ' ' else 'X' end
+				From [pur].[ReceivingsDetail] a
+				Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+				Where a.DocID In (Select DocID From Inserted)
+				Group By a.DocID) z
+			Where y.DocID=z.DocID
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO

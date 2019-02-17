@@ -1,0 +1,85 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BrlDRO
+{
+    public class brAccountsManagers
+    {
+        #region GetList
+        public List<EdlDRO.enAccountsManager> GetList()
+        {
+            List<EdlDRO.enAccountsManager> oEntities = new List<EdlDRO.enAccountsManager>();
+            try
+            {
+                DalDRO.daAccountsManagers oDal = new DalDRO.daAccountsManagers();
+                DataTable dt = oDal.GetList();
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enAccountsManager oEntity = new EdlDRO.enAccountsManager();
+                    oEntity.UserID = Bdl256.fnHelper.ConvertToInt32(dr["UserID"]);
+                    oEntity.UserName = dr["UserName"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+    public class brRegsAccountsManagers
+    {
+        #region GetData
+        public int GetData(List<EdlDRO.dgAccountsManager> oCollection, string UserLog)
+        {
+            try
+            {
+                List<EdlDRO.dgAccountsManager> oEntities = new List<EdlDRO.dgAccountsManager>();
+                DalDRO.daAccountsManagers oDal = new DalDRO.daAccountsManagers();
+                DataTable dt = oDal.GetData("", UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgAccountsManager oEntity = new EdlDRO.dgAccountsManager();
+                    oEntity.UserID = Bdl256.fnHelper.ConvertToInt32(dr["UserID"]);
+                    oEntity.UserName = dr["UserName"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.UserName));
+                oEntities = null;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection.Count;
+        }
+        #endregion
+
+        #region UpdData
+        public int UpdData(List<EdlDRO.dgAccountsManager> oCollection, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                DalDRO.daAccountsManagers oDal = new DalDRO.daAccountsManagers();
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfDgAccountsManager/dgAccountsManager";
+                Flag = oDal.UpdData(XmlPath, XmlCollection, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Flag;
+        }
+        #endregion
+    }
+}

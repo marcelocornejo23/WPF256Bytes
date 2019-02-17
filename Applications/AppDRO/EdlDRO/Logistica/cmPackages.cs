@@ -1,0 +1,717 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EdlDRO
+{
+    #region cmPackage
+    public class cmPackage : Edl256.cmCRUD
+    {
+        private int _packid;
+        private int _carrierid;
+        private string _carriername;
+        private int _carrierzoneid;
+        private string _carrierzonename;
+        private int _servicetypeid;
+        private int _shiptypeid;
+        private int _boxes;
+        private bool _boxgeneric;
+        private string _entityname;
+        private int _logagentid;
+        private string _logagentname;
+        private string _address;
+        private string _postalcode;
+        private int _cityid;
+        private string _cityname;
+        private string _provinceid;
+        private string _addressnote;
+        private int _priority;
+        private bool? _deliverypayment;
+        private bool? _notdispatch;
+        private int _coldtype;
+        private bool? _largevolume;
+        private string _note;
+        private string _state;
+        private int _reentry;
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int PackID
+        {
+            get { return _packid; }
+            set { _packid = value; RaisePropertyChanged("PackID"); }
+        }
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+        }
+        public string CarrierName
+        {
+            get { return _carriername; }
+            set { _carriername = value; RaisePropertyChanged("CarrierName"); }
+        }
+        public int CarrierZoneID
+        {
+            get { return _carrierzoneid; }
+            set { _carrierzoneid = value; RaisePropertyChanged("CarrierZoneID"); }
+        }
+        public string CarrierZoneName
+        {
+            get { return _carrierzonename; }
+            set { _carrierzonename = value; RaisePropertyChanged("CarrierZoneName"); }
+        }
+        public int ServiceTypeID
+        {
+            get { return _servicetypeid; }
+            set { _servicetypeid = value; RaisePropertyChanged("ServiceTypeID"); }
+        }
+        public int ShipTypeID
+        {
+            get { return _shiptypeid; }
+            set { _shiptypeid = value; RaisePropertyChanged("ShipTypeID"); }
+        }
+        public int Boxes
+        {
+            get { return _boxes; }
+            set { _boxes = value; RaisePropertyChanged("Boxes"); }
+        }
+        public bool BoxGeneric
+        {
+            get { return _boxgeneric; }
+            set { _boxgeneric = value; RaisePropertyChanged("BoxGeneric"); }
+        }
+        public string EntityName
+        {
+            get { return _entityname; }
+            set { _entityname = value; RaisePropertyChanged("EntityName"); }
+        }
+        public int LogAgentID
+        {
+            get { return _logagentid; }
+            set { _logagentid = value; RaisePropertyChanged("LogAgentID"); }
+        }
+        public string LogAgentName
+        {
+            get { return _logagentname; }
+            set { _logagentname = value; RaisePropertyChanged("LogAgentName"); }
+        }
+        public string Address
+        {
+            get { return _address; }
+            set { _address = value; RaisePropertyChanged("Address"); }
+        }
+        public string PostalCode
+        {
+            get { return _postalcode; }
+            set { _postalcode = value; RaisePropertyChanged("PostalCode"); }
+        }
+        public int CityID
+        {
+            get { return _cityid; }
+            set { _cityid = value; RaisePropertyChanged("CityID"); }
+        }
+        public string CityName
+        {
+            get { return _cityname; }
+            set { _cityname = value; RaisePropertyChanged("CityName"); }
+        }
+        public string ProvinceID
+        {
+            get { return _provinceid; }
+            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+        }
+        public string AddressNote
+        {
+            get { return _addressnote; }
+            set { _addressnote = value; RaisePropertyChanged("AddressNote"); }
+        }
+        public int Priority
+        {
+            get { return _priority; }
+            set { _priority = value; RaisePropertyChanged("Priority"); }
+        }
+        public bool? DeliveryPayment
+        {
+            get { return _deliverypayment; }
+            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
+        }
+        public bool? NotDispatch
+        {
+            get { return _notdispatch; }
+            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
+        }
+        public int ColdType
+        {
+            get { return _coldtype; }
+            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
+        }
+        public bool? LargeVolume
+        {
+            get { return _largevolume; }
+            set { _largevolume = value; RaisePropertyChanged("LargeVolume"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
+        public string State
+        {
+            get { return _state; }
+            set { _state = value; RaisePropertyChanged("State"); }
+        }
+        public int ReEntry
+        {
+            get { return _reentry; }
+            set { _reentry = value; RaisePropertyChanged("ReEntry"); }
+        }
+    }
+    #endregion
+
+    #region dgPackage
+    public class dgPackage : Edl256.dgRowCrud
+    {
+        private int _shiptypeid;
+        private int _packid;
+        private int _boxes;
+        private int _coldtype;
+        private string _entityname;
+        private string _logagentname;
+        private string _cityname;
+        private string _provinceid;
+        private int _priority;
+        private bool _deliverypayment;
+        private bool _notdispatch;
+        private bool _largevolume;
+        private int _routeord;
+        private int _reentry;
+        private int _boxdes;
+        private int _shipid;
+
+        #region Properties
+        public int ShipTypeID
+        {
+            get { return _shiptypeid; }
+            set
+            {
+                _shiptypeid = value;
+                RaisePropertyChanged("ShipTypeID");
+            }
+        }
+        public int PackID
+        {
+            get { return _packid; }
+            set
+            {
+                _packid = value;
+                RaisePropertyChanged("PackID");
+                RaisePropertyChanged("UniqueID");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public string PackCode
+        {
+            get
+            {
+                string retval = "";
+                if (ShipTypeID != 0 & PackID != 0)
+                    retval = Edl256.Helper.StrZero(ShipTypeID, 1) +
+                        Edl256.Helper.StrZero(PackID, 9);
+                return retval;
+            }
+        }
+        public int Boxes
+        {
+            get { return _boxes; }
+            set
+            {
+                _boxes = value;
+                RaisePropertyChanged("Boxes");
+                RaisePropertyChanged("BoxFal");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int ColdType
+        {
+            get { return _coldtype; }
+            set
+            {
+                _coldtype = value;
+                RaisePropertyChanged("ColdType");
+                RaisePropertyChanged("ColdTypeName");
+            }
+        }
+        public string ColdTypeName
+        {
+            get
+            {
+                string retval = "";
+                switch (ColdType)
+                {
+                    case 1:
+                        retval = "NATURAL";
+                        break;
+                    case 2:
+                        retval = "FRIO";
+                        break;
+                    case 3:
+                        retval = "MIXTO";
+                        break;
+                }
+                return retval;
+            }
+        }
+        public string EntityName
+        {
+            get { return _entityname; }
+            set { _entityname = value; RaisePropertyChanged("EntityName"); }
+        }
+        public string LogAgentName
+        {
+            get { return _logagentname; }
+            set { _logagentname = value; RaisePropertyChanged("LogAgentName"); }
+        }
+        public string CityName
+        {
+            get { return _cityname; }
+            set { _cityname = value; RaisePropertyChanged("CityName"); }
+        }
+        public string ProvinceID
+        {
+            get { return _provinceid; }
+            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+        }
+        public int Priority
+        {
+            get { return _priority; }
+            set { _priority = value; RaisePropertyChanged("Priority"); }
+        }
+        public bool DeliveryPayment
+        {
+            get { return _deliverypayment; }
+            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
+        }
+        public bool NotDispatch
+        {
+            get { return _notdispatch; }
+            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
+        }
+        public bool LargeVolume
+        {
+            get { return _largevolume; }
+            set { _largevolume = value; RaisePropertyChanged("LargeVolume"); }
+        }
+        public int RouteOrd
+        {
+            get { return _routeord; }
+            set { _routeord = value; RaisePropertyChanged("RouteOrd"); }
+        }
+        public int ReEntry
+        {
+            get { return _reentry; }
+            set { _reentry = value; RaisePropertyChanged("ReEntry"); }
+        }
+        public int BoxDes
+        {
+            get { return _boxdes; }
+            set
+            {
+                _boxdes = value;
+                RaisePropertyChanged("BoxDes");
+                RaisePropertyChanged("BoxFal");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int BoxFal
+        {
+            get
+            {
+                int retval = Boxes - BoxDes;
+                return retval;
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (PackID > 0 & Boxes > BoxDes)
+                {
+                    if (BoxDes > 0) retval = "yellow"; else retval = "red";
+                }
+                return retval;
+            }
+        }
+        public int ShipID
+        {
+            get { return _shipid; }
+            set
+            {
+                _shipid = value;
+                RaisePropertyChanged("ShipID");
+            }
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return PackID.ToString();
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgPackCod
+    public class dgPackCod : Edl256.dgRowCrud
+    {
+        private string _packcode;
+        private string _logagentname;
+        private int _shipid;
+
+        #region Properties
+        public string PackCode
+        {
+            get { return _packcode; }
+            set
+            {
+                _packcode = value;
+                RaisePropertyChanged("PackCode");
+                RaisePropertyChanged("ShipTypeID");
+                RaisePropertyChanged("PackID");
+                RaisePropertyChanged("BoxNum");
+                if(String.IsNullOrEmpty(_packcode))
+                {
+                    _logagentname = "";
+                    RaisePropertyChanged("LogAgentName");
+                }
+            }
+        }
+        public int ShipTypeID
+        {
+            get
+            {
+                int retval = 0;
+                if (!String.IsNullOrEmpty(PackCode))
+                    retval = Convert.ToInt32(PackCode.Substring(0, 1));
+                return retval;
+            }
+        }
+        public int PackID
+        {
+            get
+            {
+                int retval = 0;
+                if (!String.IsNullOrEmpty(PackCode))
+                    if(PackCode.Length==13)
+                        retval = Convert.ToInt32(PackCode.Substring(1, 9));
+                return retval;
+            }
+        }
+        public int BoxNum
+        {
+            get
+            {
+                int retval = 0;
+                if (!String.IsNullOrEmpty(PackCode))
+                    if (PackCode.Length == 13)
+                        retval = Convert.ToInt32(PackCode.Substring(10, 3));
+                return retval;
+            }
+        }
+        public string LogAgentName
+        {
+            get { return _logagentname; }
+            set { _logagentname = value; RaisePropertyChanged("LogAgentName"); }
+        }
+        public int ShipID
+        {
+            get { return _shipid; }
+            set
+            {
+                _shipid = value;
+                RaisePropertyChanged("ShipID");
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "PackCode":
+                    if (String.IsNullOrEmpty(PackCode))
+                        ErrorMsg = "DEBE INGRESAR LA ETIQUETA DE DESPACHO DE LA CAJA";
+                    else
+                    {
+                        if (PackCode.Length != 13)
+                            ErrorMsg = "LA LONGITUD LEIDA DEL CODIGO DE BARRAS ES INCORRECTO";
+                    }
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return String.IsNullOrEmpty(PackCode) ? "" : PackCode.ToString();
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgPackRen
+    public class dgPackRen : Edl256.dgRowCrud
+    {
+        private string _packcode;
+        private string _logagentname;
+        private int _packid;
+        private string _note="";
+
+        #region Properties
+        public string PackCode
+        {
+            get { return _packcode; }
+            set
+            {
+                _packcode = value;
+                RaisePropertyChanged("PackCode");
+                RaisePropertyChanged("PackID");
+                RaisePropertyChanged("UniqueID");
+                if (String.IsNullOrEmpty(_packcode))
+                {
+                    _logagentname = "";
+                    RaisePropertyChanged("LogAgentName");
+                }
+            }
+        }
+
+        // incluyo set solo para que la incluya en xml
+        // puesto q solo incluye propiedades q sean de lectura/escritura
+        // necesito packid en el store procedure
+        public int PackID
+        {
+            get
+            {
+                int retval = 0;
+                if (!String.IsNullOrEmpty(PackCode))
+                    if (PackCode.Length == 13)
+                        retval = Convert.ToInt32(PackCode.Substring(1, 9));
+                return retval;
+            }
+            set
+            {
+                int retval = 0;
+                if (!String.IsNullOrEmpty(PackCode))
+                    if (PackCode.Length == 13)
+                        retval = Convert.ToInt32(PackCode.Substring(1, 9));
+                _packid = retval;
+            }
+        }
+        public string LogAgentName
+        {
+            get { return _logagentname; }
+            set { _logagentname = value; RaisePropertyChanged("LogAgentName"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "PackCode":
+                    if (String.IsNullOrEmpty(PackCode))
+                        ErrorMsg = "DEBE INGRESAR LA ETIQUETA DE DESPACHO DE LA CAJA";
+                    else
+                    {
+                        if (PackCode.Length != 13)
+                            ErrorMsg = "LA LONGITUD LEIDA DEL CODIGO DE BARRAS ES INCORRECTO";
+                    }
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return PackCode.ToString();
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgPackBox
+    public class dgPackBox : Edl256.dgRowCrud
+    {
+        private int _boxnum;
+        private int _boxid;
+        private int _weight;
+
+        #region Properties
+        public int BoxNum
+        {
+            get { return _boxnum; }
+            set
+            {
+                _boxnum = value;
+                RaisePropertyChanged("BoxNum");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int BoxID
+        {
+            get { return _boxid; }
+            set { _boxid = value; RaisePropertyChanged("BoxID"); }
+        }
+        public int Weight
+        {
+            get { return _weight; }
+            set { _weight = value; RaisePropertyChanged("Weight"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return BoxNum.ToString();
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region rpPackage
+    public class rpPackage : cmPackage
+    {
+        public int ShipID;
+        public DateTime ShipDate;
+        public string ProvinceName;
+        public int RouteOrd;
+        public bool Urgent;
+        public string ServiceTypeName;
+        public string ServiceCode;
+        public string Docs;
+        public int DocsCount;
+        public int DPersonID;
+        public string DPersonName;
+
+        private int _boxdes;
+
+        #region Properties
+        public int BoxDes
+        {
+            get { return _boxdes; }
+            set
+            {
+                _boxdes = value;
+                RaisePropertyChanged("BoxDes");
+                RaisePropertyChanged("BoxFal");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        #endregion
+
+        #region Calculate
+        public string PackCode
+        {
+            get
+            {
+                string retval = "";
+                if (ShipTypeID != 0 & PackID != 0)
+                    retval = Edl256.Helper.StrZero(ShipTypeID, 1) +
+                        Edl256.Helper.StrZero(PackID, 9);
+                return retval;
+            }
+        }
+        public string ServicePriority
+        {
+            get
+            {
+                string retval = Urgent?"URGENTE":"NORMAL";
+                return retval;
+            }
+        }
+        public string ShipPriority
+        {
+            get
+            {
+                string retval = "";
+                switch (Priority)
+                {
+                    case 1:
+                        retval = "URGENTE";
+                        break;
+                    case 2:
+                        retval = "IMPORTANTE";
+                        break;
+                    case 3:
+                        retval = "ALTA";
+                        break;
+                    case 4:
+                        retval = "MEDIA";
+                        break;
+                    default:
+                        retval = "BAJA";
+                        break;
+                }
+                return retval;
+            }
+        }
+        public string ColdTypeName
+        {
+            get
+            {
+                string retval = "";
+                switch (ColdType)
+                {
+                    case 1:
+                        retval = "NATURAL";
+                        break;
+                    case 2:
+                        retval = "FRIO";
+                        break;
+                    case 3:
+                        retval = "MIXTO";
+                        break;
+                }
+                return retval;
+            }
+        }
+        public int BoxFal
+        {
+            get
+            {
+                int retval = Boxes - BoxDes;
+                return retval;
+            }
+        }
+        #endregion
+    }
+    #endregion
+}

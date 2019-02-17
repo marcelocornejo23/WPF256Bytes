@@ -1,0 +1,68 @@
+﻿IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_log.CarrierZonesDetail_CarrierZones')
+	ALTER TABLE [log].[CarrierZonesDetail] DROP CONSTRAINT [FK_log.CarrierZonesDetail_CarrierZones]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'CarrierZonesDetail' AND TABLE_SCHEMA = 'log')
+    DROP TABLE  [log].[CarrierZonesDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'CarrierZones' AND TABLE_SCHEMA = 'log')
+    DROP TABLE  [log].[CarrierZones]
+GO
+
+CREATE TABLE [log].[CarrierZones](
+	[CarrierZoneID] [log].[CarrierZoneID] IDENTITY(1,1) NOT NULL,
+	[Name] [varchar](50) NOT NULL,
+	[CarrierID] [log].[CarrierID] NOT NULL,
+	[ZonDefault] [bit] NOT NULL,
+	[Active] [dbo].[Active],
+	[Enabled] [bit] NOT NULL default (1),
+	[PickupTime] [gen].[Hour] NOT NULL,
+	[UpdUser] [dbo].[UpdUser],
+	[UpdDate] [dbo].[UpdDate],
+	[CreUser] [dbo].[CreUser],
+	[CreDate] [dbo].[CreDate],
+	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
+ CONSTRAINT [PK_log.CarrierZones] PRIMARY KEY CLUSTERED 
+([CarrierZoneID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
+ CONSTRAINT [UQ_log.CarrierZones] UNIQUE NONCLUSTERED 
+(	[rowguid] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [log].[CarrierZones] ADD CONSTRAINT [DF_CarrierZones_rowguid]  
+	DEFAULT (newid()) FOR [rowguid]
+GO
+
+CREATE TABLE [log].[CarrierZonesDetail](
+	[CarrierZoneID] [log].[CarrierZoneID] NOT NULL,
+	[ProvinceID] [gen].[ProvinceID] NOT NULL,
+	[CityID] [gen].[CityID] NOT NULL,
+	[LogType] [log].[LogType] NOT NULL,
+	[LogAgentID] [int] NOT NULL,
+	[RouteOrd] [tinyint] NOT NULL DEFAULT(0),
+	[UpdUser] [dbo].[UpdUser],
+	[UpdDate] [dbo].[UpdDate],
+	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
+ CONSTRAINT [PK_log.CarrierZonesDetail] PRIMARY KEY CLUSTERED 
+([CarrierZoneID] ASC, [ProvinceID] ASC, [CityID] ASC, [LogType] ASC, [LogAgentID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
+ CONSTRAINT [UQ_log.CarrierZonesDetail] UNIQUE NONCLUSTERED 
+(	[rowguid] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [log].[CarrierZonesDetail] ADD CONSTRAINT [DF_CarrierZonesDetail_rowguid]  
+	DEFAULT (newid()) FOR [rowguid]
+GO
+
+Alter Table [log].[CarrierZonesDetail] With Check
+	Add Constraint [FK_log.CarrierZonesDetail_CarrierZones] Foreign Key ([CarrierZoneID])
+	References [log].[CarrierZones] ([CarrierZoneID])
+	On Delete Cascade
+GO

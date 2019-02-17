@@ -1,0 +1,208 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace EdlDRO
+{
+    #region enProdPack
+    public class enProdPack: Edl256.cmBaseINPC
+    {
+        private string _productname;
+        private string _detail;
+        private DateTime _vtodate;
+        public string ProductName
+        {
+            get { return _productname; }
+            set
+            {
+                _productname = value;
+                RaisePropertyChanged("ProductName");
+                RaisePropertyChanged("Description");
+            }
+        }
+        public string Detail
+        {
+            get { return _detail; }
+            set
+            {
+                _detail = value;
+                RaisePropertyChanged("Detail");
+                RaisePropertyChanged("Description");
+            }
+        }
+        public string Description
+        {
+            get
+            {
+                string retval = "";
+                if (!string.IsNullOrEmpty(_productname) & !string.IsNullOrEmpty(_detail))
+                    retval = _productname.Trim() + " " + _detail.Trim();
+                return retval;
+            }
+        }
+        public DateTime VtoDate
+        {
+            get { return _vtodate; }
+            set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
+        }
+        public int PackID { get; set; }
+        public int ProductID { get; set; }
+        public int BatchID { get; set; }
+        public string BatchName { get; set; }
+        public bool Active { get; set; }
+        public bool Cancel { get; set; }
+        public int StockID { get; set; }
+        public string StockName { get; set; }
+        public int WareHID { get; set; }
+        public string WareHName { get; set; }
+        public string LabelCode { get; set; }
+        public int UnitPack { get; set; }
+    }
+    #endregion
+
+    #region cmProdPack
+    public class cmProdPack : Edl256.cmCRUD
+    {
+        private int _packid;
+        private int _productid;
+        private string _productname;
+        private string _detail;
+        private int _batchid;
+        private string _batchname;
+        private DateTime _vtodate;
+        private bool? _active;
+        private bool? _enabled;
+        private bool? _cancel;
+        private int _stockid;
+        private string _stockname;
+        private int _warehid;
+        private string _warehname;
+        private string _labelcode;
+        private int _unitpack;
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int PackID
+        {
+            get { return _packid; }
+            set { _packid = value; RaisePropertyChanged("PackID"); }
+        }
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public string ProductName
+        {
+            get { return _productname; }
+            set
+            {
+                _productname = value;
+                RaisePropertyChanged("ProductName");
+                RaisePropertyChanged("Description");
+            }
+        }
+        public string Detail
+        {
+            get { return _detail; }
+            set
+            {
+                _detail = value;
+                RaisePropertyChanged("Detail");
+                RaisePropertyChanged("Description");
+            }
+        }
+        public string Description
+        {
+            get
+            {
+                string retval = "";
+                if (!string.IsNullOrEmpty(_productname) & !string.IsNullOrEmpty(_detail))
+                    retval = _productname.Trim() + " " + _detail.Trim();
+                return retval;
+            }
+        }
+        public DateTime VtoDate
+        {
+            get { return _vtodate; }
+            set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
+        }
+        public int BatchID
+        {
+            get { return _batchid; }
+            set { _batchid = value; RaisePropertyChanged("BatchID"); }
+        }
+        public string BatchName
+        {
+            get { return _batchname; }
+            set { _batchname = value; RaisePropertyChanged("BatchName"); }
+        }
+        public bool? Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public bool? Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public bool? Cancel
+        {
+            get { return _cancel; }
+            set { _cancel = value; RaisePropertyChanged("Cancel"); }
+        }
+        public int StockID
+        {
+            get { return _stockid; }
+            set { _stockid = value; RaisePropertyChanged("StockID"); }
+        }
+        public string StockName
+        {
+            get { return _stockname; }
+            set { _stockname = value; RaisePropertyChanged("StockName"); }
+        }
+        public int WareHID
+        {
+            get { return _warehid; }
+            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+        }
+        public string WareHName
+        {
+            get { return _warehname; }
+            set { _warehname = value; RaisePropertyChanged("WareHName"); }
+        }
+        public string LabelCode
+        {
+            get { return _labelcode; }
+            set
+            {
+                _labelcode = value;
+                RaisePropertyChanged("LabelCode");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public string LabelGS1
+        {
+            get
+            {
+                return Edl256.Helper.GS1Code(LabelCode);
+            }
+        }
+        public int UnitPack
+        {
+            get { return _unitpack; }
+            set { _unitpack = value; RaisePropertyChanged("UnitPack"); }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (_active != true) retval = "D";
+                return retval;
+            }
+        }
+    }
+    #endregion
+}

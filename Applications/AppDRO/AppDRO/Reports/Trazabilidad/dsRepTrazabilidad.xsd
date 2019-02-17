@@ -1,0 +1,247 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsRepTrazabilidad" targetNamespace="http://tempuri.org/dsRepTrazabilidad.xsd" xmlns:mstns="http://tempuri.org/dsRepTrazabilidad.xsd" xmlns="http://tempuri.org/dsRepTrazabilidad.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsRepTrazabilidad" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsRepTrazabilidad" msprop:Generator_UserDSName="dsRepTrazabilidad">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtTransacInfDet" msprop:Generator_TableClassName="dtTransacInfDetDataTable" msprop:Generator_TableVarName="tabledtTransacInfDet" msprop:Generator_TablePropName="dtTransacInfDet" msprop:Generator_RowDeletingName="dtTransacInfDetRowDeleting" msprop:Generator_RowChangingName="dtTransacInfDetRowChanging" msprop:Generator_RowEvHandlerName="dtTransacInfDetRowChangeEventHandler" msprop:Generator_RowDeletedName="dtTransacInfDetRowDeleted" msprop:Generator_UserTableName="dtTransacInfDet" msprop:Generator_RowChangedName="dtTransacInfDetRowChanged" msprop:Generator_RowEvArgName="dtTransacInfDetRowChangeEvent" msprop:Generator_RowClassName="dtTransacInfDetRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Doc" msprop:Generator_ColumnVarNameInTable="columnDoc" msprop:Generator_ColumnPropNameInRow="Doc" msprop:Generator_ColumnPropNameInTable="DocColumn" msprop:Generator_UserColumnName="Doc" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DocID" msprop:Generator_ColumnVarNameInTable="columnDocID" msprop:Generator_ColumnPropNameInRow="DocID" msprop:Generator_ColumnPropNameInTable="DocIDColumn" msprop:Generator_UserColumnName="DocID" type="xs:int" minOccurs="0" />
+              <xs:element name="DocPto" msprop:Generator_ColumnVarNameInTable="columnDocPto" msprop:Generator_ColumnPropNameInRow="DocPto" msprop:Generator_ColumnPropNameInTable="DocPtoColumn" msprop:Generator_UserColumnName="DocPto" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="4" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DocNum" msprop:Generator_ColumnVarNameInTable="columnDocNum" msprop:Generator_ColumnPropNameInRow="DocNum" msprop:Generator_ColumnPropNameInTable="DocNumColumn" msprop:Generator_UserColumnName="DocNum" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="8" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DocDate" msprop:Generator_ColumnVarNameInTable="columnDocDate" msprop:Generator_ColumnPropNameInRow="DocDate" msprop:Generator_ColumnPropNameInTable="DocDateColumn" msprop:Generator_UserColumnName="DocDate" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="TransNum" msprop:Generator_ColumnVarNameInTable="columnTransNum" msprop:Generator_ColumnPropNameInRow="TransNum" msprop:Generator_ColumnPropNameInTable="TransNumColumn" msprop:Generator_UserColumnName="TransNum" type="xs:int" minOccurs="0" />
+              <xs:element name="CreDate" msprop:Generator_ColumnVarNameInTable="columnCreDate" msprop:Generator_ColumnPropNameInRow="CreDate" msprop:Generator_ColumnPropNameInTable="CreDateColumn" msprop:Generator_UserColumnName="CreDate" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Convenio" msprop:Generator_ColumnVarNameInTable="columnConvenio" msprop:Generator_ColumnPropNameInRow="Convenio" msprop:Generator_ColumnPropNameInTable="ConvenioColumn" msprop:Generator_UserColumnName="Convenio" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="40" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="f_evento" msprop:Generator_ColumnVarNameInTable="columnf_evento" msprop:Generator_ColumnPropNameInRow="f_evento" msprop:Generator_ColumnPropNameInTable="f_eventoColumn" msprop:Generator_UserColumnName="f_evento" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="h_evento" msprop:Generator_ColumnVarNameInTable="columnh_evento" msprop:Generator_ColumnPropNameInRow="h_evento" msprop:Generator_ColumnPropNameInTable="h_eventoColumn" msprop:Generator_UserColumnName="h_evento" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="5" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="id_evento" msprop:Generator_ColumnVarNameInTable="columnid_evento" msprop:Generator_ColumnPropNameInRow="id_evento" msprop:Generator_ColumnPropNameInTable="id_eventoColumn" msprop:Generator_UserColumnName="id_evento" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="3" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="evento" msprop:Generator_ColumnVarNameInTable="columnevento" msprop:Generator_ColumnPropNameInRow="evento" msprop:Generator_ColumnPropNameInTable="eventoColumn" msprop:Generator_UserColumnName="evento" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ErrMsg" msprop:Generator_ColumnVarNameInTable="columnErrMsg" msprop:Generator_ColumnPropNameInRow="ErrMsg" msprop:Generator_ColumnPropNameInTable="ErrMsgColumn" msprop:Generator_UserColumnName="ErrMsg" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="State" msprop:Generator_ColumnVarNameInTable="columnState" msprop:Generator_ColumnPropNameInRow="State" msprop:Generator_ColumnPropNameInTable="StateColumn" msprop:Generator_UserColumnName="State" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="1" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="OperadorID" msprop:Generator_ColumnVarNameInTable="columnOperadorID" msprop:Generator_ColumnPropNameInRow="OperadorID" msprop:Generator_ColumnPropNameInTable="OperadorIDColumn" msprop:Generator_UserColumnName="OperadorID" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="5" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Operador" msprop:Generator_ColumnVarNameInTable="columnOperador" msprop:Generator_ColumnPropNameInRow="Operador" msprop:Generator_ColumnPropNameInTable="OperadorColumn" msprop:Generator_UserColumnName="Operador" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="GLN" msprop:Generator_ColumnVarNameInTable="columnGLN" msprop:Generator_ColumnPropNameInRow="GLN" msprop:Generator_ColumnPropNameInTable="GLNColumn" msprop:Generator_UserColumnName="GLN" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="13" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CUIT" msprop:Generator_ColumnVarNameInTable="columnCUIT" msprop:Generator_ColumnPropNameInRow="CUIT" msprop:Generator_ColumnPropNameInTable="CUITColumn" msprop:Generator_UserColumnName="CUIT" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="11" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntidadID" msprop:Generator_ColumnVarNameInTable="columnEntidadID" msprop:Generator_ColumnPropNameInRow="EntidadID" msprop:Generator_ColumnPropNameInTable="EntidadIDColumn" msprop:Generator_UserColumnName="EntidadID" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="5" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Entidad" msprop:Generator_ColumnVarNameInTable="columnEntidad" msprop:Generator_ColumnPropNameInRow="Entidad" msprop:Generator_ColumnPropNameInTable="EntidadColumn" msprop:Generator_UserColumnName="Entidad" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="n_remito" msprop:Generator_ColumnVarNameInTable="columnn_remito" msprop:Generator_ColumnPropNameInRow="n_remito" msprop:Generator_ColumnPropNameInTable="n_remitoColumn" msprop:Generator_UserColumnName="n_remito" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="13" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="n_factura" msprop:Generator_ColumnVarNameInTable="columnn_factura" msprop:Generator_ColumnPropNameInRow="n_factura" msprop:Generator_ColumnPropNameInTable="n_facturaColumn" msprop:Generator_UserColumnName="n_factura" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="13" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SerialID" msprop:Generator_ColumnVarNameInTable="columnSerialID" msprop:Generator_ColumnPropNameInRow="SerialID" msprop:Generator_ColumnPropNameInTable="SerialIDColumn" msprop:Generator_UserColumnName="SerialID" type="xs:int" minOccurs="0" />
+              <xs:element name="GTIN" msprop:Generator_ColumnVarNameInTable="columnGTIN" msprop:Generator_ColumnPropNameInRow="GTIN" msprop:Generator_ColumnPropNameInTable="GTINColumn" msprop:Generator_UserColumnName="GTIN" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="14" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="numero_serial" msprop:Generator_ColumnVarNameInTable="columnnumero_serial" msprop:Generator_ColumnPropNameInRow="numero_serial" msprop:Generator_ColumnPropNameInTable="numero_serialColumn" msprop:Generator_UserColumnName="numero_serial" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ProductID" msprop:Generator_ColumnVarNameInTable="columnProductID" msprop:Generator_ColumnPropNameInRow="ProductID" msprop:Generator_ColumnPropNameInTable="ProductIDColumn" msprop:Generator_UserColumnName="ProductID" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="5" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ProductName" msprop:Generator_ColumnVarNameInTable="columnProductName" msprop:Generator_ColumnPropNameInRow="ProductName" msprop:Generator_ColumnPropNameInTable="ProductNameColumn" msprop:Generator_UserColumnName="ProductName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Detail" msprop:Generator_ColumnVarNameInTable="columnDetail" msprop:Generator_ColumnPropNameInRow="Detail" msprop:Generator_ColumnPropNameInTable="DetailColumn" msprop:Generator_UserColumnName="Detail" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ProdDesc" msprop:Generator_ColumnVarNameInTable="columnProdDesc" msprop:Generator_ColumnPropNameInRow="ProdDesc" msprop:Generator_ColumnPropNameInTable="ProdDescColumn" msprop:Generator_UserColumnName="ProdDesc" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="lote" msprop:Generator_ColumnVarNameInTable="columnlote" msprop:Generator_ColumnPropNameInRow="lote" msprop:Generator_ColumnPropNameInTable="loteColumn" msprop:Generator_UserColumnName="lote" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="vencimiento" msprop:Generator_ColumnVarNameInTable="columnvencimiento" msprop:Generator_ColumnPropNameInRow="vencimiento" msprop:Generator_ColumnPropNameInTable="vencimientoColumn" msprop:Generator_UserColumnName="vencimiento" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ErrState" msprop:Generator_ColumnVarNameInTable="columnErrState" msprop:Generator_ColumnPropNameInRow="ErrState" msprop:Generator_ColumnPropNameInTable="ErrStateColumn" msprop:Generator_UserColumnName="ErrState" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="15" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtTransacErrSum" msprop:Generator_TableClassName="dtTransacErrSumDataTable" msprop:Generator_TableVarName="tabledtTransacErrSum" msprop:Generator_TablePropName="dtTransacErrSum" msprop:Generator_RowDeletingName="dtTransacErrSumRowDeleting" msprop:Generator_RowChangingName="dtTransacErrSumRowChanging" msprop:Generator_RowEvHandlerName="dtTransacErrSumRowChangeEventHandler" msprop:Generator_RowDeletedName="dtTransacErrSumRowDeleted" msprop:Generator_UserTableName="dtTransacErrSum" msprop:Generator_RowChangedName="dtTransacErrSumRowChanged" msprop:Generator_RowEvArgName="dtTransacErrSumRowChangeEvent" msprop:Generator_RowClassName="dtTransacErrSumRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ErrState" msprop:Generator_ColumnVarNameInTable="columnErrState" msprop:Generator_ColumnPropNameInRow="ErrState" msprop:Generator_ColumnPropNameInTable="ErrStateColumn" msprop:Generator_UserColumnName="ErrState" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="15" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ErrorID" msprop:Generator_ColumnVarNameInTable="columnErrorID" msprop:Generator_ColumnPropNameInRow="ErrorID" msprop:Generator_ColumnPropNameInTable="ErrorIDColumn" msprop:Generator_UserColumnName="ErrorID" type="xs:int" minOccurs="0" />
+              <xs:element name="Description" msprop:Generator_ColumnVarNameInTable="columnDescription" msprop:Generator_ColumnPropNameInRow="Description" msprop:Generator_ColumnPropNameInTable="DescriptionColumn" msprop:Generator_UserColumnName="Description" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Doc" msprop:Generator_ColumnVarNameInTable="columnDoc" msprop:Generator_ColumnPropNameInRow="Doc" msprop:Generator_ColumnPropNameInTable="DocColumn" msprop:Generator_UserColumnName="Doc" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Series" msprop:Generator_ColumnVarNameInTable="columnSeries" msprop:Generator_ColumnPropNameInRow="Series" msprop:Generator_ColumnPropNameInTable="SeriesColumn" msprop:Generator_UserColumnName="Series" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

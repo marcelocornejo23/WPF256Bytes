@@ -1,0 +1,198 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.421
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppDRO", "AppDRO\AppDRO.csproj", "{957620AE-D72E-4065-AFF0-CBE34BBB187F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BrlDRO", "BrlDRO\BrlDRO.csproj", "{0C952302-95AE-4E31-BB33-D25C1B4E496C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalDRO", "DalDRO\DalDRO.csproj", "{598C4E5B-EE69-44F8-AF03-C2D17539320F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EdlDRO", "EdlDRO\EdlDRO.csproj", "{566B5170-964B-4B1A-B24E-FB1D1F375F7F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SntDRO", "SntDRO\SntDRO.csproj", "{48D727E3-976D-4FAF-9402-9C325F9F29B0}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlDRO", "SqlDRO\SqlDRO.sqlproj", "{6776044A-A596-4A2C-9308-3D3BAA04F478}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppERP", "..\AppERP\AppERP\AppERP.csproj", "{EFC83876-2109-44D1-AF5A-5B0BCD80D7DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BrlERP", "..\AppERP\BrlERP\BrlERP.csproj", "{B67C538C-054E-4DB3-9482-B1BA04EB3129}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalERP", "..\AppERP\DalERP\DalERP.csproj", "{898D2038-6EA5-4890-9765-C5D3A78B7833}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EdlERP", "..\AppERP\EdlERP\EdlERP.csproj", "{507D0967-3FD3-4790-9EE2-13FD57C55D91}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppWPF", "..\AppWPF\AppWPF\AppWPF.csproj", "{1931F455-BCA8-4025-9D8A-14D4D851A8BA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BrlWPF", "..\AppWPF\BrlWPF\BrlWPF.csproj", "{33025BCA-11F7-417F-8064-3D5875E75A86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalWPF", "..\AppWPF\DalWPF\DalWPF.csproj", "{486F5B32-6F7D-48C2-83B2-030E68CDC4EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EdlWPF", "..\AppWPF\EdlWPF\EdlWPF.csproj", "{A1CD251B-EA2B-47F3-82FF-2A0252379080}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bdl256", "..\..\Framework\Bdl256\Bdl256.csproj", "{C7219317-B07A-405C-9D6F-459C9958E447}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Brl256", "..\..\Framework\Brl256\Brl256.csproj", "{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dal256", "..\..\Framework\Dal256\Dal256.csproj", "{91CBA0C3-59C6-4929-B785-3A6B98317EBD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Edl256", "..\..\Framework\Edl256\Edl256.csproj", "{D74108FA-8678-41B5-AFDF-AA5F037B97B2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wpf256", "..\..\Framework\Wpf256\Wpf256.csproj", "{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0C952302-95AE-4E31-BB33-D25C1B4E496C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C952302-95AE-4E31-BB33-D25C1B4E496C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C952302-95AE-4E31-BB33-D25C1B4E496C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C952302-95AE-4E31-BB33-D25C1B4E496C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{598C4E5B-EE69-44F8-AF03-C2D17539320F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{598C4E5B-EE69-44F8-AF03-C2D17539320F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{598C4E5B-EE69-44F8-AF03-C2D17539320F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{598C4E5B-EE69-44F8-AF03-C2D17539320F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{566B5170-964B-4B1A-B24E-FB1D1F375F7F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{566B5170-964B-4B1A-B24E-FB1D1F375F7F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{566B5170-964B-4B1A-B24E-FB1D1F375F7F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{566B5170-964B-4B1A-B24E-FB1D1F375F7F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{48D727E3-976D-4FAF-9402-9C325F9F29B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{48D727E3-976D-4FAF-9402-9C325F9F29B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{48D727E3-976D-4FAF-9402-9C325F9F29B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{48D727E3-976D-4FAF-9402-9C325F9F29B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6776044A-A596-4A2C-9308-3D3BAA04F478}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6776044A-A596-4A2C-9308-3D3BAA04F478}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6776044A-A596-4A2C-9308-3D3BAA04F478}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{6776044A-A596-4A2C-9308-3D3BAA04F478}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6776044A-A596-4A2C-9308-3D3BAA04F478}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6776044A-A596-4A2C-9308-3D3BAA04F478}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{EFC83876-2109-44D1-AF5A-5B0BCD80D7DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EFC83876-2109-44D1-AF5A-5B0BCD80D7DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EFC83876-2109-44D1-AF5A-5B0BCD80D7DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EFC83876-2109-44D1-AF5A-5B0BCD80D7DC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B67C538C-054E-4DB3-9482-B1BA04EB3129}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B67C538C-054E-4DB3-9482-B1BA04EB3129}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B67C538C-054E-4DB3-9482-B1BA04EB3129}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B67C538C-054E-4DB3-9482-B1BA04EB3129}.Release|Any CPU.Build.0 = Release|Any CPU
+		{898D2038-6EA5-4890-9765-C5D3A78B7833}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{898D2038-6EA5-4890-9765-C5D3A78B7833}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{898D2038-6EA5-4890-9765-C5D3A78B7833}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{898D2038-6EA5-4890-9765-C5D3A78B7833}.Release|Any CPU.Build.0 = Release|Any CPU
+		{507D0967-3FD3-4790-9EE2-13FD57C55D91}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{507D0967-3FD3-4790-9EE2-13FD57C55D91}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{507D0967-3FD3-4790-9EE2-13FD57C55D91}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{507D0967-3FD3-4790-9EE2-13FD57C55D91}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1931F455-BCA8-4025-9D8A-14D4D851A8BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1931F455-BCA8-4025-9D8A-14D4D851A8BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1931F455-BCA8-4025-9D8A-14D4D851A8BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1931F455-BCA8-4025-9D8A-14D4D851A8BA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33025BCA-11F7-417F-8064-3D5875E75A86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33025BCA-11F7-417F-8064-3D5875E75A86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33025BCA-11F7-417F-8064-3D5875E75A86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33025BCA-11F7-417F-8064-3D5875E75A86}.Release|Any CPU.Build.0 = Release|Any CPU
+		{486F5B32-6F7D-48C2-83B2-030E68CDC4EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{486F5B32-6F7D-48C2-83B2-030E68CDC4EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{486F5B32-6F7D-48C2-83B2-030E68CDC4EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{486F5B32-6F7D-48C2-83B2-030E68CDC4EE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1CD251B-EA2B-47F3-82FF-2A0252379080}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1CD251B-EA2B-47F3-82FF-2A0252379080}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1CD251B-EA2B-47F3-82FF-2A0252379080}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1CD251B-EA2B-47F3-82FF-2A0252379080}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C7219317-B07A-405C-9D6F-459C9958E447}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7219317-B07A-405C-9D6F-459C9958E447}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7219317-B07A-405C-9D6F-459C9958E447}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7219317-B07A-405C-9D6F-459C9958E447}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4A4471C8-2070-4752-8B4D-E32D29E41C8F}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 20
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://dev.azure.com/256BytesArg
+		SccProjectUniqueName0 = ..\\AppERP\\BrlERP\\BrlERP.csproj
+		SccProjectName0 = ../AppERP/BrlERP
+		SccLocalPath0 = ..\\AppERP\\BrlERP
+		SccProjectUniqueName1 = ..\\AppERP\\DalERP\\DalERP.csproj
+		SccProjectName1 = ../AppERP/DalERP
+		SccLocalPath1 = ..\\AppERP\\DalERP
+		SccProjectUniqueName2 = ..\\AppERP\\AppERP\\AppERP.csproj
+		SccProjectName2 = ../AppERP/AppERP
+		SccLocalPath2 = ..\\AppERP\\AppERP
+		SccProjectUniqueName3 = ..\\AppERP\\EdlERP\\EdlERP.csproj
+		SccProjectName3 = ../AppERP/EdlERP
+		SccLocalPath3 = ..\\AppERP\\EdlERP
+		SccProjectUniqueName4 = ..\\AppWPF\\BrlWPF\\BrlWPF.csproj
+		SccProjectName4 = ../AppWPF/BrlWPF
+		SccLocalPath4 = ..\\AppWPF\\BrlWPF
+		SccProjectUniqueName5 = ..\\AppWPF\\DalWPF\\DalWPF.csproj
+		SccProjectName5 = ../AppWPF/DalWPF
+		SccLocalPath5 = ..\\AppWPF\\DalWPF
+		SccProjectUniqueName6 = ..\\AppWPF\\AppWPF\\AppWPF.csproj
+		SccProjectName6 = ../AppWPF/AppWPF
+		SccLocalPath6 = ..\\AppWPF\\AppWPF
+		SccProjectUniqueName7 = ..\\AppWPF\\EdlWPF\\EdlWPF.csproj
+		SccProjectName7 = ../AppWPF/EdlWPF
+		SccLocalPath7 = ..\\AppWPF\\EdlWPF
+		SccProjectUniqueName8 = ..\\..\\Framework\\Bdl256\\Bdl256.csproj
+		SccProjectName8 = ../../Framework/Bdl256
+		SccLocalPath8 = ..\\..\\Framework\\Bdl256
+		SccProjectUniqueName9 = ..\\..\\Framework\\Brl256\\Brl256.csproj
+		SccProjectName9 = ../../Framework/Brl256
+		SccLocalPath9 = ..\\..\\Framework\\Brl256
+		SccProjectUniqueName10 = ..\\..\\Framework\\Dal256\\Dal256.csproj
+		SccProjectName10 = ../../Framework/Dal256
+		SccLocalPath10 = ..\\..\\Framework\\Dal256
+		SccProjectUniqueName11 = ..\\..\\Framework\\Edl256\\Edl256.csproj
+		SccProjectName11 = ../../Framework/Edl256
+		SccLocalPath11 = ..\\..\\Framework\\Edl256
+		SccProjectUniqueName12 = ..\\..\\Framework\\Wpf256\\Wpf256.csproj
+		SccProjectName12 = ../../Framework/Wpf256
+		SccLocalPath12 = ..\\..\\Framework\\Wpf256
+		SccLocalPath13 = .
+		SccProjectUniqueName14 = AppDRO\\AppDRO.csproj
+		SccProjectName14 = AppDRO
+		SccLocalPath14 = AppDRO
+		SccProjectUniqueName15 = BrlDRO\\BrlDRO.csproj
+		SccProjectName15 = BrlDRO
+		SccLocalPath15 = BrlDRO
+		SccProjectUniqueName16 = DalDRO\\DalDRO.csproj
+		SccProjectName16 = DalDRO
+		SccLocalPath16 = DalDRO
+		SccProjectUniqueName17 = EdlDRO\\EdlDRO.csproj
+		SccProjectName17 = EdlDRO
+		SccLocalPath17 = EdlDRO
+		SccProjectUniqueName18 = SntDRO\\SntDRO.csproj
+		SccProjectName18 = SntDRO
+		SccLocalPath18 = SntDRO
+		SccProjectUniqueName19 = SqlDRO\\SqlDRO.sqlproj
+		SccProjectName19 = SqlDRO
+		SccLocalPath19 = SqlDRO
+	EndGlobalSection
+EndGlobal

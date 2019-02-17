@@ -1,0 +1,295 @@
+﻿<ui:cnCRUD x:Class="AppDRO.cnCrudCarriers"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"   
+             xmlns:local="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="CarrierID" 
+             cntQueryOrder="Name" cntAllowBtnState="True" cntAllowBtnAudit="True"  
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm"
+        Style="{DynamicResource GridChildFormStyle}">
+        <TabControl x:Name="tabChildForm" Background="Transparent">
+            <cc:bcTabItem x:Name="Tab0" Header="Principales"
+                Style="{DynamicResource TamItemFormStyle}">
+                <Grid x:Name="grdChildForm0" Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10px"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="CarrierID" 
+                        cntTabOrder="1"
+                        valWidth="30" txtMaxLength="3"
+                        txtStringFormatEnabled="###" txtStringFormatDisabled="000;;###"     
+                        Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
+                        cntTabOrder="2" 
+                        cntMargin="290,0,10,0"
+                        valBinding="True"    
+                        cntIsGridQuery="true"                             
+                        Style="{DynamicResource wpfActiveStyle}"/>
+                     <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
+                        Key="Nombre:" cntTabOrder="2"
+                        cntIsGridQuery="true"     
+                        valWidth="250" txtCharacterCasing="Upper" 
+                        cntIsRequired="true" txtMaxLength="40"      
+                        valBinding="True"      
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="3" x:Name="ShortName" 
+                        Key="Abreviacion:" cntTabOrder="3"
+                        cntIsGridQuery="true"     
+                        valWidth="120" txtCharacterCasing="Upper" 
+                        cntIsRequired="true" txtMaxLength="20"      
+                        valBinding="True"      
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <local:ccCboDCarriers Grid.Row="4" x:Name="DCarrierID" 
+                        Key="Distribuidor:" cntTabOrder="5"
+                        valBinding="true" 
+                        valWidth="175"
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                    <erp:ccCboSuppliers Grid.Row="5" x:Name="SupplierID" 
+                        Key="Proveedor:" cntTabOrder="6"
+                        valBinding="true" 
+                        cntIsRequired="False"
+                        Style="{DynamicResource genSupplierStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="AddressStreet" 
+                        cntTabOrder="4"
+                        valBinding="true" 
+                        Style="{DynamicResource genAddressStreetStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="AddressNumber" 
+                        cntMargin="280,0,10,0"
+                        cntTabOrder="5"
+                        valBinding="true" 
+                        Style="{DynamicResource genAddressNumberStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="AddressFloor" 
+                        cntMargin="375,0,10,0"
+                        cntTabOrder="6"
+                        valBinding="true" 
+                        Style="{DynamicResource genAddressFloorStyle}"/>
+                    <erp:ccCboCities Grid.Row="7" x:Name="CityID" 
+                        cntTabOrder="7"
+                        valBinding="true" 
+                        cntIsRequired="true"
+                        Style="{DynamicResource genCities1Style}"/>
+                    <cc:ccLblMaskedTextBox Grid.Row="7" x:Name="AddressPostalCode" 
+                        cntMargin="345,0,10,0"
+                        cntTabOrder="8"
+                        valBinding="true" 
+                        Style="{DynamicResource genPostalCode2Style}"/>
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="Email" 
+                        cntTabOrder="9"
+                        valBinding="true" 
+                        Style="{DynamicResource genEmailStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="9" x:Name="Phone" 
+                        cntTabOrder="10"
+                        valBinding="true" 
+                        Style="{DynamicResource genPhoneStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="10" x:Name="Fax" 
+                        cntTabOrder="10" Key="Fax:"
+                        valBinding="true" 
+                        Style="{DynamicResource genPhoneStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="11" x:Name="Contact" 
+                        Key="Contacto:" 
+                        cntTabOrder="13"
+                        valWidth="320" 
+                        valBinding="True"   
+                        txtMaxLength="200"
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="12" x:Name="Schedule" 
+                        Key="Horario Comercial:" 
+                        cntTabOrder="14"
+                        valWidth="320" 
+                        valBinding="True"
+                        txtMaxLength="200" 
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="13" x:Name="Note" 
+                        cntTabOrder="11" 
+                        valBinding="true" 
+                        Style="{DynamicResource genNoteHStyle}"/>  
+                </Grid>
+            </cc:bcTabItem>
+            <cc:bcTabItem x:Name="Tab1" Header="Adicionales"
+                Style="{DynamicResource TamItemFormStyle}">
+                <Grid x:Name="grdChildForm1" Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10px"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>                        
+                    </Grid.RowDefinitions>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="z_Name" 
+                        Key="Nombre:" valWidth="270"
+                        valBinding="True" 
+                        Style="{DynamicResource LbvTextBlockStyle}"/>
+                    <cc:ceDataGrid x:Name="dtgCarrierZones" Grid.Row="2" Margin="10,10,10,10" 
+                            Width="350" Height="80" CanUserAddRows="False"
+                            CanUserDeleteRows="False" cntIsRequired="False"
+                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding CarrierZoneName}" 
+                                Header="ZONA" Width="200" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridCheckBoxColumn Binding="{Binding ZonDefault}" 
+                                Header="PRE" Width="40" IsReadOnly="False"/>
+                            <DataGridTextColumn Header="HORA" Width="40"
+                                Binding="{Binding PickupTime, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                            </DataGridTextColumn>
+                            <DataGridCheckBoxColumn Binding="{Binding Active}" 
+                                Header="ACT" Width="40" IsReadOnly="False"/>
+                        </DataGrid.Columns>
+                    </cc:ceDataGrid>                    
+                    <cc:ccLblCheckBox Grid.Row="3" x:Name="OwnCarrier" 
+                        Key="Transporte Propio:" cntTabOrder="14" 
+                        valBinding="True" 
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="3" x:Name="DirDispatch" 
+                        Key="Despacho Directo:" cntTabOrder="14" 
+                        valBinding="True" 
+                        cntMargin="100,0,10,0" lblWidth="150"    
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="4" x:Name="PickupRequest" 
+                        Key="Contactar:" cntTabOrder="14" 
+                        valBinding="True" 
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="4" x:Name="DeliveryPayment" 
+                        Key="Contrareembolso:" cntTabOrder="14" 
+                        valBinding="True" 
+                        cntMargin="100,0,10,0" lblWidth="150"           
+                        Style="{DynamicResource LblCheckBoxStyle}"/>                    
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="DeliveryHour" 
+                        Key="Horas de Entrega:" cntTabOrder="12"
+                        valBinding="true" valWidth="30" txtMaxLength="3"
+                        txtStringFormatEnabled="###" txtStringFormatDisabled="000;;###"               
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="PickupTime" 
+                        Key="Horario de Retiro:" cntTabOrder="12"
+                        valBinding="true" valWidth="35" 
+                        cntMargin="100,0,10,0" lblWidth="150"                                     
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="6" x:Name="DMon" 
+                        Key="Lun:" cntTabOrder="13" 
+                        valBinding="True" lblWidth="25"     
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="6" x:Name="DTue" 
+                        Key="Mar:" cntTabOrder="14" 
+                        valBinding="True" lblWidth="25" 
+                        cntMargin="125,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="6" x:Name="DWed" 
+                        Key="Mie:" cntTabOrder="14" 
+                        valBinding="True" lblWidth="25" 
+                        cntMargin="175,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="6" x:Name="DThu" 
+                        Key="Jue:" cntTabOrder="14" 
+                        valBinding="True" lblWidth="25" 
+                        cntMargin="225,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="6" x:Name="DFri" 
+                        Key="Vie:" cntTabOrder="14" 
+                        valBinding="True" lblWidth="25" 
+                        cntMargin="275,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="6" x:Name="DSat" 
+                        Key="Sab:" cntTabOrder="14" 
+                        valBinding="True" lblWidth="25" 
+                        cntMargin="325,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="7" x:Name="CDay" 
+                        Key="Distribucion de Frio:" cntTabOrder="13" 
+                        valBinding="True"      
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="7" x:Name="CFri" 
+                        Key="Vie:" cntTabOrder="14" 
+                        valBinding="True" lblWidth="25" 
+                        cntMargin="125,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="7" x:Name="CSat" 
+                        Key="Sab:" cntTabOrder="14" 
+                        valBinding="True" lblWidth="25" 
+                        cntMargin="175,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="7" x:Name="CBox" 
+                        Key="Embalaje Separado:" cntTabOrder="14" 
+                        valBinding="True" lblWidth="95" 
+                        cntMargin="255,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="ShipFileEmail" 
+                        cntTabOrder="9" Key="Email Archivos:"
+                        valBinding="true" lblWidth="100"
+                        Style="{DynamicResource genEmailStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="9" x:Name="ShipFileEsp" 
+                        Key="Formato Especial:" cntTabOrder="13" 
+                        valBinding="True"      
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="9" x:Name="ShipFileTxt" 
+                        Key="Txt:" cntTabOrder="14" 
+                        valBinding="True" lblWidth="25" 
+                        cntMargin="125,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="9" x:Name="ShipFileXls" 
+                        Key="Xls:" cntTabOrder="14" 
+                        valBinding="True" lblWidth="25" 
+                        cntMargin="175,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="9" x:Name="ShipFilePdf" 
+                        Key="Pdf:" cntTabOrder="14" 
+                        valBinding="True" lblWidth="25" 
+                        cntMargin="225,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="9" x:Name="ShipFileZip" 
+                        Key="Comprimir:" lblWidth="60"
+                        valBinding="True" cntMargin="290,0,0,0"      
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="10" x:Name="ShipTxtHeader" 
+                        Key="Encabezado:" valBinding="True" 
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="10" x:Name="ShipTxtSchema" 
+                        Key="Esquema:" 
+                        valBinding="True" lblWidth="55" 
+                        cntMargin="125,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="10" x:Name="ShipTxtFixed" 
+                        Key="Ancho Fijo:" 
+                        valBinding="True" lblWidth="65" 
+                        cntMargin="205,0,10,0"              
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="10" x:Name="ShipTxtSeparator" 
+                        Key="Separador:" lblWidth="65" cntMargin="285,0,10,0"
+                        valWidth="15" valBinding="True" txtMaxLength="1"
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
+                </Grid>
+            </cc:bcTabItem>
+        </TabControl>
+    </Grid>
+</ui:cnCRUD>

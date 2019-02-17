@@ -1,0 +1,41 @@
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsSalesManagers"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
+             xmlns:wpf="clr-namespace:AppWPF;assembly=AppWPF"  
+             xmlns:my="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1" Margin="10,0,10,10"
+            Width="370" Height="300" 
+            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS AGENTES DE VENTA"  
+            DataGridRowDelete="dtgParent_DataGridRowDelete"                       
+            Style="{DynamicResource DataGridEditErrorStyle}">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="AGENTES DE VENTA" Width="300" IsReadOnly="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <wpf:dgCboUsers Style="{DynamicResource ComboBoxGridStyle}"  
+                                cboParentName="UserName"
+                                SelectedValue="{Binding Path=UserID, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridCheckBoxColumn Binding="{Binding Active}" Header="ACT"
+                    IsReadOnly="False"  Width="40"/>
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+    </Grid>
+</ui:cnRegs>
+ 

@@ -1,0 +1,32 @@
+﻿<ui:cnCRUD x:Class="AppDRO.cnCrudBusinessAgentTypes"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:local="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="BAgentTypeID" cntEvalEnable="False"
+             cntQueryOrder="BAgentTypeID"
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm"
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="BAgentTypeID" 
+                    cntTabOrder="1"
+                    valWidth="25" txtMaxLength="2"
+                    txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
+                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
+                    Key="Nombre:" cntTabOrder="2"
+                    cntIsGridQuery="true"     
+                    valWidth="200" txtCharacterCasing="Upper" 
+                    cntIsRequired="true"     
+                    valBinding="True"      
+                    Style="{DynamicResource LbvTextBoxStyle}"/>
+    </Grid>
+</ui:cnCRUD>

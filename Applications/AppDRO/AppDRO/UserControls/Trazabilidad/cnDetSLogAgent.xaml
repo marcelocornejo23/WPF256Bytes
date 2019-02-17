@@ -1,0 +1,78 @@
+﻿<ui:ucDocDet x:Class="AppDRO.cnDetSLogAgent"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"               
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
+             xmlns:dro="clr-namespace:AppDRO" 
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid Background="{DynamicResource DocEntBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="5px"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="LogAgentID" 
+            cntTabOrder="1" cntMargin="50,0,0,0"
+            valWidth="45" txtMaxLength="5"
+            txtStringFormatEnabled="#####" txtStringFormatDisabled="00000;;#####"     
+            Style="{DynamicResource wpfIHAutoIncrementalStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
+            Key="Nombre / Razón Social:" cntTabOrder="3" cntMargin="105,0,0,0"
+            cntIsGridQuery="true" txtMaxLength="40"    
+            valWidth="255" txtCharacterCasing="Upper" 
+            cntIsRequired="true"     
+            valBinding="True"      
+            Style="{DynamicResource LbhTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="AddressStreet" 
+            cntTabOrder="1"
+            valBinding="true" 
+            Style="{DynamicResource genAddressStreetStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="AddressNumber" 
+            Key="Nº:" lblWidth="20"                         
+            cntMargin="280,0,10,0"
+            cntTabOrder="2"
+            valBinding="true" 
+            Style="{DynamicResource genAddressNumberStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="AddressFloor" 
+            Key="P:" lblWidth="15" valWidth="25"
+            cntMargin="360,0,10,0"
+            cntTabOrder="3"
+            valBinding="true" 
+            Style="{DynamicResource genAddressFloorStyle}"/>
+        <erp:ccCboCities Grid.Row="3" x:Name="CityID" 
+            cntTabOrder="9"
+            valBinding="true" 
+            cntIsRequired="true"
+            cntIsGridQuery="true"       
+            Style="{DynamicResource genCities1Style}"/>
+        <erp:ccCboIva Grid.Row="4" x:Name="IvaID" 
+            valBinding="true" 
+            valWidth="175"
+            cntIsRequired="true"
+            Style="{DynamicResource accIvaStyle}"/>
+        <cc:ccLblTextBox Grid.Row="4" x:Name="Cuit" 
+            cntTabOrder="9"
+            cntIsRequired="true"  
+            valBinding="True"   
+            cntMargin="280,0,10,0"                         
+            Style="{DynamicResource accCuitStyle}"/>   
+        <dro:ccCboAgentTypes Grid.Row="5" x:Name="ATypeID" 
+            Key="Tipo de Agente:"
+            valBinding="true" 
+            valWidth="175"
+            cntIsRequired="true"                             
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="5" x:Name="Gln" 
+            valBinding="true" cntIsRequired="true" 
+            cntMargin="270,0,10,0"
+            Style="{DynamicResource proGlnStyle}"/>
+    </Grid>
+</ui:ucDocDet>

@@ -1,0 +1,58 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sto].[uspGetDocsSerialsDetail]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspGetDocsSerialsDetail]
+GO
+
+Create Procedure [sto].[uspGetDocsSerialsDetail]
+	(
+		@Doc char(2),@DocID int,@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		If @Doc='IC' or @Doc='IN'
+			Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
+				a.WareHID,WareHName=isnull(b.Name,''),
+				a.ProductID,c.ProductName,c.Detail,
+				a.BatchID,Batch=c.BatchName,c.VtoDate,c.Gtin,
+				a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
+				Quantity=case when a.Quantity<0 then a.Quantity*-1 
+					else a.Quantity end,a.SNTInf,a.TransNum,
+				a.PackID,PackCode=isnull(d.LabelCode,'')
+				From [sto].[Movements] a
+				Left Outer Join [sto].[WareHouses] b On a.WareHID=b.WareHID
+				Left Outer Join [pro].[vProdSeries] c On a.SerialID=c.SerialID
+				Left Outer Join [pro].[ProdPacks] d On a.PackID=d.PackID
+				Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID
+				Where a.Ing=@Doc and a.IngID=@DocID and a.SerialID<>0
+		Else
+			Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
+				a.WareHID,WareHName=isnull(b.Name,''),
+				a.ProductID,c.ProductName,c.Detail,
+				a.BatchID,Batch=c.BatchName,c.VtoDate,c.Gtin,
+				a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
+				Quantity=case when a.Quantity<0 then a.Quantity*-1 
+					else a.Quantity end,a.SNTInf,a.TransNum,
+				a.PackID,PackCode=isnull(d.LabelCode,'')
+				From [sto].[Movements] a
+				Left Outer Join [sto].[WareHouses] b On a.WareHID=b.WareHID
+				Left Outer Join [pro].[vProdSeries] c On a.SerialID=c.SerialID
+				Left Outer Join [pro].[ProdPacks] d On a.PackID=d.PackID
+				Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID
+				Where a.Doc=@Doc and a.DocID=@DocID and a.SerialID<>0
+					and case when a.Doc in ('AN','TR','OT','OD') and a.Quantity<0 
+					then 0 else 1 end=1
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+

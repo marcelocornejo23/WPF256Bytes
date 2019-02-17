@@ -1,0 +1,75 @@
+﻿<ui:cnReps x:Class="AppDRO.cnRepsStockSerials"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:my="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+      
+      
+        
+        <my:ccCboProducts Grid.Row="0" x:Name="ProductID" 
+            Style="{DynamicResource proProductRepStyle}"/>
+        <my:ccCboProdSerials Grid.Row="0" x:Name="SerialID" 
+            Style="{DynamicResource proProdSerialRepStyle}"/>
+        <my:ccCboBatchs Grid.Row="1" x:Name="BatchID" 
+            Style="{DynamicResource proBatchRepStyle}"/>
+        <my:ccCboStocks Grid.Row="2" x:Name="StockID" 
+            Key="Stock:" valBinding="true" valWidth="250"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboWareHouses Grid.Row="3" x:Name="WareHID" 
+            Key="Deposito:" valBinding="true" valWidth="250"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+
+        <cc:ccLblDatePicker Grid.Row="3" x:Name="DateIni" 
+            Key="Desde:" valBinding="True"
+            Style="{DynamicResource wpfDateNowStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="3" x:Name="DateEnd" 
+            Key="Hasta:" valBinding="True"
+            cntMargin="235,0,0,0"
+            Style="{DynamicResource wpfDateNowStyle}"/>
+
+        <my:ccCboLaboratories Grid.Row="4" x:Name="LaboratoryID" 
+                Key="Laboratorio:" valBinding="true" 
+                valWidth="250" cboUnClassifiedID="10000" 
+                Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboDrugs Grid.Row="5" x:Name="DrugID" 
+                Key="Droga:" valBinding="true" 
+                valWidth="250" cboUnClassifiedID="10000"
+                Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboProductTypes Grid.Row="6" x:Name="PTypeID" 
+                Key="Tipo de Producto:" valBinding="true" 
+                valWidth="250" cboUnClassifiedID="100"
+                Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboConservationTemps Grid.Row="7" x:Name="CTempID" 
+                Key="Temperatura:" valBinding="true" 
+                valWidth="250" cboUnClassifiedID="100" 
+                Style="{DynamicResource RbvComboBoxStyle}"/>        
+        <my:ccCboProductGroups Grid.Row="8" x:Name="ProdGroupID" 
+                Key="Grupo:" valBinding="true" valWidth="250"
+                Style="{DynamicResource RbvComboBoxStyle}"/>
+
+    </Grid>
+</ui:cnReps>

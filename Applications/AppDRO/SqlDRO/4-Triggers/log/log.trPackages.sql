@@ -1,0 +1,180 @@
+﻿IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[log].[fiPackagesDetail]'))
+	Drop Trigger [log].[fiPackagesDetail]
+IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[log].[fdPackagesDetail]'))
+	Drop Trigger [log].[fdPackagesDetail]
+IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[log].[fuPackagesBoxes]'))
+	Drop Trigger [log].[fuPackagesBoxes]
+IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[log].[fiPackages]'))
+	Drop Trigger [log].[fiPackages]
+IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[log].[fdPackages]'))
+	Drop Trigger [log].[fdPackages]
+GO
+
+Create Trigger [log].[fdPackages] On [log].[Packages] For Delete
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Delete From [log].[PreShipments]
+			Where PackID In (Select PackID From Deleted Where ShipTypeID=9)
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Trigger [log].[fiPackages] On [log].[Packages] For Insert
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Insert Into [log].[PackagesBoxes]
+			(PackID,BoxNum)
+			Select i.PackID,
+				BoxNum=row_number() over(partition by i.PackID order by i.PackID)
+				From Inserted i
+				Cross Apply [tmp].[ufnNumbers](1,i.Boxes,1)
+				Where i.BoxGeneric=0
+				Order By i.PackID
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Trigger [log].[fiPackagesDetail] On [log].[PackagesDetail] For Insert As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Declare @ShipTypeID tinyint=1
+		Update [sal].[WorkOrders] Set PackID=z.PackID
+			From [sal].[WorkOrders] y,
+			(Select a.SendID,a.PackID From Inserted a
+				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
+				Where b.ShipTypeID=@ShipTypeID) z
+			Where y.WorkID=z.SendID
+		Set @ShipTypeID=2
+		Update [pur].[Devolutions] Set PackID=z.PackID
+			From [pur].[Devolutions] y,
+			(Select a.SendID,a.PackID From Inserted a
+				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
+				Where b.ShipTypeID=@ShipTypeID) z
+			Where y.DocID=z.SendID
+		Set @ShipTypeID=3
+		Update [sto].[Destructions] Set PackID=z.PackID
+			From [sto].[Destructions] y,
+			(Select a.SendID,a.PackID From Inserted a
+				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
+				Where b.ShipTypeID=@ShipTypeID) z
+			Where y.DocID=z.SendID
+		Set @ShipTypeID=4
+		Update [sal].[DevRejected] Set PackID=z.PackID
+			From [sal].[DevRejected] y,
+			(Select a.SendID,a.PackID From Inserted a
+				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
+				Where b.ShipTypeID=@ShipTypeID) z
+			Where y.DocID=z.SendID
+		Set @ShipTypeID=5
+		Update [log].[DeliveryNotes] Set PackID=z.PackID
+			From [log].[DeliveryNotes] y,
+			(Select a.SendID,a.PackID From Inserted a
+				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
+				Where b.ShipTypeID=@ShipTypeID) z
+			Where y.DocID=z.SendID
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Trigger [log].[fdPackagesDetail] On [log].[PackagesDetail] For Delete As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Declare @ShipTypeID tinyint=1
+		Update [sal].[WorkOrders] Set PackID=0
+			From [sal].[WorkOrders] y,
+			(Select a.SendID From Deleted a
+				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
+				Where b.ShipTypeID=@ShipTypeID) z
+			Where y.WorkID=z.SendID
+		Set @ShipTypeID=2
+		Update [pur].[Devolutions] Set PackID=0
+			From [pur].[Devolutions] y,
+			(Select a.SendID From Deleted a
+				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
+				Where b.ShipTypeID=@ShipTypeID) z
+			Where y.DocID=z.SendID
+		Set @ShipTypeID=3
+		Update [sto].[Destructions] Set PackID=0
+			From [sto].[Destructions] y,
+			(Select a.SendID From Deleted a
+				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
+				Where b.ShipTypeID=@ShipTypeID) z
+			Where y.DocID=z.SendID
+		Set @ShipTypeID=4
+		Update [sal].[DevRejected] Set PackID=0
+			From [sal].[DevRejected] y,
+			(Select a.SendID From Deleted a
+				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
+				Where b.ShipTypeID=@ShipTypeID) z
+			Where y.DocID=z.SendID
+		Set @ShipTypeID=5
+		Update [log].[DeliveryNotes] Set PackID=0
+			From [log].[DeliveryNotes] y,
+			(Select a.SendID From Deleted a
+				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
+				Where b.ShipTypeID=@ShipTypeID) z
+			Where y.DocID=z.SendID
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Trigger [log].[fuPackagesBoxes] On [log].[PackagesBoxes] For Update As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		If Update(ShipID)
+			Update [log].[Packages]
+				Set State=case when z.BoxDes=0 then ' ' when z.BoxDes=y.Boxes then 'X'
+					else 'P' end
+				From [log].[Packages] y,
+				(Select a.PackID,BoxDes=sum(case when b.ShipID=0 then 0 else 1 end)
+					From [log].[Packages] a
+					Left Outer Join [log].[PackagesBoxes] b On a.PackID=b.PackID
+					Where a.PackID In (Select PackID From Inserted Group By PackID)
+					Group By a.PackID) z
+				Where y.PackID=z.PackID
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+

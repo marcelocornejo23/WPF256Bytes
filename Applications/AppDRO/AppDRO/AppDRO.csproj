@@ -1,0 +1,1543 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{957620AE-D72E-4065-AFF0-CBE34BBB187F}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AppDRO</RootNamespace>
+    <AssemblyName>AppDRO</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>C:\256Bytes\Deploy\AppDRO\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Unc</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
+    <ProductName>ERP Drogueria</ProductName>
+    <PublisherName>256Bytes</PublisherName>
+    <ApplicationRevision>124</ApplicationRevision>
+    <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <CreateDesktopShortcut>true</CreateDesktopShortcut>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <BootstrapperComponentsUrl>\\VSBOSCH02\Applications%24\PreRequisities\</BootstrapperComponentsUrl>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>256Bytes.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Win32Resource>
+    </Win32Resource>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>E08A6D1F86E8A55BFCC56BE0FDE8524E73DC613D</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>AppDRO_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AppWPF">
+      <HintPath>..\..\AppWPF\AppWPF\bin\Debug\AppWPF.exe</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportAppServer.ClientDoc, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.Controllers, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportAppServer.ReportDefModel, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="PresentationFramework.Aero2" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="CustomControls\Acreedores\cboPFacTypes.cs" />
+    <Compile Include="CustomControls\Acreedores\cboPLaboratories.cs" />
+    <Compile Include="CustomControls\Acreedores\cboPLogAgents.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboDrugDosagePower.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboDrugProducts.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboProductDrugs.cs" />
+    <Compile Include="CustomControls\Compras\cboCosts.cs" />
+    <Compile Include="CustomControls\Compras\cboPanelGroups.cs" />
+    <Compile Include="CustomControls\Compras\cboPPriceList.cs" />
+    <Compile Include="CustomControls\Deudores\cboAccountsManagers.cs" />
+    <Compile Include="CustomControls\Deudores\cboSalesManagers.cs" />
+    <Compile Include="CustomControls\Deudores\cboSalesPersons.cs" />
+    <Compile Include="CustomControls\Deudores\cboSFacTypes.cs" />
+    <Compile Include="CustomControls\Deudores\cboSLogAgents.cs" />
+    <Compile Include="CustomControls\General\cboColdTypes.cs" />
+    <Compile Include="CustomControls\Logistica\cboBoxes.cs" />
+    <Compile Include="CustomControls\Logistica\cboBoxTypes.cs" />
+    <Compile Include="CustomControls\Logistica\cboCarrierZones.cs" />
+    <Compile Include="CustomControls\Logistica\cboPanelGroups.cs" />
+    <Compile Include="CustomControls\Logistica\cboSchedules.cs" />
+    <Compile Include="CustomControls\Logistica\cboServiceTypes.cs" />
+    <Compile Include="CustomControls\Productos\cboProdSerials.cs" />
+    <Compile Include="CustomControls\Productos\cboProductGroups.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboErpProdSerials.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboSNTDocs.cs" />
+    <Compile Include="CustomControls\Ventas\cboSProductsDrg.cs" />
+    <Compile Include="CustomControls\Productos\cboProductsFul.cs" />
+    <Compile Include="CustomControls\Productos\cboProductsInf.cs" />
+    <Compile Include="CustomControls\Productos\cboProdSaleTypes.cs" />
+    <Compile Include="CustomControls\Compras\cboPProductsLab.cs" />
+    <Compile Include="CustomControls\Stock\cboIngs.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboEventGroups.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboPanelGroups.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboTransTypes.cs" />
+    <Compile Include="CustomControls\Vendedores\cboBusinessAgentTypes.cs" />
+    <Compile Include="CustomControls\Ventas\cboPanelGroups.cs" />
+    <Compile Include="CustomControls\Ventas\cboSDevOrderTypes.cs" />
+    <Compile Include="Reports\Acreedores\dsRepAcreedores.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsRepAcreedores.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Acreedores\rpSuppliers.cs">
+      <DependentUpon>rpSuppliers.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Deudores\dsComFactura.cs">
+      <DependentUpon>dsComFactura.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Deudores\dsRepDeudores.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsRepDeudores.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Deudores\rpCustomers.cs">
+      <DependentUpon>rpCustomers.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Deudores\rpFactura.cs">
+      <DependentUpon>rpFactura.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Logistica\dsRepLogistica.cs">
+      <DependentUpon>dsRepLogistica.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Logistica\dsRepLogistica.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsRepLogistica.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Logistica\rpDispatchs.cs">
+      <DependentUpon>rpDispatchs.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Logistica\rpPenDispatchs.cs">
+      <DependentUpon>rpPenDispatchs.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Logistica\rpPreDispatchs.cs">
+      <DependentUpon>rpPreDispatchs.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Productos\dsRepProductos.cs">
+      <DependentUpon>dsRepProductos.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Productos\dsRepProductos.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsRepProductos.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Stock\dsRepStocks.cs">
+      <DependentUpon>dsRepStocks.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Stock\dsRepStocks.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsRepStocks.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Trazabilidad\dsRepTrazabilidad.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsRepTrazabilidad.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Trazabilidad\rpTransacErrDet.cs">
+      <DependentUpon>rpTransacErrDet.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Trazabilidad\rpTransacErrSum.cs">
+      <DependentUpon>rpTransacErrSum.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Trazabilidad\rpTransacPenDet.cs">
+      <DependentUpon>rpTransacPenDet.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Trazabilidad\rpTransacInfDet.cs">
+      <DependentUpon>rpTransacInfDet.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Vendedores\dsRepVendedores.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsRepVendedores.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Deudores\dsComFactura.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsComFactura.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Ventas\dsRepVentas.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsRepVentas.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Tasks\rpBase.cs">
+      <DependentUpon>rpBase.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="UserControls\Acreedores\cnCrudPFacTypes.xaml.cs">
+      <DependentUpon>cnCrudPFacTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Acreedores\cnCrudSuppliers.xaml.cs">
+      <DependentUpon>cnCrudSuppliers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Acreedores\cnRepsSuppliers.xaml.cs">
+      <DependentUpon>cnRepsSuppliers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AlfaBeta\cnCrudAdministrationMethods.xaml.cs">
+      <DependentUpon>cnCrudAdministrationMethods.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AlfaBeta\cnCrudControlTypes.xaml.cs">
+      <DependentUpon>cnCrudControlTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AlfaBeta\cnCrudDosageForms.xaml.cs">
+      <DependentUpon>cnCrudDosageForms.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AlfaBeta\cnCrudDrugs.xaml.cs">
+      <DependentUpon>cnCrudDrugs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AlfaBeta\cnCrudLaboratories.xaml.cs">
+      <DependentUpon>cnCrudLaboratories.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AlfaBeta\cnCrudMultiDrugs.xaml.cs">
+      <DependentUpon>cnCrudMultiDrugs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AlfaBeta\cnCrudSaleTypes.xaml.cs">
+      <DependentUpon>cnCrudSaleTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AlfaBeta\cnCrudSizeTypes.xaml.cs">
+      <DependentUpon>cnCrudSizeTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AlfaBeta\cnCrudTherapeuticClass.xaml.cs">
+      <DependentUpon>cnCrudTherapeuticClass.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AlfaBeta\cnCrudUnitsOfMeasurement.xaml.cs">
+      <DependentUpon>cnCrudUnitsOfMeasurement.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AlfaBeta\cnCrudUnitTypes.xaml.cs">
+      <DependentUpon>cnCrudUnitTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnDetProdSerial.xaml.cs">
+      <DependentUpon>cnDetProdSerial.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnDetProduct.xaml.cs">
+      <DependentUpon>cnDetProduct.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnDetPLogAgent.xaml.cs">
+      <DependentUpon>cnDetPLogAgent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnDetSLogAgent.xaml.cs">
+      <DependentUpon>cnDetSLogAgent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnRegPLogAgent .xaml.cs">
+      <DependentUpon>cnRegPLogAgent .xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnRegProdSerial.xaml.cs">
+      <DependentUpon>cnRegProdSerial.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnRegProduct.xaml.cs">
+      <DependentUpon>cnRegProduct.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnRegSLogAgent.xaml.cs">
+      <DependentUpon>cnRegSLogAgent.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnRegsTransacAnn.xaml.cs">
+      <DependentUpon>cnRegsTransacAnn.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnRegsTransacErr.xaml.cs">
+      <DependentUpon>cnRegsTransacErr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRegsSisClipper.xaml.cs">
+      <DependentUpon>cnRegsSisClipper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRegsNCFactDupl.xaml.cs">
+      <DependentUpon>cnRegsNCFactDupl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\cnCrudPDevOrderTypes.xaml.cs">
+      <DependentUpon>cnCrudPDevOrderTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\cnCrudCosts.xaml.cs">
+      <DependentUpon>cnCrudCosts.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\cnDocsPDevolutions.xaml.cs">
+      <DependentUpon>cnDocsPDevolutions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\cnDocsPDevOrders.xaml.cs">
+      <DependentUpon>cnDocsPDevOrders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\cnDocsPQuoteRequest.xaml.cs">
+      <DependentUpon>cnDocsPQuoteRequest.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\cnCrudPPanelGroups.xaml.cs">
+      <DependentUpon>cnCrudPPanelGroups.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\cnCrudPPriceList.xaml.cs">
+      <DependentUpon>cnCrudPPriceList.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\cnDocsPOrders.xaml.cs">
+      <DependentUpon>cnDocsPOrders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\cnDocsPPricesList.xaml.cs">
+      <DependentUpon>cnDocsPPricesList.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\cnDocsPReceivings.xaml.cs">
+      <DependentUpon>cnDocsPReceivings.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\cnRegsPPriceBase.xaml.cs">
+      <DependentUpon>cnRegsPPriceBase.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\Templates\cnTemOPTenders.xaml.cs">
+      <DependentUpon>cnTemOPTenders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\Templates\ucDocViewsPPrice.xaml.cs">
+      <DependentUpon>ucDocViewsPPrice.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnCrudCustomers.xaml.cs">
+      <DependentUpon>cnCrudCustomers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnCrudSFacTypes.xaml.cs">
+      <DependentUpon>cnCrudSFacTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRegsAccountsManagers.xaml.cs">
+      <DependentUpon>cnRegsAccountsManagers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRegsNCFactAnul.xaml.cs">
+      <DependentUpon>cnRegsNCFactAnul.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRegsSalesManagers.xaml.cs">
+      <DependentUpon>cnRegsSalesManagers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRegsSalesPersons.xaml.cs">
+      <DependentUpon>cnRegsSalesPersons.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRepsCustomers.xaml.cs">
+      <DependentUpon>cnRepsCustomers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRepsSInvDocs.xaml.cs">
+      <DependentUpon>cnRepsSInvDocs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Gerencia\cnProcUpdGral.xaml.cs">
+      <DependentUpon>cnProcUpdGral.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnCrudCarrierZones.xaml.cs">
+      <DependentUpon>cnCrudCarrierZones.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnCrudBoxes.xaml.cs">
+      <DependentUpon>cnCrudBoxes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnCrudBoxTypes.xaml.cs">
+      <DependentUpon>cnCrudBoxTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnCrudCarriers.xaml.cs">
+      <DependentUpon>cnCrudCarriers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnCrudDeliveryPerson.xaml.cs">
+      <DependentUpon>cnCrudDeliveryPerson.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnCrudLPanelGroups.xaml.cs">
+      <DependentUpon>cnCrudLPanelGroups.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnCrudSchedules.xaml.cs">
+      <DependentUpon>cnCrudSchedules.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnCrudServiceTypes.xaml.cs">
+      <DependentUpon>cnCrudServiceTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnCrudShipTypes.xaml.cs">
+      <DependentUpon>cnCrudShipTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnProcShipFiles.xaml.cs">
+      <DependentUpon>cnProcShipFiles.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnRegsDispatchs.xaml.cs">
+      <DependentUpon>cnRegsDispatchs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnRegsPreDispatchs.xaml.cs">
+      <DependentUpon>cnRegsPreDispatchs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnRegsReEntries.xaml.cs">
+      <DependentUpon>cnRegsReEntries.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnRepsDispatchs.xaml.cs">
+      <DependentUpon>cnRepsDispatchs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\cnRepsPreDispatchs.xaml.cs">
+      <DependentUpon>cnRepsPreDispatchs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Logistica\ucPanelReEntry.xaml.cs">
+      <DependentUpon>ucPanelReEntry.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Productos\cnCrudBatchs.xaml.cs">
+      <DependentUpon>cnCrudBatchs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Productos\cnCrudConservationTemps.xaml.cs">
+      <DependentUpon>cnCrudConservationTemps.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Productos\cnCrudProdSaleTypes.xaml.cs">
+      <DependentUpon>cnCrudProdSaleTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Productos\cnCrudProdSerials.xaml.cs">
+      <DependentUpon>cnCrudProdSerials.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Productos\cnCrudProdPacks.xaml.cs">
+      <DependentUpon>cnCrudProdPacks.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Productos\cnCrudProducts.xaml.cs">
+      <DependentUpon>cnCrudProducts.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Productos\cnCrudProductTypes.xaml.cs">
+      <DependentUpon>cnCrudProductTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\AlfaBeta\cnProcUpdAlfaBeta.xaml.cs">
+      <DependentUpon>cnProcUpdAlfaBeta.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Productos\cnGrtProduct.xaml.cs">
+      <DependentUpon>cnGrtProduct.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Productos\cnGrdProduct.xaml.cs">
+      <DependentUpon>cnGrdProduct.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnDocsAdjusmentsNeg.xaml.cs">
+      <DependentUpon>cnDocsAdjusmentsNeg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnDocsAdjustmentsPos.xaml.cs">
+      <DependentUpon>cnDocsAdjustmentsPos.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnDocsDesOrders.xaml.cs">
+      <DependentUpon>cnDocsDesOrders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnDocsDestructions.xaml.cs">
+      <DependentUpon>cnDocsDestructions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnDocsLosses.xaml.cs">
+      <DependentUpon>cnDocsLosses.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnDocsSerOrders.xaml.cs">
+      <DependentUpon>cnDocsSerOrders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnDocsTransfers.xaml.cs">
+      <DependentUpon>cnDocsTransfers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnProdExpSto.xaml.cs">
+      <DependentUpon>cnProdExpSto.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnRepsStockSerials.xaml.cs">
+      <DependentUpon>cnRepsStockSerials.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Productos\cnRepsProducts.xaml.cs">
+      <DependentUpon>cnRepsProducts.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnCrudWareHouses.xaml.cs">
+      <DependentUpon>cnCrudWareHouses.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnCrudStocks.xaml.cs">
+      <DependentUpon>cnCrudStocks.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnDocsInventories.xaml.cs">
+      <DependentUpon>cnDocsInventories.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnRepsStockExps.xaml.cs">
+      <DependentUpon>cnRepsStockExps.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Stock\cnRepsStockProducts.xaml.cs">
+      <DependentUpon>cnRepsStockProducts.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnCrudAgentTypes.xaml.cs">
+      <DependentUpon>cnCrudAgentTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnCrudAnexos.xaml.cs">
+      <DependentUpon>cnCrudAnexos.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnCrudErrorTypes.xaml.cs">
+      <DependentUpon>cnCrudErrorTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnCrudEventGroups.xaml.cs">
+      <DependentUpon>cnCrudEventGroups.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnCrudEvents.xaml.cs">
+      <DependentUpon>cnCrudEvents.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnCrudEventTypes.xaml.cs">
+      <DependentUpon>cnCrudEventTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnCrudIncludeTypes.xaml.cs">
+      <DependentUpon>cnCrudIncludeTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnCrudTPanelGroups.xaml.cs">
+      <DependentUpon>cnCrudTPanelGroups.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnRegsTransacInf.xaml.cs">
+      <DependentUpon>cnRegsTransacInf.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnRepsTransacAnn.xaml.cs">
+      <DependentUpon>cnRepsTransacAnn.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnRepsTransacErr.xaml.cs">
+      <DependentUpon>cnRepsTransacErr.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Trazabilidad\cnRepsTransInf.xaml.cs">
+      <DependentUpon>cnRepsTransInf.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Vendedores\cnCrudBusinessAgents.xaml.cs">
+      <DependentUpon>cnCrudBusinessAgents.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Vendedores\cnCrudBusinessAgentTypes.xaml.cs">
+      <DependentUpon>cnCrudBusinessAgentTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnCrudSDevOrderTypes.xaml.cs">
+      <DependentUpon>cnCrudSDevOrderTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnCrudTenderTypes.xaml.cs">
+      <DependentUpon>cnCrudTenderTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnCrudSPriceList.xaml.cs">
+      <DependentUpon>cnCrudSPriceList.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnCrudSPanelGroups.xaml.cs">
+      <DependentUpon>cnCrudSPanelGroups.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnDocsSInvProds.xaml.cs">
+      <DependentUpon>cnDocsSInvProds.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnDocsSTenders.xaml.cs">
+      <DependentUpon>cnDocsSTenders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnDocsSDispatchNotes.xaml.cs">
+      <DependentUpon>cnDocsSDispatchNotes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnDocsSInvoices.xaml.cs">
+      <DependentUpon>cnDocsSInvoices.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnDocsSBudGets.xaml.cs">
+      <DependentUpon>cnDocsSBudGets.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnGridProdAlt.xaml.cs">
+      <DependentUpon>cnGridProdAlt.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnGridSTenders.xaml.cs">
+      <DependentUpon>cnGridSTenders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnGridProdSst.xaml.cs">
+      <DependentUpon>cnGridProdSst.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnTempSTender.xaml.cs">
+      <DependentUpon>cnTempSTender.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnTempSBudGet.xaml.cs">
+      <DependentUpon>cnTempSBudGet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnTempSDispatch.xaml.cs">
+      <DependentUpon>cnTempSDispatch.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnTempSInvoice.xaml.cs">
+      <DependentUpon>cnTempSInvoice.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnTemOSTenders.xaml.cs">
+      <DependentUpon>cnTemOSTenders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnTemESTenders.xaml.cs">
+      <DependentUpon>cnTemESTenders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnTemESBudgets.xaml.cs">
+      <DependentUpon>cnTemESBudgets.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnTemESGeneral.xaml.cs">
+      <DependentUpon>cnTemESGeneral.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnTemISTenders.xaml.cs">
+      <DependentUpon>cnTemISTenders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnTemISBudgets.xaml.cs">
+      <DependentUpon>cnTemISBudgets.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnTemISGeneral.xaml.cs">
+      <DependentUpon>cnTemISGeneral.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnDocsSOrders.xaml.cs">
+      <DependentUpon>cnDocsSOrders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnDocsSDevOrders.xaml.cs">
+      <DependentUpon>cnDocsSDevOrders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnRegsSInvoices.xaml.cs">
+      <DependentUpon>cnRegsSInvoices.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\cnTempSOrder.xaml.cs">
+      <DependentUpon>cnTempSOrder.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnWorkOrders.xaml.cs">
+      <DependentUpon>cnWorkOrders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\Templates\ucDocViewsTender.xaml.cs">
+      <DependentUpon>ucDocViewsTender.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\ucPanelProducts.xaml.cs">
+      <DependentUpon>ucPanelProducts.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\wiWorkOrders.xaml.cs">
+      <DependentUpon>wiWorkOrders.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Main.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="CustomControls\AlfaBeta\cboAdministrationMethods.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboControlTypes.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboDosageForms.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboDrugs.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboLaboratories.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboMultiDrugs.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboSaleTypes.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboSizeTypes.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboTherapeuticClass.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboUnitsOfMeasurement.cs" />
+    <Compile Include="CustomControls\AlfaBeta\cboUnitTypes.cs" />
+    <Compile Include="CustomControls\Compras\cboPDevOrderTypes.cs" />
+    <Compile Include="CustomControls\Logistica\cboCarriers.cs" />
+    <Compile Include="CustomControls\Logistica\cboDeliveryPerson.cs" />
+    <Compile Include="CustomControls\Logistica\cboShipTypes.cs" />
+    <Compile Include="CustomControls\Productos\cboBatchs.cs" />
+    <Compile Include="CustomControls\Productos\cboConservationTemps.cs" />
+    <Compile Include="CustomControls\Productos\cboProducts.cs" />
+    <Compile Include="CustomControls\Productos\cboProductTypes.cs" />
+    <Compile Include="CustomControls\Stock\cboWareHouses.cs" />
+    <Compile Include="CustomControls\Stock\cboStocks.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboAgentTypes.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboAnexos.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboErrorTypes.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboEvents.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboEventTypes.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboIncludeTypes.cs" />
+    <Compile Include="CustomControls\Vendedores\cboBusinessAgents.cs" />
+    <Compile Include="CustomControls\Ventas\cboTenderTypes.cs" />
+    <Compile Include="CustomControls\Ventas\cboSPriceList.cs" />
+    <Compile Include="Main.xaml.cs">
+      <DependentUpon>Main.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="UserControls\Acreedores\cnCrudPFacTypes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Acreedores\cnCrudSuppliers.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Acreedores\cnRepsSuppliers.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\AlfaBeta\cnCrudAdministrationMethods.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\AlfaBeta\cnCrudControlTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\AlfaBeta\cnCrudDosageForms.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\AlfaBeta\cnCrudDrugs.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\AlfaBeta\cnCrudLaboratories.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\AlfaBeta\cnCrudMultiDrugs.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\AlfaBeta\cnCrudSaleTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\AlfaBeta\cnCrudSizeTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\AlfaBeta\cnCrudTherapeuticClass.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\AlfaBeta\cnCrudUnitsOfMeasurement.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\AlfaBeta\cnCrudUnitTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnDetProdSerial.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnDetProduct.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnDetPLogAgent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnDetSLogAgent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnRegPLogAgent .xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnRegProdSerial.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnRegProduct.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnRegSLogAgent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnRegsTransacAnn.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnRegsTransacErr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRegsSisClipper.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRegsNCFactDupl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Compras\cnCrudPDevOrderTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Compras\cnCrudCosts.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Compras\cnDocsPDevolutions.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Compras\cnDocsPDevOrders.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Compras\cnDocsPQuoteRequest.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Compras\cnCrudPPanelGroups.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Compras\cnCrudPPriceList.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Compras\cnDocsPOrders.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Compras\cnDocsPPricesList.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Compras\cnDocsPReceivings.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Compras\cnRegsPPriceBase.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Compras\Templates\cnTemOPTenders.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Compras\Templates\ucDocViewsPPrice.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Deudores\cnCrudCustomers.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Deudores\cnCrudSFacTypes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRegsAccountsManagers.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRegsNCFactAnul.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRegsSalesManagers.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRegsSalesPersons.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRepsCustomers.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRepsSInvDocs.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Gerencia\cnProcUpdGral.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Logistica\cnCrudCarrierZones.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Logistica\cnCrudBoxes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Logistica\cnCrudBoxTypes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Logistica\cnCrudCarriers.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Logistica\cnCrudDeliveryPerson.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Logistica\cnCrudLPanelGroups.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Logistica\cnCrudSchedules.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Logistica\cnCrudServiceTypes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Logistica\cnCrudShipTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Logistica\cnProcShipFiles.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Logistica\cnRegsDispatchs.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Logistica\cnRegsPreDispatchs.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Logistica\cnRegsReEntries.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Logistica\cnRepsDispatchs.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Logistica\cnRepsPreDispatchs.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Logistica\ucPanelReEntry.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Productos\cnCrudBatchs.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Productos\cnCrudConservationTemps.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Productos\cnCrudProdSaleTypes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Productos\cnCrudProdSerials.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Productos\cnCrudProdPacks.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Productos\cnCrudProducts.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Productos\cnCrudProductTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\AlfaBeta\cnProcUpdAlfaBeta.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Productos\cnGrtProduct.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Productos\cnGrdProduct.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Stock\cnDocsAdjusmentsNeg.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Stock\cnDocsAdjustmentsPos.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Stock\cnDocsDesOrders.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Stock\cnDocsDestructions.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Stock\cnDocsLosses.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Stock\cnDocsSerOrders.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Stock\cnDocsTransfers.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Stock\cnProdExpSto.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Stock\cnRepsStockSerials.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Productos\cnRepsProducts.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Stock\cnCrudWareHouses.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Stock\cnCrudStocks.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Stock\cnDocsInventories.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Stock\cnRepsStockExps.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Stock\cnRepsStockProducts.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnCrudAgentTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnCrudAnexos.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnCrudErrorTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnCrudEventGroups.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnCrudEvents.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnCrudEventTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnCrudIncludeTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnCrudTPanelGroups.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnRegsTransacInf.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnRepsTransacAnn.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnRepsTransacErr.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Trazabilidad\cnRepsTransInf.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Vendedores\cnCrudBusinessAgents.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Vendedores\cnCrudBusinessAgentTypes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Ventas\cnCrudSDevOrderTypes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Ventas\cnCrudTenderTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\cnCrudSPriceList.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\cnCrudSPanelGroups.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Deudores\cnDocsSInvProds.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\cnDocsSTenders.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\cnDocsSDispatchNotes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\cnDocsSInvoices.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\cnDocsSBudGets.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnGridProdAlt.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnGridSTenders.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnGridProdSst.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnTempSTender.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnTempSBudGet.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnTempSDispatch.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnTempSInvoice.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnTemOSTenders.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnTemESTenders.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnTemESBudgets.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnTemESGeneral.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnTemISTenders.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnTemISBudgets.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnTemISGeneral.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\cnDocsSOrders.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Ventas\cnDocsSDevOrders.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Ventas\cnRegsSInvoices.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\cnTempSOrder.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Ventas\cnWorkOrders.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Ventas\Templates\ucDocViewsTender.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Ventas\ucPanelProducts.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Ventas\wiWorkOrders.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Acreedores\rpSuppliers.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpSuppliers.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Deudores\rpCustomers.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpCustomers.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Deudores\rpFactura.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpFactura.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Logistica\rpDispatchs.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpDispatchs.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Logistica\rpPenDispatchs.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpPenDispatchs.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Logistica\rpPreDispatchs.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpPreDispatchs.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Trazabilidad\rpTransacErrDet.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpTransacErrDet.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Trazabilidad\rpTransacErrSum.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpTransacErrSum.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Trazabilidad\rpTransacPenDet.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpTransacPenDet.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Trazabilidad\rpTransacInfDet.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpTransacInfDet.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Tasks\rpBase.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpBase.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="AppDRO_TemporaryKey.pfx" />
+    <None Include="Docs\AlfaBeta\manualsinacentos.dat" />
+    <None Include="Docs\Errores.docx" />
+    <None Include="Docs\IPRAPROBON SOLUCION X 20 ML.docx" />
+    <None Include="Docs\LISTAS DE PRECIOS DE LABORATORIOS.docx" />
+    <None Include="Docs\Productos-Codigos en Ambos Sistemas - Marcelo.xlsx" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Reports\Acreedores\dsRepAcreedores.xsc">
+      <DependentUpon>dsRepAcreedores.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Acreedores\dsRepAcreedores.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsRepAcreedores.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Acreedores\dsRepAcreedores.xss">
+      <DependentUpon>dsRepAcreedores.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Deudores\dsRepDeudores.xsc">
+      <DependentUpon>dsRepDeudores.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Deudores\dsRepDeudores.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsRepDeudores.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Deudores\dsRepDeudores.xss">
+      <DependentUpon>dsRepDeudores.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Logistica\dsRepLogistica.xsc">
+      <DependentUpon>dsRepLogistica.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Logistica\dsRepLogistica.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsRepLogistica.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Logistica\dsRepLogistica.xss">
+      <DependentUpon>dsRepLogistica.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Productos\dsRepProductos.xsc">
+      <DependentUpon>dsRepProductos.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Productos\dsRepProductos.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsRepProductos.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Productos\dsRepProductos.xss">
+      <DependentUpon>dsRepProductos.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Stock\dsRepStocks.xsc">
+      <DependentUpon>dsRepStocks.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Stock\dsRepStocks.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsRepStocks.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Stock\dsRepStocks.xss">
+      <DependentUpon>dsRepStocks.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Trazabilidad\dsRepTrazabilidad.xsc">
+      <DependentUpon>dsRepTrazabilidad.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Trazabilidad\dsRepTrazabilidad.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsRepTrazabilidad.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Trazabilidad\dsRepTrazabilidad.xss">
+      <DependentUpon>dsRepTrazabilidad.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Vendedores\dsRepVendedores.xsc">
+      <DependentUpon>dsRepVendedores.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Vendedores\dsRepVendedores.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsRepVendedores.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Vendedores\dsRepVendedores.xss">
+      <DependentUpon>dsRepVendedores.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Deudores\dsComFactura.xsc">
+      <DependentUpon>dsComFactura.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Deudores\dsComFactura.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsComFactura.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Deudores\dsComFactura.xss">
+      <DependentUpon>dsComFactura.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Ventas\dsRepVentas.xsc">
+      <DependentUpon>dsRepVentas.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Ventas\dsRepVentas.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsRepVentas.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Ventas\dsRepVentas.xss">
+      <DependentUpon>dsRepVentas.xsd</DependentUpon>
+    </None>
+    <None Include="Tasks\Claudia.docx" />
+    <None Include="Tasks\Reportes.xlsx" />
+    <None Include="Tasks\UserControls.xlsx" />
+    <Resource Include="Resources\Splash256BytesGRBT.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Framework\Bdl256\Bdl256.csproj">
+      <Project>{c7219317-b07a-405c-9d6f-459c9958e447}</Project>
+      <Name>Bdl256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Framework\Brl256\Brl256.csproj">
+      <Project>{ef3e80d6-7431-4248-9ac6-1e4d29d64f9c}</Project>
+      <Name>Brl256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Framework\Edl256\Edl256.csproj">
+      <Project>{d74108fa-8678-41b5-afdf-aa5f037b97b2}</Project>
+      <Name>Edl256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Framework\Wpf256\Wpf256.csproj">
+      <Project>{26f2a65f-48fb-4e4d-b7b1-3eb8764bf6b9}</Project>
+      <Name>Wpf256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\AppERP\AppERP\AppERP.csproj">
+      <Project>{efc83876-2109-44d1-af5a-5b0bcd80d7dc}</Project>
+      <Name>AppERP</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\AppERP\BrlERP\BrlERP.csproj">
+      <Project>{b67c538c-054e-4db3-9482-b1ba04eb3129}</Project>
+      <Name>BrlERP</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\AppERP\EdlERP\EdlERP.csproj">
+      <Project>{507d0967-3fd3-4790-9ee2-13fd57c55d91}</Project>
+      <Name>EdlERP</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BrlDRO\BrlDRO.csproj">
+      <Project>{0c952302-95ae-4e31-bb33-d25c1b4e496c}</Project>
+      <Name>BrlDRO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EdlDRO\EdlDRO.csproj">
+      <Project>{566b5170-964b-4b1a-b24e-fb1d1f375f7f}</Project>
+      <Name>EdlDRO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SntDRO\SntDRO.csproj">
+      <Project>{48d727e3-976d-4faf-9402-9c325f9f29b0}</Project>
+      <Name>SntDRO</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Splash256BytesGRWT.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="CustomControls\Calidad\" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.5.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <PublishFile Include="log4net">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\AlfaBeta\monodrosinacentos.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\AlfaBeta\alfabetaacentos.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\AlfaBeta\acciofarsinacentos.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\dbComboBox.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="256Bytes.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

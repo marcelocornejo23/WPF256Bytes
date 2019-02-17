@@ -1,0 +1,51 @@
+﻿<ui:cnCRUD x:Class="AppDRO.cnCrudBusinessAgents"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"             
+             xmlns:local="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="BAgentID"
+             cntQueryOrder="Name" cntAllowBtnState="True"   
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm"
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="BAgentID" 
+            cntTabOrder="1"
+            valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
+            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" 
+            cntTabOrder="2" 
+            cntMargin="310,0,10,0"
+            valBinding="True"      
+            cntIsGridQuery="true"                             
+            Style="{DynamicResource wpfActiveStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
+            Key="Nombre:" cntTabOrder="3"
+            cntIsGridQuery="true"     
+            valWidth="270" txtCharacterCasing="Upper" 
+            cntIsRequired="true"     
+            valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <local:ccCboBusinessAgentTypes Grid.Row="2" x:Name="BAgentTypeID" 
+            Key="Tipo:" cntTabOrder="4"
+            valBinding="true" 
+            valWidth="175"
+            cntIsRequired="true"
+            Style="{DynamicResource LbvComboBoxStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="3" x:Name="Note" 
+            cntTabOrder="11" 
+            valBinding="true" 
+            Style="{DynamicResource genNoteHStyle}"/>
+    </Grid>
+</ui:cnCRUD>

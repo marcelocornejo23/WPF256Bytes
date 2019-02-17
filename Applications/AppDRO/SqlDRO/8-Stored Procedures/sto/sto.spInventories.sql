@@ -1,0 +1,302 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sto].[uspUpdDocsInventoriesDetail]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspUpdDocsInventoriesDetail]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sto].[uspGetDocsInventoriesDetail]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspGetDocsInventoriesDetail]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sto].[uspGetInventories]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspGetInventories]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sto].[uspAddDocsInventories]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspAddDocsInventories]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sto].[uspUpdDocsInventories]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspUpdDocsInventories]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sto].[uspDelDocsInventories]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspDelDocsInventories]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sto].[uspActDocsInventories]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspActDocsInventories]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sto].[uspGetDocsInventories]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspGetDocsInventories]
+GO
+
+Create Procedure [sto].[uspGetDocsInventoriesDetail]
+	(
+		@DocID int,@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocID,a.Item,a.ProductID,a.WareHID,
+			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
+			a.BatchID,Batch=isnull(c.Batch,''),ExpDate=c.ExpDate,
+			a.QtyInv,a.QtySer,
+			a.Controlled,a.ConUser,a.ConDate,a.Retained,
+			a.SNTInf,a.Serialized,a.Labelled
+			From [sto].[InventoriesDetail] a
+			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+			Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
+			Where a.DocID=@DocID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [sto].[uspUpdDocsInventoriesDetail]
+(
+	@XmlPath varchar(100),@XmlCollection nvarchar(max),
+	@DocID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete From [sto].[InventoriesDetail] 
+				Where DocID=@DocID
+			Insert Into [sto].[InventoriesDetail]
+				(DocID,WareHID,Item,ProductID,BatchID,QtyInv,QtySer,
+					SNTInf,Serialized,Labelled)
+				Select @DocID,x.WareHID,x.Item,
+					x.ProductID,x.BatchID,x.QtyInv,x.QtySer,
+					x.SNTInf,x.Serialized,x.Labelled
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (WareHID int,Item int,ProductID int,
+						BatchID int,QtyInv int,QtySer int,
+						SNTInf bit,Serialized bit,Labelled bit) x
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [sto].[uspGetInventories]
+As
+Begin
+	Select docid,docdate,stockid,stockname,
+		laboratoryid,laboratoryname,
+		stdid,detour,complaint,ticket
+		From [sto].[vDocInventories]
+End	
+GO
+
+Create Procedure [sto].[uspAddDocsInventories]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathDetail varchar(100),
+		@UserLog varchar(20),@RetVal Varchar(100) output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @DocID int
+			Insert Into [sto].[Inventories]
+				(StockID,LaboratoryID,DocDate,Note,CreUser)
+				Select StockID,LaboratoryID,DocDate,Note,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (StockID int,LaboratoryID int,
+						DocDate smalldatetime,Note varchar(250))		
+			Set @DocID=(Select Scope_Identity())								
+			Set @RetVal=Convert(char(12),@DocID)
+			Exec sp_xml_removedocument @iDoc
+			Exec [sto].[uspUpdDocsInventoriesDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [sto].[uspUpdDocsInventories]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathDetail varchar(100),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int,@DocID int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int))
+			Update [sto].[Inventories]
+				Set StockID=x.StockID,LaboratoryID=x.LaboratoryID,
+					DocDate=x.DocDate,StdID=x.StdID,Note=x.Note,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [sto].[Inventories] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,StockID int,LaboratoryID int,
+						DocDate smalldatetime,Note varchar(250),StdID char(1))  x
+				Where a.DocID=x.DocID	
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+			Exec [sto].[uspUpdDocsInventoriesDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [sto].[uspDelDocsInventories] 
+	(
+		@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Delete From [sto].[Inventories]
+			Where DocID In (Select DocID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [sto].[uspGetDocsInventories] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Sql varchar(1000),@Index int=0
+		Set @Index=CharIndex('packid',Lower(@Condition))
+		if @Index<=0
+			Set @Index=CharIndex('productid',Lower(@Condition))
+		if @Index<=0
+			Set @Index=CharIndex('serialid',Lower(@Condition))
+		if @Index>0
+			Set @Condition=substring(@Condition,1,@Index-1)+
+				'DocID In (Select DocID From '+
+				'[sto].[vDopInventories] Where '+
+				substring(@Condition,@Index,len(@Condition)-@Index+1)+')'
+		Set @Source='[sto].[vDocInventories]'
+		Set @Sql='Select * From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [sto].[uspActDocsInventories] 
+	(
+		@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@Active bit,@Enabled bit,@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Update [sto].[Inventories] 
+			Set StdID=case when @Active=0 then 'A' else ' ' end,
+				UpdUser=@UserLog,UpdDate=getdate() 
+			From [sto].[Inventories]
+			Where DocID In (Select DocID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

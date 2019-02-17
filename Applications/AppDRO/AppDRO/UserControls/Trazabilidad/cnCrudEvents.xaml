@@ -1,0 +1,52 @@
+﻿<ui:cnCRUD x:Class="AppDRO.cnCrudEvents"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:local="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="EventID" cntEvalEnable="False"
+             cntQueryOrder="EventID"
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm"
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="EventID" 
+            cntTabOrder="1"
+            valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
+            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+        <local:ccCboEventTypes Grid.Row="1" x:Name="EventTypeID" 
+            Key="Tipo de Eventos:" cntTabOrder="2" 
+            valBinding="true" valWidth="430"
+            cntIsRequired="true"
+            cntIsGridQuery="True"                   
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <local:ccCboAgentTypes Grid.Row="2" x:Name="ATypeNID" 
+            Key="Agente Informador:" cntTabOrder="3" 
+            valBinding="true" 
+            cntIsRequired="true"
+            cntIsGridQuery="True"                   
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <local:ccCboAgentTypes Grid.Row="3" x:Name="ATypeSID" 
+            Key="Agente Origen:" cntTabOrder="4" 
+            valBinding="true" 
+            cntIsRequired="true"
+            cntIsGridQuery="True"                   
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <local:ccCboAgentTypes Grid.Row="4" x:Name="ATypeTID" 
+            Key="Agente Destino:" cntTabOrder="5" 
+            valBinding="true" 
+            cntIsRequired="true"
+            cntIsGridQuery="True"         
+            Style="{DynamicResource LbvComboBoxStyle}"/>        
+    </Grid>
+</ui:cnCRUD>
