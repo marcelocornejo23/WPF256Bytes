@@ -1,0 +1,62 @@
+﻿<ui:bcLogonWindow x:Class="AppLog.Main"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"    
+    xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"                  
+    xmlns:local="clr-namespace:AppLog"                 
+    Height="330" Width="350" WindowStartupLocation="CenterScreen"
+    Style="{DynamicResource SkinWinLogonStyle}">
+    <Grid Background="{DynamicResource WindowBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10px"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="UserLog" 
+            Key="UserName:" txtFontWeight="UltraBold"
+            valBinding="true" valWidth="220" 
+            Style="{DynamicResource LbvTextBlockStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="2" x:Name="ComputerName" 
+            Key="ComputerName:" txtFontWeight="UltraBold"
+            valBinding="true" valWidth="220" 
+            Style="{DynamicResource LbvTextBlockStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="3" x:Name="IpAddress" 
+            Key="IP Address:" txtFontWeight="UltraBold"
+            valBinding="true" valWidth="220" 
+            Style="{DynamicResource LbvTextBlockStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="4" x:Name="ComputerLocation" 
+            Key="Location:" txtFontWeight="UltraBold"
+            valBinding="true" valWidth="220" 
+            Style="{DynamicResource LbvTextBlockStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="5" x:Name="DefaultPrinter" 
+            Key="Default Printer:" txtFontWeight="UltraBold"
+            valBinding="true" valWidth="220" 
+            Style="{DynamicResource LbvTextBlockStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="6" x:Name="LogicalDisks" 
+            valBinding="true" Key="Logical Disks:" 
+            IsEnabled="False" txtFontWeight="Bold"
+            valWidth="310" txtHeight="40" cntMargin="20,0,0,0"
+            Style="{DynamicResource genNoteHStyle}"/>
+        <cc:ccLblTextBox Grid.Row="7" x:Name="Printers" 
+            valBinding="true" Key="Windows Printers:" 
+            IsEnabled="False" txtFontWeight="Bold"
+            valWidth="310" txtHeight="40" cntMargin="20,0,0,0"
+            Style="{DynamicResource genNoteHStyle}"/>
+        <cc:ccProgressBar Grid.Row="8" x:Name="pgbProcess" 
+            Width="310" Margin="15,10,10,10" 
+            Style="{DynamicResource ProgressBarBaseStyle}"/>
+        <Button Grid.Row="8" Content="CONTINUAR"
+            Click="BtnContinue_Click" Visibility="Hidden"
+            Width="100" Height="20" Name="btnContinue"
+            Margin="0,10,0,0"
+            Style="{DynamicResource ButtonStyle}"/>
+    </Grid>
+</ui:bcLogonWindow>

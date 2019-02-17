@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.421
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppLog", "AppLog\AppLog.csproj", "{9B6E596D-8F20-4C01-BA22-578F3146199F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wpf256", "..\..\Framework\Wpf256\Wpf256.csproj", "{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9B6E596D-8F20-4C01-BA22-578F3146199F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B6E596D-8F20-4C01-BA22-578F3146199F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B6E596D-8F20-4C01-BA22-578F3146199F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B6E596D-8F20-4C01-BA22-578F3146199F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C42BF717-7223-4B9F-B56F-C6666EB594D7}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 3
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://dev.azure.com/256BytesArg
+		SccProjectUniqueName0 = ..\\..\\Framework\\Wpf256\\Wpf256.csproj
+		SccProjectName0 = ../../Framework/Wpf256
+		SccLocalPath0 = ..\\..\\Framework\\Wpf256
+		SccLocalPath1 = .
+		SccProjectUniqueName2 = AppLog\\AppLog.csproj
+		SccProjectName2 = AppLog
+		SccLocalPath2 = AppLog
+	EndGlobalSection
+EndGlobal
