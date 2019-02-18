@@ -19,6 +19,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EdlSRV", "..\..\Application
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BrlSRV", "..\..\Applications\AppSRV\BrlSRV\BrlSRV.csproj", "{956CE6C7-D748-420F-BFBC-2B414FDA8956}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalSRV", "..\..\Applications\AppSRV\DalSRV\DalSRV.csproj", "{2F3F4978-B2F6-4FA6-843E-AC117641AA73}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlSRV", "..\..\Applications\AppSRV\SqlSRV\SqlSRV.sqlproj", "{65F57361-5579-4867-B0AE-2F3FEFEA55FD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -59,6 +63,16 @@ Global
 		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2F3F4978-B2F6-4FA6-843E-AC117641AA73}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F3F4978-B2F6-4FA6-843E-AC117641AA73}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F3F4978-B2F6-4FA6-843E-AC117641AA73}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F3F4978-B2F6-4FA6-843E-AC117641AA73}.Release|Any CPU.Build.0 = Release|Any CPU
+		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Release|Any CPU.Deploy.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -67,22 +81,22 @@ Global
 		SolutionGuid = {982A04DD-51FD-4B97-B848-B3CF97F05EE8}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 9
+		SccNumberOfProjects = 11
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = https://dev.azure.com/256BytesArg
-		SccProjectUniqueName0 = ..\\..\\Framework\\Bdl256\\Bdl256.csproj
-		SccProjectName0 = ../../Framework/Bdl256
-		SccLocalPath0 = ..\\..\\Framework\\Bdl256
-		SccProjectUniqueName1 = ..\\..\\Framework\\Brl256\\Brl256.csproj
-		SccProjectName1 = ../../Framework/Brl256
-		SccLocalPath1 = ..\\..\\Framework\\Brl256
-		SccProjectUniqueName2 = ..\\..\\Framework\\Edl256\\Edl256.csproj
-		SccProjectName2 = ../../Framework/Edl256
-		SccLocalPath2 = ..\\..\\Framework\\Edl256
-		SccProjectUniqueName3 = ..\\..\\Framework\\Dal256\\Dal256.csproj
-		SccProjectName3 = ../../Framework/Dal256
-		SccLocalPath3 = ..\\..\\Framework\\Dal256
-		SccLocalPath4 = .
+		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = ..\\..\\Framework\\Bdl256\\Bdl256.csproj
+		SccProjectName1 = ../../Framework/Bdl256
+		SccLocalPath1 = ..\\..\\Framework\\Bdl256
+		SccProjectUniqueName2 = ..\\..\\Framework\\Brl256\\Brl256.csproj
+		SccProjectName2 = ../../Framework/Brl256
+		SccLocalPath2 = ..\\..\\Framework\\Brl256
+		SccProjectUniqueName3 = ..\\..\\Framework\\Edl256\\Edl256.csproj
+		SccProjectName3 = ../../Framework/Edl256
+		SccLocalPath3 = ..\\..\\Framework\\Edl256
+		SccProjectUniqueName4 = ..\\..\\Framework\\Dal256\\Dal256.csproj
+		SccProjectName4 = ../../Framework/Dal256
+		SccLocalPath4 = ..\\..\\Framework\\Dal256
 		SccProjectUniqueName5 = ..\\..\\Applications\\AppSRV\\BrlSRV\\BrlSRV.csproj
 		SccProjectName5 = ../../Applications/AppSRV/BrlSRV
 		SccLocalPath5 = ..\\..\\Applications\\AppSRV\\BrlSRV
@@ -95,5 +109,11 @@ Global
 		SccProjectUniqueName8 = SqlFEC\\SqlFEC.sqlproj
 		SccProjectName8 = SqlFEC
 		SccLocalPath8 = SqlFEC
+		SccProjectUniqueName9 = ..\\..\\Applications\\AppSRV\\DalSRV\\DalSRV.csproj
+		SccProjectName9 = ../../Applications/AppSRV/DalSRV
+		SccLocalPath9 = ..\\..\\Applications\\AppSRV\\DalSRV
+		SccProjectUniqueName10 = ..\\..\\Applications\\AppSRV\\SqlSRV\\SqlSRV.sqlproj
+		SccProjectName10 = ../../Applications/AppSRV/SqlSRV
+		SccLocalPath10 = ..\\..\\Applications\\AppSRV\\SqlSRV
 	EndGlobalSection
 EndGlobal
