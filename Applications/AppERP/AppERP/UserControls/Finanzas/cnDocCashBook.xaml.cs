@@ -20,8 +20,18 @@ namespace AppERP
         public cnDocCashBook()
         {
             InitializeComponent();
+            Loaded += OnLoaded;
         }
 
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            //if (this.DataContext != null)
+            //{
+            //    EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
+            //    dtgDetail.ItemsSource = obj.ChecTBook;
+            //}
+           // dtgDetail.Height = Convert.ToInt32(Param1);
+        }
         public override void Set(bool Expand, string Param1, string Param2)
         {
             base.Set(Expand, Param1, Param2);

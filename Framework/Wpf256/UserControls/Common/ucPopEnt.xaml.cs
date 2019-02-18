@@ -47,6 +47,11 @@ namespace Wpf256
                     UserControl uc = (UserControl)Activator.CreateInstance(cnt);
                     if (uc != null)
                     {
+                        if (CntChild == CntMain)
+                        {
+                            ucDocExp var = (ucDocExp)uc;
+                            var.Set(btn.Content.ToString() == "═══" ? true : false, Param1, Param2);
+                        }
                         stm.Children.Add(uc);
                         SetCtrEnabled(Forms.Action.Init, InitEnabled);
                     }

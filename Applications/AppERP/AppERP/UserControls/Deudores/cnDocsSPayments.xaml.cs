@@ -115,50 +115,6 @@ namespace AppERP
         }
         #endregion
 
-        #region GetDocNum
-        private void GetDocNum(EdlERP.Deudores.cmDocPayments obj, int IvaID)
-        {
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                if (bcApplication.IvaID == 1)
-                {
-                    //if (IvaID == 1 || IvaID == 2)
-                    //{
-                    //    for (int i = 0; i < _Parameters.DocNums.Count; i++)
-                    //    {
-                    //        if (_Parameters.DocNums[i].DocLet == "A" & _Parameters.DocNums[i].Doc == obj.Doc)
-                    //        {
-                    //            obj.DocLet = _Parameters.DocNums[i].DocLet;
-                    //            obj.Doc = _Parameters.DocNums[i].Doc;
-                    //            obj.DocPto = _Parameters.DocNums[i].DocPto;
-                    //            obj.DocNum = _Parameters.DocNums[i].DocNum;
-                    //            obj.Cai = _Parameters.DocNums[i].Cai;
-                    //            obj.CaiExp = _Parameters.DocNums[i].CaiExp;
-                    //            break;
-                    //        }
-                    //    }
-                    //}
-                    //else
-                    //{
-                    //    for (int i = 0; i < _Parameters.DocNums.Count; i++)
-                    //    {
-                    //        if (_Parameters.DocNums[i].DocLet == "B" & _Parameters.DocNums[i].Doc == obj.Doc)
-                    //        {
-                    //            obj.DocLet = _Parameters.DocNums[i].DocLet;
-                    //            obj.Doc = _Parameters.DocNums[i].Doc;
-                    //            obj.DocPto = _Parameters.DocNums[i].DocPto;
-                    //            obj.DocNum = _Parameters.DocNums[i].DocNum;
-                    //            obj.Cai = _Parameters.DocNums[i].Cai;
-                    //            obj.CaiExp = _Parameters.DocNums[i].CaiExp;
-                    //            break;
-                    //        }
-                    //    }
-                    //}
-                }
-            }
-        }
-        #endregion
-
         #region ItemDetail
         public override void ItemDetailShow()
         {

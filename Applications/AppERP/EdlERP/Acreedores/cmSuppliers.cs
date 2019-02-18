@@ -31,6 +31,7 @@ namespace EdlERP
         private string _taxname;
         private string _cuit;
         private int _ivaid;
+        private string _ivaname;
         private string _gciainsc;
         private int _gciatypeid;
         private string _ingbinsc;
@@ -119,6 +120,11 @@ namespace EdlERP
         {
             get { return _ivaid; }
             set { _ivaid = value; RaisePropertyChanged("IvaID"); }
+        }
+        public string IvaName
+        {
+            get { return _ivaname; }
+            set { _ivaname = value; RaisePropertyChanged("IvaName"); }
         }
         public string Cuit
         {
