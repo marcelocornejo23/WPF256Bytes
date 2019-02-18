@@ -717,16 +717,20 @@ namespace Wpf256.CustomControls
         #region IsReadOnlyChanged
         public override void IsReadOnlyChanged()
         {
-            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update))
+            try
             {
-                foreach (DataGridRow row in DataGridHelper.GetDataGridRows(this))
+                if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update))
                 {
-                    if (row != null)
+                    foreach (DataGridRow row in DataGridHelper.GetDataGridRows(this))
                     {
-                        UpdateRowHeaderTemplate("IsReadOnlyChanged", row);
+                        if (row != null)
+                        {
+                            UpdateRowHeaderTemplate("IsReadOnlyChanged", row);
+                        }
                     }
                 }
             }
+            catch { }
         }
         #endregion
 

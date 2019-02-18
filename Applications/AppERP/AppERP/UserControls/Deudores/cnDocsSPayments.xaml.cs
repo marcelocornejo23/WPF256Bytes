@@ -36,9 +36,8 @@ namespace AppERP
             EdlERP.Deudores.cmDocPayments def = new EdlERP.Deudores.cmDocPayments();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            //def.Doc = "FC";
+            //def.DocLet = "X";
             //def.DocDate = DateTime.Now;
-            //def.Concepto = 2;
             _oNewContext = def;
             _oEntContext = new EdlERP.Deudores.cmDocPayments();
             _oBrl = new BrlERP.Deudores.brDocsInvDes();
@@ -50,27 +49,22 @@ namespace AppERP
         public override void GetParameters()
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
-            _wsAfipFElect = _Parameters.wsAfipFElect;
+            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1RERE");
+            //_wsAfipFElect = _Parameters.wsAfipFElect;
             _IvaTasaID = bcApplication.IvaID == 1 ? _Parameters.IvaTasaID : 0;
             //_IvaTasas = _Parameters.IvaTasas;
             //_Taxes = _Parameters.Taxes;
             EdlERP.Deudores.cmDocPayments def = new EdlERP.Deudores.cmDocPayments();
-            //if (FormAction == Wpf256.Forms.Action.Insert)
-            //{
-            //    Wpf256.InpcHelper.ResetProperties(def);
-            //    def.IvaTaxID = _Parameters.IvaTaxIDSal;
-            //    def.DocLet = _Parameters.DocNums[0].DocLet;
-            //    def.DocPto = _Parameters.DocNums[0].DocPto;
-            //    def.DocNum = _Parameters.DocNums[0].DocNum;
-            //    def.Cai = _Parameters.DocNums[0].Cai;
-            //    def.CaiExp = _Parameters.DocNums[0].CaiExp;
-            //    def.Doc = "FC";
-            //    def.DocDate = DateTime.Now;
-            //    def.ExpDate = DateTime.Now;
-            //    def.FinDate = DateTime.Now;
-            //    def.DocTypeID = 1;
-            //}
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                Wpf256.InpcHelper.ResetProperties(def);
+                def.DocLet = _Parameters.DocNums[0].DocLet;
+                def.DocPto = _Parameters.DocNums[0].DocPto;
+                def.DocNum = _Parameters.DocNums[0].DocNum;
+                def.Doc = "RE";
+                def.DocDate = DateTime.Now;
+                def.PerSerEnd = DateTime.Now;
+            }
             _oDefContext = def;
             _oNewContext = def;
         }
@@ -83,41 +77,26 @@ namespace AppERP
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                //lo debe hacer solo en edicion o consulta y despues edicion
-                //if (oCustomer.Name != null)
-                //{
-                //    obj.CustomerID = oCustomer.CustomerID;
-                //    obj.CustomerName = oCustomer.Name;
-                //    obj.CustPayID = oCustomer.CustomerID;
-                //    obj.AccDeuID = oCustomer.AccDeuID;
-                //    obj.AccDeuName = oCustomer.AccDeuName;
-                //    obj.AccAcrID = oCustomer.AccAcrID;
-                //    obj.AccAcrName = oCustomer.AccAcrName;
-                //    obj.Note = oCustomer.NoteInv;
-                //    obj.Discount1 = oCustomer.Discount1;
-                //    obj.Discount2 = oCustomer.Discount2;
-                //    obj.DiscFinc = oCustomer.DiscFinc;
-                //    obj.PayTypeID = oCustomer.PayTypeID;
-                //    obj.DaysExp = oCustomer.DaysExp;
-                //    obj.DaysFin = oCustomer.DaysFin;
-                //    obj.ExpDate = obj.DocDate.AddDays(oCustomer.DaysExp);
-                //    obj.FinDate = obj.DocDate.AddDays(oCustomer.DaysFin == 0 ? oCustomer.DaysExp : oCustomer.DaysFin);
-                //    obj.Cuit = oCustomer.Cuit;
-                //    obj.IvaID = oCustomer.IvaID;
-                //    obj.Address = oCustomer.Address;
-                //    obj.CityName = oCustomer.CityName;
-                //    obj.PostalCode = oCustomer.PostalCode;
-                //    obj.ProvinceName = oCustomer.ProvinceName;
-                //    obj.IvaName = oCustomer.IvaName;
-                //    obj.PayTypeName = oCustomer.PayTypeName;
-                //    _CustIvaID = oCustomer.IvaID;
-                //    GetDocNum(obj,oCustomer.IvaID);
-                //}
+                if (oCustomer.Name != null)
+                {
+                    obj.CustomerID = oCustomer.CustomerID;
+                    obj.CustomerName = oCustomer.Name;
+                    obj.AccDeuID = oCustomer.AccDeuID;
+                    obj.AccDeuName = oCustomer.AccDeuName;
+                    obj.AccAcrID = oCustomer.AccAcrID;
+                    obj.AccAcrName = oCustomer.AccAcrName;
+
+                    obj.Cuit = oCustomer.Cuit;
+                    obj.IvaID = oCustomer.IvaID;
+                    obj.Address = oCustomer.Address;
+                    obj.CityName = oCustomer.CityName;
+                    obj.PostalCode = oCustomer.PostalCode;
+                    obj.ProvinceName = oCustomer.ProvinceName;
+                    obj.IvaName = oCustomer.IvaName;
+                }
                 //else
                 //{
                 //    obj.InvTypeID = 0;
-                //    obj.FacTypeID = 0;
-                //    obj.PayTypeID = 0;
                 //}
                 ////FacTypeID.UpdList(obj.CustomerID, true, true);
                 //BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
@@ -128,10 +107,11 @@ namespace AppERP
                 //        _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
                 //}
             }
-            else
-            {
-                //FacTypeID.UpdList(obj.CustomerID, true, false);
-            }
+            //else
+            //{
+
+            //}
+            InvTypeID.UpdList(obj.CustomerID, false);
         }
         #endregion
 

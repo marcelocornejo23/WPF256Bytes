@@ -99,6 +99,46 @@ namespace AppERP
         }
         #endregion
 
+        #region UpdList
+        public void UpdList(int EntityID, bool UpdList)
+        {
+            BrlERP.Deudores.brInvTypeCust oBrl = new BrlERP.Deudores.brInvTypeCust();
+            try
+            {
+                List<EdlERP.Deudores.enInvTypeCust> oEntities = oBrl.GetList(EntityID, Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val._oItems.Clear();
+                    foreach (EdlERP.Deudores.enInvTypeCust oEntity in oEntities.OrderBy(x => x.Name))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.InvTypeID,
+                            Name = oEntity.Name.ToString(),
+                            Active = oEntity.Active,
+                        });
+                    }
+                    val.SelectedValuePath = "IdInt";
+                    val.DisplayMemberPath = "Name";
+                    if (UpdList || oEntities.Count == 1)
+                    {
+                        val.UpdList();
+                        val.SelectedIndex = oEntities.Count==1 ? 0 : -1;
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
