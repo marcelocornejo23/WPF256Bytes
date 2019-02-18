@@ -83,14 +83,20 @@ namespace Wpf256
                             bcApplication.PanelFlyHeight = Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["MenuFlyHeight"]);
                         }
                     }
-                     System.Windows.Forms.Screen s1 = System.Windows.Forms.Screen.AllScreens[0];
-                    System.Drawing.Rectangle r1 = s1.WorkingArea;
-                    double WinTopFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight < ScreenHeight ?
-                        (ScreenHeight - bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight) / 2 : 0;
-                    double WinLeftFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth < ScreenWidth ?
-                        (ScreenWidth - bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth) / 2 : 0;
-                    Win.Top = r1.Top + bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinTopMargin + WinTopFactor;
-                    Win.Left = r1.Left + bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinLeftMargin + WinLeftFactor;
+                    // abre la aplicacion en el monitor identificado como principal
+                    foreach (var screen in System.Windows.Forms.Screen.AllScreens)
+                    {
+                        if (screen.Primary)
+                        {
+                            System.Drawing.Rectangle r1 = screen.WorkingArea;
+                            double WinTopFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight < ScreenHeight ?
+                                (ScreenHeight - bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight) / 2 : 0;
+                            double WinLeftFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth < ScreenWidth ?
+                                (ScreenWidth - bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth) / 2 : 0;
+                            Win.Top = r1.Top + bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinTopMargin + WinTopFactor;
+                            Win.Left = r1.Left + bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinLeftMargin + WinLeftFactor;
+                        }
+                    }
                     var Men = (ucMenuTop)Win.FindName("ucMainMenu");
                     if (Men != null)
                     {
@@ -130,6 +136,7 @@ namespace Wpf256
         {
             double ScreenWidth = System.Windows.SystemParameters.PrimaryScreenWidth;
             double ScreenHeight = System.Windows.SystemParameters.PrimaryScreenHeight;
+
             foreach (var screen in System.Windows.Forms.Screen.AllScreens)
             {
                 if (screen.Primary)
