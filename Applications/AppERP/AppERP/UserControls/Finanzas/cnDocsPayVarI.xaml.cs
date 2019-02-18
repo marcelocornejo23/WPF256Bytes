@@ -33,37 +33,36 @@ namespace AppERP
             _PrintAfterInsert = true;
             _PrintAfterUpdate = false;
             _PrintPreview = false;
-            EdlERP.Acreedores.cmDocPayments def = new EdlERP.Acreedores.cmDocPayments();
+            EdlERP.Finanzas.cmDocPayVar def = new EdlERP.Finanzas.cmDocPayVar();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             //def.DocLet = "X";
             //def.DocDate = DateTime.Now;
             _oNewContext = def;
-            _oEntContext = new EdlERP.Acreedores.cmDocPayments();
+            _oEntContext = new EdlERP.Finanzas.cmDocPayVar();
             _oBrl = new BrlERP.Acreedores.brDocsInvDes();
             InitializeComponent();
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+            EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
         }
 
         #region GetParameters
         public override void GetParameters()
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1OPOP");
+            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1IVIV");
             //_wsAfipFElect = _Parameters.wsAfipFElect;
             _IvaTasaID = bcApplication.IvaID == 1 ? _Parameters.IvaTasaID : 0;
             //_IvaTasas = _Parameters.IvaTasas;
             //_Taxes = _Parameters.Taxes;
-            EdlERP.Acreedores.cmDocPayments def = new EdlERP.Acreedores.cmDocPayments();
+            EdlERP.Finanzas.cmDocPayVar def = new EdlERP.Finanzas.cmDocPayVar();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
                 def.DocLet = _Parameters.DocNums[0].DocLet;
                 def.DocPto = _Parameters.DocNums[0].DocPto;
                 def.DocNum = _Parameters.DocNums[0].DocNum;
-                def.Doc = "OP";
+                def.Doc = "RE";
                 def.DocDate = DateTime.Now;
-                def.PerSerEnd = DateTime.Now;
             }
             _oDefContext = def;
             _oNewContext = def;
@@ -73,7 +72,7 @@ namespace AppERP
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+            EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
             if (obj.DocID != 0)
             {
 
@@ -103,7 +102,7 @@ namespace AppERP
             {
                 try
                 {
-                    EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+                    EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
                 }
                 catch (Exception ex)
                 {
@@ -123,7 +122,7 @@ namespace AppERP
 
         public override void Debug()
         {
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+            EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
         }
     }
 }

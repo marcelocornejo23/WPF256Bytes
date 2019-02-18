@@ -513,6 +513,9 @@
     <Compile Include="UserControls\Finanzas\cnDocCashBook.xaml.cs">
       <DependentUpon>cnDocCashBook.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Finanzas\cnDocsPayVarE.xaml.cs">
+      <DependentUpon>cnDocsPayVarE.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Finanzas\cnDocsPayVarI.xaml.cs">
       <DependentUpon>cnDocsPayVarI.xaml</DependentUpon>
     </Compile>
@@ -888,6 +891,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Finanzas\cnDocCashBook.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Finanzas\cnDocsPayVarE.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -105,6 +105,7 @@
     <Compile Include="Finanzas\cmCheckTBook.cs" />
     <Compile Include="Finanzas\cmCurrencies.cs" />
     <Compile Include="Finanzas\cmDocFincBase.cs" />
+    <Compile Include="Finanzas\cmDocPayVar.cs" />
     <Compile Include="Finanzas\cmTransfRec.cs" />
     <Compile Include="Finanzas\cmTransfTypes.cs" />
     <Compile Include="General\cmAdmDocs.cs" />

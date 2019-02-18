@@ -139,14 +139,14 @@
                 <cc:ccPopupExpander Grid.Row="0" Margin="10,0,0,0"   
                     IsEntity="False" Height="150" 
                     Param1="100" Param2="360"
-                    BarTitle="    C H E Q U E S  R E C I B I D O S"   
+                    BarTitle="    C H E Q U E S  E M I T I D O S"   
                     CntMain="AppERP.cnDocCheckTBook,AppERP"     
                     CntChild="AppERP.cnDocCheckTBook,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="1" Margin="10,0,0,0"   
                     IsEntity="False" Height="130"
                     Param1="80" Param2="220"
-                    BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S"   
+                    BarTitle="    T R A N S F E R E N C I A S  E M I T I D A S"   
                     CntMain="AppERP.cnDocTransTBook,AppERP"     
                     CntChild="AppERP.cnDocTransTBook,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>

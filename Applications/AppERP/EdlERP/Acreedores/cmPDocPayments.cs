@@ -143,7 +143,6 @@ namespace EdlERP.Acreedores
             {
                 _amount = value;
                 RaisePropertyChanged("Amount");
-                RaisePropertyChanged("Amount");
             }
         }
         public int Copies
