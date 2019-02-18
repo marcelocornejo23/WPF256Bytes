@@ -11,8 +11,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalWPF", "DalWPF\DalWPF.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EdlWPF", "EdlWPF\EdlWPF.csproj", "{A1CD251B-EA2B-47F3-82FF-2A0252379080}"
 EndProject
-Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlWPF", "SqlWPF\SqlWPF.sqlproj", "{B0533277-6A94-445A-BBCC-3E103E55D9F3}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bdl256", "..\..\Framework\Bdl256\Bdl256.csproj", "{C7219317-B07A-405C-9D6F-459C9958E447}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Brl256", "..\..\Framework\Brl256\Brl256.csproj", "{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}"
@@ -22,6 +20,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wpf256", "..\..\Framework\Wpf256\Wpf256.csproj", "{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Edl256", "..\..\Framework\Edl256\Edl256.csproj", "{D74108FA-8678-41B5-AFDF-AA5F037B97B2}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlWPF", "SqlWPF\SqlWPF.sqlproj", "{B0533277-6A94-445A-BBCC-3E103E55D9F3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,12 +45,6 @@ Global
 		{A1CD251B-EA2B-47F3-82FF-2A0252379080}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A1CD251B-EA2B-47F3-82FF-2A0252379080}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A1CD251B-EA2B-47F3-82FF-2A0252379080}.Release|Any CPU.Build.0 = Release|Any CPU
-		{B0533277-6A94-445A-BBCC-3E103E55D9F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{B0533277-6A94-445A-BBCC-3E103E55D9F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{B0533277-6A94-445A-BBCC-3E103E55D9F3}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
-		{B0533277-6A94-445A-BBCC-3E103E55D9F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{B0533277-6A94-445A-BBCC-3E103E55D9F3}.Release|Any CPU.Build.0 = Release|Any CPU
-		{B0533277-6A94-445A-BBCC-3E103E55D9F3}.Release|Any CPU.Deploy.0 = Release|Any CPU
 		{C7219317-B07A-405C-9D6F-459C9958E447}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{C7219317-B07A-405C-9D6F-459C9958E447}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C7219317-B07A-405C-9D6F-459C9958E447}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -71,6 +65,12 @@ Global
 		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0533277-6A94-445A-BBCC-3E103E55D9F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0533277-6A94-445A-BBCC-3E103E55D9F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0533277-6A94-445A-BBCC-3E103E55D9F3}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{B0533277-6A94-445A-BBCC-3E103E55D9F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0533277-6A94-445A-BBCC-3E103E55D9F3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0533277-6A94-445A-BBCC-3E103E55D9F3}.Release|Any CPU.Deploy.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -81,37 +81,37 @@ Global
 	GlobalSection(TeamFoundationVersionControl) = preSolution
 		SccNumberOfProjects = 11
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = https://dev.azure.com/256BytesArg
-		SccProjectUniqueName0 = ..\\..\\Framework\\Bdl256\\Bdl256.csproj
-		SccProjectName0 = ../../Framework/Bdl256
-		SccLocalPath0 = ..\\..\\Framework\\Bdl256
-		SccProjectUniqueName1 = ..\\..\\Framework\\Brl256\\Brl256.csproj
-		SccProjectName1 = ../../Framework/Brl256
-		SccLocalPath1 = ..\\..\\Framework\\Brl256
-		SccProjectUniqueName2 = ..\\..\\Framework\\Dal256\\Dal256.csproj
-		SccProjectName2 = ../../Framework/Dal256
-		SccLocalPath2 = ..\\..\\Framework\\Dal256
-		SccProjectUniqueName3 = ..\\..\\Framework\\Edl256\\Edl256.csproj
-		SccProjectName3 = ../../Framework/Edl256
-		SccLocalPath3 = ..\\..\\Framework\\Edl256
-		SccProjectUniqueName4 = ..\\..\\Framework\\Wpf256\\Wpf256.csproj
-		SccProjectName4 = ../../Framework/Wpf256
-		SccLocalPath4 = ..\\..\\Framework\\Wpf256
-		SccProjectUniqueName5 = SqlWPF\\SqlWPF.sqlproj
-		SccProjectName5 = SqlWPF
-		SccLocalPath5 = SqlWPF
-		SccLocalPath6 = .
-		SccProjectUniqueName7 = AppWPF\\AppWPF.csproj
-		SccProjectName7 = AppWPF
-		SccLocalPath7 = AppWPF
-		SccProjectUniqueName8 = BrlWPF\\BrlWPF.csproj
-		SccProjectName8 = BrlWPF
-		SccLocalPath8 = BrlWPF
-		SccProjectUniqueName9 = DalWPF\\DalWPF.csproj
-		SccProjectName9 = DalWPF
-		SccLocalPath9 = DalWPF
-		SccProjectUniqueName10 = EdlWPF\\EdlWPF.csproj
-		SccProjectName10 = EdlWPF
-		SccLocalPath10 = EdlWPF
+		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = ..\\..\\Framework\\Bdl256\\Bdl256.csproj
+		SccProjectName1 = ../../Framework/Bdl256
+		SccLocalPath1 = ..\\..\\Framework\\Bdl256
+		SccProjectUniqueName2 = ..\\..\\Framework\\Brl256\\Brl256.csproj
+		SccProjectName2 = ../../Framework/Brl256
+		SccLocalPath2 = ..\\..\\Framework\\Brl256
+		SccProjectUniqueName3 = ..\\..\\Framework\\Dal256\\Dal256.csproj
+		SccProjectName3 = ../../Framework/Dal256
+		SccLocalPath3 = ..\\..\\Framework\\Dal256
+		SccProjectUniqueName4 = ..\\..\\Framework\\Edl256\\Edl256.csproj
+		SccProjectName4 = ../../Framework/Edl256
+		SccLocalPath4 = ..\\..\\Framework\\Edl256
+		SccProjectUniqueName5 = ..\\..\\Framework\\Wpf256\\Wpf256.csproj
+		SccProjectName5 = ../../Framework/Wpf256
+		SccLocalPath5 = ..\\..\\Framework\\Wpf256
+		SccProjectUniqueName6 = AppWPF\\AppWPF.csproj
+		SccProjectName6 = AppWPF
+		SccLocalPath6 = AppWPF
+		SccProjectUniqueName7 = BrlWPF\\BrlWPF.csproj
+		SccProjectName7 = BrlWPF
+		SccLocalPath7 = BrlWPF
+		SccProjectUniqueName8 = DalWPF\\DalWPF.csproj
+		SccProjectName8 = DalWPF
+		SccLocalPath8 = DalWPF
+		SccProjectUniqueName9 = EdlWPF\\EdlWPF.csproj
+		SccProjectName9 = EdlWPF
+		SccLocalPath9 = EdlWPF
+		SccProjectUniqueName10 = SqlWPF\\SqlWPF.sqlproj
+		SccProjectName10 = SqlWPF
+		SccLocalPath10 = SqlWPF
 	EndGlobalSection
 EndGlobal
