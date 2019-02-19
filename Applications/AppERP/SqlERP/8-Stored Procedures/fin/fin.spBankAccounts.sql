@@ -27,7 +27,7 @@ GO
 Create Procedure [fin].[uspGetBankAccountsList]
 As
 Begin
-	Select BankID,Name,Active
+	Select BankID,Name,Active,BTypeID
 		From [fin].[BankAccounts]
 		Where Enabled=1
 End	
@@ -87,12 +87,12 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [fin].[BankAccounts]
-				(Name,Active,CBU,BankAccount,CurrencyID,BTypeID,Hsa,Ich,CityID,
+				(Name,Active,CBU,AliasCBU,BankAccount,CurrencyID,BTypeID,Hsa,Ich,CityID,
 				AccountID,AccPDebID,AccPCreID,AccPTraID,CreUser)
-				Select Name,Active,CBU,BankAccount,CurrencyID,BTypeID,Hsa,Ich,CityID,
+				Select Name,Active,CBU,AliasCBU,BankAccount,CurrencyID,BTypeID,Hsa,Ich,CityID,
 					AccountID,AccPDebID,AccPCreID,AccPTraID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name varchar(50),Active bit,CBU char(22),
+					With (Name varchar(50),Active bit,CBU char(22),AliasCBU char(20),
 					BankAccount char(15),Hsa tinyint,Ich bit,CurrencyID tinyint,
 					BTypeID tinyint,AccountID char(7),CityID int,
 					AccPDebID char(7),AccPCreID char(7),AccPTraID char(7))
@@ -135,7 +135,7 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [fin].[BankAccounts]
 				Set Name=x.Name,Active=x.Active,CBU=x.CBU,
-					BankAccount=x.BankAccount,
+					AliasCBU=x.AliasCBU,BankAccount=x.BankAccount,
 					CurrencyID=x.CurrencyID,BTypeID=x.BTypeID,
 					Hsa=x.Hsa,Ich=x.Ich,CityID=x.CityID,
 					AccountID=x.AccountID,AccPDebID=x.AccPDebID,
@@ -145,7 +145,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (BankID int,Name varchar(50),Active bit,CBU char(22),
 					BankAccount char(15),Hsa tinyint,Ich bit,CurrencyID tinyint,
-					BTypeID tinyint,AccountID char(7),CityID int,
+					BTypeID tinyint,AccountID char(7),CityID int,AliasCBU char(20),
 					AccPDebID char(7),AccPCreID char(7),AccPTraID char(7)) x
 				Where a.BankID=x.BankID	
 			Set @Flag=@@Rowcount
@@ -187,7 +187,7 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [fin].[BankAccounts]
 				Set Name=x.Name,Active=x.Active,CBU=x.CBU,
-					BankAccount=x.BankAccount,
+					AliasCBU=x.AliasCBU,BankAccount=x.BankAccount,
 					CurrencyID=x.CurrencyID,BTypeID=x.BTypeID,
 					Hsa=x.Hsa,Ich=x.Ich,CityID=x.CityID,
 					AccountID=x.AccountID,AccPDebID=x.AccPDebID,
@@ -197,7 +197,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (BankID int,Name varchar(50),Active bit,CBU char(22),
 					BankAccount char(15),Hsa tinyint,Ich bit,CurrencyID tinyint,
-					BTypeID tinyint,AccountID char(7),CityID int,
+					BTypeID tinyint,AccountID char(7),CityID int,AliasCBU char(20),
 					AccPDebID char(7),AccPCreID char(7),AccPTraID char(7)) x
 				Where a.BankID=x.BankID	
 			Set @Flag=@@Rowcount
@@ -300,7 +300,7 @@ Begin
 		Set @Source='[fin].[vBankAccounts]'
 		Set @Columns='BankID,name,active,enabled,cityid,cityname,
 			citypostalcode,provinceid,provincename,bankaccount,
-			cbu,currencyid,currencyname,currency,
+			aliascbu,cbu,currencyid,currencyname,currency,
 			btypeid,btypename,accountid,accpdebid,accpcreid,accptraid,
 			hsa,ich,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition

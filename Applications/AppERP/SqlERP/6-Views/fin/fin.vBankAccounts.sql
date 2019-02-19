@@ -4,7 +4,8 @@ GO
 
 Create View [fin].[vBankAccounts]
 As
-	Select a.BankID,a.Name,a.Active,a.Enabled,a.Cbu,a.BankAccount,
+	Select a.BankID,a.Name,a.Active,a.Enabled,a.Cbu,
+		a.AliasCbu,a.BankAccount,
 		a.currencyid,currencyname=isnull(b.name,''),
 		currency=isnull(b.currency,''),a.cityid,
 		ProvinceID=isnull(d.ProvinceID,''),

@@ -45,7 +45,7 @@
                     cntIsRequired="true"  
                     valBinding="True"      
                     Style="{DynamicResource finCurrencyStyle}"/>
-        <local:ccCboBankAccounts Grid.Row="2" x:Name="BankID" 
+        <local:ccCboBankCtaCte Grid.Row="2" x:Name="BankID" 
                     Key="Banco:" cntTabOrder="5"
                     valBinding="true" 
                     valWidth="200"

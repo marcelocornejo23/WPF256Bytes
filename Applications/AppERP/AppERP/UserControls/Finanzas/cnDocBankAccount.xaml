@@ -19,7 +19,7 @@
             cntTabOrder="1"  Key="Banco:" lblWidth="70"
             valBinding="true" cntIsRequired="true"
             valWidth="330" cntMargin="0,0,10,0" 
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+            Style="{DynamicResource finCboBankAccountStyle}"/>
     </Grid>
 </UserControl>
 

@@ -24,6 +24,7 @@ namespace BrlERP
                     oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.BTypeID = Convert.ToInt32(dr["BTypeID"].ToString());
                     oEntities.Add(oEntity);
                 }
             }
@@ -58,6 +59,8 @@ namespace BrlERP
                     oEntity.Hsa = Convert.ToInt32(dr["Hsa"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
+                    oEntity.BTypeName = dr["BTypeName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

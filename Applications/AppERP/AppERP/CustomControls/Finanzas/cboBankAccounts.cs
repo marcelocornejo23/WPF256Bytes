@@ -11,7 +11,7 @@ using System.Windows.Controls;
 
 namespace AppERP
 {
-    public class ccCboBankAccounts : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboBankCtaCte : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
@@ -23,7 +23,7 @@ namespace AppERP
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlERP.enBankAccount oEntity in oEntities.OrderBy(x => x.Name))
+                    foreach (EdlERP.enBankAccount oEntity in oEntities.Where(x => x.BTypeID == 1).OrderBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
@@ -31,6 +31,45 @@ namespace AppERP
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
                         });
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+
+    public class ccCboBankAccounts : Wpf256.CustomControls.ccLblComboMul
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlERP.brBankAccounts oBrl = new BrlERP.brBankAccounts();
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    if (val.SearchText != null)
+                    {
+                        List<EdlERP.enBankAccount> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, 0, Wpf256.bcApplication._UserLog);
+                        val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
+                        {
+                            IdInt = y.BankID,
+                            Name = y.Name.ToString(),
+                            Active = y.Active,
+                            ValStr0 = Wpf256.BaseHelper.StrZero(y.BankID, 3),
+                            ValStr1 = y.Name,
+                            ValStr2 = y.BTypeName,
+                            ValStr3 = y.CurrencyName
+                        }).ToList());
                     }
                 }
             }

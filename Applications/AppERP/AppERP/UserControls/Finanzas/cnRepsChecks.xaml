@@ -17,7 +17,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <my:ccCboBankAccounts Grid.Row="1" x:Name="BankID" 
+        <my:ccCboBankCtaCte Grid.Row="1" x:Name="BankID" 
             Key="Cuenta Bancaria:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>        
         <my:ccCboCustomers Grid.Row="2" x:Name="CustomerID" 

@@ -81,6 +81,12 @@ Insert Into [fin].[BankAccountTypes]
 	(name) values ('CUENTA CORRIENTE')
 Insert Into [fin].[BankAccountTypes]
 	(name) values ('CAJA DE AHORRO')
+Insert Into [fin].[BankAccountTypes]
+	(name) values ('CUENTA SUELDO')
+Insert Into [fin].[BankAccountTypes]
+	(name) values ('PLAZO FIJO')
+Insert Into [fin].[BankAccountTypes]
+	(name) values ('FONDO DE INVERSION')
 GO
 Insert Into [fin].[TransfTypes]
 	(name,ich,bexpid) values ('TRANSFERENCIA',1,0)

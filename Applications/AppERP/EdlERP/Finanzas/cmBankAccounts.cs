@@ -10,6 +10,7 @@ namespace EdlERP
     {
         public int BankID { get; set; }
         public string Name { get; set; }
+        public int BTypeID { get; set; }
         public bool Active { get; set; }
         public string CBU { get; set; }
         public string BankAccount { get; set; }
@@ -18,6 +19,8 @@ namespace EdlERP
         public string AccPCreID { get; set; }
         public string AccPTraID { get; set; }
         public string CurrencyID { get; set; }
+        public string CurrencyName { get; set; }
+        public string BTypeName { get; set; }
         public int Hsa  { get; set; }
         public string CityName { get; set; }
         public string ProvinceID { get; set; }

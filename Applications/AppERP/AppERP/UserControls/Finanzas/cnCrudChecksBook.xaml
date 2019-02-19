@@ -28,7 +28,7 @@
                     cntMargin="280,0,10,0"
                     valBinding="True"      
                     Style="{DynamicResource wpfActiveStyle}"/>
-        <local:ccCboBankAccounts Grid.Row="1" x:Name="BankID" 
+        <local:ccCboBankCtaCte Grid.Row="1" x:Name="BankID" 
                     Key="Banco:" cntTabOrder="3"
                     valBinding="true" lblWidth="150" 
                     valWidth="240"
