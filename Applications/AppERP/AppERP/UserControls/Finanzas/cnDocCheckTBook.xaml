@@ -22,7 +22,7 @@
             DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="BANCO" Width="95" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="BANCO" Width="139" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -34,7 +34,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="LOCALIDAD" Width="80" IsReadOnly="False">
+                <!--<cc:dgTemplateColumn Header="LOCALIDAD" Width="80" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding City}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -45,7 +45,7 @@
                             <erp:dgCboCities x:Name="cbo" Style="{DynamicResource gendgCitiesStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
+                </cc:dgTemplateColumn>-->
                 <cc:dgTemplateColumn Header="NUMERO" Width="60">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -80,7 +80,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="IMPORTE" Width="80">
+                <cc:dgTemplateColumn Header="IMPORTE" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Amount, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
@@ -100,8 +100,8 @@
             </DataGrid.Columns>
         </cc:ceDataGrid>
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotal" 
-            valWidth="80" cntMargin="315,0,0,0" valBinding="True"
+            valWidth="100" cntMargin="295,0,0,0" valBinding="True"
             txtStringFormatDisabled="0.00;;#"             
-            Style="{DynamicResource LbvDGTotRightStyle}"/> 
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
     </Grid>
 </ui:ucDocExp>

@@ -41,7 +41,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <cc:ccPopupExpander Grid.Row="0" Margin="10,0,10,5"   
+                <cc:ccPopupExpander Grid.Row="0" Margin="0,0,0,0"   
                     IsEntity="True" Height="75"     
                     BarTitle="    B A N C O"   
                     CntMain="AppERP.cnDocBankAccount,AppERP"     
@@ -59,7 +59,7 @@
                     cntTabOrder="1" cntIsGridQuery="true" 
                     valBinding="True" cntIsRequired="True" 
                     Style="{DynamicResource wpfDateStyle}"/>
-                <cc:ccLblDatePicker Grid.Row="1" x:Name="PerSerIni" 
+                <!--<cc:ccLblDatePicker Grid.Row="1" x:Name="PerSerIni" 
                     lblWidth="35" Key="Desde:" cntMargin="0,0,0,0"   
                     valBinding="True" ToolTip="Periodo Desde"
                     Style="{DynamicResource wpfDateStyle}"/>
@@ -71,7 +71,7 @@
                     Content="BUSCAR" ToolTip="Procesar"         
                     Width="60" Margin="125,0,20,5"
                     Click="btnSearch_Click" Height="20"
-                    Style="{DynamicResource ButtonStyle}"/>
+                    Style="{DynamicResource ButtonStyle}"/>-->
             </Grid>
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
@@ -102,14 +102,14 @@
             </Grid>
         </Grid>
 
-        <cc:ccPopupExpander Grid.Row="2" Margin="10,0,0,0"   
+        <cc:ccPopupExpander Grid.Row="1" Margin="10,0,0,0"   
             IsEntity="False" Height="300" 
             Param1="250" Param2="360"
             BarTitle="    C H E Q U E S  R E C I B I D O S"   
             CntMain="AppERP.cnDocCheckTBook,AppERP"     
             CntChild="AppERP.cnDocCheckTBook,AppERP"           
             HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <Grid Grid.Row="3" Margin="10,0,10,5">
+        <Grid Grid.Row="2" Margin="10,0,10,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -126,7 +126,7 @@
                 CntChild="AppERP.cnDocCashBook,AppERP"           
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
         </Grid>
-        <Grid Grid.Row="4" Margin="10,0,10,5">
+        <Grid Grid.Row="3" Margin="10,0,10,5">
             <cc:ccPopupExpander Margin="10,0,0,0"
                 BarTitle="    A S I E N T O   C O N T A B L E"   
                 CntChild="AppERP.cnDocsEntry,AppERP"         
