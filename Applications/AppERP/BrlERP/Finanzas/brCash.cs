@@ -73,4 +73,44 @@ namespace BrlERP
         }
         #endregion
     }
+
+    public class brDocCash : Brl256.brDocEnt
+    {
+        public brDocCash()
+        {
+            _oDal = new DalERP.daDocCash();
+        }
+
+        #region GetData
+        public override Edl256.cmBaseINPC GetData(string Id, string UserLog)
+        {
+            EdlERP.cmCash oEntity = new EdlERP.cmCash();
+            try
+            {
+                string Condition = "CashID=" + Id;
+                DataTable dt = _oDal.GetData(Condition, UserLog);
+                DataRow dr = dt.Rows[0];
+                if (dr != null)
+                {
+                    oEntity.CashID = Bdl256.fnHelper.ConvertToInt32(dr["CashID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
+                    oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
+                    oEntity.CurrencyID = Bdl256.fnHelper.ConvertToInt32(dr["CurrencyID"]);
+                    oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntity;
+        }
+        #endregion
+    }
 }

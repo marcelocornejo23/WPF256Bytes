@@ -188,5 +188,14 @@ namespace DalERP
         }
         #endregion
     }
+
+    public class daDocBankAccounts : Bdl256.bdDocEnt
+    {
+        public daDocBankAccounts()
+        {
+            spGetData = "[fin].[uspGetCrudBankAccounts]";
+            spUpdData = "[fin].[uspUpdDocsBankAccounts]";
+        }
+    }
 }
 

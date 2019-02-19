@@ -20,34 +20,34 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CashID" 
-                    cntTabOrder="1"
-                    valWidth="25" txtMaxLength="2"
-                    txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
-                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+            cntTabOrder="1"
+            valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
+            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
         <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" 
-                    cntTabOrder="2" 
-                    cntMargin="240,0,10,0"
-                    valBinding="True"      
-                    Style="{DynamicResource wpfActiveStyle}"/>        
+            cntTabOrder="2" 
+            cntMargin="240,0,10,0"
+            valBinding="True"      
+            Style="{DynamicResource wpfActiveStyle}"/>        
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
-                    Key="Nombre:" cntTabOrder="3"
-                    cntIsGridQuery="true"     
-                    valWidth="200" txtCharacterCasing="Upper" 
-                    cntIsRequired="true"     
-                    valBinding="True"      
-                    Style="{DynamicResource LbvTextBoxStyle}"/>
+            Key="Nombre:" cntTabOrder="3"
+            cntIsGridQuery="true"     
+            valWidth="200" txtCharacterCasing="Upper" 
+            cntIsRequired="true"     
+            valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>
         <local:ccCboCurrencies Grid.Row="2" x:Name="CurrencyID" 
-                    Key="Moneda:" cntTabOrder="4"
-                    valBinding="true" 
-                    valWidth="200"
-                    cntIsRequired="true"
-                    cntIsGridQuery="true"                 
-                    Style="{DynamicResource LbvComboBoxStyle}"/>
+            Key="Moneda:" cntTabOrder="4"
+            valBinding="true" 
+            valWidth="200"
+            cntIsRequired="true"
+            cntIsGridQuery="true"                 
+            Style="{DynamicResource LbvComboBoxStyle}"/>
         <local:ccCboAccounts Grid.Row="3" x:Name="AccountID" 
-                    Key="Cuenta Contable:" cntTabOrder="5"
-                    valBinding="true" 
-                    valWidth="200"
-                    cntIsRequired="true"
-                    Style="{DynamicResource accAccountStyle}"/>
+            Key="Cuenta Contable:" cntTabOrder="5"
+            valBinding="true" 
+            valWidth="200"
+            cntIsRequired="true"
+            Style="{DynamicResource accAccountStyle}"/>
     </Grid>
 </ui:cnCRUD>

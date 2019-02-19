@@ -19,6 +19,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspGetCrudBankAccounts]') AND type in (N'P', N'PC'))
 	DROP Procedure [fin].[uspGetCrudBankAccounts]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspUpdDocsBankAccounts]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspUpdDocsBankAccounts]
 GO
 
 Create Procedure [fin].[uspGetBankAccountsList]
@@ -150,6 +153,55 @@ Begin
 				From OpenXml (@iDoc,@XmlPath,2) With (BankID int))	
 			Exec sp_xml_removedocument @iDoc
 			Exec [acc].[uspUpdCrudTaxesBank] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [fin].[uspUpdDocsBankAccounts]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathTaxes varchar(100),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [fin].[BankAccounts]
+				Set Name=x.Name,Active=x.Active,CBU=x.CBU,
+					BankAccount=x.BankAccount,
+					CurrencyID=x.CurrencyID,BTypeID=x.BTypeID,
+					Hsa=x.Hsa,Ich=x.Ich,CityID=x.CityID,
+					AccountID=x.AccountID,AccPDebID=x.AccPDebID,
+					AccPCreID=x.AccPCreID,AccPTraID=x.AccPTraID,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [fin].[BankAccounts] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (BankID int,Name varchar(50),Active bit,CBU char(22),
+					BankAccount char(15),Hsa tinyint,Ich bit,CurrencyID tinyint,
+					BTypeID tinyint,AccountID char(7),CityID int,
+					AccPDebID char(7),AccPCreID char(7),AccPTraID char(7)) x
+				Where a.BankID=x.BankID	
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
 	Begin Catch

@@ -19,5 +19,14 @@ namespace DalERP
             spActData = "[fin].[uspActCrudCash]";
         }
     }
+
+    public class daDocCash : Bdl256.bdDocEnt
+    {
+        public daDocCash()
+        {
+            spGetData = "[fin].[uspGetCrudCash]";
+            spUpdData = "[fin].[uspUpdDocsCash]";
+        }
+    }
 }
 

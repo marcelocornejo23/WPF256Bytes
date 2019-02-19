@@ -197,6 +197,62 @@ namespace BrlERP
         #endregion
     }
 
+    public class brDocBankAccounts : Brl256.brDocEnt
+    {
+        public brDocBankAccounts()
+        {
+            _oDal = new DalERP.daDocBankAccounts();
+        }
+
+        #region GetData
+        public override Edl256.cmBaseINPC GetData(string Id, string UserLog)
+        {
+            EdlERP.cmBankAccount oEntity = new EdlERP.cmBankAccount();
+            try
+            {
+                string Condition = "BankID=" + Id;
+                DataTable dt = _oDal.GetData(Condition, UserLog);
+                DataRow dr = dt.Rows[0];
+                if (dr != null)
+                {
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
+                    oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
+                    oEntity.Ich = Bdl256.fnHelper.ConvertToBoolean(dr["Ich"]);
+                    oEntity.CurrencyID = Bdl256.fnHelper.ConvertToInt32(dr["CurrencyID"]);
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
+                    oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.CityPostalCode = dr["CityPostalCode"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.BTypeID = Bdl256.fnHelper.ConvertToInt32(dr["BTypeID"]);
+                    oEntity.BTypeName = dr["BTypeName"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccPDebID = dr["AccPDebID"].ToString().Trim();
+                    oEntity.AccPCreID = dr["AccPCreID"].ToString().Trim();
+                    oEntity.AccPTraID = dr["AccPTraID"].ToString().Trim();
+                    oEntity.CBU = dr["CBU"].ToString().Trim();
+                    oEntity.AliasCBU = dr["AliasCBU"].ToString().Trim();
+                    oEntity.BankAccount = dr["BankAccount"].ToString().Trim();
+                    oEntity.Hsa = Bdl256.fnHelper.ConvertToInt32(dr["Hsa"]);
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntity;
+        }
+        #endregion
+    }
     public class brTaxesBank
     {
         #region GetList
