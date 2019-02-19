@@ -30,19 +30,25 @@
             txtStringFormatDisabled="0.00;;#" cntTabOrder="11"
             Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
 
-        <cc:ccPopupExpander Grid.Row="0" Margin="10,0,10,5"   
-            IsEntity="True" Height="75"     
-            BarTitle="    B A N C O"   
-            CntMain="AppERP.cnDocBankAccount,AppERP"     
-            CntChild="AppERP.cnDetBankAccount,AppERP"           
-            HorizontalAlignment="Left" VerticalAlignment="Top"/>
-
-        <Grid Grid.Row="1" Margin="10,5,10,5">
+        <Grid Grid.Row="0" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccPopupExpander Grid.Row="0" Margin="10,0,10,5"   
+                    IsEntity="True" Height="75"     
+                    BarTitle="    B A N C O"   
+                    CntMain="AppERP.cnDocBankAccount,AppERP"     
+                    CntChild="AppERP.cnDetBankAccount,AppERP"           
+                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            </Grid>
+            <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -65,9 +71,9 @@
                     Content="BUSCAR" ToolTip="Procesar"         
                     Width="60" Margin="125,0,20,5"
                     Click="btnSearch_Click" Height="20"
-                    Style="{DynamicResource ButtonStyle}"/>                
-            </Grid>            
-            <Grid Grid.Column="1">
+                    Style="{DynamicResource ButtonStyle}"/>
+            </Grid>
+            <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>

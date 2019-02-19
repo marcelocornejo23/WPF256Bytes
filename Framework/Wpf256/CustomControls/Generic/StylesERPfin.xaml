@@ -42,11 +42,18 @@
         <Setter Property="val3Width" Value="70"/>
 
 
-
-        <Setter Property="col0Header" Value="cod"/>
-        <Setter Property="col1Header" Value="nombre"/>
-        <Setter Property="col0Width" Value="30"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="banco"/>
+        <Setter Property="col2Header" Value="tipo"/>
+        <Setter Property="col3Header" Value="moneda"/>
+        <Setter Property="col0Width" Value="45"/>
         <Setter Property="col1Width" Value="200"/>
+        <Setter Property="col2Width" Value="140"/>
+        <Setter Property="col3Width" Value="70"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value2Path" Value="btypename"/>
+        <Setter Property="value3Path" Value="currencyname"/>
+
     </Style>    
     
     <Style x:Key="finCBUStyle" TargetType="{x:Type cc:ccLblTextBox}" 
