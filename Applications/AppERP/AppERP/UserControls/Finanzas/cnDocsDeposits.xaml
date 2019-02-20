@@ -30,7 +30,7 @@
             txtStringFormatDisabled="0.00;;#" cntTabOrder="11"
             Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
 
-        <Grid Grid.Row="0" Margin="10,5,10,5" Background="Green">
+        <Grid Grid.Row="0" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -46,7 +46,7 @@
                     CntChild="AppERP.cnDetBankAccount,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
-            <Grid Grid.Column="1" Background="Yellow">
+            <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -75,7 +75,7 @@
             </Grid>
         </Grid>
 
-        <Grid Grid.Row="2" Margin="10,0,10,0" Background="Violet">
+        <Grid Grid.Row="2" Margin="10,0,10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -107,7 +107,7 @@
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccButton  Grid.Row="0" x:Name="btnProcess"  
                     Content="BUSCAR" ToolTip="Procesar"         
-                    Width="60" Margin="185,0,20,5"
+                    Width="60" Margin="185,0,0,5"
                     Click="btnSearch_Click" Height="20"
                     Style="{DynamicResource ButtonStyle}"/>                
                 <cc:ccLblDatePicker Grid.Row="1" x:Name="PerSerIni" 
@@ -139,7 +139,7 @@
                 ChildTop="True" Width="465" PopType="2"           
                 Height="20" PopPlacementMode="Top"                                    
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <cc:ccPopupExpander 
+            <cc:ccPopupExpander Margin="0,0,5,0"
                 CntMain="AppERP.cnFInvAmount,AppERP"     
                 CntChild="AppERP.cnFDetAmount,AppERP"         
                 ChildTop="True" PopType="1"          
