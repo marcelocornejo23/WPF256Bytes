@@ -62,11 +62,11 @@
                 <dro:ccCboWareHouses Grid.Row="1" x:Name="WareHID" 
                     Key="Deposito:" cntTabOrder="2" 
                     valBinding="true" valWidth="165"  lblWidth="45"
-                    cntMargin="200,0,0,0" cntIsEnabled="False"
+                    cntMargin="250,0,0,0" cntIsEnabled="False"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 
             </Grid>
-            <cc:ccLblTextBlock Grid.Column="1" valWidth="-5"
+            <cc:ccLblTextBlock Grid.Column="1" valWidth="45"
                 Style="{DynamicResource SepTextBlockStyle}"/>            
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>

@@ -29,17 +29,17 @@
             valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" txtStringFormatDisabled="000;;###"     
             Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
+        <!--<cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
             cntTabOrder="2" 
             cntMargin="290,0,10,0"
             valBinding="True"      
-            Style="{DynamicResource wpfActiveStyle}"/>
+            Style="{DynamicResource wpfActiveStyle}"/>-->
         <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
             Key="Nombre:" cntTabOrder="3"
             cntIsGridQuery="true" txtMaxLength="30"    
-            valWidth="200" txtCharacterCasing="Upper" 
+            valWidth="350" txtCharacterCasing="Upper" 
             cntIsRequired="true"     
-            valBinding="True" cntMargin="50,0,0,0"     
+            valBinding="True" cntMargin="105,0,10,0" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <erp:ccCboBankAccountTypes Grid.Row="3" x:Name="BTypeID" 
             Key="Tipo de Cuenta:" cntTabOrder="4"
@@ -72,7 +72,7 @@
             valBinding="true" 
             cntIsRequired="true" cntMargin="80,0,0,0"
             Style="{DynamicResource genCities2Style}"/>
-        <cc:ccLblTextBox Grid.Row="9" x:Name="Hsa" 
+        <!--<cc:ccLblTextBox Grid.Row="9" x:Name="Hsa" 
             Key="Hs. Acreeditacion:" cntTabOrder="13"
             valWidth="25" txtMaxLength="2"    
             txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"      
@@ -84,7 +84,7 @@
             cntTabOrder="14" 
             valBinding="True"    
             cntMargin="230,0,10,0"                             
-            Style="{DynamicResource LblCheckBoxStyle}"/>
+            Style="{DynamicResource LblCheckBoxStyle}"/>-->
     </Grid>
 </ui:ucDocDet>
 

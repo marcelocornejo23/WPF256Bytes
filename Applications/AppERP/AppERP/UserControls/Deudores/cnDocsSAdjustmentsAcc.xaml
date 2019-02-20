@@ -81,7 +81,7 @@
             </Grid.ColumnDefinitions>
             <cc:ccLblTextBox Grid.Column="0" x:Name="Note" 
                 cntTabOrder="7" valBinding="True"
-                valWidth="220" cntMargin="0,-5,10,0"        
+                valWidth="270" cntMargin="0,-5,10,0"        
                 HorizontalAlignment="Left" VerticalAlignment="Top"
                 Style="{DynamicResource genNoteHStyle}"/>
             <cc:ccPopupExpander Margin="0,5,0,0" Grid.Column="1"

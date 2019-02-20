@@ -180,7 +180,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0"
-                Width="830" Height="200" cntIsRequired="True"
+                Width="880" Height="200" cntIsRequired="True"
                 UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS CONCEPTOS"
                 DataGridCellValue="dtgParent_DataGridCellValue"   
                 DataGridRowDelete="dtgParent_DataGridRowDelete"             
@@ -193,7 +193,7 @@
                     <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                         Header="Nº" Width="30" IsReadOnly="True" 
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgTemplateColumn Header="DESCRIPCION" Width="480">
+                    <cc:dgTemplateColumn Header="DESCRIPCION" Width="524">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Description, ValidatesOnDataErrors=True, ValidatesOnExceptions=True}" 
@@ -268,22 +268,22 @@
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantity" 
-                valWidth="60" cntMargin="665,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="705,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"               
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotal" 
-                valWidth="100" cntMargin="725,0,0,0" valBinding="True"
+                valWidth="100" cntMargin="765,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
         </Grid>
         <Grid Grid.Row="3" Margin="10,0,10,5">
-            <cc:ccPopupExpander Margin="10,0,0,0"
-                BarTitle="    A S I E N T O   C O N T A B L E"   
+            <cc:ccPopupExpander
+                BarTitle=" A S I E N T O   C O N T A B L E"   
                 CntChild="AppERP.cnDocsEntry,AppERP"         
                 ChildTop="True" Width="465" PopType="2"           
                 Height="20" PopPlacementMode="Top"                                    
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <cc:ccPopupExpander Margin="0,0,10,0"   
+            <cc:ccPopupExpander  
                 CntMain="AppERP.cnPInvAmount,AppERP"     
                 CntChild="AppERP.cnPDetAmount,AppERP"         
                 ChildTop="True" PopType="1"          

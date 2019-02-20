@@ -34,12 +34,12 @@
         <Setter Property="Key2" Value="Tipo:"/>
         <Setter Property="val2Path" Value="ValStr2"/>
         <Setter Property="lbl2Width" Value="30"/>
-        <Setter Property="val2Width" Value="140"/>
+        <Setter Property="val2Width" Value="180"/>
 
         <Setter Property="Key3" Value="Moneda:"/>
         <Setter Property="val3Path" Value="ValStr3"/>
         <Setter Property="lbl3Width" Value="50"/>
-        <Setter Property="val3Width" Value="70"/>
+        <Setter Property="val3Width" Value="80"/>
 
 
         <Setter Property="col0Header" Value="codigo"/>

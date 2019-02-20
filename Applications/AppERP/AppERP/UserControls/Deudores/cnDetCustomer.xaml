@@ -30,9 +30,9 @@
             txtStringFormatEnabled="#####" txtStringFormatDisabled="00000;;#####"     
             Style="{DynamicResource wpfIHAutoIncrementalStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
-            Key="Nombre / Razón Social:" cntTabOrder="3" cntMargin="105,0,0,0"
+            Key="Nombre / Razón Social:" cntTabOrder="3" cntMargin="105,0,10,0"
             cntIsGridQuery="true" txtMaxLength="40"    
-            valWidth="255" txtCharacterCasing="Upper" 
+            valWidth="350" txtCharacterCasing="Upper" 
             cntIsRequired="true"     
             valBinding="True"      
             Style="{DynamicResource LbhTextBoxStyle}"/>

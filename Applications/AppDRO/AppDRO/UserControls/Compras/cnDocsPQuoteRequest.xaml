@@ -72,7 +72,7 @@
                     valWidth="200"  cntMargin="70,0,0,0"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
             </Grid>
-            <cc:ccLblTextBlock Grid.Column="1" valWidth="50"
+            <cc:ccLblTextBlock Grid.Column="1" valWidth="100"
                 Style="{DynamicResource SepTextBlockStyle}"/>
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>

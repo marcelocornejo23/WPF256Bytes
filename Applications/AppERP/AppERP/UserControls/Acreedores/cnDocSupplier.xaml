@@ -18,7 +18,7 @@
         <local:ccCboDocSuppliers Grid.Row="1" x:Name="SupplierID" 
             cntTabOrder="1" 
             valBinding="true" cntIsRequired="true"
-            valWidth="330" cntMargin="0,0,10,0" 
+            valWidth="380" cntMargin="0,0,10,0" 
             Style="{DynamicResource genSupplierStyle}"/>
     </Grid>
 </UserControl>

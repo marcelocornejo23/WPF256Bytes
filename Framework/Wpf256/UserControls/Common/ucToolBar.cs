@@ -180,7 +180,7 @@ namespace Wpf256
                         }
                         foreach (CustomControls.ccCboPrinterCops cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterCops>(this))
                         {
-                            if (cbo.Name == "PrnCopies") cbo.Visibility = btnVisibilityReport;
+                            if (cbo.Name == "PrnDocCopie") cbo.Visibility = btnVisibilityReport;
                         }
                         break;
                     case "tbAudit":

@@ -18,7 +18,7 @@
         <local:ccCboDocCustomers Grid.Row="1" x:Name="CustomerID" 
             cntTabOrder="1"
             valBinding="true" cntIsRequired="true" cntIsGridQuery="true" 
-            valWidth="330" cntMargin="0,0,10,0" 
+            valWidth="380" cntMargin="0,0,10,0" 
             Style="{DynamicResource genCustomerStyle}"/>
     </Grid>
 </UserControl>

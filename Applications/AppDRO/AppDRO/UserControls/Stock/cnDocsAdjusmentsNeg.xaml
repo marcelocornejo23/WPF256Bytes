@@ -18,7 +18,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0" Margin="10,5,10,5">
+        <Grid Grid.Row="0" Margin="10,5,0,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -50,7 +50,7 @@
                     cntMargin="-50,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>                
             </Grid>
-            <cc:ccLblTextBlock Grid.Column="1" valWidth="85"
+            <cc:ccLblTextBlock Grid.Column="1" valWidth="185"
                 Style="{DynamicResource SepTextBlockStyle}"/>
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>

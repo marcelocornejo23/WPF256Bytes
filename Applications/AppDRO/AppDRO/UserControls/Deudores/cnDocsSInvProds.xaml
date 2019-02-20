@@ -39,11 +39,12 @@
             txtTextAlignment="Right"
             txtStringFormatDisabled="0.00;;#" cntTabOrder="11"
             Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
-        <Grid Grid.Row="0" Margin="10,5,10,5">
+        
+        <Grid Grid.Row="0" Margin="10,5,0,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="60"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>                
             </Grid.ColumnDefinitions>
             <Grid Grid.Column="0">
                 <Grid.RowDefinitions>
@@ -52,7 +53,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <cc:ccPopupExpander Grid.Row="0" Margin="10,0,10,5"   
+                <cc:ccPopupExpander Grid.Row="0" Margin="0,0,10,5"   
                     IsEntity="True" Height="75"     
                     BarTitle="    C L I E N T E"   
                     CntMain="AppERP.cnDocCustomer,AppERP"     
@@ -83,6 +84,8 @@
                     txtStringFormatDisabled="###;;###"  
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
             </Grid>
+            <cc:ccLblTextBlock Grid.Column="1" valWidth="0"
+                Style="{DynamicResource SepTextBlockStyle}"/>
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -254,15 +257,15 @@
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBox Grid.Row="1" x:Name="Cai" 
-                valBinding="True" cntMargin="10,5,0,0"  
+                valBinding="True" cntMargin="0,5,0,0"  
                 Style="{DynamicResource accCaiStyle}"/>
             <cc:ccLblDatePicker Grid.Row="1" x:Name="CaiExp" 
-                cntMargin="130,5,0,0" lblWidth="30"
+                cntMargin="120,5,0,0" lblWidth="30"
                 Key="Vto:"  valBinding="True"         
                 Style="{DynamicResource wpfDateStyle}"/>
             <erp:ccCboDocTypes Grid.Row="1" x:Name="DocTypeID" 
                 Key="Tipo:" lblWidth="30"
-                valBinding="true" cntMargin="240,5,0,0" 
+                valBinding="true" cntMargin="230,5,0,0" 
                 valWidth="200" cntIsRequired="true"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <cc:ccLblTextBox Grid.Row="1" x:Name="Remito"
@@ -271,23 +274,23 @@
                 valWidth="140" cntMargin="470,5,0,0"
                 Style="{DynamicResource LbvTextBoxStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantity" 
-                valWidth="55" cntMargin="727,0,0,0" valBinding="True"
+                valWidth="55" cntMargin="717,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"        
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotal" 
-                valWidth="100" cntMargin="782,0,0,0" valBinding="True"
+                valWidth="100" cntMargin="772,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0.00;;#"             
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
         </Grid>
 
         <Grid Grid.Row="3" Margin="10,0,10,5">
-            <cc:ccPopupExpander Margin="10,0,0,0"
-                BarTitle="    A S I E N T O   C O N T A B L E"   
+            <cc:ccPopupExpander
+                BarTitle=" A S I E N T O   C O N T A B L E"   
                 CntChild="AppERP.cnDocsEntry,AppERP"         
                 ChildTop="True" Width="465" PopType="2"           
                 Height="20" PopPlacementMode="Top"                                    
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <cc:ccPopupExpander Margin="0,0,10,0"   
+            <cc:ccPopupExpander 
                 CntMain="AppERP.cnSInvAmount,AppERP"     
                 CntChild="AppERP.cnSDetAmount,AppERP"         
                 ChildTop="True" PopType="1"          

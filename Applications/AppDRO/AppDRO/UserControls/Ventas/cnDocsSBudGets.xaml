@@ -73,7 +73,7 @@
                     CntChild="AppDRO.cnTempSBudGet,AppDRO" 
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
-            <cc:ccLblTextBlock Grid.Column="1" valWidth="165"
+            <cc:ccLblTextBlock Grid.Column="1" valWidth="215"
                 Style="{DynamicResource SepTextBlockStyle}"/>           
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>

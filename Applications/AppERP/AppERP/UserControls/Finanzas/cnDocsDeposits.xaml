@@ -54,12 +54,12 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
+                <!--<cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
                     Key="Fecha:" lblWidth="35" cntMargin="0,0,0,0"   
                     cntTabOrder="1" cntIsGridQuery="true" 
                     valBinding="True" cntIsRequired="True" 
                     Style="{DynamicResource wpfDateStyle}"/>
-                <!--<cc:ccLblDatePicker Grid.Row="1" x:Name="PerSerIni" 
+                <cc:ccLblDatePicker Grid.Row="1" x:Name="PerSerIni" 
                     lblWidth="35" Key="Desde:" cntMargin="0,0,0,0"   
                     valBinding="True" ToolTip="Periodo Desde"
                     Style="{DynamicResource wpfDateStyle}"/>
@@ -80,35 +80,37 @@
                 </Grid.RowDefinitions>
                 <erp:ccCboDocLet Grid.Row="0" x:Name="DocLet" 
                     valBinding="True" Key="Deposito:"
-                    cntIsEnabled="False" lblWidth="0" 
-                    cntIsRequired="True" cntMargin="-5,0,0,0"
+                    cntIsEnabled="False" lblWidth="65" 
+                    cntIsRequired="True" cntMargin="0,0,0,0"
                     Style="{DynamicResource genDocLetStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
                     valBinding="True" cntIsReadOnly="True" 
                     lblWidth="30" Key="Nro:"
-                    cntMargin="45,0,0,0" cntIsGridQuery="true" 
+                    cntMargin="115,0,0,0" cntIsGridQuery="true" 
                     Style="{DynamicResource genDocPtoStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
                     valBinding="True" cntIsReadOnly="True"
-                    cntMargin="120,0,0,0" cntIsGridQuery="true"  
+                    cntMargin="190,0,0,0" cntIsGridQuery="true"  
                     Style="{DynamicResource genDocNumStyle}"/>
                 <cc:ccPopupExpander Grid.Row="1"
                     CntMain="AppERP.cnStdDocStd,AppERP"  
                     CntMain2="AppERP.cnStdDocSum,AppERP"     
                     CntChild="AppERP.cnStdDocDet,AppERP"         
                     ChildTop="False" PopType="3" Height="50"           
-                    HorizontalAlignment="Left"                         
+                    HorizontalAlignment="Right"                         
                     VerticalAlignment="Top"/>
             </Grid>
         </Grid>
-
-        <cc:ccPopupExpander Grid.Row="1" Margin="10,0,0,0"   
+   
+        
+        <cc:ccPopupExpander Grid.Row="1" Margin="10,10,0,0"   
             IsEntity="False" Height="300" 
             Param1="250" Param2="360"
             BarTitle="    C H E Q U E S  R E C I B I D O S"   
             CntMain="AppERP.cnDocCheckTBook,AppERP"     
             CntChild="AppERP.cnDocCheckTBook,AppERP"           
             HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        
         <Grid Grid.Row="2" Margin="10,0,10,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -126,14 +128,15 @@
                 CntChild="AppERP.cnDocCashBook,AppERP"           
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
         </Grid>
+        
         <Grid Grid.Row="3" Margin="10,0,10,5">
-            <cc:ccPopupExpander Margin="10,0,0,0"
-                BarTitle="    A S I E N T O   C O N T A B L E"   
+            <cc:ccPopupExpander
+                BarTitle=" A S I E N T O   C O N T A B L E"   
                 CntChild="AppERP.cnDocsEntry,AppERP"         
                 ChildTop="True" Width="465" PopType="2"           
                 Height="20" PopPlacementMode="Top"                                    
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <cc:ccPopupExpander Margin="0,0,10,0"   
+            <cc:ccPopupExpander 
                 CntMain="AppERP.cnFInvAmount,AppERP"     
                 CntChild="AppERP.cnFDetAmount,AppERP"         
                 ChildTop="True" PopType="1"          
