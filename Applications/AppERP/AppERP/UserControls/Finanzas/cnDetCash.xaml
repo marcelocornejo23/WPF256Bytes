@@ -34,12 +34,12 @@
             cntMargin="240,0,10,0"
             valBinding="True"      
             Style="{DynamicResource wpfActiveStyle}"/>
-        <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
+        <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
             Key="Nombre:" cntTabOrder="3"
-            cntIsGridQuery="true"     
-            valWidth="200" txtCharacterCasing="Upper" 
+            cntIsGridQuery="true" txtMaxLength="30"    
+            valWidth="350" txtCharacterCasing="Upper" 
             cntIsRequired="true"     
-            valBinding="True"      
+            valBinding="True" cntMargin="105,0,10,0" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <erp:ccCboCurrencies Grid.Row="2" x:Name="CurrencyID" 
             Key="Moneda:" cntTabOrder="4"

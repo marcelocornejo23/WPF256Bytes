@@ -83,6 +83,7 @@
             <Grid Grid.Column="0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>                    
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0"  
                     IsEntity="False" Height="320" 
@@ -91,6 +92,13 @@
                     CntMain="AppERP.cnDocCheckTBook,AppERP"     
                     CntChild="AppERP.cnDocCheckTBook,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                <cc:ccPopupExpander Grid.Row="1"
+                    IsEntity="False" Height="90" 
+                    Param1="40" Param2="360"
+                    BarTitle="    C H E Q U E S  E M I T I D O S"   
+                    CntMain="AppERP.cnDocCheckTBook,AppERP"     
+                    CntChild="AppERP.cnDocCheckTBook,AppERP"           
+                    HorizontalAlignment="Left" VerticalAlignment="Top"/>                
             </Grid>
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
