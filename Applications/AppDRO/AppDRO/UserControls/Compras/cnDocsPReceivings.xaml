@@ -145,7 +145,7 @@
                         <erp:ccCboPriority Grid.Row="1" x:Name="Priority" 
                             cntTabOrder="1" valBinding="true"
                             cntIsRequired="True" cntIsReadOnly="False"
-                            cntMargin="235,0,0,0" Key="Prioridad:"  
+                            cntMargin="240,0,0,0" Key="Prioridad:"  
                             Style="{DynamicResource genPriorityStyle}"/>                        
                         <erp:ccCboDocLet Grid.Row="2" x:Name="InvLet" 
                             cntTabOrder="9" valBinding="True"
@@ -217,11 +217,11 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccDataGrid x:Name="dtgOrders" Grid.Row="0"
-                    Width="415" Height="300" IsReadOnly="True"
+                    Width="465" Height="300" IsReadOnly="True"
                     Style="{DynamicResource DataGridStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding ProdDesc}"
-                            Header="PRODUCTO" Width="240" 
+                            Header="PRODUCTO" Width="290" 
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <cc:dgTemplateColumn Header="PED" Width="50" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>

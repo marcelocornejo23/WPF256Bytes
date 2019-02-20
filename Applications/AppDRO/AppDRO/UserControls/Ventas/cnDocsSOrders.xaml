@@ -191,7 +191,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-                        Width="1120" Height="300" 
+                        Width="1170" Height="300" 
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         DataGridRowDelete="dtgDetail_DataGridRowDelete"                                    
                         RowDetailsVisibilityMode="Collapsed"
@@ -202,7 +202,7 @@
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="280" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="320" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -215,7 +215,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header="PRESENTACION" Width="260" IsReadOnly="True"
+                            <DataGridTextColumn Header="PRESENTACION" Width="270" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <cc:dgTemplateColumn Header="VTO" Width="35">
@@ -330,11 +330,11 @@
                         </DataGrid.RowDetailsTemplate>
                     </cc:ceDataGrid>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
-                        valWidth="55" cntMargin="955,0,0,0" valBinding="True"
+                        valWidth="55" cntMargin="1005,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotOrd" 
-                        valWidth="100" cntMargin="1010,0,0,0" valBinding="True"
+                        valWidth="100" cntMargin="1060,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>

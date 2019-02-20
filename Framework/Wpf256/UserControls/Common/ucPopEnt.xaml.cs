@@ -47,7 +47,7 @@ namespace Wpf256
                     UserControl uc = (UserControl)Activator.CreateInstance(cnt);
                     if (uc != null)
                     {
-                        if (CntChild == CntMain)
+                        if (uc is ucDocExp)
                         {
                             ucDocExp var = (ucDocExp)uc;
                             var.Set(btn.Content.ToString() == "═══" ? true : false, Param1, Param2);
@@ -70,7 +70,7 @@ namespace Wpf256
                         // estos deben derivar de ucDocExp que tiene un metodo set
                         // donde se puede setear el diseño de los controles de 
                         // acuerdo a si se encuentra expandido o no
-                        if (CntChild == CntMain)
+                        if (uc is ucDocExp)
                         {
                             ucDocExp var = (ucDocExp)uc;
                             var.Set(btn.Content.ToString() == "═══" ? true : false, Param1, Param2);

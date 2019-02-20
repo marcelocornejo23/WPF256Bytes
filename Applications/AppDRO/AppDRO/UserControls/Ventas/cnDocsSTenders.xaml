@@ -173,7 +173,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgViewL" Grid.Row="0"
-                        Width="830" Height="300"
+                        Width="880" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS DROGAS CONCENTRACION Y FORMA FARMACEUTICA"  
                         DataGridAddRowVal="dtgViewL_DataGridAddRowVal"
                         DataGridRowDelete="dtgViewL_DataGridRowDelete"                                    
@@ -198,7 +198,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="DROGA" Width="330" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="DROGA" Width="380" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding DrugName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -249,7 +249,7 @@
                     <dro:ucDocViewsTender x:Name="DocViewL" Grid.Row="1"
                         Margin="0,0,0,0" cntViewEdit="1"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyPli" 
-                        valWidth="55" cntMargin="355,0,0,0" valBinding="True"
+                        valWidth="55" cntMargin="405,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
                 </Grid>
