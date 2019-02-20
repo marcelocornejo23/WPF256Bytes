@@ -63,6 +63,7 @@
                     ToolTip="Actualizar [Ctrl+F5]" IconName="iconRefresh"                
                     Style="{DynamicResource btnToolBarStyle}"/>-->
                 <Separator Margin="3,0,3,0"/>
+                
                 <cc:ccCboPrinterTrays x:Name="PrnTrayName" 
                     cntMargin="0,2,0,0" valBinding="True"
                     Style="{DynamicResource wpfPrintToolBarStyle}"/>
@@ -74,7 +75,9 @@
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbRepDoc" 
                     ToolTip="Vista Previa Comprobante [Ctrl+R]" IconName="iconReport"                
-                    Style="{DynamicResource btnToolBarStyle}"/>                
+                    Style="{DynamicResource btnToolBarStyle}"/> 
+                
+                
                 <!--<my:ccBtnToolBar x:Name="tbPhoto" 
                     ToolTip="Fotografiar [Ctrl+K]" IconName="iconPhoto"                
                     Style="{DynamicResource btnToolBarStyle}"/>-->

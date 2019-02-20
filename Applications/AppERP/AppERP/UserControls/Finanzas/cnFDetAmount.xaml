@@ -16,11 +16,11 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgInvAmount" Grid.Row="2" Margin="15,0,15,10" cntIsRequired="False"
-                Width="225" Height="220" DataGridCellValue="dtgInvAmount_DataGridCellValue"
+                Width="205" Height="220" DataGridCellValue="dtgInvAmount_DataGridCellValue"
                 Style="{DynamicResource DataGridAlternatingTotalStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding Description}" 
-                    Header="CONCEPTO" Width="125" 
+                    Header="CONCEPTO" Width="105" 
                     CellStyle="{DynamicResource DataGridAlignToRightTotalDisabledCellStyle}"/>
                 <cc:dgTemplateColumn Header="IMPORTE" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
