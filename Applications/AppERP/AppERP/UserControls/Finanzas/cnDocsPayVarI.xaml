@@ -158,10 +158,10 @@
                         </cc:dgTemplateColumn>
                     </DataGrid.Columns>
                 </cc:ceDataGrid>
-            <cc:ccLblTextBlock Grid.Row="2" x:Name="SumTotal" 
-                valWidth="80" cntMargin="310,0,0,0" valBinding="True"
-                txtStringFormatDisabled="0.00;;#"             
-                Style="{DynamicResource LbvDGTotRightStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="2" x:Name="SumTotal" 
+                    valWidth="80" cntMargin="310,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0.00;;#"             
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>                
         </Grid>
         <Grid Grid.Row="2" Margin="10,0,10,5">
