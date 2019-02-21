@@ -15,11 +15,11 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <local:ccCboCash Grid.Row="1" x:Name="CashID" 
+        <local:ccCboDocCash Grid.Row="1" x:Name="CashID" 
             cntTabOrder="1" Key="Caja:" lblWidth="70"
             valBinding="true" cntIsRequired="true"
             valWidth="380" cntMargin="0,0,10,0" 
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+            Style="{DynamicResource finCboCashStyle}"/>
     </Grid>
 </UserControl>
 

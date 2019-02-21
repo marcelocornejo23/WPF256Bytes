@@ -77,7 +77,7 @@
                 <cc:ccPopupExpander Grid.Row="0" 
                     IsEntity="False" Height="150" 
                     Param1="100" Param2="360"
-                    BarTitle="    C H E Q U E S  R E C I B I D O S"   
+                    BarTitle="    C H E Q U E S  D E  T E R C E R O S"   
                     CntMain="AppERP.cnDocCheckTBook,AppERP"     
                     CntChild="AppERP.cnDocCheckTBook,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>

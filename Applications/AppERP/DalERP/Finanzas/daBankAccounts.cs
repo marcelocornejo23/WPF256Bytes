@@ -20,7 +20,7 @@ namespace DalERP
         }
 
         #region GetList
-        public DataTable GetList(string SearchText, bool SearchByID, int BTypeID, string UserLog)
+        public DataTable GetList(string SearchText, bool SearchByID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -31,7 +31,6 @@ namespace DalERP
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@SearchText", SqlDbType.VarChar).Value = SearchText;
                 oCmd.Parameters.Add("@SearchByID", SqlDbType.Bit).Value = SearchByID;
-                oCmd.Parameters.Add("@BTypeID", SqlDbType.Int).Value = BTypeID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

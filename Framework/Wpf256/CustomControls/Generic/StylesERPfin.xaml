@@ -25,23 +25,18 @@
         BasedOn="{StaticResource LbvComboMC3Style}">
         <Setter Property="Key" Value="Nombre:"/>
         <Setter Property="lblWidth" Value="70"/>
-
         <Setter Property="Key1" Value="Código:"/>
         <Setter Property="val1Path" Value="ValStr0"/>
         <Setter Property="lbl1Width" Value="73"/>
         <Setter Property="val1Width" Value="40"/>
-
         <Setter Property="Key2" Value="Tipo:"/>
         <Setter Property="val2Path" Value="ValStr2"/>
         <Setter Property="lbl2Width" Value="30"/>
         <Setter Property="val2Width" Value="180"/>
-
         <Setter Property="Key3" Value="Moneda:"/>
         <Setter Property="val3Path" Value="ValStr3"/>
         <Setter Property="lbl3Width" Value="50"/>
         <Setter Property="val3Width" Value="80"/>
-
-
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="banco"/>
         <Setter Property="col2Header" Value="tipo"/>
@@ -53,9 +48,30 @@
         <Setter Property="value1Path" Value="name"/>
         <Setter Property="value2Path" Value="btypename"/>
         <Setter Property="value3Path" Value="currencyname"/>
+    </Style>
 
-    </Style>    
-    
+    <Style x:Key="finCboCashStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC2Style}">
+        <Setter Property="Key" Value="Nombre:"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="Key1" Value="Código:"/>
+        <Setter Property="val1Path" Value="ValStr0"/>
+        <Setter Property="lbl1Width" Value="73"/>
+        <Setter Property="val1Width" Value="40"/>
+        <Setter Property="Key2" Value="Moneda:"/>
+        <Setter Property="val2Path" Value="ValStr2"/>
+        <Setter Property="lbl2Width" Value="50"/>
+        <Setter Property="val2Width" Value="80"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="banco"/>
+        <Setter Property="col2Header" Value="moneda"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="200"/>
+        <Setter Property="col2Width" Value="70"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value2Path" Value="currencyname"/>
+    </Style>
+
     <Style x:Key="finCBUStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxStyle}">
         <Setter Property="Key" Value="CBU:"/>

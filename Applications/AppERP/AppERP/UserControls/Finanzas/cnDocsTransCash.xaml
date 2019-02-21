@@ -87,25 +87,25 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0"  
-                    IsEntity="False" Height="320" 
-                    Param1="270" Param2="360"
-                    BarTitle="    C H E Q U E S  R E C I B I D O S"   
+                    IsEntity="False" Height="110"
+                    Param1="60" Param2="100"
+                    BarTitle="    C H E Q U E S  D E  T E R C E R O S"   
                     CntMain="AppERP.cnDocCheckTBook,AppERP"     
                     CntChild="AppERP.cnDocCheckTBook,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="1"
-                    IsEntity="False" Height="90" 
-                    Param1="40" Param2="360"
-                    BarTitle="    C H E Q U E S  E M I T I D O S"   
-                    CntMain="AppERP.cnDocCheckTBook,AppERP"     
-                    CntChild="AppERP.cnDocCheckTBook,AppERP"           
+                    IsEntity="False" Height="110"
+                    Param1="60" Param2="100"
+                    BarTitle="    C H E Q U E S  P R O P I O S"   
+                    CntMain="AppERP.cnDocCheckPBook,AppERP"     
+                    CntChild="AppERP.cnDocCheckPBook,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="2"  
-                    IsEntity="False" Height="130"
-                    Param1="80" Param2="220"
-                    BarTitle="    T R A N S F E R E N C I A S  E M I T I D A S"   
-                    CntMain="AppERP.cnDocTransTBook,AppERP"     
-                    CntChild="AppERP.cnDocTransTBook,AppERP"           
+                    IsEntity="False" Height="110"
+                    Param1="60" Param2="100"
+                    BarTitle="    T R A N S F E R E N C I A S  C U E N T A S  P R O P I A S"   
+                    CntMain="AppERP.cnDocTransPBook,AppERP"     
+                    CntChild="AppERP.cnDocTransPBook,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
             <Grid Grid.Column="1">
@@ -121,22 +121,9 @@
                     cntTabOrder="1" cntIsGridQuery="true" 
                     valBinding="True" cntIsRequired="True" 
                     Style="{DynamicResource wpfDateStyle}"/>
-                <cc:ccButton  Grid.Row="0" x:Name="btnProcess"  
-                    Content="BUSCAR" ToolTip="Procesar"         
-                    Width="60" Margin="185,0,0,5"
-                    Click="btnSearch_Click" Height="20"
-                    Style="{DynamicResource ButtonStyle}"/>                
-                <cc:ccLblDatePicker Grid.Row="1" x:Name="PerSerIni" 
-                    lblWidth="55" Key="Periodo:" cntMargin="0,0,0,0" 
-                    valBinding="True" ToolTip="Periodo Desde"
-                    Style="{DynamicResource wpfDateStyle}"/>
-                <cc:ccLblDatePicker Grid.Row="1" x:Name="PerSerEnd" 
-                    lblWidth="30" Key="Hasta:" cntMargin="135,0,0,0"   
-                    valBinding="True" ToolTip="Periodo Hasta"
-                    Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="Note" 
                     valBinding="True" cntMargin="20,0,0,0" 
-                    valWidth="225" txtHeight="140"          
+                    valWidth="225" txtHeight="175"          
                     Style="{DynamicResource genNoteHStyle}"/>
                 <cc:ccPopupExpander Grid.Row="4" Margin="20,0,0,0"   
                     IsEntity="False" Height="110"

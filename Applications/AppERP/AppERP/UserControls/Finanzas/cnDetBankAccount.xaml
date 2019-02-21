@@ -37,9 +37,9 @@
         <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
             Key="Nombre:" cntTabOrder="3"
             cntIsGridQuery="true" txtMaxLength="30"    
-            valWidth="350" txtCharacterCasing="Upper" 
+            valWidth="300" txtCharacterCasing="Upper" 
             cntIsRequired="true"     
-            valBinding="True" cntMargin="105,0,10,0" 
+            valBinding="True" cntMargin="50,0,10,0" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <erp:ccCboBankAccountTypes Grid.Row="3" x:Name="BTypeID" 
             Key="Tipo de Cuenta:" cntTabOrder="4"

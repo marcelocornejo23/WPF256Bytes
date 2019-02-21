@@ -522,6 +522,9 @@
     <Compile Include="UserControls\Finanzas\cnDocCashBook.xaml.cs">
       <DependentUpon>cnDocCashBook.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Finanzas\cnDocCheckPBook.xaml.cs">
+      <DependentUpon>cnDocCheckPBook.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Finanzas\cnDocsTransCash.xaml.cs">
       <DependentUpon>cnDocsTransCash.xaml</DependentUpon>
     </Compile>
@@ -542,6 +545,9 @@
     </Compile>
     <Compile Include="UserControls\Finanzas\cnDocTaxesTBook.xaml.cs">
       <DependentUpon>cnDocTaxesTBook.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Finanzas\cnDocTransPBook.xaml.cs">
+      <DependentUpon>cnDocTransPBook.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Finanzas\cnDocTransTBook.xaml.cs">
       <DependentUpon>cnDocTransTBook.xaml</DependentUpon>
@@ -933,6 +939,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="UserControls\Finanzas\cnDocCheckPBook.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="UserControls\Finanzas\cnDocsTransCash.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -958,6 +968,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Finanzas\cnDocTaxesTBook.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Finanzas\cnDocTransPBook.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

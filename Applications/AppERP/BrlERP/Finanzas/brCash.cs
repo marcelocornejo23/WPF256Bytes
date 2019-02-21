@@ -33,6 +33,32 @@ namespace BrlERP
             return oEntities;
         }
         #endregion
+
+        #region GetList
+        public List<EdlERP.enCash> GetList(string SearchText, bool SearchByID, string UserLog)
+        {
+            List<EdlERP.enCash> oEntities = new List<EdlERP.enCash>();
+            try
+            {
+                DalERP.daCash oDal = new DalERP.daCash();
+                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enCash oEntity = new EdlERP.enCash();
+                    oEntity.CashID = Convert.ToInt32(dr["CashID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
     }
 
     public class brCrudCash : Brl256.brINPC

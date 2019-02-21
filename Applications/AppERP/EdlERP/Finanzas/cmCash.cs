@@ -11,6 +11,9 @@ namespace EdlERP
         public int CashID { get; set; }
         public string Name { get; set; }
         public bool Active { get; set; }
+        public string AccountID { get; set; }
+        public string CurrencyID { get; set; }
+        public string CurrencyName { get; set; }
     }
     #endregion
 

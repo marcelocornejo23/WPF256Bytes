@@ -37,13 +37,13 @@ namespace BrlERP
         #endregion
 
         #region GetList
-        public List<EdlERP.enBankAccount> GetList(string SearchText, bool SearchByID, int BTypeID, string UserLog)
+        public List<EdlERP.enBankAccount> GetList(string SearchText, bool SearchByID, string UserLog)
         {
             List<EdlERP.enBankAccount> oEntities = new List<EdlERP.enBankAccount>();
             try
             {
                 DalERP.daBankAccounts oDal = new DalERP.daBankAccounts();
-                DataTable dt = oDal.GetList(SearchText, SearchByID, BTypeID, UserLog);
+                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enBankAccount oEntity = new EdlERP.enBankAccount();

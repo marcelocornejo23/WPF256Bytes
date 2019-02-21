@@ -1,4 +1,7 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetCashList]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspGetCashList]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspGetCash]') AND type in (N'P', N'PC'))
 	DROP Procedure [fin].[uspGetCash]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -21,12 +24,39 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP Procedure [fin].[uspUpdDocsCash]
 GO
 
-Create Procedure [fin].[uspGetCash]
+Create Procedure [fin].[uspGetCashList]
 As
 Begin
 	Select CashID,Name,CurrencyName,Active
 		From [fin].[vCash]
 		Where Enabled=1
+End	
+GO
+
+Create Procedure [fin].[uspGetCash]
+	(
+		@SearchText varchar(100),@SearchByID bit,
+		@UserLog varchar(20)
+	)
+As
+Begin
+	Begin Try
+		If IsNumeric(@SearchText)=0
+			Select *
+			From [fin].[vCash]
+			Where Substring(Name,1,len(@SearchText))=@SearchText
+				and Enabled=1
+		Else
+			Select *
+			From [fin].[vCash]
+			Where Convert(int,@SearchText)=CashID
+				and Enabled=1
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

@@ -59,7 +59,7 @@ namespace AppERP
                 {
                     if (val.SearchText != null)
                     {
-                        List<EdlERP.enBankAccount> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, 0, Wpf256.bcApplication._UserLog);
+                        List<EdlERP.enBankAccount> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
                         val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
                         {
                             IdInt = y.BankID,
@@ -94,7 +94,7 @@ namespace AppERP
             try
             {
                 int BEntityID = 1; // SOLO BUSCA BANCOS CON CUENTAS CORRIENTE
-                List<EdlERP.enBankAccount> oEntities = oBrl.GetList(SearchText, SearchByID, BEntityID, Wpf256.bcApplication._UserLog);
+                List<EdlERP.enBankAccount> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlERP.enBankAccount oEntity in SortedList)
                 {

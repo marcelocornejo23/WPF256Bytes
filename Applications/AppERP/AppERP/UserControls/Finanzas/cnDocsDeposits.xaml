@@ -86,18 +86,18 @@
                     <RowDefinition Height="Auto"/>                    
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0"  
-                    IsEntity="False" Height="320" 
-                    Param1="270" Param2="360"
-                    BarTitle="    C H E Q U E S  R E C I B I D O S"   
+                    IsEntity="False" Height="250" 
+                    Param1="200" Param2="340"
+                    BarTitle="    C H E Q U E S  D E  T E R C E R O S"   
                     CntMain="AppERP.cnDocCheckTBook,AppERP"     
                     CntChild="AppERP.cnDocCheckTBook,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="1"
-                    IsEntity="False" Height="90" 
-                    Param1="40" Param2="360"
-                    BarTitle="    C H E Q U E S  E M I T I D O S"   
-                    CntMain="AppERP.cnDocCheckTBook,AppERP"     
-                    CntChild="AppERP.cnDocCheckTBook,AppERP"           
+                    IsEntity="False" Height="110"
+                    Param1="60" Param2="100"
+                    BarTitle="    C H E Q U E S  P R O P I O S"   
+                    CntMain="AppERP.cnDocCheckPBook,AppERP"     
+                    CntChild="AppERP.cnDocCheckPBook,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>                
             </Grid>
             <Grid Grid.Column="1">
@@ -128,7 +128,7 @@
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="Note" 
                     valBinding="True" cntMargin="20,0,0,0" 
-                    valWidth="225" txtHeight="140"          
+                    valWidth="225" txtHeight="180"          
                     Style="{DynamicResource genNoteHStyle}"/>
                 <cc:ccPopupExpander Grid.Row="4" Margin="20,0,0,0"   
                     IsEntity="False" Height="110"
