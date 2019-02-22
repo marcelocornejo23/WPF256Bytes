@@ -32,8 +32,8 @@
         <cc:ccPopupExpander Grid.Row="0" Margin="10,0,10,0"   
             IsEntity="True" Height="75"               
             BarTitle="    P R O V E E D O R"   
-            CntMain="AppERP.cnDocSupplier,AppERP"     
-            CntChild="AppERP.cnDetSupplier,AppERP"           
+            CntMain="AppERP.cnEntSupplierDoc,AppERP"     
+            CntChild="AppERP.cnEntSupplierDet,AppERP"           
             HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <Grid Grid.Row="1" Margin="10,10,10,0">
             <Grid.RowDefinitions>

@@ -50,8 +50,8 @@
                 <cc:ccPopupExpander Grid.Row="0" Margin="10,0,10,5"   
                     IsEntity="True" Height="75"              
                     BarTitle="    C L I E N T E"   
-                    CntMain="AppERP.cnDocCustomer,AppERP"     
-                    CntChild="AppERP.cnDetCustomer,AppERP"           
+                    CntMain="AppERP.cnEntCustomerDoc,AppERP"     
+                    CntChild="AppERP.cnEntCustomerDet,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccLblTextBlock Grid.Row="0" Width="0"
                     Style="{DynamicResource LbvTextBlockStyle}"/>                

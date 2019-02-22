@@ -78,15 +78,15 @@
                     IsEntity="False" Height="150" 
                     Param1="100" Param2="360"
                     BarTitle="    C H E Q U E S  P R O P I O S"   
-                    CntMain="AppERP.cnDocCheckPBook,AppERP"     
-                    CntChild="AppERP.cnDocCheckPBook,AppERP"           
+                    CntMain="AppERP.cnValCheckPReg,AppERP"     
+                    CntChild="AppERP.cnValCheckPReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="1"  
                     IsEntity="False" Height="130"
                     Param1="80" Param2="220"
                     BarTitle="    T R A N S F E R E N C I A  C U E N T A S  P R O P I A S"   
-                    CntMain="AppERP.cnDocTransPBook,AppERP"     
-                    CntChild="AppERP.cnDocTransPBook,AppERP"           
+                    CntMain="AppERP.cnValTransPReg,AppERP"     
+                    CntChild="AppERP.cnValTransPReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <Grid Grid.Row="2" Margin="0,0,10,5">
                     <Grid.ColumnDefinitions>
@@ -101,8 +101,8 @@
                         IsEntity="False" Height="110"
                         Param1="60" Param2="100"
                         BarTitle="    E F E C T I V O"   
-                        CntMain="AppERP.cnDocCashBook,AppERP"     
-                        CntChild="AppERP.cnDocCashBook,AppERP"           
+                        CntMain="AppERP.cnValCashsReg,AppERP"     
+                        CntChild="AppERP.cnValCashsReg,AppERP"           
                         HorizontalAlignment="Left" VerticalAlignment="Top"/>                    
                 </Grid>
             </Grid>
@@ -172,8 +172,8 @@
                 Height="20" PopPlacementMode="Top"                                    
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccPopupExpander 
-                CntMain="AppERP.cnFInvAmount,AppERP"     
-                CntChild="AppERP.cnFDetAmount,AppERP"         
+                CntMain="AppERP.cnTotFAmountDoc,AppERP"     
+                CntChild="AppERP.cnTotFAmountDet,AppERP"         
                 ChildTop="True" PopType="1"          
                 Height="20" PopPlacementMode="Top"                          
                 HorizontalAlignment="Right" VerticalAlignment="Top"/>

@@ -43,8 +43,8 @@
                 <cc:ccPopupExpander Grid.Row="0" Margin="0,0,0,0"   
                     IsEntity="True" Height="75"     
                     BarTitle="    B A N C O"   
-                    CntMain="AppERP.cnDocBankAccount,AppERP"     
-                    CntChild="AppERP.cnDetBankAccount,AppERP"           
+                    CntMain="AppERP.cnEntBankAccountDoc,AppERP"     
+                    CntChild="AppERP.cnEntBankAccountDet,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
             <Grid Grid.Column="1">
@@ -99,32 +99,32 @@
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    C H E Q U E S  D E  T E R C E R O S  D E P O S I T A D O S"   
-                    CntMain="AppERP.cnDocCheckTBook,AppERP"     
-                    CntChild="AppERP.cnDocCheckTBook,AppERP"           
+                    CntMain="AppERP.cnValCheckTReg,AppERP"     
+                    CntChild="AppERP.cnValCheckTReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="1"
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    C H E Q U E S  P R O P I O S  D E B I T A D O S"   
-                    CntMain="AppERP.cnDocCheckPBook,AppERP"     
-                    CntChild="AppERP.cnDocCheckPBook,AppERP"           
+                    CntMain="AppERP.cnValCheckPReg,AppERP"     
+                    CntChild="AppERP.cnValCheckPReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="2"  
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S  D E  T E R C E R O S"   
-                    CntMain="AppERP.cnDocTransTBook,AppERP"     
-                    CntChild="AppERP.cnDocTransTBook,AppERP"           
+                    CntMain="AppERP.cnValTransTReg,AppERP"     
+                    CntChild="AppERP.cnValTransTReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="3"  
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S  C U E N T A S  P R O P I A S"   
-                    CntMain="AppERP.cnDocTransTBook,AppERP"     
-                    CntChild="AppERP.cnDocTransTBook,AppERP"           
+                    CntMain="AppERP.cnValTransTReg,AppERP"     
+                    CntChild="AppERP.cnValTransTReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
-            <Grid Grid.Column="1">
+            <Grid Grid.Column="1" Margin="10,0,10,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -135,22 +135,22 @@
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    T R A N S F E R E N C I A S  E M I T I D A S  D E B I T A D A S"   
-                    CntMain="AppERP.cnDocTransPBook,AppERP"     
-                    CntChild="AppERP.cnDocTransPBook,AppERP"           
+                    CntMain="AppERP.cnValTransPReg,AppERP"     
+                    CntChild="AppERP.cnValTransPReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="1"  
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    E F E C T I V O   D E P O S I T A D O"   
-                    CntMain="AppERP.cnDocTransPBook,AppERP"     
-                    CntChild="AppERP.cnDocTransPBook,AppERP"           
+                    CntMain="AppERP.cnValTransPReg,AppERP"     
+                    CntChild="AppERP.cnValTransPReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="2"  
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    G A S T O S   B A N C A R I O S"   
-                    CntMain="AppERP.cnDocTransPBook,AppERP"     
-                    CntChild="AppERP.cnDocTransPBook,AppERP"           
+                    CntMain="AppERP.cnValTransPReg,AppERP"     
+                    CntChild="AppERP.cnValTransPReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
             <Grid Grid.Column="2">
@@ -168,41 +168,31 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="1"
-                    Width="420" Height="360"  
+                    Width="570" Height="360"  
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Binding="{Binding AccountID}" 
-                        Header="CODIGO" Width="60" 
-                        CellStyle="{DynamicResource DataGridAlignToCenterTotalDisabledCellStyle}"/>
-                        <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="250">
+                        <DataGridTextColumn Binding="{Binding BankDate, StringFormat=\{0:dd/MM/yy\}}" 
+                            Header="FECHA" Width="55" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding TTypeName}" 
+                            Header="TIPO" Width="40" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding TTypeName}" 
+                            Header="DESCRIPCION" Width="250" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <cc:dgTemplateColumn Header="DEBITO" Width="100" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding AccountName}" 
-                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    <TextBlock Text="{Binding Total, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
-                            <DataGridTemplateColumn.CellEditingTemplate>
-                                <DataTemplate>
-                                    <erp:dgCboAccounts Style="{DynamicResource ComboBoxGridStyle}"  
-                                IsReadOnly="True" cboParentName="AccountName"
-                                SelectedValuePath="IdStr" DisplayMemberPath="Name"
-                                SelectedValue="{Binding Path=AccountID, Mode=TwoWay, 
-                                    UpdateSourceTrigger=PropertyChanged}"/>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellEditingTemplate>
                         </cc:dgTemplateColumn>
-                        <cc:dgTemplateColumn Header="IMPORTE" Width="80">
+                        <cc:dgTemplateColumn Header="CREDITO" Width="100" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Amount, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    <TextBlock Text="{Binding Total, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
-                            <DataGridTemplateColumn.CellEditingTemplate>
-                                <DataTemplate>
-                                    <cc:dgTextBoxDecimal Text="{Binding Path=Amount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellEditingTemplate>
                         </cc:dgTemplateColumn>
                     </DataGrid.Columns>
                 </cc:ceDataGrid>
@@ -221,8 +211,8 @@
                 Height="20" PopPlacementMode="Top"                                    
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccPopupExpander Margin="0,0,5,0"
-                CntMain="AppERP.cnFInvAmount,AppERP"     
-                CntChild="AppERP.cnFDetAmount,AppERP"         
+                CntMain="AppERP.cnTotFAmountDoc,AppERP"     
+                CntChild="AppERP.cnTotFAmountDet,AppERP"         
                 ChildTop="True" PopType="1"          
                 Height="20" PopPlacementMode="Top"                          
                 HorizontalAlignment="Right" VerticalAlignment="Top"/>

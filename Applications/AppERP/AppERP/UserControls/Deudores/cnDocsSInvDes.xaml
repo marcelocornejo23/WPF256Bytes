@@ -53,8 +53,8 @@
                 <cc:ccPopupExpander Grid.Row="0" Margin="0,0,10,5"   
                     IsEntity="True" Height="75"     
                     BarTitle="    C L I E N T E"   
-                    CntMain="AppERP.cnDocCustomer,AppERP"     
-                    CntChild="AppERP.cnDetCustomer,AppERP"           
+                    CntMain="AppERP.cnEntCustomerDoc,AppERP"     
+                    CntChild="AppERP.cnEntCustomerDet,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccLblTextBlock Grid.Row="0" Width="0"
                     Style="{DynamicResource LbvTextBlockStyle}"/>
@@ -322,8 +322,8 @@
                 Height="20" PopPlacementMode="Top"                                    
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccPopupExpander  
-                CntMain="AppERP.cnSInvAmount,AppERP"     
-                CntChild="AppERP.cnSDetAmount,AppERP"         
+                CntMain="AppERP.cnTotSAmountDoc,AppERP"     
+                CntChild="AppERP.cnTotSAmountDet,AppERP"         
                 ChildTop="True" PopType="1"          
                 Height="20" PopPlacementMode="Top"                          
                 HorizontalAlignment="Right" VerticalAlignment="Top"/>

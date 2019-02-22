@@ -42,8 +42,8 @@
                 <cc:ccPopupExpander Grid.Row="0" Margin="0,0,0,0"   
                     IsEntity="True" Height="75"     
                     BarTitle="    B A N C O"   
-                    CntMain="AppERP.cnDocBankAccount,AppERP"     
-                    CntChild="AppERP.cnDetBankAccount,AppERP"           
+                    CntMain="AppERP.cnEntBankAccountDoc,AppERP"     
+                    CntChild="AppERP.cnEntBankAccountDet,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
             <Grid Grid.Column="1">
@@ -88,8 +88,8 @@
                     IsEntity="False" Height="210"
                     Param1="160" Param2="220"
                     BarTitle="    T R A N S F E R E N C I A S  C U E N T A S  P R O P I A S"   
-                    CntMain="AppERP.cnDocTransPBook,AppERP"     
-                    CntChild="AppERP.cnDocTransPBook,AppERP"           
+                    CntMain="AppERP.cnValTransPReg,AppERP"     
+                    CntChild="AppERP.cnValTransPReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>                
             </Grid>
             <Grid Grid.Column="1">
@@ -120,8 +120,8 @@
                 Height="20" PopPlacementMode="Top"                                    
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccPopupExpander Margin="0,0,5,0"
-                CntMain="AppERP.cnFInvAmount,AppERP"     
-                CntChild="AppERP.cnFDetAmount,AppERP"         
+                CntMain="AppERP.cnTotFAmountDoc,AppERP"     
+                CntChild="AppERP.cnTotFAmountDet,AppERP"         
                 ChildTop="True" PopType="1"          
                 Height="20" PopPlacementMode="Top"                          
                 HorizontalAlignment="Right" VerticalAlignment="Top"/>

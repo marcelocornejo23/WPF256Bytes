@@ -320,29 +320,29 @@
     <Compile Include="UserControls\AlfaBeta\cnCrudUnitTypes.xaml.cs">
       <DependentUpon>cnCrudUnitTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Trazabilidad\cnDetProdSerial.xaml.cs">
-      <DependentUpon>cnDetProdSerial.xaml</DependentUpon>
+    <Compile Include="UserControls\Trazabilidad\cnEntProdSerialDet.xaml.cs">
+      <DependentUpon>cnEntProdSerialDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Trazabilidad\cnDetProduct.xaml.cs">
-      <DependentUpon>cnDetProduct.xaml</DependentUpon>
+    <Compile Include="UserControls\Trazabilidad\cnEntProductDet.xaml.cs">
+      <DependentUpon>cnEntProductDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Trazabilidad\cnDetPLogAgent.xaml.cs">
-      <DependentUpon>cnDetPLogAgent.xaml</DependentUpon>
+    <Compile Include="UserControls\Trazabilidad\cnEntPLogAgentDet.xaml.cs">
+      <DependentUpon>cnEntPLogAgentDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Trazabilidad\cnDetSLogAgent.xaml.cs">
-      <DependentUpon>cnDetSLogAgent.xaml</DependentUpon>
+    <Compile Include="UserControls\Trazabilidad\cnEntSLogAgentDet.xaml.cs">
+      <DependentUpon>cnEntSLogAgentDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Trazabilidad\cnRegPLogAgent .xaml.cs">
-      <DependentUpon>cnRegPLogAgent .xaml</DependentUpon>
+    <Compile Include="UserControls\Trazabilidad\cnEntPLogAgentReg .xaml.cs">
+      <DependentUpon>cnEntPLogAgentReg .xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Trazabilidad\cnRegProdSerial.xaml.cs">
-      <DependentUpon>cnRegProdSerial.xaml</DependentUpon>
+    <Compile Include="UserControls\Trazabilidad\cnEntProdSerialReg.xaml.cs">
+      <DependentUpon>cnEntProdSerialReg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Trazabilidad\cnRegProduct.xaml.cs">
-      <DependentUpon>cnRegProduct.xaml</DependentUpon>
+    <Compile Include="UserControls\Trazabilidad\cnEntProductReg.xaml.cs">
+      <DependentUpon>cnEntProductReg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Trazabilidad\cnRegSLogAgent.xaml.cs">
-      <DependentUpon>cnRegSLogAgent.xaml</DependentUpon>
+    <Compile Include="UserControls\Trazabilidad\cnEntSLogAgentReg.xaml.cs">
+      <DependentUpon>cnEntSLogAgentReg.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Trazabilidad\cnRegsTransacAnn.xaml.cs">
       <DependentUpon>cnRegsTransacAnn.xaml</DependentUpon>
@@ -778,35 +778,35 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Trazabilidad\cnDetProdSerial.xaml">
+    <Page Include="UserControls\Trazabilidad\cnEntProdSerialDet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Trazabilidad\cnDetProduct.xaml">
+    <Page Include="UserControls\Trazabilidad\cnEntProductDet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Trazabilidad\cnDetPLogAgent.xaml">
+    <Page Include="UserControls\Trazabilidad\cnEntPLogAgentDet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Trazabilidad\cnDetSLogAgent.xaml">
+    <Page Include="UserControls\Trazabilidad\cnEntSLogAgentDet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Trazabilidad\cnRegPLogAgent .xaml">
+    <Page Include="UserControls\Trazabilidad\cnEntPLogAgentReg .xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Trazabilidad\cnRegProdSerial.xaml">
+    <Page Include="UserControls\Trazabilidad\cnEntProdSerialReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Trazabilidad\cnRegProduct.xaml">
+    <Page Include="UserControls\Trazabilidad\cnEntProductReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Trazabilidad\cnRegSLogAgent.xaml">
+    <Page Include="UserControls\Trazabilidad\cnEntSLogAgentReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
