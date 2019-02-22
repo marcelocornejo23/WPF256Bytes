@@ -522,6 +522,9 @@
     <Compile Include="UserControls\Finanzas\cnValCashsReg.xaml.cs">
       <DependentUpon>cnValCashsReg.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Finanzas\cnValExpensSum.xaml.cs">
+      <DependentUpon>cnValExpensSum.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Finanzas\cnValCheckPReg.xaml.cs">
       <DependentUpon>cnValCheckPReg.xaml</DependentUpon>
     </Compile>
@@ -545,6 +548,27 @@
     </Compile>
     <Compile Include="UserControls\Finanzas\cnDocsDeposits.xaml.cs">
       <DependentUpon>cnDocsDeposits.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Finanzas\cnValCashsSum.xaml.cs">
+      <DependentUpon>cnValCashsSum.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Finanzas\cnValTransRSum.xaml.cs">
+      <DependentUpon>cnValTransRSum.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Finanzas\cnValTransTSum.xaml.cs">
+      <DependentUpon>cnValTransTSum.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Finanzas\cnValTransPSum.xaml.cs">
+      <DependentUpon>cnValTransPSum.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Finanzas\cnValCheckPSum.xaml.cs">
+      <DependentUpon>cnValCheckPSum.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Finanzas\cnValCheckTSum.xaml.cs">
+      <DependentUpon>cnValCheckTSum.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Finanzas\cnValTaxesPReg.xaml.cs">
+      <DependentUpon>cnValTaxesPReg.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Finanzas\cnValTaxesTReg.xaml.cs">
       <DependentUpon>cnValTaxesTReg.xaml</DependentUpon>
@@ -942,6 +966,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="UserControls\Finanzas\cnValExpensSum.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="UserControls\Finanzas\cnValCheckPReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -971,6 +999,34 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Finanzas\cnDocsDeposits.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Finanzas\cnValCashsSum.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Finanzas\cnValTransRSum.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Finanzas\cnValTransTSum.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Finanzas\cnValTransPSum.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Finanzas\cnValCheckPSum.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Finanzas\cnValCheckTSum.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Finanzas\cnValTaxesPReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

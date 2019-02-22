@@ -22,7 +22,7 @@
             DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="BANCO" Width="145" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="BANCO" Width="129" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -30,16 +30,34 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <erp:dgCboBanks x:Name="cbo" Style="{DynamicResource gendgBanksStyle}"/>
+                            <erp:dgCboBankAccounts x:Name="cbo" Style="{DynamicResource gendgBanksStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridTextColumn Binding="{Binding Doc}" 
-                    Header="TIPO" Width="120" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
-                <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
-                    Header="FECHA" Width="80" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <cc:dgTemplateColumn Header="TIPO" Width="120" IsReadOnly="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <erp:dgCboBankAccounts x:Name="cbo" Style="{DynamicResource gendgBanksStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="FECHA" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding CheckDate, StringFormat=\{0:dd/MM/yyyy\}}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <DatePicker SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
                 <cc:dgTemplateColumn Header="IMPORTE" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

@@ -22,7 +22,7 @@
             DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="BANCO" Width="145" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="BANCO" Width="129" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -30,11 +30,11 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <erp:dgCboBanks x:Name="cbo" Style="{DynamicResource gendgBanksStyle}"/>
+                            <erp:dgCboBankAccounts x:Name="cbo" Style="{DynamicResource gendgBanksStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridTextColumn Binding="{Binding Doc}" 
+                <DataGridTextColumn Binding="{Binding TTypeName}" 
                     Header="TIPO" Width="120" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
                 <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
@@ -46,16 +46,6 @@
                             <TextBlock Text="{Binding Amount, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <cc:dgTextBoxDecimal Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgAmount">
-                                <TextBox.Text>
-                                    <Binding Path="Amount" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}">
-                                    </Binding>
-                                </TextBox.Text>
-                            </cc:dgTextBoxDecimal>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
             </DataGrid.Columns>
         </cc:ceDataGrid>

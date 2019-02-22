@@ -99,29 +99,29 @@
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    C H E Q U E S  D E  T E R C E R O S  D E P O S I T A D O S"   
-                    CntMain="AppERP.cnValCheckTReg,AppERP"     
-                    CntChild="AppERP.cnValCheckTReg,AppERP"           
+                    CntMain="AppERP.cnValCheckTSum,AppERP"     
+                    CntChild="AppERP.cnValCheckTSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="1"
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    C H E Q U E S  P R O P I O S  D E B I T A D O S"   
-                    CntMain="AppERP.cnValCheckPReg,AppERP"     
-                    CntChild="AppERP.cnValCheckPReg,AppERP"           
+                    CntMain="AppERP.cnValCheckPSum,AppERP"     
+                    CntChild="AppERP.cnValCheckPSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="2"  
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S  D E  T E R C E R O S"   
-                    CntMain="AppERP.cnValTransTReg,AppERP"     
-                    CntChild="AppERP.cnValTransTReg,AppERP"           
+                    CntMain="AppERP.cnValTransTSum,AppERP"     
+                    CntChild="AppERP.cnValTransTSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="3"  
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S  C U E N T A S  P R O P I A S"   
-                    CntMain="AppERP.cnValTransTReg,AppERP"     
-                    CntChild="AppERP.cnValTransTReg,AppERP"           
+                    CntMain="AppERP.cnValTransRSum,AppERP"     
+                    CntChild="AppERP.cnValTransRSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
             <Grid Grid.Column="1" Margin="10,0,10,0">
@@ -135,22 +135,22 @@
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    T R A N S F E R E N C I A S  E M I T I D A S  D E B I T A D A S"   
-                    CntMain="AppERP.cnValTransPReg,AppERP"     
-                    CntChild="AppERP.cnValTransPReg,AppERP"           
+                    CntMain="AppERP.cnValTransPSum,AppERP"     
+                    CntChild="AppERP.cnValTransPSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="1"  
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    E F E C T I V O   D E P O S I T A D O"   
-                    CntMain="AppERP.cnValTransPReg,AppERP"     
-                    CntChild="AppERP.cnValTransPReg,AppERP"           
+                    CntMain="AppERP.cnValCashsSum,AppERP"     
+                    CntChild="AppERP.cnValCashsSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="2"  
                     IsEntity="False" Height="110"
                     Param1="60" Param2="100"
                     BarTitle="    G A S T O S   B A N C A R I O S"   
-                    CntMain="AppERP.cnValTransPReg,AppERP"     
-                    CntChild="AppERP.cnValTransPReg,AppERP"           
+                    CntMain="AppERP.cnValExpensSum,AppERP"     
+                   CntChild="AppERP.cnValExpensSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
             <Grid Grid.Column="2">

@@ -22,7 +22,7 @@
             DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="BANCO" Width="189" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="BANCO" Width="129" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -30,11 +30,11 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <erp:dgCboBanks x:Name="cbo" Style="{DynamicResource gendgBanksStyle}"/>
+                            <erp:dgCboBankAccounts x:Name="cbo" Style="{DynamicResource gendgBanksStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <!--<cc:dgTemplateColumn Header="LOCALIDAD" Width="80" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="PLAZA" Width="60" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding City}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -45,7 +45,7 @@
                             <erp:dgCboCities x:Name="cbo" Style="{DynamicResource gendgCitiesStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>-->
+                </cc:dgTemplateColumn>
                 <cc:dgTemplateColumn Header="NUMERO" Width="60">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -66,17 +66,12 @@
                 <cc:dgTemplateColumn Header="FECHA" Width="80">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding CheckNum, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                            <TextBlock Text="{Binding CheckDate, StringFormat=\{0:dd/MM/yyyy\}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <cc:dgTextBoxDecimal Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgAmount">
-                                <TextBox.Text>
-                                    <Binding Path="CheckNum" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}">
-                                    </Binding>
-                                </TextBox.Text>
-                            </cc:dgTextBoxDecimal>
+                            <DatePicker SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
