@@ -739,7 +739,7 @@ namespace FacEClip
                             Cheque.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["NRO"]);
                             Cheque.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BAN"].ToString().Trim().Substring(0, 3));
                             Cheque.PostalCode = dr["BAN"].ToString().Trim().Substring(3, 4);
-                            Cheque.CheckNo = dr["CHE"].ToString().Trim();
+                            Cheque.CheckNum = dr["CHE"].ToString().Trim();
                             Cheque.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["FEM"]);
                             Cheque.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["IMP"]);
                             if (Nro != Cheque.DocNum)

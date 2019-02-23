@@ -209,24 +209,24 @@ Begin
 				Where y.ProductID=z.ProductID and rtrim(y.ProdDesc)=''
 
 			Insert Into [256DRO].[fin].[CheckTBook]
-				(BankID,CityID,CurrencyID,CheckNo,CheckDate,
+				(BankID,CityID,CurrencyID,CheckNum,CheckDate,
 					DepoDate,Amount,DocI,DocIDI,DocO,DocIDO)
 				Select x.BankID,CityID=(Select Top 1 CityID From [256DRO].[gen].[Cities] Where PostalCode=x.PostalCode),
-					CurrencyID=1,x.CheckNo,x.CheckDate,x.CheckDate,x.Amount,'',0,'',0
+					CurrencyID=1,x.CheckNum,x.CheckDate,x.CheckDate,x.Amount,'',0,'',0
 					From OpenXml (@iDoc,@XmlPathChecks,2)
-					With (BankID int,PostalCode char(4),CheckNo char(8),
+					With (BankID int,PostalCode char(4),CheckNum char(8),
 						CheckDate datetime,Amount money) x
-					Left Outer Join [256DRO].[fin].[CheckTBook] y On x.BankID=y.BankID and x.CheckNo=y.CheckNo
-					Where y.CheckNo Is Null
+					Left Outer Join [256DRO].[fin].[CheckTBook] y On x.BankID=y.BankID and x.CheckNum=y.CheckNum
+					Where y.CheckNum Is Null
 
 			 Insert Into [256DRO].[sal].[InvDesCheck]
 				(DocID,Item,TBankID,AmountExp,IvaTasa,IvaTasaID)
 				Select z.DocID,x.Item,y.TBankID,x.AmountExp,0,0
 					From OpenXml (@iDoc,@XmlPathChecks,2)
-					With (BankID int,PostalCode char(4),CheckNo char(8),
+					With (BankID int,PostalCode char(4),CheckNum char(8),
 						CheckDate datetime,Amount money,
 						CustomerID int,DocNum int,Item int,AmountExp money) x
-					Left Outer Join [256DRO].[fin].[CheckTBook] y On x.BankID=y.BankID and x.CheckNo=y.CheckNo
+					Left Outer Join [256DRO].[fin].[CheckTBook] y On x.BankID=y.BankID and x.CheckNum=y.CheckNum
 					Left Outer Join [256DRO].[sal].[Invoices] z On x.CustomerID=z.CustomerID
 						and x.DocNum=z.TmpNum and z.Doc='ND'
 					Left Outer Join [256DRO].[sal].[InvDesCheck] w On z.DocID=w.DocID

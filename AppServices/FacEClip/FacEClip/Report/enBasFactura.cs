@@ -53,7 +53,7 @@ namespace FacEClip.Report.ERP
         public int Item { get; set; }
         public string BankName { get; set; }
         public string City { get; set; }
-        public string CheckNo { get; set; }
+        public string CheckNum { get; set; }
         public DateTime CheckDate { get; set; }
         private decimal _amount;
         public decimal Amount

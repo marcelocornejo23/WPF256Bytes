@@ -184,7 +184,7 @@ namespace FacEClip
                         det.Item,
                         det.BankName,
                         det.City,
-                        det.CheckNo,
+                        det.CheckNum,
                         det.CheckDate,
                         det.Amount,
                         det.AmountExp,

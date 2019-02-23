@@ -117,7 +117,7 @@ namespace FacEClip.Report
                         Cheque.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                         Cheque.BankName = dr["BankName"].ToString().Trim();
                         Cheque.City = dr["City"].ToString().Trim();
-                        Cheque.CheckNo = dr["CheckNo"].ToString().Trim();
+                        Cheque.CheckNum = dr["CheckNum"].ToString().Trim();
                         Cheque.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                         Cheque.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                         Cheque.AmountExp = Bdl256.fnHelper.ConvertToDecimal(dr["AmountExp"]);

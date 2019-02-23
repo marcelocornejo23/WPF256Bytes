@@ -2552,7 +2552,7 @@ namespace FacEClip.Report {
             
             private global::System.Data.DataColumn columnCity;
             
-            private global::System.Data.DataColumn columnCheckNo;
+            private global::System.Data.DataColumn columnCheckNum;
             
             private global::System.Data.DataColumn columnCheckDate;
             
@@ -2629,9 +2629,9 @@ namespace FacEClip.Report {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn CheckNoColumn {
+            public global::System.Data.DataColumn CheckNumColumn {
                 get {
-                    return this.columnCheckNo;
+                    return this.columnCheckNum;
                 }
             }
             
@@ -2704,14 +2704,14 @@ namespace FacEClip.Report {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtChequeRow AdddtChequeRow(int DocID, int Item, string BankName, string City, string CheckNo, System.DateTime CheckDate, decimal Amount, decimal AmountExp, decimal Total) {
+            public dtChequeRow AdddtChequeRow(int DocID, int Item, string BankName, string City, string CheckNum, System.DateTime CheckDate, decimal Amount, decimal AmountExp, decimal Total) {
                 dtChequeRow rowdtChequeRow = ((dtChequeRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         DocID,
                         Item,
                         BankName,
                         City,
-                        CheckNo,
+                        CheckNum,
                         CheckDate,
                         Amount,
                         AmountExp,
@@ -2742,7 +2742,7 @@ namespace FacEClip.Report {
                 this.columnItem = base.Columns["Item"];
                 this.columnBankName = base.Columns["BankName"];
                 this.columnCity = base.Columns["City"];
-                this.columnCheckNo = base.Columns["CheckNo"];
+                this.columnCheckNum = base.Columns["CheckNum"];
                 this.columnCheckDate = base.Columns["CheckDate"];
                 this.columnAmount = base.Columns["Amount"];
                 this.columnAmountExp = base.Columns["AmountExp"];
@@ -2764,8 +2764,8 @@ namespace FacEClip.Report {
                 base.Columns.Add(this.columnBankName);
                 this.columnCity = new global::System.Data.DataColumn("City", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCity);
-                this.columnCheckNo = new global::System.Data.DataColumn("CheckNo", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnCheckNo);
+                this.columnCheckNum = new global::System.Data.DataColumn("CheckNum", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCheckNum);
                 this.columnCheckDate = new global::System.Data.DataColumn("CheckDate", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCheckDate);
                 this.columnAmount = new global::System.Data.DataColumn("Amount", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -6009,17 +6009,17 @@ namespace FacEClip.Report {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string CheckNo {
+            public string CheckNum {
                 get {
                     try {
-                        return ((string)(this[this.tabledtCheque.CheckNoColumn]));
+                        return ((string)(this[this.tabledtCheque.CheckNumColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'CheckNo\' in table \'dtCheque\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'CheckNum\' in table \'dtCheque\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtCheque.CheckNoColumn] = value;
+                    this[this.tabledtCheque.CheckNumColumn] = value;
                 }
             }
             
@@ -6137,14 +6137,14 @@ namespace FacEClip.Report {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsCheckNoNull() {
-                return this.IsNull(this.tabledtCheque.CheckNoColumn);
+            public bool IsCheckNumNull() {
+                return this.IsNull(this.tabledtCheque.CheckNumColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetCheckNoNull() {
-                this[this.tabledtCheque.CheckNoColumn] = global::System.Convert.DBNull;
+            public void SetCheckNumNull() {
+                this[this.tabledtCheque.CheckNumColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

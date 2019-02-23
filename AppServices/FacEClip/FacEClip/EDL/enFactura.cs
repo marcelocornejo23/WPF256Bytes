@@ -152,7 +152,7 @@ namespace FacEClip.EDL
         public int DocNum { get; set; }
         public int BankID { get; set; }
         public string PostalCode { get; set; }
-        public string CheckNo { get; set; }
+        public string CheckNum { get; set; }
         public DateTime CheckDate { get; set; }
         public decimal Amount { get; set; }
         public decimal AmountExp { get; set; }
