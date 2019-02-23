@@ -18,6 +18,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CashID" 
             cntTabOrder="1"
@@ -49,5 +50,18 @@
             valWidth="200"
             cntIsRequired="true"
             Style="{DynamicResource accAccountStyle}"/>
+        <cc:ccDataGrid x:Name="dtgDocs" Grid.Row="4" 
+            Margin="10,10,10,10" 
+            Width="300" Height="160"
+            CanUserAddRows="False" CanUserDeleteRows="False"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding DocTypName}" 
+                    Header="COMPROBANTE" Width="248" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridCheckBoxColumn Binding="{Binding Active}" IsReadOnly="False"                  
+                    Header="ACT" Width="30"/>
+            </DataGrid.Columns>
+        </cc:ccDataGrid>
     </Grid>
 </ui:cnCRUD>

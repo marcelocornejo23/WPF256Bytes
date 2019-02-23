@@ -39,7 +39,7 @@ GO
 
 CREATE TABLE [fin].[PaymentsVarE](
 	[DocID] [gen].[DocID] NOT NULL,
-	[DocTyp] [gen].[Doc] NOT NULL default('PV'),
+	[DocTyp] [gen].[Doc] NOT NULL default('PG'),
 	[DocLet] [gen].[DocLet] NOT NULL default('X'),
 	[DocPto] [gen].[DocPto] NOT NULL,
 	[DocNum] [gen].[DocNum] NOT NULL,

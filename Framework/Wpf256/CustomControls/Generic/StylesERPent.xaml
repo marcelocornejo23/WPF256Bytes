@@ -131,7 +131,7 @@
         <Setter Property="Key2" Value="Localidad:"/>
         <Setter Property="val2Path" Value="ValStr3"/>
         <Setter Property="lbl2Width" Value="60"/>
-        <Setter Property="val2Width" Value="238"/>
+        <Setter Property="val2Width" Value="188"/>
         <Setter Property="Key3" Value="P:"/>
         <Setter Property="val3Path" Value="ValStr2"/>
         <Setter Property="lbl3Width" Value="15"/>
@@ -139,7 +139,7 @@
         <Setter Property="Key4" Value="Telefono:"/>
         <Setter Property="val4Path" Value="ValStr4"/>
         <Setter Property="lbl4Width" Value="70"/>
-        <Setter Property="val4Width" Value="300"/>
+        <Setter Property="val4Width" Value="330"/>
         <Setter Property="val3HorizontalAlignment" Value="Center"/>
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="nombre"/>

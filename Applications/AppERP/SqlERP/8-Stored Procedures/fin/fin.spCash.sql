@@ -63,7 +63,7 @@ GO
 Create Procedure [fin].[uspAddCrudCash]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@UserLog varchar(20),
+	@XmlPathCashDocs varchar(100),@UserLog varchar(20),
 		@RetVal Varchar(100) output
 )
 As
@@ -82,15 +82,19 @@ Begin
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),Active bit,CurrencyID tinyint,AccountID char(7))
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
+			Exec [fin].[uspUpdCrudCashDocs] @XmlPathCashDocs,@XmlEntity,@UserLog
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
 	Begin Catch
 		Set @Flag=-1
-		If @idoc is not null Exec sp_xml_removedocument @idoc
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
 		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -100,7 +104,7 @@ GO
 Create Procedure [fin].[uspUpdCrudCash]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@UserLog varchar(20)
+	@XmlPathCashDocs varchar(100),@UserLog varchar(20)
 )
 As
 Begin
@@ -123,19 +127,24 @@ Begin
 				Where a.CashID=x.CashID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
+			Exec [fin].[uspUpdCrudCashDocs] @XmlPathCashDocs,@XmlEntity,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
 		Set @Flag=-1
-		If @idoc is not null Exec sp_xml_removedocument @idoc
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
 		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
 Return @Flag
 GO
+
 
 Create Procedure [fin].[uspUpdDocsCash]
 (

@@ -87,11 +87,6 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <!--<cc:ccLblTextBox Grid.Row="0" x:Name="Note" 
-                    valBinding="True" cntMargin="0,0,0,0" 
-                    lblWidth="25" Key="Obs:"
-                    valWidth="435" txtHeight="70"          
-                    Style="{DynamicResource genNoteStyle}"/>-->
                 <cc:ccLblTextBox Grid.Row="0" x:Name="Note" 
                     valBinding="True" cntMargin="0,0,0,0" 
                     valWidth="465" txtHeight="55"          
@@ -130,32 +125,55 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>                        
                     </Grid.ColumnDefinitions>
                     <Grid Grid.Column="0">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
+                        <cc:ccLblTextBox Grid.Row="0" x:Name="AmountSRB" 
+                            Key="Saldo Resumen:" lblWidth="80" valBinding="True" 
+                            cntMargin="0,0,0,0"
+                            cntIsGridQuery="true" cntIsRequired="True"           
+                            Style="{DynamicResource wpfAmount2DecStyle}"/>
+                        <cc:ccLblTextBox Grid.Row="1" x:Name="AmountSRC" 
+                            Key="Control:" lblWidth="80" valBinding="True" 
+                            cntMargin="0,0,0,0" cntIsReadOnly="True"
+                            Style="{DynamicResource wpfAmount2DecStyle}"/>
+                        <cc:ccLblTextBox Grid.Row="2" x:Name="AmountSRD" 
+                            Key="Saldo Final:" lblWidth="80" valBinding="True" 
+                            cntMargin="0,0,0,0" cntIsReadOnly="True"
+                            Style="{DynamicResource wpfAmount2DecStyle}"/>                        
                     </Grid>
                     <Grid Grid.Column="1">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <erp:ccCboDocLet Grid.Row="0" x:Name="DocLet" 
-                            valBinding="True" Key="Resumen:"
-                            cntIsEnabled="False" lblWidth="55" 
-                            cntIsRequired="True" cntMargin="0,0,0,0"
-                            Style="{DynamicResource genDocLetStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
-                            valBinding="True" cntIsReadOnly="True" 
-                            lblWidth="30" Key="Nro:"
-                            cntMargin="105,0,0,0" cntIsGridQuery="true" 
-                            Style="{DynamicResource genDocPtoStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
-                            valBinding="True" cntIsReadOnly="True"
-                            cntMargin="180,0,0,0" cntIsGridQuery="true"  
-                            Style="{DynamicResource genDocNumStyle}"/>
+                        <cc:ccButton Grid.Row="1" x:Name="btnProcess"  
+                            Content="BUSCAR" ToolTip="Buscar"         
+                            Width="78" Margin="25,0,20,0"
+                            Click="btnSearch_Click" Height="20"
+                            Style="{DynamicResource ButtonStyle}"/>
+                    </Grid>
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
+                            Key="Fecha:" lblWidth="32" cntMargin="0,0,0,0"   
+                            cntTabOrder="1" cntIsGridQuery="true" 
+                            valBinding="True" cntIsRequired="True" 
+                            Style="{DynamicResource wpfDateStyle}"/>
+                        <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
+                            Key="Número:" 
+                            cntTabOrder="4" valBinding="True" 
+                            cntMargin="108,0,0,0" lblWidth="50" 
+                            Style="{DynamicResource genDocIDStyle}"/>
                         <cc:ccPopupExpander Grid.Row="1"
                             CntMain="AppERP.cnStdDocStd,AppERP"  
                             CntMain2="AppERP.cnStdDocSum,AppERP"     
@@ -167,12 +185,12 @@
                 </Grid>
                 <cc:bcTextBlock Grid.Row="1" x:Name="txt" 
                     Background="WhiteSmoke" Foreground="Black"
-                    Text="D E T A L L E  D E  I M P U T A C I O N" Width="570" 
+                    Text="D E T A L L E  D E  I M P U T A C I O N" Width="520" 
                     TextAlignment="Center" Height="15" 
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="2"
-                    Width="570" Height="420"  
+                    Width="520" Height="415"  
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding BankDate, StringFormat=\{0:dd/MM/yy\}}" 
@@ -182,7 +200,7 @@
                             Header="TIPO" Width="40" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding TTypeName}" 
-                            Header="DESCRIPCION" Width="250" IsReadOnly="True"
+                            Header="DESCRIPCION" Width="200" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <cc:dgTemplateColumn Header="DEBITO" Width="100" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>

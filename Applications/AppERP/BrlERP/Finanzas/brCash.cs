@@ -4,6 +4,7 @@ using System.Text;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 
 namespace BrlERP
 {
@@ -96,6 +97,104 @@ namespace BrlERP
                 throw ex;
             }
             return oEntities.Count;
+        }
+        #endregion
+
+        #region AddData
+        public new string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalERP.daCash oDal = new DalERP.daCash();
+            string RetVal = "";
+            try
+            {
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathCashDocs = XmlPath + "/Docs/dgCashDocs";
+                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathCashDocs, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region UpdData
+        public new int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalERP.daCash oDal = new DalERP.daCash();
+            int Flag = -1;
+            try
+            {
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathCashDocs = XmlPath + "/Docs/dgCashDocs";
+                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathCashDocs, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return Flag;
+        }
+        #endregion
+
+        #region GetCashDocs
+        public void GetCashDocs(Edl256.FullObservableCollection<EdlERP.dgCashDocs> oCollection, int EntityID, string UserLog)
+        {
+            DalERP.daCash oDal = new DalERP.daCash();
+            try
+            {
+                Edl256.FullObservableCollection<EdlERP.dgCashDocs> oEntities = new Edl256.FullObservableCollection<EdlERP.dgCashDocs>();
+                DataTable dt = oDal.GetCashDocs(EntityID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgCashDocs oEntity = new EdlERP.dgCashDocs();
+                    oEntity.CashID = Bdl256.fnHelper.ConvertToInt32(dr["CashID"]);
+                    oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.DocTypName = dr["DocTypName"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.DocTypName));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetDocsCash
+        public void GetDocsCash(Edl256.FullObservableCollection<EdlERP.dgCash> oCollection, string DocTyp, string UserLog)
+        {
+            DalERP.daCash oDal = new DalERP.daCash();
+            try
+            {
+                Edl256.FullObservableCollection<EdlERP.dgCash> oEntities = new Edl256.FullObservableCollection<EdlERP.dgCash>();
+                DataTable dt = oDal.GetDocsCash(DocTyp, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgCash oEntity = new EdlERP.dgCash();
+                    oEntity.CashID = Bdl256.fnHelper.ConvertToInt32(dr["CashID"]);
+                    oEntity.CashName = dr["CashName"].ToString().Trim();
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.CashID));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
         #endregion
     }

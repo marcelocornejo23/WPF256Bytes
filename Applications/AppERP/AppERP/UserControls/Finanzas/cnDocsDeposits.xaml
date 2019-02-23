@@ -114,7 +114,7 @@
                     valBinding="True" cntIsRequired="True" 
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccButton  Grid.Row="0" x:Name="btnProcess"  
-                    Content="BUSCAR" ToolTip="Procesar"         
+                    Content="BUSCAR" ToolTip="Buscar"         
                     Width="60" Margin="185,0,0,5"
                     Click="btnSearch_Click" Height="20"
                     Style="{DynamicResource ButtonStyle}"/>                
