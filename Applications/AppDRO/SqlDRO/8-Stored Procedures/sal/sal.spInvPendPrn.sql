@@ -87,7 +87,7 @@ Create Procedure [sal].[uspRepPPrnInvDesCheck]
 As
 Begin
 	Begin Try
-		Select a.DocID,a.Item,a.IvaTasa,a.BankName,a.City,a.Currency,a.CheckNo,a.CheckDate,a.Amount,
+		Select a.DocID,a.Item,a.IvaTasa,a.BankName,a.City,a.Currency,a.CheckNum,a.CheckDate,a.Amount,
 			AmountExp=case when b.DocLet='B' then round(a.AmountExp*a.IvaTasa/100,2)+a.AmountExp else a.AmountExp end
 			From [sal].[vInvDesCheck] a
 			Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID

@@ -47,7 +47,7 @@ CREATE TYPE [fin].[CurrencyID] FROM [tinyint] NOT NULL
 CREATE TYPE [fin].[BTypeID] FROM [tinyint] NOT NULL
 CREATE TYPE [fin].[BExpID] FROM [tinyint] NOT NULL
 CREATE TYPE [fin].[TTypeID] FROM [tinyint] NOT NULL
-CREATE TYPE [fin].[CheckNo] FROM [char](8) NOT NULL
+CREATE TYPE [fin].[CheckNum] FROM [char](8) NOT NULL
 CREATE TYPE [fin].[TBankID] FROM [int] NOT NULL
 CREATE TYPE [fin].[CheckID] FROM [int] NOT NULL
 CREATE TYPE [fin].[CBU] FROM [char](22) NOT NULL
@@ -2665,7 +2665,7 @@ GO
 CREATE TABLE [fin].[CheckPBook](
 	[TBankID] [fin].[TBankID] IDENTITY(1,1) NOT NULL,
 	[BankID] [fin].[BankID] NOT NULL,
-	[CheckNo] [fin].[CheckNo] NOT NULL,
+	[CheckNum] [fin].[CheckNum] NOT NULL,
 	[CheckDate] [date] NOT NULL,
 	[DepoDate] [date] NOT NULL,
 	[BankDate] [date] NULL,
@@ -2688,7 +2688,7 @@ CREATE TABLE [fin].[CheckPBook](
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UX_Finances.CheckPBook] UNIQUE NONCLUSTERED 
-(	[BankID] ASC,[CheckNo] ASC
+(	[BankID] ASC,[CheckNum] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
@@ -2737,7 +2737,7 @@ CREATE TABLE [fin].[CheckTBook](
 	[BankID] [fin].[BankID] NOT NULL,
 	[CityID] [gen].[CityID] NOT NULL,
 	[CurrencyID] [fin].[CurrencyID] NOT NULL,
-	[CheckNo] [fin].[CheckNo] NOT NULL,
+	[CheckNum] [fin].[CheckNum] NOT NULL,
 	[CheckDate] [date] NOT NULL,
 	[DepoDate] [date] NOT NULL,
 	[BankDate] [date] NULL,
@@ -2762,7 +2762,7 @@ CREATE TABLE [fin].[CheckTBook](
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
 CONSTRAINT [UX_Finances.CheckTBook] UNIQUE NONCLUSTERED 
-(	[BankID] ASC,[CityID] ASC,[CheckNo] ASC,[CurrencyID] ASC
+(	[BankID] ASC,[CityID] ASC,[CheckNum] ASC,[CurrencyID] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
@@ -2812,9 +2812,9 @@ CREATE TABLE [fin].[ChecksBook](
 	[BankID] [fin].[BankID] NOT NULL,
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
-	[CheckNoI] [fin].[CheckNo] NOT NULL,
-	[CheckNoE] [fin].[CheckNo] NOT NULL,
-	[CheckNoC] [fin].[CheckNo] NOT NULL,
+	[CheckNumI] [fin].[CheckNum] NOT NULL,
+	[CheckNumE] [fin].[CheckNum] NOT NULL,
+	[CheckNumC] [fin].[CheckNum] NOT NULL,
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
@@ -6643,7 +6643,7 @@ GO
 Create View [fin].[vCheckPBook]
 As
 	Select a.TBankID,a.bankid,bankname=isnull(b.name,''),
-		a.checkno,a.checkdate,a.depodate,a.bankdate,
+		a.CheckNum,a.checkdate,a.depodate,a.bankdate,
 		b.currencyid,b.currency,checktype='P',b.cityID,
 		City=b.provinceid+' '+b.cityname,
 		AccountID=b.AccPDebID,AccountName=isnull(c.name,''),
@@ -6661,7 +6661,7 @@ GO
 Create View [fin].[vChecksBook]
 As
 	Select a.checkid,a.bankid,bankname=isnull(b.name,''),
-		a.checknoi,a.checknoe,a.checknoc,a.active,a.enabled,
+		a.CheckNumi,a.CheckNume,a.CheckNumc,a.active,a.enabled,
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [fin].[ChecksBook] a
 		Left Outer Join [fin].[BankAccounts] b On a.bankid=b.bankid
@@ -6674,7 +6674,7 @@ GO
 Create View [fin].[vCheckTBook]
 As
 	Select a.TBankID,a.bankid,bankname=isnull(b.name,''),
-		a.checkno,a.checkdate,a.depodate,a.bankdate,
+		a.CheckNum,a.checkdate,a.depodate,a.bankdate,
 		a.currencyid,d.currency,checktype='T',a.cityID,
 		City=c.provinceid+' '+c.name,
 		AccountID=d.AccountID,d.AccountName,
@@ -10714,7 +10714,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[vCheckPBook]'
-		Set @Columns='TBankID,bankid,bankname,checkno,checkdate,depodate,
+		Set @Columns='TBankID,bankid,bankname,CheckNum,checkdate,depodate,
 			bankdate,hsa,docid,doc,stdid,currency,currencyid,cityid,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
@@ -10747,12 +10747,12 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [fin].[CheckPBook]
-				Set CheckNo=x.CheckNo,CheckDate=x.CheckDate,
+				Set CheckNum=x.CheckNum,CheckDate=x.CheckDate,
 					DepoDate=x.DepoDate,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [fin].[CheckPBook] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (TBankID int,CheckNo char(8),
+					With (TBankID int,CheckNum char(8),
 						CheckDate date,DepoDate date) x
 				Where a.TBankID=x.TBankID	
 			Set @Flag=@@Rowcount
@@ -10795,7 +10795,7 @@ GO
 Create Procedure [fin].[uspGetChecksBook]
 As
 Begin
-	Select CheckID,BankName,CheckNoI,CheckNoE,CheckNoC,Active
+	Select CheckID,BankName,CheckNumI,CheckNumE,CheckNumC,Active
 		From [fin].[vChecksBook]
 		Where Enabled=1
 End	
@@ -10818,11 +10818,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [fin].[ChecksBook]
-				(BankID,Active,CheckNoI,CheckNoE,CheckNoc,CreUser)
-				Select BankID,Active,CheckNoI,CheckNoE,CheckNoc,@UserLog
+				(BankID,Active,CheckNumI,CheckNumE,CheckNumc,CreUser)
+				Select BankID,Active,CheckNumI,CheckNumE,CheckNumc,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (BankID int,Active bit,CheckNoI char(8),
-						CheckNoE char(8),CheckNoC char(8))
+					With (BankID int,Active bit,CheckNumI char(8),
+						CheckNumE char(8),CheckNumC char(8))
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -10856,13 +10856,13 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [fin].[ChecksBook]
 				Set BankID=x.BankID,Active=x.Active,
-					CheckNoC=x.CheckNoC,CheckNoI=x.CheckNoI,
-					CheckNoE=x.CheckNoE,
+					CheckNumC=x.CheckNumC,CheckNumI=x.CheckNumI,
+					CheckNumE=x.CheckNumE,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [fin].[ChecksBook] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CheckID int,BankID int,Active bit,
-					CheckNoI char(8),CheckNoE char(8),CheckNoC char(8)) x
+					CheckNumI char(8),CheckNumE char(8),CheckNumC char(8)) x
 				Where a.CheckID=x.CheckID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -10927,8 +10927,8 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[vChecksBook]'
-		Set @Columns='CheckID,bankid,bankname,active,enabled,checknoi,checknoe,
-			checknoc,upduser,upddate,creuser,credate' 
+		Set @Columns='CheckID,bankid,bankname,active,enabled,CheckNumi,CheckNume,
+			CheckNumc,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -10962,7 +10962,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[vCheckTBook]'
-		Set @Columns='TBankID,bankid,bankname,checkno,checkdate,depodate,
+		Set @Columns='TBankID,bankid,bankname,CheckNum,checkdate,depodate,
 			bankdate,hsa,docidi,doci,docido,doco,stdid,currency,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
@@ -10995,12 +10995,12 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [fin].[CheckTBook]
-				Set CheckNo=x.CheckNo,CheckDate=x.CheckDate,
+				Set CheckNum=x.CheckNum,CheckDate=x.CheckDate,
 					DepoDate=x.DepoDate,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [fin].[CheckTBook] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (TBankID int,CheckNo char(8),
+					With (TBankID int,CheckNum char(8),
 						CheckDate date,DepoDate date) x
 				Where a.TBankID=x.TBankID	
 			Set @Flag=@@Rowcount
@@ -18858,7 +18858,7 @@ GO
 Create View [sal].[vInvDesCheck]
 As
 	Select a.DocID,a.Item,a.TBankID,a.AmountExp,a.IvaTasa,a.IvaTasaID,
-		b.BankName,b.City,b.Currency,b.CheckNo,b.CheckDate,b.Amount
+		b.BankName,b.City,b.Currency,b.CheckNum,b.CheckDate,b.Amount
 		From [sal].[InvDesCheck] a
 		Left Outer Join [fin].[vCheckTBook] b On a.TBankID=b.TBankID
 GO
@@ -18884,7 +18884,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.Item,a.TBankID,a.AmountExp,a.IvaTasa,a.IvaTasaID,
-			a.BankName,a.City,a.Currency,a.CheckNo,a.CheckDate,
+			a.BankName,a.City,a.Currency,a.CheckNum,a.CheckDate,
 			a.Amount,IvaTasaName=isnull(b.Name,'')
 		From [sal].[vInvDesCheck] a
 		Left Outer Join [acc].[IvaTasas] b On a.IvaTasaID=b.IvaTasaID
