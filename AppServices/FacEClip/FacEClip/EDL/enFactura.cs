@@ -14,6 +14,7 @@ namespace FacEClip.EDL
         public int DocNum { get; set; }
         public string Cai { get; set; }
         public DateTime CaiExp { get; set; }
+        public bool DBSave { get; set; }
     }
     #endregion
 

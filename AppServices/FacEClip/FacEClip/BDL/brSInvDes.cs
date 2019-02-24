@@ -34,6 +34,7 @@ namespace FacEClip.BDL
                     oEnt.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEnt.Cai = dr["Cai"].ToString().Trim();
                     oEnt.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
+                    oEnt.DBSave = Bdl256.fnHelper.ConvertToBool(dr["DBSave"]);
                     RetVal.Add(oEnt);
                 }
             }

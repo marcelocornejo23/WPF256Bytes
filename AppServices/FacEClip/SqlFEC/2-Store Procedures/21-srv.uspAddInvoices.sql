@@ -19,8 +19,15 @@ Begin
 	Begin Try
 		Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)					
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Select Doc,DocLet,DocPto,DocNum,Cai,CaiExp,TmpNum
+		Select Doc,DocLet,DocPto,DocNum,Cai,CaiExp,TmpNum,DBSave=1
 			From [256DRO].[sal].[Invoices]
+			Where TmpNum In 
+			(Select TmpNum 
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (TmpNum int))
+		Union
+		Select Doc,DocLet,DocPto,DocNum,Cai,CaiExp,TmpNum,DBSave=0
+			From [256SRV].[srv].[AfipAutorizaciones]
 			Where TmpNum In 
 			(Select TmpNum 
 				From OpenXml (@iDoc,@XmlPath,2) 

@@ -216,7 +216,7 @@ namespace FacEClip
                             iten.CaiExp = item.CaiExp;
                             iten.PtoVta = item.DocPto;
                             iten.CbteNro = item.DocNum;
-                            iten.Repeat = true;
+                            iten.Repeat = item.DBSave ? true : false;
                             break;
                         }
                     }
