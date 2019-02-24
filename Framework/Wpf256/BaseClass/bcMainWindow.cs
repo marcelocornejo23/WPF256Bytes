@@ -64,7 +64,7 @@ namespace Wpf256
                 }
             }
             catch { }
-            Title = System.Configuration.ConfigurationManager.AppSettings["appname"] + AppVersion;
+            Title = System.Configuration.ConfigurationManager.AppSettings["appname"] + " " + AppVersion;
             Tag = System.Configuration.ConfigurationManager.AppSettings["companyname"];
             GetThemeByUser(bcApplication.GetEnviromentUser());
         }
