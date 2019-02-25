@@ -153,6 +153,13 @@ namespace EdlERP.Finanzas
                 case "CheckNum":
                     if (string.IsNullOrEmpty(CheckNum))
                         ErrorMsg = "DEBE INGRESARSE EL NUMERO DE CHEQUE";
+                    else
+                    {
+                        if(CheckNum.Trim().Length<8)
+                        {
+                            ErrorMsg = "EL NUMERO DE CHEQUE DEBE TENER OCHO DIGITOS";
+                        }
+                    }
                     break;
                 case "CheckDate":
                     if (CheckDate == new DateTime(2001, 01, 01))
@@ -315,6 +322,13 @@ namespace EdlERP.Finanzas
                 case "CheckNum":
                     if (string.IsNullOrEmpty(CheckNum))
                         ErrorMsg = "DEBE INGRESARSE EL NUMERO DE CHEQUE";
+                    else
+                    {
+                        if (CheckNum.Trim().Length < 8)
+                        {
+                            ErrorMsg = "EL NUMERO DE CHEQUE DEBE TENER OCHO DIGITOS";
+                        }
+                    }
                     break;
                 case "CheckDate":
                     if (CheckDate == new DateTime(2001, 01, 01))

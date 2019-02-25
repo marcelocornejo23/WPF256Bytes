@@ -135,13 +135,14 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>                    
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0" 
                     IsEntity="False" Height="150" 
                     Param1="100" Param2="360"
                     BarTitle="    C H E Q U E S  P R O P I O S"   
-                    CntMain="AppERP.cnValCheckPReg,AppERP"     
-                    CntChild="AppERP.cnValCheckPReg,AppERP"           
+                    CntMain="AppERP.cnValCheckPReg,AppERP"    
+                    CntChild="AppERP.cnValCheckPReg,AppERP"         
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="1" 
                     IsEntity="False" Height="130"
@@ -150,7 +151,14 @@
                     CntMain="AppERP.cnValTransPReg,AppERP"     
                     CntChild="AppERP.cnValTransPReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                <Grid Grid.Row="2">
+                <cc:ccPopupExpander Grid.Row="2" 
+                    IsEntity="False" Height="110" 
+                    Param1="60" Param2="240"
+                    BarTitle="    C H E Q U E S  D E  T E R C E R O S"   
+                    CntMain="AppERP.cnValCheckTReg,AppERP"     
+                    CntChild="AppERP.cnValCheckTReg,AppERP"         
+                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                <Grid Grid.Row="3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
@@ -185,7 +193,7 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid x:Name="dtgInvoices" Grid.Row="1"
-                    Width="610" Height="360"  
+                    Width="610" Height="470"  
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 

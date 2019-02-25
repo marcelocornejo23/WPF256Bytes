@@ -36,13 +36,14 @@ namespace AppERP
             EdlERP.Deudores.cmDocPayments def = new EdlERP.Deudores.cmDocPayments();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            //def.DocLet = "X";
+            def.DocLet = "X";
             //def.DocDate = DateTime.Now;
             _oNewContext = def;
             _oEntContext = new EdlERP.Deudores.cmDocPayments();
             _oBrl = new BrlERP.Deudores.brDocsInvDes();
             InitializeComponent();
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            dtgInvoices.ItemsSource = obj.Invoices;
         }
 
         #region GetParameters

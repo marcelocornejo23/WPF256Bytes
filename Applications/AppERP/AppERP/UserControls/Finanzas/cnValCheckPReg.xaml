@@ -18,7 +18,6 @@
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
             Width="465" Height="100"
             UniqueErrorMsg="LOS CHEQUES NO PUEDEN REPETIRSE"
-            DataGridCellValue="dtgDetail_DataGridCellValue"    
             DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>

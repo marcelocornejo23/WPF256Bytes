@@ -5536,7 +5536,7 @@ Begin
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [gen].[Provinces] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (ProvinceID int,Name char(30),RegionID tinyint) x
+					With (ProvinceID char(2),Name char(30),RegionID tinyint) x
 				Where a.ProvinceID=x.ProvinceID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

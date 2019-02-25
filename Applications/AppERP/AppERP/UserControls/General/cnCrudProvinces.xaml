@@ -20,7 +20,7 @@
         <cc:ccLblTextBox Grid.Row="0" x:Name="ProvinceID" 
                     Key="ID:" cntTabOrder="1"
                     cntIsGridQuery="true"     
-                    valWidth="20" 
+                    valWidth="25" 
                     txtMaxLength="2"     
                     txtCharacterCasing="Upper" 
                     cntIsRequired="true"     
