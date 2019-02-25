@@ -23,47 +23,24 @@ namespace AppERP
             Loaded += OnLoaded;
         }
 
+        #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
-            if (ucp != null)
+            if (this.DataContext != null)
             {
-                EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)ucp.DataContext;
-                if (obj != null)
-                {
-                    this.DataContext = obj;
-                    dtgDetail.ItemsSource = obj.ChecTBook;
-                    //if (obj.EntriesDetail != null)
-                    //{
-                    //    double HeaderHeight = 0;
-                    //    var headersPresenter = Wpf256.ControlsHelper.FindVisualChild<DataGridColumnHeadersPresenter>(dtgEntriesDetail);
-                    //    if (headersPresenter != null) HeaderHeight = headersPresenter.ActualHeight;
-                    //    if (obj.EntriesDetail.Count > 0)
-                    //    {
-                    //        DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgEntriesDetail, 0);
-                    //        if (row != null) dtgEntriesDetail.Height = ((obj.EntriesDetail.Count - 1) * row.ActualHeight) + (HeaderHeight * 2);
-                    //    }
-                    //}
-                }
+                EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
+                dtgDetail.ItemsSource = obj.ChecTBook;
             }
-            //if (this.DataContext != null)
-            //{
-            //    EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
-            //    dtgDetail.CanUserAddRows = false;
-            //    dtgDetail.ItemsSource = obj.ChecTBook;
-            //    dtgDetail.CanUserAddRows = true;
-            //}
         }
+        #endregion
 
-        public override void SetDataContext()
-        {
-            base.SetDataContext();
-        }
+        #region Set
         public override void Set(bool Expand, string Param1, string Param2)
         {
             base.Set(Expand, Param1, Param2);
             dtgDetail.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
         }
+        #endregion
 
         #region dtgDetail_RowDelete
         private void dtgDetail_DataGridRowDelete(object sender, RoutedEventArgs e)

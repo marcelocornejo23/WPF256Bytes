@@ -103,6 +103,14 @@ namespace Wpf256
                 string tooltip = null;
                 string ctrlname = ctrl.Name.ToLower();
                 bool ctrlEnabled = ctrlsEnabled;
+                foreach (Wpf256.CustomControls.bcDataGrid grd in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(this))
+                {
+                    string grdName = grd.Name;
+                    grd.IsReadOnly = !ctrlsEnabled;
+                    grd._Action = FormAction;
+                    grd.IsReadOnlyChanged();
+                    grd.SetValidationRules();
+                }
                 if (ctrlsEnabled)
                 {
                     tooltip = "";

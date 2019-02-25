@@ -22,7 +22,7 @@ namespace AppERP
             InitializeComponent();
             Loaded += OnLoaded;
         }
-
+        #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             if (this.DataContext != null)
@@ -31,12 +31,15 @@ namespace AppERP
                 dtgDetail.ItemsSource = obj.ChecPBook;
             }
         }
+        #endregion
 
-        //public override void Set(bool Expand, string Param1, string Param2)
-        //{
-        //    base.Set(Expand, Param1, Param2);
-        //    dtgDetail.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
-        //}
+        #region Set
+        public override void Set(bool Expand, string Param1, string Param2)
+        {
+            base.Set(Expand, Param1, Param2);
+            dtgDetail.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
+        }
+        #endregion
 
         #region dtgDetail_RowDelete
         private void dtgDetail_DataGridRowDelete(object sender, RoutedEventArgs e)

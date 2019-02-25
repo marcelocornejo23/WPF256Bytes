@@ -30,6 +30,7 @@ namespace Wpf256
                 _oEntContext.IsFormEditing = cntIsEditing;
                 foreach (Wpf256.CustomControls.bcDataGrid ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(this))
                 {
+                    string grdName = ctrl.Name;
                     ctrl.IsReadOnly = !ctrlsEnabled;
                     ctrl._Action = FormAction;
                     ctrl.IsReadOnlyChanged();

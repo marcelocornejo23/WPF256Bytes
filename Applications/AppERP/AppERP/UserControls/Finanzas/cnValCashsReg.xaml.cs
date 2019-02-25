@@ -23,19 +23,23 @@ namespace AppERP
             Loaded += OnLoaded;
         }
 
+        #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            //if (this.DataContext != null)
-            //{
-            //    EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
-            //    dtgDetail.ItemsSource = obj.ChecTBook;
-            //}
-           // dtgDetail.Height = Convert.ToInt32(Param1);
+            if (this.DataContext != null)
+            {
+                EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
+                dtgDetail.ItemsSource = obj.CashsBook;
+            }
         }
+        #endregion
+
+        #region Set
         public override void Set(bool Expand, string Param1, string Param2)
         {
             base.Set(Expand, Param1, Param2);
             dtgDetail.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
         }
+        #endregion
     }
 }

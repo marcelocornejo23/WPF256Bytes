@@ -9,10 +9,6 @@ namespace Wpf256
 {
     public class ucDocExp : UserControl
     {
-        public virtual void SetDataContext()
-        {
-
-        }
         public virtual void Set(bool Expand, string Param1, string Param2)
         {
             foreach (Grid grd in ControlsHelper.FindLogicalChildren<Grid>(this))
