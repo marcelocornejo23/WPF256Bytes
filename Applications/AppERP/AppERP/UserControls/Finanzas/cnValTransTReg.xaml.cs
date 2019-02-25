@@ -20,50 +20,34 @@ namespace AppERP
         public cnValTransTReg()
         {
             InitializeComponent();
+            Loaded += OnLoaded;
         }
 
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            if (this.DataContext != null)
+            {
+                EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
+                dtgDetail.ItemsSource = obj.TranTBook;
+            }
+        }
+        #endregion
+
+        #region Set
         public override void Set(bool Expand, string Param1, string Param2)
         {
             base.Set(Expand, Param1, Param2);
             dtgDetail.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
-        }
-
-        #region dtgDetail_DataGridCellValue
-        private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
-        {
-            //EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
-            //if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-            //{
-            //    obj.ItemsList();
-            //}
-            //if (_IvaTasas.Count > 0)
-            //{
-            //    obj.IvaTaxID = _Parameters.IvaTaxIDSal;
-            //    obj.Taxes = _Taxes;
-            //    int Item = 0;
-            //    for (int i = 0; i < obj.Detail.Count; i++)
-            //    {
-            //        Item++;
-            //        obj.Detail[i].Item = Item;
-            //        if (_IvaTasaID != 0)
-            //        {
-            //            if (obj.Detail[i].IvaTasaID == 0)
-            //                obj.Detail[i].IvaTasaID = _IvaTasaID;
-            //            obj.Detail[i].IvaTasa = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Tasa).Single();
-            //            obj.Detail[i].IvaTypeID = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).Single();
-            //            obj.Detail[i].IvaTasaName = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Name).Single();
-            //        }
-            //    }
-            //}
         }
         #endregion
 
         #region dtgDetail_RowDelete
         private void dtgDetail_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
-            //EdlERP.Deudores.cmDocInvDes objDoc = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
-            //objDoc.Detail.RemoveAt(dtgParent.SelectedIndex);
-            //objDoc.ItemsList();
+            EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
+            obj.TranTBook.RemoveAt(dtgDetail.SelectedIndex);
+            obj.ItemsList();
         }
         #endregion
     }

@@ -21,6 +21,7 @@ namespace AppERP
         {
             InitializeComponent();
         }
+
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
