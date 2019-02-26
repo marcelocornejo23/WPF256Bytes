@@ -50,7 +50,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0" Margin="0,0,10,5"   
-                    IsEntity="True" Height="75"     
+                    IsEntity="True" Height="75" x:Name="EntityID"  
                     BarTitle="    C L I E N T E"   
                     CntMain="AppERP.cnEntCustomerDoc,AppERP"     
                     CntChild="AppERP.cnEntCustomerDet,AppERP"           

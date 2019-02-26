@@ -1243,11 +1243,21 @@ namespace Wpf256.CustomControls
             {
                 _ucParent = ucParent;
             }
-            if (_ucParent == null & _ucPopup == null)
-            {
-                _ucPopup = ControlsHelper.FindParentucPopup(this);
-            }
-            if (_ucParent != null)
+
+            // MODIFIQUE PORQUE SI EN DOCPAYMENT HAGO CUSTOMERID ISENABLED FALSE FALLABA
+            // ANTES
+            //if (_ucParent == null & _ucPopup == null)
+            //{
+            //    _ucPopup = ControlsHelper.FindParentucPopup(this);
+            //}
+            //if (_ucParent != null)
+            // AHORA
+            //_ucPopup = ControlsHelper.FindParentucPopup(this);
+            //if (_ucParent != null & _ucPopup == null)
+
+            _ucPopup = ControlsHelper.FindParentucPopup(this);
+
+            if (_ucParent != null & _ucPopup == null)
             {
                 #region ucParentSource
                 Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);

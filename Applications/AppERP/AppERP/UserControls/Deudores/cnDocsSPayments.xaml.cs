@@ -173,6 +173,8 @@ namespace AppERP
                     Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");
                 else
                 {
+                    EntityID.IsEnabled = false;
+                    InvTypeID.IsEnabled = false;
                     DateIni.IsEnabled = false;
                     DateEnd.IsEnabled = false;
                     btnSearch.IsEnabled = false;
