@@ -64,7 +64,7 @@ namespace AppERP
                 def.DocNum = _Parameters.DocNums[0].DocNum;
                 def.Doc = "RE";
                 def.DocDate = DateTime.Now;
-                def.PerSerEnd = DateTime.Now;
+                def.DateEnd = DateTime.Now;
             }
             _oDefContext = def;
             _oNewContext = def;
@@ -163,7 +163,27 @@ namespace AppERP
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-
+            EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
+            try
+            {
+                oBrl.GetAccountsPen(obj.Invoices, obj.CustomerID, obj.InvTypeID,
+                    obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                if (obj.Invoices.Count == 0)
+                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");
+                else
+                {
+                    DateIni.IsEnabled = false;
+                    DateEnd.IsEnabled = false;
+                    btnSearch.IsEnabled = false;
+                    dtgInvoices.IsEnabled = true;
+                    dtgInvoices.SelectedIndex = 0;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         #endregion
 

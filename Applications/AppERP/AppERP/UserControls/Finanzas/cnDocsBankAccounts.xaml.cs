@@ -63,7 +63,7 @@ namespace AppERP
                 def.DocNum = _Parameters.DocNums[0].DocNum;
                 def.Doc = "RE";
                 def.DocDate = DateTime.Now;
-                def.PerSerEnd = DateTime.Now;
+                def.DateEnd = DateTime.Now;
             }
             _oDefContext = def;
             _oNewContext = def;

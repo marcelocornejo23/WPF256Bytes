@@ -89,6 +89,7 @@
     <Compile Include="Deudores\brSInvTypes.cs" />
     <Compile Include="Deudores\brSAdjustmentsAcc.cs" />
     <Compile Include="Deudores\brSInvDes.cs" />
+    <Compile Include="Deudores\brSPayments.cs" />
     <Compile Include="Deudores\brSRepInvoices.cs" />
     <Compile Include="Finanzas\brBankExpenses.cs" />
     <Compile Include="Finanzas\brBanks.cs" />

@@ -83,6 +83,7 @@
     <Compile Include="Deudores\daSAdjustmentsAcc.cs" />
     <Compile Include="Deudores\daSInvDes.cs" />
     <Compile Include="Deudores\daSInvCheck.cs" />
+    <Compile Include="Deudores\daSPayments.cs" />
     <Compile Include="Deudores\daSRepInvoices.cs" />
     <Compile Include="Finanzas\daBankAccounts.cs" />
     <Compile Include="Finanzas\daBankAccountTypes.cs" />
