@@ -344,7 +344,7 @@ namespace BrlDRO.Deudores
                         Cheque.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                         Cheque.BankName = dr["BankName"].ToString().Trim();
                         Cheque.City = dr["City"].ToString().Trim();
-                        Cheque.CheckNum = dr["CheckN"].ToString().Trim();
+                        Cheque.CheckNum = dr["CheckNum"].ToString().Trim();
                         Cheque.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                         Cheque.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                         Cheque.AmountExp = Bdl256.fnHelper.ConvertToDecimal(dr["AmountExp"]);
