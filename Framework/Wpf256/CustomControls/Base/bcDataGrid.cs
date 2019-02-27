@@ -385,6 +385,7 @@ namespace Wpf256.CustomControls
         public string[] RowValue;
         private bool IsEditing;
         private bool IsCanUserAddRows;
+        private bool IsCanUserDeleteRows;
         public int RowIndex;
 
         #region Properties
@@ -491,6 +492,7 @@ namespace Wpf256.CustomControls
                 MouseDoubleClick += OnMouseDoubleClick;
                 IsEnabledChanged += OnIsEnabledChanged;
                 IsCanUserAddRows = CanUserAddRows;
+                IsCanUserDeleteRows = CanUserDeleteRows;
                 SelectionChanged += OnSelectionChanged;
                 MouseRightButtonDown += OnMouseRightButtonDown;
             }
@@ -585,21 +587,6 @@ namespace Wpf256.CustomControls
         #region OnLoadingRow
         private void OnLoadingRow(object sender, DataGridRowEventArgs e)
         {
-            //if (CanUserAddRows & RowValidationRules.Count > 0)
-            //{
-            //    var rv = (CustomControls.dgUniqueRowValidationRule)RowValidationRules[RowValidationRules.Count > 1 ? 1: 0];
-            //    rv.Collection = ItemsSource.Cast<Edl256.dgRow>().ToList();
-            //    RaiseEvent(new RoutedEventArgs(DataGridAddRowValEvent));
-            //}
-            //if (FirstColumnEditable == -1)
-            //    GetFirstColumnEditable();
-            //// agregue canuseraddrows porque sino me falla en shipmentfiles 
-            //// dtgShipmentFileSum.ScrollIntoView(dtgShipmentFileSum.SelectedItem);
-            //if (!IsReadOnly & CanUserAddRows)
-            //{
-            //    UpdateRowHeaderTemplate("LoadingRow", e.Row);
-            //}
-
             if (RowValidationRules.Count > 0)
             {
                 var rv = (CustomControls.dgUniqueRowValidationRule)RowValidationRules[RowValidationRules.Count > 1 ? 1 : 0];

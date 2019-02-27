@@ -143,7 +143,7 @@ namespace EdlERP.Finanzas
             switch (ColumnName)
             {
                 case "BankID":
-                    if (BankID==0)
+                    if (BankID == 0)
                         ErrorMsg = "DEBE INGRESARSE EL BANCO";
                     break;
                 case "CityID":
@@ -155,7 +155,7 @@ namespace EdlERP.Finanzas
                         ErrorMsg = "DEBE INGRESARSE EL NUMERO DE CHEQUE";
                     else
                     {
-                        if(CheckNum.Trim().Length<8)
+                        if (CheckNum.Trim().Length < 8)
                         {
                             ErrorMsg = "EL NUMERO DE CHEQUE DEBE TENER OCHO DIGITOS";
                         }
@@ -166,7 +166,7 @@ namespace EdlERP.Finanzas
                         ErrorMsg = "DEBE INGRESARSE LA FECHA";
                     break;
                 case "Amount":
-                    if (Amount<=0)
+                    if (Amount <= 0)
                         ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
                     break;
             }
@@ -242,7 +242,7 @@ namespace EdlERP.Finanzas
             get
             {
                 string RetVal = "";
-                if(!String.IsNullOrEmpty(CityName))
+                if (!String.IsNullOrEmpty(CityName))
                 {
                     RetVal = CityName.Trim();
                     if (!String.IsNullOrEmpty(ProvinceID))
@@ -850,7 +850,7 @@ namespace EdlERP.Finanzas
         private decimal _amountpay;
         private decimal _amountpan;
         private decimal _amountpag;
-        
+
         #region Properties
         public string Doc
         {
@@ -936,12 +936,33 @@ namespace EdlERP.Finanzas
             get
             {
                 string RetVal = "";
-                if(AmountPag>0)
+                if (AmountPag > 0)
                 {
                     RetVal = AmountPag == AmountSal ? "green" : "yellow";
                 }
                 return RetVal;
             }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "AmountPag":
+                    if (AmountDoc > 0 & AmountPag < 0)
+                        ErrorMsg = "EL IMPORTE NO PUEDE SER NEGATIVO";
+                    if (AmountDoc < 0 & AmountPag > 0)
+                        ErrorMsg = "EL IMPORTE NO PUEDE SER POSITIVO";
+                    if (AmountSal > 0 & AmountPag > AmountSal)
+                        ErrorMsg = "EL IMPORTE NO PUEDE SER MAYOR QUE EL SALDO PENDIENTE";
+                    if (AmountSal < 0 & AmountPag*-1 > AmountSal*-1)
+                        ErrorMsg = "EL IMPORTE NO PUEDE SER MAYOR QUE EL SALDO PENDIENTE";
+                    break;
+            }
+            return ErrorMsg;
         }
         #endregion
     }

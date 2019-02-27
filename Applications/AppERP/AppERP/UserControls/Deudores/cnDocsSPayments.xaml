@@ -186,8 +186,9 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid x:Name="dtgInvoices" Grid.Row="1"
-                    Width="610" Height="360"  
-                    Style="{DynamicResource DataGridEditErrorStyle}">
+                    Width="610" Height="360" 
+                    CanUserAddRows="False" CanUserDeleteRows="False"
+                    Style="{DynamicResource DataGridEditBaseStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
                             Header="FEC.VTO" Width="55" IsReadOnly="True"

@@ -195,6 +195,7 @@
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid x:Name="dtgInvoices" Grid.Row="1"
                     Width="610" Height="470"  
+                    CanUserAddRows="False" CanUserDeleteRows="False"
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
