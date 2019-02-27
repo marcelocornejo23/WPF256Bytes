@@ -92,7 +92,8 @@
                     valWidth="180" cntMargin="0,0,0,0"  
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccButton  Grid.Row="1" x:Name="btnSearch"  
-                    Content="BUSCAR" ToolTip="Buscar"         
+                    Content="BUSCAR" ToolTip="Buscar" 
+                    IsEnabled="False"       
                     Width="60" Margin="225,0,20,5"
                     Click="btnSearch_Click" Height="20"
                     Style="{DynamicResource ButtonStyle}"/>

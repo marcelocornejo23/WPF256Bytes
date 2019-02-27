@@ -202,6 +202,20 @@ namespace Wpf256.CustomControls
             Children.Add(bcp);
         }
         #endregion
+
+        #region SetCtrEnabled
+        public void SetCtrEnabled(bool ctrlsEnabled)
+        {
+            try
+            {
+                foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
+                {
+                    ctrl.IsEnabled = ctrlsEnabled;
+                }
+            }
+            catch { }
+        }
+        #endregion
     }
 }
 

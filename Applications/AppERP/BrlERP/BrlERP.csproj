@@ -54,6 +54,7 @@
     <Compile Include="Acreedores\bPrInvTypes.cs" />
     <Compile Include="Acreedores\brPAdjustmentAcc.cs" />
     <Compile Include="Acreedores\brPInvDes.cs" />
+    <Compile Include="Acreedores\brPPayments.cs" />
     <Compile Include="Acreedores\brPRepInvoices.cs" />
     <Compile Include="Acreedores\brSupplierGroups.cs" />
     <Compile Include="Acreedores\brSuppliers.cs" />

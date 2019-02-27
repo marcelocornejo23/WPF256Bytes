@@ -36,8 +36,8 @@ namespace AppERP
             EdlERP.Deudores.cmDocPayments def = new EdlERP.Deudores.cmDocPayments();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
+            def.DocTyp = "RE";
             def.DocLet = "X";
-            //def.DocDate = DateTime.Now;
             _oNewContext = def;
             _oEntContext = new EdlERP.Deudores.cmDocPayments();
             _oBrl = new BrlERP.Deudores.brDocsInvDes();
@@ -78,6 +78,7 @@ namespace AppERP
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
+                btnSearch.IsEnabled = true;
                 if (oCustomer.Name != null)
                 {
                     obj.CustomerID = oCustomer.CustomerID;
@@ -86,7 +87,6 @@ namespace AppERP
                     obj.AccDeuName = oCustomer.AccDeuName;
                     obj.AccAcrID = oCustomer.AccAcrID;
                     obj.AccAcrName = oCustomer.AccAcrName;
-
                     obj.Cuit = oCustomer.Cuit;
                     obj.IvaID = oCustomer.IvaID;
                     obj.Address = oCustomer.Address;
@@ -95,23 +95,7 @@ namespace AppERP
                     obj.ProvinceName = oCustomer.ProvinceName;
                     obj.IvaName = oCustomer.IvaName;
                 }
-                //else
-                //{
-                //    obj.InvTypeID = 0;
-                //}
-                ////FacTypeID.UpdList(obj.CustomerID, true, true);
-                //BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
-                //List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, Wpf256.bcApplication._UserLog);
-                //for (int i = 0; i < _Taxes.Count; i++)
-                //{
-                //    if (_Taxes[i].TaxTypeID == 3)
-                //        _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
-                //}
             }
-            //else
-            //{
-
-            //}
             InvTypeID.UpdList(obj.CustomerID, false);
         }
         #endregion
@@ -173,7 +157,7 @@ namespace AppERP
                     Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");
                 else
                 {
-                    EntityID.IsEnabled = false;
+                    EntityID.SetCtrEnabled(false);
                     InvTypeID.IsEnabled = false;
                     DateIni.IsEnabled = false;
                     DateEnd.IsEnabled = false;

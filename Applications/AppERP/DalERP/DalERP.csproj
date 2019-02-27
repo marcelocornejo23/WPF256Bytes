@@ -50,6 +50,7 @@
     <Compile Include="Acreedores\daPInvDes.cs" />
     <Compile Include="Acreedores\daPInvTypes.cs" />
     <Compile Include="Acreedores\daPAdjustmentsAcc.cs" />
+    <Compile Include="Acreedores\daPPayments.cs" />
     <Compile Include="Acreedores\daPRepInvoices.cs" />
     <Compile Include="Acreedores\daSupplierGroups.cs" />
     <Compile Include="Acreedores\daSuppliers.cs" />

@@ -50,7 +50,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0" Margin="0,0,10,5"   
-                    IsEntity="True" Height="75"     
+                    IsEntity="True" Height="75" x:Name="EntityID"      
                     BarTitle="    P R O V E E D O R"   
                     CntMain="AppERP.cnEntSupplierDoc,AppERP"     
                     CntChild="AppERP.cnEntSupplierDet,AppERP"           
@@ -67,11 +67,11 @@
                     cntTabOrder="1" cntIsGridQuery="true" 
                     valBinding="True" cntIsRequired="True" 
                     Style="{DynamicResource wpfDateStyle}"/>
-                <cc:ccLblDatePicker Grid.Row="1" x:Name="PerSerIni" 
+                <cc:ccLblDatePicker Grid.Row="1" x:Name="DateIni" 
                     lblWidth="45" Key="Desde:" cntMargin="0,0,0,0"   
                     valBinding="True" ToolTip="Periodo Desde"
                     Style="{DynamicResource wpfDateStyle}"/>
-                <cc:ccLblDatePicker Grid.Row="2" x:Name="PerSerEnd" 
+                <cc:ccLblDatePicker Grid.Row="2" x:Name="DateEnd" 
                     lblWidth="45" Key="Hasta:" cntMargin="0,0,0,0"   
                     valBinding="True" ToolTip="Periodo Hasta"
                     Style="{DynamicResource wpfDateStyle}"/>
@@ -86,13 +86,14 @@
                     lblWidth="30" Key="Obs:"
                     valWidth="250" txtHeight="45"          
                     Style="{DynamicResource genNoteStyle}"/>
-                <erp:ccCboSInvTypeCust Grid.Row="1" x:Name="InvTypeID" 
+                <erp:ccCboPInvTypeSupp Grid.Row="1" x:Name="InvTypeID" 
                     Key="Tipo:" lblWidth="30"
                     valBinding="true" cntIsRequired="true" 
                     valWidth="180" cntMargin="0,0,0,0"  
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <cc:ccButton  Grid.Row="1" x:Name="btnProcess"  
-                    Content="BUSCAR" ToolTip="Buscar"         
+                <cc:ccButton  Grid.Row="1" x:Name="btnSearch"  
+                    Content="BUSCAR" ToolTip="Buscar" 
+                    IsEnabled="False"       
                     Width="60" Margin="225,0,20,5"
                     Click="btnSearch_Click" Height="20"
                     Style="{DynamicResource ButtonStyle}"/>
@@ -215,28 +216,28 @@
                         <cc:dgTemplateColumn Header="PAGADO" Width="90" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding AmountPay, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                    <TextBlock Text="{Binding AmountPar, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </cc:dgTemplateColumn>
                         <cc:dgTemplateColumn Header="SALDO" Width="90" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding AmountDeu, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                    <TextBlock Text="{Binding AmountSal, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </cc:dgTemplateColumn>
                         <cc:dgTemplateColumn Header="PAGO" Width="90">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Amount, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    <TextBlock Text="{Binding AmountPag, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                             <DataGridTemplateColumn.CellEditingTemplate>
                                 <DataTemplate>
                                     <cc:dgTextBoxDecimal Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgAmount">
                                         <TextBox.Text>
-                                            <Binding Path="Amount" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}">
+                                            <Binding Path="AmountPag" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}">
                                             </Binding>
                                         </TextBox.Text>
                                     </cc:dgTextBoxDecimal>

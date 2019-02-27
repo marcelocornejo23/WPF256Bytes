@@ -36,13 +36,14 @@ namespace AppERP
             EdlERP.Acreedores.cmDocPayments def = new EdlERP.Acreedores.cmDocPayments();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            //def.DocLet = "X";
-            //def.DocDate = DateTime.Now;
+            def.DocTyp = "OP";
+            def.DocLet = "X";
             _oNewContext = def;
             _oEntContext = new EdlERP.Acreedores.cmDocPayments();
             _oBrl = new BrlERP.Acreedores.brDocsInvDes();
             InitializeComponent();
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+            dtgInvoices.ItemsSource = obj.Invoices;
         }
 
         #region GetParameters
@@ -63,7 +64,7 @@ namespace AppERP
                 def.DocNum = _Parameters.DocNums[0].DocNum;
                 def.Doc = "OP";
                 def.DocDate = DateTime.Now;
-                def.PerSerEnd = DateTime.Now;
+                def.DateEnd = DateTime.Now;
             }
             _oDefContext = def;
             _oNewContext = def;
@@ -77,6 +78,7 @@ namespace AppERP
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
+                btnSearch.IsEnabled = true;
                 if (oSupplier.Name != null)
                 {
                     obj.SupplierID = oSupplier.SupplierID;
@@ -85,7 +87,6 @@ namespace AppERP
                     obj.AccDeuName = oSupplier.AccDeuName;
                     obj.AccAcrID = oSupplier.AccAcrID;
                     obj.AccAcrName = oSupplier.AccAcrName;
-
                     obj.Cuit = oSupplier.Cuit;
                     obj.IvaID = oSupplier.IvaID;
                     obj.Address = oSupplier.Address;
@@ -94,23 +95,7 @@ namespace AppERP
                     obj.ProvinceName = oSupplier.ProvinceName;
                     obj.IvaName = oSupplier.IvaName;
                 }
-                //else
-                //{
-                //    obj.InvTypeID = 0;
-                //}
-                ////FacTypeID.UpdList(obj.SupplierID, true, true);
-                //BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
-                //List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, Wpf256.bcApplication._UserLog);
-                //for (int i = 0; i < _Taxes.Count; i++)
-                //{
-                //    if (_Taxes[i].TaxTypeID == 3)
-                //        _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
-                //}
             }
-            //else
-            //{
-
-            //}
             InvTypeID.UpdList(obj.SupplierID, false);
         }
         #endregion
@@ -162,7 +147,29 @@ namespace AppERP
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-
+            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+            BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
+            try
+            {
+                oBrl.GetAccountsPen(obj.Invoices, obj.SupplierID, obj.InvTypeID,
+                    obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                if (obj.Invoices.Count == 0)
+                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");
+                else
+                {
+                    EntityID.SetCtrEnabled(false);
+                    InvTypeID.IsEnabled = false;
+                    DateIni.IsEnabled = false;
+                    DateEnd.IsEnabled = false;
+                    btnSearch.IsEnabled = false;
+                    dtgInvoices.IsEnabled = true;
+                    dtgInvoices.SelectedIndex = 0;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         #endregion
 
