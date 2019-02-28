@@ -48,24 +48,24 @@
                 <cc:dgTemplateColumn Header="NUMERO" Width="60">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding CheckNum, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                            <TextBlock Text="{Binding CheckNum, StringFormat={}{0:0;;#}}" 
+                                HorizontalAlignment="Center"
+                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <cc:dgTextBoxDecimal Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgAmount">
-                                <TextBox.Text>
-                                    <Binding Path="CheckNum" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}">
-                                    </Binding>
-                                </TextBox.Text>
-                            </cc:dgTextBoxDecimal>
+                            <cc:dgTextBoxInteger MaxLength="8"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                    Text="{Binding Path=CheckNum, StringFormat={}{0:0;;#}, 
+                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 <cc:dgTemplateColumn Header="FECHA" Width="80">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding CheckDate, StringFormat=\{0:dd/MM/yyyy\}}" />
+                            <TextBlock Text="{Binding CheckDate, StringFormat=\{0:dd/MM/yyyy\}}" HorizontalAlignment="Center"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
@@ -77,23 +77,22 @@
                 <cc:dgTemplateColumn Header="IMPORTE" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Amount, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                            <TextBlock Text="{Binding Amount, StringFormat={}{0:0.00;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <cc:dgTextBoxDecimal Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgAmount">
-                                <TextBox.Text>
-                                    <Binding Path="Amount" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}">
-                                    </Binding>
-                                </TextBox.Text>
-                            </cc:dgTextBoxDecimal>
+                            <cc:dgTextBoxDecimal   
+                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                Text="{Binding Path=Amount, StringFormat={}{0:0.00;;#}, 
+                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>                            
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
             </DataGrid.Columns>
         </cc:ceDataGrid>
-        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumChecTTotal" 
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumChecTTot" 
             valWidth="100" cntMargin="345,0,0,0" valBinding="True"
             txtStringFormatDisabled="0.00;;#"             
             Style="{DynamicResource LbvDGTotRightStyle}"/>

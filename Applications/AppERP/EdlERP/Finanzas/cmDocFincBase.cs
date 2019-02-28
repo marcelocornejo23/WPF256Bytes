@@ -768,52 +768,52 @@ namespace EdlERP.Finanzas
 
         private void ChecTBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumChecTTotal");
+            RaisePropertyChanged("SumChecTTot");
         }
         private void ChecPBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumChecPTotal");
+            RaisePropertyChanged("SumChecPTot");
         }
         private void TranTBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumTranTTotal");
+            RaisePropertyChanged("SumTranTTot");
         }
         private void TranPBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumTranPTotal");
+            RaisePropertyChanged("SumTranPTot");
         }
         private void CashsBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumCashsTotal");
+            RaisePropertyChanged("SumCashsTot");
         }
         private void TaxesBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumTaxesTotal");
+            RaisePropertyChanged("SumTaxesTot");
         }
         #endregion
 
         #region SubTotales
-        public decimal SumChecTTotal
+        public decimal SumChecTTot
         {
             get { return ChecTBook.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum)).Select(x => x.Amount).Sum(); }
         }
-        public decimal SumChecPTotal
+        public decimal SumChecPTot
         {
             get { return ChecPBook.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum)).Select(x => x.Amount).Sum(); }
         }
-        public decimal SumTranTTotal
+        public decimal SumTranTTot
         {
             get { return TranTBook.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.Amount).Sum(); }
         }
-        public decimal SumTranPTotal
+        public decimal SumTranPTot
         {
             get { return TranPBook.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.Amount).Sum(); }
         }
-        public decimal SumCashsTotal
+        public decimal SumCashsTot
         {
             get { return CashsBook.Where(x => !String.IsNullOrWhiteSpace(x.CashName)).Select(x => x.Amount).Sum(); }
         }
-        public decimal SumTaxesTotal
+        public decimal SumTaxesTot
         {
             get { return TaxesBook.Where(x => !String.IsNullOrWhiteSpace(x.TaxName)).Select(x => x.Amount).Sum(); }
         }
@@ -1050,14 +1050,28 @@ namespace EdlERP.Finanzas
         {
             Invoices.CollectionChanged += Invoices_CollectionChanged;
         }
-
         private void Invoices_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            RaisePropertyChanged("SumAmountDoc");
+            RaisePropertyChanged("SumAmountPar");
+            RaisePropertyChanged("SumAmountSal");
             RaisePropertyChanged("SumAmountPag");
         }
         #endregion
 
         #region SubTotales
+        public decimal SumAmountDoc
+        {
+            get { return Invoices.Select(x => x.AmountDoc).Sum(); }
+        }
+        public decimal SumAmountPar
+        {
+            get { return Invoices.Select(x => x.AmountPar).Sum(); }
+        }
+        public decimal SumAmountSal
+        {
+            get { return Invoices.Select(x => x.AmountSal).Sum(); }
+        }
         public decimal SumAmountPag
         {
             get { return Invoices.Select(x => x.AmountPag).Sum(); }
@@ -1065,12 +1079,12 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region ResetList
-        public override void ResetList()
-        {
-            BaseResetList();
-            FincResetList();
-            if (Invoices != null) Invoices.Clear();
-        }
+        //public override void ResetList()
+        //{
+        //    BaseResetList();
+        //    FincResetList();
+        //    if (Invoices != null) Invoices.Clear();
+        //}
         #endregion
     }
     #endregion

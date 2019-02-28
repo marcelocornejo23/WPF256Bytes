@@ -42,7 +42,7 @@
                 </cc:dgTemplateColumn>
             </DataGrid.Columns>
         </cc:ceDataGrid>
-        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotal" 
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumCashsTot" 
             valWidth="100" cntMargin="105,0,0,0" valBinding="True"
             txtStringFormatDisabled="0.00;;#"             
             Style="{DynamicResource LbvDGTotRightStyle}"/> 
