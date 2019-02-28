@@ -240,10 +240,6 @@
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
-                <cc:ccLblTextBlock Grid.Row="2" x:Name="SumChecTTot" 
-                    valWidth="100" cntMargin="0,0,0,0" valBinding="True"
-                    txtStringFormatDisabled="0.00;;#"             
-                    Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountDoc" 
                     valWidth="100" cntMargin="221,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0.00;;#"             
