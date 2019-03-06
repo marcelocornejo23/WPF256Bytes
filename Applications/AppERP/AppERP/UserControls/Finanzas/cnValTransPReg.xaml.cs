@@ -20,6 +20,7 @@ namespace AppERP
         public cnValTransPReg()
         {
             InitializeComponent();
+            Loaded += OnLoaded;
         }
 
         #region OnLoaded

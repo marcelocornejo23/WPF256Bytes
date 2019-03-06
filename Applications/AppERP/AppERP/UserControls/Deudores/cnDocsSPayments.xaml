@@ -38,7 +38,7 @@
             txtTextAlignment="Right"
             txtStringFormatDisabled="0.00;;#" cntTabOrder="11"
             Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
-        <Grid Grid.Row="0" Margin="10,5,10,5">
+        <Grid Grid.Row="0" Margin="10,0,10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -126,7 +126,7 @@
                     VerticalAlignment="Top"/>
             </Grid>
         </Grid>
-        <Grid Grid.Row="1" Margin="10,0,10,5">
+        <Grid Grid.Row="1" Margin="10,0,10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -258,7 +258,7 @@
                     Style="{DynamicResource LbvDGTotRightStyle}"/>                
             </Grid>                
         </Grid>
-        <Grid Grid.Row="2" Margin="10,0,10,5">
+        <Grid Grid.Row="2" Margin="10,0,10,0">
             <cc:ccPopupExpander 
                 BarTitle=" A S I E N T O   C O N T A B L E"   
                 CntChild="AppERP.cnDocsEntry,AppERP"         

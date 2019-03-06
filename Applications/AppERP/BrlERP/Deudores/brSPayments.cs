@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace BrlERP.Deudores
 {
-    public class brDocsPayments : Brl256.brDocs
+    public class brDocsPayments : BrlERP.Finanzas.brDocFincBase
     {
         public brDocsPayments()
         {

@@ -20,6 +20,7 @@ namespace AppERP
         public cnValTaxesPReg()
         {
             InitializeComponent();
+            Loaded += OnLoaded;
         }
 
         #region OnLoaded

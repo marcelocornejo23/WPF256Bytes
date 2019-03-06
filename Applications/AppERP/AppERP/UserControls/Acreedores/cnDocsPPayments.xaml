@@ -38,7 +38,7 @@
             txtTextAlignment="Right"
             txtStringFormatDisabled="0.00;;#" cntTabOrder="11"
             Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
-        <Grid Grid.Row="0" Margin="10,5,10,5">
+        <Grid Grid.Row="0" Margin="10,0,10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -126,7 +126,7 @@
                     VerticalAlignment="Top"/>
             </Grid>
         </Grid>
-        <Grid Grid.Row="1" Margin="10,0,10,5">
+        <Grid Grid.Row="1" Margin="10,0,10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -139,15 +139,15 @@
                     <RowDefinition Height="Auto"/>                    
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0" 
-                    IsEntity="False" Height="150" 
-                    Param1="100" Param2="360"
+                    IsEntity="False" Height="110" 
+                    Param1="60" Param2="360"
                     BarTitle="    C H E Q U E S  P R O P I O S"   
                     CntMain="AppERP.cnValCheckPReg,AppERP"    
                     CntChild="AppERP.cnValCheckPReg,AppERP"         
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="1" 
-                    IsEntity="False" Height="130"
-                    Param1="80" Param2="220"
+                    IsEntity="False" Height="110"
+                    Param1="60" Param2="220"
                     BarTitle="    T R A N S F E R E N C I A S  C U E N T A S  P R O P I A S"   
                     CntMain="AppERP.cnValTransPReg,AppERP"     
                     CntChild="AppERP.cnValTransPReg,AppERP"           
@@ -165,15 +165,15 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <cc:ccPopupExpander Grid.Column="0" 
-                        IsEntity="False" Height="130"
-                        Param1="80" Param2="100"
+                        IsEntity="False" Height="110"
+                        Param1="60" Param2="110"
                         BarTitle="    R E T E N C I O N E S"   
                         CntMain="AppERP.cnValTaxesTReg,AppERP"     
                         CntChild="AppERP.cnValTaxesTReg,AppERP"           
                         HorizontalAlignment="Left" VerticalAlignment="Top"/>
                     <cc:ccPopupExpander Grid.Column="1" Margin="15,0,0,0"   
-                        IsEntity="False" Height="130"
-                        Param1="80" Param2="100"
+                        IsEntity="False" Height="110"
+                        Param1="60" Param2="110"
                         BarTitle="    E F E C T I V O"   
                         CntMain="AppERP.cnValCashsReg,AppERP"     
                         CntChild="AppERP.cnValCashsReg,AppERP"           
@@ -194,7 +194,7 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid x:Name="dtgInvoices" Grid.Row="1"
-                    Width="650" Height="470"  
+                    Width="650" Height="400"  
                     CanUserAddRows="False" CanUserDeleteRows="False"
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
@@ -266,7 +266,7 @@
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>
         </Grid>
-        <Grid Grid.Row="2" Margin="10,0,10,5">
+        <Grid Grid.Row="2" Margin="10,0,10,0">
             <cc:ccPopupExpander 
                 BarTitle=" A S I E N T O   C O N T A B L E"   
                 CntChild="AppERP.cnDocsEntry,AppERP"         

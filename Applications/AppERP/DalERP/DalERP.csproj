@@ -95,6 +95,7 @@
     <Compile Include="Finanzas\daChecksBook.cs" />
     <Compile Include="Finanzas\daCheckTBook.cs" />
     <Compile Include="Finanzas\daCurrencies.cs" />
+    <Compile Include="Finanzas\daDocFincBase.cs" />
     <Compile Include="Finanzas\daTransfTypes.cs" />
     <Compile Include="General\daAdmDocs.cs" />
     <Compile Include="General\daAppDocs.cs" />

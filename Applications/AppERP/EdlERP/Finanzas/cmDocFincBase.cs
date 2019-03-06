@@ -549,6 +549,11 @@ namespace EdlERP.Finanzas
         private decimal _amount;
         private string _cashname;
 
+        private string _currency;
+        private string _currencyname;
+        private string _accountid;
+        private string _accountname;
+
         #region Properties
         public int TBankID
         {
@@ -564,6 +569,26 @@ namespace EdlERP.Finanzas
         {
             get { return _amount; }
             set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public string Currency
+        {
+            get { return _currency; }
+            set { _currency = value; RaisePropertyChanged("Currency"); }
+        }
+        public string CurrencyName
+        {
+            get { return _currencyname; }
+            set { _currencyname = value; RaisePropertyChanged("CurrencyName"); }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
         }
         #endregion
 
@@ -1079,12 +1104,12 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region ResetList
-        //public override void ResetList()
-        //{
-        //    BaseResetList();
-        //    FincResetList();
-        //    if (Invoices != null) Invoices.Clear();
-        //}
+        public override void ResetList()
+        {
+            BaseResetList();
+            FincResetList();
+            if (Invoices != null) Invoices.Clear();
+        }
         #endregion
     }
     #endregion

@@ -169,34 +169,6 @@ namespace BrlERP
             }
         }
         #endregion
-
-        #region GetDocsCash
-        public void GetDocsCash(Edl256.FullObservableCollection<EdlERP.dgCash> oCollection, string DocTyp, string UserLog)
-        {
-            DalERP.daCash oDal = new DalERP.daCash();
-            try
-            {
-                Edl256.FullObservableCollection<EdlERP.dgCash> oEntities = new Edl256.FullObservableCollection<EdlERP.dgCash>();
-                DataTable dt = oDal.GetDocsCash(DocTyp, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.dgCash oEntity = new EdlERP.dgCash();
-                    oEntity.CashID = Bdl256.fnHelper.ConvertToInt32(dr["CashID"]);
-                    oEntity.CashName = dr["CashName"].ToString().Trim();
-                    oEntity.Currency = dr["Currency"].ToString().Trim();
-                    oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
-                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
-                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-                oCollection.AddRange(oEntities.OrderBy(x => x.CashID));
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
     }
 
     public class brDocCash : Brl256.brDocEnt

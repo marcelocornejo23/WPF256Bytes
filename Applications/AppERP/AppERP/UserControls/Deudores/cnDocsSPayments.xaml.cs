@@ -62,12 +62,19 @@ namespace AppERP
                 def.DocLet = _Parameters.DocNums[0].DocLet;
                 def.DocPto = _Parameters.DocNums[0].DocPto;
                 def.DocNum = _Parameters.DocNums[0].DocNum;
+                def.DocTyp = "RE";
+                def.DocLet = "X";
                 def.Doc = "RE";
                 def.DocDate = DateTime.Now;
                 def.DateEnd = DateTime.Now;
+                BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
+                oBrl.GetDocsCash(def.CashsBook, def.DocTyp, Wpf256.bcApplication._UserLog);
             }
             _oDefContext = def;
             _oNewContext = def;
+            //EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            //BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
+            //oBrl.GetDocsCash(obj.CashsBook, "RE", Wpf256.bcApplication._UserLog);
         }
         #endregion
 

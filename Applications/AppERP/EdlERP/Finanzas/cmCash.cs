@@ -118,46 +118,4 @@ namespace EdlERP
         #endregion
     }
     #endregion
-
-    #region dgCash
-    public class dgCash : Edl256.dgRowCrud
-    {
-        private int _cashid;
-        private string _cashname;
-        private string _currency;
-        private string _currencyname;
-        private string _accountid;
-        private string _accountname;
-        public int CashID
-        {
-            get { return _cashid; }
-            set { _cashid = value; RaisePropertyChanged("CashID"); }
-        }
-        public string CashName
-        {
-            get { return _cashname; }
-            set { _cashname = value; RaisePropertyChanged("CashName"); }
-        }
-        public string Currency
-        {
-            get { return _currency; }
-            set { _currency = value; RaisePropertyChanged("Currency"); }
-        }
-        public string CurrencyName
-        {
-            get { return _currencyname; }
-            set { _currencyname = value; RaisePropertyChanged("CurrencyName"); }
-        }
-        public string AccountID
-        {
-            get { return _accountid; }
-            set { _accountid = value; RaisePropertyChanged("AccountID"); }
-        }
-        public string AccountName
-        {
-            get { return _accountname; }
-            set { _accountname = value; RaisePropertyChanged("AccountName"); }
-        }
-    }
-    #endregion
 }

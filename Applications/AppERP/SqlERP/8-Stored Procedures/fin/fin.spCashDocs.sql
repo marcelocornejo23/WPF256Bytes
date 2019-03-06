@@ -25,6 +25,7 @@ Begin
 			Left Outer Join [fin].[Cash] b On a.CashID=b.CashID
 			Left Outer Join [fin].[Currencies] c On b.CurrencyID=c.CurrencyID
 			Left Outer Join [acc].[Accounts] d On b.AccountID=d.AccountID
+			Where a.DocTyp=@DocTyp
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
