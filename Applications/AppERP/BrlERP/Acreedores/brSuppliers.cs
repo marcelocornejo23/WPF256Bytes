@@ -477,7 +477,7 @@ namespace BrlERP
                         EdlERP.enTaxes oEntity = new EdlERP.enTaxes();
                         oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
                         oEntity.Name = dr["TaxName"].ToString().Trim();
-                        oEntity.ShortName = dr["ShortName"].ToString().Trim();
+                        oEntity.ShortName = dr["ShortName"].ToString().Trim().ToUpper();
                         oEntity.TaxTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TaxTypeID"]);
                         oEntities.Add(oEntity);
                     }

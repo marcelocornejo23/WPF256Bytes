@@ -20,7 +20,7 @@
             CanUserAddRows="False" CanUserDeleteRows="False" 
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding BankName}" 
+                <DataGridTextColumn Binding="{Binding CashName}" 
                     Header="CAJA" Width="214" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 

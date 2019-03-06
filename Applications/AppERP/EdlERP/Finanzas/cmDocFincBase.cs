@@ -548,6 +548,7 @@ namespace EdlERP.Finanzas
         private int _cashid;
         private decimal _amount;
         private string _cashname;
+        private string _shortname;
 
         private string _currency;
         private string _currencyname;
@@ -564,6 +565,11 @@ namespace EdlERP.Finanzas
         {
             get { return _cashname; }
             set { _cashname = value; RaisePropertyChanged("CashName"); }
+        }
+        public string ShortName
+        {
+            get { return _shortname; }
+            set { _shortname = value; RaisePropertyChanged("ShortName"); }
         }
         public decimal Amount
         {
@@ -623,8 +629,8 @@ namespace EdlERP.Finanzas
                         ErrorMsg = "DEBE INGRESARSE EL TIPO DE CAJA";
                     break;
                 case "Amount":
-                    if (Amount <= 0)
-                        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    if (Amount < 0)
+                        ErrorMsg = "EL IMPORTE DEBE TENER UN VALOR POSITIVO";
                     break;
             }
             return ErrorMsg;
@@ -640,6 +646,7 @@ namespace EdlERP.Finanzas
         private int _taxid;
         private decimal _amount;
         private string _taxname;
+        private string _shortname;
 
         #region Properties
         public int TBankID
@@ -651,6 +658,11 @@ namespace EdlERP.Finanzas
         {
             get { return _taxname; }
             set { _taxname = value; RaisePropertyChanged("TaxName"); }
+        }
+        public string ShortName
+        {
+            get { return _shortname; }
+            set { _shortname = value; RaisePropertyChanged("ShortName"); }
         }
         public decimal Amount
         {
@@ -690,8 +702,8 @@ namespace EdlERP.Finanzas
                         ErrorMsg = "DEBE INGRESARSE EL TIPO DE IMPUESTO";
                     break;
                 case "Amount":
-                    if (Amount <= 0)
-                        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    if (Amount < 0)
+                        ErrorMsg = "EL IMPORTE DEBE TENER UN VALOR POSITIVO";
                     break;
             }
             return ErrorMsg;

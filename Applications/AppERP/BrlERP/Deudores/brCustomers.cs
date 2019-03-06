@@ -475,7 +475,7 @@ namespace BrlERP
             List<EdlERP.enTaxes> oEntities = new List<EdlERP.enTaxes>();
             try
             {
-                DalERP.daSuppliers oDal = new DalERP.daSuppliers();
+                DalERP.daCustomers oDal = new DalERP.daCustomers();
                 DataTable dt = oDal.GetTaxes(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -484,7 +484,7 @@ namespace BrlERP
                         EdlERP.enTaxes oEntity = new EdlERP.enTaxes();
                         oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
                         oEntity.Name = dr["TaxName"].ToString().Trim();
-                        oEntity.ShortName = dr["ShortName"].ToString().Trim();
+                        oEntity.ShortName = dr["ShortName"].ToString().Trim().ToUpper();
                         oEntity.TaxTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TaxTypeID"]);
                         oEntities.Add(oEntity);
                     }
