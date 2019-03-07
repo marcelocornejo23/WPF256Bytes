@@ -6,6 +6,7 @@ GO
 CREATE TABLE [fin].[Cash](
 	[CashID] [fin].[CashID] IDENTITY(1,1) NOT NULL,
 	[Name] [char](30) NOT NULL,
+	[ShortName] [varchar](20) NOT NULL DEFAULT(''),
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
 	[CurrencyID] [fin].[CurrencyID] NOT NULL,

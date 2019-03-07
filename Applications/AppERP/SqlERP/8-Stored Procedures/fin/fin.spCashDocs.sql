@@ -19,6 +19,7 @@ Begin
 	Begin Try
 		Select a.CashID,b.AccountID,c.Currency,
 			CashName=isnull(b.Name,''),
+			ShortName=isnull(b.ShortName,''),
 			CurrencyName=isnull(c.Name,''),
 			AccountName=isnull(d.Name,'')
 			From [fin].[CashDocs] a

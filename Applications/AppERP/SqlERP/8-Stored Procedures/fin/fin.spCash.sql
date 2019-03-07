@@ -27,7 +27,7 @@ GO
 Create Procedure [fin].[uspGetCashList]
 As
 Begin
-	Select CashID,Name,CurrencyName,Active
+	Select CashID,Name,ShortName,CurrencyName,Active
 		From [fin].[vCash]
 		Where Enabled=1
 End	
@@ -77,10 +77,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [fin].[Cash]
-				(Name,Active,CurrencyID,AccountID,CreUser)
-				Select Name,Active,CurrencyID,AccountID,@UserLog
+				(Name,ShortName,Active,CurrencyID,AccountID,CreUser)
+				Select Name,ShortName,Active,CurrencyID,AccountID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),Active bit,CurrencyID tinyint,AccountID char(7))
+					With (Name char(30),ShortName varchar(20),
+						Active bit,CurrencyID tinyint,AccountID char(7))
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec [fin].[uspUpdCrudCashDocs] @XmlPathCashDocs,@XmlEntity,@UserLog
 			Exec sp_xml_removedocument @iDoc
@@ -117,13 +118,13 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [fin].[Cash]
-				Set Name=x.Name,Active=x.Active,
+				Set Name=x.Name,ShortName=x.ShortName,Active=x.Active,
 					CurrencyID=x.CurrencyID,AccountID=x.AccountID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [fin].[Cash] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (CashID int,Name char(30),Active bit,
-					CurrencyID tinyint,AccountID char(7)) x
+					With (CashID int,Name char(30),ShortName varchar(20),
+						Active bit,CurrencyID tinyint,AccountID char(7)) x
 				Where a.CashID=x.CashID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -265,7 +266,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[vCash]'
-		Set @Columns='CashID,name,active,enabled,
+		Set @Columns='CashID,name,shortname,active,enabled,
 			currencyid,currencyname,accountid,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition

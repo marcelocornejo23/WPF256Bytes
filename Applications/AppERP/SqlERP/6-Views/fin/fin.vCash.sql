@@ -4,7 +4,7 @@ GO
 
 Create View [fin].[vCash]
 As
-	Select a.CashID,a.Name,a.Active,a.Enabled,a.accountid,
+	Select a.CashID,a.Name,a.ShortName,a.Active,a.Enabled,a.accountid,
 		a.currencyid,currencyname=isnull(b.name,''),
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [fin].[Cash] a
