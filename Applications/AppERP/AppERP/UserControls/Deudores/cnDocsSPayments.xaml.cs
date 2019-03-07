@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -76,7 +77,7 @@ namespace AppERP
             {
                 EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
                 BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
-                oBrl.GetDocsCash(obj.CashsBook, obj.DocTyp, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsCash(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
             }
             catch (Exception ex)
             {
@@ -108,6 +109,8 @@ namespace AppERP
                     obj.PostalCode = oCustomer.PostalCode;
                     obj.ProvinceName = oCustomer.ProvinceName;
                     obj.IvaName = oCustomer.IvaName;
+                    BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
+                    oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
                 }
             }
             InvTypeID.UpdList(obj.CustomerID, false);
@@ -120,7 +123,8 @@ namespace AppERP
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             if (obj.DocID != 0)
             {
-
+                BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
+                oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
             }
         }
         #endregion
@@ -183,6 +187,55 @@ namespace AppERP
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region dtgInvoices_MouseClick
+        private void dtgInvoices_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            dtgInvoices_MouseClick(e, false);
+        }
+
+        private void dtgInvoices_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            dtgInvoices_MouseClick(e, true);
+        }
+
+        private void dtgInvoices_MouseClick(MouseButtonEventArgs e, bool Enabled)
+        {
+            EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                int IndexCol = columnHeader.DisplayIndex;
+                if (IndexCol == 6)
+                {
+                    if (Enabled)
+                        obj.Invoices.Update(x => x.AmountPag = x.AmountSal);
+                    else
+                        obj.Invoices.Update(x => x.AmountPag = 0);
+                }
+            }
+            else
+            {
+                if (dep is DataGridCell)
+                {
+                    DataGridCell cell = dep as DataGridCell;
+                    int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
+                    int DocID = obj.Invoices[IndexRow].DocID;
+                    if (Enabled)
+                        obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountSal);
+                    else
+                        obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = 0);
+                }
             }
         }
         #endregion

@@ -460,6 +460,7 @@ namespace BrlERP
         }
         #endregion
     }
+
     public class brTaxesSupp
     {
         #region GetList

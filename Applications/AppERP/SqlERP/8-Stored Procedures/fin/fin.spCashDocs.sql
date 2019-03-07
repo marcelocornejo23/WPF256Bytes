@@ -10,7 +10,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 Create Procedure [fin].[uspGetCashDocs] 
 	(
-		@DocTyp char(2),@UserLog varchar(20)
+		@DocTyp char(2),@DocID int,@UserLog varchar(20)
 	)
 As
 Begin
@@ -19,14 +19,29 @@ Begin
 	Begin Try
 		Select a.CashID,b.AccountID,c.Currency,
 			CashName=isnull(b.Name,''),
-			ShortName=isnull(b.ShortName,''),
+			ShortName=case when b.ShortName='' then b. Name else b.ShortName end,
 			CurrencyName=isnull(c.Name,''),
-			AccountName=isnull(d.Name,'')
+			AccountName=isnull(d.Name,''),
+			Amount=isnull(e.Amount,0)
 			From [fin].[CashDocs] a
 			Left Outer Join [fin].[Cash] b On a.CashID=b.CashID
 			Left Outer Join [fin].[Currencies] c On b.CurrencyID=c.CurrencyID
 			Left Outer Join [acc].[Accounts] d On b.AccountID=d.AccountID
+			Left Outer Join [fin].[CashBook] e On e.DocID=@DocID and a.CashID=e.CashID 
 			Where a.DocTyp=@DocTyp
+		Union
+		Select a.CashID,b.AccountID,c.Currency,
+			CashName=isnull(b.Name,''),
+			ShortName=case when b.ShortName='' then b. Name else b.ShortName end,
+			CurrencyName=isnull(c.Name,''),
+			AccountName=isnull(d.Name,''),
+			a.Amount
+			From [fin].[CashBook] a
+			Left Outer Join [fin].[Cash] b On a.CashID=b.CashID
+			Left Outer Join [fin].[Currencies] c On b.CurrencyID=c.CurrencyID
+			Left Outer Join [acc].[Accounts] d On b.AccountID=d.AccountID
+			Where a.DocID=@DocID and a.CashID Not In 
+				(Select CashID From [fin].[CashDocs] Where DocTyp=@DocTyp)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

@@ -20,7 +20,7 @@
             CanUserAddRows="False" CanUserDeleteRows="False"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding TaxName}" 
+                <DataGridTextColumn Binding="{Binding ShortName}" 
                     Header="DESCRIPCION" Width="89" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="IMPORTE" Width="100">

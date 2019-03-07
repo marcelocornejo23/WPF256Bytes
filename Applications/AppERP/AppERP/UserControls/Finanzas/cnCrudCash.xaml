@@ -40,7 +40,7 @@
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="ShortName" 
             Key="Abreviacion:" cntTabOrder="4"
-            cntIsRequired="true" cntMargin="0,0,0,0"    
+            cntIsRequired="true" 
             valWidth="150" lblWidth="85"    
             valBinding="True" txtMaxLength="40"     
             Style="{DynamicResource LbvTextBoxStyle}"/>        

@@ -12,22 +12,25 @@ namespace BrlERP.Finanzas
     public class brDocFincBase : Brl256.brDocs
     {
         #region GetDocsCash
-        public void GetDocsCash(Edl256.FullObservableCollection<EdlERP.Finanzas.dgCashsBook> oCollection, string DocTyp, string UserLog)
+        public void GetDocsCash(Edl256.FullObservableCollection<EdlERP.Finanzas.dgCashsBook> oCollection, 
+            string DocTyp, int DocID, string UserLog)
         {
             DalERP.Finanzas.daDocFincBase oDal = new DalERP.Finanzas.daDocFincBase();
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgCashsBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgCashsBook>();
-                DataTable dt = oDal.GetDocsCash(DocTyp, UserLog);
+                DataTable dt = oDal.GetDocsCash(DocTyp, DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Finanzas.dgCashsBook oEntity = new EdlERP.Finanzas.dgCashsBook();
                     oEntity.CashID = Bdl256.fnHelper.ConvertToInt32(dr["CashID"]);
                     oEntity.CashName = dr["CashName"].ToString().Trim();
+                    oEntity.ShortName = dr["ShortName"].ToString().Trim();
                     oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.CashID));

@@ -4,6 +4,49 @@
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[acc].[uspGetCrudTaxesCust]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [acc].[uspGetCrudTaxesCust]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspGetDocsTaxesCust]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspGetDocsTaxesCust]
+GO
+
+Create Procedure [acc].[uspGetDocsTaxesCust] 
+	(
+		@EntityID int,@DocID int, @UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.TaxID,TaxName=b.Name,a.Active,b.ShortName,
+			b.AccountID,AccountName=isnull(c.Name,''),
+			Coeficiente=isnull(d.Coeficiente,0),Tasa=isnull(d.Tasa,0),
+			AmountGrav=isnull(d.AmountGrav,0),Amount=isnull(d.AmountTax,0)
+			From [acc].[TaxesCust] a
+			Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
+			Left Outer Join [acc].[Accounts] c On b.AccountID=c.AccountID
+			Left Outer Join [acc].[TaxBook] d On d.DocID=@DocID and a.TaxID=d.TaxID
+			Where a.CustomerID=@EntityID
+		Union
+		Select a.TaxID,TaxName=b.Name,Active=1,b.ShortName,
+			b.AccountID,AccountName=isnull(c.Name,''),
+			Coeficiente=a.Coeficiente,Tasa=a.Tasa,
+			AmountGrav=a.AmountGrav,Amount=a.AmountTax
+			From [acc].[TaxBook] a
+			Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
+			Left Outer Join [acc].[Accounts] c On b.AccountID=c.AccountID
+			Where a.DocID=@DocID and a.TaxID Not In
+				(Select TaxID From [acc].[TaxesCust] Where CustomerID=@EntityID)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
 GO
 
 Create Procedure [acc].[uspGetCrudTaxesCust] 

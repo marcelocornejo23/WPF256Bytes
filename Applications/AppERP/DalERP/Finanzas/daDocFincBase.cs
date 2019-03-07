@@ -10,7 +10,7 @@ namespace DalERP.Finanzas
     public class daDocFincBase
     {
         #region GetDocsCash
-        public DataTable GetDocsCash(string DocTyp, string UserLog)
+        public DataTable GetDocsCash(string DocTyp, int DocID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -20,6 +20,7 @@ namespace DalERP.Finanzas
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
+                oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

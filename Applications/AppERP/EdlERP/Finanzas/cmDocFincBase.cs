@@ -549,7 +549,6 @@ namespace EdlERP.Finanzas
         private decimal _amount;
         private string _cashname;
         private string _shortname;
-
         private string _currency;
         private string _currencyname;
         private string _accountid;
@@ -644,9 +643,14 @@ namespace EdlERP.Finanzas
     {
         private int _tbankid;
         private int _taxid;
+        private decimal _coeficiente;
+        private decimal _tasa;
+        private decimal _amountgrav;
         private decimal _amount;
         private string _taxname;
         private string _shortname;
+        private string _accountid;
+        private string _accountname;
 
         #region Properties
         public int TBankID
@@ -664,10 +668,35 @@ namespace EdlERP.Finanzas
             get { return _shortname; }
             set { _shortname = value; RaisePropertyChanged("ShortName"); }
         }
+        public decimal Coeficiente
+        {
+            get { return _coeficiente; }
+            set { _coeficiente = value; RaisePropertyChanged("Coeficiente"); }
+        }
+        public decimal Tasa
+        {
+            get { return _tasa; }
+            set { _tasa = value; RaisePropertyChanged("Tasa"); }
+        }
+        public decimal AmountGrav
+        {
+            get { return _amountgrav; }
+            set { _amountgrav = value; RaisePropertyChanged("AmountGrav"); }
+        }
         public decimal Amount
         {
             get { return _amount; }
             set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
         }
         #endregion
 
@@ -701,7 +730,7 @@ namespace EdlERP.Finanzas
                     if (TaxID == 0)
                         ErrorMsg = "DEBE INGRESARSE EL TIPO DE IMPUESTO";
                     break;
-                case "Amount":
+                case "AmountTax":
                     if (Amount < 0)
                         ErrorMsg = "EL IMPORTE DEBE TENER UN VALOR POSITIVO";
                     break;

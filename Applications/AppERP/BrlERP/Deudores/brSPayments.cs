@@ -15,6 +15,41 @@ namespace BrlERP.Deudores
             _oDal = new DalERP.Deudores.daPayments();
         }
 
+        #region GetTaxes
+        public void GetTaxes(Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook> oCollection, 
+            int EntityID, int DocID, string UserLog)
+        {
+            Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook>();
+            try
+            {
+                DalERP.Deudores.daPayments oDal = new DalERP.Deudores.daPayments();
+                DataTable dt = oDal.GetTaxes(EntityID, DocID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    if (Bdl256.fnHelper.ConvertToBool(dr["Active"]))
+                    {
+                        EdlERP.Finanzas.dgTaxesBook oEntity = new EdlERP.Finanzas.dgTaxesBook();
+                        oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
+                        oEntity.TaxName = dr["TaxName"].ToString().Trim();
+                        oEntity.ShortName = dr["ShortName"].ToString().Trim().ToUpper();
+                        oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                        oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                        oEntity.Coeficiente = Bdl256.fnHelper.ConvertToDecimal(dr["Coeficiente"]);
+                        oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
+                        oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
+                        oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                        oEntities.Add(oEntity);
+                    }
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.ShortName));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
         #region GetAccountsPen
         public void GetAccountsPen(Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices> oCollection, 
             int CustomerID, int InvTypeID , DateTime DateIni, DateTime DateEnd, string UserLog)
