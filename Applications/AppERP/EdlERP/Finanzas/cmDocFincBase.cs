@@ -835,37 +835,42 @@ namespace EdlERP.Finanzas
         private void ChecTBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumChecTTot");
+            SetTotal();
         }
         private void ChecPBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumChecPTot");
+            SetTotal();
         }
         private void TranTBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumTranTTot");
+            SetTotal();
         }
         private void TranPBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumTranPTot");
+            SetTotal();
         }
         private void CashsBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            CashsBookRaise();
+        }
+        public void CashsBookRaise()
+        {
             RaisePropertyChanged("SumCashsTot");
-            //RaisePropertyChanged("SumTotal");
+            SetTotal();
         }
         private void TaxesBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumTaxesTot");
+            TaxesBookRaise();
         }
-
-        //private decimal SumTotal
-        //{
-        //    get
-        //    {
-        //        return SetTotal();
-        //    }
-        //}
-        //public virtual decimal SetTotal() { return 0; }
+        public void TaxesBookRaise()
+        {
+            RaisePropertyChanged("SumTaxesTot");
+            SetTotal();
+        }
+        public virtual void SetTotal() { }
         #endregion
 
         #region SubTotales

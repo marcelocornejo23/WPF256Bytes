@@ -189,7 +189,7 @@
                 <cc:ceDataGrid Grid.Row="1" x:Name="dtgInvoices" 
                     Width="650" Height="360" 
                     CanUserAddRows="False" CanUserDeleteRows="False"
-                     DataGridCellValue="dtgInvoices_DataGridCellValue"
+                    DataGridCellValue="dtgInvoices_DataGridCellValue"
                     MouseDoubleClick="dtgInvoices_MouseDoubleClick"
                     MouseRightButtonUp="dtgInvoices_MouseRightButtonUp"                              
                     Style="{DynamicResource DataGridEditBaseStyle}">

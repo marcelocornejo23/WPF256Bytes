@@ -32,11 +32,10 @@ namespace EdlERP.Deudores
         }
 
         #region SetTotal
-        //public override decimal SetTotal()
-        //{
-        //    Amount = SumChecTTot + SumTranTTot + SumCashsTot;
-        //    return Amount;
-        //}
+        public override void SetTotal()
+        {
+            Amount = SumChecTTot + SumTranTTot + SumTaxesTot + SumCashsTot;
+        }
         #endregion
     }
 }

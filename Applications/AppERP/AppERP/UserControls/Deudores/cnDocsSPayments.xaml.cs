@@ -205,6 +205,7 @@ namespace AppERP
         private void dtgInvoices_MouseClick(MouseButtonEventArgs e, bool Enabled)
         {
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            obj.SetTotal();
             DependencyObject dep = (DependencyObject)e.OriginalSource;
             while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
             {
@@ -219,7 +220,9 @@ namespace AppERP
                 if (IndexCol == 6)
                 {
                     if (Enabled)
-                        obj.Invoices.Update(x => x.AmountPag = x.AmountSal);
+                    {
+                        //obj.Invoices.Update(x => x.AmountPag = x.AmountSal);
+                    }
                     else
                         obj.Invoices.Update(x => x.AmountPag = 0);
                 }
