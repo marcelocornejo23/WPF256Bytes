@@ -221,7 +221,39 @@ namespace AppERP
                 {
                     if (Enabled)
                     {
-                        //obj.Invoices.Update(x => x.AmountPag = x.AmountSal);
+                        if (obj.Amount >= obj.SumAmountSal)
+                        {
+                            obj.Invoices.Update(x => x.AmountPag = x.AmountSal);
+                        }
+                        else
+                        {
+                            decimal amountpag = obj.Amount + obj.Invoices.Where(x => x.AmountSal < 0).Sum(x => x.AmountSal * -1);
+                            int index = 0;
+                            foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
+                            {
+                                decimal amountitem = 0;
+                                if (item.AmountSal > 0)
+                                {
+                                    if (amountpag >= item.AmountSal)
+                                        amountitem = item.AmountSal;
+                                    else
+                                        amountitem = amountpag;
+                                    amountpag = amountpag - amountitem;
+                                }
+                                else
+                                {
+                                    if (amountpag >= item.AmountSal * -1)
+                                        amountitem = item.AmountSal;
+                                    else
+                                        amountitem = amountpag * -1;
+                                    amountpag = amountpag + amountitem;
+                                }
+                                obj.Invoices[index].AmountPag = amountitem;
+                                if (amountpag == 0)
+                                    break;
+                                index++;
+                            }
+                        }
                     }
                     else
                         obj.Invoices.Update(x => x.AmountPag = 0);
