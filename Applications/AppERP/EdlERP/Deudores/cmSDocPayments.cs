@@ -25,10 +25,19 @@ namespace EdlERP.Deudores
             set { _customername = value; RaisePropertyChanged("CustomerName"); }
         }
         #endregion
+
         public cmDocPayments()
         {
             Entity = new EdlERP.cmCustomer();
         }
+
+        #region SetTotal
+        //public override decimal SetTotal()
+        //{
+        //    Amount = SumChecTTot + SumTranTTot + SumCashsTot;
+        //    return Amount;
+        //}
+        #endregion
     }
 }
 

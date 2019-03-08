@@ -851,11 +851,21 @@ namespace EdlERP.Finanzas
         private void CashsBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumCashsTot");
+            //RaisePropertyChanged("SumTotal");
         }
         private void TaxesBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumTaxesTot");
         }
+
+        //private decimal SumTotal
+        //{
+        //    get
+        //    {
+        //        return SetTotal();
+        //    }
+        //}
+        //public virtual decimal SetTotal() { return 0; }
         #endregion
 
         #region SubTotales
@@ -1116,6 +1126,7 @@ namespace EdlERP.Finanzas
         {
             Invoices.CollectionChanged += Invoices_CollectionChanged;
         }
+
         private void Invoices_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumAmountDoc");
