@@ -237,6 +237,15 @@ namespace AppERP
                         obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = 0);
                 }
             }
+            obj.InvoicesRaise();
+        }
+        #endregion
+
+        #region dtgInvoices_DataGridCellValue
+        private void dtgInvoices_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            obj.InvoicesRaise();
         }
         #endregion
 

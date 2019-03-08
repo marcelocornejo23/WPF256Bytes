@@ -126,6 +126,7 @@
                     VerticalAlignment="Top"/>
             </Grid>
         </Grid>
+
         <Grid Grid.Row="1" Margin="10,0,10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -188,8 +189,9 @@
                 <cc:ceDataGrid Grid.Row="1" x:Name="dtgInvoices" 
                     Width="650" Height="360" 
                     CanUserAddRows="False" CanUserDeleteRows="False"
+                     DataGridCellValue="dtgInvoices_DataGridCellValue"
                     MouseDoubleClick="dtgInvoices_MouseDoubleClick"
-                    MouseRightButtonUp="dtgInvoices_MouseRightButtonUp"                                
+                    MouseRightButtonUp="dtgInvoices_MouseRightButtonUp"                              
                     Style="{DynamicResource DataGridEditBaseStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 

@@ -1132,6 +1132,11 @@ namespace EdlERP.Finanzas
             RaisePropertyChanged("SumAmountDoc");
             RaisePropertyChanged("SumAmountPar");
             RaisePropertyChanged("SumAmountSal");
+            InvoicesRaise();
+        }
+
+        public void InvoicesRaise()
+        {
             RaisePropertyChanged("SumAmountPag");
         }
         #endregion
