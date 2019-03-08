@@ -994,6 +994,16 @@ namespace EdlERP.Finanzas
             get { return _amountpag; }
             set
             {
+                if (AmountSal < 0)
+                {
+                    if (value > 0)
+                        value = value * -1;
+                }
+                else
+                {
+                    if (value < 0)
+                        value = value * -1;
+                }
                 _amountpag = value;
                 RaisePropertyChanged("AmountPag");
                 RaisePropertyChanged("Flag");
@@ -1012,7 +1022,7 @@ namespace EdlERP.Finanzas
             get
             {
                 string RetVal = "";
-                if (AmountPag > 0)
+                if (AmountPag!=0)
                 {
                     RetVal = AmountPag == AmountSal ? "green" : "yellow";
                 }
