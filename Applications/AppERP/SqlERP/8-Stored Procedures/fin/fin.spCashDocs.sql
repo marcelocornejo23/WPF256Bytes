@@ -42,6 +42,19 @@ Begin
 			Left Outer Join [acc].[Accounts] d On b.AccountID=d.AccountID
 			Where a.DocID=@DocID and a.CashID Not In 
 				(Select CashID From [fin].[CashDocs] Where DocTyp=@DocTyp)
+		Union
+		Select CashID=0,d.AccountID,c.Currency,
+			CashName='AJUSTES',ShortName='AJUSTES',
+			CurrencyName=isnull(c.Name,''),
+			AccountName=isnull(d.Name,''),
+			Amount=case when @DocTyp='RE' then isnull(e.AmountVar,0)
+				else isnull(f.AmountVar,0) end
+			From [dbo].[Parameters] a
+			Left Outer Join [fin].[Currencies] c On c.CurrencyID=1
+			Left Outer Join [acc].[Accounts] d On d.AccountID=a.AccVarID
+			Left Outer Join [sal].[Payments] e On @DocTyp='RE' and e.DocID=@DocID
+			Left Outer Join [pur].[Payments] f On @DocTyp='OP' and f.DocID=@DocID
+			Where @DocTyp In ('RE','OP')
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

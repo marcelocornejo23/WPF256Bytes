@@ -31,9 +31,10 @@ namespace BrlERP.Finanzas
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.OrdNum = oEntity.CashID == 0 ? 1 : 0;
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.CashID));
+                oCollection.AddRange(oEntities.OrderBy(x => x.OrdNum).ThenBy(x=>x.CashID));
             }
             catch (Exception ex)
             {

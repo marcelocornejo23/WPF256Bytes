@@ -544,6 +544,8 @@ namespace EdlERP.Finanzas
     #region dgCashsBook
     public class dgCashsBook : Edl256.dgDocDetail
     {
+        public int OrdNum;
+
         private int _tbankid;
         private int _cashid;
         private decimal _amount;
@@ -623,12 +625,8 @@ namespace EdlERP.Finanzas
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "CashID":
-                    if (CashID == 0)
-                        ErrorMsg = "DEBE INGRESARSE EL TIPO DE CAJA";
-                    break;
                 case "Amount":
-                    if (Amount < 0)
+                    if (Amount < 0 & CashID!=0)
                         ErrorMsg = "EL IMPORTE DEBE TENER UN VALOR POSITIVO";
                     break;
             }
@@ -1063,6 +1061,7 @@ namespace EdlERP.Finanzas
     public class cmDocFincBInv : cmDocFincBase
     {
         #region Fields
+        private decimal _amountvar;
         private int _invtypeid;
         private DateTime _dateini;
         private DateTime _dateend;
@@ -1077,6 +1076,11 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region Properties
+        public decimal AmountVar
+        {
+            get { return _amountvar; }
+            set { _amountvar = value; RaisePropertyChanged("AmountVar"); }
+        }
         public int InvTypeID
         {
             get { return _invtypeid; }

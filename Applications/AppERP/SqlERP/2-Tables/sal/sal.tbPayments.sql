@@ -28,6 +28,7 @@ CREATE TABLE [sal].[Payments](
 	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[CustomerID] [sal].[CustomerID] NOT NULL,
 	[Amount] [gen].[Amount] NOT NULL,
+	[AmountVar] [gen].[Amount] NOT NULL,
 	[Cai] [acc].[Cai] NOT NULL,
 	[CaiExp] [acc].[CaiExp] NULL,
 	[StdID] [gen].[StdID],

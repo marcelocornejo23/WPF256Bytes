@@ -9,6 +9,8 @@ Alter Table dbo.Parameters
 Alter Table dbo.Parameters
 	Add AccCheID char(7) default('')
 Alter Table dbo.Parameters
+	Add AccVarID char(7) default('')
+Alter Table dbo.Parameters
 	Add ObsAdicionales1 varchar(500) not null default('')
 Alter Table dbo.Parameters
 	Add ObsAdicionales2 varchar(500) not null default('')
@@ -23,6 +25,6 @@ Alter Table dbo.Parameters
 GO
 
 Update dbo.Parameters 
-	Set AccCheID='1325000'
+	Set AccCheID='1325000',AccVarID='5490000'
 	From dbo.Parameters
 GO
