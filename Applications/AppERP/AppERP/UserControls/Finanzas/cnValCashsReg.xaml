@@ -32,11 +32,11 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <cc:dgTextBoxDecimal Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgAmount">
+                            <cc:dgTextBoxNegative Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgAmount">
                                 <TextBox.Text>
                                     <Binding Path="Amount" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}"/>
                                 </TextBox.Text>
-                            </cc:dgTextBoxDecimal>
+                            </cc:dgTextBoxNegative>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>

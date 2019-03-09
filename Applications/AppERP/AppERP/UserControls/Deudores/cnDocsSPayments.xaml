@@ -269,6 +269,12 @@
                 ChildTop="True" Width="465" PopType="2"           
                 Height="20" PopPlacementMode="Top"                                    
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <cc:ccLblTextBlock x:Name="AmountDif" 
+                valBinding="True" valWidth="100" 
+                Key="" cntMargin="480,0,0,0"
+                lblWidth="0" lblBackground="White" 
+                txtStringFormatDisabled="0.00;;#" valFontSize="12"
+                Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
             <cc:ccPopupExpander
                 CntMain="AppERP.cnTotFAmountDoc,AppERP"     
                 CntChild="AppERP.cnTotFAmountDet,AppERP"         

@@ -914,6 +914,89 @@ namespace EdlERP.Finanzas
             if (TaxesBook != null) TaxesBook.Clear();
         }
         #endregion
+
+        #region Importes
+        public List<EdlERP.enInvAmount> InvAmount
+        {
+            get
+            {
+                List<EdlERP.enInvAmount> Col = new List<enInvAmount>();
+                if (ChecTBook.Count > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Cheques Terceros",
+                        Amount = ChecTBook.Sum(x=>x.Amount),
+                    });
+                }
+                if (ChecPBook.Count > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Cheques Propios",
+                        Amount = ChecPBook.Sum(x => x.Amount),
+                    });
+                }
+                if (TranTBook.Count > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Transf. Recibidas",
+                        Amount = TranTBook.Sum(x => x.Amount),
+                    });
+                }
+                if (TranPBook.Count > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Transf. Emitidas",
+                        Amount = TranPBook.Sum(x => x.Amount),
+                    });
+                }
+                if (TaxesBook.Count > 0)
+                {
+                    List<EdlERP.enInvAmount> oTaxes = TaxesBook.
+                    Select(z => new EdlERP.enInvAmount
+                    {
+                        Description = z.ShortName,
+                        Amount = z.Amount,
+                        AlternationIndex = 1
+                    }).ToList();
+                    Col.AddRange(oTaxes);
+                }
+                if (CashsBook.Where(x=>x.CashID != 0).ToList().Count > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Efectivo",
+                        Amount = CashsBook.Where(x=>x.CashID!=0).Sum(x => x.Amount),
+                    });
+                }
+                if (CashsBook.Where(x => x.CashID == 0).ToList().Count > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Ajuste",
+                        Amount = CashsBook.Where(x => x.CashID == 0).Sum(x => x.Amount),
+                    });
+                }
+                Col.Add(new EdlERP.enInvAmount()
+                {
+                    AlternationIndex = 4,
+                    Description = "T O T A L",
+                    IsEnabled = true,
+                    Amount = Amount,
+                });
+                return Col;
+            }
+        }
+        #endregion
     }
     #endregion
 
@@ -1062,6 +1145,7 @@ namespace EdlERP.Finanzas
     {
         #region Fields
         private decimal _amountvar;
+        private decimal _amountdif;
         private int _invtypeid;
         private DateTime _dateini;
         private DateTime _dateend;
@@ -1080,6 +1164,11 @@ namespace EdlERP.Finanzas
         {
             get { return _amountvar; }
             set { _amountvar = value; RaisePropertyChanged("AmountVar"); }
+        }
+        public decimal AmountDif
+        {
+            get { return _amountdif; }
+            set { _amountdif = value; RaisePropertyChanged("AmountDif"); }
         }
         public int InvTypeID
         {

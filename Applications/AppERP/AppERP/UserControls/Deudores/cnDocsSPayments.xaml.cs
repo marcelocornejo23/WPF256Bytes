@@ -273,6 +273,7 @@ namespace AppERP
                 }
             }
             obj.InvoicesRaise();
+            obj.SetTotal();
         }
         #endregion
 

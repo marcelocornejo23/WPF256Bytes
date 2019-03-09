@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgInvAmount" Grid.Row="2" Margin="15,0,15,10" cntIsRequired="False"
-                Width="205" Height="220" DataGridCellValue="dtgInvAmount_DataGridCellValue"
+                Width="205" Height="220" 
                 Style="{DynamicResource DataGridAlternatingTotalStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding Description}" 
@@ -29,13 +29,6 @@
                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <cc:dgTextBoxDecimal Text="{Binding Path=Amount, Mode=TwoWay, 
-                                UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                Style="{DynamicResource dgTemplateTextBoxNumericBindingEnabledStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
             </DataGrid.Columns>
         </cc:ceDataGrid>

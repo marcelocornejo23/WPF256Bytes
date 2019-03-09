@@ -241,4 +241,58 @@ namespace Wpf256.CustomControls
         #endregion
     }
     #endregion
+
+    #region dgTextBoxNegative
+    public class dgTextBoxNegative : dgTextBox
+    {
+        public dgTextBoxNegative()
+        {
+            PreviewTextInput += OnPreviewTextInput;
+            KeyUp += OnKeyUp;
+        }
+
+        #region PreviewTextInput
+        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            bool approvedDecimalPoint = false;
+            if (e.Text == ".")
+            {
+                if (!((TextBox)sender).Text.Contains("."))
+                    approvedDecimalPoint = true;
+                ControlsHelper.SendKey(Key.Right);
+            }
+            if ((e.Text != "-" && !char.IsDigit(e.Text[0])) || approvedDecimalPoint)
+            {
+                e.Handled = true;
+            }
+        }
+        #endregion
+
+        #region OnKeyUp
+        private void OnKeyUp(object sender, KeyEventArgs e)
+        {
+            var uiElement = e.OriginalSource as UIElement;
+            switch (e.Key)
+            {
+                case Key.Left:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Previous));
+                    break;
+                case Key.Right:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+                    break;
+                case Key.Up:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Up));
+                    break;
+                case Key.Down:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Down));
+                    break;
+            }
+        }
+        #endregion
+    }
+    #endregion
 }
