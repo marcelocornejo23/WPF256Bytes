@@ -27,6 +27,6 @@ Insert Into dbo.Menu
 	Values (3,8,'Feriados','AppERP','ucCrud','cnCrudHolidays','Calendar1')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
-	Values (3,9,'Parametros Generales','AppERP','ucProc','cnProcParGeneral','FileSetting1')
+	Values (3,9,'Parametros Generales','AppERP','ucRegs','cnRegsParGeneral','FileSetting1')
 GO
 
