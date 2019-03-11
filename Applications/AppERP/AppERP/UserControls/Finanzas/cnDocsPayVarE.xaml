@@ -119,8 +119,9 @@
                     TextAlignment="Center" Height="15" 
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
-                <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="1"
+                <cc:ceDataGrid x:Name="dtgExpenses" Grid.Row="1"
                     Width="420" Height="360"  
+                    DataGridCellValue="dtgExpenses_DataGridCellValue"
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding AccountID}" 

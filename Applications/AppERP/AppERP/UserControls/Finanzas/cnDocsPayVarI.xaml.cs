@@ -22,10 +22,6 @@ namespace AppERP
 {
     public partial class cnDocsPayVarI : Wpf256.cnDocs
     {
-        private bool _wsAfipFElect = false;
-        private int SubDiaID = 2;
-        private int _IvaTasaID = 0;
-        private int _CustIvaID = 0;
         private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
         public cnDocsPayVarI()
         {
@@ -36,13 +32,14 @@ namespace AppERP
             EdlERP.Finanzas.cmDocPayVar def = new EdlERP.Finanzas.cmDocPayVar();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            //def.DocLet = "X";
-            //def.DocDate = DateTime.Now;
+            def.DocTyp = "IV";
+            def.DocLet = "X";
             _oNewContext = def;
             _oEntContext = new EdlERP.Finanzas.cmDocPayVar();
-            _oBrl = new BrlERP.Acreedores.brDocsInvDes();
+            _oBrl = new BrlERP.Finanzas.brDocFincBase();
             InitializeComponent();
             EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
+            dtgExpenses.ItemsSource = obj.Expenses;
         }
 
         #region GetParameters
@@ -50,10 +47,6 @@ namespace AppERP
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
             _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1IVIV");
-            //_wsAfipFElect = _Parameters.wsAfipFElect;
-            _IvaTasaID = bcApplication.IvaID == 1 ? _Parameters.IvaTasaID : 0;
-            //_IvaTasas = _Parameters.IvaTasas;
-            //_Taxes = _Parameters.Taxes;
             EdlERP.Finanzas.cmDocPayVar def = new EdlERP.Finanzas.cmDocPayVar();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
@@ -61,11 +54,25 @@ namespace AppERP
                 def.DocLet = _Parameters.DocNums[0].DocLet;
                 def.DocPto = _Parameters.DocNums[0].DocPto;
                 def.DocNum = _Parameters.DocNums[0].DocNum;
-                def.Doc = "RE";
+                def.Doc = "IV";
+                def.DocTyp = "IV";
                 def.DocDate = DateTime.Now;
             }
             _oDefContext = def;
             _oNewContext = def;
+        }
+        public override void SetParameters()
+        {
+            try
+            {
+                EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
+                BrlERP.Finanzas.brDocFincBase oBrl = new BrlERP.Finanzas.brDocFincBase();
+                oBrl.GetDocsCash(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
         #endregion
 
@@ -98,25 +105,26 @@ namespace AppERP
         public override string ValidFormSave()
         {
             string RetVal = "";
-            if (_wsAfipFElect)
+            try
             {
-                try
-                {
-                    EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
-                }
-                catch (Exception ex)
-                {
-                    RetVal = ex.Message;
-                }
+                EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
+                obj.ExpensesRaise();
+                if (obj.Amount != obj.SumAmountExp)
+                    RetVal = "LA SUMA DE LOS VALORES INGRESADOS DEBE SER IGUAL A LA SUMA DE LOS CONCEPTOS IMPUTADOS";
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
             }
             return RetVal;
         }
         #endregion
 
-        #region btnSearch
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        #region dtgExpenses_DataGridCellValue
+        private void dtgExpenses_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-
+            EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
+            obj.ExpensesRaise();
         }
         #endregion
 

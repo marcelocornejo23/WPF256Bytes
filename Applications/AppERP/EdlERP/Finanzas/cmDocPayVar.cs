@@ -161,6 +161,10 @@ namespace EdlERP.Finanzas
         {
             RaisePropertyChanged("SumAmountExp");
         }
+        public decimal SumAmountExp
+        {
+            get { return Expenses.Select(x => x.Amount).Sum(); }
+        }
         #endregion
 
         #region SetTotal
@@ -177,13 +181,19 @@ namespace EdlERP.Finanzas
         {
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
-                // Subdiario Financiero
                 SubDiaID = 2;
                 EntDate = DocDate;
                 EntDesc = Doc + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " " + Description;
                 if (Doc != "" & Amount != 0)
                 {
-                    SetEntry(Doc, 0, 0, null, ValEntry());
+                    List<enTaxBook> oTaxBook = Expenses.GroupBy(x => new { x.AccountID, x.AccountName })
+                        .Select(y => new enTaxBook
+                        {
+                            AccountID = y.First().AccountID,
+                            AccountName = y.First().AccountName,
+                            AmountTax = y.Sum(z => z.Amount)
+                        }).ToList();
+                    SetEntry(Doc, 0, 0, oTaxBook, ValEntry());
                 }
             }
         }

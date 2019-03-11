@@ -39,7 +39,7 @@ namespace AppERP
             _oBrl = new BrlERP.Finanzas.brDocFincBase();
             InitializeComponent();
             EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
-            dtgDetail.ItemsSource = obj.Expenses;
+            dtgExpenses.ItemsSource = obj.Expenses;
         }
 
         #region GetParameters
@@ -105,22 +105,26 @@ namespace AppERP
         public override string ValidFormSave()
         {
             string RetVal = "";
-                try
-                {
-                    EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
-                }
-                catch (Exception ex)
-                {
-                    RetVal = ex.Message;
-                }
+            try
+            {
+                EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
+                obj.ExpensesRaise();
+                if (obj.Amount != obj.SumAmountExp)
+                    RetVal = "LA SUMA DE LOS VALORES INGRESADOS DEBE SER IGUAL A LA SUMA DE LOS CONCEPTOS IMPUTADOS";
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
+            }
             return RetVal;
         }
         #endregion
 
-        #region btnSearch
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        #region dtgExpenses_DataGridCellValue
+        private void dtgExpenses_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-
+            EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
+            obj.ExpensesRaise();
         }
         #endregion
 

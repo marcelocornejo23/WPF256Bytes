@@ -45,7 +45,6 @@ namespace EdlERP.Finanzas
         {
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
-                // Subdiario Financiero
                 SubDiaID = 2;
                 EntDate = DocDate;
                 EntDesc = Doc + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
