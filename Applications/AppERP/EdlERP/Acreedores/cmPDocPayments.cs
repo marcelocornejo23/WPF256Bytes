@@ -29,5 +29,33 @@ namespace EdlERP.Acreedores
         {
             Entity = new EdlERP.cmSupplier();
         }
+
+        #region SetTotal
+        public override void SetTotal()
+        {
+            AmountVar = CashsBook.Where(x => x.CashID == 0).Sum(x => x.Amount);
+            Amount = SumChecTTot + SumChecPTot + SumTranPTot + SumTaxesTot + SumCashsTot;
+            AmountDif = Amount - Invoices.Sum(x => x.AmountPag);
+            UpdEntry();
+        }
+        #endregion
+
+        #region UpdEntry
+        public decimal subtotal = 0;
+        public override void UpdEntry()
+        {
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                // Subdiario Financiero
+                SubDiaID = 2;
+                EntDate = DocDate;
+                EntDesc = Doc + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(SupplierID, 5) + ") " + SupplierName;
+                if (Doc != "" & Amount != 0)
+                {
+                    SetEntry(Doc, Amount, 0, null, ValEntry());
+                }
+            }
+        }
+        #endregion
     }
 }
