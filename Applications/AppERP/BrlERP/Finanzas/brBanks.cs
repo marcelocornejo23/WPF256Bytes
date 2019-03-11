@@ -95,4 +95,42 @@ namespace BrlERP
         }
         #endregion
     }
+
+    public class brBankCheckT
+    {
+        #region GetList
+        public List<EdlERP.enBankCheckT> GetList(string SearchText, string UserLog)
+        {
+            List<EdlERP.enBankCheckT> oEntities = new List<EdlERP.enBankCheckT>();
+            try
+            {
+                int BankID = 0;
+                string PostalCode = "xxxx";
+                if(SearchText.Length==7)
+                {
+                    BankID = Convert.ToInt32(SearchText.Substring(0, 3));
+                    PostalCode = SearchText.Substring(3, 4);
+                }
+                DalERP.daBankCheckT oDal = new DalERP.daBankCheckT();
+                DataTable dt = oDal.GetList(BankID, PostalCode, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enBankCheckT oEntity = new EdlERP.enBankCheckT();
+                    oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
 }

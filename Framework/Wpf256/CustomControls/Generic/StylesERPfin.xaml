@@ -102,4 +102,24 @@
         <Setter Property="valWidth" Value="30"/>
     </Style>
 
+    <Style x:Key="findgBankCheckTStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="cboMinLengthToSearch" Value="0"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="False"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=BankID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="cboParentName" Value=""/>
+        <Setter Property="ToolTip" Value="DEBE INGRESAR EL CODIGO DEL BANCO SEGUIDO DEL CODIGO POSTAL DE LA PLAZA"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="banco"/>
+        <Setter Property="col2Header" Value="codpos"/>
+        <Setter Property="col3Header" Value="prv"/>
+        <Setter Property="col4Header" Value="plaza"/>
+        <Setter Property="col0Width" Value="30"/>
+        <Setter Property="col1Width" Value="200"/>
+        <Setter Property="col2Width" Value="40"/>
+        <Setter Property="col3Width" Value="30"/>
+        <Setter Property="col4Width" Value="150"/>        
+    </Style>
+
 </ResourceDictionary>

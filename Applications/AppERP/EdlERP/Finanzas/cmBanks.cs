@@ -41,4 +41,14 @@ namespace EdlERP
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
     }
+
+    public class enBankCheckT
+    {
+        public int BankID { get; set; }
+        public string BankName { get; set; }
+        public int CityID { get; set; }
+        public string CityName { get; set; }
+        public string ProvinceID { get; set; }
+        public string PostalCode { get; set; }
+    }
 }

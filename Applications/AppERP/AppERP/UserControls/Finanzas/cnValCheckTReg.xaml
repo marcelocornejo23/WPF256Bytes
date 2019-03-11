@@ -29,7 +29,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <erp:dgCboBanks x:Name="cbo" Style="{DynamicResource gendgBanksStyle}"/>
+                            <erp:dgCboBankCheckT x:Name="cbo" Style="{DynamicResource findgBankCheckTStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>

@@ -47,25 +47,27 @@ namespace AppERP
         }
         #endregion
     }
-    public class dgCboBanks : Wpf256.CustomControls.dgComboMul
+    public class dgCboBankCheckT : Wpf256.CustomControls.dgComboMul
     {
         #region GetList
         public override void GetList()
         {
-            BrlERP.brBanks oBrl = new BrlERP.brBanks();
+            BrlERP.brBankCheckT oBrl = new BrlERP.brBankCheckT();
             try
             {
-                List<EdlERP.enBank> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
-                foreach (EdlERP.enBank oEntity in SortedList)
+                List<EdlERP.enBankCheckT> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.CityName).ToList();
+                foreach (EdlERP.enBankCheckT oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {
                         IdInt = oEntity.BankID,
-                        Name = oEntity.Name.ToString(),
-                        Active = oEntity.Active,
+                        Name = oEntity.BankName.ToString(),
                         ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.BankID, 3),
-                        ValStr1 = oEntity.Name.ToString(),
+                        ValStr1 = oEntity.BankName.ToString(),
+                        ValStr2 = oEntity.PostalCode.ToString(),
+                        ValStr3 = oEntity.ProvinceID.ToString(),
+                        ValStr4 = oEntity.CityName.ToString(),
                     });
                 }
             }
