@@ -41,7 +41,7 @@ namespace AppERP
             def.DocLet = "X";
             _oNewContext = def;
             _oEntContext = new EdlERP.Deudores.cmDocPayments();
-            _oBrl = new BrlERP.Deudores.brDocsInvDes();
+            _oBrl = new BrlERP.Deudores.brDocsPayments();
             InitializeComponent();
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             dtgInvoices.ItemsSource = obj.Invoices;

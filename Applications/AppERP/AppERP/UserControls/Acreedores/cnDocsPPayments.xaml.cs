@@ -23,10 +23,6 @@ namespace AppERP
 {
     public partial class cnDocsPPayments : Wpf256.cnDocs
     {
-        private bool _wsAfipFElect = false;
-        private int SubDiaID = 2;
-        private int _IvaTasaID = 0;
-        private int _CustIvaID = 0;
         private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
         public cnDocsPPayments()
         {
@@ -41,7 +37,7 @@ namespace AppERP
             def.DocLet = "X";
             _oNewContext = def;
             _oEntContext = new EdlERP.Acreedores.cmDocPayments();
-            _oBrl = new BrlERP.Acreedores.brDocsInvDes();
+            _oBrl = new BrlERP.Acreedores.brDocsPayments();
             InitializeComponent();
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
             dtgInvoices.ItemsSource = obj.Invoices;
@@ -52,10 +48,6 @@ namespace AppERP
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
             _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1OPOP");
-            //_wsAfipFElect = _Parameters.wsAfipFElect;
-            _IvaTasaID = bcApplication.IvaID == 1 ? _Parameters.IvaTasaID : 0;
-            //_IvaTasas = _Parameters.IvaTasas;
-            //_Taxes = _Parameters.Taxes;
             EdlERP.Acreedores.cmDocPayments def = new EdlERP.Acreedores.cmDocPayments();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
@@ -147,8 +139,6 @@ namespace AppERP
         public override string ValidFormSave()
         {
             string RetVal = "";
-            if (_wsAfipFElect)
-            {
                 try
                 {
                     EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
@@ -157,7 +147,6 @@ namespace AppERP
                 {
                     RetVal = ex.Message;
                 }
-            }
             return RetVal;
         }
         #endregion
@@ -205,6 +194,7 @@ namespace AppERP
         private void dtgInvoices_MouseClick(MouseButtonEventArgs e, bool Enabled)
         {
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            obj.SetTotal();
             DependencyObject dep = (DependencyObject)e.OriginalSource;
             while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
             {
@@ -219,7 +209,41 @@ namespace AppERP
                 if (IndexCol == 6)
                 {
                     if (Enabled)
-                        obj.Invoices.Update(x => x.AmountPag = x.AmountSal);
+                    {
+                        if (obj.Amount >= obj.SumAmountSal)
+                        {
+                            obj.Invoices.Update(x => x.AmountPag = x.AmountSal);
+                        }
+                        else
+                        {
+                            decimal amountpag = obj.Amount + obj.Invoices.Where(x => x.AmountSal < 0).Sum(x => x.AmountSal * -1);
+                            int index = 0;
+                            foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
+                            {
+                                decimal amountitem = 0;
+                                if (item.AmountSal > 0)
+                                {
+                                    if (amountpag >= item.AmountSal)
+                                        amountitem = item.AmountSal;
+                                    else
+                                        amountitem = amountpag;
+                                    amountpag = amountpag - amountitem;
+                                }
+                                else
+                                {
+                                    if (amountpag >= item.AmountSal * -1)
+                                        amountitem = item.AmountSal;
+                                    else
+                                        amountitem = amountpag * -1;
+                                    amountpag = amountpag + amountitem;
+                                }
+                                obj.Invoices[index].AmountPag = amountitem;
+                                if (amountpag == 0)
+                                    break;
+                                index++;
+                            }
+                        }
+                    }
                     else
                         obj.Invoices.Update(x => x.AmountPag = 0);
                 }
@@ -230,17 +254,15 @@ namespace AppERP
                 {
                     DataGridCell cell = dep as DataGridCell;
                     int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
-                    int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
-                    if (IndexCol == 6)
-                    {
-                        int DocID = obj.Invoices[IndexRow].DocID;
-                        if (Enabled)
-                            obj.Invoices.Update(x => x.AmountPag = x.AmountSal).Where(x => x.DocID == DocID);
-                        else
-                            obj.Invoices.Update(x => x.AmountPag = 0).Where(x => x.DocID == DocID);
-                    }
+                    int DocID = obj.Invoices[IndexRow].DocID;
+                    if (Enabled)
+                        obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountSal);
+                    else
+                        obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = 0);
                 }
             }
+            obj.InvoicesRaise();
+            obj.SetTotal();
         }
         #endregion
 
