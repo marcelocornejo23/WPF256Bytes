@@ -21,6 +21,8 @@ namespace EdlERP.Finanzas
         private string _bankname;
         private string _cityname;
         private string _provinceid;
+        private string _accountid;
+        private string _accountname;
 
         #region Properties
         public int TBankID
@@ -83,6 +85,16 @@ namespace EdlERP.Finanzas
                 }
                 return RetVal;
             }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
         }
         #endregion
 
@@ -190,6 +202,8 @@ namespace EdlERP.Finanzas
         private string _bankname;
         private string _cityname;
         private string _provinceid;
+        private string _accountid;
+        private string _accountname;
 
         #region Properties
         public int TBankID
@@ -252,6 +266,16 @@ namespace EdlERP.Finanzas
                 }
                 return RetVal;
             }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
         }
         #endregion
 
@@ -355,6 +379,8 @@ namespace EdlERP.Finanzas
         private decimal _amount;
         private string _bankname;
         private string _ttypename;
+        private string _accountid;
+        private string _accountname;
 
         #region Properties
         public int TBankID
@@ -381,6 +407,16 @@ namespace EdlERP.Finanzas
         {
             get { return _amount; }
             set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
         }
         #endregion
 
@@ -453,6 +489,8 @@ namespace EdlERP.Finanzas
         private decimal _amount;
         private string _bankname;
         private string _ttypename;
+        private string _accountid;
+        private string _accountname;
 
         #region Properties
         public int TBankID
@@ -479,6 +517,16 @@ namespace EdlERP.Finanzas
         {
             get { return _amount; }
             set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
         }
         #endregion
 
@@ -995,6 +1043,80 @@ namespace EdlERP.Finanzas
                 });
                 return Col;
             }
+        }
+        #endregion
+
+        #region ValEntry
+        public List<enTaxBook> ValEntry()
+        {
+            List<enTaxBook> oValBook = new List<enTaxBook>();
+            if (ChecTBook.Count > 0)
+            {
+                List<enTaxBook> oValues = ChecTBook.GroupBy(x => new { x.AccountID, x.AccountName })
+                    .Select(y => new enTaxBook
+                    {
+                        AccountID = y.First().AccountID,
+                        AccountName = y.First().AccountName,
+                        AmountTax = y.Sum(z => z.Amount)
+                    }).ToList();
+                oValBook.AddRange(oValues);
+            }
+            if (ChecPBook.Count > 0)
+            {
+                List<enTaxBook> oValues = ChecPBook.GroupBy(x => new { x.AccountID, x.AccountName })
+                    .Select(y => new enTaxBook
+                    {
+                        AccountID = y.First().AccountID,
+                        AccountName = y.First().AccountName,
+                        AmountTax = y.Sum(z => z.Amount)
+                    }).ToList();
+                oValBook.AddRange(oValues);
+            }
+            if (TranTBook.Count > 0)
+            {
+                List<enTaxBook> oValues = TranTBook.GroupBy(x => new { x.AccountID, x.AccountName })
+                    .Select(y => new enTaxBook
+                    {
+                        AccountID = y.First().AccountID,
+                        AccountName = y.First().AccountName,
+                        AmountTax = y.Sum(z => z.Amount)
+                    }).ToList();
+                oValBook.AddRange(oValues);
+            }
+            if (TranPBook.Count > 0)
+            {
+                List<enTaxBook> oValues = TranPBook.GroupBy(x => new { x.AccountID, x.AccountName })
+                    .Select(y => new enTaxBook
+                    {
+                        AccountID = y.First().AccountID,
+                        AccountName = y.First().AccountName,
+                        AmountTax = y.Sum(z => z.Amount)
+                    }).ToList();
+                oValBook.AddRange(oValues);
+            }
+            if (CashsBook.Count > 0)
+            {
+                List<enTaxBook> oValues = CashsBook.GroupBy(x => new { x.AccountID, x.AccountName })
+                    .Select(y => new enTaxBook
+                    {
+                        AccountID = y.First().AccountID,
+                        AccountName = y.First().AccountName,
+                        AmountTax = y.Sum(z => z.Amount)
+                    }).ToList();
+                oValBook.AddRange(oValues);
+            }
+            if (TaxesBook.Count > 0)
+            {
+                List<enTaxBook> oValues = TaxesBook.GroupBy(x => new { x.AccountID, x.AccountName })
+                    .Select(y => new enTaxBook
+                    {
+                        AccountID = y.First().AccountID,
+                        AccountName = y.First().AccountName,
+                        AmountTax = y.Sum(z => z.Amount)
+                    }).ToList();
+                oValBook.AddRange(oValues);
+            }
+            return oValBook;
         }
         #endregion
     }

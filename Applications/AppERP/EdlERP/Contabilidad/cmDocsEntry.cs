@@ -205,43 +205,70 @@ namespace EdlERP
 
         #region SetEntry
         public virtual void UpdEntry() { }
-        public void SetEntry(string Doc, decimal AmountDeu, decimal AmountAcr, List<enTaxBook> oTaxBook)
+        public void SetEntry(string Doc, decimal AmountDeu, decimal AmountAcr, List<enTaxBook> oTaxBook, List<enTaxBook> oValBook=null)
         {
-            //FALTA SETEAR ASIENTOS PARA DOCUMENTOS DEL SUBDIAID=2 FINANCIERO//
-            if (oTaxBook != null)
+            if (oTaxBook != null || oValBook != null)
             {
-                List<enTaxBook> oTaxes = oTaxBook.GroupBy(x => new { x.AccountID, x.AccountName })
-                    .Select(y => new enTaxBook
-                    {
-                        AccountID = y.First().AccountID,
-                        AccountName = y.First().AccountName,
-                        AmountTax = y.Sum(z => z.AmountTax)
-                    }).ToList();
                 EntriesDetail.Clear();
                 List<EdlERP.enEntriesDetail> oEntriesDetail = new List<enEntriesDetail>();
-                bool isdebit = ((SubDiaID == 1 & Doc != "NC") || (SubDiaID == 3 & Doc == "NC")) ? false : true;
-                oEntriesDetail.Add(new EdlERP.enEntriesDetail
+                bool isdebit = ((SubDiaID == 1 & Doc != "NC") || (SubDiaID == 3 & Doc == "NC") || Doc == "RE" || Doc == "IV") ? false : true;
+                if (AmountDeu > 0)
                 {
-                    AccountID = AccDeuID,
-                    AccountName = AccDeuName,
-                    IsDebit = isdebit,
-                    AlternationIndex = isdebit ? 1 : 0,
-                    Amount = AmountDeu
-                });
+                    oEntriesDetail.Add(new EdlERP.enEntriesDetail
+                    {
+                        AccountID = AccDeuID,
+                        AccountName = AccDeuName,
+                        IsDebit = isdebit,
+                        AlternationIndex = isdebit ? 1 : 0,
+                        Amount = AmountDeu
+                    });
+                }
                 isdebit = !isdebit;
-                oEntriesDetail.Add(new EdlERP.enEntriesDetail
+                if (AmountAcr > 0)
                 {
-                    AccountID = AccAcrID,
-                    AccountName = AccAcrName,
-                    IsDebit = isdebit,
-                    AlternationIndex = isdebit ? 1 : 0,
-                    Amount = AmountAcr
-                });
-                if (oTaxes != null)
+                    oEntriesDetail.Add(new EdlERP.enEntriesDetail
+                    {
+                        AccountID = AccAcrID,
+                        AccountName = AccAcrName,
+                        IsDebit = isdebit,
+                        AlternationIndex = isdebit ? 1 : 0,
+                        Amount = AmountAcr
+                    });
+                }
+
+                if (TaxBook != null)
                 {
-                    oEntriesDetail.AddRange(oTaxes.Where(x => x.AmountTax > 0).Select(x => new EdlERP.enEntriesDetail
-                    { AccountID = x.AccountID, AccountName = x.AccountName, IsDebit = isdebit, AlternationIndex = isdebit ? 1 : 0, Amount = x.AmountTax }
-                    ).ToList());
+                    List<enTaxBook> oTaxes = oTaxBook.GroupBy(x => new { x.AccountID, x.AccountName })
+                        .Select(y => new enTaxBook
+                        {
+                            AccountID = y.First().AccountID,
+                            AccountName = y.First().AccountName,
+                            AmountTax = y.Sum(z => z.AmountTax)
+                        }).ToList();
+                    if (oTaxes != null)
+                    {
+                        oEntriesDetail.AddRange(oTaxes.Where(x => x.AmountTax > 0).Select(x => new EdlERP.enEntriesDetail
+                        { AccountID = x.AccountID, AccountName = x.AccountName, IsDebit = isdebit, AlternationIndex = isdebit ? 1 : 0, Amount = x.AmountTax }
+                        ).ToList());
+                    }
+                }
+
+                if (oValBook != null)
+                {
+                    isdebit = (Doc == "RE" || Doc == "IV") ? true : false;
+                    List<enTaxBook> oValue = oValBook.GroupBy(x => new { x.AccountID, x.AccountName })
+                        .Select(y => new enTaxBook
+                        {
+                            AccountID = y.First().AccountID,
+                            AccountName = y.First().AccountName,
+                            AmountTax = y.Sum(z => z.AmountTax)
+                        }).ToList();
+                    if (oValue != null)
+                    {
+                        oEntriesDetail.AddRange(oValue.Where(x => x.AmountTax > 0).Select(x => new EdlERP.enEntriesDetail
+                        { AccountID = x.AccountID, AccountName = x.AccountName, IsDebit = isdebit, AlternationIndex = isdebit ? 1 : 0, Amount = x.AmountTax }
+                        ).ToList());
+                    }
                 }
                 EntriesDetail.AddRange(oEntriesDetail.OrderByDescending(x => x.IsDebit));
             }
