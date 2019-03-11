@@ -627,6 +627,9 @@
     <Compile Include="UserControls\General\cnRegsDocNums.xaml.cs">
       <DependentUpon>cnRegsDocNums.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\General\cnRegsParameters.xaml.cs">
+      <DependentUpon>cnRegsParameters.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\General\cnStdDocDet.xaml.cs">
       <DependentUpon>cnStdDocDet.xaml</DependentUpon>
     </Compile>
@@ -1103,6 +1106,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\General\cnRegsDocNums.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\General\cnRegsParameters.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

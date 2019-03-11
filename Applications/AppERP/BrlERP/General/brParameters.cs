@@ -105,4 +105,51 @@ namespace BrlERP
         }
         #endregion
     }
+
+    public class brRegsParameters
+    {
+        #region GetData
+        public void GetData(EdlERP.cmParameters oEntity, string UserLog)
+        {
+            try
+            {
+                DalERP.daRegsParameters oDal = new DalERP.daRegsParameters();
+                DataTable dt = oDal.GetData(UserLog);
+                if (dt.Rows.Count > 0)
+                {
+                    DataRow dr = dt.Rows[0];
+                    oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
+                    oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
+                    oEntity.AccCheID = dr["AccCheID"].ToString().Trim();
+                    oEntity.AccVarID = dr["AccVarID"].ToString().Trim();
+                    oEntity.AccCdtID = dr["AccCdtID"].ToString().Trim();
+                    oEntity.AccCdpID = dr["AccCdpID"].ToString().Trim();
+                    oEntity.AccIbaID = dr["AccIbaID"].ToString().Trim();
+                    oEntity.AccIdcID = dr["AccIdcID"].ToString().Trim();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region UpdData
+        public void UpdData(EdlERP.cmParameters oEntity, string UserLog)
+        {
+            try
+            {
+                DalERP.daRegsParameters oDal = new DalERP.daRegsParameters();
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
+                string XmlPath = oEntity.GetType().Name;
+                oDal.UpdData(XmlPath, XmlEntity, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+    }
 }

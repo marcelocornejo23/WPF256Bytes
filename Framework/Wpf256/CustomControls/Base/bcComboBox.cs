@@ -35,6 +35,7 @@ namespace Wpf256.CustomControls
         public bool TargetUpdateFlag = false;
         private cnChildToolBar _ucParent;
         private ucPopup _ucPopup;
+        private cnRegs _ucRegs;
         private string idPreview = "";
 
         public bool IsLoadData = false;
@@ -190,6 +191,10 @@ namespace Wpf256.CustomControls
             {
                 _ucPopup = Wpf256.ControlsHelper.FindParentucPopup(this);
             }
+            if (_ucParent == null & _ucRegs == null)
+            {
+                _ucRegs = Wpf256.ControlsHelper.FindParentcnRegs(this);
+            }
             if (ucParent != null)
             {
                 Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
@@ -201,7 +206,6 @@ namespace Wpf256.CustomControls
                         id = InpcHelper.GetValueProperty(ucParent._oEntContext, ctrlName);
                         if (id == "0" || id == "") id = null;
                     }
-
                 }
             }
             else
@@ -213,6 +217,18 @@ namespace Wpf256.CustomControls
                         Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
                         ctrlName = myBinding.Path.Path;
                         id = InpcHelper.GetValueProperty(_ucPopup._oEntContext, ctrlName);
+                    }
+                }
+                else
+                {
+                    if (_ucRegs != null)
+                    {
+                        if (_ucRegs._oEntContext != null)
+                        {
+                            Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
+                            ctrlName = myBinding.Path.Path;
+                            id = InpcHelper.GetValueProperty(_ucRegs._oEntContext, ctrlName);
+                        }
                     }
                 }
             }

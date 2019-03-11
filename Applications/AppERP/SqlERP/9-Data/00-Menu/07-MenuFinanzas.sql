@@ -74,9 +74,6 @@ Insert Into dbo.Menu
 
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (7,23,'Parametros Generales','AppERP','ucProc','cnProcParFinances','FileSetting1','Varios')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (7,24,'Asignacion de Cajas','AppERP','ucProc','cnProcUserCash','Process','Varios')
+	Values (7,23,'Asignacion de Cajas','AppERP','ucProc','cnProcUserCash','Process','Varios')
 GO
 

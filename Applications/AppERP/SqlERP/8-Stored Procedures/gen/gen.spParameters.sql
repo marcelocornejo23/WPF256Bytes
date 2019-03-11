@@ -37,3 +37,67 @@ Begin
 		Where a.ParameterID=1
 End	
 GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspGetRegsParameters]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspGetRegsParameters]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspUpdRegsParameters]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspUpdRegsParameters]
+GO
+
+Create Procedure [gen].[uspGetRegsParameters] 
+	(
+		@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Select Top 1 *
+			From [dbo].[Parameters]
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Procedure [gen].[uspUpdRegsParameters]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [dbo].[Parameters]
+				Set AccDeuID=x.AccDeuID,AccAcrID=x.AccAcrID,
+					AccCheID=x.AccCheID,AccVarID=x.AccVarID,
+					AccCdtID=x.AccCdtID,AccCdpID=x.AccCdpID,
+					AccIbaID=x.AccIbaID,AccIdcID=x.AccIdcID
+				From [dbo].[Parameters] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (AccDeuID char(7),AccAcrID char(7),
+						AccCheID char(7),AccVarID char(7),
+						AccCdtID char(7),AccCdpID char(7),
+						AccIbaID char(7),AccIdcID char(7)) x
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
