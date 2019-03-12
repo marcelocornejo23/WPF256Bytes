@@ -149,41 +149,41 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region IDataErrorInfo
-        //public override string CheckColumns(string ColumnName)
-        //{
-        //    string ErrorMsg = "";
-        //    switch (ColumnName)
-        //    {
-        //        case "BankID":
-        //            if (BankID == 0)
-        //                ErrorMsg = "DEBE INGRESARSE EL BANCO";
-        //            break;
-        //        case "CityID":
-        //            if (CityID == 0)
-        //                ErrorMsg = "DEBE INGRESARSE LA LOCALIDAD";
-        //            break;
-        //        case "CheckNum":
-        //            if (string.IsNullOrEmpty(CheckNum))
-        //                ErrorMsg = "DEBE INGRESARSE EL NUMERO DE CHEQUE";
-        //            else
-        //            {
-        //                if (CheckNum.Trim().Length < 8)
-        //                {
-        //                    ErrorMsg = "EL NUMERO DE CHEQUE DEBE TENER OCHO DIGITOS";
-        //                }
-        //            }
-        //            break;
-        //        case "CheckDate":
-        //            if (CheckDate == new DateTime(2001, 01, 01))
-        //                ErrorMsg = "DEBE INGRESARSE LA FECHA";
-        //            break;
-        //        case "Amount":
-        //            if (Amount <= 0)
-        //                ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
-        //            break;
-        //    }
-        //    return ErrorMsg;
-        //}
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "BankID":
+                    if (BankID == 0)
+                        ErrorMsg = "DEBE INGRESARSE EL BANCO";
+                    break;
+                case "CityID":
+                    if (CityID == 0)
+                        ErrorMsg = "DEBE INGRESARSE LA LOCALIDAD";
+                    break;
+                case "CheckNum":
+                    if (string.IsNullOrEmpty(CheckNum))
+                        ErrorMsg = "DEBE INGRESARSE EL NUMERO DE CHEQUE";
+                    else
+                    {
+                        if (CheckNum.Trim().Length < 8)
+                        {
+                            ErrorMsg = "EL NUMERO DE CHEQUE DEBE TENER OCHO DIGITOS";
+                        }
+                    }
+                    break;
+                case "CheckDate":
+                    if (CheckDate == new DateTime(2001, 01, 01))
+                        ErrorMsg = "DEBE INGRESARSE LA FECHA";
+                    break;
+                case "Amount":
+                    if (Amount <= 0)
+                        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    break;
+            }
+            return ErrorMsg;
+        }
         #endregion
     }
     #endregion

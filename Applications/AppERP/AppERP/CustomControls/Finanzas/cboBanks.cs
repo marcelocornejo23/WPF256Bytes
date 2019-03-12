@@ -49,6 +49,16 @@ namespace AppERP
     }
     public class dgCboBankCheckT : Wpf256.CustomControls.dgComboMul
     {
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgCboBankCheckT));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+        #endregion
+
         #region GetList
         public override void GetList()
         {
@@ -68,6 +78,7 @@ namespace AppERP
                         ValStr2 = oEntity.PostalCode.ToString(),
                         ValStr3 = oEntity.ProvinceID.ToString(),
                         ValStr4 = oEntity.CityName.ToString(),
+                        ValInt1 = oEntity.CityID
                     });
                 }
             }
@@ -79,6 +90,19 @@ namespace AppERP
             {
                 oBrl = null;
             }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlERP.Finanzas.dgChecTBook obj = (EdlERP.Finanzas.dgChecTBook)dgParent.Items[dgParent.SelectedIndex];
+            obj.BankID = (int)oEntity.IdInt;
+            obj.BankName = oEntity.ValStr1;
+            obj.CityID = (int)oEntity.ValInt1;
+            obj.ProvinceID = oEntity.ValStr3;
+            obj.CityName = oEntity.ValStr4;
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
     }

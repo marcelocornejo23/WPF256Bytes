@@ -154,7 +154,7 @@
     <Style x:Key="prodgProductStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
         <Setter Property="cboIsPreLoaded" Value="False"/>
-        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
         <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="SelectedValue" Value="{Binding Path=ProductID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>

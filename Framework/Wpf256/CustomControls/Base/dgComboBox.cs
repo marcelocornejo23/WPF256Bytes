@@ -488,8 +488,9 @@ namespace Wpf256.CustomControls
                     // aqui atrapo la salida del item seleccionado del dropdown
                     // luego de actualizar sus datos paso al proximo control */*
                     // no estoy seguro si solo debo aplicarlo cuando cboSetDataGridColumnEdit=true
-                    if ((!dgParent.IsEnabledKeyEnterMoveFocus & (_oItems.Count > 1 || AlternativeSearch) & cboSetDataGridColumnEdit)
-                           || (dgParent.IsEnabledKeyEnterMoveFocus & _oItems.Count > 1))
+                  if ((!dgParent.IsEnabledKeyEnterMoveFocus & (_oItems.Count > 1 || AlternativeSearch) & cboSetDataGridColumnEdit)
+                           || (dgParent.IsEnabledKeyEnterMoveFocus & _oItems.Count > 1)
+                           || (!dgParent.IsEnabledKeyEnterMoveFocus & _oItems.Count > 1 & cboIsEnterSearch))
                     {
                         if (SelectedIndex > -1)
                         {

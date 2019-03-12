@@ -236,3 +236,31 @@ Begin
 End
 Return @Flag
 GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetBanksCheckT]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspGetBanksCheckT]
+GO
+Create Procedure [fin].[uspGetBanksCheckT]
+	(
+		@BankID int,@PostalCode varchar(8),
+		@UserLog varchar(20)
+	)
+As
+Begin
+	Begin Try
+		Select a.BankID,BankName=a.Name,b.CityID,CityName=b.Name,
+			b.PostalCode,b.ProvinceID
+			From [fin].[Banks] a
+			Left Outer Join [gen].[Cities] b On b.PostalCode=@PostalCode and b.Active=1
+			Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
+			Where a.BankID=@BankID and b.CityID Is Not Null
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+
+End	
+GO

@@ -104,15 +104,17 @@
 
     <Style x:Key="findgBankCheckTStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
-        <Setter Property="cboMinLengthToSearch" Value="0"/>
+        <Setter Property="cboMinLengthToSearch" Value="7"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
-        <Setter Property="cboIsNumericSearch" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
+        <Setter Property="cboIsEnterSearch" Value="True"/>
         <Setter Property="SelectedValue" Value="{Binding Path=BankID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
         <Setter Property="ToolTip" Value="DEBE INGRESAR EL CODIGO DEL BANCO SEGUIDO DEL CODIGO POSTAL DE LA PLAZA"/>
-        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col0Header" Value="cod"/>
         <Setter Property="col1Header" Value="banco"/>
-        <Setter Property="col2Header" Value="codpos"/>
+        <Setter Property="col2Header" Value="cp"/>
         <Setter Property="col3Header" Value="prv"/>
         <Setter Property="col4Header" Value="plaza"/>
         <Setter Property="col0Width" Value="30"/>
