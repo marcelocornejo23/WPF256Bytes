@@ -62,7 +62,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <DatePicker SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
+                            <cc:bcDatePicker SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>

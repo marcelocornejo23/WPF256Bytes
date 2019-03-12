@@ -122,6 +122,7 @@ namespace BrlERP
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
+                    oEntity.BankCityID = dr["BankID"].ToString().Trim() + dr["CityID"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

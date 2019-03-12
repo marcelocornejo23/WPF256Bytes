@@ -242,7 +242,10 @@ namespace Wpf256.CustomControls
                 ((DateTime)SelectedDate).ToString("dd/MM/yy") == "01/01/01"))
                 SelectedDate = DateTime.Now;
             else
-                SelectedDate = new DateTime(2001, 01, 01);
+            {
+                if(SelectedDate == null)
+                    SelectedDate = new DateTime(2001, 01, 01);
+            }
         }
         #endregion
 

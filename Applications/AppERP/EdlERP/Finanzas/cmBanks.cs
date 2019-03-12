@@ -44,6 +44,7 @@ namespace EdlERP
 
     public class enBankCheckT
     {
+        public string BankCityID { get; set; }
         public int BankID { get; set; }
         public string BankName { get; set; }
         public int CityID { get; set; }

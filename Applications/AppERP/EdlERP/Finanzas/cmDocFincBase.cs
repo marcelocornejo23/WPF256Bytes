@@ -11,6 +11,7 @@ namespace EdlERP.Finanzas
     public class dgChecTBook : Edl256.dgDocDetail
     {
         private int _tbankid;
+        private string _bankcityid;
         private int _bankid;
         private int _cityid;
         private string _checknum;
@@ -29,6 +30,11 @@ namespace EdlERP.Finanzas
         {
             get { return _tbankid; }
             set { _tbankid = value; RaisePropertyChanged("TBankID"); }
+        }
+        public string BankCityID
+        {
+            get { return _bankcityid; }
+            set { _bankcityid = value; RaisePropertyChanged("BankCityID"); }
         }
         public string BankName
         {
