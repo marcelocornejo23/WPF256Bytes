@@ -47,7 +47,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <cc:dgTextBoxInteger MaxLength="8"   
+                            <cc:dgTextBoxInteger MaxLength="8" 
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
                                     Text="{Binding Path=CheckNum, StringFormat={}{0:0;;#}, 
                                     Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
@@ -62,7 +62,8 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <cc:dgDatePicker SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
+                            <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
+                                SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgDatePickerColumn>
