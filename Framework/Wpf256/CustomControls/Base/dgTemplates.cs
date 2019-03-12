@@ -295,4 +295,74 @@ namespace Wpf256.CustomControls
         #endregion
     }
     #endregion
+
+
+    #region dgDatePickerColumn
+    public class dgDatePickerColumn : DataGridTemplateColumn
+    {
+        protected override object PrepareCellForEdit(FrameworkElement editingElement, RoutedEventArgs editingEventArgs)
+        {
+            var contentPresenter = editingElement as ContentPresenter;
+            foreach (bcMaskedTextBox txt in ControlsHelper.FindVisualChildren<bcMaskedTextBox>(editingElement))
+            {
+                txt.SelectAll();
+                txt.Focus();
+                break;
+            }
+            return null;
+        }
+    }
+    #endregion
+
+    #region dgDatePicker
+    public class dgDatePicker : bcDatePicker
+    {
+        public double OriginalWidth = 0;
+        public double OriginalFont = 0;
+        public dgDatePicker()
+        {
+            BorderThickness = new Thickness(0, 0, 0, 0);
+            SizeChanged += OnSizeChanged;
+            //Loaded += OnLoaded;
+        }
+
+        //private void OnLoaded(object sender, RoutedEventArgs e)
+        //{
+        //    foreach (bcMaskedTextBox txt in ControlsHelper.FindVisualChildren<bcMaskedTextBox>(this))
+        //    {
+        //        txt.BorderThickness = new Thickness(0, 0, 0, 0);
+        //        break;
+        //    }
+        //    foreach (TextBox txt in ControlsHelper.FindVisualChildren<TextBox>(this))
+        //    {
+        //        txt.BorderThickness = new Thickness(0, 0, 0, 0);
+        //        break;
+        //    }
+        //}
+
+        #region SizeChanged
+        private void OnSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            try
+            {
+                Control tmp = sender as Control;
+                if (OriginalWidth == 0 & e.PreviousSize.Width != 0)
+                {
+                    OriginalWidth = e.PreviousSize.Width;
+                    OriginalFont = tmp.FontSize;
+                }
+                if (OriginalWidth != 0)
+                {
+                    double xchange = e.NewSize.Width / OriginalWidth;
+                    tmp.FontSize = OriginalFont * xchange;
+                }
+            }
+            catch (Exception oEx)
+            {
+                CustomControls.TaskDialog.ShowException("RESIZE ERROR BCTEXTBOX", oEx);
+            }
+        }
+        #endregion
+    }
+    #endregion
 }

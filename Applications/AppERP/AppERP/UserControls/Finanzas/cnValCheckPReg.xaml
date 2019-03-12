@@ -62,7 +62,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="FECHA" Width="80">
+                <cc:dgDatePickerColumn Header="FECHA" Width="80">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding CheckDate, StringFormat=\{0:dd/MM/yyyy\}}" HorizontalAlignment="Center"/>
@@ -70,10 +70,10 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <DatePicker SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
+                            <cc:dgDatePicker SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
+                </cc:dgDatePickerColumn>
                 <cc:dgTemplateColumn Header="IMPORTE" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

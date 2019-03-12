@@ -18,6 +18,11 @@ namespace Wpf256.CustomControls
 {
     public class bcMaskedTextBox : bcTextBox
     {
+        //public bcMaskedTextBox()
+        //{
+        //    BorderThickness = new Thickness(0, 0, 0, 0);
+        //}
+
         #region MaskProperty
         /// <summary>
         /// Gets/Sets the desired mask
