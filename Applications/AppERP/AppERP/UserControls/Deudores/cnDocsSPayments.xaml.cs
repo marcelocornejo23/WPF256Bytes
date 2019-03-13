@@ -147,16 +147,34 @@ namespace AppERP
         public override string ValidFormSave()
         {
             string RetVal = "";
-            if (_wsAfipFElect)
+            try
             {
-                try
+                EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+                obj.SetTotal();
+                if (obj.Amount == 0)
+                    RetVal = "NO HA INGRESADO NINGUN VALOR";
+                else
                 {
-                    EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+                    if (obj.SumAmountPag > obj.Amount)
+                        RetVal = "LA SUMA DE LOS COMPROBANTES A CANCELAR SUPERAN LOS VALORES INGRESADOS";
+                    else
+                    {
+                        if (obj.Amount > obj.SumAmountPag)
+                        {
+                            string saldo = obj.AmountDif.ToString("0.00").Trim();
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                                "DESEA REGISTRAR ESTE COMPROBANTE CON EL SIGUIENTE IMPORTE SIN IMPUTAR: " + 
+                                saldo) == MessageBoxResult.No)
+                            {
+                                RetVal = "NODIALOG";
+                            }
+                        }
+                    }
                 }
-                catch (Exception ex)
-                {
-                    RetVal = ex.Message;
-                }
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
             }
             return RetVal;
         }

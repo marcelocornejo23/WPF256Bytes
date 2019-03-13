@@ -187,7 +187,7 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid Grid.Row="1" x:Name="dtgInvoices" 
-                    Width="650" Height="360" 
+                    Width="650" Height="360" cntIsRequired="False"
                     CanUserAddRows="False" CanUserDeleteRows="False"
                     DataGridCellValue="dtgInvoices_DataGridCellValue"
                     MouseDoubleClick="dtgInvoices_MouseDoubleClick"

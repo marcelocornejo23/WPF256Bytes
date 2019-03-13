@@ -323,22 +323,7 @@ namespace Wpf256.CustomControls
         {
             BorderThickness = new Thickness(0, 0, 0, 0);
             SizeChanged += OnSizeChanged;
-            //Loaded += OnLoaded;
         }
-
-        //private void OnLoaded(object sender, RoutedEventArgs e)
-        //{
-        //    foreach (bcMaskedTextBox txt in ControlsHelper.FindVisualChildren<bcMaskedTextBox>(this))
-        //    {
-        //        txt.BorderThickness = new Thickness(0, 0, 0, 0);
-        //        break;
-        //    }
-        //    foreach (TextBox txt in ControlsHelper.FindVisualChildren<TextBox>(this))
-        //    {
-        //        txt.BorderThickness = new Thickness(0, 0, 0, 0);
-        //        break;
-        //    }
-        //}
 
         #region SizeChanged
         private void OnSizeChanged(object sender, SizeChangedEventArgs e)

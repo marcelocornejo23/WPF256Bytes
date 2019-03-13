@@ -258,17 +258,6 @@
         </Style.Triggers>
      </Style>
 
-    <Style x:Key="dgDatePickerTextBoxStyle" TargetType="{x:Type DatePickerTextBox}">
-        <Setter Property="Control.Template">
-            <Setter.Value>
-                <ControlTemplate>
-                    <cc:bcMaskedTextBox x:Name="PART_TextBox" Mask="00/00/00" 
-                            Style="{DynamicResource dgTextDateStyle}"/>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
     <Style x:Key="dgDatePickerStyle" TargetType="{x:Type DatePicker}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="VerticalAlignment" Value="Top"/>

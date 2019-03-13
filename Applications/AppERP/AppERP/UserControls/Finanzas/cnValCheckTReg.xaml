@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-            Width="465" Height="100"
+            Width="465" Height="100" cntIsRequired="False"
             UniqueErrorMsg="LOS CHEQUES NO PUEDEN REPETIRSE"
             DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -62,7 +62,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
+                            <cc:dgDatePicker 
                                 SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
@@ -91,3 +91,4 @@
             Style="{DynamicResource LbvDGTotRightStyle}"/>
     </Grid>
 </ui:ucDocExp>
+<!--Style="{DynamicResource dgDatePickerStyle}"-->

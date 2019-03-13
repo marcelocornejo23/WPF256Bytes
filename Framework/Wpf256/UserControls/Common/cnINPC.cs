@@ -457,6 +457,10 @@ namespace Wpf256
             if (MsgEmpty.Length == 0)
             {
                 MsgForm = ValidFormSave();
+                if(MsgForm=="NODIALOG")
+                {
+                    return false;
+                }
             }
             if (MsgEmpty.Length != 0 || MsgForm.Length != 0)
             {

@@ -28,7 +28,8 @@
             <cc:ccLblTextBox Grid.Column="0" x:Name="Description" 
                 valBinding="True" cntMargin="0,0,10,0" 
                 lblWidth="100" Key="Descripcion:"
-                valWidth="465" txtHeight="30"          
+                valWidth="465" txtHeight="30" 
+                cntIsRequired="True"       
                 Style="{DynamicResource genNoteHStyle}"/>
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
@@ -120,7 +121,7 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid x:Name="dtgExpenses" Grid.Row="1"
-                    Width="420" Height="360"  
+                    Width="420" Height="360" cntMsgRequired="NO HA INGRESADO DATOS EN LA GRILLA DE DETALLE DE IMPUTACION"
                     DataGridCellValue="dtgExpenses_DataGridCellValue"
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
