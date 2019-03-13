@@ -59,7 +59,7 @@
         <Setter Property="BorderBrush">
             <Setter.Value>
                 <LinearGradientBrush EndPoint=".5,0" StartPoint=".5,1">
-                    <GradientStop Color="#FFA3AEB9" Offset="0"/>
+                    <GradientStop Color="#FFA3AEB9" Offs--><!--e--><!--t="0"/>
                     <GradientStop Color="#FF8399A9" Offset="0.375"/>
                     <GradientStop Color="#FF718597" Offset="0.375"/>
                     <GradientStop Color="#FF617584" Offset="1"/>
@@ -252,6 +252,10 @@
             </Setter.Value>
         </Setter>
         <Style.Triggers>
+            <Trigger Property="IsFocused" Value="True">
+                <Setter Property="Background" Value="{DynamicResource FocusedBackgroundBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource FocusedForegroundBrush}" />
+            </Trigger>
             <Trigger Property="Validation.HasError" Value="true">
                 <Setter Property="ToolTip" Value="{Binding RelativeSource={x:Static RelativeSource.Self}, Path=(Validation.Errors)[0].ErrorContent}"/>
             </Trigger>
@@ -266,7 +270,7 @@
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}"/>
-        <Setter Property="Foreground" Value="{DynamicResource ControlForegroundBrush}"/>
+        <Setter Property="Foreground" Value="Green"/>
         <Setter Property="CalendarStyle" Value="{StaticResource CalendarStyle}"/>
         <Setter Property="Control.Template">
             <Setter.Value>

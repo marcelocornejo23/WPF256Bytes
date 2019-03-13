@@ -21,7 +21,7 @@
             DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="BANCO" Width="129" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="BANCO" Width="134" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -33,7 +33,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="PLAZA" Width="60" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="PLAZA" Width="70" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding City}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -62,15 +62,17 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgDatePickerColumn Header="FECHA" Width="80">
+                <cc:dgDatePickerColumn Header="FECHA" Width="55">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding CheckDate, StringFormat=\{0:dd/MM/yyyy\}}" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding CheckDate, StringFormat=\{0:dd/MM/yy\}}" HorizontalAlignment="Center"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <cc:dgDatePicker SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
+                            <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
+                                SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgDatePickerColumn>

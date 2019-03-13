@@ -21,7 +21,7 @@
             DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="BANCO" Width="144" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="BANCO" Width="134" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -35,7 +35,7 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding City}" 
-                    Header="PLAZA" Width="60" IsReadOnly="True"
+                    Header="PLAZA" Width="70" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="NUMERO" Width="60">
                     <DataGridTemplateColumn.CellTemplate>
@@ -63,7 +63,8 @@
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
                             <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
-                                SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
+                                SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgDatePickerColumn>
