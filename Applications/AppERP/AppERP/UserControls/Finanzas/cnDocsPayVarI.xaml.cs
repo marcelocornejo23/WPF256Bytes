@@ -108,9 +108,15 @@ namespace AppERP
             try
             {
                 EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
+                obj.SetTotal();
                 obj.ExpensesRaise();
-                if (obj.Amount != obj.SumAmountExp)
-                    RetVal = "LA SUMA DE LOS VALORES INGRESADOS DEBE SER IGUAL A LA SUMA DE LOS CONCEPTOS IMPUTADOS";
+                if (obj.Amount == 0)
+                    RetVal = "NO HA INGRESADO NINGUN VALOR";
+                else
+                {
+                    if (obj.Amount != obj.SumAmountExp)
+                        RetVal = "LA SUMA DE LOS VALORES INGRESADOS DEBE SER IGUAL A LA SUMA DE LOS CONCEPTOS IMPUTADOS";
+                }
             }
             catch (Exception ex)
             {

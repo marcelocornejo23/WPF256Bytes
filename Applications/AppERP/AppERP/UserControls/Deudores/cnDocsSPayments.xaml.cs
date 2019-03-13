@@ -151,6 +151,7 @@ namespace AppERP
             {
                 EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
                 obj.SetTotal();
+                obj.InvoicesRaise();
                 if (obj.Amount == 0)
                     RetVal = "NO HA INGRESADO NINGUN VALOR";
                 else

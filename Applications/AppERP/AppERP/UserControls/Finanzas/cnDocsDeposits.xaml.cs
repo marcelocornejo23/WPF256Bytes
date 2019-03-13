@@ -111,14 +111,17 @@ namespace AppERP
         public override string ValidFormSave()
         {
             string RetVal = "";
-                try
-                {
-                    EdlERP.Finanzas.cmDocDeposits obj = (EdlERP.Finanzas.cmDocDeposits)_oEntContext;
-                }
-                catch (Exception ex)
-                {
-                    RetVal = ex.Message;
-                }
+            try
+            {
+                EdlERP.Finanzas.cmDocDeposits obj = (EdlERP.Finanzas.cmDocDeposits)_oEntContext;
+                obj.SetTotal();
+                if (obj.Amount == 0)
+                    RetVal = "NO HA INGRESADO NINGUN VALOR";
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
+            }
             return RetVal;
         }
         #endregion
