@@ -250,10 +250,13 @@ As
 Begin
 	Begin Try
 		Select a.BankID,BankName=a.Name,b.CityID,CityName=b.Name,
-			b.PostalCode,b.ProvinceID
+			b.PostalCode,b.ProvinceID,d.Currency,d.AccountID,
+			AccountName=isnull(e.Name,'')
 			From [fin].[Banks] a
 			Left Outer Join [gen].[Cities] b On b.PostalCode=@PostalCode and b.Active=1
 			Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
+			Left Outer Join [fin].[Currencies] d On d.CurrencyID=1
+			Left Outer Join [acc].[Accounts] e On d.AccountID=e.AccountID
 			Where a.BankID=@BankID and b.CityID Is Not Null
 	End Try
 	Begin Catch

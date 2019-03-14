@@ -1,4 +1,6 @@
-﻿using System;
+﻿
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Configuration;
@@ -277,6 +279,109 @@ namespace BrlERP
                         oEntity.TaxTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TaxTypeID"]);
                         oEntities.Add(oEntity);
                     }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
+    public class brBankCheckP
+    {
+        #region GetList
+        public List<EdlERP.enBankCheck> GetList(string SearchText, string UserLog)
+        {
+            List<EdlERP.enBankCheck> oEntities = new List<EdlERP.enBankCheck>();
+            try
+            {
+                DalERP.daBankCheckP oDal = new DalERP.daBankCheckP();
+                DataTable dt = oDal.GetList(Convert.ToInt32(SearchText), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enBankCheck oEntity = new EdlERP.enBankCheck();
+                    oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
+                    oEntity.BankCityID = dr["BankID"].ToString().Trim() + dr["CityID"].ToString().Trim();
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+    public class brBankTransP
+    {
+        #region GetList
+        public List<EdlERP.enBankCheck> GetList(string SearchText, string UserLog)
+        {
+            List<EdlERP.enBankCheck> oEntities = new List<EdlERP.enBankCheck>();
+            try
+            {
+                DalERP.daBankTransP oDal = new DalERP.daBankTransP();
+                DataTable dt = oDal.GetList(Convert.ToInt32(SearchText), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enBankCheck oEntity = new EdlERP.enBankCheck();
+                    oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
+                    oEntity.BankCityID = dr["BankID"].ToString().Trim() + dr["CityID"].ToString().Trim();
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
+    public class brBankTransT
+    {
+        #region GetList
+        public List<EdlERP.enBankTrans> GetList(string SearchText, string UserLog)
+        {
+            List<EdlERP.enBankTrans> oEntities = new List<EdlERP.enBankTrans>();
+            try
+            {
+                DalERP.daBankTransP oDal = new DalERP.daBankTransP();
+                DataTable dt = oDal.GetList(Convert.ToInt32(SearchText), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enBankTrans oEntity = new EdlERP.enBankTrans();
+                    oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.TTypeID = Convert.ToInt32(dr["CityID"].ToString());
+                    oEntity.TTypeName = dr["CityName"].ToString().Trim();
+                    oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntities.Add(oEntity);
                 }
             }
             catch (Exception ex)

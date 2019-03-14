@@ -65,9 +65,9 @@ namespace AppERP
             BrlERP.brBankCheckT oBrl = new BrlERP.brBankCheckT();
             try
             {
-                List<EdlERP.enBankCheckT> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
+                List<EdlERP.enBankCheck> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.CityName).ToList();
-                foreach (EdlERP.enBankCheckT oEntity in SortedList)
+                foreach (EdlERP.enBankCheck oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {
@@ -78,6 +78,9 @@ namespace AppERP
                         ValStr2 = oEntity.PostalCode.ToString(),
                         ValStr3 = oEntity.ProvinceID.ToString(),
                         ValStr4 = oEntity.CityName.ToString(),
+                        ValStr5 = oEntity.Currency.ToString(),
+                        ValStr6 = oEntity.AccountID.ToString(),
+                        ValStr7 = oEntity.AccountName.ToString(),
                         ValInt1 = oEntity.CityID
                     });
                 }
@@ -102,6 +105,9 @@ namespace AppERP
             obj.CityID = (int)oEntity.ValInt1;
             obj.ProvinceID = oEntity.ValStr3;
             obj.CityName = oEntity.ValStr4;
+            obj.Currency = oEntity.ValStr5;
+            obj.AccountID = oEntity.ValStr6;
+            obj.AccountName = oEntity.ValStr7;
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion

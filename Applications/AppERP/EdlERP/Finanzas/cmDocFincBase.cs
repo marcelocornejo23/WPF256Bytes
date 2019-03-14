@@ -92,6 +92,7 @@ namespace EdlERP.Finanzas
                 return RetVal;
             }
         }
+
         public string AccountID
         {
             get { return _accountid; }
@@ -387,6 +388,7 @@ namespace EdlERP.Finanzas
         private string _ttypename;
         private string _accountid;
         private string _accountname;
+        private string _currency;
 
         #region Properties
         public int TBankID
@@ -423,6 +425,11 @@ namespace EdlERP.Finanzas
         {
             get { return _accountname; }
             set { _accountname = value; RaisePropertyChanged("AccountName"); }
+        }
+        public string Currency
+        {
+            get { return _currency; }
+            set { _currency = value; RaisePropertyChanged("Currency"); }
         }
         #endregion
 
@@ -497,6 +504,7 @@ namespace EdlERP.Finanzas
         private string _ttypename;
         private string _accountid;
         private string _accountname;
+        private string _currency;
 
         #region Properties
         public int TBankID
@@ -533,6 +541,11 @@ namespace EdlERP.Finanzas
         {
             get { return _accountname; }
             set { _accountname = value; RaisePropertyChanged("AccountName"); }
+        }
+        public string Currency
+        {
+            get { return _currency; }
+            set { _currency = value; RaisePropertyChanged("Currency"); }
         }
         #endregion
 

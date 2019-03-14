@@ -316,3 +316,106 @@ Begin
 End
 Return @Flag
 GO
+
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetBanksCheckP]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspGetBanksCheckP]
+GO
+Create Procedure [fin].[uspGetBanksCheckP]
+	(
+		@BankID int,
+		@UserLog varchar(20)
+	)
+As
+Begin
+	Begin Try
+		Select a.BankID,BankName=a.Name,b.CityID,
+			CityName=isnull(b.Name,''),
+			PostalCode=isnull(b.PostalCode,''),
+			ProvinceID=isnull(b.ProvinceID,''),
+			Currency=isnull(d.Currency,''),
+			AccountID=a.AccPDebID,AccountName=isnull(e.Name,'')
+			From [fin].[BankAccounts] a
+			Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+			Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
+			Left Outer Join [fin].[Currencies] d On d.CurrencyID=a.CurrencyID
+			Left Outer Join [acc].[Accounts] e On e.AccountID=a.AccPDebID
+			Where a.BankID=@BankID and a.BTypeID=1
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+
+End	
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetBanksTransP]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspGetBanksTransP]
+GO
+Create Procedure [fin].[uspGetBanksTransP]
+	(
+		@BankID int,
+		@UserLog varchar(20)
+	)
+As
+Begin
+	Begin Try
+		Select a.BankID,BankName=a.Name,b.CityID,
+			CityName=isnull(b.Name,''),
+			PostalCode=isnull(b.PostalCode,''),
+			ProvinceID=isnull(b.ProvinceID,''),
+			Currency=isnull(d.Currency,''),
+			AccountID=a.AccPDebID,AccountName=isnull(e.Name,'')
+			From [fin].[BankAccounts] a
+			Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+			Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
+			Left Outer Join [fin].[Currencies] d On d.CurrencyID=a.CurrencyID
+			Left Outer Join [acc].[Accounts] e On e.AccountID=a.AccPDebID
+			Where a.BankID=@BankID and a.BTypeID in (1,2,3)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+
+End	
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetBanksTransT]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspGetBanksTransT]
+GO
+Create Procedure [fin].[uspGetBanksTransT]
+	(
+		@BankID int,
+		@UserLog varchar(20)
+	)
+As
+Begin
+	Begin Try
+		Select a.BankID,BankName=a.Name,b.CityID,
+			CityName=isnull(b.Name,''),
+			PostalCode=isnull(b.PostalCode,''),
+			ProvinceID=isnull(b.ProvinceID,''),
+			Currency=isnull(d.Currency,''),
+			AccountID=a.AccPDebID,AccountName=isnull(e.Name,'')
+			From [fin].[BankAccounts] a
+			Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+			Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
+			Left Outer Join [fin].[Currencies] d On d.CurrencyID=a.CurrencyID
+			Left Outer Join [acc].[Accounts] e On e.AccountID=a.AccPDebID
+			Where a.BankID=@BankID and a.BTypeID in (1,2,3)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+
+End	
+GO

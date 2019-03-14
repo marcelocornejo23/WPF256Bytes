@@ -21,7 +21,7 @@
             DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="BANCO" Width="134" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="BANCO" Width="140" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -29,11 +29,12 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <erp:dgCboBankAccounts x:Name="cbo" Style="{DynamicResource gendgBanksStyle}"/>
+                            <erp:dgCboBankTransP x:Name="cbo" dtgRowReset="True" 
+                                Style="{DynamicResource findgBankCheckPStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="TIPO" Width="140" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="TIPO" Width="134" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -41,20 +42,20 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <erp:dgCboBankAccounts x:Name="cbo" Style="{DynamicResource gendgBanksStyle}"/>
+                            <erp:dgCboBankTransP x:Name="cbo" Style="{DynamicResource gendgBanksStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 <cc:dgDatePickerColumn Header="FECHA" Width="55">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Style="{DynamicResource TextBlockCheckDateStyle}"/>
+                            <TextBlock Style="{DynamicResource TextBlockBankDateStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
                             <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
-                                SelectedDate="{Binding Path=CheckDate, Mode=TwoWay, 
+                                SelectedDate="{Binding Path=BankDate, Mode=TwoWay, 
                                 UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>

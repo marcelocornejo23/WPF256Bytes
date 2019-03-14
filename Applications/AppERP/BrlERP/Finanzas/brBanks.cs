@@ -99,9 +99,9 @@ namespace BrlERP
     public class brBankCheckT
     {
         #region GetList
-        public List<EdlERP.enBankCheckT> GetList(string SearchText, string UserLog)
+        public List<EdlERP.enBankCheck> GetList(string SearchText, string UserLog)
         {
-            List<EdlERP.enBankCheckT> oEntities = new List<EdlERP.enBankCheckT>();
+            List<EdlERP.enBankCheck> oEntities = new List<EdlERP.enBankCheck>();
             try
             {
                 int BankID = 0;
@@ -115,7 +115,7 @@ namespace BrlERP
                 DataTable dt = oDal.GetList(BankID, PostalCode, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.enBankCheckT oEntity = new EdlERP.enBankCheckT();
+                    EdlERP.enBankCheck oEntity = new EdlERP.enBankCheck();
                     oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
@@ -123,6 +123,9 @@ namespace BrlERP
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.BankCityID = dr["BankID"].ToString().Trim() + dr["CityID"].ToString().Trim();
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

@@ -21,7 +21,7 @@
             DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="BANCO" Width="134" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="BANCO" Width="140" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -35,13 +35,13 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding City}" 
-                    Header="PLAZA" Width="70" IsReadOnly="True"
+                    Header="PLAZA" Width="74" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="NUMERO" Width="60">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding CheckNum, StringFormat={}{0:0;;#}}" 
-                                HorizontalAlignment="Center"
+                                HorizontalAlignment="Right"
                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>

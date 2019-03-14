@@ -85,34 +85,41 @@ namespace AppERP
         #endregion
     }
 
-    public class dgCboBankAccounts : Wpf256.CustomControls.dgComboMul
+    public class dgCboBankCheckP : Wpf256.CustomControls.dgComboMul
     {
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgCboBankCheckP));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+        #endregion
+
         #region GetList
         public override void GetList()
         {
-            BrlERP.brBankAccounts oBrl = new BrlERP.brBankAccounts();
+            BrlERP.brBankCheckP oBrl = new BrlERP.brBankCheckP();
             try
             {
-                int BEntityID = 1; // SOLO BUSCA BANCOS CON CUENTAS CORRIENTE
-                List<EdlERP.enBankAccount> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
-                foreach (EdlERP.enBankAccount oEntity in SortedList)
+                List<EdlERP.enBankCheck> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.CityName).ToList();
+                foreach (EdlERP.enBankCheck oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {
                         IdInt = oEntity.BankID,
-                        Name = oEntity.Name.ToString(),
-                        Active = oEntity.Active,
+                        Name = oEntity.BankName.ToString(),
                         ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.BankID, 3),
-                        ValStr1 = oEntity.Name.ToString(),
-                        ValStr2 = oEntity.CityName.ToString(),
+                        ValStr1 = oEntity.BankName.ToString(),
+                        ValStr2 = oEntity.PostalCode.ToString(),
                         ValStr3 = oEntity.ProvinceID.ToString(),
-                        ValStr4 = oEntity.CurrencyID.ToString(),
-                        ValStr5 = oEntity.AccountID.ToString(),
-                        ValStr6 = oEntity.AccPDebID.ToString(),
-                        ValStr7 = oEntity.AccPCreID.ToString(),
-                        ValStr8 = oEntity.AccPTraID.ToString(),
-                        ValInt1 = oEntity.Hsa
+                        ValStr4 = oEntity.CityName.ToString(),
+                        ValStr5 = oEntity.Currency.ToString(),
+                        ValStr6 = oEntity.AccountID.ToString(),
+                        ValStr7 = oEntity.AccountName.ToString(),
+                        ValInt1 = oEntity.CityID
                     });
                 }
             }
@@ -124,6 +131,152 @@ namespace AppERP
             {
                 oBrl = null;
             }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlERP.Finanzas.dgChecPBook obj = (EdlERP.Finanzas.dgChecPBook)dgParent.Items[dgParent.SelectedIndex];
+            obj.BankID = (int)oEntity.IdInt;
+            obj.BankName = oEntity.ValStr1;
+            obj.CityID = (int)oEntity.ValInt1;
+            obj.ProvinceID = oEntity.ValStr3;
+            obj.CityName = oEntity.ValStr4;
+            obj.Currency = oEntity.ValStr5;
+            obj.AccountID = oEntity.ValStr6;
+            obj.AccountName = oEntity.ValStr7;
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+    }
+
+    public class dgCboBankTransP : Wpf256.CustomControls.dgComboMul
+    {
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgCboBankTransP));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList()
+        {
+            BrlERP.brBankTransP oBrl = new BrlERP.brBankTransP();
+            try
+            {
+                List<EdlERP.enBankCheck> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.CityName).ToList();
+                foreach (EdlERP.enBankCheck oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.BankID,
+                        Name = oEntity.BankName.ToString(),
+                        ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.BankID, 3),
+                        ValStr1 = oEntity.BankName.ToString(),
+                        ValStr2 = oEntity.PostalCode.ToString(),
+                        ValStr3 = oEntity.ProvinceID.ToString(),
+                        ValStr4 = oEntity.CityName.ToString(),
+                        ValStr5 = oEntity.Currency.ToString(),
+                        ValStr6 = oEntity.AccountID.ToString(),
+                        ValStr7 = oEntity.AccountName.ToString(),
+                        ValInt1 = oEntity.CityID
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlERP.Finanzas.dgTranPBook obj = (EdlERP.Finanzas.dgTranPBook)dgParent.Items[dgParent.SelectedIndex];
+            obj.BankID = (int)oEntity.IdInt;
+            obj.BankName = oEntity.ValStr1;
+            obj.Currency = oEntity.ValStr5;
+            obj.AccountID = oEntity.ValStr6;
+            obj.AccountName = oEntity.ValStr7;
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+    }
+
+    public class dgCboBankTransT : Wpf256.CustomControls.dgComboMul
+    {
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgCboBankTransT));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList()
+        {
+            BrlERP.brBankTransT oBrl = new BrlERP.brBankTransT();
+            try
+            {
+                List<EdlERP.enBankTrans> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.Amount).ToList();
+                foreach (EdlERP.enBankTrans oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.BankID,
+                        Name = oEntity.BankName.ToString(),
+                        ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.BankID, 3),
+                        ValStr1 = oEntity.BankName.ToString(),
+                        ValStr2 = oEntity.TTypeName.ToString(),
+                        ValStr3 = oEntity.BankDate.ToString(),
+                        ValStr4 = oEntity.Amount.ToString(),
+                        ValStr5 = oEntity.Currency.ToString(),
+                        ValStr6 = oEntity.AccountID.ToString(),
+                        ValStr7 = oEntity.AccountName.ToString(),
+                        ValInt1 = oEntity.TTypeID,
+                        ValDec1 = oEntity.Amount,
+                        ValDte1 = oEntity.BankDate
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlERP.Finanzas.dgTranTBook obj = (EdlERP.Finanzas.dgTranTBook)dgParent.Items[dgParent.SelectedIndex];
+            obj.BankID = (int)oEntity.IdInt;
+            obj.BankName = oEntity.ValStr1;
+            obj.Currency = oEntity.ValStr5;
+            obj.AccountID = oEntity.ValStr6;
+            obj.AccountName = oEntity.ValStr7;
+            obj.BankDate = oEntity.ValDte1;
+            obj.Amount = oEntity.ValDec1;
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
     }

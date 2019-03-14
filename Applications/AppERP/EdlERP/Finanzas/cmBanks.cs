@@ -5,13 +5,16 @@ using System.Text;
 
 namespace EdlERP
 {
+    #region enBank
     public class enBank
     {
         public int BankID { get; set; }
         public string Name { get; set; }
         public bool Active { get; set; }
     }
+    #endregion
 
+    #region cmBank
     public class cmBank : Edl256.cmCRUD
     {
         private int _bankid;
@@ -41,8 +44,10 @@ namespace EdlERP
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
     }
+    #endregion
 
-    public class enBankCheckT
+    #region enBankCheck
+    public class enBankCheck
     {
         public string BankCityID { get; set; }
         public int BankID { get; set; }
@@ -51,5 +56,9 @@ namespace EdlERP
         public string CityName { get; set; }
         public string ProvinceID { get; set; }
         public string PostalCode { get; set; }
+        public string Currency { get; set; }
+        public string AccountID { get; set; }
+        public string AccountName { get; set; }
     }
+    #endregion
 }

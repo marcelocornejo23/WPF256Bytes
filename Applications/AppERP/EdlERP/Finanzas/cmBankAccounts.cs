@@ -212,4 +212,19 @@ namespace EdlERP
         public int BankID { get; set; }
     }
     #endregion
+
+    #region enBankTrans
+    public class enBankTrans
+    {
+        public int BankID { get; set; }
+        public string BankName { get; set; }
+        public int TTypeID { get; set; }
+        public string TTypeName { get; set; }
+        public DateTime BankDate { get; set; }
+        public decimal Amount { get; set; }
+        public string Currency { get; set; }
+        public string AccountID { get; set; }
+        public string AccountName { get; set; }
+    }
+    #endregion
 }
