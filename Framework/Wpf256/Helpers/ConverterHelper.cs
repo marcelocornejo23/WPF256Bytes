@@ -11,6 +11,24 @@ using System.Globalization;
 
 namespace Wpf256
 {
+    #region DateTimeConverter
+    public class DateTimeConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            if (value != null && value is DateTime && (DateTime)value < new DateTime(2, 1, 1))
+            {
+                return string.Empty;
+            }
+            else
+                return value;
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+    #endregion
     #region CaseConverter
     public class CaseConverter : IValueConverter
     {

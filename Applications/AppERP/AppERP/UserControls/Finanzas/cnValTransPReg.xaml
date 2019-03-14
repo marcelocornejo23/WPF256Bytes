@@ -48,7 +48,7 @@
                 <cc:dgDatePickerColumn Header="FECHA" Width="55">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding CheckDate, StringFormat=\{0:dd/MM/yy\}}" HorizontalAlignment="Center"/>
+                            <TextBlock Style="{DynamicResource TextBlockCheckDateStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
