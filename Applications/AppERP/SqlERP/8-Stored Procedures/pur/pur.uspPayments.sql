@@ -1,11 +1,11 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetAccountsPen]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetAccountsPen]
+	OBJECT_ID(N'[pur].[uspGetAccountsPen]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetAccountsPen]
 GO
 
-Create Procedure [sal].[uspGetAccountsPen]
+Create Procedure [pur].[uspGetAccountsPen]
 (
-	@CustomerID int,@InvTypeID int,
+	@SupplierID int,@InvTypeID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -15,24 +15,20 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
-			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
-			DiscFinc=isnull(b.DiscFinc,0),
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
-		From [sal].[Accounts] a
-		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
-		Where a.CustomerID=@CustomerID and a.InvTypeID=@InvTypeID
+		From [pur].[Accounts] a
+		Where a.SupplierID=@SupplierID 
+			and (a.InvTypeID=@InvTypeID or @InvTypeID=0)
 			and substring(a.Doc,1,2) In ('FC','ND')
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 			and a.DocDate>@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
-			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
-			DiscFinc=isnull(b.DiscFinc,0),
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
-		From [sal].[Accounts] a
-		Left Outer Join [sal].[Invoices] b On a.Doc='NC' and a.DocID=b.DocID
-		Where a.CustomerID=@CustomerID and a.InvTypeID=@InvTypeID
-			and substring(a.Doc,1,2) In ('RE','NC')
+		From [pur].[Accounts] a
+		Where a.SupplierID=@SupplierID 
+			and (a.InvTypeID=@InvTypeID or @InvTypeID=0)
+			and substring(a.Doc,1,2) In ('OP','NC')
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 		Set @Flag=@@Rowcount
 	End Try

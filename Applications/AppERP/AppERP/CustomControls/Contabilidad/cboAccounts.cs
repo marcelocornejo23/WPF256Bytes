@@ -67,7 +67,6 @@ namespace AppERP
         #endregion
     }
 
-    #region dgCboAccounts
     public class dgCboAccounts : Wpf256.CustomControls.dgComboBox
     {
         #region GetList
@@ -101,5 +100,4 @@ namespace AppERP
         }
         #endregion
     }
-    #endregion
 }

@@ -36,7 +36,7 @@
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding City}" 
                     Header="PLAZA" Width="74" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>>
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/> 
                 <cc:dgTemplateColumn Header="NUMERO" Width="60">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

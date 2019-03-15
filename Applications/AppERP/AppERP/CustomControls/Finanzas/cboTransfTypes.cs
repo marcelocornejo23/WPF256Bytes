@@ -44,4 +44,44 @@ namespace AppERP
         }
         #endregion
     }
+
+    public class dgCboTransfTypes : Wpf256.CustomControls.dgComboBox
+    {
+        #region GetList
+        public override void GetList()
+        {
+            BrlERP.brTransfTypes oBrl = new BrlERP.brTransfTypes();
+            try
+            {
+                List<EdlERP.enTransfType> oEntities = oBrl.GetList();
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                foreach (EdlERP.enTransfType oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.TTypeID,
+                        Name = oEntity.Name.ToString(),
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlERP.Finanzas.dgTranPBook obj = (EdlERP.Finanzas.dgTranPBook)dgParent.Items[dgParent.SelectedIndex];
+            obj.TTypeID = (int)oEntity.IdInt;
+            obj.TTypeName = oEntity.Name;
+        }
+        #endregion
+    }
 }

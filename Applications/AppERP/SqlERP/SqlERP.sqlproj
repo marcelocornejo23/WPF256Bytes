@@ -224,8 +224,6 @@
     <None Include="2-Tables\gen\gen.tbVarParams.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRepCtrlNumsInv.sql" />
     <None Include="8-Stored Procedures\fin\fin.spCashDocs.sql" />
-    <None Include="8-Stored Procedures\zzz\sal.uspPayments.sql" />
-    <None Include="8-Stored Procedures\zzz\pur.uspPayments.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -576,5 +574,11 @@
     <None Include="8-Stored Procedures\acc\acc.spRegEntries.sql" />
     <None Include="8-Stored Procedures\acc\acc.spRepIva.sql" />
     <None Include="8-Stored Procedures\acc\acc.spRepIvaSiap.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\pur\pur.uspPayments.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\sal\sal.uspPayments.sql" />
   </ItemGroup>
 </Project>

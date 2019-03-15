@@ -37,12 +37,12 @@
                 <cc:dgTemplateColumn Header="TIPO" Width="134" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                            <TextBlock Text="{Binding TTypeName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <erp:dgCboBankTransP x:Name="cbo" Style="{DynamicResource gendgBanksStyle}"/>
+                            <erp:dgCboTransfTypes x:Name="cbo" Style="{DynamicResource ComboBoxGridStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
