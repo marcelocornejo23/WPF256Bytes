@@ -34,18 +34,9 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="PLAZA" Width="74" IsReadOnly="False">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding City}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <erp:dgCboCities x:Name="cbo" Style="{DynamicResource gendgCitiesStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
+                <DataGridTextColumn Binding="{Binding City}" 
+                    Header="PLAZA" Width="74" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>>
                 <cc:dgTemplateColumn Header="NUMERO" Width="60">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

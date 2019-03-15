@@ -398,24 +398,23 @@ Create Procedure [fin].[uspGetBanksTransT]
 As
 Begin
 	Begin Try
-		Select a.BankID,BankName=a.Name,b.CityID,
-			CityName=isnull(b.Name,''),
-			PostalCode=isnull(b.PostalCode,''),
-			ProvinceID=isnull(b.ProvinceID,''),
-			Currency=isnull(d.Currency,''),
-			AccountID=a.AccPDebID,AccountName=isnull(e.Name,'')
-			From [fin].[BankAccounts] a
-			Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
-			Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
-			Left Outer Join [fin].[Currencies] d On d.CurrencyID=a.CurrencyID
-			Left Outer Join [acc].[Accounts] e On e.AccountID=a.AccPDebID
-			Where a.BankID=@BankID and a.BTypeID in (1,2,3)
+		Select a.TBankID,a.BankDate,a.Amount,
+			a.BankID,BankName=isnull(b.Name,''),
+			a.TTypeID,TTypeName=isnull(e.Name,''),
+			Currency=isnull(c.Currency,''),
+			AccountID=b.AccPTraID,AccountName=isnull(d.Name,'')
+			From [fin].[TransTBook] a
+			Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
+			Left Outer Join [fin].[Currencies] c On b.CurrencyID=c.CurrencyID
+			Left Outer Join [acc].[Accounts] d On d.AccountID=b.AccPTraID
+			Left Outer Join [fin].[TransfTypes] e On a.TTypeID=e.TTypeID
+			Where (a.BankID=@BankID or @BankID=0)
+				and a.DocIDO=0
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
-
 End	
 GO

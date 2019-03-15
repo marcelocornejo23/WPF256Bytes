@@ -232,22 +232,24 @@ namespace AppERP
             BrlERP.brBankTransT oBrl = new BrlERP.brBankTransT();
             try
             {
+                cboMaxItemsCollection = 1000;
                 List<EdlERP.enBankTrans> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Amount).ToList();
                 foreach (EdlERP.enBankTrans oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {
-                        IdInt = oEntity.BankID,
+                        IdInt = oEntity.TBankID,
                         Name = oEntity.BankName.ToString(),
                         ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.BankID, 3),
                         ValStr1 = oEntity.BankName.ToString(),
                         ValStr2 = oEntity.TTypeName.ToString(),
-                        ValStr3 = oEntity.BankDate.ToString(),
-                        ValStr4 = oEntity.Amount.ToString(),
+                        ValStr3 = oEntity.BankDate.ToString("dd/MM/yy"),
+                        ValStr4 = oEntity.Amount.ToString("#,###,###,###.00;;#"),
                         ValStr5 = oEntity.Currency.ToString(),
                         ValStr6 = oEntity.AccountID.ToString(),
                         ValStr7 = oEntity.AccountName.ToString(),
+                        ValInt0 = oEntity.BankID,
                         ValInt1 = oEntity.TTypeID,
                         ValDec1 = oEntity.Amount,
                         ValDte1 = oEntity.BankDate
@@ -269,8 +271,11 @@ namespace AppERP
         public override void ValueChanged()
         {
             EdlERP.Finanzas.dgTranTBook obj = (EdlERP.Finanzas.dgTranTBook)dgParent.Items[dgParent.SelectedIndex];
-            obj.BankID = (int)oEntity.IdInt;
+            obj.TBankID = (int)oEntity.IdInt;
+            obj.BankID = oEntity.ValInt0;
             obj.BankName = oEntity.ValStr1;
+            obj.TTypeID = oEntity.ValInt1;
+            obj.TTypeName = oEntity.ValStr2;
             obj.Currency = oEntity.ValStr5;
             obj.AccountID = oEntity.ValStr6;
             obj.AccountName = oEntity.ValStr7;

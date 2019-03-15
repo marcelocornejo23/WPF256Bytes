@@ -391,15 +391,20 @@ namespace EdlERP.Finanzas
         private string _currency;
 
         #region Properties
-        public int TBankID
+        public int BankID
         {
-            get { return _tbankid; }
-            set { _tbankid = value; RaisePropertyChanged("TBankID"); }
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
         }
         public string BankName
         {
             get { return _bankname; }
             set { _bankname = value; RaisePropertyChanged("BankName"); }
+        }
+        public int TTypeID
+        {
+            get { return _ttypeid; }
+            set { _ttypeid = value; RaisePropertyChanged("TTypeID"); }
         }
         public string TTypeName
         {
@@ -434,23 +439,13 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region Validation Unique
-        public int BankID
+        public int TBankID
         {
-            get { return _bankid; }
+            get { return _tbankid; }
             set
             {
-                _bankid = value;
-                RaisePropertyChanged("BankID");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
-        public int TTypeID
-        {
-            get { return _ttypeid; }
-            set
-            {
-                _ttypeid = value;
-                RaisePropertyChanged("TTypeID");
+                _tbankid = value;
+                RaisePropertyChanged("TBankID");
                 RaisePropertyChanged("UniqueID");
             }
         }
@@ -458,7 +453,7 @@ namespace EdlERP.Finanzas
         {
             get
             {
-                return BankID.ToString() + TTypeID.ToString();
+                return TBankID.ToString();
             }
         }
         #endregion

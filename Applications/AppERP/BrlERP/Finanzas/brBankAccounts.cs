@@ -367,15 +367,16 @@ namespace BrlERP
             List<EdlERP.enBankTrans> oEntities = new List<EdlERP.enBankTrans>();
             try
             {
-                DalERP.daBankTransP oDal = new DalERP.daBankTransP();
+                DalERP.daBankTransT oDal = new DalERP.daBankTransT();
                 DataTable dt = oDal.GetList(Convert.ToInt32(SearchText), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enBankTrans oEntity = new EdlERP.enBankTrans();
+                    oEntity.TBankID = Convert.ToInt32(dr["TBankID"].ToString());
                     oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
                     oEntity.BankName = dr["BankName"].ToString().Trim();
-                    oEntity.TTypeID = Convert.ToInt32(dr["CityID"].ToString());
-                    oEntity.TTypeName = dr["CityName"].ToString().Trim();
+                    oEntity.TTypeID = Convert.ToInt32(dr["TTypeID"].ToString());
+                    oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
                     oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.Currency = dr["Currency"].ToString().Trim();

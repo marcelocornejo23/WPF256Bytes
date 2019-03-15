@@ -27,8 +27,8 @@ CREATE TABLE [fin].[TransTBook](
 	[DocDate] [date] NOT NULL,
 	[DocI] [gen].[DocAccount] NOT NULL,
 	[DocIDI] [gen].[DocID] NOT NULL,
-	[DocO] [gen].[DocAccount] NOT NULL,
-	[DocIDO] [gen].[DocID] NOT NULL,
+	[DocO] [gen].[DocAccount] NOT NULL Default(''),
+	[DocIDO] [gen].[DocID] NOT NULL Default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_fin.TransTBook] PRIMARY KEY CLUSTERED 
 ([TBankID] ASC

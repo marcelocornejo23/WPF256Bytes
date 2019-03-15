@@ -216,6 +216,7 @@ namespace EdlERP
     #region enBankTrans
     public class enBankTrans
     {
+        public int TBankID { get; set; }
         public int BankID { get; set; }
         public string BankName { get; set; }
         public int TTypeID { get; set; }

@@ -29,17 +29,21 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <erp:dgCboBankTransP x:Name="cbo" dtgRowReset="True" 
-                                Style="{DynamicResource findgBankCheckPStyle}"/>
+                            <erp:dgCboBankTransT x:Name="cbo" dtgRowReset="True" 
+                                Style="{DynamicResource findgBankTransTStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding TTypeName}" 
                     Header="TIPO" Width="134" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
-                <DataGridTextColumn Binding="{Binding BankDate, StringFormat=\{0:dd/MM/yy\}}" 
-                    Header="FECHA" Width="55" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <cc:dgDatePickerColumn Header="FECHA" Width="55" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{DynamicResource TextBlockBankDateStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgDatePickerColumn>
                 <cc:dgTemplateColumn Header="IMPORTE" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
