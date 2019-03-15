@@ -24,7 +24,7 @@ GO
 Create Procedure [pur].[uspGetFacTypes]
 As
 Begin
-	Select FacTypeID,Name,InvTypeID,Active
+	Select FacTypeID,Name,InvTypeID,Active,AccAcrID
 		From [pur].[FacTypes]
 		Where Enabled=1
 End	

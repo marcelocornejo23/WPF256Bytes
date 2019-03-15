@@ -58,7 +58,7 @@
             cntIsRequired="true"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <erp:ccCboAccounts Grid.Row="3" x:Name="AccAcrID" 
-            Key="Cuenta Compra:" 
+            Key="Cuenta Ventas:" 
             valBinding="true" 
             valWidth="215"         
             Style="{DynamicResource accAccountStyle}"/>        
@@ -153,7 +153,7 @@
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
         <cc:ccLblTextBox Grid.Row="15" x:Name="RemCopDif" 
             cntTabOrder="17" Key="Nº de Copia Impresion Diferida:" 
-            cntMargin="135,0,0,0" lblWidth="160"
+            cntMargin="135,0,0,0" lblWidth="155"
             valBinding="True" valWidth="25" txtMaxLength="2"
             txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
@@ -165,7 +165,7 @@
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
         <cc:ccLblTextBox Grid.Row="16" x:Name="InvCopDif" 
             cntTabOrder="19" Key="Nº de Copia Impresion Diferida:" 
-            cntMargin="135,0,0,0" lblWidth="160"
+            cntMargin="135,0,0,0" lblWidth="155"
             valBinding="True" valWidth="25" txtMaxLength="2"
             txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
