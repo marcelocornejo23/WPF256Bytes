@@ -36,7 +36,7 @@ namespace AppERP
             def.DocLet = "X";
             _oNewContext = def;
             _oEntContext = new EdlERP.Finanzas.cmDocPayVar();
-            _oBrl = new BrlERP.Finanzas.brDocFincBase();
+            _oBrl = new BrlERP.Finanzas.brFincBase();
             InitializeComponent();
             EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
             dtgExpenses.ItemsSource = obj.Expenses;
@@ -66,7 +66,7 @@ namespace AppERP
             try
             {
                 EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
-                BrlERP.Finanzas.brDocFincBase oBrl = new BrlERP.Finanzas.brDocFincBase();
+                BrlERP.Finanzas.brFincBase oBrl = new BrlERP.Finanzas.brFincBase();
                 oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
             }
             catch (Exception ex)
@@ -82,7 +82,11 @@ namespace AppERP
             EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
             if (obj.DocID != 0)
             {
-
+                BrlERP.Finanzas.brDocsPayVarI oBrl = new BrlERP.Finanzas.brDocsPayVarI();
+                oBrl.GetDocsChecT(obj.ChecTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsTranT(obj.TranTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetExpensesDoc(obj.Expenses, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
             }
         }
         #endregion

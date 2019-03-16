@@ -7,7 +7,7 @@ using System.Data.SqlClient;
 
 namespace DalERP.Finanzas
 {
-    public class daDocFincBase
+    public class daFincBase
     {
         #region GetDocsCashs
         public DataTable GetDocsCashs(string DocTyp, int DocID, string UserLog)

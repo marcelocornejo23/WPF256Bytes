@@ -9,13 +9,13 @@ using System.Linq;
 
 namespace BrlERP.Finanzas
 {
-    public class brDocFincBase : Brl256.brDocs
+    public class brFincBase : Brl256.brDocs
     {
         #region GetDocsCashs
         public void GetDocsCashs(Edl256.FullObservableCollection<EdlERP.Finanzas.dgCashsBook> oCollection, 
             string DocTyp, int DocID, string UserLog)
         {
-            DalERP.Finanzas.daDocFincBase oDal = new DalERP.Finanzas.daDocFincBase();
+            DalERP.Finanzas.daFincBase oDal = new DalERP.Finanzas.daFincBase();
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgCashsBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgCashsBook>();
@@ -48,7 +48,7 @@ namespace BrlERP.Finanzas
         public void GetDocsChecT(Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook> oCollection,
             string DocTyp, int DocID, string UserLog)
         {
-            DalERP.Finanzas.daDocFincBase oDal = new DalERP.Finanzas.daDocFincBase();
+            DalERP.Finanzas.daFincBase oDal = new DalERP.Finanzas.daFincBase();
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook>();
@@ -84,7 +84,7 @@ namespace BrlERP.Finanzas
         public void GetDocsChecP(Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecPBook> oCollection,
             string DocTyp, int DocID, string UserLog)
         {
-            DalERP.Finanzas.daDocFincBase oDal = new DalERP.Finanzas.daDocFincBase();
+            DalERP.Finanzas.daFincBase oDal = new DalERP.Finanzas.daFincBase();
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecPBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecPBook>();
@@ -120,7 +120,7 @@ namespace BrlERP.Finanzas
         public void GetDocsTranT(Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranTBook> oCollection,
             string DocTyp, int DocID, string UserLog)
         {
-            DalERP.Finanzas.daDocFincBase oDal = new DalERP.Finanzas.daDocFincBase();
+            DalERP.Finanzas.daFincBase oDal = new DalERP.Finanzas.daFincBase();
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranTBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranTBook>();
@@ -154,7 +154,7 @@ namespace BrlERP.Finanzas
         public void GetDocsTranP(Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranPBook> oCollection,
             string DocTyp, int DocID, string UserLog)
         {
-            DalERP.Finanzas.daDocFincBase oDal = new DalERP.Finanzas.daDocFincBase();
+            DalERP.Finanzas.daFincBase oDal = new DalERP.Finanzas.daFincBase();
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranPBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranPBook>();

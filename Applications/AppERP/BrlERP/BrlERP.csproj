@@ -103,7 +103,9 @@
     <Compile Include="Finanzas\brCheckTBook.cs" />
     <Compile Include="Finanzas\brCheksBook.cs" />
     <Compile Include="Finanzas\brCurrencies.cs" />
-    <Compile Include="Finanzas\brDocFincBase.cs" />
+    <Compile Include="Finanzas\brFincBase.cs" />
+    <Compile Include="Finanzas\brPayVarE.cs" />
+    <Compile Include="Finanzas\brPayVarI.cs" />
     <Compile Include="Finanzas\brTransfTypes.cs" />
     <Compile Include="General\brAdmDocs.cs" />
     <Compile Include="General\brAppDocs.cs" />
