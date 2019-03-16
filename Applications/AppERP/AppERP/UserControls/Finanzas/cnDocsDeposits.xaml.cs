@@ -88,7 +88,10 @@ namespace AppERP
             EdlERP.Finanzas.cmDocDeposits obj = (EdlERP.Finanzas.cmDocDeposits)_oEntContext;
             if (obj.DocID != 0)
             {
-
+                BrlERP.Finanzas.brDocsDeposits oBrl = new BrlERP.Finanzas.brDocsDeposits();
+                oBrl.GetDocsChecT(obj.ChecTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsChecP(obj.ChecPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
             }
         }
         #endregion
@@ -129,7 +132,28 @@ namespace AppERP
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-
+            EdlERP.Finanzas.cmDocDeposits obj = (EdlERP.Finanzas.cmDocDeposits)_oEntContext;
+            BrlERP.Finanzas.brDocsDeposits oBrl = new BrlERP.Finanzas.brDocsDeposits();
+            try
+            {
+                oBrl.GetCheckTPen(obj.ChecTBook, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                if (obj.ChecTBook.Count == 0)
+                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");
+                else
+                {
+                    //EntityID.SetCtrEnabled(false);
+                    //InvTypeID.IsEnabled = false;
+                    //DateIni.IsEnabled = false;
+                    //DateEnd.IsEnabled = false;
+                    //btnSearch.IsEnabled = false;
+                    //dtgInvoices.IsEnabled = true;
+                    //dtgInvoices.SelectedIndex = 0;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         #endregion
 

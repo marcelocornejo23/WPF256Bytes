@@ -87,7 +87,11 @@ namespace AppERP
             EdlERP.Finanzas.cmDocTransCash obj = (EdlERP.Finanzas.cmDocTransCash)_oEntContext;
             if (obj.DocID != 0)
             {
-
+                BrlERP.Finanzas.brDocsTransCash oBrl = new BrlERP.Finanzas.brDocsTransCash();
+                oBrl.GetDocsChecT(obj.ChecTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsChecP(obj.ChecPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsTranP(obj.TranPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
             }
         }
         #endregion
