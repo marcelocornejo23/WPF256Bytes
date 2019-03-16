@@ -117,7 +117,7 @@ namespace AppERP
             {
                 BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
                 oBrl.GetDocsChecP(obj.ChecPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetDocsTranT(obj.TranTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsTranP(obj.TranPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                 oBrl.GetDocsChecT(obj.ChecTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                 oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
                 oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);

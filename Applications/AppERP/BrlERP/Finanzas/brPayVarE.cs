@@ -41,5 +41,65 @@ namespace BrlERP.Finanzas
             }
         }
         #endregion
+
+        #region AddData
+        public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalERP.Finanzas.daPayVarE oDal = new DalERP.Finanzas.daPayVarE();
+            string RetVal = "";
+            try
+            {
+                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
+                obj.Entity = null;
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathChecP = XmlPath + "/ChecPBook/dgChecPBook";
+                string XmlPathTranP = XmlPath + "/TranPBook/dgTranPBook";
+                string XmlPathCashs = XmlPath + "/CashsBook/dgCashsBook";
+                string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
+                string XmlPathExpenses = XmlPath + "/Expenses/dgExpenses";
+                RetVal = oDal.AddData(XmlPath, XmlEntity,
+                    XmlPathChecP, XmlPathTranP, XmlPathCashs,
+                    XmlPathEntry, XmlPathExpenses, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region UpdData
+        public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalERP.Finanzas.daPayVarE oDal = new DalERP.Finanzas.daPayVarE();
+            int Flag = -1;
+            try
+            {
+                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
+                obj.Entity = null;
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathChecP = XmlPath + "/ChecPBook/dgChecPBook";
+                string XmlPathTranP = XmlPath + "/TranPBook/dgTranPBook";
+                string XmlPathCashs = XmlPath + "/CashsBook/dgCashsBook";
+                string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
+                string XmlPathExpenses = XmlPath + "/Expenses/dgExpenses";
+                Flag = oDal.UpdData(XmlPath, XmlEntity,
+                    XmlPathChecP, XmlPathTranP, XmlPathCashs,
+                    XmlPathEntry, XmlPathExpenses, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return Flag;
+        }
+        #endregion
     }
 }

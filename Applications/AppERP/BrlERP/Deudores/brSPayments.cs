@@ -115,5 +115,69 @@ namespace BrlERP.Deudores
             }
         }
         #endregion
+
+        #region AddData
+        public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalERP.Deudores.daPayments oDal = new DalERP.Deudores.daPayments();
+            string RetVal = "";
+            try
+            {
+                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
+                obj.Entity = null;
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathChecT = XmlPath + "/ChecTBook/dgChecTBook";
+                string XmlPathTranT = XmlPath + "/TranTBook/dgTranTBook";
+                string XmlPathTaxes = XmlPath + "/TaxesBook/dgTaxesBook";
+                string XmlPathCashs = XmlPath + "/CashsBook/dgCashsBook";
+                string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
+                string XmlPathInvoices = XmlPath + "/Invoices/dgInvoices";
+                RetVal = oDal.AddData(XmlPath, XmlEntity,
+                    XmlPathChecT, XmlPathTranT,
+                    XmlPathTaxes, XmlPathCashs,
+                    XmlPathEntry, XmlPathInvoices, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region UpdData
+        public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalERP.Deudores.daPayments oDal = new DalERP.Deudores.daPayments();
+            int Flag = -1;
+            try
+            {
+                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
+                obj.Entity = null;
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathChecT = XmlPath + "/ChecTBook/dgChecTBook";
+                string XmlPathTranT = XmlPath + "/TranTBook/dgTranTBook";
+                string XmlPathTaxes = XmlPath + "/TaxesBook/dgTaxesBook";
+                string XmlPathCashs = XmlPath + "/CashsBook/dgCashsBook";
+                string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
+                string XmlPathInvoices = XmlPath + "/Invoices/dgInvoices";
+                Flag = oDal.UpdData(XmlPath, XmlEntity,
+                    XmlPathChecT, XmlPathTranT,
+                    XmlPathTaxes, XmlPathCashs,
+                    XmlPathEntry, XmlPathInvoices, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return Flag;
+        }
+        #endregion
     }
 }
