@@ -11,18 +11,19 @@ namespace BrlERP.Finanzas
 {
     public class brDocFincBase : Brl256.brDocs
     {
-        #region GetDocsCash
-        public void GetDocsCash(Edl256.FullObservableCollection<EdlERP.Finanzas.dgCashsBook> oCollection, 
+        #region GetDocsCashs
+        public void GetDocsCashs(Edl256.FullObservableCollection<EdlERP.Finanzas.dgCashsBook> oCollection, 
             string DocTyp, int DocID, string UserLog)
         {
             DalERP.Finanzas.daDocFincBase oDal = new DalERP.Finanzas.daDocFincBase();
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgCashsBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgCashsBook>();
-                DataTable dt = oDal.GetDocsCash(DocTyp, DocID, UserLog);
+                DataTable dt = oDal.GetDocsCashs(DocTyp, DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Finanzas.dgCashsBook oEntity = new EdlERP.Finanzas.dgCashsBook();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.CashID = Bdl256.fnHelper.ConvertToInt32(dr["CashID"]);
                     oEntity.CashName = dr["CashName"].ToString().Trim();
                     oEntity.ShortName = dr["ShortName"].ToString().Trim();
@@ -35,6 +36,146 @@ namespace BrlERP.Finanzas
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.OrdNum).ThenBy(x=>x.CashID));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetDocsChecT
+        public void GetDocsChecT(Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook> oCollection,
+            string DocTyp, int DocID, string UserLog)
+        {
+            DalERP.Finanzas.daDocFincBase oDal = new DalERP.Finanzas.daDocFincBase();
+            try
+            {
+                Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook>();
+                DataTable dt = oDal.GetDocsChecT(DocTyp, DocID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Finanzas.dgChecTBook oEntity = new EdlERP.Finanzas.dgChecTBook();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.TBankID = Bdl256.fnHelper.ConvertToInt32(dr["TBankID"]);
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
+                    oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.BankName).ThenBy(x => x.CheckNum));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetDocsChecP
+        public void GetDocsChecP(Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecPBook> oCollection,
+            string DocTyp, int DocID, string UserLog)
+        {
+            DalERP.Finanzas.daDocFincBase oDal = new DalERP.Finanzas.daDocFincBase();
+            try
+            {
+                Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecPBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecPBook>();
+                DataTable dt = oDal.GetDocsChecT(DocTyp, DocID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Finanzas.dgChecPBook oEntity = new EdlERP.Finanzas.dgChecPBook();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.TBankID = Bdl256.fnHelper.ConvertToInt32(dr["TBankID"]);
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
+                    oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.BankName).ThenBy(x => x.CheckNum));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetDocsTranT
+        public void GetDocsTranT(Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranTBook> oCollection,
+            string DocTyp, int DocID, string UserLog)
+        {
+            DalERP.Finanzas.daDocFincBase oDal = new DalERP.Finanzas.daDocFincBase();
+            try
+            {
+                Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranTBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranTBook>();
+                DataTable dt = oDal.GetDocsChecT(DocTyp, DocID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Finanzas.dgTranTBook oEntity = new EdlERP.Finanzas.dgTranTBook();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.TBankID = Bdl256.fnHelper.ConvertToInt32(dr["TBankID"]);
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.TTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TTypeID"]);
+                    oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
+                    oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.BankName).ThenBy(x => x.TTypeName));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetDocsTranP
+        public void GetDocsTranP(Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranPBook> oCollection,
+            string DocTyp, int DocID, string UserLog)
+        {
+            DalERP.Finanzas.daDocFincBase oDal = new DalERP.Finanzas.daDocFincBase();
+            try
+            {
+                Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranPBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranPBook>();
+                DataTable dt = oDal.GetDocsChecT(DocTyp, DocID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Finanzas.dgTranPBook oEntity = new EdlERP.Finanzas.dgTranPBook();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.TBankID = Bdl256.fnHelper.ConvertToInt32(dr["TBankID"]);
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.TTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TTypeID"]);
+                    oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
+                    oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.BankName).ThenBy(x => x.TTypeName));
             }
             catch (Exception ex)
             {

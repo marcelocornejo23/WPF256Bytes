@@ -224,6 +224,7 @@
     <None Include="2-Tables\gen\gen.tbVarParams.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRepCtrlNumsInv.sql" />
     <None Include="8-Stored Procedures\fin\fin.spCashDocs.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spFincBase.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

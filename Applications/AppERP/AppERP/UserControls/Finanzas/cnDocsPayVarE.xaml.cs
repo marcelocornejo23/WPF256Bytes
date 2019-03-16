@@ -67,7 +67,7 @@ namespace AppERP
             {
                 EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
                 BrlERP.Finanzas.brDocFincBase oBrl = new BrlERP.Finanzas.brDocFincBase();
-                oBrl.GetDocsCash(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
             }
             catch (Exception ex)
             {
