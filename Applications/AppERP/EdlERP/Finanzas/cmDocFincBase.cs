@@ -1139,6 +1139,10 @@ namespace EdlERP.Finanzas
     #region dgInvoices
     public class dgInvoices : Edl256.dgDocDetail
     {
+        private int _entityid;
+        private string _entityname;
+        private int _invtypeid;
+        private string _invtypename;
         private string _doc;
         private DateTime _expdate;
         private DateTime _docdate;
@@ -1150,6 +1154,26 @@ namespace EdlERP.Finanzas
         private decimal _amountpag;
 
         #region Properties
+        public int EntityID
+        {
+            get { return _entityid; }
+            set { _entityid = value; RaisePropertyChanged("EntityID"); }
+        }
+        public string EntityName
+        {
+            get { return _entityname; }
+            set { _entityname = value; RaisePropertyChanged("EntityName"); }
+        }
+        public int InvTypeID
+        {
+            get { return _invtypeid; }
+            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
+        }
+        public string InvTypeName
+        {
+            get { return _invtypename; }
+            set { _invtypename = value; RaisePropertyChanged("InvTypeName"); }
+        }
         public string Doc
         {
             get { return _doc; }

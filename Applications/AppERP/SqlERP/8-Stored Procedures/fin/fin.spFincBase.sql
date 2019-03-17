@@ -11,7 +11,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.CashID,b.AccountID,c.Currency,
+		Select DocID=isnull(e.DocID,0),a.CashID,b.AccountID,c.Currency,
 			CashName=isnull(b.Name,''),
 			ShortName=case when b.ShortName='' then b. Name else b.ShortName end,
 			CurrencyName=isnull(c.Name,''),
@@ -24,7 +24,7 @@ Begin
 			Left Outer Join [fin].[CashBook] e On e.DocID=@DocID and a.CashID=e.CashID 
 			Where a.DocTyp=@DocTyp
 		Union
-		Select a.CashID,b.AccountID,c.Currency,
+		Select a.DocID,a.CashID,b.AccountID,c.Currency,
 			CashName=isnull(b.Name,''),
 			ShortName=case when b.ShortName='' then b. Name else b.ShortName end,
 			CurrencyName=isnull(c.Name,''),
@@ -37,7 +37,7 @@ Begin
 			Where a.DocID=@DocID and a.CashID Not In 
 				(Select CashID From [fin].[CashDocs] Where DocTyp=@DocTyp)
 		Union
-		Select CashID=0,d.AccountID,c.Currency,
+		Select DocID=0,CashID=0,d.AccountID,c.Currency,
 			CashName='AJUSTES',ShortName='AJUSTES',
 			CurrencyName=isnull(c.Name,''),
 			AccountName=isnull(d.Name,''),

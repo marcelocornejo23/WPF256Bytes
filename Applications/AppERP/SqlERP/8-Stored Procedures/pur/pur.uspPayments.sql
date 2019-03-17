@@ -15,20 +15,43 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			a.InvTypeID,InvTypeName=isnull(d.Name,''),
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
 		From [pur].[Accounts] a
-		Where a.SupplierID=@SupplierID 
+		Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
+		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Left Outer Join [pur].[InvTypes] d On a.InvTypeID=d.InvTypeID
+		Where a.SupplierID=@SupplierID
 			and (a.InvTypeID=@InvTypeID or @InvTypeID=0)
 			and substring(a.Doc,1,2) In ('FC','ND')
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 			and a.DocDate>@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			a.InvTypeID,InvTypeName=isnull(d.Name,''),
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [pur].[Accounts] a
-		Where a.SupplierID=@SupplierID 
+		Left Outer Join [pur].[Invoices] b On a.Doc='NC' and a.DocID=b.DocID
+		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Left Outer Join [pur].[InvTypes] d On a.InvTypeID=d.InvTypeID
+		Where a.SupplierID=@SupplierID
 			and (a.InvTypeID=@InvTypeID or @InvTypeID=0)
-			and substring(a.Doc,1,2) In ('OP','NC')
+			and substring(a.Doc,1,2)='NC'
+			and a.AmountDoc<>a.AmountPay+a.AmountPan
+		Union
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			a.InvTypeID,InvTypeName=isnull(d.Name,''),
+			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
+		From [pur].[Accounts] a
+		Left Outer Join [pur].[Payments] b On a.DocID=b.DocID
+		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Left Outer Join [pur].[InvTypes] d On a.InvTypeID=d.InvTypeID
+		Where a.SupplierID=@SupplierID
+			and (a.InvTypeID=@InvTypeID or @InvTypeID=0)
+			and substring(a.Doc,1,2)='OP'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 		Set @Flag=@@Rowcount
 	End Try

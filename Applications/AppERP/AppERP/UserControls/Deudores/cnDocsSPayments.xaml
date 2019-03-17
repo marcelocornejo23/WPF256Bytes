@@ -80,18 +80,29 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>                    
                 </Grid.RowDefinitions>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="Note" 
                     valBinding="True" cntMargin="0,0,20,0" 
                     lblWidth="30" Key="Obs:"
-                    valWidth="290" txtHeight="45"          
+                    valWidth="290" txtHeight="20"          
                     Style="{DynamicResource genNoteStyle}"/>
-                <erp:ccCboSInvTypeCust Grid.Row="1" x:Name="InvTypeID" 
+                
+                <cc:ccLblDatePicker Grid.Row="1" x:Name="PrvDate" 
+                    lblWidth="90" Key="Recibo Provisorio:" cntMargin="30,0,0,0"   
+                    valBinding="True" 
+                    Style="{DynamicResource wpfDateStyle}"/>
+                <cc:ccLblTextBox Grid.Row="1" x:Name="PrvNum" 
+                    valBinding="True" Key="Numero:" lblWidth="50"
+                    cntMargin="210,0,0,0"  
+                    Style="{DynamicResource genDocNumStyle}"/>                
+                
+                <erp:ccCboSInvTypeCust Grid.Row="2" x:Name="InvTypeID" 
                     Key="Tipo:" lblWidth="30"
                     valBinding="true" 
                     valWidth="220" cntMargin="0,0,0,0"  
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <cc:ccButton  Grid.Row="1" x:Name="btnSearch"  
+                <cc:ccButton  Grid.Row="2" x:Name="btnSearch"  
                     Content="BUSCAR" ToolTip="Buscar" 
                     IsEnabled="False"       
                     Width="60" Margin="265,0,20,5"

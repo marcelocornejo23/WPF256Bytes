@@ -15,11 +15,15 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
+			a.InvTypeID,InvTypeName=isnull(d.Name,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
+		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [sal].[InvTypes] d On a.InvTypeID=d.InvTypeID
 		Where a.CustomerID=@CustomerID
 			and (a.InvTypeID=@InvTypeID or @InvTypeID=0)
 			and substring(a.Doc,1,2) In ('FC','ND')
@@ -27,14 +31,32 @@ Begin
 			and a.DocDate>@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
+			a.InvTypeID,InvTypeName=isnull(d.Name,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[Invoices] b On a.Doc='NC' and a.DocID=b.DocID
+		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [sal].[InvTypes] d On a.InvTypeID=d.InvTypeID
 		Where a.CustomerID=@CustomerID
 			and (a.InvTypeID=@InvTypeID or @InvTypeID=0)
-			and substring(a.Doc,1,2) In ('RE','NC')
+			and substring(a.Doc,1,2)='NC'
+			and a.AmountDoc<>a.AmountPay+a.AmountPan
+		Union
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
+			a.InvTypeID,InvTypeName=isnull(d.Name,''),
+			FinDate='19000101',	DiscFinc=0,
+			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
+		From [sal].[Accounts] a
+		Left Outer Join [sal].[Payments] b On a.DocID=b.DocID
+		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [sal].[InvTypes] d On a.InvTypeID=d.InvTypeID
+		Where a.CustomerID=@CustomerID
+			and (a.InvTypeID=@InvTypeID or @InvTypeID=0)
+			and substring(a.Doc,1,2)='RE'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 		Set @Flag=@@Rowcount
 	End Try
