@@ -120,8 +120,8 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
-                obj.CustInvID = CustPayID.oEntity.CustInvID;
-                obj.InvTypeID = CustPayID.oEntity.InvTypeID;
+                obj.SCustInvID = CustPayID.oEntity.CustInvID;
+                obj.SInvTypeID = CustPayID.oEntity.InvTypeID;
             }
         }
         #endregion
@@ -208,7 +208,7 @@ namespace AppERP
                 else
                 {
                     EntityID.SetCtrEnabled(false);
-                    InvTypeID.IsEnabled = false;
+                    CustPayID.IsEnabled = false;
                     DateIni.IsEnabled = false;
                     DateEnd.IsEnabled = false;
                     btnSearch.IsEnabled = false;

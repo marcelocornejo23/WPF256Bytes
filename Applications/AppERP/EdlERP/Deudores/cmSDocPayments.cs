@@ -36,6 +36,9 @@ namespace EdlERP.Deudores
             get { return _prvnum; }
             set { _prvnum = value; RaisePropertyChanged("PrvNum"); }
         }
+
+        public int SCustInvID { get; set; }
+        public int SInvTypeID { get; set; }
         #endregion
 
         public cmDocPayments()
