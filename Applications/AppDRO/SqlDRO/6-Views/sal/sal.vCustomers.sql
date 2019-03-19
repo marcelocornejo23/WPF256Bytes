@@ -25,7 +25,7 @@ As
 			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),VacationsDateEnd,112)
 			then 1 else 0 end,VacationsDateIni,VacationsDateEnd,
 		a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,
-		a.NoteInv,a.NoteDoc,a.NoteDel,a.ATypeID,a.Gln,a.GlnActive,
+		a.CustPayID,a.NoteInv,a.NoteDoc,a.NoteDel,a.ATypeID,a.Gln,a.GlnActive,
 		a.InvTypeID,a.SPersonID,a.SManagerID,a.AManagerID,a.PListID,
 		a.FinPrice,a.DocTypeID,a.RemCopies,a.InvCopies,a.InvProd,a.PanelGroupID,
 		IvaName=isnull(e.Name,''),PayTypeName=isnull(f.Name,'')

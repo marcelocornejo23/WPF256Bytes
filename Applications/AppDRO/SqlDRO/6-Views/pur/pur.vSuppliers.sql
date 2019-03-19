@@ -23,7 +23,7 @@ As
 			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),VacationsDateEnd,112)
 			then 1 else 0 end,VacationsDateIni,VacationsDateEnd,
 		a.InvTypeID,a.InvProd,a.NoteDoc,
-		a.NoteInv,a.ATypeID,a.Gln,a.GlnActive,a.PanelGroupID
+		a.NoteInv,a.SuppPayID,a.ATypeID,a.Gln,a.GlnActive,a.PanelGroupID
 		From [pur].[Suppliers] a
 		Left Outer Join [gen].[vCities] b On a.CityID=b.CityID
 		Left Outer Join [acc].[Accounts] c On a.AccDeuID=c.AccountID

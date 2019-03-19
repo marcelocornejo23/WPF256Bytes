@@ -398,7 +398,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>                        
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="y_Name" 
                         Key="Nombre:" valWidth="335"
@@ -449,84 +450,87 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
 
-                    <erp:ccCboPaymentTypes Grid.Row="3" x:Name="PayTypeID" 
+                    <erp:ccCboCustomers Grid.Row="3" x:Name="CustPayID" 
+                        valBinding="true" Key="Cuenta Corriente:"
+                        Style="{DynamicResource gecCustomerStyle}"/>
+                    <erp:ccCboPaymentTypes Grid.Row="4" x:Name="PayTypeID" 
                         Key="Forma de Pago:" cntTabOrder="4"
                         valBinding="true" 
-                        valWidth="215"
+                        valWidth="200"
                         cntIsRequired="true"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="4" x:Name="DaysExp" 
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="DaysExp" 
                         cntTabOrder="4" Key="Vto. (Dias):" 
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="4" x:Name="Discount1" 
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="Discount1" 
                         Key="Descuentos Generales:" lblWidth="115"    
                         cntTabOrder="3"
                         valBinding="True" cntMargin="150,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="4" x:Name="Discount2" 
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="Discount2" 
                         Key=" + "  lblWidth="20"   
                         cntTabOrder="3"
                         valBinding="True" cntMargin="320,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="DaysFin" 
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="DaysFin" 
                         cntTabOrder="4" Key="Bonificacion (Dias):" 
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="DiscFinc" 
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="DiscFinc" 
                         Key="Descuento Financiero:" lblWidth="115"    
                         cntTabOrder="3"
                         valBinding="True" cntMargin="150,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <dro:ccCboSPriceList Grid.Row="6" x:Name="PListID" 
+                    <dro:ccCboSPriceList Grid.Row="7" x:Name="PListID" 
                         Key="Lista de Precio:" cntTabOrder="5" 
                         valBinding="true" valWidth="215"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="6" x:Name="FinPrice" 
+                    <cc:ccLblCheckBox Grid.Row="7" x:Name="FinPrice" 
                         Key="Precio Final:" cntTabOrder="3" 
                         valBinding="True" cntMargin="315,0,0,0"     
                         Style="{DynamicResource LblCheckBoxStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="7" x:Name="LimCredCtr" 
+                    <cc:ccLblCheckBox Grid.Row="8" x:Name="LimCredCtr" 
                         cntTabOrder="2" Key="Limite de Credito:" 
                         valBinding="True" 
                         Style="{DynamicResource LblCheckBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="7" x:Name="LimCredInv" 
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="LimCredInv" 
                         Key="Facturacion Pendiente de Pago:"     
                         cntTabOrder="3" lblWidth="220"
                         valBinding="True" cntMargin="120,0,0,0"     
                         Style="{DynamicResource wpfAmount2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="8" x:Name="LimCredDay" 
+                    <cc:ccLblTextBox Grid.Row="9" x:Name="LimCredDay" 
                         cntTabOrder="4" Key="Vencidos (Dias):" 
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="8" x:Name="LimCredVal" 
+                    <cc:ccLblTextBox Grid.Row="9" x:Name="LimCredVal" 
                         Key="Valores Pendientes de Acreditacion:"     
                         cntTabOrder="5" lblWidth="220"
                         valBinding="True" cntMargin="120,0,0,0"     
                         Style="{DynamicResource wpfAmount2DecStyle}"/>
-                    <erp:ccCboDocTypes Grid.Row="9" x:Name="DocTypeID" 
+                    <erp:ccCboDocTypes Grid.Row="10" x:Name="DocTypeID" 
                         Key="Comprobantes:" cntTabOrder="4"
                         valBinding="true" valWidth="215"
                         Style="{DynamicResource LbvComboBoxStyle}"/>                    
-                    <cc:ccLblTextBox Grid.Row="10" x:Name="RemCopies" 
+                    <cc:ccLblTextBox Grid.Row="11" x:Name="RemCopies" 
                         cntTabOrder="4" Key="Copias Remitos:" 
                         valBinding="True" valWidth="30" txtMaxLength="2"
                         txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="10" x:Name="InvCopies" 
+                    <cc:ccLblTextBox Grid.Row="11" x:Name="InvCopies" 
                         cntTabOrder="4" Key="Copias Facturas:" cntMargin="185,0,0,0"
                         valBinding="True" valWidth="30" txtMaxLength="2"
                         txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="11" x:Name="NoteInv" 
+                    <cc:ccLblTextBox Grid.Row="12" x:Name="NoteInv" 
                         cntTabOrder="18" Key="Nota al Pie en Facturas:"
                         valBinding="true" lblWidth="140" 
                         valWidth="330" txtHeight="40"
                         Style="{DynamicResource genNoteHStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="12" x:Name="NoteDoc" 
+                    <cc:ccLblTextBox Grid.Row="13" x:Name="NoteDoc" 
                         cntTabOrder="18" Key="Disposicion de la Documentacion:"
                         valBinding="true" lblWidth="140" 
                         valWidth="330" txtHeight="40"

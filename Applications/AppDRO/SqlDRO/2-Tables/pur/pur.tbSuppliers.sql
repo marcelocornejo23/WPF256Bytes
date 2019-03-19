@@ -61,6 +61,7 @@ CREATE TABLE [pur].[Suppliers](
 	[VacationsDateIni] [date] NULL,
 	[VacationsDateEnd] [date] NULL,
 	[NoteInv] [gen].[Note] NOT NULL,
+	[SuppPayID] [pur].[SupplierID] NOT NULL Default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

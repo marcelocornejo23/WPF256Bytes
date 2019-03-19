@@ -97,7 +97,7 @@ Begin
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
-					Note,Discount1,Discount2,DiscFinc,NoteInv,
+					Note,Discount1,Discount2,DiscFinc,NoteInv,SuppPayID,
 					ATypeID,Gln,GlnActive,InvTypeID,InvProd,NoteDoc,
 					VacationsDateIni,VacationsDateEnd,CreUser)
 				Select Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
@@ -106,7 +106,7 @@ Begin
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
-					Note,Discount1,Discount2,DiscFinc,NoteInv,
+					Note,Discount1,Discount2,DiscFinc,NoteInv,SuppPayID,
 					ATypeID,Gln,GlnActive,InvTypeID,InvProd,NoteDoc,
 					VacationsDateIni,VacationsDateEnd,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -116,7 +116,7 @@ Begin
 						IngBTypeID tinyint,IngBInsc char(10),DaysExp int,
 						AccDeuID char(7),AccAcrID char(7),DaysFin int,
 						Cai char(14),CaiExp smalldatetime,BankID int,
-						BankAccount char(16),CBU char(22),
+						BankAccount char(16),CBU char(22),SuppPayID int,
 						AddressStreet varchar(80),PanelGroupID int,
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
@@ -183,7 +183,7 @@ Begin
 					Cai=x.Cai,CaiExp=x.CaiExp,BankID=x.BankID,
 					BankAccount=x.BankAccount,CBU=x.CBU,
 					AddressStreet=x.AddressStreet,DaysFin=x.DaysFin,
-					AddressNumber=x.AddressNumber,
+					AddressNumber=x.AddressNumber,SuppPayID=x.SuppPayID,
 					AddressFloor=x.AddressFloor,NoteInv=x.NoteInv,
 					CityID=x.CityID,PostalCode=x.PostalCode,
 					Phone=x.Phone,Fax=x.Fax,Contact=x.Contact,
@@ -209,7 +209,7 @@ Begin
 						AddressStreet varchar(80),PanelGroupID int,
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
-						AddressNote varchar(200),CityID int,
+						AddressNote varchar(200),CityID int,SuppPayID int,
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),
 						Contact varchar(200),Schedule varchar(200),
@@ -262,7 +262,7 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pur].[Suppliers]
 				Set Name=x.Name,Active=x.Active,
-					SuppTypeID=x.SuppTypeID,
+					SuppTypeID=x.SuppTypeID,SuppPayID=x.SuppPayID,
 					Cuit=x.Cuit,IvaID=x.IvaID,DaysExp=x.DaysExp,
 					PayTypeID=x.PayTypeID,GciaTypeID=x.GciaTypeID,
 					GciaInsc=x.GciaInsc,IngBTypeID=x.IngBTypeID,
@@ -289,7 +289,7 @@ Begin
 						AddressStreet varchar(80),PanelGroupID int,
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
-						AddressNote varchar(200),CityID int,
+						AddressNote varchar(200),CityID int,SuppPayID int,
 						PostalCode char(8),Phone varchar(200),
 						Discount1 decimal,Discount2 decimal,DiscFinc decimal,
 						VacationsDateIni date,VacationsDateEnd date) x
@@ -396,7 +396,7 @@ Begin
 			accacrid,cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provinceid,provincename,
-			schedule,note,upduser,upddate,creuser,credate,noteinv,
+			schedule,note,upduser,upddate,creuser,credate,noteinv,supppayid,
 			accdeuname,accacrname,discount1,discount2,discfinc,
 			vacations,VacationsDateIni,VacationsDateEnd,panelgroupid,
 			invtypeid,invprod,notedoc,atypeid,gln,glnactive' 
