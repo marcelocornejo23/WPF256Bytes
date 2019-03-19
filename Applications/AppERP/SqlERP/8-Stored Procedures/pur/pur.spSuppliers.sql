@@ -93,7 +93,7 @@ Begin
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
-					Note,Discount1,Discount2,DiscFinc,NoteInv,
+					Note,Discount1,Discount2,DiscFinc,NoteInv,SuppPayID,
 					VacationsDateIni,VacationsDateEnd,CreUser)
 				Select Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
 					PayTypeID,DaysExp,DaysFin,GciaTypeID,GciaInsc,
@@ -101,7 +101,7 @@ Begin
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
-					Note,Discount1,Discount2,DiscFinc,NoteInv,
+					Note,Discount1,Discount2,DiscFinc,NoteInv,SuppPayID,
 					VacationsDateIni,VacationsDateEnd,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,SuppTypeID tinyint,
@@ -111,7 +111,7 @@ Begin
 						AccDeuID char(7),AccAcrID char(7),DaysFin int,
 						Cai char(14),CaiExp smalldatetime,BankID int,
 						BankAccount char(16),CBU char(22),
-						AddressStreet varchar(80),
+						AddressStreet varchar(80),SuppPayID int,
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
@@ -180,7 +180,7 @@ Begin
 					Discount1=x.Discount1,Discount2=x.Discount2,
 					VacationsDateIni=x.VacationsDateIni,
 					VacationsDateEnd=x.VacationsDateEnd,
-					UpdUser=@UserLog,UpdDate=GETDATE()
+					SuppPayID=x.SuppPayID,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Suppliers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,Name varchar(50),Active bit,AdmDoc bit,
@@ -190,7 +190,7 @@ Begin
 						AccDeuID char(7),AccAcrID char(7),DaysExp int,
 						Cai char(14),CaiExp smalldatetime,BankID int,
 						BankAccount char(16),CBU char(22),DaysFin int,
-						AddressStreet varchar(80),
+						AddressStreet varchar(80),SuppPayID int,
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
@@ -242,7 +242,7 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pur].[Suppliers]
 				Set Name=x.Name,Active=x.Active,
-					SuppTypeID=x.SuppTypeID,
+					SuppTypeID=x.SuppTypeID,SuppPayID=x.SuppPayID,
 					Cuit=x.Cuit,IvaID=x.IvaID,DaysExp=x.DaysExp,
 					PayTypeID=x.PayTypeID,GciaTypeID=x.GciaTypeID,
 					GciaInsc=x.GciaInsc,IngBTypeID=x.IngBTypeID,
@@ -260,7 +260,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,Name varchar(50),Active bit,
 						SuppGroupID tinyint,SuppTypeID tinyint,
-						TaxName varchar(50),Cuit char(11),
+						TaxName varchar(50),Cuit char(11),SuppPayID int,
 						IvaID tinyint,PayTypeID tinyint,GciaTypeID tinyint,
 						GciaInsc char(10),IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),DaysExp int,
@@ -376,7 +376,7 @@ Begin
 			accacrid,cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provinceid,provincename,
-			schedule,note,upduser,upddate,creuser,credate,noteinv,
+			schedule,note,upduser,upddate,creuser,credate,noteinv,supppayid,
 			accdeuname,accacrname,discount1,discount2,discfinc,
 			vacations,VacationsDateIni,VacationsDateEnd' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition

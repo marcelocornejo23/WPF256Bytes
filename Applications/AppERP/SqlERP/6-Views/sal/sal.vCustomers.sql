@@ -24,7 +24,7 @@ As
 			and Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),VacationsDateIni,112)
 			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),VacationsDateEnd,112)
 			then 1 else 0 end,VacationsDateIni,VacationsDateEnd,
-		a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,a.NoteInv,
+		a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,a.NoteInv,a.CustPayID,
 		IvaName=isnull(e.Name,''),PayTypeName=isnull(f.Name,'')
 		From [sal].[Customers] a
 		Left Outer Join [gen].[vCities] b On a.CityID=b.CityID

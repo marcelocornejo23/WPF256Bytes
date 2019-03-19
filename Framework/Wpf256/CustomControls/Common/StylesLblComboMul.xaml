@@ -867,6 +867,95 @@
         </Setter>
     </Style>
 
+    <Style x:Key="LbvComboMCEStyle" TargetType="{x:Type cc:ccLblComboMul}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblComboMul}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                            <RowDefinition Name="row2"/>
+                        </Grid.RowDefinitions>
+                        <Grid Name="grd0" Grid.Row="0" HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Name="col00"/>
+                                <ColumnDefinition Name="col01"/>
+                            </Grid.ColumnDefinitions>
+                            <cc:bcTextBlock x:Name="lbl" Grid.Row="0" Grid.Column="0" Margin="0,0,5,0" 
+                                Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            <cc:bcComboMul x:Name="cbo" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left"
+                                Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                                UpdateSourceTrigger=PropertyChanged}" 
+                                Style="{DynamicResource ComboBoxBaseStyle}"     
+                                ItemContainerStyle="{DynamicResource ComboMulItemStyle}"
+                                VerticalAlignment="Top" VerticalContentAlignment="Center">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Margin="2" Text="{Binding Name}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </cc:bcComboMul>
+                        </Grid>
+                        <Grid Name="grd1" Grid.Row="1" HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Name="col10"/>
+                                <ColumnDefinition Name="col11"/>
+                                <ColumnDefinition Name="col12"/>
+                                <ColumnDefinition Name="col13"/>
+                                <ColumnDefinition Name="col14"/>
+                                <ColumnDefinition Name="col15"/>
+                            </Grid.ColumnDefinitions>
+                            <cc:bcTextBlock x:Name="lbl1" Grid.Row="1" Grid.Column="0" 
+                                Text="{Binding Key1, RelativeSource={RelativeSource TemplatedParent}}" 
+                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            <Border Name="bor1" Grid.Row="1" Grid.Column="1" Padding="2"
+                                BorderThickness="0.5" BorderBrush="Gray" Background="{DynamicResource ControlDisabledBackground}"
+                                HorizontalAlignment="Left" VerticalAlignment="Top">
+                                <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}" Margin="5,0,5,0"
+                                    Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            </Border>
+                            <cc:bcTextBlock x:Name="lbl2" Grid.Row="1" Grid.Column="2"
+                                Text="{Binding Key2, RelativeSource={RelativeSource TemplatedParent}}" 
+                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            <Border Name="bor2" Grid.Row="1" Grid.Column="3" Padding="2" 
+                                BorderThickness="0.5" BorderBrush="Gray" Background="{DynamicResource ControlDisabledBackground}"
+                                HorizontalAlignment="Left" VerticalAlignment="Top">
+                                <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}"  Margin="5,0,5,0" 
+                                    Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            </Border>
+                            <cc:bcTextBlock x:Name="lbl3" Grid.Row="1" Grid.Column="4"
+                                Text="{Binding Key3, RelativeSource={RelativeSource TemplatedParent}}" 
+                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            <Border Name="bor3" Grid.Row="1" Grid.Column="5" Padding="2" 
+                                BorderThickness="0.5" BorderBrush="Gray" Background="{DynamicResource ControlDisabledBackground}"
+                                HorizontalAlignment="Left" VerticalAlignment="Top">
+                                <cc:bcTextBlock x:Name="val3" Background="{DynamicResource ControlDisabledBackground}"  Margin="5,0,5,0" 
+                                    Text="{Binding Val3, RelativeSource={RelativeSource TemplatedParent}}"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="bor1" Property="Background" Value="{DynamicResource DisabledBackgroundBrush}"/>
+                            <Setter TargetName="val1" Property="Background" Value="{DynamicResource DisabledBackgroundBrush}"/>
+                            <Setter TargetName="bor2" Property="Background" Value="{DynamicResource DisabledBackgroundBrush}"/>
+                            <Setter TargetName="val2" Property="Background" Value="{DynamicResource DisabledBackgroundBrush}"/>
+                            <Setter TargetName="bor3" Property="Background" Value="{DynamicResource DisabledBackgroundBrush}"/>
+                            <Setter TargetName="val3" Property="Background" Value="{DynamicResource DisabledBackgroundBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="LbhComboMC1Style" TargetType="{x:Type cc:ccLblComboMul}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="cntVerticalOrientation" Value="False"/>

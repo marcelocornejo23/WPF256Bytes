@@ -97,10 +97,10 @@
                     cntMargin="210,0,0,0"  
                     Style="{DynamicResource genDocNumStyle}"/>                
                 
-                <erp:ccCboSInvTypeCust Grid.Row="2" x:Name="InvTypeID" 
-                    Key="Tipo:" lblWidth="30"
-                    valBinding="true" 
+                <erp:ccCboSSubAccounts Grid.Row="2" x:Name="CustPayID" 
+                    Key="Ctas:" lblWidth="30" valBinding="true" 
                     valWidth="220" cntMargin="0,0,0,0"  
+                    RaiseValueChanged="CustPayID_RaiseValueChanged"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccButton  Grid.Row="2" x:Name="btnSearch"  
                     Content="BUSCAR" ToolTip="Buscar" 

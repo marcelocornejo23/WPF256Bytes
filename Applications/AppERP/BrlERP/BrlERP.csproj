@@ -56,6 +56,7 @@
     <Compile Include="Acreedores\brPInvDes.cs" />
     <Compile Include="Acreedores\brPPayments.cs" />
     <Compile Include="Acreedores\brPRepInvoices.cs" />
+    <Compile Include="Acreedores\brSubAccounts.cs" />
     <Compile Include="Acreedores\brSupplierGroups.cs" />
     <Compile Include="Acreedores\brSuppliers.cs" />
     <Compile Include="Acreedores\brSupplierTypes.cs" />
@@ -92,6 +93,7 @@
     <Compile Include="Deudores\brSInvDes.cs" />
     <Compile Include="Deudores\brSPayments.cs" />
     <Compile Include="Deudores\brSRepInvoices.cs" />
+    <Compile Include="Deudores\brSubAccounts.cs" />
     <Compile Include="Finanzas\brBankExpenses.cs" />
     <Compile Include="Finanzas\brBanks.cs" />
     <Compile Include="Deudores\brCustomerTypes.cs" />

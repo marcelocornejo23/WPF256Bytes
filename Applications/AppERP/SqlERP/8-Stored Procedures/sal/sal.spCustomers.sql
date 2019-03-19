@@ -93,7 +93,7 @@ Begin
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
 					Discount1,Discount2,DiscFinc,
-					VacationsDateIni,VacationsDateEnd,NoteInv,
+					VacationsDateIni,VacationsDateEnd,NoteInv,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,CreUser)
 				Select Name,Active,AdmDoc,CustTypeID,PayTypeID,DaysExp,DaysFin,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
@@ -101,7 +101,7 @@ Begin
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
 					Discount1,Discount2,DiscFinc,
-					VacationsDateIni,VacationsDateEnd,NoteInv,
+					VacationsDateIni,VacationsDateEnd,NoteInv,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,
@@ -115,7 +115,7 @@ Begin
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
 						PostalCode char(8),Email varchar(200),
-						Phone varchar(200),Fax varchar(200),
+						Phone varchar(200),Fax varchar(200),CustPayID int,
 						Contact varchar(200),Schedule varchar(200),
 						Discount1 decimal,Discount2 decimal,DiscFinc decimal,
 						VacationsDateIni date,VacationsDateEnd date,
@@ -170,7 +170,7 @@ Begin
 					IngBInsc=x.IngBInsc,AccDeuID=x.AccDeuID,
 					AccAcrID=x.AccAcrID,DiscFinc=x.DiscFinc,
 					AddressStreet=x.AddressStreet,DaysFin=x.DaysFin,
-					AddressNumber=x.AddressNumber,
+					AddressNumber=x.AddressNumber,CustPayID=x.CustPayID,
 					AddressFloor=x.AddressFloor,NoteInv=x.NoteInv,
 					CityID=x.CityID,PostalCode=x.PostalCode,
 					Phone=x.Phone,Fax=x.Fax,Contact=x.Contact,
@@ -192,7 +192,7 @@ Begin
 						AddressStreet varchar(80),DaysFin int,
 						AddressNumber varchar(10),DaysExp int,
 						AddressFloor tinyint,Note varchar(250),
-						AddressNote varchar(200),CityID int,
+						AddressNote varchar(200),CityID int,CustPayID int,
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),NoteInv varchar(250),
 						Contact varchar(200),Schedule varchar(200),
@@ -257,12 +257,12 @@ Begin
 					VacationsDateEnd=x.VacationsDateEnd,
 					LimCredCtr=x.LimCredInv,LimCredInv=x.LimCredInv,
 					LimCredVal=x.LimCredVal,LimCredDay=x.LimCredDay,
-					UpdUser=@UserLog,UpdDate=GETDATE()
+					CustPayID=x.CustPayID,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[Customers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CustomerID int,Name varchar(50),Active bit,
 						CustTypeID tinyint,PayTypeID tinyint,
-						Cuit char(11),IvaID tinyint,
+						Cuit char(11),IvaID tinyint,CustPayID int,
 						GciaTypeID tinyint,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),
@@ -378,7 +378,7 @@ Begin
 			postalcode,cityid,cityname,citypostalcode,provinceid,provincename,email,
 			phone,fax,contact,schedule,note,upduser,upddate,creuser,credate,
 			accdeuname,accacrname,discount1,discount2,discfinc,
-			vacations,vacationsdateini,vacationsdateend,noteinv,
+			vacations,vacationsdateini,vacationsdateend,noteinv,custpayid,
 			limcredctr,limcredinv,limcredval,limcredday,ivaname,paytypename' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

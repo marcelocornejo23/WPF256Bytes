@@ -52,6 +52,16 @@
         <Setter Property="value0Path" Value="customerid"/>
     </Style>
 
+    <Style x:Key="gecCustomerStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource gecEntityStyle}">
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PROVEEDOR O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="Key" Value="Cliente:"/>
+        <Setter Property="value0Path" Value="customerid"/>
+    </Style>
+
     <Style x:Key="worCustomerStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource worEntityStyle}">
         <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL CLIENTE O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>

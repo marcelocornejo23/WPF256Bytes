@@ -69,6 +69,7 @@ namespace EdlERP
         private DateTime _vacationsdateini;
         private DateTime _vacationsdateend;
         private string _noteinv;
+        private int _supppayid;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int SupplierID
@@ -372,6 +373,11 @@ namespace EdlERP
         {
             get { return _noteinv; }
             set { _noteinv = value; RaisePropertyChanged("NoteInv"); }
+        }
+        public int SuppPayID
+        {
+            get { return _supppayid; }
+            set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
         }
         public string Flag
         {

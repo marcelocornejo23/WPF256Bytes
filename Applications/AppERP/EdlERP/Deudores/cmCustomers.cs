@@ -69,6 +69,7 @@ namespace EdlERP
         private decimal _limcredval;
         private int _limcredday;
         private string _noteinv;
+        private int _custpayid;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int CustomerID
@@ -372,6 +373,11 @@ namespace EdlERP
         {
             get { return _noteinv; }
             set { _noteinv = value; RaisePropertyChanged("NoteInv"); }
+        }
+        public int CustPayID
+        {
+            get { return _custpayid; }
+            set { _custpayid = value; RaisePropertyChanged("CustPayID"); }
         }
         public string Flag
         {

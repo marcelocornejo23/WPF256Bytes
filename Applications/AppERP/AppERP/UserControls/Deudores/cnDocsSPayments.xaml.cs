@@ -113,7 +113,16 @@ namespace AppERP
                     oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
                 }
             }
-            InvTypeID.UpdList(obj.CustomerID, false);
+            CustPayID.UpdList(obj.CustomerID, false);
+        }
+        private void CustPayID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            {
+                EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+                obj.CustInvID = CustPayID.oEntity.CustInvID;
+                obj.InvTypeID = CustPayID.oEntity.InvTypeID;
+            }
         }
         #endregion
 

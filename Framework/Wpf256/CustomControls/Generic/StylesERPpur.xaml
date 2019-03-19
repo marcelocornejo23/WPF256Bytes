@@ -51,7 +51,17 @@
         <Setter Property="Key" Value="Proveedor:"/>
         <Setter Property="value0Path" Value="supplierid"/>
     </Style>
-    
+
+    <Style x:Key="gecSupplierStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource gecEntityStyle}">
+        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PROVEEDOR O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="Key" Value="Proveedor:"/>
+        <Setter Property="value0Path" Value="supplierid"/>
+    </Style>
+
     <Style x:Key="gendgSupplierStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource gendgEntityStyle}">
         <Setter Property="SelectedValue" Value="{Binding Path=SupplierID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>

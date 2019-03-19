@@ -21,7 +21,8 @@ As
 		Vacations=case when VacationsDateIni is not null and VacationsDateEnd is not null
 			and Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),VacationsDateIni,112)
 			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),VacationsDateEnd,112)
-			then 1 else 0 end,VacationsDateIni,VacationsDateEnd,a.NoteInv
+			then 1 else 0 end,VacationsDateIni,VacationsDateEnd,
+		a.NoteInv,a.SuppPayID
 		From [pur].[Suppliers] a
 		Left Outer Join [gen].[vCities] b On a.CityID=b.CityID
 		Left Outer Join [acc].[Accounts] c On a.AccDeuID=c.AccountID
