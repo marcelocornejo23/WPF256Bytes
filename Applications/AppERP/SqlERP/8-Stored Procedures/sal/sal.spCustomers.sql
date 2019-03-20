@@ -72,6 +72,7 @@ GO
 Create Procedure [sal].[uspAddCrudCustomers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPathSubAccounts varchar(100),
 	@XmlPathAdmDocs varchar(100),@XmlPathFacTypes varchar(100),
 	@XmlPathPercepcionesIB varchar(100),@XmlPathTaxes varchar(100),
 	@UserLog varchar(20),@RetVal Varchar(100) output
@@ -123,6 +124,7 @@ Begin
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
+			Exec [sal].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [sal].[uspUpdCrudAdmDocCust] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
 			Exec [sal].[uspUpdCrudFacTypeCust] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudPercepcionesIBCust] @XmlPathPercepcionesIB,@XmlEntity,@EntityID,@UserLog
@@ -147,6 +149,7 @@ GO
 Create Procedure [sal].[uspUpdCrudCustomers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPathSubAccounts varchar(100),
 	@XmlPathAdmDocs varchar(100),@XmlPathFacTypes varchar(100),
 	@XmlPathPercepcionesIB varchar(100),@XmlPathTaxes varchar(100),
 	@UserLog varchar(20)
@@ -204,6 +207,7 @@ Begin
 			Declare @EntityID int=(Select CustomerID 
 				From OpenXml (@iDoc,@XmlPath,2) With (CustomerID int))
 			Exec sp_xml_removedocument @iDoc
+			Exec [sal].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [sal].[uspUpdCrudAdmDocCust] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
 			Exec [sal].[uspUpdCrudFacTypeCust] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudPercepcionesIBCust] @XmlPathPercepcionesIB,@XmlEntity,@EntityID,@UserLog

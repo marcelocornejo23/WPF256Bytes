@@ -4,14 +4,15 @@
 GO
 
 CREATE TABLE [pur].[SubAccounts](
+	[SupplierID] [pur].[SupplierID] NOT NULL,
 	[SuppPayID] [pur].[SupplierID] NOT NULL,
-	[SuppInvID] [pur].[SupplierID] NOT NULL,
-	[InvTypeID] [gen].[InvTypeID] NOT NULL,
-	[CreUser] [dbo].[CreUser],
-	[CreDate] [dbo].[CreDate],
+	[IsDefault] [bit] NOT NULL DEFAULT(0),
+	[OrdNum] [tinyint] NOT NULL DEFAULT(99),
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.SubAccounts] PRIMARY KEY CLUSTERED 
-([SuppPayID] ASC, [SuppInvID] ASC, [InvTypeID] ASC
+([SupplierID] ASC, [SuppPayID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_pur.SubAccounts] UNIQUE NONCLUSTERED 

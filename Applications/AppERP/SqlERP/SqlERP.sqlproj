@@ -227,6 +227,8 @@
     <None Include="8-Stored Procedures\fin\fin.spFincBase.sql" />
     <None Include="2-Tables\pur\pur.tbSubAccounts.sql" />
     <None Include="2-Tables\sal\sal.tbSubAccounts.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spSubAccounts.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spSubAccounts.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -579,9 +581,9 @@
     <None Include="8-Stored Procedures\acc\acc.spRepIvaSiap.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\pur\pur.uspPayments.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spPayments.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\sal\sal.uspPayments.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spPayments.sql" />
   </ItemGroup>
 </Project>
