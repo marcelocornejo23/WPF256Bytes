@@ -75,6 +75,7 @@ GO
 Create Procedure [pur].[uspAddCrudSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPathSubAccounts varchar(100),
 	@XmlPathAdmDocs varchar(100),@XmlPathFacTypes varchar(100),
 	@XmlPathTaxes varchar(100),@XmlPathRetencionesIB varchar(100),
 	@XmlPathLogAgents varchar(100),@XmlPathLaboratories varchar(100),
@@ -131,6 +132,7 @@ Begin
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
+			Exec [pur].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudAdmDocSupp] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudFacTypeSupp] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
@@ -157,6 +159,7 @@ GO
 Create Procedure [pur].[uspUpdCrudSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPathSubAccounts varchar(100),
 	@XmlPathAdmDocs varchar(100),@XmlPathFacTypes varchar(100),
 	@XmlPathTaxes varchar(100),@XmlPathRetencionesIB varchar(100),
 	@XmlPathLogAgents varchar(100),@XmlPathLaboratories varchar(100),
@@ -222,6 +225,7 @@ Begin
 			Declare @EntityID int=(Select SupplierID 
 				From OpenXml (@iDoc,@XmlPath,2) With (SupplierID int))			
 			Exec sp_xml_removedocument @iDoc
+			Exec [pur].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudAdmDocSupp] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudFacTypeSupp] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog

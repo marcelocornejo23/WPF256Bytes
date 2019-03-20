@@ -58,7 +58,7 @@
             cntIsRequired="true"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <erp:ccCboAccounts Grid.Row="3" x:Name="AccAcrID" 
-            Key="Cuenta Ventas:" 
+            Key="Cuenta Contable:" 
             valBinding="true" 
             valWidth="215"         
             Style="{DynamicResource accAccountStyle}"/>        

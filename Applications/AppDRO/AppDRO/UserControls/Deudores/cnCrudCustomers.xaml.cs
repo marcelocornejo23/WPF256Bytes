@@ -196,6 +196,11 @@ namespace AppDRO
             obj.LogAgents.RemoveAt(dtgLogAgents.SelectedIndex);
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
+        }
     }
 }
 
