@@ -45,6 +45,7 @@ namespace AppERP
         public override void GetParameters()
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
+            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1DPDP");
             EdlERP.Finanzas.cmDocDeposits def = new EdlERP.Finanzas.cmDocDeposits();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {

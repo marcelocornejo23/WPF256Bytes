@@ -149,7 +149,6 @@
                         valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
                     <erp:ccCboSuppliers Grid.Row="2" x:Name="SuppPayID" 
-                        valBinding="true" Key="Cuenta Corriente:"
                         Style="{DynamicResource gecSupplierStyle}"/>
                     <erp:ccCboPaymentTypes Grid.Row="3" x:Name="PayTypeID" 
                         Key="Forma de Pago:" cntTabOrder="4"

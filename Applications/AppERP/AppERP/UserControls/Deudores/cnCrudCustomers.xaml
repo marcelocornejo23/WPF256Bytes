@@ -33,6 +33,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>                        
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="CustomerID" 
                         cntTabOrder="1"
@@ -153,7 +154,6 @@
                         valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
                     <erp:ccCboCustomers Grid.Row="2" x:Name="CustPayID" 
-                        valBinding="true" Key="Cuenta Corriente:"
                         Style="{DynamicResource gecCustomerStyle}"/>                    
                     <erp:ccCboPaymentTypes Grid.Row="3" x:Name="PayTypeID" 
                         Key="Forma de Pago:" cntTabOrder="4"

@@ -43,7 +43,7 @@
             cntIsRequired="true"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <local:ccCboAccounts Grid.Row="3" x:Name="AccAcrID" 
-            Key="Cuenta Ventas:" 
+            Key="Cuenta Contable:" 
             cntTabOrder="12" cntMargin="-30,0,10,0"  
             valBinding="true" 
             valWidth="200"         

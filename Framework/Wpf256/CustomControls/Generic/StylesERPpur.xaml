@@ -57,8 +57,8 @@
         <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PROVEEDOR O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
-        <Setter Property="cboIsNumericSearch" Value="true"/>
-        <Setter Property="Key" Value="Proveedor:"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
+        <Setter Property="Key" Value="Cuenta Corriente:"/>
         <Setter Property="value0Path" Value="supplierid"/>
     </Style>
 

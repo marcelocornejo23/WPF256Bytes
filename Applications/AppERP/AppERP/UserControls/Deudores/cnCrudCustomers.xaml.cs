@@ -163,6 +163,11 @@ namespace AppERP
             obj.Taxes.RemoveAt(dtgTaxes.SelectedIndex);
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+        }
     }
 }
 
