@@ -4,7 +4,41 @@
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspGetCrudSubAccounts]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspGetCrudSubAccounts]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspGetSubAccounts]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetSubAccounts]
 GO
+
+Create Procedure [pur].[uspGetSubAccounts] 
+	(
+		@EntityID int,@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Select a.SupplierID,a.SuppPayID,a.IsDefault,a.OrdNum,
+			SuppPayName=isnull(b.Name,''),CityName=isnull(b.CityName,''),
+			ProvinceID=isnull(b.ProvinceID,'')
+			From [pur].[SubAccounts] a
+			Left Outer Join [pur].[vSuppliers] b On a.SuppPayID=b.SuppPayID
+			Where a.SupplierID=@EntityID
+		Union
+		Select SupplierID=@EntityID,SuppPayID=@EntityID,
+			IsDefault=1,OrdNum=0,
+			SuppPayName=a.Name,a.CityName,a.ProvinceID
+			From [pur].[vSuppliers] a
+			Left Outer Join [pur].[SubAccounts] b On b.SupplierID=@EntityID
+			Where a.SupplierID=@EntityID and b.SupplierID Is Null
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
 
 Create Procedure [pur].[uspGetCrudSubAccounts] 
 	(

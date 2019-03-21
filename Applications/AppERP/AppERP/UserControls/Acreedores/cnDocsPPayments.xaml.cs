@@ -105,7 +105,7 @@ namespace AppERP
                     oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
                 }
             }
-            InvTypeID.UpdList(obj.SupplierID, false);
+            SuppPayID.UpdList(obj.SupplierID, true, true);
         }
         #endregion
 
@@ -185,7 +185,7 @@ namespace AppERP
             BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
             try
             {
-                oBrl.GetAccountsPen(obj.Invoices, obj.SupplierID, obj.InvTypeID,
+                oBrl.GetAccountsPen(obj.Invoices, obj.SupplierID, 
                     obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                 if (obj.Invoices.Count == 0)
                     Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");

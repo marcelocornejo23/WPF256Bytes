@@ -20,10 +20,13 @@ namespace BrlERP.Deudores
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Deudores.cmSubAccount oEntity = new EdlERP.Deudores.cmSubAccount();
+                    oEntity.CustomerID = Convert.ToInt32(dr["CustomerID"].ToString());
                     oEntity.CustPayID = Convert.ToInt32(dr["CustPayID"].ToString());
-                    //oEntity.CustInvID = Convert.ToInt32(dr["CustInvID"].ToString());
-                    //oEntity.InvTypeID = Convert.ToInt32(dr["InvTypeID"].ToString());
-                    //oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.CustPayName = dr["CustPayName"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.IsDefault = Bdl256.fnHelper.ConvertToBool(dr["IsDefault"]);
+                    oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntities.Add(oEntity);
                 }
             }

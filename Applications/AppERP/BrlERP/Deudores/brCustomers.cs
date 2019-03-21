@@ -343,11 +343,13 @@ namespace BrlERP
             {
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
+                string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
                 string XmlPathAdmDocs = XmlPath + "/AdmDocs/dgAdmDocCust";
                 string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeCust";
                 string XmlPathPercepcionesIB = XmlPath + "/PercepcionesIB/dgPercepcionesIBCust";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
-                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathAdmDocs, XmlPathFacTypes, 
+                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathSubAccounts, 
+                    XmlPathAdmDocs, XmlPathFacTypes, 
                     XmlPathPercepcionesIB, XmlPathTaxes, UserLog);
             }
             catch (Exception ex)
@@ -367,11 +369,13 @@ namespace BrlERP
             {
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
+                string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
                 string XmlPathAdmDocs = XmlPath + "/AdmDocs/dgAdmDocCust";
                 string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeCust";
                 string XmlPathPercepcionesIB = XmlPath + "/PercepcionesIB/dgPercepcionesIBCust";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
-                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathAdmDocs, XmlPathFacTypes,
+                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathSubAccounts, 
+                    XmlPathAdmDocs, XmlPathFacTypes,
                     XmlPathPercepcionesIB, XmlPathTaxes, UserLog);
             }
             catch (Exception ex)

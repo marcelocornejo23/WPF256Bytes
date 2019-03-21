@@ -52,13 +52,13 @@ namespace BrlERP.Deudores
 
         #region GetAccountsPen
         public void GetAccountsPen(Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices> oCollection, 
-            int CustomerID, int InvTypeID , DateTime DateIni, DateTime DateEnd, string UserLog)
+            int CustomerID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             DalERP.Deudores.daPayments oDal = new DalERP.Deudores.daPayments();
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices>();
-                DataTable dt = oDal.GetAccountsPen(CustomerID, InvTypeID, 
+                DataTable dt = oDal.GetAccountsPen(CustomerID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -68,8 +68,6 @@ namespace BrlERP.Deudores
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                    oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
-                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
                     oEntity.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FinDate"]);

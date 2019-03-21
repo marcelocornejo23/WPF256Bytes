@@ -1306,7 +1306,6 @@ namespace EdlERP.Finanzas
         #region Fields
         private decimal _amountvar;
         private decimal _amountdif;
-        private int _invtypeid;
         private DateTime _dateini;
         private DateTime _dateend;
         private string _cuit;
@@ -1329,11 +1328,6 @@ namespace EdlERP.Finanzas
         {
             get { return _amountdif; }
             set { _amountdif = value; RaisePropertyChanged("AmountDif"); }
-        }
-        public int InvTypeID
-        {
-            get { return _invtypeid; }
-            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
         }
         public DateTime DateIni
         {

@@ -14,7 +14,7 @@ namespace EdlERP.Deudores
         private string _custpayname;
         private string _cityname;
         private string _provinceid;
-        private bool? _isdefault;
+        private bool _isdefault;
         private int _ordnum;
         public int CustomerID
         {
@@ -62,7 +62,7 @@ namespace EdlERP.Deudores
                 return _retval;
             }
         }
-        public bool? IsDefault
+        public bool IsDefault
         {
             get { return _isdefault; }
             set { _isdefault = value; RaisePropertyChanged("IsDefault"); }

@@ -60,7 +60,7 @@ namespace DalERP.Acreedores
         #endregion
 
         #region GetAccountsPen
-        public DataTable GetAccountsPen(int SupplierID, int InvTypeID,
+        public DataTable GetAccountsPen(int SupplierID, 
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -71,7 +71,6 @@ namespace DalERP.Acreedores
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("SupplierID", SqlDbType.Int).Value = SupplierID;
-                oCmd.Parameters.Add("InvTypeID", SqlDbType.Int).Value = InvTypeID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

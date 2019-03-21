@@ -252,7 +252,7 @@ namespace DalERP
         #endregion
 
         #region AddData
-        public string AddData(string XmlPath, string XmlEntity, string XmlPathAdmDocs,
+        public string AddData(string XmlPath, string XmlEntity, string XmlPathSubAccounts, string XmlPathAdmDocs,
             string XmlPathFacTypes, string XmlPathTaxes, string XmlPathRetencionesIB, string UserLog)
         {
             string RetVal = "";
@@ -265,6 +265,7 @@ namespace DalERP
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
+                oCmd.Parameters.Add("@XmlPathSubAccounts", SqlDbType.VarChar).Value = XmlPathSubAccounts;
                 oCmd.Parameters.Add("@XmlPathAdmDocs", SqlDbType.VarChar).Value = XmlPathAdmDocs;
                 oCmd.Parameters.Add("@XmlPathFacTypes", SqlDbType.VarChar).Value = XmlPathFacTypes;
                 oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
@@ -304,7 +305,7 @@ namespace DalERP
         #endregion
 
         #region UpdData
-        public int UpdData(string XmlPath, string XmlEntity, string XmlPathAdmDocs,
+        public int UpdData(string XmlPath, string XmlEntity, string XmlPathSubAccounts, string XmlPathAdmDocs,
             string XmlPathFacTypes, string XmlPathTaxes, string XmlPathRetencionesIB, string UserLog)
         {
             int Flag = -1;
@@ -316,6 +317,7 @@ namespace DalERP
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
+                oCmd.Parameters.Add("@XmlPathSubAccounts", SqlDbType.VarChar).Value = XmlPathSubAccounts;
                 oCmd.Parameters.Add("@XmlPathAdmDocs", SqlDbType.VarChar).Value = XmlPathAdmDocs;
                 oCmd.Parameters.Add("@XmlPathFacTypes", SqlDbType.VarChar).Value = XmlPathFacTypes;
                 oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;

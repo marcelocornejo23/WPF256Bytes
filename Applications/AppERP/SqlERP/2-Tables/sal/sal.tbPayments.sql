@@ -27,7 +27,6 @@ CREATE TABLE [sal].[Payments](
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[PrvNum] [gen].[DocNum] NOT NULL,
 	[PrvDate] [Date] NOT NULL,
-	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[CustomerID] [sal].[CustomerID] NOT NULL,
 	[CustPayID] [sal].[CustomerID] NOT NULL,
 	[Amount] [gen].[Amount] NOT NULL,

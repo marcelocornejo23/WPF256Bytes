@@ -113,16 +113,7 @@ namespace AppERP
                     oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
                 }
             }
-            CustPayID.UpdList(obj.CustomerID, false);
-        }
-        private void CustPayID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-            {
-                EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
-                //obj.SCustInvID = CustPayID.oEntity.CustInvID;
-                //obj.SInvTypeID = CustPayID.oEntity.InvTypeID;
-            }
+            CustPayID.UpdList(obj.CustomerID, true, true);
         }
         #endregion
 
@@ -201,7 +192,7 @@ namespace AppERP
             BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
             try
             {
-                oBrl.GetAccountsPen(obj.Invoices, obj.CustomerID, obj.InvTypeID,
+                oBrl.GetAccountsPen(obj.Invoices, obj.CustomerID, 
                     obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                 if (obj.Invoices.Count == 0)
                     Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");
