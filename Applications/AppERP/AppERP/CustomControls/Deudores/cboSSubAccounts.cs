@@ -29,10 +29,10 @@ namespace AppERP
         {
             Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
             string EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? "" :val.SelectedValue.ToString();
-            if (String.IsNullOrEmpty(EntityID))
-                oEntity = new EdlERP.Deudores.cmSubAccount();
-            else
-                oEntity = oEntities.Where(x => x.ID == EntityID).Single();
+            //if (String.IsNullOrEmpty(EntityID))
+            //    oEntity = new EdlERP.Deudores.cmSubAccount();
+            //else
+            //    oEntity = oEntities.Where(x => x.ID == EntityID).Single();
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
@@ -48,24 +48,24 @@ namespace AppERP
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlERP.Deudores.cmSubAccount oEntity in oEntities.OrderBy(x => x.Name))
-                    {
-                        val._oItems.Add(new Edl256.edComboBox()
-                        {
-                            IdStr = oEntity.ID,
-                            Name = oEntity.Name.ToString(),
-                            ValInt0=oEntity.CustPayID,
-                            ValInt1=oEntity.CustInvID,
-                            ValInt2=oEntity.InvTypeID
-                        });
-                    }
-                    val.SelectedValuePath = "IdStr";
-                    val.DisplayMemberPath = "Name";
-                    if (UpdList)
-                    {
-                        val.UpdList();
-                        val.SelectedIndex = val._oItems.Count == 1 ? val.FirstItem : -1;
-                    }
+                    //foreach (EdlERP.Deudores.cmSubAccount oEntity in oEntities.OrderBy(x => x.Name))
+                    //{
+                    //    val._oItems.Add(new Edl256.edComboBox()
+                    //    {
+                    //        IdStr = oEntity.ID,
+                    //        Name = oEntity.Name.ToString(),
+                    //        ValInt0=oEntity.CustPayID,
+                    //        ValInt1=oEntity.CustInvID,
+                    //        ValInt2=oEntity.InvTypeID
+                    //    });
+                    //}
+                    //val.SelectedValuePath = "IdStr";
+                    //val.DisplayMemberPath = "Name";
+                    //if (UpdList)
+                    //{
+                    //    val.UpdList();
+                    //    val.SelectedIndex = val._oItems.Count == 1 ? val.FirstItem : -1;
+                    //}
                 }
             }
             catch (Exception exCmd)

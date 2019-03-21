@@ -120,8 +120,8 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
-                obj.SCustInvID = CustPayID.oEntity.CustInvID;
-                obj.SInvTypeID = CustPayID.oEntity.InvTypeID;
+                //obj.SCustInvID = CustPayID.oEntity.CustInvID;
+                //obj.SInvTypeID = CustPayID.oEntity.InvTypeID;
             }
         }
         #endregion

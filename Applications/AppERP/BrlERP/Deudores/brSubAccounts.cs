@@ -21,9 +21,9 @@ namespace BrlERP.Deudores
                 {
                     EdlERP.Deudores.cmSubAccount oEntity = new EdlERP.Deudores.cmSubAccount();
                     oEntity.CustPayID = Convert.ToInt32(dr["CustPayID"].ToString());
-                    oEntity.CustInvID = Convert.ToInt32(dr["CustInvID"].ToString());
-                    oEntity.InvTypeID = Convert.ToInt32(dr["InvTypeID"].ToString());
-                    oEntity.Name = dr["Name"].ToString().Trim();
+                    //oEntity.CustInvID = Convert.ToInt32(dr["CustInvID"].ToString());
+                    //oEntity.InvTypeID = Convert.ToInt32(dr["InvTypeID"].ToString());
+                    //oEntity.Name = dr["Name"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

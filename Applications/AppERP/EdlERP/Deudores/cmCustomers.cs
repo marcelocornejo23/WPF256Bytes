@@ -427,7 +427,7 @@ namespace EdlERP
                 j++;
             }
             dgRow.AddRange(FacTypes.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
-            int j = 0;
+            j = 0;
             for (int i = 0; i < dgRow.Count; i++)
             {
                 if (dgRow[i].RowInvalid)
