@@ -56,6 +56,7 @@ namespace EdlDRO
     #region cmCrudSupplier
     public class cmCrudSupplier : cdSupplier
     {
+        public Edl256.FullObservableCollection<EdlERP.Acreedores.dgSubAccount> SubAccounts = new Edl256.FullObservableCollection<EdlERP.Acreedores.dgSubAccount>();
         public Edl256.FullObservableCollection<EdlERP.dgFacTypeSupp> FacTypes = new Edl256.FullObservableCollection<EdlERP.dgFacTypeSupp>();
         public Edl256.FullObservableCollection<EdlERP.dgAdmDocSupp> AdmDocs = new Edl256.FullObservableCollection<EdlERP.dgAdmDocSupp>();
         public Edl256.FullObservableCollection<EdlERP.dgTaxes> Taxes = new Edl256.FullObservableCollection<EdlERP.dgTaxes>();
@@ -66,6 +67,7 @@ namespace EdlDRO
         #region ResetList
         public override void ResetList()
         {
+            if (SubAccounts != null) SubAccounts.Clear();
             if (FacTypes != null) FacTypes.Clear();
             if (AdmDocs != null) AdmDocs.Clear();
             if (RetencionesIB != null) RetencionesIB.Clear();
@@ -79,8 +81,19 @@ namespace EdlDRO
         public override void RemoveInvalidItems()
         {
             List<Edl256.dgRow> dgRow = new List<Edl256.dgRow>();
-            dgRow.AddRange(FacTypes.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
+            dgRow.AddRange(SubAccounts.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
             int j = 0;
+            for (int i = 0; i < dgRow.Count; i++)
+            {
+                if (dgRow[i].RowInvalid)
+                {
+                    SubAccounts.RemoveAt(j);
+                    j--;
+                }
+                j++;
+            }
+            dgRow.AddRange(FacTypes.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
+            j = 0;
             for (int i = 0; i < dgRow.Count; i++)
             {
                 if (dgRow[i].RowInvalid)
