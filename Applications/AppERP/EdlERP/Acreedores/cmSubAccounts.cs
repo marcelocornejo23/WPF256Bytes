@@ -77,7 +77,6 @@ namespace EdlERP.Acreedores
     #region dgSubAccount
     public class dgSubAccount : Edl256.dgRowCrud
     {
-        private int _supplierid;
         private int _supppayid;
         private string _supppayname;
         private string _cityname;
@@ -86,11 +85,6 @@ namespace EdlERP.Acreedores
         private int _ordnum;
 
         #region Properties
-        public int SupplierID
-        {
-            get { return _supplierid; }
-            set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
-        }
         public string SuppPayName
         {
             get { return _supppayname; }

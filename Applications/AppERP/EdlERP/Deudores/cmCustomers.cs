@@ -415,6 +415,17 @@ namespace EdlERP
         public override void RemoveInvalidItems()
         {
             List<Edl256.dgRow> dgRow = new List<Edl256.dgRow>();
+            dgRow.AddRange(SubAccounts.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
+            int j = 0;
+            for (int i = 0; i < dgRow.Count; i++)
+            {
+                if (dgRow[i].RowInvalid)
+                {
+                    SubAccounts.RemoveAt(j);
+                    j--;
+                }
+                j++;
+            }
             dgRow.AddRange(FacTypes.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
             int j = 0;
             for (int i = 0; i < dgRow.Count; i++)

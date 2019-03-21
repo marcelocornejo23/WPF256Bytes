@@ -78,7 +78,6 @@ namespace EdlERP.Deudores
     #region dgSubAccount
     public class dgSubAccount : Edl256.dgRowCrud
     {
-        private int _customerid;
         private int _custpayid;
         private string _custpayname;
         private string _cityname;
@@ -87,11 +86,6 @@ namespace EdlERP.Deudores
         private int _ordnum;
 
         #region Properties
-        public int CustomerID
-        {
-            get { return _customerid; }
-            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
-        }
         public string CustPayName
         {
             get { return _custpayname; }

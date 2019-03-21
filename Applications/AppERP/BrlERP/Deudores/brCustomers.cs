@@ -195,6 +195,35 @@ namespace BrlERP
         }
         #endregion
 
+        #region GetSubAccounts
+        public void GetSubAccounts(Edl256.FullObservableCollection<EdlERP.Acreedores.dgSubAccount> oCollection, int EntityID, string UserLog)
+        {
+            DalERP.daCustomers oDal = new DalERP.daCustomers();
+            try
+            {
+                Edl256.FullObservableCollection<EdlERP.Acreedores.dgSubAccount> oEntities = new Edl256.FullObservableCollection<EdlERP.Acreedores.dgSubAccount>();
+                DataTable dt = oDal.GetSubAccounts(EntityID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Acreedores.dgSubAccount oEntity = new EdlERP.Acreedores.dgSubAccount();
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.SuppPayID = Bdl256.fnHelper.ConvertToInt32(dr["CustPayID"]);
+                    oEntity.SuppPayName = dr["CustPayName"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.IsDefault = Bdl256.fnHelper.ConvertToBool(dr["IsDefault"]);
+                    oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.OrdNum));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
         #region GetAdmDocs
         public void GetAdmDocs(Edl256.FullObservableCollection<EdlERP.dgAdmDocCust> oCollection, int EntityID, int EntityTypeID, string UserLog)
         {
