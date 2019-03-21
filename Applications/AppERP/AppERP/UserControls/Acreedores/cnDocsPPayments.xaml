@@ -89,7 +89,7 @@
                 <erp:ccCboPSubAccounts Grid.Row="1" x:Name="SuppPayID" 
                     Key="Ctas:" lblWidth="30" valBinding="true" 
                     valWidth="220" cntMargin="0,0,0,0" 
-                    cntIsRequired="True"
+                    cntIsRequired="True" 
                     Style="{DynamicResource gesSupplierStyle}"/>                
                 <cc:ccButton  Grid.Row="1" x:Name="btnSearch"  
                     Content="BUSCAR" ToolTip="Buscar" 
