@@ -86,11 +86,11 @@
                     lblWidth="30" Key="Obs:"
                     valWidth="290" txtHeight="45"          
                     Style="{DynamicResource genNoteStyle}"/>
-                <erp:ccCboPInvTypeSupp Grid.Row="1" x:Name="InvTypeID" 
-                    Key="Tipo:" lblWidth="30"
-                    valBinding="true" 
-                    valWidth="220" cntMargin="0,0,0,0"  
-                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <erp:ccCboPSubAccounts Grid.Row="1" x:Name="SuppPayID" 
+                    Key="Ctas:" lblWidth="30" valBinding="true" 
+                    valWidth="220" cntMargin="0,0,0,0" 
+                    cntIsRequired="True"
+                    Style="{DynamicResource gesSupplierStyle}"/>                
                 <cc:ccButton  Grid.Row="1" x:Name="btnSearch"  
                     Content="BUSCAR" ToolTip="Buscar" 
                     IsEnabled="False"       

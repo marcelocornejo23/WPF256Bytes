@@ -209,9 +209,9 @@
         <Setter Property="col2Header" Value="pcia"/>
         <Setter Property="col3Header" Value="localidad"/>
         <Setter Property="col0Width" Value="45"/>
-        <Setter Property="col1Width" Value="250"/>
+        <Setter Property="col1Width" Value="220"/>
         <Setter Property="col2Width" Value="25"/>
-        <Setter Property="col3Width" Value="200"/>
+        <Setter Property="col3Width" Value="150"/>
         <Setter Property="value1Path" Value="name"/>
         <Setter Property="value2Path" Value="provinceid"/>
         <Setter Property="value3Path" Value="cityname"/>

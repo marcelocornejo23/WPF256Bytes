@@ -101,7 +101,7 @@
                     Key="Ctas:" lblWidth="30" valBinding="true" 
                     valWidth="220" cntMargin="0,0,0,0" 
                     cntIsRequired="True"
-                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                    Style="{DynamicResource gesCustomerStyle}"/>
                 <cc:ccButton  Grid.Row="2" x:Name="btnSearch"  
                     Content="BUSCAR" ToolTip="Buscar" 
                     IsEnabled="False"       

@@ -61,6 +61,13 @@
         <Setter Property="value0Path" Value="supplierid"/>
     </Style>
 
+    <Style x:Key="gesSupplierStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource gecEntityStyle}">
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="value0Path" Value="supppayid"/>
+        <Setter Property="value1Path" Value="supppayname"/>
+    </Style>
+    
     <Style x:Key="gendgSupplierStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource gendgEntityStyle}">
         <Setter Property="SelectedValue" Value="{Binding Path=SupplierID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>

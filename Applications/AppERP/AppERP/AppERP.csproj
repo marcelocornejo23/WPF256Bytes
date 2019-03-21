@@ -109,6 +109,7 @@
     </ApplicationDefinition>
     <Compile Include="CustomControls\Acreedores\cboPFacTypes.cs" />
     <Compile Include="CustomControls\Acreedores\cboPInvTypes.cs" />
+    <Compile Include="CustomControls\Acreedores\cboPSubAccounts.cs" />
     <Compile Include="CustomControls\Acreedores\cboSupplierGroups.cs" />
     <Compile Include="CustomControls\cboDocs.cs" />
     <Compile Include="CustomControls\Contabilidad\cboIvaTasas.cs" />

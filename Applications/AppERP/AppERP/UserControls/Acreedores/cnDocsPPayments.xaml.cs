@@ -192,7 +192,7 @@ namespace AppERP
                 else
                 {
                     EntityID.SetCtrEnabled(false);
-                    InvTypeID.IsEnabled = false;
+                    SuppPayID.IsEnabled = false;
                     DateIni.IsEnabled = false;
                     DateEnd.IsEnabled = false;
                     btnSearch.IsEnabled = false;
