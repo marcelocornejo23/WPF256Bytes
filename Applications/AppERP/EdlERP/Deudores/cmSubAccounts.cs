@@ -9,11 +9,138 @@ namespace EdlERP.Deudores
     #region cmSubAccount
     public class cmSubAccount : Edl256.cmBaseINPC
     {
+        private int _customerid;
         private int _custpayid;
-        private int _custinvid;
-        private int _invtypeid;
-        private string _name;
+        private string _custpayname;
+        private string _cityname;
+        private string _provinceid;
+        private bool? _isdefault;
+        private int _ordnum;
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
+        }
+        public int CustPayID
+        {
+            get { return _custpayid; }
+            set { _custpayid = value; RaisePropertyChanged("CustPayID"); }
+        }
+        public string CustPayName
+        {
+            get { return _custpayname; }
+            set { _custpayname = value; RaisePropertyChanged("CustPayName"); }
+        }
+        public string CityName
+        {
+            get { return _cityname; }
+            set
+            {
+                _cityname = value;
+                RaisePropertyChanged("CityName");
+                RaisePropertyChanged("City");
+            }
+        }
+        public string ProvinceID
+        {
+            get { return _provinceid; }
+            set
+            {
+                _provinceid = value;
+                RaisePropertyChanged("ProvinceID");
+                RaisePropertyChanged("City");
+            }
+        }
 
+        public string City
+        {
+            get
+            {
+                string _retval = "";
+                if (!String.IsNullOrEmpty(_cityname) & !String.IsNullOrEmpty(_provinceid))
+                    _retval = _cityname.Trim() + " (" + _provinceid + ")";
+                return _retval;
+            }
+        }
+        public bool? IsDefault
+        {
+            get { return _isdefault; }
+            set { _isdefault = value; RaisePropertyChanged("IsDefault"); }
+        }
+        public int OrdNum
+        {
+            get { return _ordnum; }
+            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
+        }
+    }
+    #endregion
+
+    #region dgSubAccount
+    public class dgSubAccount : Edl256.dgRowCrud
+    {
+        private int _customerid;
+        private int _custpayid;
+        private string _custpayname;
+        private string _cityname;
+        private string _provinceid;
+        private bool? _isdefault;
+        private int _ordnum;
+
+        #region Properties
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
+        }
+        public string CustPayName
+        {
+            get { return _custpayname; }
+            set { _custpayname = value; RaisePropertyChanged("CustPayName"); }
+        }
+        public string CityName
+        {
+            get { return _cityname; }
+            set
+            {
+                _cityname = value;
+                RaisePropertyChanged("CityName");
+                RaisePropertyChanged("City");
+            }
+        }
+        public string ProvinceID
+        {
+            get { return _provinceid; }
+            set
+            {
+                _provinceid = value;
+                RaisePropertyChanged("ProvinceID");
+                RaisePropertyChanged("City");
+            }
+        }
+
+        public string City
+        {
+            get
+            {
+                string _retval = "";
+                if (!String.IsNullOrEmpty(_cityname) & !String.IsNullOrEmpty(_provinceid))
+                    _retval = _cityname.Trim() + " (" + _provinceid + ")";
+                return _retval;
+            }
+        }
+        public bool? IsDefault
+        {
+            get { return _isdefault; }
+            set { _isdefault = value; RaisePropertyChanged("IsDefault"); }
+        }
+        public int OrdNum
+        {
+            get { return _ordnum; }
+            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
+        }
+        #endregion
+
+        #region Validation Unique
         public int CustPayID
         {
             get { return _custpayid; }
@@ -21,42 +148,32 @@ namespace EdlERP.Deudores
             {
                 _custpayid = value;
                 RaisePropertyChanged("CustPayID");
-                RaisePropertyChanged("ID");
+                RaisePropertyChanged("UniqueID");
             }
         }
-        public int CustInvID
-        {
-            get { return _custinvid; }
-            set
-            {
-                _custinvid = value;
-                RaisePropertyChanged("CustInvID");
-                RaisePropertyChanged("ID");
-            }
-        }
-        public int InvTypeID
-        {
-            get { return _invtypeid; }
-            set
-            {
-                _invtypeid = value;
-                RaisePropertyChanged("InvTypeID");
-                RaisePropertyChanged("ID");
-            }
-        }
-
-        public string ID
+        public override string UniqueID
         {
             get
             {
-                return CustPayID.ToString() + "*" + CustInvID.ToString() + "*" + InvTypeID.ToString();
+                return CustPayID.ToString();
             }
         }
-        public string Name
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
         {
-            get { return _name; }
-            set { _name = value; RaisePropertyChanged("Name"); }
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "CustPayID":
+                    if (CustPayID == 0)
+                        ErrorMsg = "DEBE INGRESAR LA SUBCUENTA";
+                    break;
+            }
+            return ErrorMsg;
         }
+        #endregion
     }
     #endregion
 }

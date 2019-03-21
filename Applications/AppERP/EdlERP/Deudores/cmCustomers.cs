@@ -394,6 +394,7 @@ namespace EdlERP
     #region cmCrudCustomer
     public class cmCrudCustomer: cmCustomer
     {
+        public Edl256.FullObservableCollection<EdlERP.Deudores.dgSubAccount> SubAccounts = new Edl256.FullObservableCollection<EdlERP.Deudores.dgSubAccount>();
         public Edl256.FullObservableCollection<dgFacTypeCust> FacTypes = new Edl256.FullObservableCollection<dgFacTypeCust>();
         public Edl256.FullObservableCollection<dgAdmDocCust> AdmDocs = new Edl256.FullObservableCollection<dgAdmDocCust>();
         public Edl256.FullObservableCollection<dgPercepcionesIBCust> PercepcionesIB = new Edl256.FullObservableCollection<dgPercepcionesIBCust>();
@@ -402,6 +403,7 @@ namespace EdlERP
         #region ResetList
         public override void ResetList()
         {
+            if (SubAccounts != null) SubAccounts.Clear();
             if (FacTypes != null) FacTypes.Clear();
             if (AdmDocs != null) AdmDocs.Clear();
             if (PercepcionesIB != null) PercepcionesIB.Clear();

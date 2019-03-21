@@ -394,6 +394,7 @@ namespace EdlERP
     #region cmCrudSupplier
     public class cmCrudSupplier : cmSupplier
     {
+        public Edl256.FullObservableCollection<EdlERP.Acreedores.dgSubAccount> SubAccounts = new Edl256.FullObservableCollection<EdlERP.Acreedores.dgSubAccount>();
         public Edl256.FullObservableCollection<dgFacTypeSupp> FacTypes = new Edl256.FullObservableCollection<dgFacTypeSupp>();
         public Edl256.FullObservableCollection<dgAdmDocSupp> AdmDocs = new Edl256.FullObservableCollection<dgAdmDocSupp>();
         public Edl256.FullObservableCollection<dgTaxes> Taxes = new Edl256.FullObservableCollection<dgTaxes>();
@@ -402,6 +403,7 @@ namespace EdlERP
         #region ResetList
         public override void ResetList()
         {
+            if (SubAccounts != null) SubAccounts.Clear();
             if (FacTypes != null) FacTypes.Clear();
             if (AdmDocs != null) AdmDocs.Clear();
             if (RetencionesIB != null) RetencionesIB.Clear();

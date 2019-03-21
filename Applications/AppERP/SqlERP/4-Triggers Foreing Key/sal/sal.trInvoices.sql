@@ -14,10 +14,10 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [sal].[Accounts]
-			(doc,docid,invtypeid,docdate,expdate,CustomerID,amountdoc)
+			(doc,docid,docdate,expdate,CustomerID,amountdoc)
 			Select Doc+DocLet+Right('0000'+Convert(varchar(4),DocPto),4)+
 				Right('00000000'+Convert(varchar(8),DocNum),8),
-				docid,invtypeid,docdate,expdate,CustPayID,amount	
+				docid,docdate,expdate,CustPayID,amount	
 				From Inserted Where StdID<>'A'	
 		Update [sal].[Invoices]
 			Set StdDocID=z.DocID,StdId='C',
@@ -104,10 +104,10 @@ Begin
 						Left Outer Join [sal].[Customers] z On y.CustomerID=z.CustomerID) i
 					Where a.DocID=i.DocID																		
 			End
-		If Update(InvTypeID) or Update(CustPayID)
+		If Update(CustPayID)
 			Begin
 				Update [sal].[Accounts]
-					Set InvTypeID=i.InvTypeID,CustomerID=i.CustPayID
+					Set CustomerID=i.CustPayID
 					From [sal].[Accounts] a, Inserted i
 					Where a.DocID=i.DocID	
 			End

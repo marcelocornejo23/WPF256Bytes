@@ -27,6 +27,7 @@ CREATE TABLE [pur].[Payments](
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[SupplierID] [pur].[SupplierID] NOT NULL,
+	[SuppPayID] [pur].[SupplierID] NOT NULL,	
 	[Amount] [gen].[Amount] NOT NULL,
 	[AmountVar] [gen].[Amount] NOT NULL,
 	[StdID] [gen].[StdID],

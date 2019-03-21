@@ -108,7 +108,6 @@ namespace EdlERP.Deudores
     public class rfAccount : Edl256.cmReps
     {
         public int CustomerID { get; set; }
-        public int InvTypeID { get; set; }
         public int PayTypeID { get; set; }
         public int CustGroupID { get; set; }
         public int CustTypeID { get; set; }

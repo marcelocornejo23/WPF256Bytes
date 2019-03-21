@@ -16,7 +16,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.SupplierID,a.SuppPayID,a.IsDefault,a.OrdNum,
-			Name=isnull(b.Name,''),CityName=isnull(b.CityName,''),
+			SuppPayName=isnull(b.Name,''),CityName=isnull(b.CityName,''),
 			ProvinceID=isnull(b.ProvinceID,'')
 			From [pur].[SubAccounts] a
 			Left Outer Join [pur].[vSuppliers] b On a.SuppPayID=b.SuppPayID

@@ -20,7 +20,6 @@ GO
 
 CREATE TABLE [pur].[Accounts](
 	[DocID] [gen].[DocID] NOT NULL,
-	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[Doc] [gen].[DocAccount] NOT NULL,
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[ExpDate] [gen].[DocDate] NOT NULL,

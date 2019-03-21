@@ -30,9 +30,6 @@
         <my:ccCboCustomers Grid.Row="1" x:Name="CustomerID" 
             valBinding="true" 
             Style="{DynamicResource gerCustomerStyle}"/>
-        <my:ccCboSInvTypes Grid.Row="2" x:Name="InvTypeID" 
-            Key="Tipo de Venta:" valBinding="true" valWidth="250"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboPaymentTypes Grid.Row="3" x:Name="PayTypeID" 
             Key="Forma de Pago:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>        
