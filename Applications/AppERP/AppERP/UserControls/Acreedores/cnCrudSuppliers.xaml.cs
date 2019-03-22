@@ -154,7 +154,7 @@ namespace AppERP
         #region  dtg_RowDelete
         private void dtgSubAccounts_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
-            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
             obj.SubAccounts.RemoveAt(dtgSubAccounts.SelectedIndex);
         }
         private void dtgFacTypes_DataGridRowDelete(object sender, RoutedEventArgs e)
