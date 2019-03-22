@@ -225,6 +225,11 @@
 
     <ui:DateTimeConverter x:Key="myDateTimeConverter"/>
 
+    <Style x:Key="TextBlockExpDateStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Text" Value="{Binding ExpDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+    </Style>
+
     <Style x:Key="TextBlockCheckDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="Text" Value="{Binding CheckDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>

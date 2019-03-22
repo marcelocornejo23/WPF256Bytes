@@ -21,7 +21,7 @@ Begin
 			SuppPayName=isnull(b.Name,''),CityName=isnull(b.CityName,''),
 			ProvinceID=isnull(b.ProvinceID,'')
 			From [pur].[SubAccounts] a
-			Left Outer Join [pur].[vSuppliers] b On a.SuppPayID=b.SuppPayID
+			Left Outer Join [pur].[vSuppliers] b On a.SuppPayID=b.SupplierID
 			Where a.SupplierID=@EntityID
 		Union
 		Select SupplierID=@EntityID,SuppPayID=@EntityID,
@@ -53,7 +53,7 @@ Begin
 			SuppPayName=isnull(b.Name,''),CityName=isnull(b.CityName,''),
 			ProvinceID=isnull(b.ProvinceID,'')
 			From [pur].[SubAccounts] a
-			Left Outer Join [pur].[vSuppliers] b On a.SuppPayID=b.SuppPayID
+			Left Outer Join [pur].[vSuppliers] b On a.SuppPayID=b.SupplierID
 			Where a.SupplierID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try

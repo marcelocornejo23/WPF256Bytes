@@ -21,7 +21,7 @@ Begin
 			CustPayName=isnull(b.Name,''),CityName=isnull(b.CityName,''),
 			ProvinceID=isnull(b.ProvinceID,'')
 			From [sal].[SubAccounts] a
-			Left Outer Join [sal].[vCustomers] b On a.CustPayID=b.CustPayID
+			Left Outer Join [sal].[vCustomers] b On a.CustPayID=b.CustomerID
 			Where a.CustomerID=@EntityID
 		Union
 		Select CustomerID=@EntityID,CustPayID=@EntityID,
@@ -52,7 +52,7 @@ Begin
 			CustPayName=isnull(b.Name,''),CityName=isnull(b.CityName,''),
 			ProvinceID=isnull(b.ProvinceID,'')
 			From [sal].[SubAccounts] a
-			Left Outer Join [sal].[vCustomers] b On a.CustPayID=b.CustPayID
+			Left Outer Join [sal].[vCustomers] b On a.CustPayID=b.CustomerID
 			Where a.CustomerID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try
