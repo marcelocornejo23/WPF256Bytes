@@ -30,6 +30,7 @@ namespace AppERP
             _oBrl = new BrlERP.brCrudSuppliers();
             InitializeComponent();
             EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
+            dtgSubAccounts.ItemsSource = obj.SubAccounts;
             dtgFacTypes.ItemsSource = obj.FacTypes;
             dtgRetencionesIB.ItemsSource = obj.RetencionesIB;
             dtgAdmDocs.ItemsSource = obj.AdmDocs;
@@ -48,6 +49,7 @@ namespace AppERP
             BrlERP.brCrudSuppliers oBrl = new BrlERP.brCrudSuppliers();
             try
             {
+                oBrl.GetSubAccounts(obj.SubAccounts, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetAdmDocs(obj.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetRetencionesIB(obj.RetencionesIB, 0, Wpf256.bcApplication._UserLog);
             }
@@ -85,15 +87,16 @@ namespace AppERP
             switch (TabName)
             {
                 case "Tab1":
-                    if (!Tab1Refresh || (obj.AdmDocs.Count == 0 & obj.SuppTypeID != 0))
-                        oBrl.GetAdmDocs(obj.AdmDocs, obj.SupplierID, obj.SuppTypeID, Wpf256.bcApplication._UserLog);
                     if (!Tab1Refresh)
                     {
                         Tab1Refresh = true;
+                        oBrl.GetSubAccounts(obj.SubAccounts, obj.SupplierID, Wpf256.bcApplication._UserLog);
                         oBrl.GetFacTypes(obj.FacTypes, obj.SupplierID, Wpf256.bcApplication._UserLog);
                     }
                     break;
                 case "Tab2":
+                    if (!Tab1Refresh || (obj.AdmDocs.Count == 0 & obj.SuppTypeID != 0))
+                        oBrl.GetAdmDocs(obj.AdmDocs, obj.SupplierID, obj.SuppTypeID, Wpf256.bcApplication._UserLog);
                     if (!Tab2Refresh)
                     {
                         Tab2Refresh = true;
@@ -149,6 +152,11 @@ namespace AppERP
         #endregion
 
         #region  dtg_RowDelete
+        private void dtgSubAccounts_DataGridRowDelete(object sender, RoutedEventArgs e)
+        {
+            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+            obj.SubAccounts.RemoveAt(dtgSubAccounts.SelectedIndex);
+        }
         private void dtgFacTypes_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;

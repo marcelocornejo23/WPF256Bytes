@@ -341,7 +341,71 @@
                         Key="Nombre:" valWidth="295"
                         valBinding="True" lblWidth="85" cntMargin="0,0,0,0"
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-                    <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
+                    <erp:ccCboSuppliers Grid.Row="2" x:Name="SuppPayID" 
+                        Style="{DynamicResource gecSupplierStyle}"/>
+                    <cc:ceDataGrid x:Name="dtgSubAccounts" Grid.Row="3" 
+                            Margin="10,10,10,10" cntIsRequired="False"
+                            Width="430" Height="80" 
+                            UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS SUBCUENTAS"  
+                            DataGridRowDelete="dtgSubAccounts_DataGridRowDelete"
+                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.Columns>
+                            <cc:dgTemplateColumn Header="SUBCUENTA" Width="210" IsReadOnly="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding SuppPayName}" 
+                                            Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <erp:dgCboSuppliers Style="{DynamicResource ComboBoxGridStyle}"  
+                                            SelectedValuePath="SuppPayID" cboParentName="CustPayName"
+                                            SelectedValue="{Binding Path=SuppPayID, Mode=TwoWay, 
+                                            UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Name"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
+                            <DataGridTextColumn Binding="{Binding City}" 
+                                Header="LOCALIDAD" Width="153" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridCheckBoxColumn Binding="{Binding IsDefault}" IsReadOnly="False"                  
+                                Header="DEF" Width="30"/>
+                        </DataGrid.Columns>
+                    </cc:ceDataGrid>
+                    <erp:ccCboPaymentTypes Grid.Row="4" x:Name="PayTypeID" 
+                        Key="Forma de Pago:" cntTabOrder="4"
+                        valBinding="true" 
+                        valWidth="200"
+                        cntIsRequired="true"
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="DaysExp" 
+                        cntTabOrder="4" Key="Vto. (Dias):" 
+                        valBinding="True" valWidth="30" txtMaxLength="3"
+                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="Discount1" 
+                        Key="Descuentos Generales:" lblWidth="115"    
+                        cntTabOrder="3"
+                        valBinding="True" cntMargin="150,0,0,0"     
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="Discount2" 
+                        Key=" + "  lblWidth="20"   
+                        cntTabOrder="3"
+                        valBinding="True" cntMargin="320,0,0,0"     
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="DaysFin" 
+                        cntTabOrder="4" Key="Bonificacion (Dias):" 
+                        valBinding="True" valWidth="30" txtMaxLength="3"
+                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="DiscFinc" 
+                        Key="Descuento Financiero:" lblWidth="115"    
+                        cntTabOrder="3"
+                        valBinding="True" cntMargin="150,0,0,0"     
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
+
+                    <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="7" 
                             Margin="10,0,10,10" cntIsRequired="False"
                             Width="430" Height="80"
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
@@ -385,39 +449,7 @@
                                 Header="DEF" Width="30"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <erp:ccCboSuppliers Grid.Row="3" x:Name="SuppPayID" 
-                        Style="{DynamicResource gecSupplierStyle}"/>
-                    <erp:ccCboPaymentTypes Grid.Row="4" x:Name="PayTypeID" 
-                        Key="Forma de Pago:" cntTabOrder="4"
-                        valBinding="true" 
-                        valWidth="200"
-                        cntIsRequired="true"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="DaysExp" 
-                        cntTabOrder="4" Key="Vto. (Dias):" 
-                        valBinding="True" valWidth="30" txtMaxLength="3"
-                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="Discount1" 
-                        Key="Descuentos Generales:" lblWidth="115"    
-                        cntTabOrder="3"
-                        valBinding="True" cntMargin="150,0,0,0"     
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="Discount2" 
-                        Key=" + "  lblWidth="20"   
-                        cntTabOrder="3"
-                        valBinding="True" cntMargin="320,0,0,0"     
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="DaysFin" 
-                        cntTabOrder="4" Key="Bonificacion (Dias):" 
-                        valBinding="True" valWidth="30" txtMaxLength="3"
-                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="DiscFinc" 
-                        Key="Descuento Financiero:" lblWidth="115"    
-                        cntTabOrder="3"
-                        valBinding="True" cntMargin="150,0,0,0"     
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
+
                     <cc:ceDataGrid x:Name="dtgLaboratories" Grid.Row="8" Margin="10,10,10,10" 
                             Width="430" Height="80" cntIsRequired="False"
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS LABORATORIOS"  
@@ -458,16 +490,6 @@
                                 Header="ACT" Width="40" IsReadOnly="False"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <cc:ccLblTextBox Grid.Row="9" x:Name="NoteInv" 
-                        cntTabOrder="18" Key="Observaciones en Facturas:"
-                        valBinding="true" lblWidth="140" 
-                        valWidth="330" txtHeight="40" 
-                        Style="{DynamicResource genNoteHStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="10" x:Name="NoteDoc" 
-                        cntTabOrder="18" Key="Disposicion de la Documentacion:"
-                        valBinding="true" lblWidth="140" 
-                        valWidth="330" txtHeight="40" 
-                        Style="{DynamicResource genNoteHStyle}"/>                    
                 </Grid>
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab4" Header="Trazabilidad"
@@ -531,6 +553,18 @@
                                 Header="ACT" Width="30"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
+
+                    <cc:ccLblTextBox Grid.Row="7" x:Name="NoteInv" 
+                        cntTabOrder="18" Key="Observaciones en Facturas:"
+                        valBinding="true" lblWidth="140" 
+                        valWidth="330" txtHeight="40" 
+                        Style="{DynamicResource genNoteHStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="NoteDoc" 
+                        cntTabOrder="18" Key="Disposicion de la Documentacion:"
+                        valBinding="true" lblWidth="140" 
+                        valWidth="330" txtHeight="40" 
+                        Style="{DynamicResource genNoteHStyle}"/>
+
                     <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="10" Margin="10,10,10,10" 
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             Width="430" Height="80" cntIsRequired="False"

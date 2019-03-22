@@ -34,6 +34,7 @@ namespace AppDRO
             _oBrl = new BrlDRO.brCrudCustomers();
             InitializeComponent();
             EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
+            dtgSubAccounts.ItemsSource = obj.SubAccounts;
             dtgFacTypes.ItemsSource = obj.FacTypes;
             dtgPercepcionesIB.ItemsSource = obj.PercepcionesIB;
             dtgAdmDocs.ItemsSource = obj.AdmDocs;
@@ -56,6 +57,7 @@ namespace AppDRO
             BrlDRO.brCrudCustomers oBrl = new BrlDRO.brCrudCustomers();
             try
             {
+                oBrl.GetSubAccounts(obj.SubAccounts, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetAdmDocs(obj.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetPercepcionesIB(obj.PercepcionesIB, 0, Wpf256.bcApplication._UserLog);
             }
@@ -114,6 +116,7 @@ namespace AppDRO
                     if (!Tab3Refresh)
                     {
                         Tab3Refresh = true;
+                        oBrl.GetSubAccounts(obj.SubAccounts, obj.CustomerID, Wpf256.bcApplication._UserLog);
                         oBrl.GetFacTypes(obj.FacTypes, obj.CustomerID, Wpf256.bcApplication._UserLog);
                     }
                     break;
@@ -175,6 +178,11 @@ namespace AppDRO
         #endregion
 
         #region  dtg_RowDelete
+        private void dtgSubAccounts_DataGridRowDelete(object sender, RoutedEventArgs e)
+        {
+            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+            obj.SubAccounts.RemoveAt(dtgSubAccounts.SelectedIndex);
+        }
         private void dtgFacTypes_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
