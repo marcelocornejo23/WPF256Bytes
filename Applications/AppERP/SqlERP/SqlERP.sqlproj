@@ -229,6 +229,8 @@
     <None Include="2-Tables\sal\sal.tbSubAccounts.sql" />
     <None Include="8-Stored Procedures\sal\sal.spSubAccounts.sql" />
     <None Include="8-Stored Procedures\pur\pur.spSubAccounts.sql" />
+    <None Include="4-Triggers Foreing Key\pur\pur.trPayments.sql" />
+    <None Include="6-Views\sal\sal.vPayments.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -533,6 +535,8 @@
     <None Include="4-Triggers Foreing Key\sal\sal.trInvTypes.sql" />
     <None Include="4-Triggers Foreing Key\pur\pur.trInvTypes.sql" />
     <None Include="8-Stored Procedures\acc\acc.spRepEntries.sql" />
+    <None Include="4-Triggers Foreing Key\sal\sal.trPayments.sql" />
+    <None Include="6-Views\pur\pur.vPayments.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\sal\sal.tbCustomerGroups.sql" />

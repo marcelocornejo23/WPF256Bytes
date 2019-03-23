@@ -134,12 +134,12 @@ namespace BrlERP.Acreedores
                 string XmlPathChecT = XmlPath + "/ChecTBook/dgChecTBook";
                 string XmlPathTaxes = XmlPath + "/TaxesBook/dgTaxesBook";
                 string XmlPathCashs = XmlPath + "/CashsBook/dgCashsBook";
+                string XmlPathAccRel = XmlPath + "/AccRel/enAccRel";
                 string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
-                string XmlPathInvoices = XmlPath + "/Invoices/dgInvoices";
                 RetVal = oDal.AddData(XmlPath, XmlEntity,
                     XmlPathChecP, XmlPathTranP, XmlPathChecT,
                     XmlPathTaxes, XmlPathCashs,
-                    XmlPathEntry, XmlPathInvoices, UserLog);
+                    XmlPathAccRel, XmlPathEntry, UserLog);
             }
             catch (Exception ex)
             {
@@ -165,12 +165,12 @@ namespace BrlERP.Acreedores
                 string XmlPathChecT = XmlPath + "/ChecTBook/dgChecTBook";
                 string XmlPathTaxes = XmlPath + "/TaxesBook/dgTaxesBook";
                 string XmlPathCashs = XmlPath + "/CashsBook/dgCashsBook";
+                string XmlPathAccRel = XmlPath + "/AccRel/enAccRel";
                 string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
-                string XmlPathInvoices = XmlPath + "/Invoices/dgInvoices";
                 Flag = oDal.UpdData(XmlPath, XmlEntity,
                     XmlPathChecP, XmlPathTranP, XmlPathChecT,
                     XmlPathTaxes, XmlPathCashs,
-                    XmlPathEntry, XmlPathInvoices, UserLog);
+                    XmlPathAccRel, XmlPathEntry, UserLog);
             }
             catch (Exception ex)
             {
