@@ -1300,6 +1300,17 @@ namespace EdlERP.Finanzas
     }
     #endregion
 
+    #region enAccRel
+    public class enAccRel
+    {
+        public int DocIDD { get; set; }
+        public string DocD { get; set; }
+        public int DocIDC { get; set; }
+        public string DocC { get; set; }
+        public decimal Amount { get; set; }
+    }
+    #endregion
+
     #region cmDocFincBInv
     public class cmDocFincBInv : cmDocFincBase
     {
@@ -1383,6 +1394,7 @@ namespace EdlERP.Finanzas
 
         #region Detail
         public Edl256.FullObservableCollection<dgInvoices> Invoices = new Edl256.FullObservableCollection<dgInvoices>();
+        public List<enAccRel> AccRel = new List<enAccRel>();
 
         public cmDocFincBInv()
         {
@@ -1428,6 +1440,7 @@ namespace EdlERP.Finanzas
             BaseResetList();
             FincResetList();
             if (Invoices != null) Invoices.Clear();
+            if (AccRel != null) AccRel.Clear();
         }
         #endregion
     }

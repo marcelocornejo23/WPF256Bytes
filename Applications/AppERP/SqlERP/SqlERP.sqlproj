@@ -127,7 +127,6 @@
     <None Include="8-Stored Procedures\acc\acc.spTaxes.sql" />
     <None Include="8-Stored Procedures\acc\acc.spTaxTypes.sql" />
     <None Include="8-Stored Procedures\acc\acc.spEntries.sql" />
-    <None Include="8-Stored Procedures\acc\acc.spDocsEntry.sql" />
     <None Include="8-Stored Procedures\acc\acc.spParIngBrutos.sql" />
     <None Include="8-Stored Procedures\acc\acc.spIvaTasas.sql" />
     <None Include="8-Stored Procedures\acc\acc.spTaxesBank.sql" />
@@ -585,9 +584,12 @@
     <None Include="8-Stored Procedures\acc\acc.spRepIvaSiap.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\pur\pur.spPayments.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spPayments.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\sal\sal.spPayments.sql" />
+    <None Include="8-Stored Procedures\zzz\pur.spPayments.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\zzz\acc.spDocsEntry.sql" />
   </ItemGroup>
 </Project>
