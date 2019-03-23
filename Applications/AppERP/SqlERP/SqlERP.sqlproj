@@ -230,6 +230,7 @@
     <None Include="8-Stored Procedures\pur\pur.spSubAccounts.sql" />
     <None Include="4-Triggers Foreing Key\pur\pur.trPayments.sql" />
     <None Include="6-Views\sal\sal.vPayments.sql" />
+    <None Include="8-Stored Procedures\zzz\pur.spAccRel.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -584,12 +585,20 @@
     <None Include="8-Stored Procedures\acc\acc.spRepIvaSiap.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\sal\sal.spPayments.sql" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="8-Stored Procedures\zzz\pur.spPayments.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\zzz\acc.spDocsEntry.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\zzz\sal.spPayments.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="8-Stored Procedures\zzz\fin.spCashBook.sql" />
+    <Build Include="8-Stored Procedures\zzz\fin.spCheckPBook.sql" />
+    <Build Include="8-Stored Procedures\zzz\fin.spCheckTBook.sql" />
+    <Build Include="8-Stored Procedures\zzz\fin.spTransPBook.sql" />
+    <Build Include="8-Stored Procedures\zzz\fin.spTransTBook.sql" />
+    <Build Include="8-Stored Procedures\zzz\sal.spAccRel.sql" />
   </ItemGroup>
 </Project>

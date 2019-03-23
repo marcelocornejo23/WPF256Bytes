@@ -268,7 +268,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[pur].[vDocPayments]'
 		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,
-			SupplierID,SuppPayID,paytypeid,Suppliername,
+			SupplierID,SuppPayID,Suppliername,
 			cityname,provinceid,amount,amountvar,note,
 			detourid,detour,complaintid,complaint,ticketid,ticket,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
