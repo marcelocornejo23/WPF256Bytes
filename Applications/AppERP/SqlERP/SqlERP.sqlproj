@@ -232,6 +232,9 @@
     <None Include="8-Stored Procedures\zzz\pur.spAccRel.sql" />
     <None Include="8-Stored Procedures\zzz\pur.spRepPayments.sql" />
     <None Include="8-Stored Procedures\zzz\sal.spRepPayments.sql" />
+    <None Include="6-Views\fin\fin.vDeposits.sql" />
+    <None Include="6-Views\fin\fin.vBankTransfers.sql" />
+    <None Include="6-Views\fin\fin.vCashTransfers.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -595,12 +598,11 @@
     <None Include="8-Stored Procedures\zzz\sal.spPayments.sql" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="8-Stored Procedures\zzz\fin.spDocsCashBook.sql" />
-    <Build Include="8-Stored Procedures\zzz\fin.spDocsCheckPBook.sql" />
-    <Build Include="8-Stored Procedures\zzz\fin.spDocsCheckTBook.sql" />
-    <Build Include="8-Stored Procedures\zzz\fin.spDocsTransPBook.sql" />
-    <Build Include="8-Stored Procedures\zzz\fin.spDocsTransTBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocsCashBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocsCheckPBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocsCheckTBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocsTransPBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocsTransTBook.sql" />
     <Build Include="8-Stored Procedures\zzz\sal.spAccRel.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.spFincBase.sql" />
   </ItemGroup>
 </Project>

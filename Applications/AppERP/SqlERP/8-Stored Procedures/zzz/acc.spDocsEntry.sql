@@ -14,7 +14,7 @@ GO
 
 Create Procedure [acc].[uspUpdDocsEntry]
 (
-	@DocType char(2),@DocID int,
+	@DocTyp char(2),@DocID int,
 	@XmlPath varchar(100),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
 )
@@ -29,7 +29,7 @@ Begin
 			Delete From [acc].[Entries] Where DocID=@DocID
 
 			Declare @EntDesc varchar(100),@SubDiaID int,@EntDate smalldatetime
-			If @DocType='FC'
+			If @DocTyp='FC'
 				Select @SubDiaID=1,@EntDate=RegDate,
 					@EntDesc=Doc+DocLet+
 						Right('0000'+Convert(varchar(4),DocPto),4)+
@@ -37,7 +37,7 @@ Begin
 					' ('+Right('00000'+Convert(varchar(5),SupplierID),5)+
 					') '+SupplierName
 					From [pur].[vInvoices] Where DocID=@DocID
-			If @DocType='FV'
+			If @DocTyp='FV'
 				Select @SubDiaID=3,@EntDate=DocDate,
 					@EntDesc=Doc+DocLet+
 						Right('0000'+Convert(varchar(4),DocPto),4)+
@@ -45,41 +45,41 @@ Begin
 					' ('+Right('00000'+Convert(varchar(5),CustomerID),5)+
 					') '+CustomerName
 					From [sal].[vInvoices] Where DocID=@DocID
-			--If @DocType='RE'
-			--	Select @SubDiaID=2,@EntDate=DocDate,
-			--		@EntDesc='RE'+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
-			--		' ('+dbo.ufnStrZero(CustomerID,5)+') '+CustomerName
-			--		From [pur].[vPayments] Where DocID=@DocID
-			--If @DocType='OP'
-			--	Select @SubDiaID=2,@EntDate=DocDate,
-			--		@EntDesc='OP'+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
-			--		' ('+dbo.ufnStrZero(SupplierID,5)+') '+SupplierName
-			--		From [pur].[vPayments] Where DocID=@DocID
-			--If @DocType='DP'
-			--	Select @SubDiaID=2,@EntDate=DocDate,
-			--		@EntDesc='DP'+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
-			--		' ('+dbo.ufnStrZero(BankID,5)+') '+BankName
-			--		From [fin].[vDeposits] Where DocID=@DocID
-			--If @DocType='TB'
-			--	Select @SubDiaID=2,@EntDate=DocDate,
-			--		@EntDesc='TB'+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
-			--		' ('+dbo.ufnStrZero(BankID,5)+') '+BankName
-			--		From [fin].[vTransBank] Where DocID=@DocID
-			--If @DocType='TC'
-			--	Select @SubDiaID=2,@EntDate=DocDate,
-			--		@EntDesc='TC'+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
-			--		' ('+dbo.ufnStrZero(CashID,5)+') '+CashName
-			--		From [fin].[vTransCash] Where DocID=@DocID
-			--If @DocType='PV'
-			--	Select @SubDiaID=2,@EntDate=DocDate,
-			--		@EntDesc='PV'+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
-			--		Description
-			--		From [fin].[PaymentVarE] Where DocID=@DocID
-			--If @DocType='IV'
-			--	Select @SubDiaID=2,@EntDate=DocDate,
-			--		@EntDesc='IV'+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
-			--		Description
-			--		From [fin].[PaymentVarI] Where DocID=@DocID
+			If @DocTyp='RE'
+				Select @SubDiaID=2,@EntDate=DocDate,
+					@EntDesc=@DocTyp+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
+					' ('+dbo.ufnStrZero(CustomerID,5)+') '+CustomerName
+					From [pur].[vPayments] Where DocID=@DocID
+			If @DocTyp='OP'
+				Select @SubDiaID=2,@EntDate=DocDate,
+					@EntDesc=@DocTyp+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
+					' ('+dbo.ufnStrZero(SupplierID,5)+') '+SupplierName
+					From [pur].[vPayments] Where DocID=@DocID
+			If @DocTyp='DP'
+				Select @SubDiaID=2,@EntDate=DocDate,
+					@EntDesc=@DocTyp+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
+					' ('+dbo.ufnStrZero(BankID,5)+') '+BankName
+					From [fin].[vDeposits] Where DocID=@DocID
+			If @DocTyp='TB'
+				Select @SubDiaID=2,@EntDate=DocDate,
+					@EntDesc=@DocTyp+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
+					' ('+dbo.ufnStrZero(BankID,5)+') '+BankName
+					From [fin].[vBankTransfers] Where DocID=@DocID
+			If @DocTyp='TC'
+				Select @SubDiaID=2,@EntDate=DocDate,
+					@EntDesc=@DocTyp+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
+					' ('+dbo.ufnStrZero(CashID,5)+') '+CashName
+					From [fin].[vCashTransfers] Where DocID=@DocID
+			If @DocTyp='PG'
+				Select @SubDiaID=2,@EntDate=DocDate,
+					@EntDesc=@DocTyp+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
+					Description
+					From [fin].[PaymentVarE] Where DocID=@DocID
+			If @DocTyp='IV'
+				Select @SubDiaID=2,@EntDate=DocDate,
+					@EntDesc=@DocTyp+'X'+dbo.ufnStrZero(DocPto,4)+dbo.ufnStrZero(DocNum,8)+
+					Description
+					From [fin].[PaymentVarI] Where DocID=@DocID
 
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
