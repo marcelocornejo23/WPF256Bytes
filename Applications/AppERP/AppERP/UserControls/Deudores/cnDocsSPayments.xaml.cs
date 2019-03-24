@@ -250,6 +250,8 @@ namespace AppERP
                         }
                         else
                         {
+                            decimal amountdeb = obj.Amount + obj.Invoices.Where(x => x.AmountSal > 0).Sum(x => x.AmountSal);
+                            decimal amountcre = obj.Amount + obj.Invoices.Where(x => x.AmountSal < 0).Sum(x => x.AmountSal * -1);
                             decimal amountpag = obj.Amount + obj.Invoices.Where(x => x.AmountSal < 0).Sum(x => x.AmountSal * -1);
                             int index = 0;
                             foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
@@ -269,7 +271,7 @@ namespace AppERP
                                         amountitem = item.AmountSal;
                                     else
                                         amountitem = amountpag * -1;
-                                    amountpag = amountpag + amountitem;
+                                    //amountpag = amountpag + amountitem;
                                 }
                                 obj.Invoices[index].AmountPag = amountitem;
                                 if (amountpag == 0)
