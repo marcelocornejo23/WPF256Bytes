@@ -104,7 +104,7 @@ namespace EdlERP.Finanzas
             get { return _accountname; }
             set { _accountname = value; RaisePropertyChanged("AccountName"); }
         }
-        public int CurrnencyID
+        public int CurrencyID
         {
             get { return _currencyid; }
             set { _currencyid = value; RaisePropertyChanged("CurrencyID"); }
