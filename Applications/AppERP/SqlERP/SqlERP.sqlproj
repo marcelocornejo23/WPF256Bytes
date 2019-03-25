@@ -603,6 +603,6 @@
     <None Include="8-Stored Procedures\zzz\fin.spDocsCheckTBook.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spDocsTransPBook.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spDocsTransTBook.sql" />
-    <Build Include="8-Stored Procedures\zzz\sal.spAccRel.sql" />
+    <None Include="8-Stored Procedures\zzz\sal.spAccRel.sql" />
   </ItemGroup>
 </Project>

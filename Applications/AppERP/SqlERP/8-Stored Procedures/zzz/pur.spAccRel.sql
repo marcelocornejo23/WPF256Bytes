@@ -8,7 +8,7 @@ GO
 
 Create Procedure [pur].[uspUpdDocsAccRel]
 (
-	@DocAccount char(15),@DocID int,@DocDate date,
+	@DocAccount char(15),@DocID int,
 	@XmlPath varchar(100),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
 )
@@ -25,11 +25,11 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[AccRel]
 				(DocID,DocD,DocIDD,Amount,DocC,DocIDC)
-				Select @DocID,x.DocD,x.DocDID,x.Amount,
+				Select @DocID,x.DocD,x.DocIDD,x.Amount,
 					case when x.DocIDC=0 then @DocAccount else x.DocC end,
 					case when x.DocIDC=0 then @DocID else x.DocIDC end
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocD char(15),DocDID int,
+					With (DocD char(15),DocIDD int,
 						DocC char(15),DocIDC int,Amount money) x
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
