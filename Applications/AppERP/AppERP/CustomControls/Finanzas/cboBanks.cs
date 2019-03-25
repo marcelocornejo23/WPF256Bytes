@@ -81,7 +81,8 @@ namespace AppERP
                         ValStr5 = oEntity.Currency.ToString(),
                         ValStr6 = oEntity.AccountID.ToString(),
                         ValStr7 = oEntity.AccountName.ToString(),
-                        ValInt1 = oEntity.CityID
+                        ValInt1 = oEntity.CityID,
+                        ValInt2 = oEntity.CurrencyID
                     });
                 }
             }
@@ -108,6 +109,7 @@ namespace AppERP
             obj.Currency = oEntity.ValStr5;
             obj.AccountID = oEntity.ValStr6;
             obj.AccountName = oEntity.ValStr7;
+            obj.CurrnencyID = oEntity.ValInt2;
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion

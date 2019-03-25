@@ -56,6 +56,7 @@ namespace EdlERP
         public string CityName { get; set; }
         public string ProvinceID { get; set; }
         public string PostalCode { get; set; }
+        public int CurrencyID { get; set; }
         public string Currency { get; set; }
         public string AccountID { get; set; }
         public string AccountName { get; set; }

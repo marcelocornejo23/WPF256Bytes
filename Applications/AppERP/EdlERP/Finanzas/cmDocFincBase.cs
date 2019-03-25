@@ -16,6 +16,7 @@ namespace EdlERP.Finanzas
         private int _cityid;
         private string _checknum;
         private string _currency;
+        private int _currencyid;
         private DateTime _checkdate;
         private decimal _amount;
         private int _hsa;
@@ -102,6 +103,11 @@ namespace EdlERP.Finanzas
         {
             get { return _accountname; }
             set { _accountname = value; RaisePropertyChanged("AccountName"); }
+        }
+        public int CurrnencyID
+        {
+            get { return _currencyid; }
+            set { _currencyid = value; RaisePropertyChanged("CurrencyID"); }
         }
         #endregion
 

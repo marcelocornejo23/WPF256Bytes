@@ -251,7 +251,7 @@ Begin
 	Begin Try
 		Select a.BankID,BankName=a.Name,b.CityID,CityName=b.Name,
 			b.PostalCode,b.ProvinceID,d.Currency,d.AccountID,
-			AccountName=isnull(e.Name,'')
+			AccountName=isnull(e.Name,''),d.CurrencyID
 			From [fin].[Banks] a
 			Left Outer Join [gen].[Cities] b On b.PostalCode=@PostalCode and b.Active=1
 			Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
