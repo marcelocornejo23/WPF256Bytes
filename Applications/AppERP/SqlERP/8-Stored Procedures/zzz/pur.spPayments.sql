@@ -116,8 +116,8 @@ Begin
 				Where DocTyp=@Doc and Active=1 and DocLet=@DocLet and DocPto=@DocPto)
 			Update [gen].[DocNums] Set DocNum=DocNum+1
 				From [gen].[DocNums] 
-				Where DocTyp=@Doc and Active=1 and DocLet=@DocLet 
-					and Doc=@Doc and DocPto=@DocPto
+				Where DocTyp=@Doc and Active=1 
+					and DocLet=@DocLet and DocPto=@DocPto
 			Set @DocAccount=@Doc+@DocLet+
 				Right('0000'+Convert(varchar(4),@DocPto),4)+
 				Right('00000000'+Convert(varchar(8),@DocNum),8)

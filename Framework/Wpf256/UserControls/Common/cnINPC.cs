@@ -910,22 +910,82 @@ namespace Wpf256
             try
             {
                 SetReport(this);
-                if (oDT.Rows.Count == 0)
+                if (oDT != null)
                 {
-                    CustomControls.TaskDialog.ShowWarning("NO EXISTEN DATOS PARA ESTE REPORTE");
-                }
-                else
-                {
-                    if (oCR == null)
+                    if (oDT.Rows.Count == 0)
                     {
-                        throw new Exception("NO SE PUDO GENERAR EL REPORTE");
+                        CustomControls.TaskDialog.ShowWarning("NO EXISTEN DATOS PARA ESTE REPORTE");
                     }
-                    if (Preview)
+                    else
                     {
-                        bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
-                        #region Genera y Abre la Ventana Visor del Reporte
-                        if (!_ReportVisible)
+                        if (oCR == null)
                         {
+                            throw new Exception("NO SE PUDO GENERAR EL REPORTE");
+                        }
+                        if (Preview)
+                        {
+                            bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+                            #region Genera y Abre la Ventana Visor del Reporte
+                            if (!_ReportVisible)
+                            {
+                                if (Win != null)
+                                {
+                                    var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                                    if (Men != null)
+                                    {
+                                        var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                                        if (Con != null)
+                                        {
+                                            for (int i = 0; i < Con.Children.Count; i++)
+                                            {
+                                                Wpf256.MdiChild mdiChild = Con.Children[i];
+                                                if (mdiChild is MdiForm)
+                                                {
+                                                    if (mdiChild.FormID == this.FormID)
+                                                    {
+                                                        mdiChild.QueryFormVisible = true;
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                            int ReportZoomFactor = 100;
+                                            double ReportWinWidth = 0;
+                                            double ReportWinHeight = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHeight;
+                                            if (objRep.VerticalOrientation == true)
+                                            {
+                                                ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewVWidth;
+                                                ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewVZoomFactor;
+                                            }
+                                            else
+                                            {
+                                                ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHWidth;
+                                                ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHZoomFactor;
+                                            }
+                                            _ReportVisible = true;
+                                            ucReportForm oReportWin = new ucReportForm();
+                                            oReportWin.Report = false;
+                                            oReportWin.WinWidth = ReportWinWidth;
+                                            oReportWin.WinHeight = ReportWinHeight;
+                                            oReportWin.ZoomFactor = ReportZoomFactor;
+                                            oReportWin.ParentFormID = this.FormID;
+                                            Con.Children.Add(new Wpf256.MdiReport
+                                            {
+                                                Orientation = objRep.VerticalOrientation == true ? "VERTICAL" : "HORIZONTAL",
+                                                ParentFormID = this.FormID,
+                                                FormID = "Report" + this.FormID,
+                                                Title = "Reporte",
+                                                Content = oReportWin,
+                                                Width = oReportWin.Width,
+                                                Height = oReportWin.Height,
+                                                Resizable = false,
+                                                MaximizeBox = false,
+                                            });
+                                        }
+                                    }
+                                }
+                            }
+                            #endregion
+                            #region Carga el Reporte en la Ventana Visor
                             if (Win != null)
                             {
                                 var Men = (ucMenuTop)Win.FindName("ucMainMenu");
@@ -937,90 +997,33 @@ namespace Wpf256
                                         for (int i = 0; i < Con.Children.Count; i++)
                                         {
                                             Wpf256.MdiChild mdiChild = Con.Children[i];
-                                            if (mdiChild is MdiForm)
+                                            if (mdiChild is MdiReport)
                                             {
-                                                if (mdiChild.FormID == this.FormID)
+                                                foreach (ucReportForm rep in ControlsHelper.FindVisualChildren<ucReportForm>(mdiChild))
                                                 {
-                                                    mdiChild.QueryFormVisible = true;
-                                                    break;
+                                                    PreviewReport(rep);
                                                 }
                                             }
                                         }
-                                        int ReportZoomFactor = 100;
-                                        double ReportWinWidth = 0;
-                                        double ReportWinHeight = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHeight;
-                                        if (objRep.VerticalOrientation == true)
-                                        {
-                                            ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewVWidth;
-                                            ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewVZoomFactor;
-                                        }
-                                        else
-                                        {
-                                            ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHWidth;
-                                            ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHZoomFactor;
-                                        }
-                                        _ReportVisible = true;
-                                        ucReportForm oReportWin = new ucReportForm();
-                                        oReportWin.Report = false;
-                                        oReportWin.WinWidth = ReportWinWidth;
-                                        oReportWin.WinHeight = ReportWinHeight;
-                                        oReportWin.ZoomFactor = ReportZoomFactor;
-                                        oReportWin.ParentFormID = this.FormID;
-                                        Con.Children.Add(new Wpf256.MdiReport
-                                        {
-                                            Orientation = objRep.VerticalOrientation == true ? "VERTICAL" : "HORIZONTAL",
-                                            ParentFormID = this.FormID,
-                                            FormID = "Report" + this.FormID,
-                                            Title = "Reporte",
-                                            Content = oReportWin,
-                                            Width = oReportWin.Width,
-                                            Height = oReportWin.Height,
-                                            Resizable = false,
-                                            MaximizeBox = false,
-                                        });
                                     }
                                 }
                             }
-                        }
-                        #endregion
-                        #region Carga el Reporte en la Ventana Visor
-                        if (Win != null)
-                        {
-                            var Men = (ucMenuTop)Win.FindName("ucMainMenu");
-                            if (Men != null)
-                            {
-                                var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
-                                if (Con != null)
-                                {
-                                    for (int i = 0; i < Con.Children.Count; i++)
-                                    {
-                                        Wpf256.MdiChild mdiChild = Con.Children[i];
-                                        if (mdiChild is MdiReport)
-                                        {
-                                            foreach (ucReportForm rep in ControlsHelper.FindVisualChildren<ucReportForm>(mdiChild))
-                                            {
-                                                PreviewReport(rep);
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        #endregion
-                    }
-                    else
-                    {
-                        #region Impresion Directa
-                        if (String.IsNullOrEmpty(obj.PrnTrayName))
-                        {
-                            CustomControls.TaskDialog.ShowWarning("DEBE SELECCIONAR LA IMPRESORA");
+                            #endregion
                         }
                         else
                         {
-                            oCR.PrintOptions.PrinterName = obj.PrnTrayName;
-                            oCR.PrintToPrinter(objRep.PrnCopies, false, objRep.PrnPageIni, objRep.PrnPageEnd);
+                            #region Impresion Directa
+                            if (String.IsNullOrEmpty(obj.PrnTrayName))
+                            {
+                                CustomControls.TaskDialog.ShowWarning("DEBE SELECCIONAR LA IMPRESORA");
+                            }
+                            else
+                            {
+                                oCR.PrintOptions.PrinterName = obj.PrnTrayName;
+                                oCR.PrintToPrinter(objRep.PrnCopies, false, objRep.PrnPageIni, objRep.PrnPageEnd);
+                            }
+                            #endregion
                         }
-                        #endregion
                     }
                 }
             }
