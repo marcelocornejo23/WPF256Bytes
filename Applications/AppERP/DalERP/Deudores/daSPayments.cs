@@ -142,7 +142,7 @@ namespace DalERP.Deudores
         public string AddData(string XmlPath, string XmlEntity,
             string XmlPathChecT, string XmlPathTranT,
             string XmlPathTaxes, string XmlPathCashs,
-            string XmlPathEntry, string XmlPathInvoices, string UserLog)
+            string XmlPathAccRel, string XmlPathEntry, string UserLog)
         {
             string RetVal = "";
             int Flag = -1;
@@ -158,8 +158,9 @@ namespace DalERP.Deudores
                 oCmd.Parameters.Add("@XmlPathTranT", SqlDbType.VarChar).Value = XmlPathTranT;
                 oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
                 oCmd.Parameters.Add("@XmlPathCashs", SqlDbType.VarChar).Value = XmlPathCashs;
+                oCmd.Parameters.Add("@XmlPathAccRel", SqlDbType.VarChar).Value = XmlPathAccRel;
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
-                oCmd.Parameters.Add("@XmlPathInvoices", SqlDbType.VarChar).Value = XmlPathInvoices;
+
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
                 parRetVal.Direction = ParameterDirection.Output;
@@ -198,7 +199,7 @@ namespace DalERP.Deudores
         public int UpdData(string XmlPath, string XmlEntity,
             string XmlPathChecT, string XmlPathTranT,
             string XmlPathTaxes, string XmlPathCashs,
-            string XmlPathEntry, string XmlPathInvoices, string UserLog)
+            string XmlPathAccRel, string XmlPathEntry, string UserLog)
         {
             int Flag = -1;
             try
@@ -213,8 +214,8 @@ namespace DalERP.Deudores
                 oCmd.Parameters.Add("@XmlPathTranT", SqlDbType.VarChar).Value = XmlPathTranT;
                 oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
                 oCmd.Parameters.Add("@XmlPathCashs", SqlDbType.VarChar).Value = XmlPathCashs;
+                oCmd.Parameters.Add("@XmlPathAccRel", SqlDbType.VarChar).Value = XmlPathAccRel;
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
-                oCmd.Parameters.Add("@XmlPathInvoices", SqlDbType.VarChar).Value = XmlPathInvoices;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;
