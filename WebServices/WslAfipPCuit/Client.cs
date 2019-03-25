@@ -97,12 +97,19 @@ namespace WslAfipPCuit
                 if (objRetVal.errorConstancia != null)
                 {
                     if (!String.IsNullOrEmpty(objRetVal.errorConstancia.error.ToString()))
-                        RetVal = objRetVal.errorConstancia.error[0].ToString();
+                    {
+                        RetVal = "Estado: INVALIDO" + Environment.NewLine + Environment.NewLine;
+                        for (int i = 0; i < objRetVal.errorConstancia.error.Length; i++)
+                        {
+                            RetVal += objRetVal.errorConstancia.error[i].ToString() + Environment.NewLine;
+                        }
+                    }
                 }
                 else
                 {
-                    RetVal = objRetVal.datosGenerales.tipoClave + " " + idPersona + " " + objRetVal.datosGenerales.razonSocial +
-                        Environment.NewLine + Environment.NewLine + "Estado: " + objRetVal.datosGenerales.estadoClave + Environment.NewLine + Environment.NewLine;
+                    RetVal = "Estado: " + objRetVal.datosGenerales.estadoClave + Environment.NewLine + Environment.NewLine +
+                        objRetVal.datosGenerales.tipoClave + " " + idPersona + " " + objRetVal.datosGenerales.razonSocial +
+                        Environment.NewLine + Environment.NewLine;
                     for (int i = 0; i < objRetVal.datosRegimenGeneral.actividad.Length; i++)
                     {
                         RetVal += objRetVal.datosRegimenGeneral.actividad[i].descripcionActividad + Environment.NewLine;
@@ -111,7 +118,7 @@ namespace WslAfipPCuit
             }
             catch (Exception ex)
             {
-                throw ex;
+                RetVal = "Estado: INVALIDO" + Environment.NewLine + Environment.NewLine + ex.Message;
             }
             return RetVal;
         }

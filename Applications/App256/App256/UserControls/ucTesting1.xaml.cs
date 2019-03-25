@@ -30,7 +30,7 @@ namespace App256
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             App256.cmTesting1 obj = (App256.cmTesting1)DataContext;
-            obj.Testing = false;
+            obj.Testing = true;
             obj.Cuit = "33695415139";
             obj.Cae = "68359669907855";
             obj.TransNum = "454546878";
