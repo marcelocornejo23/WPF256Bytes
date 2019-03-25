@@ -20,12 +20,14 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [fin].[TransTBook]
 				Set DocO='',DocIDO=0
 				From [fin].[TransTBook]
-				Where DocIDO=@DocID
-			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
-			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+				Where DocIDO=@DocID and TBankID not in 
+				(Select TBankID From OpenXml 
+					(@iDoc,@XmlPath,2) With (TBankID int))
 			Update [fin].[TransTBook]
 				Set DocO=@DocAccount,DocIDO=@DocID
 				From [fin].[TransTBook] y,
@@ -56,7 +58,10 @@ Begin
 		a.TTypeID,TTypeName=isnull(c.Name,''),a.Amount,
 		AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 		b.CurrencyID,Currency=isnull(d.Currency,''),
-		CurrencyName=isnull(d.Name,'')
+		CurrencyName=isnull(d.Name,''),
+		IsLocked=case when a.BankDate is null then 0 else 1 end,
+		MsgLocked=case when a.BankDate is null then '' else 
+			Convert(varchar(10),a.BankDate,103) end
 		From [fin].[TransTBook] a
 		Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 		Left Outer Join [fin].[TransfTypes] c On a.TTypeID=c.TTypeID

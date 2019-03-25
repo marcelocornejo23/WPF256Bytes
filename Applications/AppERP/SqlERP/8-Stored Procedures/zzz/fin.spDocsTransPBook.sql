@@ -20,14 +20,28 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Delete From [fin].[TransPBook] Where DocID=@DocID
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete y From [fin].[TransPBook] y,
+				(Select a.TBankID From [fin].[TransPBook] a
+					Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
+					With (TBankID int) b On a.TBankID=b.TBankID
+					Where a.DocID=@DocID and b.TBankID Is Null) z
+				Where y.TBankID=z.TBankID
+
+			Update [fin].[TransPBook]
+				Set BankID=z.BankID,TTypeID=z.TTypeID,Amount=z.Amount
+				From [fin].[TransPBook] y,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (BankID int,TTypeID int,Amount money,TBankID int) z
+				Where y.TBankID=z.TBankID
+
 			Insert Into [fin].[TransPBook]
 				(BankID,TTypeID,Amount,Doc,DocID,DocDate)
 				Select BankID,TTypeID,Amount,@DocAccount,@DocID,@DocDate
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (BankID int,TTypeID int,Amount money)
+					With (BankID int,TTypeID int,Amount money,TBankID int)
+					Where TBankID=0
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

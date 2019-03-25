@@ -24,16 +24,34 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			If substring(@DocAccount,1,2)='RE' or substring(@DocAccount,1,2)='IV'
 				Begin
-					Delete From [fin].[CheckTBook] Where DocIDI=@DocID
+					Delete y From [fin].[CheckTBook] y,
+						(Select a.TBankID From [fin].[CheckTBook] a
+							Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
+							With (TBankID int) b On a.TBankID=b.TBankID
+							Where a.DocIDI=@DocID and b.TBankID Is Null) z
+						Where y.TBankID=z.TBankID
+
+					Update [fin].[CheckTBook]
+						Set BankID=z.BankID,CityID=z.CityID,
+							CurrencyID=z.CurrencyID,CheckNum=z.CheckNum,
+							CheckDate=z.CheckDate,Amount=z.Amount
+						From [fin].[CheckTBook] y,
+						OpenXml (@iDoc,@XmlPath,2) 
+							With (BankID int,CityID int,CurrencyID int,
+								CheckNum char(8),CheckDate date,
+								Amount money,TBankID int) z
+						Where y.TBankID=z.TBankID
+
 					Insert Into [fin].[CheckTBook]
 						(BankID,CityID,CurrencyID,CheckNum,
 							CheckDate,Amount,DocI,DocIDI,CreUser)
-						Select BankID,CityID,CurrencyID,CheckNum,
-							CheckDate,Amount,@DocAccount,@DocID,@UserLog
+						Select y.BankID,y.CityID,y.CurrencyID,y.CheckNum,
+							y.CheckDate,y.Amount,@DocAccount,@DocID,@UserLog
 							From OpenXml (@iDoc,@XmlPath,2) 
 							With (BankID int,CityID int,CurrencyID int,
 								CheckNum char(8),CheckDate date,
-								Amount money)
+								Amount money,TBankID int) y
+							Where y.TBankID=0
 				End
 			Else
 				Begin
@@ -41,7 +59,9 @@ Begin
 						Set DocO='',DocIDO=0,
 							UpdUser='',UpdDate=null
 						From [fin].[CheckTBook]
-						Where DocIDO=@DocID
+						Where DocIDO=@DocID and TBankID not in 
+						(Select TBankID From OpenXml 
+							(@iDoc,@XmlPath,2) With (TBankID int))
 					Update [fin].[CheckTBook]
 						Set DocO=@DocAccount,DocIDO=@DocID,
 							UpdUser=@UserLog,UpdDate=getdate()
@@ -75,7 +95,9 @@ Begin
 		a.CheckNum,a.CheckDate,a.Amount,
 		AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 		a.CurrencyID,Currency=isnull(d.Currency,''),
-		CurrencyName=isnull(d.Name,'')
+		CurrencyName=isnull(d.Name,''),
+		IsLocked=case when @Doc in ('RE','IV') and a.DocIDO<>0 then 1 else 0 end,
+		MsgLocked=case when @Doc in ('RE','IV') and a.DocIDO<>0 then a.DocO else '' end
 		From [fin].[CheckTBook] a
 		Left Outer Join [fin].[Banks] b On a.BankID=b.BankID
 		Left Outer Join [gen].[Cities] c On a.CityID=c.CityID

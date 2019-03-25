@@ -69,6 +69,8 @@ namespace BrlERP.Finanzas
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.IsLocked = Bdl256.fnHelper.ConvertToBool(dr["IsLocked"]);
+                    oEntity.MsgLocked = dr["MsgLocked"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.BankName).ThenBy(x => x.CheckNum));
@@ -105,6 +107,8 @@ namespace BrlERP.Finanzas
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.IsLocked = Bdl256.fnHelper.ConvertToBool(dr["IsLocked"]);
+                    oEntity.MsgLocked = dr["MsgLocked"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.BankName).ThenBy(x => x.CheckNum));
@@ -173,6 +177,8 @@ namespace BrlERP.Finanzas
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.IsLocked = Bdl256.fnHelper.ConvertToBool(dr["IsLocked"]);
+                    oEntity.MsgLocked = dr["MsgLocked"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.BankName).ThenBy(x => x.TTypeName));

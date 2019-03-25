@@ -20,15 +20,32 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Delete From [fin].[CheckPBook] Where DocID=@DocID
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete y From [fin].[CheckPBook] y,
+				(Select a.TBankID From [fin].[CheckPBook] a
+					Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
+					With (TBankID int) b On a.TBankID=b.TBankID
+					Where a.DocID=@DocID and b.TBankID Is Null) z
+				Where y.TBankID=z.TBankID
+
+			Update [fin].[CheckPBook]
+				Set BankID=z.BankID,CheckNum=z.CheckNum,
+					CheckDate=z.CheckDate,Amount=z.Amount
+				From [fin].[CheckPBook] y,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (BankID int,CityID int,CurrencyID int,
+						CheckNum char(8),CheckDate date,
+						Amount money,TBankID int) z
+				Where y.TBankID=z.TBankID
+
 			Insert Into [fin].[CheckPBook]
 				(BankID,CheckNum,CheckDate,Amount,Doc,DocID,CreUser)
 				Select BankID,CheckNum,CheckDate,Amount,@DocAccount,@DocID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (BankID int,CheckNum char(8),CheckDate date,
-						Amount money)
+						Amount money,TBankID int)
+					Where TBankID=0
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
@@ -55,7 +72,10 @@ Begin
 		a.CheckNum,a.CheckDate,a.Amount,a.DocID,
 		AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 		b.CurrencyID,Currency=isnull(d.Currency,''),
-		CurrencyName=isnull(d.Name,'')
+		CurrencyName=isnull(d.Name,''),
+		IsLocked=case when a.BankDate is null then 0 else 1 end,
+		MsgLocked=case when a.BankDate is null then '' else 
+			Convert(varchar(10),a.BankDate,103) end
 		From [fin].[CheckPBook] a
 		Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 		Left Outer Join [gen].[Cities] c On b.CityID=c.CityID
