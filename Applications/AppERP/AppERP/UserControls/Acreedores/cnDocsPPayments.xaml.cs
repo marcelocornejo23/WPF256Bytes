@@ -237,38 +237,55 @@ namespace AppERP
                 {
                     if (Enabled)
                     {
-                        if (obj.Amount >= obj.SumAmountSal)
-                        {
-                            obj.Invoices.Update(x => x.AmountPag = x.AmountSal);
-                        }
+                        decimal amountdeb = obj.Invoices.Where(x => x.AmountSal > 0).Sum(x => x.AmountSal);
+                        decimal amountcre = obj.Invoices.Where(x => x.AmountSal < 0).Sum(x => x.AmountSal * -1);
+                        decimal amountpag = obj.Amount;
+                        if (amountdeb >= amountpag + amountcre)
+                            amountpag = amountpag + amountcre;
                         else
                         {
-                            decimal amountpag = obj.Amount + obj.Invoices.Where(x => x.AmountSal < 0).Sum(x => x.AmountSal * -1);
-                            int index = 0;
-                            foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
+                            decimal amountpac = 0;
+                            if (amountdeb > amountpag)
                             {
-                                decimal amountitem = 0;
-                                if (item.AmountSal > 0)
-                                {
-                                    if (amountpag >= item.AmountSal)
-                                        amountitem = item.AmountSal;
-                                    else
-                                        amountitem = amountpag;
-                                    amountpag = amountpag - amountitem;
-                                }
-                                else
-                                {
-                                    if (amountpag >= item.AmountSal * -1)
-                                        amountitem = item.AmountSal;
-                                    else
-                                        amountitem = amountpag * -1;
-                                    amountpag = amountpag + amountitem;
-                                }
-                                obj.Invoices[index].AmountPag = amountitem;
-                                if (amountpag == 0)
-                                    break;
-                                index++;
+                                amountpac = amountdeb - amountpag > amountcre ? amountcre : amountdeb - amountpag;
                             }
+                            amountpag = amountpag + amountpac;
+                        }
+                        int index = 0;
+                        decimal amountpax = amountpag;
+                        foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
+                        {
+                            decimal amountitem = 0;
+                            if (item.AmountSal > 0)
+                            {
+                                if (amountpax >= item.AmountSal)
+                                    amountitem = item.AmountSal;
+                                else
+                                    amountitem = amountpax;
+                                amountpax = amountpax - amountitem;
+                                obj.Invoices[index].AmountPag = amountitem;
+                            }
+                            if (amountpax == 0)
+                                break;
+                            index++;
+                        }
+                        index = 0;
+                        amountpax = amountpag - obj.Amount;
+                        foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
+                        {
+                            decimal amountitem = 0;
+                            if (item.AmountSal < 0)
+                            {
+                                if (amountpax >= item.AmountSal * -1)
+                                    amountitem = item.AmountSal;
+                                else
+                                    amountitem = amountpax * -1;
+                                amountpax = amountpax - (amountitem * -1);
+                                obj.Invoices[index].AmountPag = amountitem;
+                            }
+                            if (amountpax == 0)
+                                break;
+                            index++;
                         }
                     }
                     else
@@ -293,6 +310,13 @@ namespace AppERP
         }
         #endregion
 
+        #region dtgInvoices_DataGridCellValue
+        private void dtgInvoices_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            obj.InvoicesRaise();
+        }
+        #endregion
         public override void Debug()
         {
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;

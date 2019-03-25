@@ -53,6 +53,7 @@ namespace EdlERP.Deudores
             Amount = SumChecTTot + SumTranTTot + SumTaxesTot + SumCashsTot;
             AmountDif=Amount- Invoices.Sum(x => x.AmountPag);
             UpdEntry();
+            SetAccRel();
         }
         #endregion
 

@@ -745,6 +745,13 @@ namespace Edl256
             get { return _islocked; }
             set { _islocked = value; RaisePropertyChanged("IsLocked"); }
         }
+
+        private string _msglocked;
+        public string MsgLocked
+        {
+            get { return _msglocked; }
+            set { _msglocked = value; RaisePropertyChanged("MsgLocked"); }
+        }
         private bool _validate;
         public bool Validate
         {

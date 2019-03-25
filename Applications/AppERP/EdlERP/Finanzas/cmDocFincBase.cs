@@ -688,7 +688,7 @@ namespace EdlERP.Finanzas
             switch (ColumnName)
             {
                 case "Amount":
-                    if (Amount < 0 & CashID!=0)
+                    if (Amount < 0 & CashID != 0)
                         ErrorMsg = "EL IMPORTE DEBE TENER UN VALOR POSITIVO";
                     break;
             }
@@ -989,7 +989,7 @@ namespace EdlERP.Finanzas
                     {
                         AlternationIndex = 1,
                         Description = "Cheques Terceros",
-                        Amount = ChecTBook.Sum(x=>x.Amount),
+                        Amount = ChecTBook.Sum(x => x.Amount),
                     });
                 }
                 if (ChecPBook.Count > 0)
@@ -1030,13 +1030,13 @@ namespace EdlERP.Finanzas
                     }).ToList();
                     Col.AddRange(oTaxes);
                 }
-                if (CashsBook.Where(x=>x.CashID != 0).ToList().Count > 0)
+                if (CashsBook.Where(x => x.CashID != 0).ToList().Count > 0)
                 {
                     Col.Add(new EdlERP.enInvAmount()
                     {
                         AlternationIndex = 1,
                         Description = "Efectivo",
-                        Amount = CashsBook.Where(x=>x.CashID!=0).Sum(x => x.Amount),
+                        Amount = CashsBook.Where(x => x.CashID != 0).Sum(x => x.Amount),
                     });
                 }
                 if (CashsBook.Where(x => x.CashID == 0).ToList().Count > 0)
@@ -1268,7 +1268,7 @@ namespace EdlERP.Finanzas
             get
             {
                 string RetVal = "";
-                if (AmountPag!=0)
+                if (AmountPag != 0)
                 {
                     RetVal = AmountPag == AmountSal ? "green" : "yellow";
                 }
@@ -1290,7 +1290,7 @@ namespace EdlERP.Finanzas
                         ErrorMsg = "EL IMPORTE NO PUEDE SER POSITIVO";
                     if (AmountSal > 0 & AmountPag > AmountSal)
                         ErrorMsg = "EL IMPORTE NO PUEDE SER MAYOR QUE EL SALDO PENDIENTE";
-                    if (AmountSal < 0 & AmountPag*-1 > AmountSal*-1)
+                    if (AmountSal < 0 & AmountPag * -1 > AmountSal * -1)
                         ErrorMsg = "EL IMPORTE NO PUEDE SER MAYOR QUE EL SALDO PENDIENTE";
                     break;
             }
@@ -1409,6 +1409,59 @@ namespace EdlERP.Finanzas
             InvoicesRaise();
         }
 
+        public void SetAccRel()
+        {
+            AccRel.Clear();
+            List<dgInvoices> Cred = new List<dgInvoices>();
+            foreach (dgInvoices item in Invoices.Where(x => x.AmountSal < 0 & x.AmountPag != 0).ToList())
+            {
+                Cred.Add(new dgInvoices { DocID = item.DocID, Doc = item.Doc, AmountPag = item.AmountPag * -1 });
+            }
+            foreach (dgInvoices item in Invoices)
+            {
+                if (item.AmountPag > 0)
+                {
+                    int docidd = item.DocID;
+                    string docd = item.Doc;
+                    decimal amountpag = item.AmountPag;
+                    int index = 0;
+                    foreach (dgInvoices itec in Cred)
+                    {
+                        decimal amountcre = itec.AmountPag;
+                        if (amountcre > 0)
+                        {
+                            decimal amountpax = amountpag < amountcre ? amountpag : amountcre;
+                            Cred[index].AmountPag = Cred[index].AmountPag - amountpax;
+                            int docidc = Cred[index].DocID;
+                            string docc = Cred[index].Doc;
+                            AccRel.Add(new enAccRel
+                            {
+                                DocIDD = docidd,
+                                DocD = docd,
+                                DocIDC = docidc,
+                                DocC = docc,
+                                Amount = amountpax
+                            });
+                            amountpag = amountpag - amountpax;
+                            if (amountpag == 0)
+                                break;
+                        }
+                        index++;
+                    }
+                    if (amountpag > 0)
+                    {
+                        AccRel.Add(new enAccRel
+                        {
+                            DocIDD = docidd,
+                            DocD = docd,
+                            DocIDC = 0,
+                            DocC = "",
+                            Amount = amountpag
+                        });
+                    }
+                }
+            }
+        }
         public void InvoicesRaise()
         {
             RaisePropertyChanged("SumAmountPag");
