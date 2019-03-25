@@ -11,6 +11,7 @@ namespace EdlERP.Deudores
         #region Fields
         private int _customerid;
         private string _customername;
+        private int _custpayid;
         private DateTime _prvdate;
         private int _prvnum;
         #endregion
@@ -25,6 +26,11 @@ namespace EdlERP.Deudores
         {
             get { return _customername; }
             set { _customername = value; RaisePropertyChanged("CustomerName"); }
+        }
+        public int CustPayID
+        {
+            get { return _custpayid; }
+            set { _custpayid = value; RaisePropertyChanged("CustPayID"); }
         }
         public DateTime PrvDate
         {

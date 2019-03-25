@@ -192,7 +192,7 @@ namespace AppERP
             BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
             try
             {
-                oBrl.GetAccountsPen(obj.Invoices, obj.CustomerID,
+                oBrl.GetAccountsPen(obj.Invoices, obj.CustPayID,
                     obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                 if (obj.Invoices.Count == 0)
                     Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");

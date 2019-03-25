@@ -11,6 +11,7 @@ namespace EdlERP.Acreedores
         #region Fields
         private int _supplierid;
         private string _suppliername;
+        private int _supppayid;
         #endregion
 
         #region Properties
@@ -23,6 +24,11 @@ namespace EdlERP.Acreedores
         {
             get { return _suppliername; }
             set { _suppliername = value; RaisePropertyChanged("SupplierName"); }
+        }
+        public int SuppPayID
+        {
+            get { return _supppayid; }
+            set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
         }
         #endregion
         public cmDocPayments()
