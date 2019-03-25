@@ -22,9 +22,9 @@ using Wpf256;
 
 namespace App256
 {
-    public partial class ucTesting8 : Wpf256.bcChildWindow
+    public partial class ucTestingC : Wpf256.bcChildWindow
     {
-        public ucTesting8()
+        public ucTestingC()
         {
             InitializeComponent();
             ObservableCollection<Job2> jb2 = new ObservableCollection<Job2>();

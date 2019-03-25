@@ -18,9 +18,9 @@ using Wpf256;
 
 namespace App256
 {
-    public partial class ucTesting9 : Wpf256.bcChildWindow
+    public partial class ucTestingD : Wpf256.bcChildWindow
     {
-        public ucTesting9()
+        public ucTestingD()
         {
             InitializeComponent();
             dataGrid1.InitializingNewItem += (sender, e) =>

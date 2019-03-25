@@ -19,9 +19,9 @@ using Wpf256;
 
 namespace App256
 {
-    public partial class ucTesting7 : Wpf256.bcChildWindow
+    public partial class ucTestingB : Wpf256.bcChildWindow
     {
-        public ucTesting7()
+        public ucTestingB()
         {
             InitializeComponent();
             Loaded += OnLoaded;

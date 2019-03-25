@@ -116,14 +116,17 @@
     <Compile Include="UserControls\ucTesting6.xaml.cs">
       <DependentUpon>ucTesting6.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ucTesting7.xaml.cs">
-      <DependentUpon>ucTesting7.xaml</DependentUpon>
+    <Compile Include="Varios\ucTestingA.xaml.cs">
+      <DependentUpon>ucTestingA.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ucTesting8.xaml.cs">
-      <DependentUpon>ucTesting8.xaml</DependentUpon>
+    <Compile Include="Varios\ucTestingB.xaml.cs">
+      <DependentUpon>ucTestingB.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ucTesting9.xaml.cs">
-      <DependentUpon>ucTesting9.xaml</DependentUpon>
+    <Compile Include="Varios\ucTestingC.xaml.cs">
+      <DependentUpon>ucTestingC.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Varios\ucTestingD.xaml.cs">
+      <DependentUpon>ucTestingD.xaml</DependentUpon>
     </Compile>
     <Page Include="Main.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -161,15 +164,19 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\ucTesting7.xaml">
+    <Page Include="Varios\ucTestingA.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Varios\ucTestingB.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\ucTesting8.xaml">
+    <Page Include="Varios\ucTestingC.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\ucTesting9.xaml">
+    <Page Include="Varios\ucTestingD.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
