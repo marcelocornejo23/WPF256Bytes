@@ -86,25 +86,37 @@ GO
 
 Create Procedure [fin].[uspGetDocsCheckTBook] 
 (
-	@Doc char(2),@DocID int
-)
+	@DocTyp char(2),@DocID int,@UserLog varchar(20)
+)	
 As
 Begin
-	Select a.TBankID,a.BankID,a.CityID,BankName=isnull(b.Name,''),
-		CityName=isnull(c.Name,''),ProvinceID=isnull(c.ProvinceID,''),
-		a.CheckNum,a.CheckDate,a.Amount,
-		AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
-		a.CurrencyID,Currency=isnull(d.Currency,''),
-		CurrencyName=isnull(d.Name,''),
-		IsLocked=case when @Doc in ('RE','IV') and a.DocIDO<>0 then 1 else 0 end,
-		MsgLocked=case when @Doc in ('RE','IV') and a.DocIDO<>0 then a.DocO else '' end
-		From [fin].[CheckTBook] a
-		Left Outer Join [fin].[Banks] b On a.BankID=b.BankID
-		Left Outer Join [gen].[Cities] c On a.CityID=c.CityID
-		Left Outer Join [fin].[Currencies] d On a.CurrencyID=d.CurrencyID
-		Left Outer Join [acc].[Accounts] e On d.AccountID=e.AccountID
-		Where (a.DocIDI=@DocID and @Doc in ('RE','IV')) or 
-			(a.DocIDO=@DocID and @Doc in ('OP','PG','DP'))
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.TBankID,a.BankID,a.CityID,BankName=isnull(b.Name,''),
+			CityName=isnull(c.Name,''),ProvinceID=isnull(c.ProvinceID,''),
+			a.CheckNum,a.CheckDate,a.Amount,
+			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
+			a.CurrencyID,Currency=isnull(d.Currency,''),
+			CurrencyName=isnull(d.Name,''),
+			IsLocked=case when @DocTyp in ('RE','IV') and a.DocIDO<>0 then 1 else 0 end,
+			MsgLocked=case when @DocTyp in ('RE','IV') and a.DocIDO<>0 then a.DocO else '' end
+			From [fin].[CheckTBook] a
+			Left Outer Join [fin].[Banks] b On a.BankID=b.BankID
+			Left Outer Join [gen].[Cities] c On a.CityID=c.CityID
+			Left Outer Join [fin].[Currencies] d On a.CurrencyID=d.CurrencyID
+			Left Outer Join [acc].[Accounts] e On d.AccountID=e.AccountID
+			Where (a.DocIDI=@DocID and @DocTyp in ('RE','IV')) or 
+				(a.DocIDO=@DocID and @DocTyp in ('OP','PG','DP'))
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End
+Return @Flag
 GO
 

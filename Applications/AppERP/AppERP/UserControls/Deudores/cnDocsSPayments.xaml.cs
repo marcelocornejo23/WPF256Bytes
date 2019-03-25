@@ -37,8 +37,6 @@ namespace AppERP
             EdlERP.Deudores.cmDocPayments def = new EdlERP.Deudores.cmDocPayments();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            def.DocTyp = "RE";
-            def.DocLet = "X";
             _oNewContext = def;
             _oEntContext = new EdlERP.Deudores.cmDocPayments();
             _oBrl = new BrlERP.Deudores.brDocsPayments();
@@ -63,11 +61,11 @@ namespace AppERP
                 def.DocLet = _Parameters.DocNums[0].DocLet;
                 def.DocPto = _Parameters.DocNums[0].DocPto;
                 def.DocNum = _Parameters.DocNums[0].DocNum;
-                def.Doc = "RE";
-                def.DocTyp = "RE";
                 def.DocDate = DateTime.Now;
                 def.DateEnd = DateTime.Now;
             }
+            def.DocTyp = "RE";
+            def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
         }
@@ -75,9 +73,12 @@ namespace AppERP
         {
             try
             {
-                EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
-                BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
-                oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                if (FormAction == Wpf256.Forms.Action.Insert)
+                {
+                    EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+                    BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
+                    oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                }
             }
             catch (Exception ex)
             {
@@ -125,10 +126,10 @@ namespace AppERP
             {
                 BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
                 oBrl.GetDocsChecT(obj.ChecTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetDocsTranT(obj.TranTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetAccountsDoc(obj.Invoices, obj.DocID, Wpf256.bcApplication._UserLog);
+                //oBrl.GetDocsTranT(obj.TranTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                //oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
+                //oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                //oBrl.GetAccountsDoc(obj.Invoices, obj.DocID, Wpf256.bcApplication._UserLog);
             }
         }
         #endregion

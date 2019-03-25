@@ -56,7 +56,6 @@ namespace BrlERP.Finanzas
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Finanzas.dgChecTBook oEntity = new EdlERP.Finanzas.dgChecTBook();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.TBankID = Bdl256.fnHelper.ConvertToInt32(dr["TBankID"]);
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();

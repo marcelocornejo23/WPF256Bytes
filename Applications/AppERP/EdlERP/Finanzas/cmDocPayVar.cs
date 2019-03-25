@@ -70,13 +70,6 @@ namespace EdlERP.Finanzas
     {
         #region Fields
         private string _description;
-        private string _doclet;
-        private string _doc;
-        private int _docpto;
-        private DateTime _docdate;
-        private decimal _amount;
-        private int _copies;
-        private bool? _closed;
         #endregion
 
         #region Properties
@@ -84,64 +77,6 @@ namespace EdlERP.Finanzas
         {
             get { return _description; }
             set { _description = value; RaisePropertyChanged("Description"); }
-        }
-        public string DocLet
-        {
-            get { return _doclet; }
-            set { _doclet = value; RaisePropertyChanged("DocLet"); }
-        }
-        public string Doc
-        {
-            get { return _doc; }
-            set
-            {
-                _doc = value;
-                RaisePropertyChanged("Doc");
-                UpdEntry();
-            }
-        }
-        public int DocPto
-        {
-            get { return _docpto; }
-            set { _docpto = value; RaisePropertyChanged("DocPto"); }
-        }
-
-        public string DocFull
-        {
-            get
-            {
-                string RetVal = "";
-                if (!String.IsNullOrEmpty(_doc) & !String.IsNullOrEmpty(_doclet))
-                {
-                    RetVal = _doc + _doclet + Edl256.Helper.StrZero(_docpto, 4) + Edl256.Helper.StrZero(DocNum, 8);
-                }
-                return RetVal;
-            }
-        }
-        public DateTime DocDate
-        {
-            get { return _docdate; }
-            set { _docdate = value; RaisePropertyChanged("DocDate"); }
-        }
-         public decimal Amount
-        {
-            get { return _amount; }
-            set
-            {
-                _amount = value;
-                RaisePropertyChanged("Amount");
-                RaisePropertyChanged("Amount");
-            }
-        }
-        public int Copies
-        {
-            get { return _copies; }
-            set { _copies = value; RaisePropertyChanged("Copies"); }
-        }
-        public bool? Closed
-        {
-            get { return _closed; }
-            set { _closed = value; RaisePropertyChanged("Closed"); }
         }
         #endregion
 
@@ -183,8 +118,8 @@ namespace EdlERP.Finanzas
             {
                 SubDiaID = 2;
                 EntDate = DocDate;
-                EntDesc = Doc + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " " + Description;
-                if (Doc != "" & Amount != 0)
+                EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " " + Description;
+                if (DocTyp != "" & Amount != 0)
                 {
                     List<enTaxBook> oTaxBook = Expenses.GroupBy(x => new { x.AccountID, x.AccountName })
                         .Select(y => new enTaxBook
@@ -193,7 +128,7 @@ namespace EdlERP.Finanzas
                             AccountName = y.First().AccountName,
                             AmountTax = y.Sum(z => z.Amount)
                         }).ToList();
-                    SetEntry(Doc, 0, 0, oTaxBook, ValEntry());
+                    SetEntry(DocTyp, 0, 0, oTaxBook, ValEntry());
                 }
             }
         }

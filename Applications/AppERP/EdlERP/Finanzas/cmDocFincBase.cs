@@ -812,7 +812,6 @@ namespace EdlERP.Finanzas
     {
         #region Fields
         private string _doclet;
-        private string _doc;
         private int _docpto;
         private DateTime _docdate;
         private decimal _amount;
@@ -826,16 +825,6 @@ namespace EdlERP.Finanzas
             get { return _doclet; }
             set { _doclet = value; RaisePropertyChanged("DocLet"); }
         }
-        public string Doc
-        {
-            get { return _doc; }
-            set
-            {
-                _doc = value;
-                RaisePropertyChanged("Doc");
-                UpdEntry();
-            }
-        }
         public int DocPto
         {
             get { return _docpto; }
@@ -847,9 +836,9 @@ namespace EdlERP.Finanzas
             get
             {
                 string RetVal = "";
-                if (!String.IsNullOrEmpty(_doc) & !String.IsNullOrEmpty(_doclet))
+                if (!String.IsNullOrEmpty(DocTyp) & !String.IsNullOrEmpty(_doclet))
                 {
-                    RetVal = _doc + _doclet + Edl256.Helper.StrZero(_docpto, 4) + Edl256.Helper.StrZero(DocNum, 8);
+                    RetVal = DocTyp + _doclet + Edl256.Helper.StrZero(_docpto, 4) + Edl256.Helper.StrZero(DocNum, 8);
                 }
                 return RetVal;
             }

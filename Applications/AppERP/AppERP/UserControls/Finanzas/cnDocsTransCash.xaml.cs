@@ -32,8 +32,6 @@ namespace AppERP
             EdlERP.Finanzas.cmDocTransCash def = new EdlERP.Finanzas.cmDocTransCash();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            def.DocTyp = "TC";
-            def.DocLet = "X";
             _oNewContext = def;
             _oEntContext = new EdlERP.Finanzas.cmDocTransCash();
             _oBrl = new BrlERP.Deudores.brDocsInvDes();
@@ -53,11 +51,11 @@ namespace AppERP
                 def.DocLet = _Parameters.DocNums[0].DocLet;
                 def.DocPto = _Parameters.DocNums[0].DocPto;
                 def.DocNum = _Parameters.DocNums[0].DocNum;
-                def.DocTyp = "TC";
-                def.Doc = "TC";
                 def.DocDate = DateTime.Now;
                 def.DateEnd = DateTime.Now;
             }
+            def.DocTyp = "TC";
+            def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
         }

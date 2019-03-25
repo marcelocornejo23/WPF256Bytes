@@ -101,7 +101,6 @@ namespace BrlERP.Deudores
                     oEntity.Discount1 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount1"]);
                     oEntity.Discount2 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount2"]);
                     oEntity.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.NoteHeader = dr["NoteHeader"].ToString().Trim();
                     oEntity.NoteFooter = dr["NoteFooter"].ToString().Trim();

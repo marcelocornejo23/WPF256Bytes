@@ -47,10 +47,10 @@ namespace EdlERP.Finanzas
             {
                 SubDiaID = 2;
                 EntDate = DocDate;
-                EntDesc = Doc + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(CashID, 5) + ") " + CashName;
-                if (Doc != "" & Amount != 0)
+                EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(CashID, 5) + ") " + CashName;
+                if (DocTyp != "" & Amount != 0)
                 {
-                    SetEntry(Doc, Amount, 0, null, ValEntry());
+                    SetEntry(DocTyp, Amount, 0, null, ValEntry());
                 }
             }
         }

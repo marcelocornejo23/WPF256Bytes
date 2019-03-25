@@ -61,7 +61,6 @@ namespace AppERP
                 def.DocLet = _Parameters.DocNums[0].DocLet;
                 def.DocPto = _Parameters.DocNums[0].DocPto;
                 def.DocNum = _Parameters.DocNums[0].DocNum;
-                def.Doc = "RE";
                 def.DocDate = DateTime.Now;
                 def.DateEnd = DateTime.Now;
             }

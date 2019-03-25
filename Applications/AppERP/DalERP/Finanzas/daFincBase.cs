@@ -16,7 +16,7 @@ namespace DalERP.Finanzas
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsCashs]", oCon);
+                SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsCashBook]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
@@ -55,7 +55,7 @@ namespace DalERP.Finanzas
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsChecT]", oCon);
+                SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsCheckTBook]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
@@ -94,7 +94,7 @@ namespace DalERP.Finanzas
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsChecP]", oCon);
+                SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsCheckPBook]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
@@ -133,7 +133,7 @@ namespace DalERP.Finanzas
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsTranT]", oCon);
+                SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsTransTBook]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
@@ -172,7 +172,7 @@ namespace DalERP.Finanzas
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsTranP]", oCon);
+                SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsTransPBook]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
@@ -211,7 +211,7 @@ namespace DalERP.Finanzas
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsTaxes]", oCon);
+                SqlCommand oCmd = new SqlCommand("[acc].[uspGetDocsTaxes]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;

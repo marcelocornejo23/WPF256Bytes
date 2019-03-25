@@ -33,8 +33,6 @@ namespace AppERP
             EdlERP.Acreedores.cmDocPayments def = new EdlERP.Acreedores.cmDocPayments();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            def.DocTyp = "OP";
-            def.DocLet = "X";
             _oNewContext = def;
             _oEntContext = new EdlERP.Acreedores.cmDocPayments();
             _oBrl = new BrlERP.Acreedores.brDocsPayments();
@@ -55,11 +53,11 @@ namespace AppERP
                 def.DocLet = _Parameters.DocNums[0].DocLet;
                 def.DocPto = _Parameters.DocNums[0].DocPto;
                 def.DocNum = _Parameters.DocNums[0].DocNum;
-                def.Doc = "OP";
-                def.DocTyp = "OP";
                 def.DocDate = DateTime.Now;
                 def.DateEnd = DateTime.Now;
             }
+            def.DocTyp = "OP";
+            def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
         }

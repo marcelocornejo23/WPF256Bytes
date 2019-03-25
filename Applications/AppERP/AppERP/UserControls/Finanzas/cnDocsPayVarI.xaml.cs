@@ -32,8 +32,6 @@ namespace AppERP
             EdlERP.Finanzas.cmDocPayVar def = new EdlERP.Finanzas.cmDocPayVar();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            def.DocTyp = "IV";
-            def.DocLet = "X";
             _oNewContext = def;
             _oEntContext = new EdlERP.Finanzas.cmDocPayVar();
             _oBrl = new BrlERP.Finanzas.brFincBase();
@@ -54,10 +52,10 @@ namespace AppERP
                 def.DocLet = _Parameters.DocNums[0].DocLet;
                 def.DocPto = _Parameters.DocNums[0].DocPto;
                 def.DocNum = _Parameters.DocNums[0].DocNum;
-                def.Doc = "IV";
-                def.DocTyp = "IV";
                 def.DocDate = DateTime.Now;
             }
+            def.DocTyp = "IV";
+            def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
         }
