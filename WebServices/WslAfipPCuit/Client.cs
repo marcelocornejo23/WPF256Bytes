@@ -107,18 +107,88 @@ namespace WslAfipPCuit
                 }
                 else
                 {
+                    string RazonSocial = objRetVal.datosGenerales.razonSocial != null ? objRetVal.datosGenerales.razonSocial :
+                        objRetVal.datosGenerales.apellido.Trim() + " " + objRetVal.datosGenerales.nombre;
                     RetVal = "Estado: " + objRetVal.datosGenerales.estadoClave + Environment.NewLine + Environment.NewLine +
-                        objRetVal.datosGenerales.tipoClave + " " + idPersona + " " + objRetVal.datosGenerales.razonSocial +
+                        objRetVal.datosGenerales.tipoClave + " " + idPersona + " " + RazonSocial +
                         Environment.NewLine + Environment.NewLine;
-                    for (int i = 0; i < objRetVal.datosRegimenGeneral.actividad.Length; i++)
+                    if (objRetVal.datosRegimenGeneral != null)
                     {
-                        RetVal += objRetVal.datosRegimenGeneral.actividad[i].descripcionActividad + Environment.NewLine;
+                        for (int i = 0; i < objRetVal.datosRegimenGeneral.actividad.Length; i++)
+                        {
+                            RetVal += objRetVal.datosRegimenGeneral.actividad[i].descripcionActividad + Environment.NewLine;
+                        }
+                    }
+                    if (objRetVal.datosMonotributo != null)
+                    {
+                        RetVal += objRetVal.datosMonotributo.actividadMonotributista.descripcionActividad + Environment.NewLine;
                     }
                 }
             }
             catch (Exception ex)
             {
                 RetVal = "Estado: INVALIDO" + Environment.NewLine + Environment.NewLine + ex.Message;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region CheckCuit
+        public enRetVal CheckCuit(string Cuit)
+        {
+            enRetVal RetVal = new enRetVal();
+            RetVal.RazonSocial = "";
+            RetVal.Actividad = "";
+            RetVal.MsgError = "";
+            try
+            {
+                WslAfipLogin.enTicket enTA = SetClient(false);
+                long cuitRepresentada = WslAfipLogin.BaseHelper.ConvertToLong(System.Configuration.ConfigurationManager.AppSettings.Get("Cuit"));
+                long idPersona = WslAfipLogin.BaseHelper.ConvertToLong(Cuit);
+                WebReference.personaReturn objRetVal = new WebReference.personaReturn();
+                try
+                {
+                    objRetVal = ws.getPersona(enTA.Token, enTA.Sign, cuitRepresentada, idPersona);
+                }
+                catch
+                {
+                    enTA = SetClient(true);
+                    objRetVal = ws.getPersona(enTA.Token, enTA.Sign, cuitRepresentada, idPersona);
+                }
+                if (objRetVal.errorConstancia != null)
+                {
+                    RetVal.IsValid = false;
+                    if (!String.IsNullOrEmpty(objRetVal.errorConstancia.error.ToString()))
+                    {
+                        for (int i = 0; i < objRetVal.errorConstancia.error.Length; i++)
+                        {
+                            RetVal.MsgError += objRetVal.errorConstancia.error[i].ToString().ToUpper() + Environment.NewLine;
+                        }
+                    }
+                }
+                else
+                {
+                    RetVal.IsValid = true;
+                    RetVal.Estado = objRetVal.datosGenerales.estadoClave;
+                    RetVal.RazonSocial = objRetVal.datosGenerales.razonSocial != null ? objRetVal.datosGenerales.razonSocial :
+                        objRetVal.datosGenerales.apellido.Trim() + " " + objRetVal.datosGenerales.nombre;
+                    if (objRetVal.datosRegimenGeneral != null)
+                    {
+                        for (int i = 0; i < objRetVal.datosRegimenGeneral.actividad.Length; i++)
+                        {
+                            RetVal.Actividad += objRetVal.datosRegimenGeneral.actividad[i].descripcionActividad + Environment.NewLine;
+                        }
+                    }
+                    if (objRetVal.datosMonotributo != null)
+                    {
+                        RetVal.Actividad = objRetVal.datosMonotributo.actividadMonotributista.descripcionActividad + Environment.NewLine;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                RetVal.IsValid = false;
+                RetVal.MsgError = ex.Message.ToUpper();
             }
             return RetVal;
         }

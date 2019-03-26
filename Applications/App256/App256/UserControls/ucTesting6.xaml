@@ -39,7 +39,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding EntityID, StringFormat={}{0:00000;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
@@ -50,23 +50,30 @@
                         Header="CUIT" Width="80" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding RazonSocial}" 
-                        Header="RAZON SOCIAL" Width="210" IsReadOnly="True"
+                        Header="RAZON SOCIAL" Width="200" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding Actividad}" 
-                        Header="ACTIVIDAD" Width="250" IsReadOnly="True"
+                <DataGridTextColumn Binding="{Binding MsgResult}" 
+                        Header="ACTIVIDAD/ERROR" Width="200" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding Estado}" 
+                        Header="ESTADO" Width="60" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
                 <DataGridTextColumn Header=" " Width="10" IsReadOnly="True"
                         Binding="{Binding Flag}" 
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>
+        <cc:ccProgressBar Grid.Row="4" x:Name="pgbProcess" 
+            Margin="10,0,0,0" Width="460" Height="25" 
+            HorizontalAlignment="Left"
+            Style="{DynamicResource ProgressBarHiddenStyle}"/>
         <cc:ccLblTextBlock Grid.Row="4" x:Name="SumValid" 
             valWidth="60" cntMargin="480,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotLeftStyle}"/>
         <cc:ccLblTextBlock Grid.Row="4" x:Name="SumError" 
             valWidth="60" cntMargin="540,0,0,0" valBinding="True"
-            txtStringFormatDisabled="0;;#"               
+            txtStringFormatDisabled="0;;#"             
             Style="{DynamicResource LbvDGTotLeftStyle}"/>
         <cc:ccLblTextBlock Grid.Row="4" x:Name="SumTotal" 
             valWidth="60" cntMargin="600,0,0,0" valBinding="True"
@@ -74,12 +81,12 @@
             Style="{DynamicResource LbvDGTotLeftStyle}"/>
         <cc:ccButton Grid.Row="4" x:Name="btnCancel" 
             Margin="590,0,0,10" Content="CANCELAR" 
-            Width="70" Height="20" 
+            Width="70" Height="25" 
             Style="{DynamicResource ButtonStyle}"
             Click="btnCancel_Click" />
         <cc:ccButton Grid.Row="4" x:Name="btnProces" 
             Margin="750,0,0,10" Content="PROCESAR" 
-            Width="70" Height="20" 
+            Width="70" Height="25" 
             Style="{DynamicResource ButtonStyle}"
             Click="btnProces_Click" />
     </Grid>
