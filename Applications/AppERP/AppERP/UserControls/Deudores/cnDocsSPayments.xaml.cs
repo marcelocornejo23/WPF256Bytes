@@ -68,6 +68,13 @@ namespace AppERP
             def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
+            if (FormAction == Wpf256.Forms.Action.Update)
+            {
+                EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+                obj.DateEnd = DateTime.Now;
+                EntityID.SetCtrEnabled(false);
+                btnSearch.IsEnabled = true;
+            }
         }
         public override void SetParameters()
         {
