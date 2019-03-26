@@ -97,6 +97,7 @@
     <None Include="2-Tables\dbo.tbFileTypes.sql" />
     <None Include="2-Tables\dbo.tbFileTypesMenu.sql" />
     <None Include="8-Stored Procedures\dbo.spFiles.sql" />
+    <None Include="0-Data Base\LinkedServer.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spProcess.sql" />

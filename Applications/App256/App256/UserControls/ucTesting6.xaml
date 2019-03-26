@@ -6,34 +6,82 @@
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
              xmlns:local="clr-namespace:App256"             
-             mc:Ignorable="d"  Height="500">
+             mc:Ignorable="d" >
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
         <Grid.RowDefinitions>
-            <RowDefinition Height="400px"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>                
-                <RowDefinition Height="20px"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-            <cc:ccLblCheckBox Grid.Row="1" x:Name="Testing" 
-                cntTabOrder="2" Key="Testing:"
-                cntMargin="0,0,0,0"
-                valBinding="True"      
-                Style="{DynamicResource wpfActiveStyle}"/>
-            <cc:ccLblTextBox Grid.Row="2" x:Name="SqlCommand" 
-                Key="SQLCommand:" valWidth="500" valBinding="True"
-                Style="{DynamicResource LbvTextBoxStyle}"/>
-        </Grid>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="Testing" 
+            cntTabOrder="2" Key="Testing:"
+            cntMargin="0,0,0,0"
+            valBinding="True"      
+            Style="{DynamicResource wpfActiveStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="SqlCommand" 
+            cntMargin="10,0,0,0" lblWidth="70"
+            Key="SQLCommand:" valWidth="670" valBinding="True"
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccButton Grid.Row="2" x:Name="btnSearch" 
+            Margin="750,0,0,5" Content="BUSCAR" 
+            Width="70" Height="20" 
+            Style="{DynamicResource ButtonStyle}"
+            Click="btnSearch_Click" />
+        <cc:ccDataGrid x:Name="dtgAfipCuits" Grid.Row="3" 
+            Margin="10,10,10,10" IsReadOnly="True"
+            Width="821" Height="400" CanUserAddRows="False"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <cc:dgTemplateColumn Header="CODIGO" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding EntityID, StringFormat={}{0:00000;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridTextColumn Binding="{Binding EntityName}" 
+                        Header="NOMBRE" Width="200" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding Cuit}" 
+                        Header="CUIT" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding RazonSocial}" 
+                        Header="RAZON SOCIAL" Width="210" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding Actividad}" 
+                        Header="ACTIVIDAD" Width="250" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header=" " Width="10" IsReadOnly="True"
+                        Binding="{Binding Flag}" 
+                        CellStyle="{StaticResource DataGridFlagStyle}"/>
+            </DataGrid.Columns>
+        </cc:ccDataGrid>
+        <cc:ccLblTextBlock Grid.Row="4" x:Name="SumValid" 
+            valWidth="60" cntMargin="480,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"               
+            Style="{DynamicResource LbvDGTotLeftStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="4" x:Name="SumError" 
+            valWidth="60" cntMargin="540,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"               
+            Style="{DynamicResource LbvDGTotLeftStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="4" x:Name="SumTotal" 
+            valWidth="60" cntMargin="600,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"               
+            Style="{DynamicResource LbvDGTotLeftStyle}"/>
+        <cc:ccButton Grid.Row="4" x:Name="btnCancel" 
+            Margin="590,0,0,10" Content="CANCELAR" 
+            Width="70" Height="20" 
+            Style="{DynamicResource ButtonStyle}"
+            Click="btnCancel_Click" />
+        <cc:ccButton Grid.Row="4" x:Name="btnProces" 
+            Margin="750,0,0,10" Content="PROCESAR" 
+            Width="70" Height="20" 
+            Style="{DynamicResource ButtonStyle}"
+            Click="btnProces_Click" />
     </Grid>
 </ui:bcChildWindow>
 

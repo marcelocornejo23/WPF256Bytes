@@ -29,7 +29,7 @@ namespace App256
             InitializeComponent();
             Loaded += OnLoaded;
             App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
-            //dtgAfipCuits.ItemsSource = obj.AfipCuits;
+            dtgAfipCuits.ItemsSource = obj.AfipCuits;
         }
 
         #region Loaded
@@ -38,6 +38,64 @@ namespace App256
             App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
             obj.Testing = false;
             obj.SqlCommand = "Select EntityID=CustomerID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Sales].[Customers] Where Active=1";
+            Init();
+        }
+        #endregion
+
+        #region Init
+        private void Init()
+        {
+            App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
+            obj.AfipCuits.Clear();
+            btnSearch.IsEnabled = true;
+            btnCancel.IsEnabled = false;
+            btnProces.IsEnabled = false;
+        }
+        #endregion
+
+        #region btnSearch
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
+                btnSearch.IsEnabled = false;
+                btnCancel.IsEnabled = true;
+                btnProces.IsEnabled = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+        #endregion
+
+        #region btnCancel
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Init();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+        #endregion
+
+        #region btnProces
+        private void btnProces_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
+                Init();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
         #endregion
     }
