@@ -89,7 +89,7 @@ namespace BrlERP.Finanzas
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecPBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecPBook>();
-                DataTable dt = oDal.GetDocsChecT(DocTyp, DocID, UserLog);
+                DataTable dt = oDal.GetDocsChecP(DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Finanzas.dgChecPBook oEntity = new EdlERP.Finanzas.dgChecPBook();
@@ -127,11 +127,10 @@ namespace BrlERP.Finanzas
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranTBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranTBook>();
-                DataTable dt = oDal.GetDocsChecT(DocTyp, DocID, UserLog);
+                DataTable dt = oDal.GetDocsTranT(DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Finanzas.dgTranTBook oEntity = new EdlERP.Finanzas.dgTranTBook();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.TBankID = Bdl256.fnHelper.ConvertToInt32(dr["TBankID"]);
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();
@@ -161,7 +160,7 @@ namespace BrlERP.Finanzas
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranPBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgTranPBook>();
-                DataTable dt = oDal.GetDocsChecT(DocTyp, DocID, UserLog);
+                DataTable dt = oDal.GetDocsTranP(DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Finanzas.dgTranPBook oEntity = new EdlERP.Finanzas.dgTranPBook();

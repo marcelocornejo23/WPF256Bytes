@@ -752,7 +752,16 @@ namespace EdlERP.Finanzas
         public decimal Amount
         {
             get { return _amount; }
-            set { _amount = value; RaisePropertyChanged("Amount"); }
+            set
+            {
+                _amount = value;
+                RaisePropertyChanged("Amount");
+                RaisePropertyChanged("AmountTax");
+            }
+        }
+        public decimal AmountTax
+        {
+            get { return Amount; }
         }
         public string AccountID
         {
@@ -1136,8 +1145,6 @@ namespace EdlERP.Finanzas
     {
         private int _entityid;
         private string _entityname;
-        private int _invtypeid;
-        private string _invtypename;
         private string _doc;
         private DateTime _expdate;
         private DateTime _docdate;
@@ -1158,16 +1165,6 @@ namespace EdlERP.Finanzas
         {
             get { return _entityname; }
             set { _entityname = value; RaisePropertyChanged("EntityName"); }
-        }
-        public int InvTypeID
-        {
-            get { return _invtypeid; }
-            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
-        }
-        public string InvTypeName
-        {
-            get { return _invtypename; }
-            set { _invtypename = value; RaisePropertyChanged("InvTypeName"); }
         }
         public string Doc
         {

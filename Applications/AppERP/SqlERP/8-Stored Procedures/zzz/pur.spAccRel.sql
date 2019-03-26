@@ -1,9 +1,125 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspGetAccountsPen]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetAccountsPen]
+GO
+
+Create Procedure [pur].[uspGetAccountsPen]
+(
+	@SupplierID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
+		From [pur].[Accounts] a
+		Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
+		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Where a.SupplierID=@SupplierID
+			and substring(a.Doc,1,2) In ('FC','ND')
+			and a.AmountDoc<>a.AmountPay+a.AmountPan
+			and a.ExpDate>@DateIni and a.ExpDate<dateadd(dd,1,@DateEnd)
+		Union
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
+		From [pur].[Accounts] a
+		Left Outer Join [pur].[Invoices] b On a.Doc='NC' and a.DocID=b.DocID
+		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Where a.SupplierID=@SupplierID
+			and substring(a.Doc,1,2)='NC'
+			and a.AmountDoc<>a.AmountPay+a.AmountPan
+		Union
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
+		From [pur].[Accounts] a
+		Left Outer Join [pur].[Payments] b On a.DocID=b.DocID
+		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Where a.SupplierID=@SupplierID
+			and substring(a.Doc,1,2)='OP'
+			and a.AmountDoc<>a.AmountPay+a.AmountPan
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspGetAccountsDoc]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetAccountsDoc]
+GO
+
+Create Procedure [pur].[uspGetAccountsDoc]
+(
+	@DocID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay-sum(z.Amount),
+			AmountPan=a.AmountPan,AmountPag=sum(z.Amount)
+		From [pur].[AccRel] z
+		Left Outer Join [pur].[Accounts] a On a.DocID=z.DocIDD
+		Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
+		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Where z.DocID=@DocID
+		Group By z.DocIDD,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,b.SupplierID,c.Name,
+			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan
+		Union
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			AmountDoc=a.AmountDoc*-1,AmountPay=(a.AmountPay-sum(z.Amount))*-1,
+			AmountPan=a.AmountPan*-1,AmountPag=sum(z.Amount*-1)
+		From [pur].[AccRel] z
+		Left Outer Join [pur].[Accounts] a On a.DocID=z.DocIDC 
+		Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
+		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Where z.DocID=@DocID and substring(z.DocC,1,2)='NC'
+		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,b.SupplierID,c.Name,
+			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan
+		Union
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			AmountDoc=a.AmountDoc*-1,AmountPay=(a.AmountPay-sum(z.Amount))*-1,
+			AmountPan=a.AmountPan*-1,AmountPag=sum(z.Amount*-1)
+		From [pur].[AccRel] z
+		Left Outer Join [pur].[Accounts] a On a.DocID=z.DocIDC 
+		Left Outer Join [pur].[Payments] b On a.DocID=b.DocID
+		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Where z.DocID=@DocID and substring(z.DocC,1,2)='OP' and z.DocIDC<>@DocID
+		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,b.SupplierID,c.Name,
+			a.AmountDoc,a.AmountPay,a.AmountPan
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspUpdDocsAccRel]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspUpdDocsAccRel]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsAccRel]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsAccRel]
 GO
 
 Create Procedure [pur].[uspUpdDocsAccRel]
@@ -46,15 +162,4 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetDocsAccRel] 
-(
-	@DocID int
-)
-As
-Begin
-	Select a.DocID,a.DocD,a.DocIDD,a.DocC,a.DocIDC,a.Amount
-		From [pur].[AccRel] a
-		Where a.DocID=@DocID
-End
-GO
 

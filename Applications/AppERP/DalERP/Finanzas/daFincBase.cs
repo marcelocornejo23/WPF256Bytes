@@ -88,7 +88,7 @@ namespace DalERP.Finanzas
         #endregion
 
         #region GetDocsChecP
-        public DataTable GetDocsChecP(string DocTyp, int DocID, string UserLog)
+        public DataTable GetDocsChecP(int DocID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -97,7 +97,6 @@ namespace DalERP.Finanzas
                 SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsCheckPBook]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
                 oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
@@ -127,7 +126,7 @@ namespace DalERP.Finanzas
         #endregion
 
         #region GetDocsTranT
-        public DataTable GetDocsTranT(string DocTyp, int DocID, string UserLog)
+        public DataTable GetDocsTranT(int DocID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -136,7 +135,6 @@ namespace DalERP.Finanzas
                 SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsTransTBook]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
                 oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
@@ -166,7 +164,7 @@ namespace DalERP.Finanzas
         #endregion
 
         #region GetDocsTranP
-        public DataTable GetDocsTranP(string DocTyp, int DocID, string UserLog)
+        public DataTable GetDocsTranP(int DocID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -175,7 +173,6 @@ namespace DalERP.Finanzas
                 SqlCommand oCmd = new SqlCommand("[fin].[uspGetDocsTransPBook]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
                 oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try

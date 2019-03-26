@@ -50,24 +50,34 @@ GO
 
 Create Procedure [fin].[uspGetDocsTransTBook] 
 (
-	@DocID int
-)
+	@DocID int,@UserLog varchar(20)
+)	
 As
 Begin
-	Select a.TBankID,a.BankID,BankName=isnull(b.Name,''),
-		a.TTypeID,TTypeName=isnull(c.Name,''),a.Amount,
-		AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
-		b.CurrencyID,Currency=isnull(d.Currency,''),
-		CurrencyName=isnull(d.Name,''),
-		IsLocked=case when a.BankDate is null then 0 else 1 end,
-		MsgLocked=case when a.BankDate is null then '' else 
-			Convert(varchar(10),a.BankDate,103) end
-		From [fin].[TransTBook] a
-		Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
-		Left Outer Join [fin].[TransfTypes] c On a.TTypeID=c.TTypeID
-		Left Outer Join [fin].[Currencies] d On b.CurrencyID=d.CurrencyID
-		Left Outer Join [acc].[Accounts] e On b.AccPTraID=e.AccountID
-		Where a.DocIDO=@DocID
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.TBankID,a.BankID,BankName=isnull(b.Name,''),
+			a.TTypeID,TTypeName=isnull(c.Name,''),a.Amount,
+			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
+			b.CurrencyID,Currency=isnull(d.Currency,''),
+			CurrencyName=isnull(d.Name,'')
+			From [fin].[TransTBook] a
+			Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
+			Left Outer Join [fin].[TransfTypes] c On a.TTypeID=c.TTypeID
+			Left Outer Join [fin].[Currencies] d On b.CurrencyID=d.CurrencyID
+			Left Outer Join [acc].[Accounts] e On b.AccPTraID=e.AccountID
+			Where a.DocIDO=@DocID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End
+Return @Flag
 GO
+
 

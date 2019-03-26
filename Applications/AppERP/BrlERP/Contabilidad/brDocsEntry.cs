@@ -16,29 +16,38 @@ namespace BrlERP
             try
             {
                 GetEntry(obj.EntriesDetail, obj.DocID);
-                obj.TaxBook = GetTaxes(obj.DocID);
-                List<EdlERP.enTaxes> oTaxes = new List<EdlERP.enTaxes>();
-                oTaxes.AddRange(obj.TaxBook.Select(x => new EdlERP.enTaxes { TaxID = x.TaxID,
-                    Name = x.TaxName, ShortName = x.ShortName, Tasa = x.Tasa, TaxTypeID = x.TaxTypeID,
-                    General = x.General, AccountID = x.AccountID, AccountName = x.AccountName }).ToList());
-                obj.Taxes = oTaxes;
-                //FALTA SETEAR ASIENTOS PARA DOCUMENTOS DEL SUBDIAID=2 FINANCIERO//
-                bool isAccDeu = ((SubDiaID == 1 & Doc != "NC") || (SubDiaID == 3 & Doc == "NC")) ? false : true;
-                var result = obj.EntriesDetail.Where(x => obj.Taxes.All(y => y.AccountID != x.AccountID));
-                foreach(EdlERP.enEntriesDetail oEntity in result)
+                if (SubDiaID != 2)
                 {
-                    if (oEntity.IsDebit == isAccDeu)
+                    obj.TaxBook = GetTaxes(obj.DocID);
+                    List<EdlERP.enTaxes> oTaxes = new List<EdlERP.enTaxes>();
+                    oTaxes.AddRange(obj.TaxBook.Select(x => new EdlERP.enTaxes
                     {
-                        obj.AccDeuID = oEntity.AccountID;
-                        obj.AccDeuName = oEntity.AccountName;
-                    }
-                    else
+                        TaxID = x.TaxID,
+                        Name = x.TaxName,
+                        ShortName = x.ShortName,
+                        Tasa = x.Tasa,
+                        TaxTypeID = x.TaxTypeID,
+                        General = x.General,
+                        AccountID = x.AccountID,
+                        AccountName = x.AccountName
+                    }).ToList());
+                    obj.Taxes = oTaxes;
+                    bool isAccDeu = ((SubDiaID == 1 & Doc != "NC") || (SubDiaID == 3 & Doc == "NC")) ? false : true;
+                    var result = obj.EntriesDetail.Where(x => obj.Taxes.All(y => y.AccountID != x.AccountID));
+                    foreach (EdlERP.enEntriesDetail oEntity in result)
                     {
-                        obj.AccAcrID = oEntity.AccountID;
-                        obj.AccAcrName = oEntity.AccountName;
+                        if (oEntity.IsDebit == isAccDeu)
+                        {
+                            obj.AccDeuID = oEntity.AccountID;
+                            obj.AccDeuName = oEntity.AccountName;
+                        }
+                        else
+                        {
+                            obj.AccAcrID = oEntity.AccountID;
+                            obj.AccAcrName = oEntity.AccountName;
+                        }
                     }
                 }
-                //////////////////////////////////////////////////////////////////
             }
             catch (Exception ex)
             {
@@ -66,7 +75,7 @@ namespace BrlERP
                     oEntity.AlternationIndex = oEntity.IsDebit ? 1 : 0;
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderByDescending(x => x.IsDebit).ThenByDescending(x=>x.Amount));
+                oCollection.AddRange(oEntities.OrderByDescending(x => x.IsDebit).ThenByDescending(x => x.Amount));
             }
             catch (Exception ex)
             {
