@@ -44,7 +44,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding EntityName}" 
-                        Header="NOMBRE" Width="200" IsReadOnly="True"
+                        Header="NOMBRE" Width="185" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Cuit}" 
                         Header="CUIT" Width="80" IsReadOnly="True"
@@ -56,7 +56,7 @@
                         Header="ACTIVIDAD/ERROR" Width="200" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Estado}" 
-                        Header="ESTADO" Width="60" IsReadOnly="True"
+                        Header="ESTADO" Width="75" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
                 <DataGridTextColumn Header=" " Width="10" IsReadOnly="True"
                         Binding="{Binding Flag}" 
@@ -64,21 +64,29 @@
             </DataGrid.Columns>
         </cc:ccDataGrid>
         <cc:ccProgressBar Grid.Row="4" x:Name="pgbProcess" 
-            Margin="10,0,0,0" Width="460" Height="25" 
-            HorizontalAlignment="Left"
+            Margin="10,0,0,0" Width="400" Height="25" 
+            HorizontalAlignment="Left" VerticalAlignment="Top"
             Style="{DynamicResource ProgressBarHiddenStyle}"/>
-        <cc:ccLblTextBlock Grid.Row="4" x:Name="SumValid" 
+        <cc:ccLblTotBlock Grid.Row="4" x:Name="SumValid" 
+            valWidth="60" cntMargin="420,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"   
+            lblBackground="Green" lblForeground="White"               
+            Style="{DynamicResource LbtTextBlockStyle}"/>
+        <cc:ccLblTotBlock Grid.Row="4" x:Name="SumWarning" 
             valWidth="60" cntMargin="480,0,0,0" valBinding="True"
-            txtStringFormatDisabled="0;;#"               
-            Style="{DynamicResource LbvDGTotLeftStyle}"/>
-        <cc:ccLblTextBlock Grid.Row="4" x:Name="SumError" 
+            txtStringFormatDisabled="0;;#"
+            lblBackground="Yellow" lblForeground="Black"
+            Style="{DynamicResource LbtTextBlockStyle}"/>
+        <cc:ccLblTotBlock Grid.Row="4" x:Name="SumError" 
             valWidth="60" cntMargin="540,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"             
-            Style="{DynamicResource LbvDGTotLeftStyle}"/>
-        <cc:ccLblTextBlock Grid.Row="4" x:Name="SumTotal" 
+            lblBackground="Red" lblForeground="White"                           
+            Style="{DynamicResource LbtTextBlockStyle}"/>
+        <cc:ccLblTotBlock Grid.Row="4" x:Name="SumTotal" 
             valWidth="60" cntMargin="600,0,0,0" valBinding="True"
-            txtStringFormatDisabled="0;;#"               
-            Style="{DynamicResource LbvDGTotLeftStyle}"/>
+            txtStringFormatDisabled="0;;#"          
+            lblBackground="Black" lblForeground="White" 
+            Style="{DynamicResource LbtTextBlockStyle}"/>
         <cc:ccButton Grid.Row="4" x:Name="btnCancel" 
             Margin="590,0,0,10" Content="CANCELAR" 
             Width="70" Height="25" 

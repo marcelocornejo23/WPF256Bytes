@@ -123,6 +123,17 @@ namespace WslAfipPCuit
                     {
                         RetVal += objRetVal.datosMonotributo.actividadMonotributista.descripcionActividad + Environment.NewLine;
                     }
+                    if (objRetVal.errorRegimenGeneral != null)
+                    {
+                        for (int i = 0; i < objRetVal.errorRegimenGeneral.error.Length; i++)
+                        {
+                            RetVal += objRetVal.errorRegimenGeneral.error[i].ToString();
+                        }
+                    }
+                    if (objRetVal.errorMonotributo != null)
+                    {
+                        RetVal += objRetVal.errorMonotributo.ToString() + Environment.NewLine;
+                    }
                 }
             }
             catch (Exception ex)
@@ -158,6 +169,7 @@ namespace WslAfipPCuit
                 if (objRetVal.errorConstancia != null)
                 {
                     RetVal.IsValid = false;
+                    RetVal.Estado = "INVALIDO";
                     if (!String.IsNullOrEmpty(objRetVal.errorConstancia.error.ToString()))
                     {
                         for (int i = 0; i < objRetVal.errorConstancia.error.Length; i++)
@@ -181,13 +193,27 @@ namespace WslAfipPCuit
                     }
                     if (objRetVal.datosMonotributo != null)
                     {
-                        RetVal.Actividad= objRetVal.datosMonotributo.actividadMonotributista.descripcionActividad + Environment.NewLine;
+                        RetVal.Actividad= objRetVal.datosMonotributo.actividadMonotributista.descripcionActividad;
+                    }
+                    if (objRetVal.errorRegimenGeneral != null)
+                    {
+                        RetVal.Estado = "OBSERVADO";
+                        for (int i = 0; i < objRetVal.errorRegimenGeneral.error.Length; i++)
+                        {
+                            RetVal.MsgError += objRetVal.errorRegimenGeneral.error[i].ToString().ToUpper();
+                        }
+                    }
+                    if (objRetVal.errorMonotributo != null)
+                    {
+                        RetVal.Estado = "OBSERVADO";
+                        RetVal.MsgError += objRetVal.errorMonotributo.ToString().ToUpper();
                     }
                 }
             }
             catch (Exception ex)
             {
                 RetVal.IsValid = false;
+                RetVal.Estado = "INVALIDO";
                 RetVal.MsgError = ex.Message.ToUpper();
             }
             return RetVal;

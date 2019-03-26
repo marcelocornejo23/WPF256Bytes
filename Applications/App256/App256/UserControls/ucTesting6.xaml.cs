@@ -120,11 +120,20 @@ namespace App256
                     dtgAfipCuits.SelectedIndex = index;
                     dtgAfipCuits.ScrollIntoView(dtgAfipCuits.SelectedItem);
                     pgbProcess.Update(index);
-                    //if(index==50)
+                    //if (index == 50)
                     //{
                     //    break;
                     //}
                 }
+                List<dgAfipCuit> CuitErrors = new List<dgAfipCuit>();
+                CuitErrors.AddRange(obj.AfipCuits.Where(x => x.Estado != "ACTIVO"));
+                //List<Edl256.enXlsRow> colXlsRows = new List<Edl256.enXlsRow>();
+                //foreach (dgAfipCuit item in CuitErrors)
+                //{
+                //    Edl256.enXlsCell cel1 = new Edl256.enXlsCell({ Value=item.EntityID.ToString()});
+                //    cel.Value
+                //    Edl256.enXlsRow xls=new Edl256.enXlsRow({ c})
+                //}
             }
             catch (Exception ex)
             {
@@ -188,7 +197,13 @@ namespace App256
         public string Estado
         {
             get { return _estado; }
-            set { _estado = value; RaisePropertyChanged("Estado"); }
+            set
+            {
+                _estado = value;
+                RaisePropertyChanged("Estado");
+                RaisePropertyChanged("MsgResult");
+                RaisePropertyChanged("Flag");
+            }
         }
         public string Actividad
         {
@@ -228,10 +243,10 @@ namespace App256
                 string RetVal = "";
                 if (Valido != null)
                 {
-                    if (Valido == false)
-                        RetVal = MsgError;
-                    else
+                    if (Estado=="ACTIVO")
                         RetVal = Actividad;
+                    else
+                        RetVal = MsgError;
                 }
                 return RetVal;
             }
@@ -244,10 +259,15 @@ namespace App256
                 string RetVal = "";
                 if (Valido!=null)
                 {
-                    if (Valido==false)
-                        RetVal = "red";
-                    else
+                    if (Estado == "ACTIVO")
                         RetVal = "green";
+                    else
+                    {
+                        if (Estado == "INVALIDO")
+                            RetVal = "red";
+                        else
+                            RetVal = "yellow";
+                    }
                 }
                 return RetVal;
             }
@@ -290,6 +310,7 @@ namespace App256
         public void SetTotales()
         {
             RaisePropertyChanged("SumValid");
+            RaisePropertyChanged("SumWarning");
             RaisePropertyChanged("SumError");
         }
         #endregion
@@ -302,6 +323,10 @@ namespace App256
         public decimal SumValid
         {
             get { return AfipCuits.Where(x => x.Flag=="green").Select(x => x.EntityID).Count() ; }
+        }
+        public decimal SumWarning
+        {
+            get { return AfipCuits.Where(x => x.Flag == "yellow").Select(x => x.EntityID).Count(); }
         }
         public decimal SumError
         {
