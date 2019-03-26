@@ -17,6 +17,7 @@ namespace DalERP
             spAddData = "[acc].[uspAddCrudTaxes]";
             spUpdData = "[acc].[uspUpdCrudTaxes]";
             spDelData = "[acc].[uspDelCrudTaxes]";
+            spActData = "[acc].[uspActCrudTaxes]";
         }
 
         #region GetList

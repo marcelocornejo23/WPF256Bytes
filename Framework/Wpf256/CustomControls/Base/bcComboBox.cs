@@ -832,7 +832,7 @@ namespace Wpf256.CustomControls
                         }
                         else
                         {
-                            if (!IsPreLoaded || _ucParent._oEntCollection.Count==1 || _oItems.Count>MaxItemsCollection)
+                            if (!IsPreLoaded || _ucParent._oEntCollection.Count == 1 || _oItems.Count > MaxItemsCollection)
                             {
                                 foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.IdInt.ToString() == id || x.IdStr == id))
                                 {
@@ -908,7 +908,7 @@ namespace Wpf256.CustomControls
                                 }
                                 else
                                 {
-                                    if (_oItems.Count<=MaxItemsCollection)
+                                    if (_oItems.Count <= MaxItemsCollection)
                                     {
                                         int SelectedItem = -1;
                                         int i = 0;
@@ -1259,21 +1259,11 @@ namespace Wpf256.CustomControls
             {
                 _ucParent = ucParent;
             }
-
-            // MODIFIQUE PORQUE SI EN DOCPAYMENT HAGO CUSTOMERID ISENABLED FALSE FALLABA
-            // ANTES
-            //if (_ucParent == null & _ucPopup == null)
-            //{
-            //    _ucPopup = ControlsHelper.FindParentucPopup(this);
-            //}
-            //if (_ucParent != null)
-            // AHORA
-            //_ucPopup = ControlsHelper.FindParentucPopup(this);
-            //if (_ucParent != null & _ucPopup == null)
-
-            _ucPopup = ControlsHelper.FindParentucPopup(this);
-
-            if (_ucParent != null & _ucPopup == null)
+            if (_ucParent == null & _ucPopup == null)
+            {
+                _ucPopup = ControlsHelper.FindParentucPopup(this);
+            }
+            if (_ucParent != null)
             {
                 #region ucParentSource
                 Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
@@ -1363,14 +1353,17 @@ namespace Wpf256.CustomControls
                         }
                         else
                         {
-                            foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.IdInt.ToString() == id || x.IdStr == id))
+                            if (IsEnabled) //MODIFIQUE PORQUE SI EN DOCPAYMENT HAGO CUSTOMERID ISENABLED FALSE FALLABA
                             {
-                                Items.Clear();
-                                AddHeader();
-                                Items.Add(oEntity);
-                                SetSelectedItems(FirstItem);
-                            }
+                                foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.IdInt.ToString() == id || x.IdStr == id))
+                                {
+                                    Items.Clear();
+                                    AddHeader();
+                                    Items.Add(oEntity);
+                                    SetSelectedItems(FirstItem);
+                                }
                         }
+                    }
                     }
                     else
                     {

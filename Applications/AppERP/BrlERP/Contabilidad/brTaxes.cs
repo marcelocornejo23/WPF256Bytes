@@ -55,6 +55,8 @@ namespace BrlERP
                     EdlERP.cmTaxes oEntity = new EdlERP.cmTaxes();
                     oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
+                    oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.ShortName = dr["ShortName"].ToString().Trim();
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.TaxTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TaxTypeID"]);

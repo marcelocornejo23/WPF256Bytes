@@ -26,6 +26,11 @@ namespace AppERP
             _oBrl = new BrlERP.brCrudTaxes();
             InitializeComponent();
         }
+
+        public override void Debug()
+        {
+            EdlERP.cmTaxes obj = (EdlERP.cmTaxes)_oEntContext;
+        }
     }
 }
 
