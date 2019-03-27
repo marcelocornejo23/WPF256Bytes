@@ -39,6 +39,7 @@ namespace App256
             App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
             obj.Testing = false;
             obj.SqlCommand = "Select EntityID=CustomerID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Sales].[Customers] Where Active=1";
+            obj.SqlCommand = "Select EntityID=SupplierID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Purchasing].[Suppliers] Where Active=1";
             Init();
         }
         #endregion
