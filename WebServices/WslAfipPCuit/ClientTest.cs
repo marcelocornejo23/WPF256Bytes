@@ -221,6 +221,7 @@ namespace WslAfipPCuit
         #endregion
     }
 
+
     public class enRetVal
     {
         public bool IsValid { get; set; }

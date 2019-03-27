@@ -39,7 +39,7 @@ namespace App256
             App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
             obj.Testing = false;
             obj.SqlCommand = "Select EntityID=CustomerID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Sales].[Customers] Where Active=1";
-            obj.SqlCommand = "Select EntityID=SupplierID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Purchasing].[Suppliers] Where Active=1";
+            //obj.SqlCommand = "Select EntityID=SupplierID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Purchasing].[Suppliers] Where Active=1";
             Init();
         }
         #endregion
@@ -111,20 +111,86 @@ namespace App256
                     index++;
                     //int milliseconds = 10;
                     //Thread.Sleep(milliseconds);
-                    WslAfipPCuit.enRetVal RetVal = client.CheckCuit(item.Cuit);
+                    WslAfipPCuit.Constancia RetVal = client.CheckCuit(item.Cuit);
                     item.Valido = RetVal.IsValid;
                     item.RazonSocial = RetVal.RazonSocial;
-                    item.Actividad = RetVal.Actividad;
-                    item.MsgError = RetVal.MsgError;
+                    item.ErrorMensaje = RetVal.ErrorMensaje;
                     item.Estado = RetVal.Estado;
+                    item.Regimen = RetVal.Regimen;
+                    item.TipoPersona = RetVal.TipoPersona;
+                    item.DomicilioDireccion = RetVal.Domicilio.Direccion == null ? "" : RetVal.Domicilio.Direccion;
+                    item.DomicilioCodigoPostal = RetVal.Domicilio.CodigoPostal == null ? "" : RetVal.Domicilio.CodigoPostal;
+                    item.DomicilioLocalidad = RetVal.Domicilio.CodigoPostal == null ? "" : RetVal.Domicilio.Localidad;
+                    item.DomicilioProvincia = RetVal.Domicilio.Provincia == null ? "" : RetVal.Domicilio.Provincia;
+                    item.Actividades = "";
+                    for (int i = 0; i < RetVal.Actvidades.Count; i++)
+                    {
+                        string idactividad = RetVal.Actvidades[i].IdActividad.ToString();
+                        string descripcion = RetVal.Actvidades[i].Descripcion.ToString().ToUpper();
+                        string nomenclador = RetVal.Actvidades[i].Nomenclador.ToString();
+                        string periodo = RetVal.Actvidades[i].Periodo.ToString();
+                        string orden = RetVal.Actvidades[i].Orden.ToString();
+                        item.Actividades += descripcion.ToUpper() + " (id:" + idactividad + ")" +
+                            " (nomenclador:" + nomenclador + ")" +
+                            " (periodo:" + periodo + ")" +
+                            " (orden:" + orden + ")" +
+                            (i + 1 < RetVal.Actvidades.Count ? Environment.NewLine : "");
+                    }
+                    item.Impuestos = "";
+                    for (int i = 0; i < RetVal.Impuestos.Count; i++)
+                    {
+                        string idimpuesto = RetVal.Impuestos[i].IdImpuesto.ToString();
+                        string descripcion = RetVal.Impuestos[i].Descripcion.ToString().ToUpper();
+                        string periodo = RetVal.Impuestos[i].Periodo.ToString();
+                        item.Impuestos += descripcion.ToUpper() + " (id:" + idimpuesto + ")" +
+                            " (periodo:" + periodo + ")" +
+                            (i + 1 < RetVal.Impuestos.Count ? Environment.NewLine : "");
+                    }
+                    item.Regimenes = "";
+                    for (int i = 0; i < RetVal.Regimenes.Count; i++)
+                    {
+                        string idregimen = RetVal.Regimenes[i].IdRegimen.ToString();
+                        string descripcion = RetVal.Regimenes[i].Descripcion.ToString().ToUpper();
+                        string idimpuesto = RetVal.Regimenes[i].IdImpuesto.ToString();
+                        string periodo = RetVal.Regimenes[i].Periodo.ToString();
+                        string tiporegimen = RetVal.Regimenes[i].TipoRegimen.ToString();
+                        item.Regimenes += descripcion.ToUpper() + " (id:" + idregimen + ")" +
+                            " (idimpuesto: " + idimpuesto + ")" + " (tipo:" + tiporegimen + ")" +
+                            " (periodo:" + periodo + ")"+
+                            (i + 1 < RetVal.Regimenes.Count ? Environment.NewLine : "");
+                    }
+                    item.Categoria = "";
+                    if(RetVal.Categoria.Descripcion!=null)
+                    {
+                        item.Categoria = RetVal.Categoria.Descripcion.ToUpper() + "(id:" + RetVal.Categoria.IdCategoria + ")" +
+                            " (idimpuesto: " + RetVal.Categoria.IdImpuesto + ")" + " (periodo:" + RetVal.Categoria.Periodo + ")";
+                    }
+                    item.ErrorConstancia = "";
+                    if(RetVal.ErrorConstancia!=null)
+                    {
+                        for (int i = 0; i < RetVal.ErrorConstancia.Length; i++)
+                        {
+                            item.ErrorConstancia+= RetVal.ErrorConstancia[i].ToString().ToUpper()+
+                                (i + 1 < RetVal.ErrorConstancia.Length ? Environment.NewLine : "");
+                        }
+                    }
+                    item.ErrorRegimen = "";
+                    if (RetVal.ErrorRegimen != null)
+                    {
+                        for (int i = 0; i < RetVal.ErrorRegimen.Length; i++)
+                        {
+                            item.ErrorRegimen += RetVal.ErrorRegimen[i].ToString().ToUpper() +
+                                (i + 1 < RetVal.ErrorRegimen.Length ? Environment.NewLine : "");
+                        }
+                    }
                     obj.SetTotales();
                     dtgAfipCuits.SelectedIndex = index;
                     dtgAfipCuits.ScrollIntoView(dtgAfipCuits.SelectedItem);
                     pgbProcess.Update(index);
-                    //if (index == 50)
-                    //{
-                    //    break;
-                    //}
+                    if (index == 50)
+                    {
+                        break;
+                    }
                 }
                 List<dgAfipCuit> CuitErrors = new List<dgAfipCuit>();
                 CuitErrors.AddRange(obj.AfipCuits.Where(x => x.Estado != "ACTIVO"));
@@ -138,7 +204,7 @@ namespace App256
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                Wpf256.CustomControls.TaskDialog.ShowException(ex);
             }
             finally
             {
@@ -151,14 +217,27 @@ namespace App256
     #region dgAfipCuit
     public class dgAfipCuit : Edl256.dgRow
     {
+        #region Fields
         private int _entityid;
         private string _entityname;
         private string _cuit;
         private string _razonsocial;
-        private string _actividad;
-        private string _msgerror;
+        private string _actividades;
+        private string _impuestos;
+        private string _regimenes;
+        private string _categoria;
+        private string _errorconstancia;
+        private string _errorregimen;
+        private string _errormensaje;
         private string _estado;
+        private string _domiciliodireccion;
+        private string _domiciliolocalidad;
+        private string _domiciliocodigopostal;
+        private string _domicilioprovincia;
+        private string _tipopersona;
+        private string _regimen;
         private bool? _valido;
+        #endregion
 
         #region Validation Unique
         public int EntityID
@@ -180,6 +259,7 @@ namespace App256
         }
         #endregion
 
+        #region Properties
         public string EntityName
         {
             get { return _entityname; }
@@ -195,6 +275,61 @@ namespace App256
             get { return _razonsocial; }
             set { _razonsocial = value; RaisePropertyChanged("RazonSocial"); }
         }
+        public string Impuestos
+        {
+            get { return _impuestos; }
+            set { _impuestos = value; RaisePropertyChanged("Impuestos"); }
+        }
+        public string Regimenes
+        {
+            get { return _regimenes; }
+            set { _regimenes = value; RaisePropertyChanged("Regimenes"); }
+        }
+        public string Categoria
+        {
+            get { return _categoria; }
+            set { _categoria = value; RaisePropertyChanged("Categoria"); }
+        }
+        public string ErrorConstancia
+        {
+            get { return _errorconstancia; }
+            set { _errorconstancia = value; RaisePropertyChanged("ErrorConstancia"); }
+        }
+        public string ErrorRegimen
+        {
+            get { return _errorregimen; }
+            set { _errorregimen = value; RaisePropertyChanged("ErrorRegimen"); }
+        }
+        public string TipoPersona
+        {
+            get { return _tipopersona; }
+            set { _tipopersona = value; RaisePropertyChanged("TipoPersona"); }
+        }
+        public string Regimen
+        {
+            get { return _regimen; }
+            set { _regimen = value; RaisePropertyChanged("Regimen"); }
+        }
+        public string DomicilioDireccion
+        {
+            get { return _domiciliodireccion; }
+            set { _domiciliodireccion = value; RaisePropertyChanged("DomicilioDireccion"); }
+        }
+        public string DomicilioLocalidad
+        {
+            get { return _domiciliolocalidad; }
+            set { _domiciliolocalidad = value; RaisePropertyChanged("DomicilioLocalidad"); }
+        }
+        public string DomicilioCodigoPostal
+        {
+            get { return _domiciliocodigopostal; }
+            set { _domiciliocodigopostal = value; RaisePropertyChanged("DomicilioCodigoPostal"); }
+        }
+        public string DomicilioProvincia
+        {
+            get { return _domicilioprovincia; }
+            set { _domicilioprovincia = value; RaisePropertyChanged("DomicilioProvincia"); }
+        }
         public string Estado
         {
             get { return _estado; }
@@ -206,23 +341,23 @@ namespace App256
                 RaisePropertyChanged("Flag");
             }
         }
-        public string Actividad
+        public string Actividades
         {
-            get { return _actividad; }
+            get { return _actividades; }
             set
             {
-                _actividad = value;
-                RaisePropertyChanged("Actividad");
+                _actividades = value;
+                RaisePropertyChanged("Actividades");
                 RaisePropertyChanged("MsgResult");
             }
         }
-        public string MsgError
+        public string ErrorMensaje
         {
-            get { return _msgerror; }
+            get { return _errormensaje; }
             set
             {
-                _msgerror = value;
-                RaisePropertyChanged("MsgError");
+                _errormensaje = value;
+                RaisePropertyChanged("ErrorMensaje");
                 RaisePropertyChanged("MsgResult");
             }
         }
@@ -244,10 +379,10 @@ namespace App256
                 string RetVal = "";
                 if (Valido != null)
                 {
-                    if (Estado=="ACTIVO")
-                        RetVal = Actividad;
+                    if (Estado == "ACTIVO")
+                        RetVal = Actividades;
                     else
-                        RetVal = MsgError;
+                        RetVal = ErrorMensaje;
                 }
                 return RetVal;
             }
@@ -258,7 +393,7 @@ namespace App256
             get
             {
                 string RetVal = "";
-                if (Valido!=null)
+                if (Valido != null)
                 {
                     if (Estado == "ACTIVO")
                         RetVal = "green";
@@ -273,6 +408,7 @@ namespace App256
                 return RetVal;
             }
         }
+        #endregion
     }
     #endregion
 
@@ -323,7 +459,7 @@ namespace App256
         }
         public decimal SumValid
         {
-            get { return AfipCuits.Where(x => x.Flag=="green").Select(x => x.EntityID).Count() ; }
+            get { return AfipCuits.Where(x => x.Flag == "green").Select(x => x.EntityID).Count(); }
         }
         public decimal SumWarning
         {
@@ -331,7 +467,7 @@ namespace App256
         }
         public decimal SumError
         {
-            get { return AfipCuits.Where(x => x.Flag=="red").Select(x => x.EntityID).Count() ; }
+            get { return AfipCuits.Where(x => x.Flag == "red").Select(x => x.EntityID).Count(); }
         }
         #endregion
 
@@ -362,7 +498,7 @@ namespace App256
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.RazonSocial = "";
-                    oEntity.Actividad = "";
+                    oEntity.Actividades = "";
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Cuit));
