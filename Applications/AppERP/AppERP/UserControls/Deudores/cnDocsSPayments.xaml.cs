@@ -71,6 +71,7 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Update)
             {
                 EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+                obj.DateIni= new DateTime(2001, 01, 01);
                 obj.DateEnd = DateTime.Now;
                 EntityID.SetCtrEnabled(false);
                 btnSearch.IsEnabled = true;

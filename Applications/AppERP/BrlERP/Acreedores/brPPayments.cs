@@ -54,27 +54,44 @@ namespace BrlERP.Acreedores
         public void GetAccountsPen(Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices> oCollection,
             int SupplierID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
+            List<EdlERP.Finanzas.dgInvoices> oColPagado = new List<EdlERP.Finanzas.dgInvoices>();
+            oColPagado.AddRange(oCollection);
             DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices>();
-                DataTable dt = oDal.GetAccountsPen(SupplierID, 
+                DataTable dt = oDal.GetAccountsPen(SupplierID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Finanzas.dgInvoices oEntity = new EdlERP.Finanzas.dgInvoices();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
-                    oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
-                    oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
-                    oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
-                    oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
-                    oEntities.Add(oEntity);
+                    bool addItem = true;
+                    foreach (EdlERP.Finanzas.dgInvoices item in oColPagado)
+                    {
+                        if (item.DocID == oEntity.DocID)
+                        {
+                            addItem = false;
+                            break;
+                        }
+                    }
+                    if (addItem)
+                    {
+                        oEntity.Doc = dr["Doc"].ToString().Trim();
+                        oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                        oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                        oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                        oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                        oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
+                        oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
+                        oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
+                        oEntities.Add(oEntity);
+                        oEntities.Add(oEntity);
+                    }
                 }
+                oEntities.AddRange(oColPagado);
+                oCollection.Clear();
                 oCollection.AddRange(oEntities.OrderBy(x => x.ExpDate).ThenBy(x => x.Doc));
             }
             catch (Exception ex)

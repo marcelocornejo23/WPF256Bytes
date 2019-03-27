@@ -713,6 +713,7 @@ namespace EdlERP.Finanzas
         private decimal _tasa;
         private decimal _amountgrav;
         private decimal _amount;
+        private decimal _amounttax;
         private string _taxname;
         private string _shortname;
         private string _accountid;
@@ -755,13 +756,16 @@ namespace EdlERP.Finanzas
             set
             {
                 _amount = value;
+                _amounttax = value;
                 RaisePropertyChanged("Amount");
                 RaisePropertyChanged("AmountTax");
             }
         }
+
         public decimal AmountTax
         {
-            get { return Amount; }
+            get { return _amounttax; }
+            set { _amounttax = value; RaisePropertyChanged("AmountTax"); }
         }
         public string AccountID
         {
