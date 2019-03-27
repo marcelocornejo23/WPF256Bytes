@@ -131,7 +131,6 @@ namespace App256
                         string periodo = RetVal.Actvidades[i].Periodo.ToString();
                         string orden = RetVal.Actvidades[i].Orden.ToString();
                         item.Actividades += descripcion.ToUpper() + " (id:" + idactividad + ")" +
-                            " (nomenclador:" + nomenclador + ")" +
                             " (periodo:" + periodo + ")" +
                             " (orden:" + orden + ")" +
                             (i + 1 < RetVal.Actvidades.Count ? Environment.NewLine : "");
@@ -187,10 +186,10 @@ namespace App256
                     dtgAfipCuits.SelectedIndex = index;
                     dtgAfipCuits.ScrollIntoView(dtgAfipCuits.SelectedItem);
                     pgbProcess.Update(index);
-                    if (index == 50)
-                    {
-                        break;
-                    }
+                    //if (index == 20)
+                    //{
+                    //    break;
+                    //}
                 }
                 List<dgAfipCuit> CuitErrors = new List<dgAfipCuit>();
                 CuitErrors.AddRange(obj.AfipCuits.Where(x => x.Estado != "ACTIVO"));
@@ -209,6 +208,31 @@ namespace App256
             finally
             {
                 pgbProcess.End();
+            }
+        }
+        #endregion
+
+        #region dtgAfipCuits_MouseDoubleClick
+        private void dtgAfipCuits_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) && !(dep is DataGridRow))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep != null && dep is DataGridRow)
+            {
+                DataGridRow row = dep as DataGridRow;
+                if (row.DetailsVisibility == Visibility.Collapsed)
+                {
+                    row.Height = 360;
+                    row.DetailsVisibility = Visibility.Visible;
+                }
+                else
+                {
+                    row.Height = 20;
+                    row.DetailsVisibility = Visibility.Collapsed;
+                }
             }
         }
         #endregion
@@ -293,12 +317,42 @@ namespace App256
         public string ErrorConstancia
         {
             get { return _errorconstancia; }
-            set { _errorconstancia = value; RaisePropertyChanged("ErrorConstancia"); }
+            set
+            {
+                _errorconstancia = value;
+                RaisePropertyChanged("ErrorConstancia");
+                RaisePropertyChanged("ErrorDetalle");
+            }
         }
         public string ErrorRegimen
         {
             get { return _errorregimen; }
-            set { _errorregimen = value; RaisePropertyChanged("ErrorRegimen"); }
+            set
+            {
+                _errorregimen = value;
+                RaisePropertyChanged("ErrorRegimen");
+                RaisePropertyChanged("ErrorDetalle");
+            }
+        }
+
+        public string ErrorDetalle
+        {
+            get
+            {
+                string RetVal = "";
+                if (!String.IsNullOrEmpty(ErrorConstancia))
+                {
+                    RetVal = ErrorConstancia;
+                }
+                else
+                {
+                    if (!String.IsNullOrEmpty(ErrorRegimen))
+                    {
+                        RetVal = ErrorRegimen;
+                    }
+                }
+                return RetVal;
+            }
         }
         public string TipoPersona
         {

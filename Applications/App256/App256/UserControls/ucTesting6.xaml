@@ -33,6 +33,8 @@
         <cc:ccDataGrid x:Name="dtgAfipCuits" Grid.Row="3" 
             Margin="10,10,10,10" IsReadOnly="True"
             Width="821" Height="400" CanUserAddRows="False"
+            RowDetailsVisibilityMode="Collapsed"   
+            MouseDoubleClick="dtgAfipCuits_MouseDoubleClick"  
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <cc:dgTemplateColumn Header="CODIGO" Width="50">
@@ -62,6 +64,81 @@
                         Binding="{Binding Flag}" 
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
+            <DataGrid.RowDetailsTemplate>
+                <DataTemplate>
+                    <Border Background="#FFD3D3D0" BorderBrush="Black" Width="1080" HorizontalAlignment="Left">
+                        <Grid Margin="5,5,5,5">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Grid.Column="0" Stroke="Black" Fill="Transparent" />
+                                <TextBlock Grid.Column="0" Text="Error:" Width="80" Height="Auto" Margin="5,0,0,0" TextAlignment="Left" Foreground="Black"/>
+                                <Rectangle Grid.Column="1" Stroke="Black" Fill="Gray" />
+                                <TextBlock Grid.Column="1" Text="{Binding ErrorDetalle}" Width="700" Height="Auto" Margin="5,0,0,0" TextAlignment="Left" Foreground="White" TextWrapping="Wrap"/>
+                            </Grid>                            
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Grid.Column="0" Stroke="Black" Fill="Transparent" />
+                                <TextBlock Grid.Column="0" Text="Actividades:" Width="80" Height="Auto" Margin="5,0,0,0" TextAlignment="Left" Foreground="Black"/>
+                                <Rectangle Grid.Column="1" Stroke="Black" Fill="Gray" />
+                                <TextBlock Grid.Column="1" Text="{Binding Actividades}" Width="700" Height="Auto" Margin="5,0,0,0" TextAlignment="Left" Foreground="White" TextWrapping="Wrap"/>
+                            </Grid>
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Grid.Column="0" Stroke="Black" Fill="Transparent" />
+                                <TextBlock Grid.Column="0" Text="Impuestos:" Width="80" Height="Auto" Margin="5,0,0,0" TextAlignment="Left" Foreground="Black"/>
+                                <Rectangle Grid.Column="1" Stroke="Black" Fill="Gray" />
+                                <TextBlock Grid.Column="1" Text="{Binding Impuestos}" Width="700" Height="Auto" Margin="5,0,0,0" TextAlignment="Left" Foreground="White" TextWrapping="Wrap"/>
+                            </Grid>
+                            <Grid Grid.Row="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Grid.Column="0" Stroke="Black" Fill="Transparent" />
+                                <TextBlock Grid.Column="0" Text="Regimenes:" Width="80" Height="Auto" Margin="5,0,0,0" TextAlignment="Left" Foreground="Black"/>
+                                <Rectangle Grid.Column="1" Stroke="Black" Fill="Gray" />
+                                <TextBlock Grid.Column="1" Text="{Binding Regimenes}" Width="700" Height="Auto" Margin="5,0,0,0" TextAlignment="Left" Foreground="White" TextWrapping="Wrap"/>
+                            </Grid>
+                            <Grid Grid.Row="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Grid.Column="0" Stroke="Black" Fill="Transparent" />
+                                <TextBlock Grid.Column="0" Text="Categoria:" Width="80" Height="Auto" Margin="5,0,0,0" TextAlignment="Left" Foreground="Black"/>
+                                <Rectangle Grid.Column="1" Stroke="Black" Fill="Gray" />
+                                <TextBlock Grid.Column="1" Text="{Binding Categoria}" Width="700" Height="Auto" Margin="5,0,0,0" TextAlignment="Left" Foreground="White" TextWrapping="Wrap"/>
+                            </Grid>                            
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </DataGrid.RowDetailsTemplate>
         </cc:ccDataGrid>
         <cc:ccProgressBar Grid.Row="4" x:Name="pgbProcess" 
             Margin="10,0,0,0" Width="400" Height="25" 

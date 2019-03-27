@@ -145,12 +145,11 @@ namespace WslAfipPCuit
         #endregion
 
         #region CheckCuit
-        public enRetVal CheckCuit(string Cuit)
+        public Constancia CheckCuit(string Cuit)
         {
-            enRetVal RetVal = new enRetVal();
+            Constancia RetVal = new Constancia();
             RetVal.RazonSocial = "";
-            RetVal.Actividad = "";
-            RetVal.MsgError = "";
+            RetVal.ErrorMensaje = "";
             try
             {
                 WslAfipLogin.enTicket enTA = SetClient(false);
@@ -166,15 +165,22 @@ namespace WslAfipPCuit
                     enTA = SetClient(true);
                     objRetVal = ws.getPersona(enTA.Token, enTA.Sign, cuitRepresentada, idPersona);
                 }
+                RetVal.IdPersona = idPersona;
                 if (objRetVal.errorConstancia != null)
                 {
                     RetVal.IsValid = false;
                     RetVal.Estado = "INVALIDO";
+                    RetVal.ErrorMensaje = "ERROR CONSTANCIA";
+                    RetVal.RazonSocial = (objRetVal.errorConstancia.nombre != null ? objRetVal.errorConstancia.nombre.Trim() + " " : "") +
+                        (objRetVal.errorConstancia.apellido != null ? objRetVal.errorConstancia.apellido : "");
+                    RetVal.Regimen = "";
+                    RetVal.TipoPersona = "";
                     if (!String.IsNullOrEmpty(objRetVal.errorConstancia.error.ToString()))
                     {
+                        RetVal.ErrorConstancia = new string[objRetVal.errorConstancia.error.Length];
                         for (int i = 0; i < objRetVal.errorConstancia.error.Length; i++)
                         {
-                            RetVal.MsgError += objRetVal.errorConstancia.error[i].ToString().ToUpper() + Environment.NewLine;
+                            RetVal.ErrorConstancia[i] = objRetVal.errorConstancia.error[i].ToString();
                         }
                     }
                 }
@@ -183,30 +189,130 @@ namespace WslAfipPCuit
                     RetVal.IsValid = true;
                     RetVal.Estado = objRetVal.datosGenerales.estadoClave;
                     RetVal.RazonSocial = objRetVal.datosGenerales.razonSocial != null ? objRetVal.datosGenerales.razonSocial :
-                        objRetVal.datosGenerales.apellido.Trim() + " " + objRetVal.datosGenerales.nombre;
+                        objRetVal.datosGenerales.nombre.Trim() + " " + objRetVal.datosGenerales.apellido;
+                    RetVal.TipoPersona = objRetVal.datosGenerales.tipoPersona;
+                    if (objRetVal.datosGenerales.domicilioFiscal != null)
+                    {
+                        RetVal.Domicilio.Direccion = objRetVal.datosGenerales.domicilioFiscal.direccion;
+                        RetVal.Domicilio.CodigoPostal = objRetVal.datosGenerales.domicilioFiscal.codPostal;
+                        RetVal.Domicilio.Localidad = String.IsNullOrEmpty(objRetVal.datosGenerales.domicilioFiscal.localidad) ?
+                                objRetVal.datosGenerales.domicilioFiscal.descripcionProvincia :
+                                objRetVal.datosGenerales.domicilioFiscal.localidad;
+                        RetVal.Domicilio.IdProvincia = objRetVal.datosGenerales.domicilioFiscal.idProvincia;
+                        RetVal.Domicilio.Provincia = objRetVal.datosGenerales.domicilioFiscal.descripcionProvincia;
+                    }
                     if (objRetVal.datosRegimenGeneral != null)
                     {
-                        for (int i = 0; i < objRetVal.datosRegimenGeneral.actividad.Length; i++)
+                        RetVal.Regimen = "GENERAL";
+                        if (objRetVal.datosRegimenGeneral.actividad != null)
                         {
-                            RetVal.Actividad += objRetVal.datosRegimenGeneral.actividad[i].descripcionActividad + Environment.NewLine;
+                            for (int i = 0; i < objRetVal.datosRegimenGeneral.actividad.Length; i++)
+                            {
+                                RetVal.Actvidades.Add(new Actividad
+                                {
+                                    IdActividad = objRetVal.datosRegimenGeneral.actividad[i].idActividad,
+                                    Descripcion = objRetVal.datosRegimenGeneral.actividad[i].descripcionActividad,
+                                    Nomenclador = objRetVal.datosRegimenGeneral.actividad[i].nomenclador,
+                                    Periodo = objRetVal.datosRegimenGeneral.actividad[i].periodo,
+                                    Orden = objRetVal.datosRegimenGeneral.actividad[i].orden
+                                });
+                            }
+                        }
+                        if (objRetVal.datosRegimenGeneral.impuesto != null)
+                        {
+                            for (int i = 0; i < objRetVal.datosRegimenGeneral.impuesto.Length; i++)
+                            {
+                                RetVal.Impuestos.Add(new Impuesto
+                                {
+                                    IdImpuesto = objRetVal.datosRegimenGeneral.impuesto[i].idImpuesto,
+                                    Descripcion = objRetVal.datosRegimenGeneral.impuesto[i].descripcionImpuesto,
+                                    Periodo = objRetVal.datosRegimenGeneral.impuesto[i].periodo
+                                });
+                            }
+                        }
+                        if (objRetVal.datosRegimenGeneral.categoriaAutonomo != null)
+                        {
+                            RetVal.Categoria.IdCategoria = objRetVal.datosRegimenGeneral.categoriaAutonomo.idCategoria;
+                            RetVal.Categoria.Descripcion = objRetVal.datosRegimenGeneral.categoriaAutonomo.descripcionCategoria;
+                            RetVal.Categoria.IdImpuesto = objRetVal.datosRegimenGeneral.categoriaAutonomo.idImpuesto;
+                            RetVal.Categoria.Periodo = objRetVal.datosRegimenGeneral.categoriaAutonomo.periodo;
+                        }
+                        if (objRetVal.datosRegimenGeneral.regimen != null)
+                        {
+                            for (int i = 0; i < objRetVal.datosRegimenGeneral.regimen.Length; i++)
+                            {
+                                RetVal.Regimenes.Add(new Regimen
+                                {
+                                    IdRegimen = objRetVal.datosRegimenGeneral.regimen[i].idRegimen,
+                                    Descripcion = objRetVal.datosRegimenGeneral.regimen[i].descripcionRegimen == null ? "" : objRetVal.datosRegimenGeneral.regimen[i].descripcionRegimen,
+                                    IdImpuesto = objRetVal.datosRegimenGeneral.regimen[i].idImpuesto,
+                                    Periodo = objRetVal.datosRegimenGeneral.regimen[i].periodo,
+                                    TipoRegimen = objRetVal.datosRegimenGeneral.regimen[i].tipoRegimen == null ? "" : objRetVal.datosRegimenGeneral.regimen[i].tipoRegimen
+                                });
+                            }
                         }
                     }
-                    if (objRetVal.datosMonotributo != null)
+                    else
                     {
-                        RetVal.Actividad= objRetVal.datosMonotributo.actividadMonotributista.descripcionActividad;
+                        if (objRetVal.datosMonotributo != null)
+                        {
+                            RetVal.Regimen = "MONOTRIBUTO";
+                            if (objRetVal.datosMonotributo.actividadMonotributista != null)
+                            {
+                                RetVal.Actvidades.Add(new Actividad
+                                {
+                                    IdActividad = objRetVal.datosMonotributo.actividadMonotributista.idActividad,
+                                    Descripcion = objRetVal.datosMonotributo.actividadMonotributista.descripcionActividad,
+                                    Nomenclador = objRetVal.datosMonotributo.actividadMonotributista.nomenclador,
+                                    Periodo = objRetVal.datosMonotributo.actividadMonotributista.periodo,
+                                    Orden = objRetVal.datosMonotributo.actividadMonotributista.orden
+                                });
+                            }
+                            if (objRetVal.datosMonotributo.impuesto != null)
+                            {
+                                for (int i = 0; i < objRetVal.datosMonotributo.impuesto.Length; i++)
+                                {
+                                    RetVal.Impuestos.Add(new Impuesto
+                                    {
+                                        IdImpuesto = objRetVal.datosMonotributo.impuesto[i].idImpuesto,
+                                        Descripcion = objRetVal.datosMonotributo.impuesto[i].descripcionImpuesto,
+                                        Periodo = objRetVal.datosMonotributo.impuesto[i].periodo
+                                    });
+                                }
+                            }
+                            if (objRetVal.datosMonotributo.categoriaMonotributo != null)
+                            {
+                                RetVal.Categoria.IdCategoria = objRetVal.datosMonotributo.categoriaMonotributo.idCategoria;
+                                RetVal.Categoria.Descripcion = objRetVal.datosMonotributo.categoriaMonotributo.descripcionCategoria;
+                                RetVal.Categoria.IdImpuesto = objRetVal.datosMonotributo.categoriaMonotributo.idImpuesto;
+                                RetVal.Categoria.Periodo = objRetVal.datosMonotributo.categoriaMonotributo.periodo;
+                            }
+                        }
                     }
                     if (objRetVal.errorRegimenGeneral != null)
                     {
+                        RetVal.Regimen = "GENERAL";
                         RetVal.Estado = "OBSERVADO";
+                        RetVal.ErrorMensaje = objRetVal.errorRegimenGeneral.mensaje;
+                        RetVal.ErrorRegimen = new string[objRetVal.errorRegimenGeneral.error.Length];
                         for (int i = 0; i < objRetVal.errorRegimenGeneral.error.Length; i++)
                         {
-                            RetVal.MsgError += objRetVal.errorRegimenGeneral.error[i].ToString().ToUpper();
+                            RetVal.ErrorRegimen[i] = objRetVal.errorRegimenGeneral.error[i].ToString();
                         }
                     }
-                    if (objRetVal.errorMonotributo != null)
+                    else
                     {
-                        RetVal.Estado = "OBSERVADO";
-                        RetVal.MsgError += objRetVal.errorMonotributo.ToString().ToUpper();
+                        if (objRetVal.errorMonotributo != null)
+                        {
+                            RetVal.Regimen = "MONOTRIBUTO";
+                            RetVal.Estado = "OBSERVADO";
+                            RetVal.ErrorMensaje = objRetVal.errorMonotributo.mensaje;
+                            RetVal.ErrorRegimen = new string[objRetVal.errorMonotributo.error.Length];
+                            for (int i = 0; i < objRetVal.errorMonotributo.error.Length; i++)
+                            {
+                                RetVal.ErrorRegimen[i] = objRetVal.errorMonotributo.error[i].ToString();
+                            }
+                        }
                     }
                 }
             }
@@ -214,20 +320,10 @@ namespace WslAfipPCuit
             {
                 RetVal.IsValid = false;
                 RetVal.Estado = "INVALIDO";
-                RetVal.MsgError = ex.Message.ToUpper();
+                RetVal.ErrorMensaje = ex.Message.ToUpper();
             }
             return RetVal;
         }
         #endregion
-    }
-
-
-    public class enRetVal
-    {
-        public bool IsValid { get; set; }
-        public string Estado { get; set; }
-        public string RazonSocial { get; set; }
-        public string Actividad { get; set; }
-        public string MsgError { get; set; }
     }
 }
