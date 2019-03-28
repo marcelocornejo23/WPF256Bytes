@@ -40,7 +40,7 @@ namespace App256
             App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
             obj.Testing = false;
             obj.SqlCommand = "Select EntityID=CustomerID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Sales].[Customers] Where Active=1";
-            obj.SqlCommand = "Select EntityID=SupplierID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Purchasing].[Suppliers] Where Active=1";
+            //obj.SqlCommand = "Select EntityID=SupplierID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Purchasing].[Suppliers] Where Active=1";
             Init();
         }
         #endregion
@@ -187,11 +187,12 @@ namespace App256
                     dtgAfipCuits.SelectedIndex = index;
                     dtgAfipCuits.ScrollIntoView(dtgAfipCuits.SelectedItem);
                     pgbProcess.Update(index);
-                    if (index == 20)
-                    {
-                        break;
-                    }
+                    //if (index == 20)
+                    //{
+                    //    break;
+                    //}
                 }
+                WriteExcel("CLIENTES");
             }
             catch (Exception ex)
             {
@@ -230,74 +231,163 @@ namespace App256
         #endregion
 
         #region Excel
-        private void WriteExcel()
+        private void WriteExcel(string FileName)
         {
             App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
-            List<dgAfipCuit> CuitErrors = new List<dgAfipCuit>();
-            CuitErrors.AddRange(obj.AfipCuits.Where(x => x.Estado != "ACTIVO"));
+            List<dgAfipCuit> oCol = obj.AfipCuits.Where(x => x.Estado == "ACTIVO").ToList();
+            List<enAfipCuit> CuitActivos = new List<enAfipCuit>();
+            for (int i = 0; i < oCol.Count; i++)
+            {
+                CuitActivos.Add(new enAfipCuit(){
+                    Actividades =oCol[i].Actividades,
+                    Categoria = oCol[i].Categoria,
+                    Cuit = oCol[i].Cuit,
+                    DomicilioCodigoPostal = oCol[i].DomicilioCodigoPostal,
+                    DomicilioDireccion = oCol[i].DomicilioDireccion,
+                    DomicilioLocalidad = oCol[i].DomicilioLocalidad,
+                    DomicilioProvincia = oCol[i].DomicilioProvincia,
+                    EntityID = oCol[i].EntityID,
+                    EntityName = oCol[i].EntityName,
+                    ErrorConstancia = oCol[i].ErrorConstancia,
+                    ErrorMensaje = oCol[i].ErrorMensaje,
+                    ErrorRegimen = oCol[i].ErrorRegimen,
+                    Estado = oCol[i].Estado,
+                    Impuestos = oCol[i].Impuestos,
+                    RazonSocial = oCol[i].RazonSocial,
+                    Regimen = oCol[i].Regimen,
+                    Regimenes = oCol[i].Regimenes,
+                    TipoPersona = oCol[i].TipoPersona
+                });
+            }
 
-            //ExportToExcel<enPerRetIBTasasExcel> expXLS = new ExportToExcel<enPerRetIBTasasExcel>();
-
-            //expXLS.excelApp = new Microsoft.Office.Interop.Excel.Application();
-            //expXLS.books = (Workbooks)expXLS.excelApp.Workbooks;
-            //expXLS.book = (Workbook)(expXLS.books.Add(expXLS.optionalValue));
-            //expXLS.sheets = (Sheets)expXLS.book.Worksheets;
-
-            //    List<object> objHeaders = new List<object>();
-
-            //    var props = typeof(enPerRetIBTasasExcel).GetProperties();
-            //    foreach (var prop in props)
-            //    {
-            //        objHeaders.Add(prop.Name);
-            //    }
-
-            //    if (datSel.colARCExcel3.Count > 0)
-            //    {
-            //        expXLS.sheet = (Worksheet)(expXLS.sheets.Add());
-            //        expXLS.header = objHeaders.ToArray();
-            //        expXLS.sheet.Name = "30-";
-            //        expXLS.dataToPrint = datSel.colARCExcel3;
-            //        //expXLS.range[0].NumberFormat = "0";
-            //        //expXLS.range[1].NumberFormat = "0";
-            //        //expXLS.range[2].NumberFormat = "0";
-            //        //expXLS.range[3].NumberFormat = "@";
-            //        expXLS.FillSheet();
-            //    }
-
-            //    if (datSel.colARCExcel2.Count > 0)
-            //    {
-            //        expXLS.sheet = (Worksheet)(expXLS.sheets.Add());
-            //        expXLS.header = objHeaders.ToArray();
-            //        expXLS.sheet.Name = "27-";
-            //        expXLS.dataToPrint = datSel.colARCExcel2;
-            //        expXLS.FillSheet();
-            //    }
+            oCol = obj.AfipCuits.Where(x => x.Estado == "INVALIDO").ToList();
+            List<enAfipCuit> CuitInvalidos = new List<enAfipCuit>();
+            for (int i = 0; i < oCol.Count; i++)
+            {
+                CuitActivos.Add(new enAfipCuit()
+                {
+                    Actividades = oCol[i].Actividades,
+                    Categoria = oCol[i].Categoria,
+                    Cuit = oCol[i].Cuit,
+                    DomicilioCodigoPostal = oCol[i].DomicilioCodigoPostal,
+                    DomicilioDireccion = oCol[i].DomicilioDireccion,
+                    DomicilioLocalidad = oCol[i].DomicilioLocalidad,
+                    DomicilioProvincia = oCol[i].DomicilioProvincia,
+                    EntityID = oCol[i].EntityID,
+                    EntityName = oCol[i].EntityName,
+                    ErrorConstancia = oCol[i].ErrorConstancia,
+                    ErrorMensaje = oCol[i].ErrorMensaje,
+                    ErrorRegimen = oCol[i].ErrorRegimen,
+                    Estado = oCol[i].Estado,
+                    Impuestos = oCol[i].Impuestos,
+                    RazonSocial = oCol[i].RazonSocial,
+                    Regimen = oCol[i].Regimen,
+                    Regimenes = oCol[i].Regimenes,
+                    TipoPersona = oCol[i].TipoPersona
+                });
+            }
 
 
-            //    if (datSel.colARCExcel1.Count > 0)
-            //    {
-            //        expXLS.sheet = (Worksheet)(expXLS.sheets.Add());
-            //        expXLS.header = objHeaders.ToArray();
-            //        expXLS.sheet.Name = "20-24";
-            //        expXLS.dataToPrint = datSel.colARCExcel1;
-            //        expXLS.FillSheet();
-            //    }
+            oCol = obj.AfipCuits.Where(x => x.Estado == "OBSERVADO").ToList();
+            List<enAfipCuit> CuitObservados = new List<enAfipCuit>();
+            for (int i = 0; i < oCol.Count; i++)
+            {
+                CuitActivos.Add(new enAfipCuit()
+                {
+                    Actividades = oCol[i].Actividades,
+                    Categoria = oCol[i].Categoria,
+                    Cuit = oCol[i].Cuit,
+                    DomicilioCodigoPostal = oCol[i].DomicilioCodigoPostal,
+                    DomicilioDireccion = oCol[i].DomicilioDireccion,
+                    DomicilioLocalidad = oCol[i].DomicilioLocalidad,
+                    DomicilioProvincia = oCol[i].DomicilioProvincia,
+                    EntityID = oCol[i].EntityID,
+                    EntityName = oCol[i].EntityName,
+                    ErrorConstancia = oCol[i].ErrorConstancia,
+                    ErrorMensaje = oCol[i].ErrorMensaje,
+                    ErrorRegimen = oCol[i].ErrorRegimen,
+                    Estado = oCol[i].Estado,
+                    Impuestos = oCol[i].Impuestos,
+                    RazonSocial = oCol[i].RazonSocial,
+                    Regimen = oCol[i].Regimen,
+                    Regimenes = oCol[i].Regimenes,
+                    TipoPersona = oCol[i].TipoPersona
+                });
+            }
 
-            //    //expXLS.saveFileDialog.Filter = "Libro de Excel|*.xlsx"; //|Libro de Excel 97-2003 |*.xls|Libro de Excel|*.xlsx";
-            //    //expXLS.saveFileDialog.FileName = "AgentesRecaudacion_" + monthName.First().ToString().ToUpper() + monthName.Substring(1) + year + ".xlsx";
-            //    string path = @"j:\Retenciones-Percepciones CABA\";
-            //    string fileName = "AgentesRecaudacion_" + monthName.First().ToString().ToUpper() + monthName.Substring(1) + year + ".xlsx";
-            //    if (!Directory.Exists(path))
-            //    {
-            //        System.IO.Directory.CreateDirectory(path);
-            //    }
-            //    //expXLS.saveFileDialog.InitialDirectory = path;
-            //    expXLS.SaveReport(path + fileName);
-            //}
 
+            ExportToExcel<enAfipCuit> expXLS = new ExportToExcel<enAfipCuit>();
+            expXLS.excelApp = new Microsoft.Office.Interop.Excel.Application();
+            expXLS.books = (Workbooks)expXLS.excelApp.Workbooks;
+            expXLS.book = (Workbook)(expXLS.books.Add(expXLS.optionalValue));
+            expXLS.sheets = (Sheets)expXLS.book.Worksheets;
+
+            List<object> objHeaders = new List<object>();
+            var props = typeof(enAfipCuit).GetProperties();
+            foreach (var prop in props)
+            {
+                objHeaders.Add(prop.Name);
+            }
+
+            if (CuitActivos.Count > 0)
+            {
+                expXLS.sheet = (Worksheet)(expXLS.sheets.Add());
+                expXLS.header = objHeaders.ToArray();
+                expXLS.sheet.Name = "ACTIVOS";
+                expXLS.dataToPrint = CuitActivos;
+                expXLS.FillSheet();
+            }
+            if (CuitInvalidos.Count > 0)
+            {
+                expXLS.sheet = (Worksheet)(expXLS.sheets.Add());
+                expXLS.header = objHeaders.ToArray();
+                expXLS.sheet.Name = "INVALIDOS";
+                expXLS.dataToPrint = CuitInvalidos;
+                expXLS.FillSheet();
+            }
+            if (CuitObservados.Count > 0)
+            {
+                expXLS.sheet = (Worksheet)(expXLS.sheets.Add());
+                expXLS.header = objHeaders.ToArray();
+                expXLS.sheet.Name = "OBSERVADOS";
+                expXLS.dataToPrint = CuitObservados;
+                expXLS.FillSheet();
+            }
+
+            string path = @"C:\PDFCreator\";
+            string fileName = FileName + ".xlsx";
+            if (!Directory.Exists(path))
+            {
+                System.IO.Directory.CreateDirectory(path);
+            }
+            expXLS.SaveReport(path + fileName);
         }
         #endregion
     }
+
+    #region enAfipCuit
+    public class enAfipCuit 
+    {
+        public string Estado { get; set; }
+        public int EntityID { get; set; }
+        public string EntityName { get; set; }
+        public string Cuit { get; set; }
+        public string RazonSocial { get; set; }
+        public string TipoPersona { get; set; }
+        public string Regimen { get; set; }
+        public string Actividades { get; set; }
+        public string Impuestos { get; set; }
+        public string Regimenes { get; set; }
+        public string Categoria { get; set; }
+        public string ErrorConstancia { get; set; }
+        public string ErrorRegimen { get; set; }
+        public string ErrorMensaje { get; set; }
+        public string DomicilioDireccion { get; set; }
+        public string DomicilioLocalidad { get; set; }
+        public string DomicilioCodigoPostal { get; set; }
+        public string DomicilioProvincia { get; set; }
+    }
+    #endregion
 
     #region dgAfipCuit
     public class dgAfipCuit : Edl256.dgRow
@@ -533,6 +623,8 @@ namespace App256
         #region Fields
         private bool _testing;
         private string _sqlcommand;
+        private string _pathfile;
+        private string _filename;
         #endregion
 
         #region Properties

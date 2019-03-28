@@ -53,7 +53,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="bdHelper.cs" />
-    <Compile Include="Class1.cs" />
     <Compile Include="iCrud.cs" />
     <Compile Include="iINPC.cs" />
     <Compile Include="iGetCollection.cs" />

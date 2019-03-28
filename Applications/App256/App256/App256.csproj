@@ -80,6 +80,7 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
@@ -101,7 +102,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Afip\brAfipCae.cs" />
-    <Compile Include="Class1.cs" />
+    <Compile Include="Class2.cs" />
     <Compile Include="Clipper\enFactura.cs" />
     <Compile Include="UserControls\ucTesting1.xaml.cs">
       <DependentUpon>ucTesting1.xaml</DependentUpon>
