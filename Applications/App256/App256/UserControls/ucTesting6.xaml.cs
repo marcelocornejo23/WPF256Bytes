@@ -19,6 +19,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Bdl256;
 using Wpf256;
+//using Microsoft.Office.Interop.Excel;
 
 namespace App256
 {
@@ -191,15 +192,6 @@ namespace App256
                         break;
                     }
                 }
-                List<dgAfipCuit> CuitErrors = new List<dgAfipCuit>();
-                CuitErrors.AddRange(obj.AfipCuits.Where(x => x.Estado != "ACTIVO"));
-                //List<Edl256.enXlsRow> colXlsRows = new List<Edl256.enXlsRow>();
-                //foreach (dgAfipCuit item in CuitErrors)
-                //{
-                //    Edl256.enXlsCell cel1 = new Edl256.enXlsCell({ Value=item.EntityID.ToString()});
-                //    cel.Value
-                //    Edl256.enXlsRow xls=new Edl256.enXlsRow({ c})
-                //}
             }
             catch (Exception ex)
             {
@@ -234,6 +226,76 @@ namespace App256
                     row.DetailsVisibility = Visibility.Collapsed;
                 }
             }
+        }
+        #endregion
+
+        #region Excel
+        private void WriteExcel()
+        {
+            App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
+            List<dgAfipCuit> CuitErrors = new List<dgAfipCuit>();
+            CuitErrors.AddRange(obj.AfipCuits.Where(x => x.Estado != "ACTIVO"));
+
+            //    ExportToExcel<dgAfipCuit> expXLS = new ExportToExcel<dgAfipCuit>();
+
+            //    expXLS.excelApp = new Microsoft.Office.Interop.Excel.Application();
+            //    expXLS.books = (Workbooks)expXLS.excelApp.Workbooks;
+            //    expXLS.book = (Workbook)(expXLS.books.Add(expXLS.optionalValue));
+            //    expXLS.sheets = (Sheets)expXLS.book.Worksheets;
+            //    //expXLS.sheet = (Worksheet)(expXLS.sheets.get_Item(1));
+
+            //    List<object> objHeaders = new List<object>();
+
+            //    var props = typeof(enPerRetIBTasasExcel).GetProperties();
+            //    foreach (var prop in props)
+            //    {
+            //        objHeaders.Add(prop.Name);
+            //    }
+
+            //    if (datSel.colARCExcel3.Count > 0)
+            //    {
+            //        expXLS.sheet = (Worksheet)(expXLS.sheets.Add());
+            //        expXLS.header = objHeaders.ToArray();
+            //        expXLS.sheet.Name = "30-";
+            //        expXLS.dataToPrint = datSel.colARCExcel3;
+            //        //expXLS.range[0].NumberFormat = "0";
+            //        //expXLS.range[1].NumberFormat = "0";
+            //        //expXLS.range[2].NumberFormat = "0";
+            //        //expXLS.range[3].NumberFormat = "@";
+            //        expXLS.FillSheet();
+            //    }
+
+            //    if (datSel.colARCExcel2.Count > 0)
+            //    {
+            //        expXLS.sheet = (Worksheet)(expXLS.sheets.Add());
+            //        expXLS.header = objHeaders.ToArray();
+            //        expXLS.sheet.Name = "27-";
+            //        expXLS.dataToPrint = datSel.colARCExcel2;
+            //        expXLS.FillSheet();
+            //    }
+
+
+            //    if (datSel.colARCExcel1.Count > 0)
+            //    {
+            //        expXLS.sheet = (Worksheet)(expXLS.sheets.Add());
+            //        expXLS.header = objHeaders.ToArray();
+            //        expXLS.sheet.Name = "20-24";
+            //        expXLS.dataToPrint = datSel.colARCExcel1;
+            //        expXLS.FillSheet();
+            //    }
+
+            //    //expXLS.saveFileDialog.Filter = "Libro de Excel|*.xlsx"; //|Libro de Excel 97-2003 |*.xls|Libro de Excel|*.xlsx";
+            //    //expXLS.saveFileDialog.FileName = "AgentesRecaudacion_" + monthName.First().ToString().ToUpper() + monthName.Substring(1) + year + ".xlsx";
+            //    string path = @"j:\Retenciones-Percepciones CABA\";
+            //    string fileName = "AgentesRecaudacion_" + monthName.First().ToString().ToUpper() + monthName.Substring(1) + year + ".xlsx";
+            //    if (!Directory.Exists(path))
+            //    {
+            //        System.IO.Directory.CreateDirectory(path);
+            //    }
+            //    //expXLS.saveFileDialog.InitialDirectory = path;
+            //    expXLS.SaveReport(path + fileName);
+            //}
+            //#endregion
         }
         #endregion
     }

@@ -679,5 +679,4 @@ namespace Wpf256
         }
     }
     #endregion
-
 }
