@@ -1,0 +1,249 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetCashTransfers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetCashTransfers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspAddDocsCashTransfers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspAddDocsCashTransfers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspUpdDocsCashTransfers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspUpdDocsCashTransfers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspDelDocsCashTransfers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspDelDocsCashTransfers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspActDocsCashTransfers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspActDocsCashTransfers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetDocsCashTransfers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetDocsCashTransfers]
+GO
+
+Create Procedure [fin].[uspGetCashTransfers]
+As
+Begin
+	Select docid,doclet,doctyp,docpto,docnum,docdate,
+		cashid,cashname,note,amount,stdid,detour,complaint,ticket
+		From [fin].[vDocCashTransfers]
+End	
+GO
+
+Create Procedure [fin].[uspAddDocsCashTransfers]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathChecT varchar(100),@XmlPathChecP varchar(100),
+		@XmlPathTranP varchar(100),@XmlPathCashs varchar(100),
+		@XmlPathEntry varchar(100),
+		@UserLog varchar(20),@RetVal Varchar(100) output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @DocID int,@DocLet char(1),@DocTyp char(2),@DocDate date,
+				@DocPto int,@DocNum int,@EntityID int=0,@DocAccount char(15)
+			Select Top 1 @DocLet=DocLet,@DocTyp=DocTyp,@DocPto=DocPto,
+				@DocNum=DocNum,@DocDate=DocDate
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (DocLet char(1),DocTyp char(2),DocPto int,DocNum int,DocDate date)
+			Set @DocNum=(Select Top 1 DocNum From [gen].[DocNums] 
+				Where DocTyp=@DocTyp and Active=1 and DocLet=@DocLet and DocPto=@DocPto)
+			Update [gen].[DocNums] Set DocNum=DocNum+1
+				From [gen].[DocNums] 
+				Where DocTyp=@DocTyp and Active=1 
+					and DocLet=@DocLet and DocPto=@DocPto
+			Set @DocAccount=@DocTyp+@DocLet+
+				Right('0000'+Convert(varchar(4),@DocPto),4)+
+				Right('00000000'+Convert(varchar(8),@DocNum),8)
+			Exec [gen].[uspAddDocuments] @DocLet,@DocTyp,@DocPto,@DocNum,@EntityID,@DocID output
+			Insert Into [fin].[CashTransfers]
+				(DocID,DocPto,DocNum,DocDate,Amount,CashID,Note,CreUser)
+				Select @DocID,DocPto,DocNum,DocDate,Amount,CashID,Note,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,DocPto int,DocNum int,DocDate smalldatetime,
+						Amount money,CashID int,Note varchar(250))					
+			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
+			Exec sp_xml_removedocument @iDoc
+			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCheckPBook] @DocAccount,@DocID,@XmlPathChecP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransPBook] @DocAccount,@DocID,@XmlPathTranP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [fin].[uspUpdDocsCashTransfers]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathChecT varchar(100),@XmlPathChecP varchar(100),
+		@XmlPathTranP varchar(100),@XmlPathCashs varchar(100),
+		@XmlPathEntry varchar(100),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @DocID int,@DocLet char(1),@DocTyp char(2),@DocDate date,
+				@DocPto int,@DocNum int,@EntityID int=0,@DocAccount char(15)
+			Select Top 1 @DocID=DocID,@DocLet=DocLet,@DocTyp=DocTyp,
+				@DocPto=DocPto,@DocNum=DocNum,@DocDate=DocDate,@DocID=DocID
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int,DocLet char(1),DocTyp char(2),DocPto int,DocNum int,DocDate date)
+			Set @DocAccount=@DocTyp+@DocLet+
+				Right('0000'+Convert(varchar(4),@DocPto),4)+
+				Right('00000000'+Convert(varchar(8),@DocNum),8)
+			Update [fin].[CashTransfers]
+				Set DocPto=x.DocPto,DocNum=x.DocNum,DocDate=x.DocDate,
+					Amount=x.Amount,CashID=x.CashID,
+					StdID=x.StdID,Closed=x.Closed,Note=x.Note,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [fin].[CashTransfers] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,DocPto int,DocNum int,DocDate smalldatetime,
+						Amount money,CashID int,Note varchar(250),
+						StdID char(1),Closed bit)  x
+				Where a.DocID=x.DocID	
+			Set @Flag=@@Rowcount
+			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCheckPBook] @DocAccount,@DocID,@XmlPathChecP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransPBook] @DocAccount,@DocID,@XmlPathTranP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [fin].[uspDelDocsCashTransfers] 
+	(
+		@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Delete From [fin].[CashTransfers]
+			Where DocID In (Select DocID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [fin].[uspGetDocsCashTransfers] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Set @Source='[fin].[vDocCashTransfers]'
+		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,cashid,cashname,
+			amount,note,detourid,detour,complaintid,complaint,ticketid,ticket,
+			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [fin].[uspActDocsCashTransfers] 
+	(
+		@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@Active bit,@Enabled bit,@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Update [fin].[CashTransfers] 
+			Set StdID=case when @Active=0 then 'A' else ' ' end,
+				UpdUser=@UserLog,UpdDate=getdate() 
+			From [fin].[CashTransfers]
+			Where DocID In (Select DocID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+

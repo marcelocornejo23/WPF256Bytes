@@ -96,6 +96,7 @@
     <Folder Include="2-Tables\dbo" />
     <Folder Include="9-Afip" />
     <Folder Include="8-Stored Procedures\zzz" />
+    <Folder Include="4-Triggers Foreing Key\fin" />
   </ItemGroup>
   <ItemGroup>
     <None Include="9-Data\00-Menu\02-MenuPad.sql" />
@@ -235,6 +236,16 @@
     <None Include="6-Views\fin\fin.vDeposits.sql" />
     <None Include="6-Views\fin\fin.vBankTransfers.sql" />
     <None Include="6-Views\fin\fin.vCashTransfers.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.vPaymentsVarE.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.vPaymentsVarI.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spPaymentsVarE.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spPaymentsVarI.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDeposits.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spCashTransfers.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spBankTransfers.sql" />
+    <None Include="4-Triggers Foreing Key\fin\fin.trDeposits.sql" />
+    <None Include="4-Triggers Foreing Key\fin\fin.trBankTransfers.sql" />
+    <None Include="4-Triggers Foreing Key\fin\fin.trCashTransfers.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
