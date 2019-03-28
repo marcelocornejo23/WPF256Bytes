@@ -186,10 +186,10 @@ namespace App256
                     dtgAfipCuits.SelectedIndex = index;
                     dtgAfipCuits.ScrollIntoView(dtgAfipCuits.SelectedItem);
                     pgbProcess.Update(index);
-                    //if (index == 100)
-                    //{
-                    //    break;
-                    //}
+                    if (index == 20)
+                    {
+                        break;
+                    }
                 }
                 List<dgAfipCuit> CuitErrors = new List<dgAfipCuit>();
                 CuitErrors.AddRange(obj.AfipCuits.Where(x => x.Estado != "ACTIVO"));
@@ -225,7 +225,7 @@ namespace App256
                 DataGridRow row = dep as DataGridRow;
                 if (row.DetailsVisibility == Visibility.Collapsed)
                 {
-                    row.Height = 300;
+                    row.Height = 230;
                     row.DetailsVisibility = Visibility.Visible;
                 }
                 else
