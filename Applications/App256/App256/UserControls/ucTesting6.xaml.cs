@@ -19,7 +19,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Bdl256;
 using Wpf256;
-//using Microsoft.Office.Interop.Excel;
+using Microsoft.Office.Interop.Excel;
 
 namespace App256
 {
@@ -236,13 +236,12 @@ namespace App256
             List<dgAfipCuit> CuitErrors = new List<dgAfipCuit>();
             CuitErrors.AddRange(obj.AfipCuits.Where(x => x.Estado != "ACTIVO"));
 
-            //    ExportToExcel<dgAfipCuit> expXLS = new ExportToExcel<dgAfipCuit>();
+            //ExportToExcel<enPerRetIBTasasExcel> expXLS = new ExportToExcel<enPerRetIBTasasExcel>();
 
-            //    expXLS.excelApp = new Microsoft.Office.Interop.Excel.Application();
-            //    expXLS.books = (Workbooks)expXLS.excelApp.Workbooks;
-            //    expXLS.book = (Workbook)(expXLS.books.Add(expXLS.optionalValue));
-            //    expXLS.sheets = (Sheets)expXLS.book.Worksheets;
-            //    //expXLS.sheet = (Worksheet)(expXLS.sheets.get_Item(1));
+            //expXLS.excelApp = new Microsoft.Office.Interop.Excel.Application();
+            //expXLS.books = (Workbooks)expXLS.excelApp.Workbooks;
+            //expXLS.book = (Workbook)(expXLS.books.Add(expXLS.optionalValue));
+            //expXLS.sheets = (Sheets)expXLS.book.Worksheets;
 
             //    List<object> objHeaders = new List<object>();
 
@@ -295,7 +294,7 @@ namespace App256
             //    //expXLS.saveFileDialog.InitialDirectory = path;
             //    expXLS.SaveReport(path + fileName);
             //}
-            //#endregion
+
         }
         #endregion
     }
@@ -606,7 +605,7 @@ namespace App256
             try
             {
                 Edl256.FullObservableCollection<dgAfipCuit> oEntities = new Edl256.FullObservableCollection<dgAfipCuit>();
-                DataTable dt = oDal.GetData(SQLCommand);
+                System.Data.DataTable dt = oDal.GetData(SQLCommand);
                 foreach (DataRow dr in dt.Rows)
                 {
                     dgAfipCuit oEntity = new dgAfipCuit();
@@ -630,9 +629,9 @@ namespace App256
     public class daEntities
     {
         #region GetData
-        public DataTable GetData(string SQLCommand)
+        public System.Data.DataTable GetData(string SQLCommand)
         {
-            DataTable dt = new DataTable();
+            System.Data.DataTable dt = new System.Data.DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());

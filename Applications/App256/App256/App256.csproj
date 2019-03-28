@@ -101,6 +101,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Afip\brAfipCae.cs" />
+    <Compile Include="Class1.cs" />
     <Compile Include="Clipper\enFactura.cs" />
     <Compile Include="UserControls\ucTesting1.xaml.cs">
       <DependentUpon>ucTesting1.xaml</DependentUpon>
