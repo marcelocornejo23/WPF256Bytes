@@ -69,7 +69,7 @@ Begin
 	Begin Try
 		Select a.TBankID,a.BankID,BankName=isnull(b.Name,''),
 			a.TTypeID,TTypeName=isnull(c.Name,''),a.DocDate,a.Amount,a.DocID,
-			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
+			AccountID=isnull(b.AccPDebID,''),AccountName=isnull(e.Name,''),
 			b.CurrencyID,Currency=isnull(d.Currency,''),
 			CurrencyName=isnull(d.Name,''),
 			IsLocked=case when a.BankDate is null then 0 else 1 end,

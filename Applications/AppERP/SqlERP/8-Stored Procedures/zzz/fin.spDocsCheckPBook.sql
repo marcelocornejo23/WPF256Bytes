@@ -74,7 +74,7 @@ Begin
 		Select a.TBankID,a.BankID,b.CityID,BankName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvinceID=isnull(c.ProvinceID,''),
 			a.CheckNum,a.CheckDate,a.Amount,a.DocID,
-			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
+			AccountID=isnull(b.AccPDebID,''),AccountName=isnull(e.Name,''),
 			b.CurrencyID,Currency=isnull(d.Currency,''),
 			CurrencyName=isnull(d.Name,''),
 			IsLocked=case when a.BankDate is null then 0 else 1 end,
