@@ -23,8 +23,13 @@
             Style="{DynamicResource wpfActiveStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="SqlCommand" 
             cntMargin="10,0,0,0" lblWidth="70"
-            Key="SQLCommand:" valWidth="670" valBinding="True"
+            Key="SQLCommand:" valWidth="480" valBinding="True"
             Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="FileName" 
+            cntMargin="560,0,0,0" lblWidth="60" 
+            txtTextAlignment="Center"
+            Key="Archivo:" valWidth="120" valBinding="True"
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
         <cc:ccButton Grid.Row="2" x:Name="btnSearch" 
             Margin="750,0,0,5" Content="BUSCAR" 
             Width="70" Height="20" 
@@ -51,8 +56,16 @@
                 <DataGridTextColumn Binding="{Binding Cuit}" 
                         Header="CUIT" Width="80" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <cc:dgTemplateColumn Header="FACT" Width="40" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Facturas, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding RazonSocial}" 
-                        Header="RAZON SOCIAL" Width="200" IsReadOnly="True"
+                        Header="RAZON SOCIAL" Width="160" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding MsgResult}" 
                         Header="ACTIVIDAD/ERROR" Width="200" IsReadOnly="True"

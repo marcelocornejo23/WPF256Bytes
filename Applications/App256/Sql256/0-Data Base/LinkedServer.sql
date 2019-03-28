@@ -53,3 +53,21 @@ GO
 
 Select * From [ROSFARWS].[WEBRosfar].[com].[Proveedores]
 GO
+
+Create View Sales.vCustomersCuit
+As
+Select EntityID=a.CustomerID,EntityName=a.Name,a.Cuit,
+	Facturas=isnull((select count(docid) From [ERPRosfar].[Sales].[Invoices] 
+	Where CustomerID=a.CustomerID and DocDate>'20180101'),0)
+	From [ERPRosfar].[Sales].[Customers] a
+	Where a.Active=1
+GO
+
+Create View Purchasing.vSuppliersCuit
+As
+Select EntityID=a.SupplierID,EntityName=a.Name,a.Cuit,
+	Facturas=isnull((select count(docid) From [ERPRosfar].[Purchasing].[Invoices] 
+	Where SupplierID=a.SupplierID and DocDate>'20180101'),0)
+	From [ERPRosfar].[Purchasing].[Suppliers] a
+	Where a.Active=1
+GO

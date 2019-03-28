@@ -160,8 +160,9 @@ namespace WslAfipPCuit
                 {
                     objRetVal = ws.getPersona(enTA.Token, enTA.Sign, cuitRepresentada, idPersona);
                 }
-                catch
+                catch (Exception ex)
                 {
+                    string msg = ex.Message;
                     enTA = SetClient(true);
                     objRetVal = ws.getPersona(enTA.Token, enTA.Sign, cuitRepresentada, idPersona);
                 }
@@ -318,97 +319,13 @@ namespace WslAfipPCuit
             }
             catch (Exception ex)
             {
+                RetVal.WSError = true;
                 RetVal.IsValid = false;
-                RetVal.Estado = "INVALIDO";
+                RetVal.Estado = "WS-ERROR";
                 RetVal.ErrorMensaje = ex.Message.ToUpper();
             }
             return RetVal;
         }
         #endregion
-
-        #region xCheckCuit
-        public enRetVal xCheckCuit(string Cuit)
-        {
-            enRetVal RetVal = new enRetVal();
-            RetVal.RazonSocial = "";
-            RetVal.Actividad = "";
-            RetVal.MsgError = "";
-            try
-            {
-                WslAfipLogin.enTicket enTA = SetClient(false);
-                long cuitRepresentada = WslAfipLogin.BaseHelper.ConvertToLong(System.Configuration.ConfigurationManager.AppSettings.Get("Cuit"));
-                long idPersona = WslAfipLogin.BaseHelper.ConvertToLong(Cuit);
-                WebReference.personaReturn objRetVal = new WebReference.personaReturn();
-                try
-                {
-                    objRetVal = ws.getPersona(enTA.Token, enTA.Sign, cuitRepresentada, idPersona);
-                }
-                catch
-                {
-                    enTA = SetClient(true);
-                    objRetVal = ws.getPersona(enTA.Token, enTA.Sign, cuitRepresentada, idPersona);
-                }
-                if (objRetVal.errorConstancia != null)
-                {
-                    RetVal.IsValid = false;
-                    RetVal.Estado = "INVALIDO";
-                    if (!String.IsNullOrEmpty(objRetVal.errorConstancia.error.ToString()))
-                    {
-                        for (int i = 0; i < objRetVal.errorConstancia.error.Length; i++)
-                        {
-                            RetVal.MsgError += objRetVal.errorConstancia.error[i].ToString().ToUpper() + Environment.NewLine;
-                        }
-                    }
-                }
-                else
-                {
-                    RetVal.IsValid = true;
-                    RetVal.Estado = objRetVal.datosGenerales.estadoClave;
-                    RetVal.RazonSocial = objRetVal.datosGenerales.razonSocial != null ? objRetVal.datosGenerales.razonSocial :
-                        objRetVal.datosGenerales.apellido.Trim() + " " + objRetVal.datosGenerales.nombre;
-                    if (objRetVal.datosRegimenGeneral != null)
-                    {
-                        for (int i = 0; i < objRetVal.datosRegimenGeneral.actividad.Length; i++)
-                        {
-                            RetVal.Actividad += objRetVal.datosRegimenGeneral.actividad[i].descripcionActividad + Environment.NewLine;
-                        }
-                    }
-                    if (objRetVal.datosMonotributo != null)
-                    {
-                        RetVal.Actividad = objRetVal.datosMonotributo.actividadMonotributista.descripcionActividad;
-                    }
-                    if (objRetVal.errorRegimenGeneral != null)
-                    {
-                        RetVal.Estado = "OBSERVADO";
-                        for (int i = 0; i < objRetVal.errorRegimenGeneral.error.Length; i++)
-                        {
-                            RetVal.MsgError += objRetVal.errorRegimenGeneral.error[i].ToString().ToUpper();
-                        }
-                    }
-                    if (objRetVal.errorMonotributo != null)
-                    {
-                        RetVal.Estado = "OBSERVADO";
-                        RetVal.MsgError += objRetVal.errorMonotributo.ToString().ToUpper();
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                RetVal.IsValid = false;
-                RetVal.Estado = "INVALIDO";
-                RetVal.MsgError = ex.Message.ToUpper();
-            }
-            return RetVal;
-        }
-        #endregion
-    }
-
-    public class enRetVal
-    {
-        public bool IsValid { get; set; }
-        public string Estado { get; set; }
-        public string RazonSocial { get; set; }
-        public string Actividad { get; set; }
-        public string MsgError { get; set; }
     }
 }

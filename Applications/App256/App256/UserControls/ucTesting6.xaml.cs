@@ -39,8 +39,9 @@ namespace App256
         {
             App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
             obj.Testing = false;
-            obj.SqlCommand = "Select EntityID=CustomerID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Sales].[Customers] Where Active=1";
-            //obj.SqlCommand = "Select EntityID=SupplierID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Purchasing].[Suppliers] Where Active=1";
+            obj.FilePath= @"C:\PDFCreator\";
+            obj.FileName = "CLIENTES_CUIT";
+            obj.SqlCommand = "Select * From [SQL2016].[ERPRosfar].[Sales].[vCustomersCuit]";
             Init();
         }
         #endregion
@@ -104,15 +105,41 @@ namespace App256
                     obj.Testing, System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipCuit"),
                     Wpf256.bcApplication._UserLog);
                 btnProces.IsEnabled = false;
+                btnCancel.IsEnabled = false;
                 btnCancel.Content = "FINALIZAR";
                 pgbProcess.Begin(obj.AfipCuits.Count);
                 int index = 0;
                 foreach (dgAfipCuit item in obj.AfipCuits)
                 {
                     index++;
-                    //int milliseconds = 10;
-                    //Thread.Sleep(milliseconds);
                     WslAfipPCuit.Constancia RetVal = client.CheckCuit(item.Cuit);
+                    if(RetVal.WSError)
+                    {
+                        bool wsOk = false;
+                        int milliseconds = 20;
+                        for (int i = 0; i < 2; i++)
+                        {
+                            Thread.Sleep(milliseconds);
+                            try
+                            {
+                                RetVal = client.CheckCuit(item.Cuit);
+                            }
+                            catch
+                            {
+                                RetVal.WSError = true;
+                            }
+                            if (!RetVal.WSError)
+                            {
+                                wsOk = true;
+                                break;
+                            }
+                        }
+                        if(!wsOk)
+                        {
+                            Thread.Sleep(milliseconds);
+                            RetVal = client.CheckCuit(item.Cuit);
+                        }
+                    }
                     item.Valido = RetVal.IsValid;
                     item.RazonSocial = RetVal.RazonSocial;
                     item.ErrorMensaje = RetVal.ErrorMensaje;
@@ -187,12 +214,12 @@ namespace App256
                     dtgAfipCuits.SelectedIndex = index;
                     dtgAfipCuits.ScrollIntoView(dtgAfipCuits.SelectedItem);
                     pgbProcess.Update(index);
-                    //if (index == 20)
+                    //if (index == 12)
                     //{
                     //    break;
                     //}
                 }
-                WriteExcel("CLIENTES");
+                WriteExcel(obj.FilePath, obj.FileName);
             }
             catch (Exception ex)
             {
@@ -201,6 +228,7 @@ namespace App256
             finally
             {
                 pgbProcess.End();
+                btnCancel.IsEnabled = true;
             }
         }
         #endregion
@@ -231,8 +259,9 @@ namespace App256
         #endregion
 
         #region Excel
-        private void WriteExcel(string FileName)
+        private void WriteExcel(string FilePath, string FileName)
         {
+            FileName=FileName + "_" + BaseHelper.DateToTime(DateTime.Now);
             App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
             List<dgAfipCuit> oCol = obj.AfipCuits.Where(x => x.Estado == "ACTIVO").ToList();
             List<enAfipCuit> CuitActivos = new List<enAfipCuit>();
@@ -242,6 +271,7 @@ namespace App256
                     Actividades =oCol[i].Actividades,
                     Categoria = oCol[i].Categoria,
                     Cuit = oCol[i].Cuit,
+                    Facturas = oCol[i].Facturas,
                     DomicilioCodigoPostal = oCol[i].DomicilioCodigoPostal,
                     DomicilioDireccion = oCol[i].DomicilioDireccion,
                     DomicilioLocalidad = oCol[i].DomicilioLocalidad,
@@ -264,11 +294,12 @@ namespace App256
             List<enAfipCuit> CuitInvalidos = new List<enAfipCuit>();
             for (int i = 0; i < oCol.Count; i++)
             {
-                CuitActivos.Add(new enAfipCuit()
+                CuitInvalidos.Add(new enAfipCuit()
                 {
                     Actividades = oCol[i].Actividades,
                     Categoria = oCol[i].Categoria,
                     Cuit = oCol[i].Cuit,
+                    Facturas = oCol[i].Facturas,
                     DomicilioCodigoPostal = oCol[i].DomicilioCodigoPostal,
                     DomicilioDireccion = oCol[i].DomicilioDireccion,
                     DomicilioLocalidad = oCol[i].DomicilioLocalidad,
@@ -288,15 +319,16 @@ namespace App256
             }
 
 
-            oCol = obj.AfipCuits.Where(x => x.Estado == "OBSERVADO").ToList();
+            oCol = obj.AfipCuits.Where(x => x.Estado == "OBSERVADO" || x.Estado == "WS-ERROR").ToList();
             List<enAfipCuit> CuitObservados = new List<enAfipCuit>();
             for (int i = 0; i < oCol.Count; i++)
             {
-                CuitActivos.Add(new enAfipCuit()
+                CuitObservados.Add(new enAfipCuit()
                 {
                     Actividades = oCol[i].Actividades,
                     Categoria = oCol[i].Categoria,
                     Cuit = oCol[i].Cuit,
+                    Facturas = oCol[i].Facturas,
                     DomicilioCodigoPostal = oCol[i].DomicilioCodigoPostal,
                     DomicilioDireccion = oCol[i].DomicilioDireccion,
                     DomicilioLocalidad = oCol[i].DomicilioLocalidad,
@@ -354,7 +386,7 @@ namespace App256
                 expXLS.FillSheet();
             }
 
-            string path = @"C:\PDFCreator\";
+            string path = FilePath;
             string fileName = FileName + ".xlsx";
             if (!Directory.Exists(path))
             {
@@ -372,16 +404,18 @@ namespace App256
         public int EntityID { get; set; }
         public string EntityName { get; set; }
         public string Cuit { get; set; }
+        public int Facturas { get; set; }
         public string RazonSocial { get; set; }
+        public string ErrorMensaje { get; set; }
+        public string ErrorConstancia { get; set; }
+        public string ErrorRegimen { get; set; }
         public string TipoPersona { get; set; }
         public string Regimen { get; set; }
         public string Actividades { get; set; }
         public string Impuestos { get; set; }
         public string Regimenes { get; set; }
         public string Categoria { get; set; }
-        public string ErrorConstancia { get; set; }
-        public string ErrorRegimen { get; set; }
-        public string ErrorMensaje { get; set; }
+
         public string DomicilioDireccion { get; set; }
         public string DomicilioLocalidad { get; set; }
         public string DomicilioCodigoPostal { get; set; }
@@ -396,6 +430,7 @@ namespace App256
         private int _entityid;
         private string _entityname;
         private string _cuit;
+        private int _facturas;
         private string _razonsocial;
         private string _actividades;
         private string _impuestos;
@@ -444,6 +479,11 @@ namespace App256
         {
             get { return _cuit; }
             set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        public int Facturas
+        {
+            get { return _facturas; }
+            set { _facturas = value; RaisePropertyChanged("Facturas"); }
         }
         public string RazonSocial
         {
@@ -623,7 +663,7 @@ namespace App256
         #region Fields
         private bool _testing;
         private string _sqlcommand;
-        private string _pathfile;
+        private string _filepath;
         private string _filename;
         #endregion
 
@@ -637,6 +677,16 @@ namespace App256
         {
             get { return _sqlcommand; }
             set { _sqlcommand = value; RaisePropertyChanged("SQLCommand"); }
+        }
+        public string FilePath
+        {
+            get { return _filepath; }
+            set { _filepath = value; RaisePropertyChanged("FilePath"); }
+        }
+        public string FileName
+        {
+            get { return _filename; }
+            set { _filename = value; RaisePropertyChanged("FileName"); }
         }
         #endregion
 
@@ -704,6 +754,7 @@ namespace App256
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.Facturas = Bdl256.fnHelper.ConvertToInt32(dr["Facturas"]);
                     oEntity.RazonSocial = "";
                     oEntity.Actividades = "";
                     oEntities.Add(oEntity);

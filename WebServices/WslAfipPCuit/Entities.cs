@@ -70,6 +70,7 @@ namespace WslAfipPCuit
         public string[] ErrorRegimen { get; set; }
         public string ErrorMensaje { get; set; }
         public bool IsValid { get; set; }
+        public bool WSError { get; set; }
 
         public Domicilio Domicilio = new Domicilio();
         public Categoria Categoria = new Categoria();
