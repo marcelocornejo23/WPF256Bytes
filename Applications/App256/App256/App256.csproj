@@ -113,6 +113,9 @@
     <Compile Include="UserControls\ucTesting5.xaml.cs">
       <DependentUpon>ucTesting5.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\ucTesting7.xaml.cs">
+      <DependentUpon>ucTesting7.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\ucTesting6.xaml.cs">
       <DependentUpon>ucTesting6.xaml</DependentUpon>
     </Compile>
@@ -159,6 +162,10 @@
     <Page Include="UserControls\ucTesting5.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\ucTesting7.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\ucTesting6.xaml">
       <SubType>Designer</SubType>

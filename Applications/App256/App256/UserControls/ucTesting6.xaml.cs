@@ -39,7 +39,7 @@ namespace App256
             App256.cmTesting6 obj = (App256.cmTesting6)DataContext;
             obj.Testing = false;
             obj.SqlCommand = "Select EntityID=CustomerID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Sales].[Customers] Where Active=1";
-            //obj.SqlCommand = "Select EntityID=SupplierID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Purchasing].[Suppliers] Where Active=1";
+            obj.SqlCommand = "Select EntityID=SupplierID,EntityName=Name,Cuit From [SQL2016].[ERPRosfar].[Purchasing].[Suppliers] Where Active=1";
             Init();
         }
         #endregion
@@ -186,7 +186,7 @@ namespace App256
                     dtgAfipCuits.SelectedIndex = index;
                     dtgAfipCuits.ScrollIntoView(dtgAfipCuits.SelectedItem);
                     pgbProcess.Update(index);
-                    //if (index == 20)
+                    //if (index == 100)
                     //{
                     //    break;
                     //}
@@ -225,7 +225,7 @@ namespace App256
                 DataGridRow row = dep as DataGridRow;
                 if (row.DetailsVisibility == Visibility.Collapsed)
                 {
-                    row.Height = 360;
+                    row.Height = 300;
                     row.DetailsVisibility = Visibility.Visible;
                 }
                 else
