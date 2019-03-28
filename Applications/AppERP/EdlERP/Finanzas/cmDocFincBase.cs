@@ -499,6 +499,7 @@ namespace EdlERP.Finanzas
         private int _tbankid;
         private int _bankid;
         private int _ttypeid;
+        private DateTime _docdate;
         private DateTime _bankdate;
         private decimal _amount;
         private string _bankname;
@@ -522,6 +523,11 @@ namespace EdlERP.Finanzas
         {
             get { return _ttypename; }
             set { _ttypename = value; RaisePropertyChanged("TTypeName"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
         public DateTime BankDate
         {

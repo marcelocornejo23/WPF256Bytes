@@ -31,7 +31,8 @@ Begin
 
 			Update [fin].[CheckPBook]
 				Set BankID=z.BankID,CheckNum=z.CheckNum,
-					CheckDate=z.CheckDate,Amount=z.Amount
+					CheckDate=z.CheckDate,DepoDate=z.CheckDate,
+					Amount=z.Amount
 				From [fin].[CheckPBook] y,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (BankID int,CityID int,CurrencyID int,
@@ -40,8 +41,8 @@ Begin
 				Where y.TBankID=z.TBankID
 
 			Insert Into [fin].[CheckPBook]
-				(BankID,CheckNum,CheckDate,Amount,Doc,DocID,CreUser)
-				Select BankID,CheckNum,CheckDate,Amount,@DocAccount,@DocID,@UserLog
+				(BankID,CheckNum,CheckDate,DepoDate,Amount,Doc,DocID,CreUser)
+				Select BankID,CheckNum,CheckDate,CheckDate,Amount,@DocAccount,@DocID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (BankID int,CheckNum char(8),CheckDate date,
 						Amount money,TBankID int)
@@ -83,7 +84,7 @@ Begin
 			Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 			Left Outer Join [gen].[Cities] c On b.CityID=c.CityID
 			Left Outer Join [fin].[Currencies] d On b.CurrencyID=d.CurrencyID
-			Left Outer Join [acc].[Accounts] e On d.AccountID=e.AccountID
+			Left Outer Join [acc].[Accounts] e On b.AccPDebID=e.AccountID
 			Where a.DocID=@DocID
 		Set @Flag=@@Rowcount
 	End Try

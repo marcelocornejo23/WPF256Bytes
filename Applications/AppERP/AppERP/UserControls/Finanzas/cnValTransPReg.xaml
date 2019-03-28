@@ -49,13 +49,13 @@
                 <cc:dgDatePickerColumn Header="FECHA" Width="55">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Style="{DynamicResource TextBlockBankDateStyle}"/>
+                            <TextBlock Style="{DynamicResource TextBlockDocDateStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
                             <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
-                                SelectedDate="{Binding Path=BankDate, Mode=TwoWay, 
+                                SelectedDate="{Binding Path=DocDate, Mode=TwoWay, 
                                 UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>

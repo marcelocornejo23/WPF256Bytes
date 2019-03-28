@@ -5,7 +5,7 @@ GO
 
 Create Procedure [sal].[uspGetAccountsPen]
 (
-	@CustomerID int,
+	@CustomerID int,@DocID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -33,7 +33,7 @@ Begin
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [sal].[Accounts] a
-		Left Outer Join [sal].[Invoices] b On a.Doc='NC' and a.DocID=b.DocID
+		Left Outer Join [sal].[Invoices] b On b.Doc='NC' and a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
 		Where a.CustomerID=@CustomerID
 			and substring(a.Doc,1,2)='NC'
@@ -49,6 +49,7 @@ Begin
 		Where a.CustomerID=@CustomerID
 			and substring(a.Doc,1,2)='RE'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
+			and a.DocID<>@DocID
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

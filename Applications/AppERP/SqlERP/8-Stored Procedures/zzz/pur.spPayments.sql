@@ -76,7 +76,7 @@ Begin
 			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
 			Exec sp_xml_removedocument @iDoc
 			Exec [fin].[uspUpdDocsCheckPBook] @DocAccount,@DocID,@XmlPathChecP,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsTransPBook] @DocAccount,@DocID,@DocDate,@XmlPathTranP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransPBook] @DocAccount,@DocID,@XmlPathTranP,@XmlEntity,@UserLog
 			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
 			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
@@ -106,7 +106,7 @@ Create Procedure [pur].[uspUpdDocsPayments]
 		@XmlPathChecT varchar(100),@XmlPathTaxes varchar(100),
 		@XmlPathCashs varchar(100),
 		@XmlPathAccRel varchar(100),@XmlPathEntry varchar(100),
-		@UserLog varchar(20),@DocID int output
+		@UserLog varchar(20)
 )
 As
 Begin
@@ -118,9 +118,10 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Declare @DocLet char(1),@DocTyp char(2),@DocDate date,
+			Declare @DocID int,@DocLet char(1),@DocTyp char(2),@DocDate date,
 				@DocPto int,@DocNum int,@EntityID int,@DocAccount char(15)
-			Select Top 1 @DocLet=DocLet,@DocTyp=DocTyp,@DocPto=DocPto,@DocNum=DocNum,
+			Select Top 1 @DocID=DocID,@DocLet=DocLet,@DocTyp=DocTyp,
+				@DocPto=DocPto,@DocNum=DocNum,
 				@DocDate=DocDate,@EntityID=SupplierID,@DocID=DocID
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocID int,DocLet char(1),DocTyp char(2),DocPto int,DocNum int,
@@ -143,7 +144,7 @@ Begin
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 			Exec [fin].[uspUpdDocsCheckPBook] @DocAccount,@DocID,@XmlPathChecP,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsTransPBook] @DocAccount,@DocID,@DocDate,@XmlPathTranP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransPBook] @DocAccount,@DocID,@XmlPathTranP,@XmlEntity,@UserLog
 			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
 			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog

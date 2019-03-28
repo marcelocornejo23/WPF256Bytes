@@ -15,6 +15,61 @@ namespace BrlERP.Acreedores
             _oDal = new DalERP.Acreedores.daPayments();
         }
 
+        #region GetData
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        {
+            try
+            {
+                DataTable dt = _oDal.GetData(Condition, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Acreedores.cmDocPayments oEntity = new EdlERP.Acreedores.cmDocPayments();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.SuppPayID = Bdl256.fnHelper.ConvertToInt32(dr["SuppPayID"]);
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.AmountVar = Bdl256.fnHelper.ConvertToDecimal(dr["AmountVar"]);
+                    oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.StdID = dr["StdID"].ToString().Trim();
+                    oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);
+                    oEntity.StdWFlowID = Bdl256.fnHelper.ConvertToInt32(dr["StdWFlowID"]);
+                    oEntity.StdNote = dr["StdNote"].ToString().Trim();
+                    oEntity.Detour = dr["Detour"].ToString().Trim();
+                    oEntity.DetourID = Bdl256.fnHelper.ConvertToInt32(dr["DetourID"]);
+                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
+                    oEntity.ComplaintID = Bdl256.fnHelper.ConvertToInt32(dr["ComplaintID"]);
+                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
+                    oEntity.TicketID = Bdl256.fnHelper.ConvertToInt32(dr["TicketID"]);
+                    oEntity.Closed = Bdl256.fnHelper.ConvertToBool(dr["Closed"]);
+                    //oEntity.Copies = Bdl256.fnHelper.ConvertToInt32(dr["Copies"]);
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    //oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    //oEntity.IvaName = dr["IvaName"].ToString().Trim();
+                    //oEntity.Address = dr["Address"].ToString().Trim();
+                    //oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
+                    //oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities.Count;
+        }
+        #endregion
+
         #region GetTaxes
         public void GetTaxes(Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook> oCollection,
             int EntityID, int DocID, string UserLog)
@@ -52,7 +107,7 @@ namespace BrlERP.Acreedores
 
         #region GetAccountsPen
         public void GetAccountsPen(Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices> oCollection,
-            int SupplierID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int SupplierID, int DocID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Finanzas.dgInvoices> oColPagado = new List<EdlERP.Finanzas.dgInvoices>();
             oColPagado.AddRange(oCollection);
@@ -60,7 +115,7 @@ namespace BrlERP.Acreedores
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices>();
-                DataTable dt = oDal.GetAccountsPen(SupplierID,
+                DataTable dt = oDal.GetAccountsPen(SupplierID, DocID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -86,7 +141,6 @@ namespace BrlERP.Acreedores
                         oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                         oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                         oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
-                        oEntities.Add(oEntity);
                         oEntities.Add(oEntity);
                     }
                 }

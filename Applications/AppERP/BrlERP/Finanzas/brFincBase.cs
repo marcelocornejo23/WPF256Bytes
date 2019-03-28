@@ -170,7 +170,7 @@ namespace BrlERP.Finanzas
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.TTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TTypeID"]);
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
-                    oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();

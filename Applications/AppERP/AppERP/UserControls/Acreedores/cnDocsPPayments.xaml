@@ -193,23 +193,23 @@
                     TextAlignment="Center" Height="15" 
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
-                <cc:ceDataGrid x:Name="dtgInvoices" Grid.Row="1"
-                    Width="650" Height="400" cntIsRequired="False" 
+                <cc:ceDataGrid Grid.Row="1" x:Name="dtgInvoices" 
+                    Width="650" Height="360" cntIsRequired="False"
                     CanUserAddRows="False" CanUserDeleteRows="False"
-                    DataGridCellValue="dtgInvoices_DataGridCellValue"                               
+                    DataGridCellValue="dtgInvoices_DataGridCellValue"
                     MouseDoubleClick="dtgInvoices_MouseDoubleClick"
-                    MouseRightButtonUp="dtgInvoices_MouseRightButtonUp"                                
-                    Style="{DynamicResource DataGridEditErrorStyle}">
+                    MouseRightButtonUp="dtgInvoices_MouseRightButtonUp"                              
+                    Style="{DynamicResource DataGridEditBaseStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
-                            Header="FEC.VTO" Width="55" IsReadOnly="True"
-                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        Header="FEC.VTO" Width="55" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding Doc}" 
-                            Header="COMPROBANTE" Width="110" IsReadOnly="True"
-                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        Header="COMPROBANTE" Width="110" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
-                            Header="FECHA" Width="55" IsReadOnly="True"
-                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        Header="FECHA" Width="55" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <cc:dgTemplateColumn Header="IMPORTE" Width="100" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
@@ -276,6 +276,12 @@
                 ChildTop="True" Width="465" PopType="2"           
                 Height="20" PopPlacementMode="Top"                                    
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <cc:ccLblTextBlock x:Name="AmountDif" 
+                valBinding="True" valWidth="100" 
+                Key="" cntMargin="480,0,0,0"
+                lblWidth="0" lblBackground="White" 
+                txtStringFormatDisabled="0.00;;#" valFontSize="12"
+                Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
             <cc:ccPopupExpander
                 CntMain="AppERP.cnTotFAmountDoc,AppERP"     
                 CntChild="AppERP.cnTotFAmountDet,AppERP"         

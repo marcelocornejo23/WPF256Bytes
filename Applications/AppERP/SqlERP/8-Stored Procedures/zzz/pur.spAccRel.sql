@@ -5,7 +5,7 @@ GO
 
 Create Procedure [pur].[uspGetAccountsPen]
 (
-	@SupplierID int,
+	@SupplierID int,@DocID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -16,6 +16,8 @@ Begin
 	Begin Try
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
+			DiscFinc=isnull(b.DiscFinc,0),
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
 		From [pur].[Accounts] a
 		Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
@@ -27,9 +29,11 @@ Begin
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
+			DiscFinc=isnull(b.DiscFinc,0),
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [pur].[Accounts] a
-		Left Outer Join [pur].[Invoices] b On a.Doc='NC' and a.DocID=b.DocID
+		Left Outer Join [pur].[Invoices] b On b.Doc='NC' and a.DocID=b.DocID
 		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
 		Where a.SupplierID=@SupplierID
 			and substring(a.Doc,1,2)='NC'
@@ -37,6 +41,7 @@ Begin
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			FinDate='19000101',	DiscFinc=0,
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [pur].[Accounts] a
 		Left Outer Join [pur].[Payments] b On a.DocID=b.DocID
@@ -44,6 +49,7 @@ Begin
 		Where a.SupplierID=@SupplierID
 			and substring(a.Doc,1,2)='OP'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
+			and a.DocID<>@DocID
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -55,6 +61,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspGetAccountsDoc]') AND type in (N'P', N'PC'))

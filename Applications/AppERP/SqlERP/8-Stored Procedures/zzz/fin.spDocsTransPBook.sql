@@ -8,7 +8,7 @@ GO
 
 Create Procedure [fin].[uspUpdDocsTransPBook]
 (
-	@DocAccount char(15),@DocID int,@DocDate date,
+	@DocAccount char(15),@DocID int,
 	@XmlPath varchar(100),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
 )
@@ -30,17 +30,18 @@ Begin
 				Where y.TBankID=z.TBankID
 
 			Update [fin].[TransPBook]
-				Set BankID=z.BankID,TTypeID=z.TTypeID,Amount=z.Amount
+				Set BankID=z.BankID,TTypeID=z.TTypeID,
+					DocDate=z.DocDate,Amount=z.Amount
 				From [fin].[TransPBook] y,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (BankID int,TTypeID int,Amount money,TBankID int) z
+					With (BankID int,TTypeID int,Amount money,TBankID int,DocDate date) z
 				Where y.TBankID=z.TBankID
 
 			Insert Into [fin].[TransPBook]
 				(BankID,TTypeID,Amount,Doc,DocID,DocDate)
-				Select BankID,TTypeID,Amount,@DocAccount,@DocID,@DocDate
+				Select BankID,TTypeID,Amount,@DocAccount,@DocID,DocDate
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (BankID int,TTypeID int,Amount money,TBankID int)
+					With (BankID int,TTypeID int,Amount money,TBankID int,DocDate date)
 					Where TBankID=0
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -67,7 +68,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.TBankID,a.BankID,BankName=isnull(b.Name,''),
-			a.TTypeID,TTypeName=isnull(c.Name,''),a.Amount,a.DocID,
+			a.TTypeID,TTypeName=isnull(c.Name,''),a.DocDate,a.Amount,a.DocID,
 			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 			b.CurrencyID,Currency=isnull(d.Currency,''),
 			CurrencyName=isnull(d.Name,''),
