@@ -112,112 +112,29 @@ namespace App256
                 foreach (dgAfipCuit item in obj.AfipCuits)
                 {
                     index++;
-                    WslAfipPCuit.Constancia RetVal = client.CheckCuit(item.Cuit);
-                    if(RetVal.WSError)
-                    {
-                        bool wsOk = false;
-                        int milliseconds = 20;
-                        for (int i = 0; i < 2; i++)
-                        {
-                            Thread.Sleep(milliseconds);
-                            try
-                            {
-                                RetVal = client.CheckCuit(item.Cuit);
-                            }
-                            catch
-                            {
-                                RetVal.WSError = true;
-                            }
-                            if (!RetVal.WSError)
-                            {
-                                wsOk = true;
-                                break;
-                            }
-                        }
-                        if(!wsOk)
-                        {
-                            Thread.Sleep(milliseconds);
-                            RetVal = client.CheckCuit(item.Cuit);
-                        }
-                    }
-                    item.Valido = RetVal.IsValid;
-                    item.RazonSocial = RetVal.RazonSocial;
-                    item.ErrorMensaje = RetVal.ErrorMensaje;
-                    item.Estado = RetVal.Estado;
-                    item.Regimen = RetVal.Regimen;
-                    item.TipoPersona = RetVal.TipoPersona;
-                    item.DomicilioDireccion = RetVal.Domicilio.Direccion == null ? "" : RetVal.Domicilio.Direccion;
-                    item.DomicilioCodigoPostal = RetVal.Domicilio.CodigoPostal == null ? "" : RetVal.Domicilio.CodigoPostal;
-                    item.DomicilioLocalidad = RetVal.Domicilio.CodigoPostal == null ? "" : RetVal.Domicilio.Localidad;
-                    item.DomicilioProvincia = RetVal.Domicilio.Provincia == null ? "" : RetVal.Domicilio.Provincia;
-                    item.Actividades = "";
-                    for (int i = 0; i < RetVal.Actvidades.Count; i++)
-                    {
-                        string idactividad = RetVal.Actvidades[i].IdActividad.ToString();
-                        string descripcion = RetVal.Actvidades[i].Descripcion.ToString().ToUpper();
-                        string nomenclador = RetVal.Actvidades[i].Nomenclador.ToString();
-                        string periodo = RetVal.Actvidades[i].Periodo.ToString();
-                        string orden = RetVal.Actvidades[i].Orden.ToString();
-                        item.Actividades += descripcion.ToUpper() + " (id:" + idactividad + ")" +
-                            " (periodo:" + periodo + ")" +
-                            " (orden:" + orden + ")" +
-                            (i + 1 < RetVal.Actvidades.Count ? Environment.NewLine : "");
-                    }
-                    item.Impuestos = "";
-                    for (int i = 0; i < RetVal.Impuestos.Count; i++)
-                    {
-                        string idimpuesto = RetVal.Impuestos[i].IdImpuesto.ToString();
-                        string descripcion = RetVal.Impuestos[i].Descripcion.ToString().ToUpper();
-                        string periodo = RetVal.Impuestos[i].Periodo.ToString();
-                        item.Impuestos += descripcion.ToUpper() + " (id:" + idimpuesto + ")" +
-                            " (periodo:" + periodo + ")" +
-                            (i + 1 < RetVal.Impuestos.Count ? Environment.NewLine : "");
-                    }
-                    item.Regimenes = "";
-                    for (int i = 0; i < RetVal.Regimenes.Count; i++)
-                    {
-                        string idregimen = RetVal.Regimenes[i].IdRegimen.ToString();
-                        string descripcion = RetVal.Regimenes[i].Descripcion.ToString().ToUpper();
-                        string idimpuesto = RetVal.Regimenes[i].IdImpuesto.ToString();
-                        string periodo = RetVal.Regimenes[i].Periodo.ToString();
-                        string tiporegimen = RetVal.Regimenes[i].TipoRegimen.ToString();
-                        item.Regimenes += descripcion.ToUpper() + " (id:" + idregimen + ")" +
-                            " (idimpuesto: " + idimpuesto + ")" + " (tipo:" + tiporegimen + ")" +
-                            " (periodo:" + periodo + ")"+
-                            (i + 1 < RetVal.Regimenes.Count ? Environment.NewLine : "");
-                    }
-                    item.Categoria = "";
-                    if(RetVal.Categoria.Descripcion!=null)
-                    {
-                        item.Categoria = RetVal.Categoria.Descripcion.ToUpper() + "(id:" + RetVal.Categoria.IdCategoria + ")" +
-                            " (idimpuesto: " + RetVal.Categoria.IdImpuesto + ")" + " (periodo:" + RetVal.Categoria.Periodo + ")";
-                    }
-                    item.ErrorConstancia = "";
-                    if(RetVal.ErrorConstancia!=null)
-                    {
-                        for (int i = 0; i < RetVal.ErrorConstancia.Length; i++)
-                        {
-                            item.ErrorConstancia+= RetVal.ErrorConstancia[i].ToString().ToUpper()+
-                                (i + 1 < RetVal.ErrorConstancia.Length ? Environment.NewLine : "");
-                        }
-                    }
-                    item.ErrorRegimen = "";
-                    if (RetVal.ErrorRegimen != null)
-                    {
-                        for (int i = 0; i < RetVal.ErrorRegimen.Length; i++)
-                        {
-                            item.ErrorRegimen += RetVal.ErrorRegimen[i].ToString().ToUpper() +
-                                (i + 1 < RetVal.ErrorRegimen.Length ? Environment.NewLine : "");
-                        }
-                    }
+                    CheckCuit(client, item);
                     obj.SetTotales();
                     dtgAfipCuits.SelectedIndex = index;
                     dtgAfipCuits.ScrollIntoView(dtgAfipCuits.SelectedItem);
                     pgbProcess.Update(index);
-                    //if (index == 12)
+                    //if (index == 120)
                     //{
                     //    break;
                     //}
+                }
+                pgbProcess.Begin(obj.AfipCuits.Count);
+                index = 0;
+                foreach (dgAfipCuit item in obj.AfipCuits)
+                {
+                    index++;
+                    if (item.Estado == "WS-ERROR")
+                    {
+                        CheckCuit(client, item);
+                        obj.SetTotales();
+                        dtgAfipCuits.SelectedIndex = index;
+                        dtgAfipCuits.ScrollIntoView(dtgAfipCuits.SelectedItem);
+                    }
+                    pgbProcess.Update(index);
                 }
                 WriteExcel(obj.FilePath, obj.FileName);
             }
@@ -393,6 +310,110 @@ namespace App256
                 System.IO.Directory.CreateDirectory(path);
             }
             expXLS.SaveReport(path + fileName);
+        }
+        #endregion
+
+        #region CheckCuit
+        private void CheckCuit(WslAfipPCuit.Client client, dgAfipCuit item)
+        {
+            WslAfipPCuit.Constancia RetVal = client.CheckCuit(item.Cuit);
+            if (RetVal.WSError)
+            {
+                bool wsOk = false;
+                int milliseconds = 10;
+                for (int i = 0; i < 2; i++)
+                {
+                    Thread.Sleep(milliseconds);
+                    try
+                    {
+                        RetVal = client.CheckCuit(item.Cuit);
+                    }
+                    catch
+                    {
+                        RetVal.WSError = true;
+                    }
+                    if (!RetVal.WSError)
+                    {
+                        wsOk = true;
+                        break;
+                    }
+                }
+                if (!wsOk)
+                {
+                    Thread.Sleep(milliseconds);
+                    RetVal = client.CheckCuit(item.Cuit);
+                }
+            }
+            item.Valido = RetVal.IsValid;
+            item.RazonSocial = RetVal.RazonSocial;
+            item.ErrorMensaje = RetVal.ErrorMensaje;
+            item.Estado = RetVal.Estado;
+            item.Regimen = RetVal.Regimen;
+            item.TipoPersona = RetVal.TipoPersona;
+            item.DomicilioDireccion = RetVal.Domicilio.Direccion == null ? "" : RetVal.Domicilio.Direccion;
+            item.DomicilioCodigoPostal = RetVal.Domicilio.CodigoPostal == null ? "" : RetVal.Domicilio.CodigoPostal;
+            item.DomicilioLocalidad = RetVal.Domicilio.CodigoPostal == null ? "" : RetVal.Domicilio.Localidad;
+            item.DomicilioProvincia = RetVal.Domicilio.Provincia == null ? "" : RetVal.Domicilio.Provincia;
+            item.Actividades = "";
+            for (int i = 0; i < RetVal.Actvidades.Count; i++)
+            {
+                string idactividad = RetVal.Actvidades[i].IdActividad.ToString();
+                string descripcion = RetVal.Actvidades[i].Descripcion.ToString().ToUpper();
+                string nomenclador = RetVal.Actvidades[i].Nomenclador.ToString();
+                string periodo = RetVal.Actvidades[i].Periodo.ToString();
+                string orden = RetVal.Actvidades[i].Orden.ToString();
+                item.Actividades += descripcion.ToUpper() + " (id:" + idactividad + ")" +
+                    " (periodo:" + periodo + ")" +
+                    " (orden:" + orden + ")" +
+                    (i + 1 < RetVal.Actvidades.Count ? Environment.NewLine : "");
+            }
+            item.Impuestos = "";
+            for (int i = 0; i < RetVal.Impuestos.Count; i++)
+            {
+                string idimpuesto = RetVal.Impuestos[i].IdImpuesto.ToString();
+                string descripcion = RetVal.Impuestos[i].Descripcion.ToString().ToUpper();
+                string periodo = RetVal.Impuestos[i].Periodo.ToString();
+                item.Impuestos += descripcion.ToUpper() + " (id:" + idimpuesto + ")" +
+                    " (periodo:" + periodo + ")" +
+                    (i + 1 < RetVal.Impuestos.Count ? Environment.NewLine : "");
+            }
+            item.Regimenes = "";
+            for (int i = 0; i < RetVal.Regimenes.Count; i++)
+            {
+                string idregimen = RetVal.Regimenes[i].IdRegimen.ToString();
+                string descripcion = RetVal.Regimenes[i].Descripcion.ToString().ToUpper();
+                string idimpuesto = RetVal.Regimenes[i].IdImpuesto.ToString();
+                string periodo = RetVal.Regimenes[i].Periodo.ToString();
+                string tiporegimen = RetVal.Regimenes[i].TipoRegimen.ToString();
+                item.Regimenes += descripcion.ToUpper() + " (id:" + idregimen + ")" +
+                    " (idimpuesto: " + idimpuesto + ")" + " (tipo:" + tiporegimen + ")" +
+                    " (periodo:" + periodo + ")" +
+                    (i + 1 < RetVal.Regimenes.Count ? Environment.NewLine : "");
+            }
+            item.Categoria = "";
+            if (RetVal.Categoria.Descripcion != null)
+            {
+                item.Categoria = RetVal.Categoria.Descripcion.ToUpper() + "(id:" + RetVal.Categoria.IdCategoria + ")" +
+                    " (idimpuesto: " + RetVal.Categoria.IdImpuesto + ")" + " (periodo:" + RetVal.Categoria.Periodo + ")";
+            }
+            item.ErrorConstancia = "";
+            if (RetVal.ErrorConstancia != null)
+            {
+                for (int i = 0; i < RetVal.ErrorConstancia.Length; i++)
+                {
+                    item.ErrorConstancia += RetVal.ErrorConstancia[i].ToString().ToUpper() +
+                        (i + 1 < RetVal.ErrorConstancia.Length ? Environment.NewLine : "");
+                }
+            }
+            item.ErrorRegimen = "";
+            if (RetVal.ErrorRegimen != null)
+            {
+                for (int i = 0; i < RetVal.ErrorRegimen.Length; i++)
+                {
+                    item.ErrorRegimen += RetVal.ErrorRegimen[i].ToString().ToUpper() +
+                        (i + 1 < RetVal.ErrorRegimen.Length ? Environment.NewLine : "");
+                }
+            }
         }
         #endregion
     }
