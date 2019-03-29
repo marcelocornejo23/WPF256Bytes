@@ -42,6 +42,8 @@ namespace App256
             obj.FilePath= @"C:\PDFCreator\";
             obj.FileName = "CLIENTES_CUIT";
             obj.SqlCommand = "Select * From [SQL2016].[ERPRosfar].[Sales].[vCustomersCuit]";
+            obj.FileName = "PROVEEDORES_CUIT";
+            obj.SqlCommand = "Select * From [SQL2016].[ERPRosfar].[Purchasing].[vSuppliersCuit]";
             Init();
         }
         #endregion
@@ -121,6 +123,20 @@ namespace App256
                     //{
                     //    break;
                     //}
+                }
+                pgbProcess.Begin(obj.AfipCuits.Count);
+                index = 0;
+                foreach (dgAfipCuit item in obj.AfipCuits)
+                {
+                    index++;
+                    if (item.Estado == "WS-ERROR")
+                    {
+                        CheckCuit(client, item);
+                        obj.SetTotales();
+                        dtgAfipCuits.SelectedIndex = index;
+                        dtgAfipCuits.ScrollIntoView(dtgAfipCuits.SelectedItem);
+                    }
+                    pgbProcess.Update(index);
                 }
                 pgbProcess.Begin(obj.AfipCuits.Count);
                 index = 0;

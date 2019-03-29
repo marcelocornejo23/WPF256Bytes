@@ -172,7 +172,7 @@ namespace WslAfipPCuit
                     RetVal.IsValid = false;
                     RetVal.Estado = "INVALIDO";
                     RetVal.ErrorMensaje = "ERROR CONSTANCIA";
-                    RetVal.RazonSocial = (objRetVal.errorConstancia.nombre != null ? objRetVal.errorConstancia.nombre.Trim()+" " : "") +
+                    RetVal.RazonSocial = (objRetVal.errorConstancia.nombre != null ? objRetVal.errorConstancia.nombre.Trim() + " " : "") +
                         (objRetVal.errorConstancia.apellido != null ? objRetVal.errorConstancia.apellido : "");
                     RetVal.Regimen = "";
                     RetVal.TipoPersona = "";
@@ -321,7 +321,7 @@ namespace WslAfipPCuit
             {
                 RetVal.WSError = true;
                 RetVal.IsValid = false;
-                RetVal.Estado = "WS-ERROR";
+                RetVal.Estado = ex.Message.ToUpper().Trim() == "NO EXISTE PERSONA CON ESE ID" ? "OBSERVADO" : "WS -ERROR";
                 RetVal.ErrorMensaje = ex.Message.ToUpper();
             }
             return RetVal;
