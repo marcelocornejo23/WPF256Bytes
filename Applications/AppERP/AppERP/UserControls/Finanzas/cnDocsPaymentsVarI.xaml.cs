@@ -34,7 +34,7 @@ namespace AppERP
             _oDefContext = def;
             _oNewContext = def;
             _oEntContext = new EdlERP.Finanzas.cmDocPaymentsVar();
-            _oBrl = new BrlERP.Finanzas.brFincBase();
+            _oBrl = new BrlERP.Finanzas.brDocsPaymentsVarI();
             InitializeComponent();
             EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
             dtgExpenses.ItemsSource = obj.Expenses;
@@ -84,7 +84,7 @@ namespace AppERP
                 oBrl.GetDocsChecT(obj.ChecTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                 oBrl.GetDocsTranT(obj.TranTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                 oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetExpensesDoc(obj.Expenses, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetExpensesDoc(obj.Expenses, obj.DocID, Wpf256.bcApplication._UserLog);
             }
         }
         #endregion

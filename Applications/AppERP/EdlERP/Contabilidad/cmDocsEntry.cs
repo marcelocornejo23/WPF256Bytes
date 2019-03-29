@@ -211,7 +211,7 @@ namespace EdlERP
             {
                 EntriesDetail.Clear();
                 List<EdlERP.enEntriesDetail> oEntriesDetail = new List<enEntriesDetail>();
-                bool isdebit = ((SubDiaID == 1 & Doc != "NC") || (SubDiaID == 3 & Doc == "NC") || Doc == "RE" || Doc == "IV") ? false : true;
+                bool isdebit = ((SubDiaID == 1 & Doc != "NC") || (SubDiaID == 3 & Doc == "NC") || Doc == "RE" || Doc == "PG") ? false : true;
                 if (AmountDeu > 0)
                 {
                     oEntriesDetail.Add(new EdlERP.enEntriesDetail
@@ -236,7 +236,7 @@ namespace EdlERP
                     });
                 }
 
-                if (TaxBook != null)
+                if (oTaxBook != null)
                 {
                     List<enTaxBook> oTaxes = oTaxBook.GroupBy(x => new { x.AccountID, x.AccountName })
                         .Select(y => new enTaxBook

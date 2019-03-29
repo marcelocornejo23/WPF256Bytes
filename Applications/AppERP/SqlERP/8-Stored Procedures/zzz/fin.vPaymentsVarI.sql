@@ -6,7 +6,7 @@ GO
 
 Create View [fin].[vPaymentsVarI]
 As
-	Select a.docid,a.doctyp,
+	Select a.docid,a.doctyp,a.description,
 		a.doclet,a.docpto,a.docnum,a.docdate,a.amount,a.AmountVar,
 		a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,a.note,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed

@@ -63,22 +63,22 @@ Begin
 				Right('00000000'+Convert(varchar(8),@DocNum),8)
 			Exec [gen].[uspAddDocuments] @DocLet,@DocTyp,@DocPto,@DocNum,@EntityID,@DocID output
 			Insert Into [fin].[PaymentsVarI]
-				(DocID,DocPto,DocNum,DocDate,Amount,AmountVar,Note,CreUser)
-				Select @DocID,DocPto,DocNum,DocDate,Amount,AmountVar,Note,@UserLog
+				(DocID,DocPto,DocNum,DocDate,Description,Amount,AmountVar,Note,CreUser)
+				Select @DocID,DocPto,DocNum,DocDate,Description,Amount,AmountVar,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,DocPto int,DocNum int,DocDate smalldatetime,
-						Amount money,AmountVar money,Note varchar(250))					
+						Description varchar(250),Amount money,AmountVar money,Note varchar(250))					
 			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
-			Exec sp_xml_removedocument @iDoc
-			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@XmlPathTranT,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
-			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 			Insert Into [fin].[PaymentsVarIDetail]
 				(DocID,AccountID,Amount)
 				Select @DocID,AccountID,Amount
 					From OpenXml (@iDoc,@XmlPathExpen,2) 
 					With (AccountID char(7),Amount money)
+			Exec sp_xml_removedocument @iDoc
+			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@XmlPathTranT,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -126,26 +126,28 @@ Begin
 				Right('00000000'+Convert(varchar(8),@DocNum),8)
 			Update [fin].[PaymentsVarI]
 				Set DocPto=x.DocPto,DocNum=x.DocNum,DocDate=x.DocDate,
+					Description=x.Description,
 					Amount=x.Amount,AmountVar=x.AmountVar,
 					StdID=x.StdID,Closed=x.Closed,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [fin].[PaymentsVarI] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,DocPto int,DocNum int,DocDate smalldatetime,
-						Amount money,AmountVar money,Note varchar(250),
+						Description varchar(250),Amount money,AmountVar money,Note varchar(250),
 						StdID char(1),Closed bit)  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
-			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@XmlPathTranT,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
-			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 			Delete From [fin].[PaymentsVarIDetail] Where DocID=@DocID
 			Insert Into [fin].[PaymentsVarIDetail]
 				(DocID,AccountID,Amount)
 				Select @DocID,AccountID,Amount
 					From OpenXml (@iDoc,@XmlPathExpen,2) 
 					With (AccountID char(7),Amount money)
+			Exec sp_xml_removedocument @iDoc
+			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@XmlPathTranT,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -206,7 +208,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[vDocPaymentsVarI]'
-		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,
+		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,description,
 			amount,amountvar,note,detourid,detour,complaintid,complaint,ticketid,ticket,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
@@ -258,3 +260,31 @@ End
 Return @Flag
 GO
 
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetExpensesVarI]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetExpensesVarI]
+GO
+Create Procedure [fin].[uspGetExpensesVarI] 
+	(
+		@DocID int,@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocID,a.AccountID,a.Amount,AccountName=isnull(b.Name,'')
+			From [fin].[PaymentsVarIDetail] a
+			Left Outer Join [acc].[Accounts] b On a.AccountID=b.AccountID
+			Where DocID=@DocID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

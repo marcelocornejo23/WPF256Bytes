@@ -70,6 +70,7 @@ namespace EdlERP.Finanzas
     {
         #region Fields
         private string _description;
+        private decimal _amountvar;
         #endregion
 
         #region Properties
@@ -77,6 +78,11 @@ namespace EdlERP.Finanzas
         {
             get { return _description; }
             set { _description = value; RaisePropertyChanged("Description"); }
+        }
+        public decimal AmountVar
+        {
+            get { return _amountvar; }
+            set { _amountvar = value; RaisePropertyChanged("AmountVar"); }
         }
         #endregion
 
@@ -95,6 +101,7 @@ namespace EdlERP.Finanzas
         public void ExpensesRaise()
         {
             RaisePropertyChanged("SumAmountExp");
+            UpdEntry();
         }
         public decimal SumAmountExp
         {

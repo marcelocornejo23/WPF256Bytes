@@ -44,6 +44,7 @@ CREATE TABLE [fin].[PaymentsVarE](
 	[DocPto] [gen].[DocPto] NOT NULL,
 	[DocNum] [gen].[DocNum] NOT NULL,
 	[DocDate] [gen].[DocDate] NOT NULL,
+	[Description] [gen].[Note],
 	[Amount] [gen].[Amount] NOT NULL,
 	[AmountVar] [gen].[Amount] NOT NULL,
 	[StdID] [gen].[StdID],

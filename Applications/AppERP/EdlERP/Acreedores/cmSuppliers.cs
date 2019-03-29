@@ -484,16 +484,10 @@ namespace EdlERP
     #region rpSupplier
     public class rpSupplier : cmSupplier
     {
-        private string _ivaname;
         private string _supptypename;
         private string _paytypename;
         private string _ingbtypename;
         private string _gciatypename;
-        public string IvaName
-        {
-            get { return _ivaname; }
-            set { _ivaname = value; RaisePropertyChanged("IvaName"); }
-        }
         public string SuppTypeName
         {
             get { return _supptypename; }

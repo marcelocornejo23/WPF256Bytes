@@ -48,9 +48,9 @@ Begin
 				Update [acc].[Entries]
 					Set EntDesc=i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8)+
-						' '+substring(i.Note,1,84),EntDate=i.DocDate
+						' '+substring(i.Description,1,84),EntDate=i.DocDate
 					From [acc].[Entries] a,(Select y.DocID,y.DocTyp,y.DocLet,y.DocPto,y.DocNum,
-						y.DocDate,y.Note From Inserted y) i
+						y.DocDate,y.Description From Inserted y) i
 					Where a.DocID=i.DocID																
 			End
 		If Update(StdID) or Update(StdCauseID) or Update(StdNote) or Update(StdWFlowID)
