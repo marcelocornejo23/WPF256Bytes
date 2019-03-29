@@ -7,16 +7,16 @@ using System.Data.SqlClient;
 
 namespace DalERP.Finanzas
 {
-    public class daTransBank : Bdl256.bdINPC
+    public class daBankTransfers : Bdl256.bdINPC
     {
-        public daTransBank()
+        public daBankTransfers()
         {
-            spGetList = "[sal].[uspGetTransBank]";
-            spGetData = "[sal].[uspGetDocsTransBank]";
-            spAddData = "[sal].[uspAddDocsTransBank]";
-            spUpdData = "[sal].[uspUpdDocsTransBank]";
-            spDelData = "[sal].[uspDelDocsTransBank]";
-            spActData = "[sal].[uspActDocsTransBank]";
+            spGetList = "[fin].[uspGetBankTransfers]";
+            spGetData = "[fin].[uspGetDocsBankTransfers]";
+            spAddData = "[fin].[uspAddDocsBankTransfers]";
+            spUpdData = "[fin].[uspUpdDocsBankTransfers]";
+            spDelData = "[fin].[uspDelDocsBankTransfers]";
+            spActData = "[fin].[uspActDocsBankTransfers]";
         }
 
         #region AddData

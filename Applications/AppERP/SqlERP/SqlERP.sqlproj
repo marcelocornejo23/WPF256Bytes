@@ -246,6 +246,8 @@
     <None Include="4-Triggers Foreing Key\fin\fin.trDeposits.sql" />
     <None Include="4-Triggers Foreing Key\fin\fin.trBankTransfers.sql" />
     <None Include="4-Triggers Foreing Key\fin\fin.trCashTransfers.sql" />
+    <None Include="4-Triggers Foreing Key\fin\fin.trPaymentsVarE.sql" />
+    <None Include="4-Triggers Foreing Key\fin\fin.trPaymentsVarI.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

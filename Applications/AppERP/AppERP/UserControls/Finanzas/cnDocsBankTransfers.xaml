@@ -1,4 +1,4 @@
-﻿<ui:cnDocs x:Class="AppERP.cnDocsTransCash" x:Name="cntForm"
+﻿<ui:cnDocs x:Class="AppERP.cnDocsBankTransfers" x:Name="cntForm"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -41,9 +41,9 @@
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0" Margin="0,0,0,0"   
                     IsEntity="True" Height="75"     
-                    BarTitle="    C A J A  E F E C T I V O"   
-                    CntMain="AppERP.cnEntCashDoc,AppERP"     
-                    CntChild="AppERP.cnEntCashDet,AppERP"           
+                    BarTitle="    B A N C O"   
+                    CntMain="AppERP.cnEntBankAccountDoc,AppERP"     
+                    CntChild="AppERP.cnEntBankAccountDet,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
             <Grid Grid.Column="1">
@@ -83,30 +83,14 @@
             <Grid Grid.Column="0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0"  
-                    IsEntity="False" Height="110"
-                    Param1="60" Param2="100"
-                    BarTitle="    C H E Q U E S  D E  T E R C E R O S"   
-                    CntMain="AppERP.cnValCheckTReg,AppERP"     
-                    CntChild="AppERP.cnValCheckTReg,AppERP"           
-                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                <cc:ccPopupExpander Grid.Row="1"
-                    IsEntity="False" Height="110"
-                    Param1="60" Param2="100"
-                    BarTitle="    C H E Q U E S  P R O P I O S"   
-                    CntMain="AppERP.cnValCheckPReg,AppERP"     
-                    CntChild="AppERP.cnValCheckPReg,AppERP"           
-                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                <cc:ccPopupExpander Grid.Row="2"  
-                    IsEntity="False" Height="110"
-                    Param1="60" Param2="100"
+                    IsEntity="False" Height="210"
+                    Param1="160" Param2="220"
                     BarTitle="    T R A N S F E R E N C I A S  C U E N T A S  P R O P I A S"   
                     CntMain="AppERP.cnValTransPReg,AppERP"     
                     CntChild="AppERP.cnValTransPReg,AppERP"           
-                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    HorizontalAlignment="Left" VerticalAlignment="Top"/>                
             </Grid>
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
@@ -123,15 +107,8 @@
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="Note" 
                     valBinding="True" cntMargin="20,0,0,0" 
-                    valWidth="225" txtHeight="175"          
+                    valWidth="225" txtHeight="135"          
                     Style="{DynamicResource genNoteHStyle}"/>
-                <cc:ccPopupExpander Grid.Row="4" Margin="20,0,0,0"   
-                    IsEntity="False" Height="110"
-                    Param1="60" Param2="100"
-                    BarTitle="    E F E C T I V O"   
-                    CntMain="AppERP.cnValCashsReg,AppERP"     
-                    CntChild="AppERP.cnValCashsReg,AppERP"           
-                    HorizontalAlignment="Left" VerticalAlignment="Top"/>                
             </Grid>
         </Grid>
         

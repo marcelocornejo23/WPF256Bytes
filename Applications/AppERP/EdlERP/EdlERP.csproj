@@ -108,9 +108,9 @@
     <Compile Include="Finanzas\cmCurrencies.cs" />
     <Compile Include="Finanzas\cmDocDeposits.cs" />
     <Compile Include="Finanzas\cmDocFincBase.cs" />
-    <Compile Include="Finanzas\cmDocPayVar.cs" />
-    <Compile Include="Finanzas\cmDocTransBank.cs" />
-    <Compile Include="Finanzas\cmDocTransCash.cs" />
+    <Compile Include="Finanzas\cmDocPaymentsVar.cs" />
+    <Compile Include="Finanzas\cmDocBankTransfer.cs" />
+    <Compile Include="Finanzas\cmDocCashTransfer.cs" />
     <Compile Include="Finanzas\cmTransfRec.cs" />
     <Compile Include="Finanzas\cmTransfTypes.cs" />
     <Compile Include="General\cmAdmDocs.cs" />

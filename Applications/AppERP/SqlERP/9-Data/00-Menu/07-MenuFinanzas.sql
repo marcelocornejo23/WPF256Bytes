@@ -16,16 +16,16 @@ Insert Into dbo.Menu
 	Values (7,4,'Registro de Depositos','AppERP','ucDocs','cnDocsDeposits','MoneyTransfer3','')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (7,5,'Transferencias entre Bancos','AppERP','ucDocs','cnDocsTransBank','MoneyTransfer1','')
+	Values (7,5,'Transferencias entre Bancos','AppERP','ucDocs','cnDocsBankTransfers','MoneyTransfer1','')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (7,6,'Transferencias entre Cajas','AppERP','ucDocs','cnDocsTransCash','MoneyTransfer2','')
+	Values (7,6,'Transferencias entre Cajas','AppERP','ucDocs','cnDocsCashTransfers','MoneyTransfer2','')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (7,7,'Registro de Pagos Varios','AppERP','ucDocs','cnDocsPayVar','Banker1','')
+	Values (7,7,'Registro de Pagos Varios','AppERP','ucDocs','cnDocsPaymentsVarE','Banker1','')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (7,8,'Registro de Ingresos Varios','AppERP','ucDocs','cnDocsIngVar','Banker2','')
+	Values (7,8,'Registro de Ingresos Varios','AppERP','ucDocs','cnDocsPaymentsVarI','Banker2','')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (7,9,'Transferencias Recibidas','AppERP','ucReps','cnRepsTransfRec','Report','')

@@ -1,9 +1,32 @@
 ﻿IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[fin].[fiCashTransfers]'))
+	Drop Trigger [fin].[fiCashTransfers]
+IF EXISTS (SELECT * FROM sys.triggers 
 	WHERE object_id = OBJECT_ID(N'[fin].[fdCashTransfers]'))
 	Drop Trigger [fin].[fdCashTransfers]
 IF EXISTS (SELECT * FROM sys.triggers 
 	WHERE object_id = OBJECT_ID(N'[fin].[fuCashTransfers]'))
 	Drop Trigger [fin].[fuCashTransfers]
+GO
+
+Create Trigger [fin].[fiCashTransfers] On [fin].[CashTransfers] For Insert As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Insert Into [fin].[CashBook]
+			(CashID,Amount,DocID,DocDate,Doc)
+			Select i.CashID,i.Amount,i.DocID,i.DocDate,
+				i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+						Right('00000000'+Convert(varchar(8),i.DocNum),8)
+				From Inserted i
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
 GO
 
 Create Trigger [fin].[fdCashTransfers] On [fin].[CashTransfers] For Delete As
@@ -17,7 +40,9 @@ Begin
 			From [fin].[CheckTBook] Where DocIDO In
 			(Select docid From Deleted)	
 		Delete From [fin].[CheckPBook] Where DocID In 
-			(Select docid From Deleted)		
+			(Select docid From Deleted)	
+		Delete From [fin].[TransPBook] Where DocID In 
+			(Select docid From Deleted)				
 		Delete From [fin].[CashBook] Where DocID In 
 			(Select docid From Deleted)	
 		Delete From [acc].[Entries] Where DocID In 
@@ -80,6 +105,10 @@ Begin
 						(Select i.docid From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID
 							Where i.StdID='A' and d.StdID<>'A')	
+					Delete From [fin].[TransPBook] Where DocID In 
+						(Select i.docid From Inserted i
+							Left Outer Join Deleted d On i.DocID=d.DocID
+							Where i.StdID='A' and d.StdID<>'A')
 					Delete From [fin].[CashBook] Where DocID In 
 						(Select i.docid From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID

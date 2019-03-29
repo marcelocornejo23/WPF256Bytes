@@ -107,10 +107,10 @@
     <Compile Include="Finanzas\brCurrencies.cs" />
     <Compile Include="Finanzas\brDeposits.cs" />
     <Compile Include="Finanzas\brFincBase.cs" />
-    <Compile Include="Finanzas\brPayVarE.cs" />
-    <Compile Include="Finanzas\brPayVarI.cs" />
-    <Compile Include="Finanzas\brTransBank.cs" />
-    <Compile Include="Finanzas\brTransCash.cs" />
+    <Compile Include="Finanzas\brPaymentsVarE.cs" />
+    <Compile Include="Finanzas\brPaymentsVarI.cs" />
+    <Compile Include="Finanzas\brBankTransfers.cs" />
+    <Compile Include="Finanzas\brCashTransfers.cs" />
     <Compile Include="Finanzas\brTransfTypes.cs" />
     <Compile Include="General\brAdmDocs.cs" />
     <Compile Include="General\brAppDocs.cs" />

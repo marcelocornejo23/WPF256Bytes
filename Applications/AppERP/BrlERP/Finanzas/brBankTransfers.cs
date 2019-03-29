@@ -8,17 +8,17 @@ using System.Linq;
 
 namespace BrlERP.Finanzas
 {
-    public class brDocsTransBank : BrlERP.Finanzas.brFincBase
+    public class brDocsBankTransfers : BrlERP.Finanzas.brFincBase
     {
-        public brDocsTransBank()
+        public brDocsBankTransfers()
         {
-            _oDal = new DalERP.Finanzas.daTransBank();
+            _oDal = new DalERP.Finanzas.daBankTransfers();
         }
 
         #region AddData
         public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalERP.Finanzas.daTransBank oDal = new DalERP.Finanzas.daTransBank();
+            DalERP.Finanzas.daBankTransfers oDal = new DalERP.Finanzas.daBankTransfers();
             string RetVal = "";
             try
             {
@@ -42,7 +42,7 @@ namespace BrlERP.Finanzas
         #region UpdData
         public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalERP.Finanzas.daTransBank oDal = new DalERP.Finanzas.daTransBank();
+            DalERP.Finanzas.daBankTransfers oDal = new DalERP.Finanzas.daBankTransfers();
             int Flag = -1;
             try
             {

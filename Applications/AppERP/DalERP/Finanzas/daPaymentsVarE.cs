@@ -7,16 +7,16 @@ using System.Data.SqlClient;
 
 namespace DalERP.Finanzas
 {
-    public class daPayVarE : Bdl256.bdINPC
+    public class daPaymentsVarE : Bdl256.bdINPC
     {
-        public daPayVarE()
+        public daPaymentsVarE()
         {
-            spGetList = "[sal].[uspGetPayVarE]";
-            spGetData = "[sal].[uspGetDocsPayVarE]";
-            spAddData = "[sal].[uspAddDocsPayVarE]";
-            spUpdData = "[sal].[uspUpdDocsPayVarE]";
-            spDelData = "[sal].[uspDelDocsPayVarE]";
-            spActData = "[sal].[uspActDocsPayVarE]";
+            spGetList = "[fin].[uspGetPaymentsVarE]";
+            spGetData = "[fin].[uspGetDocsPaymentsVarE]";
+            spAddData = "[fin].[uspAddDocsPaymentsVarE]";
+            spUpdData = "[fin].[uspUpdDocsPaymentsVarE]";
+            spDelData = "[fin].[uspDelDocsPaymentsVarE]";
+            spActData = "[fin].[uspActDocsPaymentsVarE]";
         }
 
         #region GetExpensesDoc

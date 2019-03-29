@@ -20,31 +20,32 @@ using Wpf256;
 
 namespace AppERP
 {
-    public partial class cnDocsTransBank : Wpf256.cnDocs
+    public partial class cnDocsPaymentsVarE : Wpf256.cnDocs
     {
         private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
-        public cnDocsTransBank()
+        public cnDocsPaymentsVarE()
         {
             _IsCnDocs = true;
             _PrintAfterInsert = true;
             _PrintAfterUpdate = false;
             _PrintPreview = false;
-            EdlERP.Finanzas.cmDocTransBank def = new EdlERP.Finanzas.cmDocTransBank();
+            EdlERP.Finanzas.cmDocPaymentsVar def = new EdlERP.Finanzas.cmDocPaymentsVar();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oNewContext = def;
-            _oEntContext = new EdlERP.Finanzas.cmDocTransBank();
-            _oBrl = new BrlERP.Deudores.brDocsInvDes();
+            _oEntContext = new EdlERP.Finanzas.cmDocPaymentsVar();
+            _oBrl = new BrlERP.Finanzas.brFincBase();
             InitializeComponent();
-            EdlERP.Finanzas.cmDocTransBank obj = (EdlERP.Finanzas.cmDocTransBank)_oEntContext;
+            EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
+            dtgExpenses.ItemsSource = obj.Expenses;
         }
 
         #region GetParameters
         public override void GetParameters()
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1TBTB");
-            EdlERP.Finanzas.cmDocTransBank def = new EdlERP.Finanzas.cmDocTransBank();
+            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1PGPG");
+            EdlERP.Finanzas.cmDocPaymentsVar def = new EdlERP.Finanzas.cmDocPaymentsVar();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
@@ -52,29 +53,23 @@ namespace AppERP
                 def.DocPto = _Parameters.DocNums[0].DocPto;
                 def.DocNum = _Parameters.DocNums[0].DocNum;
                 def.DocDate = DateTime.Now;
-                def.DateEnd = DateTime.Now;
             }
-            def.DocTyp = "TB";
+            def.DocTyp = "PG";
             def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
         }
-        #endregion
-
-        #region GetEntity
-        public override void GetEntity(cmBaseINPC oEntity)
+        public override void SetParameters()
         {
-            EdlERP.cmBankAccount oBank = (EdlERP.cmBankAccount)oEntity;
-            EdlERP.Finanzas.cmDocTransBank obj = (EdlERP.Finanzas.cmDocTransBank)_oEntContext;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            try
             {
-                if (oBank.Name != null)
-                {
-                    obj.BankID = oBank.BankID;
-                    obj.BankName = oBank.Name;
-                    //obj.AccDeuID = oCustomer.AccDeuID;
-                    //obj.AccDeuName = oCustomer.AccDeuName;
-                }
+                EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
+                BrlERP.Finanzas.brFincBase oBrl = new BrlERP.Finanzas.brFincBase();
+                oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
             }
         }
         #endregion
@@ -82,11 +77,14 @@ namespace AppERP
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlERP.Finanzas.cmDocTransBank obj = (EdlERP.Finanzas.cmDocTransBank)_oEntContext;
+            EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
             if (obj.DocID != 0)
             {
-                BrlERP.Finanzas.brDocsTransBank oBrl = new BrlERP.Finanzas.brDocsTransBank();
+                BrlERP.Finanzas.brDocsPaymentsVarE oBrl = new BrlERP.Finanzas.brDocsPaymentsVarE();
+                oBrl.GetDocsChecP(obj.ChecPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                 oBrl.GetDocsTranP(obj.TranPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetExpensesDoc(obj.Expenses, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
             }
         }
         #endregion
@@ -111,10 +109,16 @@ namespace AppERP
             string RetVal = "";
             try
             {
-                EdlERP.Finanzas.cmDocTransBank obj = (EdlERP.Finanzas.cmDocTransBank)_oEntContext;
+                EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
                 obj.SetTotal();
+                obj.ExpensesRaise();
                 if (obj.Amount == 0)
                     RetVal = "NO HA INGRESADO NINGUN VALOR";
+                else
+                {
+                    if (obj.Amount != obj.SumAmountExp)
+                        RetVal = "LA SUMA DE LOS VALORES INGRESADOS DEBE SER IGUAL A LA SUMA DE LOS CONCEPTOS IMPUTADOS";
+                }
             }
             catch (Exception ex)
             {
@@ -124,16 +128,17 @@ namespace AppERP
         }
         #endregion
 
-        #region btnSearch
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        #region dtgExpenses_DataGridCellValue
+        private void dtgExpenses_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-
+            EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
+            obj.ExpensesRaise();
         }
         #endregion
 
         public override void Debug()
         {
-            EdlERP.Finanzas.cmDocTransBank obj = (EdlERP.Finanzas.cmDocTransBank)_oEntContext;
+            EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
         }
     }
 }

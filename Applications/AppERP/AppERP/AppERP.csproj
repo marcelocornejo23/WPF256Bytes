@@ -533,17 +533,17 @@
     <Compile Include="UserControls\Finanzas\cnDocsBankAccounts.xaml.cs">
       <DependentUpon>cnDocsBankAccounts.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnDocsTransCash.xaml.cs">
-      <DependentUpon>cnDocsTransCash.xaml</DependentUpon>
+    <Compile Include="UserControls\Finanzas\cnDocsCashTransfers.xaml.cs">
+      <DependentUpon>cnDocsCashTransfers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnDocsTransBank.xaml.cs">
-      <DependentUpon>cnDocsTransBank.xaml</DependentUpon>
+    <Compile Include="UserControls\Finanzas\cnDocsBankTransfers.xaml.cs">
+      <DependentUpon>cnDocsBankTransfers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnDocsPayVarE.xaml.cs">
-      <DependentUpon>cnDocsPayVarE.xaml</DependentUpon>
+    <Compile Include="UserControls\Finanzas\cnDocsPaymentsVarE.xaml.cs">
+      <DependentUpon>cnDocsPaymentsVarE.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnDocsPayVarI.xaml.cs">
-      <DependentUpon>cnDocsPayVarI.xaml</DependentUpon>
+    <Compile Include="UserControls\Finanzas\cnDocsPaymentsVarI.xaml.cs">
+      <DependentUpon>cnDocsPaymentsVarI.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Finanzas\cnEntBankAccountDoc.xaml.cs">
       <DependentUpon>cnEntBankAccountDoc.xaml</DependentUpon>
@@ -983,19 +983,19 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnDocsTransCash.xaml">
+    <Page Include="UserControls\Finanzas\cnDocsCashTransfers.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnDocsTransBank.xaml">
+    <Page Include="UserControls\Finanzas\cnDocsBankTransfers.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnDocsPayVarE.xaml">
+    <Page Include="UserControls\Finanzas\cnDocsPaymentsVarE.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnDocsPayVarI.xaml">
+    <Page Include="UserControls\Finanzas\cnDocsPaymentsVarI.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

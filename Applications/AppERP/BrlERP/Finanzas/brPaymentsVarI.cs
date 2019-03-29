@@ -8,18 +8,18 @@ using System.Linq;
 
 namespace BrlERP.Finanzas
 {
-    public class brDocsPayVarI : BrlERP.Finanzas.brFincBase
+    public class brDocsPaymentsVarI : BrlERP.Finanzas.brFincBase
     {
-        public brDocsPayVarI()
+        public brDocsPaymentsVarI()
         {
-            _oDal = new DalERP.Finanzas.daPayVarI();
+            _oDal = new DalERP.Finanzas.daPaymentsVarI();
         }
 
         #region GetExpensesDoc
         public void GetExpensesDoc(Edl256.FullObservableCollection<EdlERP.Finanzas.dgExpenses> oCollection,
             string DocTyp, int DocID, string UserLog)
         {
-            DalERP.Finanzas.daPayVarI oDal = new DalERP.Finanzas.daPayVarI();
+            DalERP.Finanzas.daPaymentsVarI oDal = new DalERP.Finanzas.daPaymentsVarI();
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgExpenses> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgExpenses>();
@@ -45,7 +45,7 @@ namespace BrlERP.Finanzas
         #region AddData
         public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalERP.Finanzas.daPayVarE oDal = new DalERP.Finanzas.daPayVarE();
+            DalERP.Finanzas.daPaymentsVarE oDal = new DalERP.Finanzas.daPaymentsVarE();
             string RetVal = "";
             try
             {
@@ -73,7 +73,7 @@ namespace BrlERP.Finanzas
         #region UpdData
         public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalERP.Finanzas.daPayVarE oDal = new DalERP.Finanzas.daPayVarE();
+            DalERP.Finanzas.daPaymentsVarE oDal = new DalERP.Finanzas.daPaymentsVarE();
             int Flag = -1;
             try
             {

@@ -66,7 +66,7 @@ namespace EdlERP.Finanzas
         #endregion
     }
     #endregion
-    public class cmDocPayVar : EdlERP.Finanzas.cmDocFincBase
+    public class cmDocPaymentsVar : EdlERP.Finanzas.cmDocFincBase
     {
         #region Fields
         private string _description;
@@ -82,7 +82,7 @@ namespace EdlERP.Finanzas
 
         #region Detail
         public Edl256.FullObservableCollection<dgExpenses> Expenses = new Edl256.FullObservableCollection<dgExpenses>();
-        public cmDocPayVar()
+        public cmDocPaymentsVar()
         {
             Expenses.CollectionChanged += Expenses_CollectionChanged;
         }

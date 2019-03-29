@@ -20,32 +20,31 @@ using Wpf256;
 
 namespace AppERP
 {
-    public partial class cnDocsPayVarI : Wpf256.cnDocs
+    public partial class cnDocsBankTransfers : Wpf256.cnDocs
     {
         private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
-        public cnDocsPayVarI()
+        public cnDocsBankTransfers()
         {
             _IsCnDocs = true;
             _PrintAfterInsert = true;
             _PrintAfterUpdate = false;
             _PrintPreview = false;
-            EdlERP.Finanzas.cmDocPayVar def = new EdlERP.Finanzas.cmDocPayVar();
+            EdlERP.Finanzas.cmDocBankTransfer def = new EdlERP.Finanzas.cmDocBankTransfer();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oNewContext = def;
-            _oEntContext = new EdlERP.Finanzas.cmDocPayVar();
-            _oBrl = new BrlERP.Finanzas.brFincBase();
+            _oEntContext = new EdlERP.Finanzas.cmDocBankTransfer();
+            _oBrl = new BrlERP.Finanzas.brDocsBankTransfers();
             InitializeComponent();
-            EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
-            dtgExpenses.ItemsSource = obj.Expenses;
+            EdlERP.Finanzas.cmDocBankTransfer obj = (EdlERP.Finanzas.cmDocBankTransfer)_oEntContext;
         }
 
         #region GetParameters
         public override void GetParameters()
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1IVIV");
-            EdlERP.Finanzas.cmDocPayVar def = new EdlERP.Finanzas.cmDocPayVar();
+            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1TBTB");
+            EdlERP.Finanzas.cmDocBankTransfer def = new EdlERP.Finanzas.cmDocBankTransfer();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
@@ -53,23 +52,29 @@ namespace AppERP
                 def.DocPto = _Parameters.DocNums[0].DocPto;
                 def.DocNum = _Parameters.DocNums[0].DocNum;
                 def.DocDate = DateTime.Now;
+                def.DateEnd = DateTime.Now;
             }
-            def.DocTyp = "IV";
+            def.DocTyp = "TB";
             def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
         }
-        public override void SetParameters()
+        #endregion
+
+        #region GetEntity
+        public override void GetEntity(cmBaseINPC oEntity)
         {
-            try
+            EdlERP.cmBankAccount oBank = (EdlERP.cmBankAccount)oEntity;
+            EdlERP.Finanzas.cmDocBankTransfer obj = (EdlERP.Finanzas.cmDocBankTransfer)_oEntContext;
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
-                BrlERP.Finanzas.brFincBase oBrl = new BrlERP.Finanzas.brFincBase();
-                oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
+                if (oBank.Name != null)
+                {
+                    obj.BankID = oBank.BankID;
+                    obj.BankName = oBank.Name;
+                    //obj.AccDeuID = oCustomer.AccDeuID;
+                    //obj.AccDeuName = oCustomer.AccDeuName;
+                }
             }
         }
         #endregion
@@ -77,14 +82,11 @@ namespace AppERP
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
+            EdlERP.Finanzas.cmDocBankTransfer obj = (EdlERP.Finanzas.cmDocBankTransfer)_oEntContext;
             if (obj.DocID != 0)
             {
-                BrlERP.Finanzas.brDocsPayVarI oBrl = new BrlERP.Finanzas.brDocsPayVarI();
-                oBrl.GetDocsChecT(obj.ChecTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetDocsTranT(obj.TranTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetExpensesDoc(obj.Expenses, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                BrlERP.Finanzas.brDocsBankTransfers oBrl = new BrlERP.Finanzas.brDocsBankTransfers();
+                oBrl.GetDocsTranP(obj.TranPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
             }
         }
         #endregion
@@ -109,16 +111,10 @@ namespace AppERP
             string RetVal = "";
             try
             {
-                EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
+                EdlERP.Finanzas.cmDocBankTransfer obj = (EdlERP.Finanzas.cmDocBankTransfer)_oEntContext;
                 obj.SetTotal();
-                obj.ExpensesRaise();
                 if (obj.Amount == 0)
                     RetVal = "NO HA INGRESADO NINGUN VALOR";
-                else
-                {
-                    if (obj.Amount != obj.SumAmountExp)
-                        RetVal = "LA SUMA DE LOS VALORES INGRESADOS DEBE SER IGUAL A LA SUMA DE LOS CONCEPTOS IMPUTADOS";
-                }
             }
             catch (Exception ex)
             {
@@ -128,17 +124,16 @@ namespace AppERP
         }
         #endregion
 
-        #region dtgExpenses_DataGridCellValue
-        private void dtgExpenses_DataGridCellValue(object sender, RoutedEventArgs e)
+        #region btnSearch
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
-            obj.ExpensesRaise();
+
         }
         #endregion
 
         public override void Debug()
         {
-            EdlERP.Finanzas.cmDocPayVar obj = (EdlERP.Finanzas.cmDocPayVar)_oEntContext;
+            EdlERP.Finanzas.cmDocBankTransfer obj = (EdlERP.Finanzas.cmDocBankTransfer)_oEntContext;
         }
     }
 }

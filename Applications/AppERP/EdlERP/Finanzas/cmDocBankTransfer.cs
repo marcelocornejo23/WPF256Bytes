@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace EdlERP.Finanzas
 {
-    public class cmDocTransBank : EdlERP.Finanzas.cmDocFincBInv
+    public class cmDocBankTransfer : EdlERP.Finanzas.cmDocFincBInv
     {
         #region Fields
         private int _bankid;
@@ -26,7 +26,7 @@ namespace EdlERP.Finanzas
         }
         #endregion
 
-        public cmDocTransBank()
+        public cmDocBankTransfer()
         {
             Entity = new EdlERP.cmBankAccount();
         }
