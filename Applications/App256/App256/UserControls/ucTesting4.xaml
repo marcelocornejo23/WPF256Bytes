@@ -91,7 +91,7 @@
             Style="{DynamicResource wpfAmount2DecStyle}"/>
         <cc:ccLblTextBox Grid.Row="13" x:Name="ImpTrib" 
             Key="Otros Tributos:" valBinding="True" 
-            Style="{DynamicResource wpfAmount2DecStyle}"/>        
+            Style="{DynamicResource wpfAmount2DecStyle}"/>
         <cc:ccLblTextBox Grid.Row="14" x:Name="ImpOpEx" 
             Key="Importe Exento" valBinding="True" 
             Style="{DynamicResource wpfAmount2DecStyle}"/>        

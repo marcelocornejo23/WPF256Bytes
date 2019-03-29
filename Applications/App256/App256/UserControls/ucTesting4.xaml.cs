@@ -79,15 +79,20 @@ namespace App256
                 Det.CbteHasta = 1;
                 Det.ImpTotal = obj.ImpTotal;
                 Det.ImpTotConc = obj.ImpTotConc;
-                Det.ImpNeto = obj.ImpNeto1+obj.ImpNeto2;
+                Det.ImpNeto = obj.ImpNeto1 + obj.ImpNeto2;
                 Det.ImpIVA = obj.ImpIva1 + obj.ImpIva2;
                 Det.ImpTrib = obj.ImpTrib;
                 Det.ImpOpEx = obj.ImpOpeEx;
                 Det.MonId = "PES";
                 Det.MonCotiz = (decimal)1;
-
-                //Det.Tributos.Add(Trib);
-                if (obj.ImpIva1>0)
+                // al menos en el webservice de testing si informo un cuit que no existe en la bd de afip, rechaza
+                // si el cuit esta bloqueado igual aprueba el cae
+                // si el calculo de base imponible, impuesto y tasa es incorrecto igual devuelve el cae 
+                if(obj.ImpTrib>0)
+                {
+                    Det.Tributos.Add(new WslAfipFElect.enFacturaTributos() { Id=obj.IdTrib, Desc="PERCEPCION", Importe=obj.ImpTrib, BaseImp=Det.ImpNeto, Alic=1});
+                }
+                if (obj.ImpIva1 > 0)
                 {
                     Det.Iva.Add(Iva1);
                 }
@@ -183,6 +188,7 @@ namespace App256
         private decimal _impneto2;
         private decimal _impiva2;
         private decimal _tasiva2 = (decimal)10.50;
+        private int _idtrib = 7;
         private decimal _imptrib;
         private decimal _impopex;
         private string _monid = "PES";
@@ -292,6 +298,11 @@ namespace App256
         {
             get { return _tasiva2; }
             set { _tasiva2 = value; RaisePropertyChanged("TasIva2"); }
+        }
+        public int IdTrib
+        {
+            get { return _idtrib; }
+            set { _idtrib = value; RaisePropertyChanged("IdTrib"); }
         }
         public decimal ImpTrib
         {
