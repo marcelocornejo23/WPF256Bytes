@@ -140,5 +140,14 @@ namespace EdlERP.Finanzas
             }
         }
         #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            BaseResetList();
+            FincResetList();
+            if (Expenses != null) Expenses.Clear();
+        }
+        #endregion
     }
 }

@@ -63,7 +63,7 @@ namespace Wpf256
                     dtgHeight = ((ParentHeight / dtg._RowHeight) * dtg._RowHeight) - (_FormHeight + 60);
                 dtg.Height = dtgHeight;
                 this.Height = dtg.Height + _FormHeight;
-                dtg.Width = dtg.Width + 7; // columna index
+                dtg.Width = dtg.Width + 7 + 5; // columna index
                 this.Width = dtg.Width;
             }
             var txt = (TextBlock)this.FindName("txtQuery");

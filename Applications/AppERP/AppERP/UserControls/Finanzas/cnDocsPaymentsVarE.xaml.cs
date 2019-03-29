@@ -23,6 +23,7 @@ namespace AppERP
     public partial class cnDocsPaymentsVarE : Wpf256.cnDocs
     {
         private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
+        private int SubDiaID = 2;
         public cnDocsPaymentsVarE()
         {
             _IsCnDocs = true;
@@ -63,9 +64,12 @@ namespace AppERP
         {
             try
             {
-                EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
-                BrlERP.Finanzas.brFincBase oBrl = new BrlERP.Finanzas.brFincBase();
-                oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                if (FormAction == Wpf256.Forms.Action.Insert)
+                {
+                    EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
+                    BrlERP.Finanzas.brFincBase oBrl = new BrlERP.Finanzas.brFincBase();
+                    oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                }
             }
             catch (Exception ex)
             {
@@ -81,10 +85,29 @@ namespace AppERP
             if (obj.DocID != 0)
             {
                 BrlERP.Finanzas.brDocsPaymentsVarE oBrl = new BrlERP.Finanzas.brDocsPaymentsVarE();
-                oBrl.GetDocsChecP(obj.ChecPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetDocsTranP(obj.TranPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetExpensesDoc(obj.Expenses, obj.DocID, Wpf256.bcApplication._UserLog);
+                try
+                {
+                    oBrl.GetDocsChecP(obj.ChecPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsTranP(obj.TranPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetExpensesDoc(obj.Expenses, obj.DocID, Wpf256.bcApplication._UserLog);
+                    obj.SetTotal();
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally { oBrl = null; }
+                BrlERP.brDocsEntry oBrE = new BrlERP.brDocsEntry();
+                try
+                {
+                    oBrE.GetData(obj, SubDiaID, obj.DocTyp);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally { oBrE = null; }
             }
         }
         #endregion

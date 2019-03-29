@@ -23,6 +23,7 @@ namespace AppERP
     public partial class cnDocsBankTransfers : Wpf256.cnDocs
     {
         private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
+        private int SubDiaID = 2;
         public cnDocsBankTransfers()
         {
             _IsCnDocs = true;
@@ -86,7 +87,29 @@ namespace AppERP
             if (obj.DocID != 0)
             {
                 BrlERP.Finanzas.brDocsBankTransfers oBrl = new BrlERP.Finanzas.brDocsBankTransfers();
-                oBrl.GetDocsTranP(obj.TranPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                try
+                {
+                    oBrl.GetDocsTranP(obj.TranPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                    obj.SetTotal();
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally { oBrl = null; }
+                BrlERP.brDocsEntry oBrE = new BrlERP.brDocsEntry();
+                try
+                {
+                    oBrE.GetData(obj, SubDiaID, obj.DocTyp);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally
+                {
+                    oBrE = null;
+                }
             }
         }
         #endregion

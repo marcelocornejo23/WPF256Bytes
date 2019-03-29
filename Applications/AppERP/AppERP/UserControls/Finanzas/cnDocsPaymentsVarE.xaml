@@ -19,6 +19,12 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
+        <cc:ccLblTextBlock Grid.Row="0" x:Name="Amount" 
+            valBinding="True" valWidth="90" Visibility="Collapsed"
+            Key="Importe:" cntIsGridQuery="true" 
+            txtTextAlignment="Right"
+            txtStringFormatDisabled="0.00;;#" cntTabOrder="11"
+            Style="{DynamicResource LbvTextBlockTotDocStyle}"/>        
         <Grid Grid.Row="0" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -29,7 +35,8 @@
                 valBinding="True" cntMargin="0,0,10,0" 
                 lblWidth="100" Key="Descripcion:"
                 valWidth="465" txtHeight="30" 
-                cntIsRequired="True"       
+                cntIsGridQuery="true" valQueryWidth="200"
+                cntIsRequired="True" cntTabOrder="4"      
                 Style="{DynamicResource genNoteHStyle}"/>
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
@@ -43,16 +50,17 @@
                     Style="{DynamicResource genDocLetStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
                     valBinding="True" cntIsReadOnly="True" 
-                    lblWidth="30" Key="Nro:"
-                    cntMargin="95,0,0,0" cntIsGridQuery="true" 
+                    lblWidth="30" Key="Nro:" cntMargin="95,0,0,0" 
+                    cntIsGridQuery="true" cntTabOrder="2"
                     Style="{DynamicResource genDocPtoStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
                     valBinding="True" cntIsReadOnly="True"
-                    cntMargin="175,0,10,0" cntIsGridQuery="true"  
+                    cntMargin="175,0,10,0" 
+                    cntIsGridQuery="true" cntTabOrder="3"
                     Style="{DynamicResource genDocNumStyle}"/>
                 <cc:ccLblDatePicker Grid.Row="1" x:Name="DocDate" 
                     Key="Fecha:" lblWidth="50" cntMargin="0,0,0,0"   
-                    cntTabOrder="1" cntIsGridQuery="true" 
+                    cntIsGridQuery="true" cntTabOrder="1"
                     valBinding="True" cntIsRequired="True" 
                     Style="{DynamicResource wpfDateStyle}"/>                
             </Grid>
