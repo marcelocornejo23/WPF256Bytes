@@ -60,21 +60,37 @@ namespace AppERP
             _oDefContext = def;
             _oNewContext = def;
         }
+        public override void SetParameters()
+        {
+            try
+            {
+                if (FormAction == Wpf256.Forms.Action.Insert)
+                {
+                    EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
+                    BrlERP.Finanzas.brFincBase oBrl = new BrlERP.Finanzas.brFincBase();
+                    oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
         #endregion
 
         #region GetEntity
         public override void GetEntity(cmBaseINPC oEntity)
         {
-            EdlERP.cmCash oCash = (EdlERP.cmCash)oEntity;
+            EdlERP.cmCash oBankAccount = (EdlERP.cmCash)oEntity;
             EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                if (oCash.Name != null)
+                if (oBankAccount.Name != null)
                 {
-                    obj.CashID = oCash.CashID;
-                    obj.CashName = oCash.Name;
-                    //obj.AccDeuID = oCustomer.AccDeuID;
-                    //obj.AccDeuName = oCustomer.AccDeuName;
+                    obj.CashID = oBankAccount.CashID;
+                    obj.CashName = oBankAccount.Name;
+                    obj.AccDeuID = oBankAccount.AccountID;
+                    obj.AccDeuName = oBankAccount.AccountName;
                 }
             }
         }
