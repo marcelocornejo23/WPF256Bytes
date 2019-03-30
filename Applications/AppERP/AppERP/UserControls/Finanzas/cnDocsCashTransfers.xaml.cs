@@ -81,16 +81,16 @@ namespace AppERP
         #region GetEntity
         public override void GetEntity(cmBaseINPC oEntity)
         {
-            EdlERP.cmCash oBankAccount = (EdlERP.cmCash)oEntity;
+            EdlERP.cmCash oCash = (EdlERP.cmCash)oEntity;
             EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                if (oBankAccount.Name != null)
+                if (oCash.Name != null)
                 {
-                    obj.CashID = oBankAccount.CashID;
-                    obj.CashName = oBankAccount.Name;
-                    obj.AccDeuID = oBankAccount.AccountID;
-                    obj.AccDeuName = oBankAccount.AccountName;
+                    obj.CashID = oCash.CashID;
+                    obj.CashName = oCash.Name;
+                    obj.AccDeuID = oCash.AccountID;
+                    obj.AccDeuName = oCash.AccountName;
                 }
             }
         }
