@@ -267,7 +267,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[vCash]'
 		Set @Columns='CashID,name,shortname,active,enabled,
-			currencyid,currencyname,accountid,
+			currencyid,currencyname,accountid,accountname,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

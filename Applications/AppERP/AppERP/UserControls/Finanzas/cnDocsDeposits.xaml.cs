@@ -35,7 +35,7 @@ namespace AppERP
             _oDefContext = def;
             _oNewContext = def;
             _oEntContext = new EdlERP.Finanzas.cmDocDeposits();
-            _oBrl = new BrlERP.Finanzas.brFincBase();
+            _oBrl = new BrlERP.Finanzas.brDocsDeposits();
             InitializeComponent();
             EdlERP.Finanzas.cmDocDeposits obj = (EdlERP.Finanzas.cmDocDeposits)_oEntContext;
         }
