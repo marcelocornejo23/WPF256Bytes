@@ -91,7 +91,7 @@ namespace BrlERP.Finanzas
         #region AddData
         public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalERP.Finanzas.daPaymentsVarE oDal = new DalERP.Finanzas.daPaymentsVarE();
+            DalERP.Finanzas.daPaymentsVarI oDal = new DalERP.Finanzas.daPaymentsVarI();
             string RetVal = "";
             try
             {
@@ -119,7 +119,7 @@ namespace BrlERP.Finanzas
         #region UpdData
         public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalERP.Finanzas.daPaymentsVarE oDal = new DalERP.Finanzas.daPaymentsVarE();
+            DalERP.Finanzas.daPaymentsVarI oDal = new DalERP.Finanzas.daPaymentsVarI();
             int Flag = -1;
             try
             {

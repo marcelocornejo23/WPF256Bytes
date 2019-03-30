@@ -11,6 +11,7 @@ namespace EdlERP.Finanzas
         #region Fields
         private int _bankid;
         private string _bankname;
+        private int _currencyid;
         #endregion
 
         #region Properties
@@ -23,6 +24,11 @@ namespace EdlERP.Finanzas
         {
             get { return _bankname; }
             set { _bankname = value; RaisePropertyChanged("BankName"); }
+        }
+        public int CurrencyID
+        {
+            get { return _currencyid; }
+            set { _currencyid = value; RaisePropertyChanged("CurrencyID"); }
         }
         #endregion
 

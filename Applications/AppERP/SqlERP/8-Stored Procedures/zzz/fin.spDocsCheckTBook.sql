@@ -44,9 +44,9 @@ Begin
 
 					Insert Into [fin].[CheckTBook]
 						(BankID,CityID,CurrencyID,CheckNum,
-							CheckDate,Amount,DocI,DocIDI,CreUser)
+							CheckDate,DepoDate,Amount,DocI,DocIDI,CreUser)
 						Select y.BankID,y.CityID,y.CurrencyID,y.CheckNum,
-							y.CheckDate,y.Amount,@DocAccount,@DocID,@UserLog
+							y.CheckDate,y.CheckDate,y.Amount,@DocAccount,@DocID,@UserLog
 							From OpenXml (@iDoc,@XmlPath,2) 
 							With (BankID int,CityID int,CurrencyID int,
 								CheckNum char(8),CheckDate date,

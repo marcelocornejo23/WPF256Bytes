@@ -40,7 +40,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0" Margin="0,0,0,0"   
-                    IsEntity="True" Height="75"     
+                    IsEntity="True" Height="75" x:Name="EntityID"      
                     BarTitle="    B A N C O"   
                     CntMain="AppERP.cnEntBankAccountDoc,AppERP"     
                     CntChild="AppERP.cnEntBankAccountDet,AppERP"           
@@ -115,16 +115,16 @@
                     cntTabOrder="1" cntIsGridQuery="true" 
                     valBinding="True" cntIsRequired="True" 
                     Style="{DynamicResource wpfDateStyle}"/>
-                <cc:ccButton  Grid.Row="0" x:Name="btnProcess"  
+                <cc:ccButton  Grid.Row="0" x:Name="btnSearch"  
                     Content="BUSCAR" ToolTip="Buscar"         
                     Width="60" Margin="185,0,0,5"
                     Click="btnSearch_Click" Height="20"
                     Style="{DynamicResource ButtonStyle}"/>                
-                <cc:ccLblDatePicker Grid.Row="1" x:Name="PerSerIni" 
+                <cc:ccLblDatePicker Grid.Row="1" x:Name="DateIni" 
                     lblWidth="55" Key="Periodo:" cntMargin="0,0,0,0" 
                     valBinding="True" ToolTip="Periodo Desde"
                     Style="{DynamicResource wpfDateStyle}"/>
-                <cc:ccLblDatePicker Grid.Row="1" x:Name="PerSerEnd" 
+                <cc:ccLblDatePicker Grid.Row="1" x:Name="DateEnd" 
                     lblWidth="30" Key="Hasta:" cntMargin="135,0,0,0"   
                     valBinding="True" ToolTip="Periodo Hasta"
                     Style="{DynamicResource wpfDateStyle}"/>

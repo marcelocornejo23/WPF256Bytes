@@ -16,6 +16,36 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspGetDocsDeposits]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [fin].[uspGetDocsDeposits]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetCheckTPen]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetCheckTPen]
+GO
+
+Create Procedure [fin].[uspGetCheckTPen] 
+(
+	@CurrencyID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select *
+			From [fin].[vCheckTBook]
+			Where CurrencyID=@CurrencyID and DocO='' and
+				DepoDate>=@DateIni and DepoDate<dateadd(dd,1,@DateEnd)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
 GO
 
 Create Procedure [fin].[uspGetDeposits]

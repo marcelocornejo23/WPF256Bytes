@@ -123,6 +123,7 @@ namespace BrlERP
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.BankCityID = dr["BankID"].ToString().Trim() + dr["CityID"].ToString().Trim();
+                    oEntity.CurrencyID = Convert.ToInt32(dr["CurrencyID"].ToString());
                     oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();

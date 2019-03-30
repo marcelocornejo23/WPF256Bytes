@@ -20,7 +20,7 @@ namespace DalERP.Finanzas
         }
 
         #region GetCheckTPen
-        public DataTable GetCheckTPen(string DateIni, string DateEnd, string UserLog)
+        public DataTable GetCheckTPen(int CurrencyID, string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -29,6 +29,7 @@ namespace DalERP.Finanzas
                 SqlCommand oCmd = new SqlCommand("[fin].[uspGetCheckTPen]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@CurrencyID", SqlDbType.Int).Value = CurrencyID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

@@ -17,13 +17,13 @@ namespace BrlERP.Finanzas
 
         #region GetCheckTPen
         public void GetCheckTPen(Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook> oCollection,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            int CurrencyID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             DalERP.Finanzas.daDeposits oDal = new DalERP.Finanzas.daDeposits();
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook>();
-                DataTable dt = oDal.GetCheckTPen(Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                DataTable dt = oDal.GetCheckTPen(CurrencyID, Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {

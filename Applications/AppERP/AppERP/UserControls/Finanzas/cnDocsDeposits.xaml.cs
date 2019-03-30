@@ -59,6 +59,14 @@ namespace AppERP
             def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
+            if (FormAction == Wpf256.Forms.Action.Update)
+            {
+                EdlERP.Finanzas.cmDocDeposits obj = (EdlERP.Finanzas.cmDocDeposits)_oEntContext;
+                obj.DateIni = new DateTime(2001, 01, 01);
+                obj.DateEnd = DateTime.Now;
+                EntityID.SetCtrEnabled(false);
+                btnSearch.IsEnabled = true;
+            }
         }
         #endregion
 
@@ -73,6 +81,7 @@ namespace AppERP
                 {
                     obj.BankID = oBankAccount.BankID;
                     obj.BankName = oBankAccount.Name;
+                    obj.CurrencyID = oBankAccount.CurrencyID;
                     //obj.AccDeuID = oBankAccount.AccDeuID;
                     //obj.AccDeuName = oBankAccount.AccDeuName;
                     //obj.AccAcrID = oBankAccount.AccAcrID;
@@ -158,18 +167,14 @@ namespace AppERP
             BrlERP.Finanzas.brDocsDeposits oBrl = new BrlERP.Finanzas.brDocsDeposits();
             try
             {
-                oBrl.GetCheckTPen(obj.ChecTBook, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                oBrl.GetCheckTPen(obj.ChecTBook, obj.CurrencyID, 
+                    obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                 if (obj.ChecTBook.Count == 0)
-                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");
-                else
                 {
-                    //EntityID.SetCtrEnabled(false);
-                    //InvTypeID.IsEnabled = false;
-                    //DateIni.IsEnabled = false;
-                    //DateEnd.IsEnabled = false;
-                    //btnSearch.IsEnabled = false;
-                    //dtgInvoices.IsEnabled = true;
-                    //dtgInvoices.SelectedIndex = 0;
+                    EntityID.SetCtrEnabled(false);
+                    DateIni.IsEnabled = false;
+                    DateEnd.IsEnabled = false;
+                    btnSearch.IsEnabled = false;
                 }
             }
             catch (Exception exCmd)
