@@ -63,7 +63,7 @@ namespace AppERP
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    if (val.SearchText != null)
+                    if (!String.IsNullOrEmpty(val.SearchText))
                     {
                         List<EdlERP.enSupplier> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
                         foreach (EdlERP.enSupplier oEntity in oEntities.OrderBy(x => x.Name))
@@ -228,7 +228,7 @@ namespace AppERP
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    if (val.SearchText != null)
+                    if (!String.IsNullOrEmpty(val.SearchText))
                     {
                         List<EdlERP.enSupplier> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
                         foreach (EdlERP.enSupplier oEntity in oEntities.OrderBy(x => x.Name))

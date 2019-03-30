@@ -48,6 +48,47 @@ namespace AppERP
 
     public class ccCboBankAccounts : Wpf256.CustomControls.ccLblComboMul
     {
+        #region UpdList
+        public void UpdList(int EntityID)
+        {
+            BrlERP.brBankAccounts oBrl = new BrlERP.brBankAccounts();
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val.SearchText = EntityID.ToString();
+                    val.SearchByID = true;
+                    val._oItems.Clear();
+                    List<EdlERP.enBankAccount> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                    val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
+                    {
+                        IdInt = y.BankID,
+                        Name = y.Name.ToString(),
+                        Active = y.Active,
+                        ValStr0 = Wpf256.BaseHelper.StrZero(y.BankID, 3),
+                        ValStr1 = y.Name,
+                        ValStr2 = y.BTypeName,
+                        ValStr3 = y.CurrencyName,
+                        ValInt1 = y.CurrencyID
+                    }).ToList());
+                    val.SelectedValuePath = "IdInt";
+                    val.DisplayMemberPath = "Name";
+                    val.UpdList();
+                    val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
@@ -57,7 +98,7 @@ namespace AppERP
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    if (val.SearchText != null)
+                    if (!String.IsNullOrEmpty(val.SearchText))
                     {
                         List<EdlERP.enBankAccount> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
                         val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
@@ -86,6 +127,49 @@ namespace AppERP
         #endregion
     }
 
+    public class ccCboDocBankAccounts : ccCboBankAccounts
+    {
+        #region ValueChanged
+        public override void ValueChanged(object sender, RoutedEventArgs e)
+        {
+            Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(this);
+            if (ucParent != null)
+            {
+                EdlERP.cmBankAccount oEntity = new EdlERP.cmBankAccount();
+                BrlERP.brDocBankAccounts oBrl = new BrlERP.brDocBankAccounts();
+                try
+                {
+                    Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                    string value = val.SelectedValue == null || val.SelectedIndex == -1 ? "" : val.SelectedValue.ToString();
+                    value = value == "0" || value == "Edl256.edComboBox" ? "" : value.Trim();
+                    if (value != "")
+                        oEntity = (EdlERP.cmBankAccount)oBrl.GetData(value, Wpf256.bcApplication._UserLog);
+                    else
+                        oEntity = new EdlERP.cmBankAccount();
+                    Wpf256.CustomControls.ccPopupExpander pop = Wpf256.ControlsHelper.FindParentccPopupExpander(this);
+                    if (pop != null)
+                    {
+                        foreach (Wpf256.CustomControls.bcPopupExpander pp in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcPopupExpander>(pop))
+                        {
+                            Edl256.cmDocs obj = (Edl256.cmDocs)ucParent._oEntContext;
+                            obj.Entity = oEntity;
+                            pp._oEntContext = obj.Entity;
+                        }
+                    }
+                    ucParent.GetEntity(oEntity);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                }
+                finally
+                {
+                    oBrl = null;
+                }
+            }
+        }
+        #endregion
+    }
     public class dgCboBankCheckP : Wpf256.CustomControls.dgComboMul
     {
         #region RaiseValueChanged

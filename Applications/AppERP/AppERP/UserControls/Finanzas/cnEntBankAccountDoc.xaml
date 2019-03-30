@@ -15,7 +15,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <local:ccCboBankAccounts Grid.Row="1" x:Name="BankID" 
+        <local:ccCboDocBankAccounts Grid.Row="1" x:Name="BankID" 
             cntTabOrder="1"  Key="Banco:" lblWidth="70"
             valBinding="true" cntIsRequired="true"
             valWidth="380" cntMargin="0,0,10,0" 
