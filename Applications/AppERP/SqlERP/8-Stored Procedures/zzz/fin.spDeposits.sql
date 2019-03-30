@@ -52,7 +52,7 @@ Create Procedure [fin].[uspGetDeposits]
 As
 Begin
 	Select docid,doclet,doctyp,docpto,docnum,docdate,
-		bankid,bankname,note,amount,stdid,detour,complaint,ticket
+		bankid,bankname,currencyid,note,amount,stdid,detour,complaint,ticket
 		From [fin].[vDocDeposits]
 End	
 GO
@@ -221,7 +221,8 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[vDocDeposits]'
-		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,bankid,bankname,
+		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,
+			bankid,bankname,curencyid,
 			amount,note,detourid,detour,complaintid,complaint,ticketid,ticket,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition

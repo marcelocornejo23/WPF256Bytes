@@ -7,8 +7,8 @@ GO
 Create View [fin].[vDeposits]
 As
 	Select a.docid,a.doctyp,
-		a.doclet,a.docpto,a.docnum,a.docdate,
-		a.BankID,BankName=isnull(b.Name,''),a.amount,
+		a.doclet,a.docpto,a.docnum,a.docdate,a.amount,
+		a.BankID,BankName=isnull(b.Name,''),b.CurrencyID,
 		a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,a.note,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed
 		From [fin].[Deposits] a

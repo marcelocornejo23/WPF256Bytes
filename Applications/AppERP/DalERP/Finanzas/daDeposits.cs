@@ -11,12 +11,12 @@ namespace DalERP.Finanzas
     {
         public daDeposits()
         {
-            spGetList = "[sal].[uspGetDeposits]";
-            spGetData = "[sal].[uspGetDocsDeposits]";
-            spAddData = "[sal].[uspAddDocsDeposits]";
-            spUpdData = "[sal].[uspUpdDocsDeposits]";
-            spDelData = "[sal].[uspDelDocsDeposits]";
-            spActData = "[sal].[uspActDocsDeposits]";
+            spGetList = "[fin].[uspGetDeposits]";
+            spGetData = "[fin].[uspGetDocsDeposits]";
+            spAddData = "[fin].[uspAddDocsDeposits]";
+            spUpdData = "[fin].[uspUpdDocsDeposits]";
+            spDelData = "[fin].[uspDelDocsDeposits]";
+            spActData = "[fin].[uspActDocsDeposits]";
         }
 
         #region GetCheckTPen
