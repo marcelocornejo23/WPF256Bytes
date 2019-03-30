@@ -13,10 +13,12 @@ As
 		CityName=isnull(d.name,''),
 		CityPostalCode=isnull(d.PostalCode,''),
 		a.btypeid,btypename=isnull(c.name,''),a.hsa,a.ich,
-		a.accountid,a.accpdebid,a.accpcreid,a.accptraid,
+		a.accountid,AccountName=isnull(e.Name,''),
+		a.accpdebid,a.accpcreid,a.accptraid,
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [fin].[BankAccounts] a
 		Left Outer Join [fin].[Currencies] b On a.currencyid=b.currencyid
 		Left Outer Join [fin].[BankAccountTypes] c On a.btypeid=c.btypeid
 		Left Outer Join [gen].[vCities] d On a.CityID=d.CityID
+		Left Outer Join [acc].[Accounts] e On a.AccountID=e.AccountID
 GO

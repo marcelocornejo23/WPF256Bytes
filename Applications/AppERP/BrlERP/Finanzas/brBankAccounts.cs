@@ -54,6 +54,7 @@ namespace BrlERP
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.CBU = dr["CBU"].ToString().Trim();
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.AccPDebID = dr["AccPDebID"].ToString().Trim();
                     oEntity.AccPCreID = dr["AccPCreID"].ToString().Trim();
                     oEntity.AccPTraID = dr["AccPTraID"].ToString().Trim();
@@ -236,6 +237,7 @@ namespace BrlERP
                     oEntity.BTypeID = Bdl256.fnHelper.ConvertToInt32(dr["BTypeID"]);
                     oEntity.BTypeName = dr["BTypeName"].ToString().Trim();
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccPDebID = dr["AccPDebID"].ToString().Trim();
                     oEntity.AccPCreID = dr["AccPCreID"].ToString().Trim();

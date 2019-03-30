@@ -87,7 +87,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>                    
                 </Grid.RowDefinitions>
-                <cc:ccPopupExpander Grid.Row="0"  
+                <cc:ccPopupExpander Grid.Row="0" x:Name="CheckT" 
                     IsEntity="False" Height="250" 
                     Param1="200" Param2="340"
                     BarTitle="    C H E Q U E S  D E  T E R C E R O S"   

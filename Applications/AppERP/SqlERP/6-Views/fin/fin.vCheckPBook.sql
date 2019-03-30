@@ -6,8 +6,8 @@ Create View [fin].[vCheckPBook]
 As
 	Select a.TBankID,a.bankid,bankname=isnull(b.name,''),
 		a.checknum,a.checkdate,a.depodate,a.bankdate,
-		b.currencyid,b.currency,checktype='P',b.cityID,
-		City=b.provinceid+' '+b.cityname,
+		b.currencyid,b.currency,checktype='P',
+		b.cityID,b.cityname,b.provinceid,
 		AccountID=b.AccPDebID,AccountName=isnull(c.name,''),
 		a.hsa,a.amount,a.doc,a.docid,a.stdid,
 		a.upduser,a.upddate,a.creuser,a.credate

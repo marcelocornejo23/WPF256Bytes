@@ -4,9 +4,11 @@ GO
 
 Create View [fin].[vCash]
 As
-	Select a.CashID,a.Name,a.ShortName,a.Active,a.Enabled,a.accountid,
+	Select a.CashID,a.Name,a.ShortName,a.Active,a.Enabled,
+		a.accountid,AccountName=isnull(c.Name,''),
 		a.currencyid,currencyname=isnull(b.name,''),
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [fin].[Cash] a
 		Left Outer Join [fin].[Currencies] b On a.currencyid=b.currencyid
+		Left Outer Join [acc].[Accounts] c On a.AccountID=c.AccountID
 GO

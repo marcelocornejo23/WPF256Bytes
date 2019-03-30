@@ -779,7 +779,7 @@ namespace Wpf256.CustomControls
             if (dep == null)
                 return;
             DataGridCell cell = DataGridHelper.GetSelectedCell(this);
-            if (CanUserDeleteRows & dep is DataGridRowHeader)
+            if (IsCanUserDeleteRows & dep is DataGridRowHeader)
             {
                 RowDelete();
             }
@@ -799,6 +799,9 @@ namespace Wpf256.CustomControls
                     {
                         if (!obj.IsLocked)
                         {
+                            //ARREGLAR DELETE PRIMER FILA
+                            int toto = Items.Count;
+                            int pepe = ItemsSource.Cast<Edl256.dgRow>().ToList().Count;
                             DeleteRow = (SelectedIndex < ItemsSource.Cast<Edl256.dgRow>().ToList().Count - 1) ? true : false;
                             //sino se pueden agregar filas entonces no se blanquea la ultima y se trata en el evento ruteado
                             //esto lo utilizo en la grilla de los archivos adjuntos

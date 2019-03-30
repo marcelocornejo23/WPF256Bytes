@@ -68,6 +68,22 @@ namespace AppERP
                 btnSearch.IsEnabled = true;
             }
         }
+        public override void SetParameters()
+        {
+            try
+            {
+                if (FormAction == Wpf256.Forms.Action.Insert)
+                {
+                    EdlERP.Finanzas.cmDocDeposits obj = (EdlERP.Finanzas.cmDocDeposits)_oEntContext;
+                    BrlERP.Finanzas.brFincBase oBrl = new BrlERP.Finanzas.brFincBase();
+                    oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
         #endregion
 
         #region GetEntity
@@ -82,10 +98,8 @@ namespace AppERP
                     obj.BankID = oBankAccount.BankID;
                     obj.BankName = oBankAccount.Name;
                     obj.CurrencyID = oBankAccount.CurrencyID;
-                    //obj.AccDeuID = oBankAccount.AccDeuID;
-                    //obj.AccDeuName = oBankAccount.AccDeuName;
-                    //obj.AccAcrID = oBankAccount.AccAcrID;
-                    //obj.AccAcrName = oBankAccount.AccAcrName;
+                    obj.AccDeuID = oBankAccount.AccountID;
+                    obj.AccDeuName = oBankAccount.AccountName;
                 }
             }
         }
@@ -167,14 +181,16 @@ namespace AppERP
             BrlERP.Finanzas.brDocsDeposits oBrl = new BrlERP.Finanzas.brDocsDeposits();
             try
             {
-                oBrl.GetCheckTPen(obj.ChecTBook, obj.CurrencyID, 
+                oBrl.GetCheckTPen(obj.ChecTBook, obj.CurrencyID,
                     obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                if (obj.ChecTBook.Count == 0)
+                EntityID.SetCtrEnabled(false);
+                DateIni.IsEnabled = false;
+                DateEnd.IsEnabled = false;
+                btnSearch.IsEnabled = false;
+                foreach (Wpf256.CustomControls.bcDataGrid dtg in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(CheckT))
                 {
-                    EntityID.SetCtrEnabled(false);
-                    DateIni.IsEnabled = false;
-                    DateEnd.IsEnabled = false;
-                    btnSearch.IsEnabled = false;
+                    dtg.IsReadOnly = true;
+                    dtg.SelectedIndex = 0;
                 }
             }
             catch (Exception exCmd)
