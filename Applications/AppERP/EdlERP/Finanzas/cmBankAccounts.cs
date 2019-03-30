@@ -18,7 +18,7 @@ namespace EdlERP
         public string AccPDebID { get; set; }
         public string AccPCreID { get; set; }
         public string AccPTraID { get; set; }
-        public string CurrencyID { get; set; }
+        public int CurrencyID { get; set; }
         public string CurrencyName { get; set; }
         public string BTypeName { get; set; }
         public int Hsa  { get; set; }

@@ -68,7 +68,8 @@ namespace AppERP
                             ValStr0 = Wpf256.BaseHelper.StrZero(y.BankID, 3),
                             ValStr1 = y.Name,
                             ValStr2 = y.BTypeName,
-                            ValStr3 = y.CurrencyName
+                            ValStr3 = y.CurrencyName,
+                            ValInt1 = y.CurrencyID
                         }).ToList());
                     }
                 }
