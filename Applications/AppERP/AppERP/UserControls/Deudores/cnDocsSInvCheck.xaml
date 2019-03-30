@@ -20,16 +20,16 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CustomerName" 
-            Key="Cliente:" cntTabOrder="2" Visibility="Collapsed" 
+            Key="Cliente:" cntTabOrder="5" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="ProvinceID" 
-            Key="Pcia:" cntTabOrder="3" Visibility="Collapsed" 
+            Key="Pcia:" cntTabOrder="6" Visibility="Collapsed" 
             txtTextAlignment="Center"
             valWidth="25" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CityName" 
-            Key="Localidad:" cntTabOrder="4" Visibility="Collapsed"
+            Key="Localidad:" cntTabOrder="7" Visibility="Collapsed"
             valWidth="120" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBlock Grid.Row="0" x:Name="Amount" 
@@ -97,17 +97,17 @@
                     Style="{DynamicResource genDocLetStyle}"/>
                 <local:ccCboDocs Grid.Row="0" x:Name="Doc" 
                     HandlerValueChanged="Doc_ValueChanged"
-                    cntTabOrder="5" valBinding="True" 
+                    cntTabOrder="2" valBinding="True" 
                     cntIsEnabled="False"
                     cntMargin="155,0,0,0" cntIsGridQuery="true" 
                     Style="{DynamicResource genDocsStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
-                    cntTabOrder="6" valBinding="True" 
+                    cntTabOrder="3" valBinding="True" 
                     cntIsReadOnly="True"
                     cntMargin="295,0,0,0" cntIsGridQuery="true" 
                     Style="{DynamicResource genDocPtoStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
-                    cntTabOrder="7" valBinding="True" 
+                    cntTabOrder="4" valBinding="True" 
                     cntIsReadOnly="True"
                     cntMargin="340,0,0,0" cntIsGridQuery="true"  
                     Style="{DynamicResource genDocNumStyle}"/>

@@ -20,16 +20,16 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="SupplierName" 
-            Key="Proveedor:" cntTabOrder="2" Visibility="Collapsed" 
+            Key="Proveedor:" cntTabOrder="5" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="ProvinceID" 
-            Key="Pcia:" cntTabOrder="3" Visibility="Collapsed" 
+            Key="Pcia:" cntTabOrder="6" Visibility="Collapsed" 
             txtTextAlignment="Center"
             valWidth="25" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CityName" 
-            Key="Localidad:" cntTabOrder="4" Visibility="Collapsed"
+            Key="Localidad:" cntTabOrder="7" Visibility="Collapsed"
             valWidth="120" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBlock Grid.Row="0" x:Name="Amount" 
@@ -100,12 +100,12 @@
                     cntIsRequired="True" cntIsGridQuery="true"
                     Style="{DynamicResource genDocsStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
-                    cntTabOrder="7" valBinding="True" 
+                    cntTabOrder="2" valBinding="True" 
                     cntIsRequired="True" cntIsGridQuery="true"
                     cntMargin="295,0,0,0" cntIsReadOnly="False"
                     Style="{DynamicResource genDocPtoStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
-                    cntTabOrder="8" valBinding="True" 
+                    cntTabOrder="3" valBinding="True" 
                     cntIsRequired="True" cntIsGridQuery="true"
                     cntMargin="340,0,0,0" cntIsReadOnly="False"
                     Style="{DynamicResource genDocNumStyle}"/>

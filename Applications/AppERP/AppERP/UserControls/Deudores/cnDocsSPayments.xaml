@@ -20,16 +20,16 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CustomerName" 
-            Key="Cliente:" cntTabOrder="2" Visibility="Collapsed" 
+            Key="Cliente:" cntTabOrder="5" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="ProvinceID" 
-            Key="Pcia:" cntTabOrder="3" Visibility="Collapsed" 
+            Key="Pcia:" cntTabOrder="6" Visibility="Collapsed" 
             txtTextAlignment="Center"
             valWidth="25" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CityName" 
-            Key="Localidad:" cntTabOrder="4" Visibility="Collapsed"
+            Key="Localidad:" cntTabOrder="7" Visibility="Collapsed"
             valWidth="120" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBlock Grid.Row="0" x:Name="Amount" 
@@ -121,12 +121,13 @@
                     Style="{DynamicResource genDocLetStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
                     valBinding="True" cntIsReadOnly="True" 
-                    lblWidth="30" Key="Nro:"
-                    cntMargin="45,0,0,0" cntIsGridQuery="true" 
+                    lblWidth="30" Key="Nro:" cntMargin="45,0,0,0" 
+                    cntIsGridQuery="true" cntTabOrder="2"
                     Style="{DynamicResource genDocPtoStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
                     valBinding="True" cntIsReadOnly="True"
-                    cntMargin="120,0,0,0" cntIsGridQuery="true"  
+                    cntMargin="120,0,0,0" 
+                    cntIsGridQuery="true" cntTabOrder="3" 
                     Style="{DynamicResource genDocNumStyle}"/>
                 <cc:ccPopupExpander Grid.Row="1"
                     CntMain="AppERP.cnStdDocStd,AppERP"  
