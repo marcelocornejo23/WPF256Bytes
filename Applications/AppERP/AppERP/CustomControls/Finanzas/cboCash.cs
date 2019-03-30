@@ -11,7 +11,7 @@ using System.Windows.Controls;
 
 namespace AppERP
 {
-    public class ccCboCashs : Wpf256.CustomControls.ccLblComboMul
+    public class ccCboCash : Wpf256.CustomControls.ccLblComboMul
     {
         #region UpdList
         public void UpdList(int EntityID)
@@ -88,7 +88,7 @@ namespace AppERP
         #endregion
     }
 
-    public class ccCboDocCashs : ccCboCashs
+    public class ccCboDocCash : ccCboCash
     {
         #region ValueChanged
         public override void ValueChanged(object sender, RoutedEventArgs e)
