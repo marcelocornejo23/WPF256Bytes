@@ -20,6 +20,9 @@ namespace DalERP.Acreedores
                 string SpName = "";
                 switch (Report)
                 {
+                    case 0:
+                        SpName = "[pur].[uspRepAccountsExp]";
+                        break;
                     case 1:
                         SpName = "[pur].[uspRepAccountsPen]";
                         break;

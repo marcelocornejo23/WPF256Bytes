@@ -11,7 +11,7 @@ namespace BrlERP.Acreedores
     public class brRepAccounts
     {
         #region RepAccountsPen
-        public List<EdlERP.Acreedores.rpAccountPen> RepAccountsPen(
+        public List<EdlERP.Acreedores.rpAccountPen> RepAccountsPen(int RepType,
             int SupplierID, int SuppGroupID, int SuppTypeID,
             string ProvinceID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -19,7 +19,7 @@ namespace BrlERP.Acreedores
             try
             {
                 DalERP.Acreedores.daRepAccounts oDal = new DalERP.Acreedores.daRepAccounts();
-                DataTable dt = oDal.RepData(1, SupplierID,
+                DataTable dt = oDal.RepData(RepType, SupplierID,
                     SuppGroupID, SuppTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -78,7 +78,6 @@ namespace BrlERP.Acreedores
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.AmountDeb = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeb"]);
                     oEntity.AmountHab = Bdl256.fnHelper.ConvertToDecimal(dr["AmountHab"]);
-                    oEntity.AmountSal = Bdl256.fnHelper.ConvertToDecimal(dr["AmountSal"]);
                     oCollection.Add(oEntity);
                 }
             }

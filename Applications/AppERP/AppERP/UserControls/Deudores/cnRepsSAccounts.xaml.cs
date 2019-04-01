@@ -76,8 +76,8 @@ namespace AppERP
                 switch(obj.Report)
                 {
                     case 0:
-                        #region AccountVto
-                        List<EdlERP.Deudores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(obj.CustomerID,
+                        #region AccountExp
+                        List<EdlERP.Deudores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(0, obj.CustomerID,
                             obj.CustGroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
@@ -119,13 +119,13 @@ namespace AppERP
                                 grupo);
                         }
                         oCF.Clear();
-                        FormRep.BuildReport(new Reports.Deudores.rpSAccountVto(), dt0, oCF);
+                        FormRep.BuildReport(new Reports.Deudores.rpSAccountExp(), dt0, oCF);
                         break;
                     #endregion
                     case 1:
                     case 2:
                         #region AccountPen
-                        List<EdlERP.Deudores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(obj.CustomerID,
+                        List<EdlERP.Deudores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(1, obj.CustomerID,
                             obj.CustGroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);

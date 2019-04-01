@@ -180,8 +180,8 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Deudores\rpSAccountVto.cs">
-      <DependentUpon>rpSAccountVto.rpt</DependentUpon>
+    <Compile Include="Reports\Deudores\rpSAccountExp.cs">
+      <DependentUpon>rpSAccountExp.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1192,9 +1192,9 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSAccountBal.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Deudores\rpSAccountVto.rpt">
+    <EmbeddedResource Include="Reports\Deudores\rpSAccountExp.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpSAccountVto.cs</LastGenOutput>
+      <LastGenOutput>rpSAccountExp.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Deudores\rpSInvoicesDet.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

@@ -16,14 +16,14 @@ namespace AppERP.Reports.Deudores {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpSAccountVto : ReportClass {
+    public class rpSAccountExp : ReportClass {
         
-        public rpSAccountVto() {
+        public rpSAccountExp() {
         }
         
         public override string ResourceName {
             get {
-                return "rpSAccountVto.rpt";
+                return "rpSAccountExp.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppERP.Reports.Deudores {
         
         public override string FullResourceName {
             get {
-                return "AppERP.Reports.Deudores.rpSAccountVto.rpt";
+                return "AppERP.Reports.Deudores.rpSAccountExp.rpt";
             }
             set {
                 // Do nothing
@@ -122,9 +122,9 @@ namespace AppERP.Reports.Deudores {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpSAccountVto : Component, ICachedReport {
+    public class CachedrpSAccountExp : Component, ICachedReport {
         
-        public CachedrpSAccountVto() {
+        public CachedrpSAccountExp() {
         }
         
         [Browsable(false)]
@@ -161,7 +161,7 @@ namespace AppERP.Reports.Deudores {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpSAccountVto rpt = new rpSAccountVto();
+            rpSAccountExp rpt = new rpSAccountExp();
             rpt.Site = this.Site;
             return rpt;
         }
