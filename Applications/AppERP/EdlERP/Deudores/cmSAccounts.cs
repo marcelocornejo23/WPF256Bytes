@@ -141,6 +141,7 @@ namespace EdlERP.Deudores
     {
         public DateTime DocDate { get; set; }
         public string Doc { get; set; }
+        public string Note { get; set; }
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }
         public string SubAccount { get; set; }

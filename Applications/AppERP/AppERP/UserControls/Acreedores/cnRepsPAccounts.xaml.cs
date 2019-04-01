@@ -31,40 +31,221 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES PENDIENTE HISTORICO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES BALANCE GENERAL" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES RESUMEN GENERAL" });
-            ReportOrders = "TIPO DE COMPRA,PROVEEDOR,TIPO DE PROVEEDOR,PROVINCIA";
-            ReportGroups = "COMPROBANTE,TIPO DE COMPRA,PROVEEDOR,TIPO DE PROVEEDOR,PROVINCIA";
-
+            ReportOrders = "PROVEEDOR,TIPO DE PROVEEDOR,PROVINCIA";
+            ReportGroups = "PROVEEDOR,TIPO DE PROVEEDOR,PROVINCIA";
             InitializeComponent();
         }
 
+        #region SelReport
+        public override void SelReport(Wpf256.ucReps FormRep)
+        {
+            EdlERP.Acreedores.rfAccount obj = (EdlERP.Acreedores.rfAccount)_oEntContext;
+            bool GroupIsEnabled = obj.Report == 4 ? true : false;
+            bool OrderIsEnabled = obj.Report == 4 ? false : true;
+            DockPanel dpParent = Wpf256.ControlsHelper.FindParent<DockPanel>(this);
+            if (dpParent != null)
+            {
+                Wpf256.bcChildWindow ucParent = Wpf256.ControlsHelper.FindParent<Wpf256.bcChildWindow>(dpParent);
+                if (ucParent != null)
+                {
+                    DockPanel dkg = (DockPanel)ucParent.FindName("dkpGroups");
+                    if (dkg != null)
+                    {
+                        Wpf256.CustomControls.ccLblComboLis ctr = (Wpf256.CustomControls.ccLblComboLis)dkg.FindName("Groups");
+                        if (ctr != null)
+                        {
+                            Wpf256.CustomControls.bcComboBox val = ctr.Template.FindName("cbo", ctr) as Wpf256.CustomControls.bcComboBox;
+                            if (val != null)
+                            {
+                                val.IsEnabled = GroupIsEnabled;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
 
+        #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
             try
             {
                 EdlERP.Acreedores.rfAccount obj = (EdlERP.Acreedores.rfAccount)_oEntContext;
-                BrlERP.brCustomers oBiz = new BrlERP.brCustomers();
-                //List<EdlERP.cmCustomer> oCol = oBiz.RepData(obj.Report, obj.CustomerGroupID, obj.CustomerLevelID,
-                //    Wpf256.bcApplication._CustomerLog);
-                //var SortedList = oCol.OrderBy(x => x.CustomerGroupName).ThenBy(x => x.CustomerName);
-                //Reports.dsRepUtilidades.dtCustomersDataTable dt = new Reports.dsRepUtilidades.dtCustomersDataTable();
-                //foreach (EdlERP.cmCustomer oEnt in SortedList)
-                //{
-                //    dt.AdddtCustomersRow(Wpf256.BaseHelper.StrZero(oEnt.CustomerID, 3),
-                //        oEnt.CustomerName,
-                //        Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
-                //        oEnt.Resolution,
-                //        oEnt.FormZoom,
-                //        oEnt.CustomerGroupName,
-                //        oEnt.CustomerLevelName);
-                //}
-                //oCF.Clear();
-                //FormRep.BuildReport(new Reports.Acreedores.rfAccounts(), dt, oCF);
+                BrlERP.Acreedores.brRepAccounts oBiz = new BrlERP.Acreedores.brRepAccounts();
+                switch (obj.Report)
+                {
+                    case 0:
+                        #region AccountVto
+                        List<EdlERP.Acreedores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(obj.SupplierID,
+                            obj.SuppGroupID, obj.SuppTypeID, obj.ProvinceID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                        switch (obj.Orders)
+                        {
+                            case 1:
+                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                break;
+                            case 2:
+                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                break;
+                        }
+                        Reports.Acreedores.dsRepAcreedores.dtAccountsPenDataTable dt0 = new Reports.Acreedores.dsRepAcreedores.dtAccountsPenDataTable();
+                        foreach (EdlERP.Acreedores.rpAccountPen item in SortedList0)
+                        {
+                            string grupo = "";
+                            switch (obj.Orders)
+                            {
+                                case 1:
+                                    grupo = item.SuppTypeName;
+                                    break;
+                                case 2:
+                                    grupo = item.ProvinceName;
+                                    break;
+                            }
+                            dt0.AdddtAccountsPenRow(item.DocDate,
+                                item.Doc,
+                                item.Note,
+                                item.ExpDate,
+                                item.ExpDays,
+                                Wpf256.BaseHelper.StrZero(item.SupplierID, 5),
+                                item.SupplierName,
+                                item.CityName,
+                                item.ProvinceID,
+                                item.SubAccount,
+                                item.AmountDoc,
+                                item.AmountPay,
+                                item.AmountDeu,
+                                grupo);
+                        }
+                        oCF.Clear();
+                        //FormRep.BuildReport(new Reports.Acreedores.rpSAccountVto(), dt0, oCF);
+                        break;
+                    #endregion
+                    case 1:
+                    case 2:
+                        #region AccountPen
+                        List<EdlERP.Acreedores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(obj.SupplierID,
+                            obj.SuppGroupID, obj.SuppTypeID, obj.ProvinceID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList1 = oCol1.OrderBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                        switch (obj.Orders)
+                        {
+                            case 1:
+                                SortedList1 = oCol1.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                                break;
+                            case 2:
+                                SortedList1 = oCol1.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                                break;
+                        }
+                        Reports.Acreedores.dsRepAcreedores.dtAccountsPenDataTable dt1 = new Reports.Acreedores.dsRepAcreedores.dtAccountsPenDataTable();
+                        foreach (EdlERP.Acreedores.rpAccountPen item in SortedList1)
+                        {
+                            string grupo = "";
+                            switch (obj.Orders)
+                            {
+                                case 1:
+                                    grupo = item.SuppTypeName;
+                                    break;
+                                case 2:
+                                    grupo = item.ProvinceName;
+                                    break;
+                            }
+                            dt1.AdddtAccountsPenRow(item.DocDate,
+                                item.Doc,
+                                item.Note,
+                                item.ExpDate,
+                                item.ExpDays,
+                                Wpf256.BaseHelper.StrZero(item.SupplierID, 5),
+                                item.SupplierName,
+                                item.CityName,
+                                item.ProvinceID,
+                                item.SubAccount,
+                                item.AmountDoc,
+                                item.AmountPay,
+                                item.AmountDeu,
+                                grupo);
+                        }
+                        oCF.Clear();
+                        //FormRep.BuildReport(new Reports.Acreedores.rpSAccountPen(), dt1, oCF);
+                        break;
+                    #endregion
+                    case 3:
+                        #region AccountBal
+                        List<EdlERP.Acreedores.rpAccountBal> oCol3 = oBiz.RepAccountsBal(obj.SupplierID,
+                            obj.SuppGroupID, obj.SuppTypeID, obj.ProvinceID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList3 = oCol3.OrderBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                        switch (obj.Orders)
+                        {
+                            case 1:
+                                SortedList3 = oCol3.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                                break;
+                            case 2:
+                                SortedList3 = oCol3.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                                break;
+                        }
+                        Reports.Acreedores.dsRepAcreedores.dtAccountsBalDataTable dt3 = new Reports.Acreedores.dsRepAcreedores.dtAccountsBalDataTable();
+                        foreach (EdlERP.Acreedores.rpAccountBal item in SortedList3)
+                        {
+                            string grupo = "";
+                            switch (obj.Orders)
+                            {
+                                case 1:
+                                    grupo = item.SuppTypeName;
+                                    break;
+                                case 2:
+                                    grupo = item.ProvinceName;
+                                    break;
+                            }
+                            dt3.AdddtAccountsBalRow(item.DocDate,
+                                item.Doc,
+                                item.Note,
+                                Wpf256.BaseHelper.StrZero(item.SupplierID, 5),
+                                item.SupplierName,
+                                item.CityName,
+                                item.ProvinceID,
+                                item.SubAccount,
+                                item.AmountDeb,
+                                item.AmountHab,
+                                item.AmountSal,
+                                grupo);
+                        }
+                        oCF.Clear();
+                        //FormRep.BuildReport(new Reports.Acreedores.rpSAccountBal(), dt3, oCF);
+                        break;
+                    #endregion
+                    case 4:
+                        #region AccountSum
+                        int decimals = 2;
+                        List<EdlERP.Acreedores.rpAccountSum> oCol4 = oBiz.RepAccountsSum(obj.SupplierID,
+                            obj.SuppGroupID, obj.SuppTypeID, obj.ProvinceID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList4 = oCol4.Select(x => new EdlERP.Estadisticas.rpSummary
+                        {
+                            ParentID = "",
+                            ParentName = "",
+                            EntityID = Wpf256.BaseHelper.StrZero(x.SupplierID, 5),
+                            EntityName = x.SupplierName,
+                            EntityDet = "",
+                            Total = x.Amount
+                        }).OrderBy(x => x.EntityName).ToList();
+                        Reports.Estadisticas.dsRepPeriod.SummaryDataTable dt4 = new Reports.Estadisticas.dsRepPeriod.SummaryDataTable();
+                        foreach (EdlERP.Estadisticas.rpSummary item in SortedList4)
+                        {
+                            dt4.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID, item.EntityName, item.EntityDet, item.Total, decimals);
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Estadisticas.rpSttSumm(), dt4, oCF);
+                        break;
+                        #endregion
+                }
             }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
+        #endregion
     }
 }

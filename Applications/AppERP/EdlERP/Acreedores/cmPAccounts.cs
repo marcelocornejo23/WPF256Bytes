@@ -118,15 +118,14 @@ namespace EdlERP.Acreedores
     public class rpAccountPen
     {
         public DateTime DocDate { get; set; }
-        public string DocLet { get; set; }
         public string Doc { get; set; }
-        public int DocPto { get; set; }
-        public int DocNum { get; set; }
-        public string StdID { get; set; }
+        public DateTime ExpDate { get; set; }
+        public int ExpDays { get; set; }
+        public string Note { get; set; }
         public int SupplierID { get; set; }
         public string SupplierName { get; set; }
         public string SubAccount { get; set; }
-        public string CustTypeName { get; set; }
+        public string SuppTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvinceID { get; set; }
         public string ProvinceName { get; set; }
@@ -140,15 +139,12 @@ namespace EdlERP.Acreedores
     public class rpAccountBal
     {
         public DateTime DocDate { get; set; }
-        public string DocLet { get; set; }
         public string Doc { get; set; }
-        public int DocPto { get; set; }
-        public int DocNum { get; set; }
-        public string StdID { get; set; }
+        public string Note { get; set; }
         public int SupplierID { get; set; }
         public string SupplierName { get; set; }
         public string SubAccount { get; set; }
-        public string CustTypeName { get; set; }
+        public string SuppTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvinceID { get; set; }
         public string ProvinceName { get; set; }
@@ -163,8 +159,8 @@ namespace EdlERP.Acreedores
     {
         public int SupplierID { get; set; }
         public string SupplierName { get; set; }
-        public int CustTypeID { get; set; }
-        public string CustTypeName { get; set; }
+        public int SuppTypeID { get; set; }
+        public string SuppTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvinceID { get; set; }
         public string ProvinceName { get; set; }

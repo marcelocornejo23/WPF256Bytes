@@ -249,7 +249,6 @@
     <None Include="4-Triggers Foreing Key\fin\fin.trPaymentsVarI.sql" />
     <None Include="8-Stored Procedures\pur\pur.spRepInvoices.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRepInvoices.sql" />
-    <None Include="8-Stored Procedures\sal\sal.spRepAccounts.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -619,5 +618,8 @@
     <None Include="8-Stored Procedures\zzz\fin.spDocsTransPBook.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spDocsTransTBook.sql" />
     <None Include="8-Stored Procedures\zzz\sal.spAccRel.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\zzz\sal.spRepAccounts.sql" />
   </ItemGroup>
 </Project>

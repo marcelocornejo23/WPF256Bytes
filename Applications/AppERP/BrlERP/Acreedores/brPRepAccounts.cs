@@ -1,0 +1,128 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+
+namespace BrlERP.Acreedores
+{
+    public class brRepAccounts
+    {
+        #region RepAccountsPen
+        public List<EdlERP.Acreedores.rpAccountPen> RepAccountsPen(
+            int SupplierID, int SuppGroupID, int SuppTypeID,
+            string ProvinceID, DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.Acreedores.rpAccountPen> oCollection = new List<EdlERP.Acreedores.rpAccountPen>();
+            try
+            {
+                DalERP.Acreedores.daRepAccounts oDal = new DalERP.Acreedores.daRepAccounts();
+                DataTable dt = oDal.RepData(1, SupplierID,
+                    SuppGroupID, SuppTypeID, ProvinceID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Acreedores.rpAccountPen oEntity = new EdlERP.Acreedores.rpAccountPen();
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    oEntity.ExpDays = Bdl256.fnHelper.ConvertToInt32(dr["ExpDays"]);
+                    oEntity.Doc = dr["Doc"].ToString().Trim();
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
+                    oEntity.SubAccount = dr["SubAccount"].ToString().Trim();
+                    oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
+                    oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
+                    oEntity.AmountDeu = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeu"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+
+        #region RepAccountsBal
+        public List<EdlERP.Acreedores.rpAccountBal> RepAccountsBal(
+            int SupplierID, int SuppGroupID, int SuppTypeID,
+            string ProvinceID, DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.Acreedores.rpAccountBal> oCollection = new List<EdlERP.Acreedores.rpAccountBal>();
+            try
+            {
+                DalERP.Acreedores.daRepAccounts oDal = new DalERP.Acreedores.daRepAccounts();
+                DataTable dt = oDal.RepData(1, SupplierID,
+                    SuppGroupID, SuppTypeID, ProvinceID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Acreedores.rpAccountBal oEntity = new EdlERP.Acreedores.rpAccountBal();
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.Doc = dr["Doc"].ToString().Trim();
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
+                    oEntity.SubAccount = dr["SubAccount"].ToString().Trim();
+                    oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.AmountDeb = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeb"]);
+                    oEntity.AmountHab = Bdl256.fnHelper.ConvertToDecimal(dr["AmountHab"]);
+                    oEntity.AmountSal = Bdl256.fnHelper.ConvertToDecimal(dr["AmountSal"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+
+        #region RepAccountsSum
+        public List<EdlERP.Acreedores.rpAccountSum> RepAccountsSum(
+            int SupplierID, int SuppGroupID, int SuppTypeID, string ProvinceID,
+            DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.Acreedores.rpAccountSum> oCollection = new List<EdlERP.Acreedores.rpAccountSum>();
+            try
+            {
+                DalERP.Acreedores.daRepAccounts oDal = new DalERP.Acreedores.daRepAccounts();
+                DataTable dt = oDal.RepData(2, SupplierID,
+                    SuppGroupID, SuppTypeID, ProvinceID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Acreedores.rpAccountSum oEntity = new EdlERP.Acreedores.rpAccountSum();
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
+                    oEntity.SuppTypeID = Bdl256.fnHelper.ConvertToInt32(dr["SuppTypeID"]);
+                    oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+    }
+}
