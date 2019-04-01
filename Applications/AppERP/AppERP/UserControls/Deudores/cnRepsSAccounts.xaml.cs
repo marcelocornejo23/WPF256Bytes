@@ -44,22 +44,13 @@ namespace AppERP
             {
                 EdlERP.Deudores.rfAccount obj = (EdlERP.Deudores.rfAccount)_oEntContext;
                 BrlERP.brCustomers oBiz = new BrlERP.brCustomers();
-                //List<EdlERP.cmCustomer> oCol = oBiz.RepData(obj.Report, obj.CustomerGroupID, obj.CustomerLevelID,
-                //    Wpf256.bcApplication._CustomerLog);
-                //var SortedList = oCol.OrderBy(x => x.CustomerGroupName).ThenBy(x => x.CustomerName);
-                //Reports.dsRepUtilidades.dtCustomersDataTable dt = new Reports.dsRepUtilidades.dtCustomersDataTable();
-                //foreach (EdlERP.cmCustomer oEnt in SortedList)
-                //{
-                //    dt.AdddtCustomersRow(Wpf256.BaseHelper.StrZero(oEnt.CustomerID, 3),
-                //        oEnt.CustomerName,
-                //        Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
-                //        oEnt.Resolution,
-                //        oEnt.FormZoom,
-                //        oEnt.CustomerGroupName,
-                //        oEnt.CustomerLevelName);
-                //}
-                //oCF.Clear();
-                //FormRep.BuildReport(new Reports.Deudores.rfAccounts(), dt, oCF);
+                switch(obj.Report)
+                {
+                    case 1:
+                        Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable dt = new Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable();
+
+                        break;
+                }
             }
             catch (Exception exCmd)
             {

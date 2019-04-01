@@ -302,6 +302,12 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Deudores\rpSAccountPen.cs">
+      <DependentUpon>rpSAccountPen.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="UserControls\Acreedores\cnCrudPFacTypes.xaml.cs">
       <DependentUpon>cnCrudPFacTypes.xaml</DependentUpon>
     </Compile>
@@ -1229,6 +1235,10 @@
     <EmbeddedResource Include="Reports\Contabilidad\rpSubDiarioL.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSubDiarioL.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Deudores\rpSAccountPen.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpSAccountPen.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="AppERP_TemporaryKey.pfx" />
     <None Include="Docs\Afip-Libros de Iva\RegimendeInformaciondeComprasyVentasDisenosdeRegistros.xls" />
