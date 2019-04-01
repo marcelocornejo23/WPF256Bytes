@@ -31,13 +31,42 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE HISTORICO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES BALANCE GENERAL" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES RESUMEN GENERAL" });
-            ReportOrders = "TIPO DE VENTA,CLIENTE,TIPO DE CLIENTE,PROVINCIA";
-            ReportGroups = "COMPROBANTE,TIPO DE VENTA,CLIENTE,TIPO DE CLIENTE,PROVINCIA";
-
+            ReportOrders = "CLIENTE,TIPO DE CLIENTE,PROVINCIA";
+            ReportGroups = "CLIENTE,TIPO DE CLIENTE,PROVINCIA";
             InitializeComponent();
         }
 
+        #region SelReport
+        public override void SelReport(Wpf256.ucReps FormRep)
+        {
+            EdlERP.Deudores.rfAccount obj = (EdlERP.Deudores.rfAccount)_oEntContext;
+            bool GroupIsEnabled = obj.Report == 4 ? true : false;
+            bool OrderIsEnabled = obj.Report == 4 ? false : true;
+            DockPanel dpParent = Wpf256.ControlsHelper.FindParent<DockPanel>(this);
+            if (dpParent != null)
+            {
+                Wpf256.bcChildWindow ucParent = Wpf256.ControlsHelper.FindParent<Wpf256.bcChildWindow>(dpParent);
+                if (ucParent != null)
+                {
+                    DockPanel dkg = (DockPanel)ucParent.FindName("dkpGroups");
+                    if (dkg != null)
+                    {
+                        Wpf256.CustomControls.ccLblComboLis ctr = (Wpf256.CustomControls.ccLblComboLis)dkg.FindName("Groups");
+                        if (ctr != null)
+                        {
+                            Wpf256.CustomControls.bcComboBox val = ctr.Template.FindName("cbo", ctr) as Wpf256.CustomControls.bcComboBox;
+                            if (val != null)
+                            {
+                                val.IsEnabled = GroupIsEnabled;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
 
+        #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
             try
@@ -46,22 +75,22 @@ namespace AppERP
                 BrlERP.Deudores.brRepAccounts oBiz = new BrlERP.Deudores.brRepAccounts();
                 switch(obj.Report)
                 {
-                    case 1:
+                    case 0:
                         #region AccountPen
                         List<EdlERP.Deudores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(obj.CustomerID,
                             obj.CustGroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList0 = oCol0.OrderBy(x => x.DocDate).ThenBy(x => x.DocNum);
+                        var SortedList0 = oCol0.OrderBy(x => x.DocDate).ThenBy(x => x.Doc);
                         switch (obj.Orders)
                         {
+                            case 0:
+                                SortedList0 = oCol0.OrderBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                                break;
                             case 1:
-                                SortedList0 = oCol0.OrderBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
+                                SortedList0 = oCol0.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
                                 break;
                             case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
-                                break;
-                            case 3:
-                                SortedList0 = oCol0.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
+                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
                                 break;
                         }
                         Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable dt0 = new Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable();
@@ -70,15 +99,15 @@ namespace AppERP
                             string grupo = "";
                             switch (obj.Orders)
                             {
+                                case 1:
+                                    grupo = item.CustTypeName;
+                                    break;
                                 case 2:
                                     grupo = item.ProvinceName;
                                     break;
-                                case 3:
-                                    grupo = item.CustTypeName;
-                                    break;
                             }
                             dt0.AdddtAccountsPenRow(item.DocDate,
-                                item.Doc + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 4) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
+                                item.Doc,
                                 item.Note,
                                 item.ExpDate,
                                 item.ExpDays,
@@ -93,7 +122,7 @@ namespace AppERP
                                 grupo);
                         }
                         oCF.Clear();
-                        FormRep.BuildReport(new Reports.Deudores.rpSInvoicesDet(), dt0, oCF);
+                        FormRep.BuildReport(new Reports.Deudores.rpSAccountPen(), dt0, oCF);
                         break;
                         #endregion
                 }
@@ -103,5 +132,6 @@ namespace AppERP
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
+        #endregion
     }
 }

@@ -214,12 +214,11 @@
     <None Include="9-Data\01-Data\filData.sql" />
     <None Include="z-Deploy\256ERP.09-fi.sql" />
     <None Include="2-Tables\gen\gen.tbEmpresa.sql" />
-    <None Include="8-Stored Procedures\sal\sal.spInvDocs.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spRepDocsInv.sql" />
     <None Include="2-Tables\sal\sal.tbInvDesCheck.sql" />
     <None Include="6-Views\sal\sal.vInvDesCheck.sql" />
     <None Include="8-Stored Procedures\sal\sal.spInvDesCheck.sql" />
     <None Include="2-Tables\dbo\dbo.tbParameters.sql" />
-    <None Include="8-Stored Procedures\sal\sal.spInvoices.sql" />
     <None Include="9-Afip\1-Afip.sql" />
     <None Include="2-Tables\gen\gen.tbVarParams.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRepCtrlNumsInv.sql" />
@@ -248,6 +247,9 @@
     <None Include="4-Triggers Foreing Key\fin\fin.trCashTransfers.sql" />
     <None Include="4-Triggers Foreing Key\fin\fin.trPaymentsVarE.sql" />
     <None Include="4-Triggers Foreing Key\fin\fin.trPaymentsVarI.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spRepInvoices.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spRepInvoices.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spRepAccounts.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

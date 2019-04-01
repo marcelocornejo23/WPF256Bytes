@@ -27,10 +27,9 @@ namespace BrlERP.Deudores
                 {
                     EdlERP.Deudores.rpAccountPen oEntity = new EdlERP.Deudores.rpAccountPen();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
+                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    oEntity.ExpDays = Bdl256.fnHelper.ConvertToInt32(dr["ExpDays"]);
                     oEntity.Doc = dr["Doc"].ToString().Trim();
-                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
-                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.SubAccount = dr["SubAccount"].ToString().Trim();
@@ -69,10 +68,7 @@ namespace BrlERP.Deudores
                 {
                     EdlERP.Deudores.rpAccountBal oEntity = new EdlERP.Deudores.rpAccountBal();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
-                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
-                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.SubAccount = dr["SubAccount"].ToString().Trim();

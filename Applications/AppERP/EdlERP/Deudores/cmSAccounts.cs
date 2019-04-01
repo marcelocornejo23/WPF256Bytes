@@ -119,10 +119,7 @@ namespace EdlERP.Deudores
     public class rpAccountPen
     {
         public DateTime DocDate { get; set; }
-        public string DocLet { get; set; }
         public string Doc { get; set; }
-        public int DocPto { get; set; }
-        public int DocNum { get; set; }
         public DateTime ExpDate { get; set; }
         public int ExpDays { get; set; }
         public string Note { get; set; }
@@ -143,11 +140,7 @@ namespace EdlERP.Deudores
     public class rpAccountBal
     {
         public DateTime DocDate { get; set; }
-        public string DocLet { get; set; }
         public string Doc { get; set; }
-        public int DocPto { get; set; }
-        public int DocNum { get; set; }
-        public string StdID { get; set; }
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }
         public string SubAccount { get; set; }
