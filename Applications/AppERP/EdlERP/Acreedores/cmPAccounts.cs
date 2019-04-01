@@ -113,4 +113,62 @@ namespace EdlERP.Acreedores
         public string ProvinceID { get; set; }
     }
     #endregion
+
+    #region rpAccountPen
+    public class rpAccountPen
+    {
+        public DateTime DocDate { get; set; }
+        public string DocLet { get; set; }
+        public string Doc { get; set; }
+        public int DocPto { get; set; }
+        public int DocNum { get; set; }
+        public string StdID { get; set; }
+        public int SupplierID { get; set; }
+        public string SupplierName { get; set; }
+        public string SubAccount { get; set; }
+        public string CustTypeName { get; set; }
+        public string CityName { get; set; }
+        public string ProvinceID { get; set; }
+        public string ProvinceName { get; set; }
+        public decimal AmountDoc { get; set; }
+        public decimal AmountPay { get; set; }
+        public decimal AmountDeu { get; set; }
+    }
+    #endregion
+
+    #region rpAccountBal
+    public class rpAccountBal
+    {
+        public DateTime DocDate { get; set; }
+        public string DocLet { get; set; }
+        public string Doc { get; set; }
+        public int DocPto { get; set; }
+        public int DocNum { get; set; }
+        public string StdID { get; set; }
+        public int SupplierID { get; set; }
+        public string SupplierName { get; set; }
+        public string SubAccount { get; set; }
+        public string CustTypeName { get; set; }
+        public string CityName { get; set; }
+        public string ProvinceID { get; set; }
+        public string ProvinceName { get; set; }
+        public decimal AmountDeb { get; set; }
+        public decimal AmountHab { get; set; }
+        public decimal AmountSal { get; set; }
+    }
+    #endregion
+
+    #region rpAccountSum
+    public class rpAccountSum
+    {
+        public int SupplierID { get; set; }
+        public string SupplierName { get; set; }
+        public int CustTypeID { get; set; }
+        public string CustTypeName { get; set; }
+        public string CityName { get; set; }
+        public string ProvinceID { get; set; }
+        public string ProvinceName { get; set; }
+        public decimal Amount { get; set; }
+    }
+    #endregion
 }

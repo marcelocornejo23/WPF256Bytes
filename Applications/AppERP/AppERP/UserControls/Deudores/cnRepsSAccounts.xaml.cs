@@ -43,13 +43,59 @@ namespace AppERP
             try
             {
                 EdlERP.Deudores.rfAccount obj = (EdlERP.Deudores.rfAccount)_oEntContext;
-                BrlERP.brCustomers oBiz = new BrlERP.brCustomers();
+                BrlERP.Deudores.brRepAccounts oBiz = new BrlERP.Deudores.brRepAccounts();
                 switch(obj.Report)
                 {
                     case 1:
-                        Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable dt = new Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable();
-
+                        #region AccountPen
+                        List<EdlERP.Deudores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(obj.CustomerID,
+                            obj.CustGroupID, obj.CustTypeID, obj.ProvinceID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList0 = oCol0.OrderBy(x => x.DocDate).ThenBy(x => x.DocNum);
+                        switch (obj.Orders)
+                        {
+                            case 1:
+                                SortedList0 = oCol0.OrderBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
+                                break;
+                            case 2:
+                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
+                                break;
+                            case 3:
+                                SortedList0 = oCol0.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
+                                break;
+                        }
+                        Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable dt0 = new Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable();
+                        foreach (EdlERP.Deudores.rpAccountPen item in SortedList0)
+                        {
+                            string grupo = "";
+                            switch (obj.Orders)
+                            {
+                                case 2:
+                                    grupo = item.ProvinceName;
+                                    break;
+                                case 3:
+                                    grupo = item.CustTypeName;
+                                    break;
+                            }
+                            dt0.AdddtAccountsPenRow(item.DocDate,
+                                item.Doc + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 4) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
+                                item.Note,
+                                item.ExpDate,
+                                item.ExpDays,
+                                Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
+                                item.CustomerName,
+                                item.CityName,
+                                item.ProvinceID,
+                                item.SubAccount,
+                                item.AmountDoc, 
+                                item.AmountPay,
+                                item.AmountDeu,0,
+                                grupo);
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Deudores.rpSInvoicesDet(), dt0, oCF);
                         break;
+                        #endregion
                 }
             }
             catch (Exception exCmd)

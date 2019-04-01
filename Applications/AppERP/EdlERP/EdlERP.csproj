@@ -54,7 +54,6 @@
     <Compile Include="Comprobantes\enComprobante.cs" />
     <Compile Include="Comprobantes\enDocPrinted.cs" />
     <Compile Include="Contabilidad\cmRegEntry.cs" />
-    <Compile Include="Deudores\cmAccounts.cs" />
     <Compile Include="Deudores\cmSDocPayments.cs" />
     <Compile Include="Deudores\cmSubAccounts.cs" />
     <Compile Include="Deudores\enDocFactura.cs" />
