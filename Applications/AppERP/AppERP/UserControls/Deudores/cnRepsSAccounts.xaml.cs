@@ -95,7 +95,7 @@ namespace AppERP
                         foreach (EdlERP.Deudores.rpAccountPen item in SortedList0)
                         {
                             string grupo = "";
-                            switch (obj.Orders)
+                            switch (obj.Groups)
                             {
                                 case 1:
                                     grupo = item.CustTypeName;
@@ -143,7 +143,7 @@ namespace AppERP
                         foreach (EdlERP.Deudores.rpAccountPen item in SortedList1)
                         {
                             string grupo = "";
-                            switch (obj.Orders)
+                            switch (obj.Groups)
                             {
                                 case 1:
                                     grupo = item.CustTypeName;
@@ -192,7 +192,7 @@ namespace AppERP
                         foreach (EdlERP.Deudores.rpAccountBal item in SortedList3)
                         {
                             string grupo = "";
-                            switch (obj.Orders)
+                            switch (obj.Groups)
                             {
                                 case 1:
                                     grupo = item.CustTypeName;

@@ -85,7 +85,7 @@ namespace AppDRO
                 foreach (EdlDRO.rpCustomer oEnt in SortedList)
                 {
                     string Grupo = "";
-                    switch (obj.Orders)
+                    switch (obj.Groups)
                     {
                         case 2:
                             Grupo = oEnt.SPersonName;

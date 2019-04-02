@@ -67,7 +67,7 @@ namespace AppDRO
                         foreach (EdlDRO.rpStockExpPro oEnt in SortedList0)
                         {
                             string Grupo = "";
-                            switch (obj.Orders)
+                            switch (obj.Groups)
                             {
                                 case 0:
                                     Grupo = oEnt.LaboratoryName;
@@ -118,7 +118,7 @@ namespace AppDRO
                         foreach (EdlDRO.rpStockExpSer oEnt in SortedList1)
                         {
                             string Grupo = "";
-                            switch (obj.Orders)
+                            switch (obj.Groups)
                             {
                                 case 0:
                                     Grupo = oEnt.LaboratoryName;

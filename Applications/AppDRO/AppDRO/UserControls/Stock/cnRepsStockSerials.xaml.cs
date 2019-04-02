@@ -140,7 +140,7 @@ namespace AppDRO
                         foreach (EdlDRO.rpStockSerialAct oEnt in SortedList0)
                         {
                             string Grupo = "";
-                            switch (obj.Orders)
+                            switch (obj.Groups)
                             {
                                 case 2:
                                     Grupo = oEnt.LaboratoryName;
