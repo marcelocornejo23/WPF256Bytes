@@ -1,28 +1,32 @@
-﻿
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspRepPaymentsDet]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspRepPaymentsDet]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspRepPaymentsSum]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspRepPaymentsSum]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspRepPaymentsMen]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspRepPaymentsMen]
 GO
 
 Create Procedure [sal].[uspRepPaymentsDet]
 (
-	@CustomerID int,
-	@SuppGroupID tinyint,@CustTypeID tinyint,
-	@ProvinceID char(2),
+	@CustomerID int,@CustGroupID tinyint,
+	@CustTypeID tinyint,@ProvinceID char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
-		Select a.DocDate,a.DocLet,a.DocTyp,a.DocPto,a.DocNum,a.StdID,
-			Amount=a.Amount,a.CustomerID,CustomerName=isnull(b.Name,''),
+		Select a.DocDate,a.DocLet,a.DocTyp,a.DocPto,a.DocNum,a.StdID,a.Amount,
+			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
-			ProvinceName=isnull(c.ProvinceName,''),CustTypeName=isnull(e.Name,'')
+			ProvinceName=isnull(c.ProvinceName,''),CustTypeName=isnull(d.Name,'')
 			From [sal].[Payments] a
 			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
-			Left Outer Join [sal].[CustomerTypes] e On b.CustTypeID=e.CustTypeID
+			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
@@ -33,19 +37,13 @@ Begin
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
-End	
-GO
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspRepPaymentsSum]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspRepPaymentsSum]
+End
 GO
 
 Create Procedure [sal].[uspRepPaymentsSum]
 (
-	@CustomerID int,
-	@SuppGroupID tinyint,@CustTypeID tinyint,
-	@ProvinceID char(2),
+	@CustomerID int,@CustGroupID tinyint,
+	@CustTypeID tinyint,@ProvinceID char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -54,18 +52,17 @@ Begin
 	Begin Try
 		Select a.CustomerID,CustomerName=isnull(b.Name,''),
 			b.CustTypeID,CustTypeName=isnull(d.Name,''),
-			CityName=isnull(e.Name,''),	ProvinceID=isnull(e.ProvinceID,''),
-			ProvinceName=isnull(e.ProvinceName,''),Amount=sum(a.Amount)
+			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			ProvinceName=isnull(c.ProvinceName,''),Amount=sum(a.Amount)
 			From [sal].[Payments] a
 			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
-			Left Outer Join [gen].[vCities] e On b.CityID=e.CityID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-				and (@ProvinceID='' or @ProvinceID=e.ProvinceID)
-			Group By a.CustomerID,b.Name,
-				b.CustTypeID,d.Name,e.Name,e.ProvinceID,e.ProvinceName
+			Group By a.CustomerID,b.Name,b.CustTypeID,
+				d.Name,c.Name,c.ProvinceID,c.ProvinceName
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -75,16 +72,10 @@ Begin
 End	
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspRepPaymentsMen]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspRepPaymentsMen]
-GO
-
 Create Procedure [sal].[uspRepPaymentsMen]
 (
-	@CustomerID int,
-	@SuppGroupID tinyint,@CustTypeID tinyint,
-	@ProvinceID char(2),
+	@CustomerID int,@CustGroupID tinyint,
+	@CustTypeID tinyint,@ProvinceID char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -109,18 +100,19 @@ Begin
 			From (
 			Select a.CustomerID,CustomerName=isnull(b.Name,''),
 				b.CustTypeID,CustTypeName=isnull(d.Name,''),
-				CityName=isnull(e.Name,''),	ProvinceID=isnull(e.ProvinceID,''),
-				ProvinceName=isnull(e.ProvinceName,''),
+				CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+				ProvinceName=isnull(c.ProvinceName,''),
 				MesNum=DATEPART(MONTH,a.DocDate),Amount=sum(a.Amount)
 				From [sal].[Payments] a
 				Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 				Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
-				Left Outer Join [gen].[vCities] e On b.CityID=e.CityID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-					and (@ProvinceID='' or @ProvinceID=e.ProvinceID)
-				Group By a.CustomerID,b.Name,b.CustTypeID,d.Name,e.Name,e.ProvinceID,e.ProvinceName,a.DocDate
+					and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				Group By a.CustomerID,b.Name,
+					b.CustTypeID,d.Name,c.Name,c.ProvinceID,c.ProvinceName,a.DocDate
 					) v PIVOT (Sum(Amount) For MesNum
 					In ([01],[02],[03],[04],[05],[06],
 					[07],[08],[09],[10],[11],[12])) as PT

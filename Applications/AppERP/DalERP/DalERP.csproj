@@ -53,6 +53,7 @@
     <Compile Include="Acreedores\daPPayments.cs" />
     <Compile Include="Acreedores\daPRepAccounts.cs" />
     <Compile Include="Acreedores\daPRepInvoices.cs" />
+    <Compile Include="Acreedores\daPRepPayments.cs" />
     <Compile Include="Acreedores\daSubAccounts.cs" />
     <Compile Include="Acreedores\daSupplierGroups.cs" />
     <Compile Include="Acreedores\daSuppliers.cs" />
@@ -89,6 +90,7 @@
     <Compile Include="Deudores\daSPayments.cs" />
     <Compile Include="Deudores\daSRepAccounts.cs" />
     <Compile Include="Deudores\daSRepInvoices.cs" />
+    <Compile Include="Deudores\daSRepPayments.cs" />
     <Compile Include="Deudores\daSubAccounts.cs" />
     <Compile Include="Finanzas\daBankAccounts.cs" />
     <Compile Include="Finanzas\daBankAccountTypes.cs" />

@@ -150,6 +150,12 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Acreedores\rpPPaymentsDet.cs">
+      <DependentUpon>rpPPaymentsDet.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\Contabilidad\dsRepContabilidad.cs">
       <DependentUpon>dsRepContabilidad.xsd</DependentUpon>
     </Compile>
@@ -200,6 +206,12 @@
     </Compile>
     <Compile Include="Reports\Deudores\rpSAccountExp.cs">
       <DependentUpon>rpSAccountExp.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Deudores\rpSPaymentsDet.cs">
+      <DependentUpon>rpSPaymentsDet.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1194,6 +1206,10 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpPAccountPen.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Acreedores\rpPPaymentsDet.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpPPaymentsDet.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\Contabilidad\rpCtasMayor.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpCtasMayor.cs</LastGenOutput>
@@ -1225,6 +1241,10 @@
     <EmbeddedResource Include="Reports\Deudores\rpSAccountExp.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSAccountExp.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Deudores\rpSPaymentsDet.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpSPaymentsDet.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Deudores\rpSInvoicesDet.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

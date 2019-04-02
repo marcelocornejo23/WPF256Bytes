@@ -5,9 +5,8 @@ GO
 
 Create Procedure [pur].[uspRepPaymentsDet]
 (
-	@SupplierID int,
-	@SuppGroupID tinyint,@SuppTypeID tinyint,
-	@ProvinceID char(2),
+	@SupplierID int,@SuppGroupID tinyint,
+	@SuppTypeID tinyint,@ProvinceID char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -17,11 +16,11 @@ Begin
 		Select a.DocDate,a.DocLet,a.DocTyp,a.DocPto,a.DocNum,a.StdID,
 			Amount=a.Amount,a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
-			ProvinceName=isnull(c.ProvinceName,''),SuppTypeName=isnull(e.Name,'')
+			ProvinceName=isnull(c.ProvinceName,''),SuppTypeName=isnull(d.Name,'')
 			From [pur].[Payments] a
 			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
-			Left Outer Join [pur].[SupplierTypes] e On b.SuppTypeID=e.SuppTypeID
+			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
@@ -42,9 +41,8 @@ GO
 
 Create Procedure [pur].[uspRepPaymentsSum]
 (
-	@SupplierID int,
-	@SuppGroupID tinyint,@SuppTypeID tinyint,
-	@ProvinceID char(2),
+	@SupplierID int,@SuppGroupID tinyint,
+	@SuppTypeID tinyint,@ProvinceID char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -53,18 +51,18 @@ Begin
 	Begin Try
 		Select a.SupplierID,SupplierName=isnull(b.Name,''),
 			b.SuppTypeID,SuppTypeName=isnull(d.Name,''),
-			CityName=isnull(e.Name,''),	ProvinceID=isnull(e.ProvinceID,''),
-			ProvinceName=isnull(e.ProvinceName,''),Amount=sum(a.Amount)
+			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			ProvinceName=isnull(c.ProvinceName,''),Amount=sum(a.Amount)
 			From [pur].[Payments] a
 			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
-			Left Outer Join [gen].[vCities] e On b.CityID=e.CityID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=e.ProvinceID)
+				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 			Group By a.SupplierID,b.Name,
-				b.SuppTypeID,d.Name,e.Name,e.ProvinceID,e.ProvinceName
+				b.SuppTypeID,d.Name,c.Name,c.ProvinceID,c.ProvinceName
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -81,9 +79,8 @@ GO
 
 Create Procedure [pur].[uspRepPaymentsMen]
 (
-	@SupplierID int,
-	@SuppGroupID tinyint,@SuppTypeID tinyint,
-	@ProvinceID char(2),
+	@SupplierID int,@SuppGroupID tinyint,
+	@SuppTypeID tinyint,@ProvinceID char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -108,18 +105,19 @@ Begin
 			From (
 			Select a.SupplierID,SupplierName=isnull(b.Name,''),
 				b.SuppTypeID,SuppTypeName=isnull(d.Name,''),
-				CityName=isnull(e.Name,''),	ProvinceID=isnull(e.ProvinceID,''),
-				ProvinceName=isnull(e.ProvinceName,''),
+				CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+				ProvinceName=isnull(c.ProvinceName,''),
 				MesNum=DATEPART(MONTH,a.DocDate),Amount=sum(a.Amount)
 				From [pur].[Payments] a
 				Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 				Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
-				Left Outer Join [gen].[vCities] e On b.CityID=e.CityID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-					and (@ProvinceID='' or @ProvinceID=e.ProvinceID)
-				Group By a.SupplierID,b.Name,b.SuppTypeID,d.Name,e.Name,e.ProvinceID,e.ProvinceName,a.DocDate
+					and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				Group By a.SupplierID,b.Name,b.SuppTypeID,d.Name,
+					c.Name,c.ProvinceID,c.ProvinceName,a.DocDate
 					) v PIVOT (Sum(Amount) For MesNum
 					In ([01],[02],[03],[04],[05],[06],
 					[07],[08],[09],[10],[11],[12])) as PT
