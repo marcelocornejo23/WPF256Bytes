@@ -29,8 +29,8 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "FACTURACION DE VENTA DETALLADO", VerticalOrientation = true });
             ReportTypes.Add(new Edl256.edReportType { Name = "FACTURACION DE VENTA RESUMEN", VerticalOrientation = true });
             ReportTypes.Add(new Edl256.edReportType { Name = "FACTURACION DE VENTA MENSUAL", VerticalOrientation = false });
-            ReportOrders = "FECHA,CLIENTE,PROVINCIA,TIPO DE CLIENTE,TIPO DE VENTA";
-            ReportGroups = "CLIENTE,PROVINCIA,TIPO DE CLIENTE,TIPO DE VENTA";
+            ReportOrders = "FECHA,CLIENTE,TIPO DE CLIENTE,PROVINCIA,TIPO DE VENTA";
+            ReportGroups = "CLIENTE,TIPO DE CLIENTE,PROVINCIA,TIPO DE VENTA";
             InitializeComponent();
         }
 
@@ -86,10 +86,10 @@ namespace AppERP
                                 SortedList0 = oCol0.OrderBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x=>x.DocNum);
                                 break;
                             case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
+                                SortedList0 = oCol0.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
                                 break;
                             case 3:
-                                SortedList0 = oCol0.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
+                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
                                 break;
                             case 4:
                                 SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
@@ -101,13 +101,13 @@ namespace AppERP
                             string grupo = "";
                             switch (obj.Groups)
                             {
+                                case 1:
+                                    grupo = item.CustTypeName;
+                                    break;
                                 case 2:
                                     grupo = item.ProvinceName;
                                     break;
                                 case 3:
-                                    grupo = item.CustTypeName;
-                                    break;
-                                case 4:
                                     grupo = item.InvTypeName;
                                     break;
                             }
@@ -155,13 +155,13 @@ namespace AppERP
                         var SortedList2 = oCol2.OrderBy(x => x.CustomerName);
                         switch (obj.Orders)
                         {
+                            case 1:
+                                SortedList2 = oCol2.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName);
+                                break;
                             case 2:
                                 SortedList2 = oCol2.OrderBy(x => x.ProvinceName).ThenBy(x => x.CustomerName);
                                 break;
                             case 3:
-                                SortedList2 = oCol2.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName);
-                                break;
-                            case 4:
                                 SortedList2 = oCol2.OrderBy(x => x.InvTypeName).ThenBy(x => x.CustomerName);
                                 break;
                         }
@@ -179,10 +179,10 @@ namespace AppERP
                             switch (obj.Orders)
                             {
                                 case 2:
-                                    ParentName = item.ProvinceName;
+                                    ParentName = item.CustTypeName;
                                     break;
                                 case 3:
-                                    ParentName = item.CustTypeName;
+                                    ParentName = item.ProvinceName;
                                     break;
                                 case 4:
                                     ParentName = item.InvTypeName;

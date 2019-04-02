@@ -86,13 +86,10 @@ namespace AppERP
                                 SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => x.DocDate);
                                 break;
                             case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
-                                break;
-                            case 3:
                                 SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
                                 break;
-                            case 4:
-                                SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
+                            case 3:
+                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
                                 break;
                         }
                         Reports.Acreedores.dsRepAcreedores.dtPaymentsDetDataTable dt0 = new Reports.Acreedores.dsRepAcreedores.dtPaymentsDetDataTable();
@@ -102,13 +99,10 @@ namespace AppERP
                             switch (obj.Groups)
                             {
                                 case 2:
-                                    grupo = item.ProvinceName;
-                                    break;
-                                case 3:
                                     grupo = item.SuppTypeName;
                                     break;
-                                case 4:
-                                    grupo = item.InvTypeName;
+                                case 3:
+                                    grupo = item.ProvinceName;
                                     break;
                             }
                             dt0.AdddtPaymentsDetRow(item.DocDate,
@@ -156,13 +150,10 @@ namespace AppERP
                         switch (obj.Orders)
                         {
                             case 2:
-                                SortedList2 = oCol2.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName);
-                                break;
-                            case 3:
                                 SortedList2 = oCol2.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName);
                                 break;
-                            case 4:
-                                SortedList2 = oCol2.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName);
+                            case 3:
+                                SortedList2 = oCol2.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName);
                                 break;
                         }
                         Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable dt2 = new Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable();
@@ -179,13 +170,10 @@ namespace AppERP
                             switch (obj.Orders)
                             {
                                 case 2:
-                                    ParentName = item.ProvinceName;
-                                    break;
-                                case 3:
                                     ParentName = item.SuppTypeName;
                                     break;
-                                case 4:
-                                    ParentName = item.InvTypeName;
+                                case 3:
+                                    ParentName = item.ProvinceName;
                                     break;
                             }
                             dt2.AdddtMonthlyRow(ParentID, ParentName, EntityID, EntityName, EntityDet,

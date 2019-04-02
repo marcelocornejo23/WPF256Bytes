@@ -29,8 +29,8 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "FACTURACION DE COMPRA DETALLADO", VerticalOrientation = true });
             ReportTypes.Add(new Edl256.edReportType { Name = "FACTURACION DE COMPRA RESUMEN", VerticalOrientation = true });
             ReportTypes.Add(new Edl256.edReportType { Name = "FACTURACION DE COMPRA MENSUAL", VerticalOrientation = false });
-            ReportOrders = "FECHA,PROVEEDOR,PROVINCIA,TIPO DE PROVEEDOR,TIPO DE COMPRA";
-            ReportGroups = "PROVEEDOR,PROVINCIA,TIPO DE PROVEEDOR,TIPO DE COMPRA";
+            ReportOrders = "FECHA,PROVEEDOR,TIPO DE PROVEEDOR,PROVINCIA,TIPO DE COMPRA";
+            ReportGroups = "PROVEEDOR,TIPO DE PROVEEDOR,PROVINCIA,TIPO DE COMPRA";
             InitializeComponent();
         }
 
@@ -86,10 +86,10 @@ namespace AppERP
                                 SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => x.DocDate);
                                 break;
                             case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
+                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
                                 break;
                             case 3:
-                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
+                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
                                 break;
                             case 4:
                                 SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
@@ -102,10 +102,10 @@ namespace AppERP
                             switch (obj.Groups)
                             {
                                 case 2:
-                                    grupo = item.ProvinceName;
+                                    grupo = item.SuppTypeName;
                                     break;
                                 case 3:
-                                    grupo = item.SuppTypeName;
+                                    grupo = item.ProvinceName;
                                     break;
                                 case 4:
                                     grupo = item.InvTypeName;
@@ -156,10 +156,10 @@ namespace AppERP
                         switch (obj.Orders)
                         {
                             case 2:
-                                SortedList2 = oCol2.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName);
+                                SortedList2 = oCol2.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName);
                                 break;
                             case 3:
-                                SortedList2 = oCol2.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName);
+                                SortedList2 = oCol2.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName);
                                 break;
                             case 4:
                                 SortedList2 = oCol2.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName);
@@ -179,10 +179,10 @@ namespace AppERP
                             switch (obj.Orders)
                             {
                                 case 2:
-                                    ParentName = item.ProvinceName;
+                                    ParentName = item.SuppTypeName;
                                     break;
                                 case 3:
-                                    ParentName = item.SuppTypeName;
+                                    ParentName = item.ProvinceName;
                                     break;
                                 case 4:
                                     ParentName = item.InvTypeName;
