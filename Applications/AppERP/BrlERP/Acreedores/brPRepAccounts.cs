@@ -60,7 +60,7 @@ namespace BrlERP.Acreedores
             try
             {
                 DalERP.Acreedores.daRepAccounts oDal = new DalERP.Acreedores.daRepAccounts();
-                DataTable dt = oDal.RepData(1, SupplierID,
+                DataTable dt = oDal.RepData(3, SupplierID,
                     SuppGroupID, SuppTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -98,7 +98,7 @@ namespace BrlERP.Acreedores
             try
             {
                 DalERP.Acreedores.daRepAccounts oDal = new DalERP.Acreedores.daRepAccounts();
-                DataTable dt = oDal.RepData(2, SupplierID,
+                DataTable dt = oDal.RepData(4, SupplierID,
                     SuppGroupID, SuppTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -112,7 +112,7 @@ namespace BrlERP.Acreedores
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
-                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.AmountSal = Bdl256.fnHelper.ConvertToDecimal(dr["AmountSal"]);
                     oCollection.Add(oEntity);
                 }
             }

@@ -1656,6 +1656,8 @@ namespace AppERP.Reports.Acreedores {
             
             private global::System.Data.DataColumn columnObservaciones;
             
+            private global::System.Data.DataColumn columnFecVto;
+            
             private global::System.Data.DataColumn columnCodigo;
             
             private global::System.Data.DataColumn columnRazonSocial;
@@ -1728,6 +1730,14 @@ namespace AppERP.Reports.Acreedores {
             public global::System.Data.DataColumn ObservacionesColumn {
                 get {
                     return this.columnObservaciones;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn FecVtoColumn {
+                get {
+                    return this.columnFecVto;
                 }
             }
             
@@ -1840,12 +1850,13 @@ namespace AppERP.Reports.Acreedores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtAccountsBalRow AdddtAccountsBalRow(System.DateTime Fecha, string Comprobante, string Observaciones, string Codigo, string RazonSocial, string Localidad, string Provincia, string SubCuenta, decimal Debe, decimal Haber, decimal Saldo, string Grupo) {
+            public dtAccountsBalRow AdddtAccountsBalRow(System.DateTime Fecha, string Comprobante, string Observaciones, System.DateTime FecVto, string Codigo, string RazonSocial, string Localidad, string Provincia, string SubCuenta, decimal Debe, decimal Haber, decimal Saldo, string Grupo) {
                 dtAccountsBalRow rowdtAccountsBalRow = ((dtAccountsBalRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Fecha,
                         Comprobante,
                         Observaciones,
+                        FecVto,
                         Codigo,
                         RazonSocial,
                         Localidad,
@@ -1880,6 +1891,7 @@ namespace AppERP.Reports.Acreedores {
                 this.columnFecha = base.Columns["Fecha"];
                 this.columnComprobante = base.Columns["Comprobante"];
                 this.columnObservaciones = base.Columns["Observaciones"];
+                this.columnFecVto = base.Columns["FecVto"];
                 this.columnCodigo = base.Columns["Codigo"];
                 this.columnRazonSocial = base.Columns["RazonSocial"];
                 this.columnLocalidad = base.Columns["Localidad"];
@@ -1900,6 +1912,8 @@ namespace AppERP.Reports.Acreedores {
                 base.Columns.Add(this.columnComprobante);
                 this.columnObservaciones = new global::System.Data.DataColumn("Observaciones", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnObservaciones);
+                this.columnFecVto = new global::System.Data.DataColumn("FecVto", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFecVto);
                 this.columnCodigo = new global::System.Data.DataColumn("Codigo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCodigo);
                 this.columnRazonSocial = new global::System.Data.DataColumn("RazonSocial", typeof(string), null, global::System.Data.MappingType.Element);
@@ -3492,6 +3506,22 @@ namespace AppERP.Reports.Acreedores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public System.DateTime FecVto {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtAccountsBal.FecVtoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FecVto\' in table \'dtAccountsBal\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtAccountsBal.FecVtoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string Codigo {
                 get {
                     try {
@@ -3668,6 +3698,18 @@ namespace AppERP.Reports.Acreedores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetObservacionesNull() {
                 this[this.tabledtAccountsBal.ObservacionesColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsFecVtoNull() {
+                return this.IsNull(this.tabledtAccountsBal.FecVtoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetFecVtoNull() {
+                this[this.tabledtAccountsBal.FecVtoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

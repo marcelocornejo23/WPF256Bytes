@@ -141,6 +141,7 @@ namespace EdlERP.Acreedores
         public DateTime DocDate { get; set; }
         public string Doc { get; set; }
         public string Note { get; set; }
+        public DateTime ExpDate { get; set; }
         public int SupplierID { get; set; }
         public string SupplierName { get; set; }
         public string SubAccount { get; set; }
@@ -150,7 +151,6 @@ namespace EdlERP.Acreedores
         public string ProvinceName { get; set; }
         public decimal AmountDeb { get; set; }
         public decimal AmountHab { get; set; }
-        public decimal AmountSal { get; set; }
     }
     #endregion
 
@@ -164,7 +164,7 @@ namespace EdlERP.Acreedores
         public string CityName { get; set; }
         public string ProvinceID { get; set; }
         public string ProvinceName { get; set; }
-        public decimal Amount { get; set; }
+        public decimal AmountSal { get; set; }
     }
     #endregion
 }

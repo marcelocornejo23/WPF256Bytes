@@ -17,7 +17,7 @@ Begin
 			(doc,docid,docdate,expdate,SupplierID,amountdoc)
 			Select DocTyp+DocLet+Right('0000'+Convert(varchar(4),DocPto),4)+
 				Right('00000000'+Convert(varchar(8),DocNum),8),
-				docid,docdate,docdate,SuppPayID,amount	
+				docid,docdate,docdate,SupplierID,amount	
 				From Inserted Where StdID<>'A'			
 	End Try
 	Begin Catch

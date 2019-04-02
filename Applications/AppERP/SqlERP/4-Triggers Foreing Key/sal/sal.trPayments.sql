@@ -17,7 +17,7 @@ Begin
 			(doc,docid,docdate,expdate,CustomerID,amountdoc)
 			Select DocTyp+DocLet+Right('0000'+Convert(varchar(4),DocPto),4)+
 				Right('00000000'+Convert(varchar(8),DocNum),8),
-				docid,docdate,docdate,CustPayID,amount	
+				docid,docdate,docdate,CustomerID,amount	
 				From Inserted Where StdID<>'A'			
 	End Try
 	Begin Catch
@@ -88,11 +88,11 @@ Begin
 				Update [acc].[Entries]
 					Set EntDesc=i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8)+
-						' ('+Right('00000'+Convert(varchar(5),CustomerID),5)+') '+i.SupplierName,
+						' ('+Right('00000'+Convert(varchar(5),CustomerID),5)+') '+i.CustomerName,
 						EntDate=i.DocDate
 					From [acc].[Entries] a,(Select y.DocID,y.DocTyp,y.DocLet,y.DocPto,y.DocNum,
-						y.DocDate,y.CustomerID,SupplierName=isnull(z.Name,'') From Inserted y
-						Left Outer Join [sal].[Suppliers] z On y.CustomerID=z.CustomerID) i
+						y.DocDate,y.CustomerID,CustomerName=isnull(z.Name,'') From Inserted y
+						Left Outer Join [sal].[Customers] z On y.CustomerID=z.CustomerID) i
 					Where a.DocID=i.DocID																
 			End
 		If Update(CustPayID)

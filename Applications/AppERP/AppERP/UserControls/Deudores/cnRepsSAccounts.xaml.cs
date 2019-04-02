@@ -42,6 +42,7 @@ namespace AppERP
             EdlERP.Deudores.rfAccount obj = (EdlERP.Deudores.rfAccount)_oEntContext;
             bool GroupIsEnabled = obj.Report == 4 ? true : false;
             bool OrderIsEnabled = obj.Report == 4 ? false : true;
+            DateIni.IsEnabled = obj.Report == 4 ? false : true;
             DockPanel dpParent = Wpf256.ControlsHelper.FindParent<DockPanel>(this);
             if (dpParent != null)
             {
@@ -73,7 +74,7 @@ namespace AppERP
             {
                 EdlERP.Deudores.rfAccount obj = (EdlERP.Deudores.rfAccount)_oEntContext;
                 BrlERP.Deudores.brRepAccounts oBiz = new BrlERP.Deudores.brRepAccounts();
-                switch(obj.Report)
+                switch (obj.Report)
                 {
                     case 0:
                         #region AccountExp
@@ -115,7 +116,7 @@ namespace AppERP
                                 item.SubAccount,
                                 item.AmountDoc,
                                 item.AmountPay,
-                                item.AmountDeu, 
+                                item.AmountDeu,
                                 grupo);
                         }
                         oCF.Clear();
@@ -161,7 +162,7 @@ namespace AppERP
                                 item.CityName,
                                 item.ProvinceID,
                                 item.SubAccount,
-                                item.AmountDoc, 
+                                item.AmountDoc,
                                 item.AmountPay,
                                 item.AmountDeu,
                                 grupo);
@@ -186,6 +187,8 @@ namespace AppERP
                                 break;
                         }
                         Reports.Deudores.dsRepDeudores.dtAccountsBalDataTable dt3 = new Reports.Deudores.dsRepDeudores.dtAccountsBalDataTable();
+                        int EntityID = 0;
+                        decimal Saldo = 0;
                         foreach (EdlERP.Deudores.rpAccountBal item in SortedList3)
                         {
                             string grupo = "";
@@ -198,9 +201,16 @@ namespace AppERP
                                     grupo = item.ProvinceName;
                                     break;
                             }
+                            if (item.CustomerID != EntityID)
+                            {
+                                EntityID = item.CustomerID;
+                                Saldo = 0;
+                            }
+                            Saldo = Saldo + item.AmountDeb - item.AmountHab;
                             dt3.AdddtAccountsBalRow(item.DocDate,
                                 item.Doc,
                                 item.Note,
+                                item.ExpDate,
                                 Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
                                 item.CustomerName,
                                 item.CityName,
@@ -208,7 +218,7 @@ namespace AppERP
                                 item.SubAccount,
                                 item.AmountDeb,
                                 item.AmountHab,
-                                item.AmountSal,
+                                Saldo,
                                 grupo);
                         }
                         oCF.Clear();
@@ -228,7 +238,7 @@ namespace AppERP
                             EntityID = Wpf256.BaseHelper.StrZero(x.CustomerID, 5),
                             EntityName = x.CustomerName,
                             EntityDet = "",
-                            Total = x.Amount
+                            Total = x.AmountSal
                         }).OrderBy(x => x.EntityName).ToList();
                         Reports.Estadisticas.dsRepPeriod.SummaryDataTable dt4 = new Reports.Estadisticas.dsRepPeriod.SummaryDataTable();
                         foreach (EdlERP.Estadisticas.rpSummary item in SortedList4)
