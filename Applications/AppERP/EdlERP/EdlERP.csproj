@@ -111,6 +111,7 @@
     <Compile Include="Finanzas\cmDocPaymentsVar.cs" />
     <Compile Include="Finanzas\cmDocBankTransfer.cs" />
     <Compile Include="Finanzas\cmDocCashTransfer.cs" />
+    <Compile Include="Finanzas\cmFDocs.cs" />
     <Compile Include="Finanzas\cmTransfRec.cs" />
     <Compile Include="Finanzas\cmTransfTypes.cs" />
     <Compile Include="General\cmAdmDocs.cs" />

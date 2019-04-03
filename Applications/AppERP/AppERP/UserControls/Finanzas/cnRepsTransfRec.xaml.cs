@@ -39,7 +39,7 @@ namespace AppERP
                 EdlERP.rpTransfRec obj = (EdlERP.rpTransfRec)_oEntContext;
                 BrlERP.brCustomers oBiz = new BrlERP.brCustomers();
                 //List<EdlERP.cmCustomer> oCol = oBiz.RepData(obj.Report, obj.CustomerGroupID, obj.CustomerLevelID,
-                //    Wpf256.bcApplication._CustomerLog);
+                //    Wpf256.bcApplication._UserLog);
                 //var SortedList = oCol.OrderBy(x => x.CustomerGroupName).ThenBy(x => x.CustomerName);
                 //Reports.dsRepUtilidades.dtCustomersDataTable dt = new Reports.dsRepUtilidades.dtCustomersDataTable();
                 //foreach (EdlERP.cmCustomer oEnt in SortedList)

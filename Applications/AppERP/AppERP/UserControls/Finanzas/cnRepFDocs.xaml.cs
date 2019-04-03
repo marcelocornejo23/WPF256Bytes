@@ -34,34 +34,50 @@ namespace AppERP
             InitializeComponent();
         }
 
-
+        #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
             try
             {
                 Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
-                BrlERP.brCustomers oBiz = new BrlERP.brCustomers();
-                //List<EdlERP.cmCustomer> oCol = oBiz.RepData(obj.Report, obj.CustomerGroupID, obj.CustomerLevelID,
-                //    Wpf256.bcApplication._CustomerLog);
-                //var SortedList = oCol.OrderBy(x => x.CustomerGroupName).ThenBy(x => x.CustomerName);
-                //Reports.dsRepUtilidades.dtCustomersDataTable dt = new Reports.dsRepUtilidades.dtCustomersDataTable();
-                //foreach (EdlERP.cmCustomer oEnt in SortedList)
-                //{
-                //    dt.AdddtCustomersRow(Wpf256.BaseHelper.StrZero(oEnt.CustomerID, 3),
-                //        oEnt.CustomerName,
-                //        Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
-                //        oEnt.Resolution,
-                //        oEnt.FormZoom,
-                //        oEnt.CustomerGroupName,
-                //        oEnt.CustomerLevelName);
-                //}
-                //oCF.Clear();
-                //FormRep.BuildReport(new Reports.rfEntrys(), dt, oCF);
+                BrlERP.Finanzas.brRepFDocs oBiz = new BrlERP.Finanzas.brRepFDocs();
+                List<EdlERP.Finanzas.rpDocs> oCol = oBiz.RepData(obj.Report, obj.DateIni, obj.DateEnd,
+                    Wpf256.bcApplication._UserLog);
+                var SortedList = oCol.OrderBy(x => x.DocDate);
+                Reports.Finanzas.dsRepFinanzas.dtDocumentsDataTable dt = new Reports.Finanzas.dsRepFinanzas.dtDocumentsDataTable();
+                foreach (EdlERP.Finanzas.rpDocs item in SortedList)
+                {
+                    dt.AdddtDocumentsRow(item.DocDate,
+                        item.DocTyp + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 4) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
+                        item.StdID,
+                        Wpf256.BaseHelper.StrZero(item.EntityID, 5),
+                        item.Description,
+                        item.Note,
+                        item.Amount);
+                }
+                oCF.Clear();
+                switch(obj.Report)
+                {
+                    case 0:
+                        FormRep.BuildReport(new Reports.Finanzas.rpDeposits(), dt, oCF);
+                        break;
+                    case 1:
+                        FormRep.BuildReport(new Reports.Finanzas.rpBankTransfers(), dt, oCF);
+                        break;
+                    case 2:
+                        FormRep.BuildReport(new Reports.Finanzas.rpCashTransfers(), dt, oCF);
+                        break;
+                    case 3:
+                    case 4:
+                        FormRep.BuildReport(new Reports.Finanzas.rpPaymentsVar(), dt, oCF);
+                        break;
+                }
             }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
+        #endregion
     }
 }
