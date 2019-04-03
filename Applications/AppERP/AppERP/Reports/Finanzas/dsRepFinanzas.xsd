@@ -12,7 +12,7 @@
   <xs:element name="dsRepFinanzas" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsRepFinanzas" msprop:Generator_UserDSName="dsRepFinanzas">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="dtDocuments" msprop:Generator_TableClassName="dtDocumentsDataTable" msprop:Generator_TableVarName="tabledtDocuments" msprop:Generator_RowChangedName="dtDocumentsRowChanged" msprop:Generator_TablePropName="dtDocuments" msprop:Generator_RowDeletingName="dtDocumentsRowDeleting" msprop:Generator_RowChangingName="dtDocumentsRowChanging" msprop:Generator_RowEvHandlerName="dtDocumentsRowChangeEventHandler" msprop:Generator_RowDeletedName="dtDocumentsRowDeleted" msprop:Generator_RowClassName="dtDocumentsRow" msprop:Generator_UserTableName="dtDocuments" msprop:Generator_RowEvArgName="dtDocumentsRowChangeEvent">
+        <xs:element name="dtDocuments" msprop:Generator_TableClassName="dtDocumentsDataTable" msprop:Generator_TableVarName="tabledtDocuments" msprop:Generator_TablePropName="dtDocuments" msprop:Generator_RowDeletingName="dtDocumentsRowDeleting" msprop:Generator_RowChangingName="dtDocumentsRowChanging" msprop:Generator_RowEvHandlerName="dtDocumentsRowChangeEventHandler" msprop:Generator_RowDeletedName="dtDocumentsRowDeleted" msprop:Generator_UserTableName="dtDocuments" msprop:Generator_RowChangedName="dtDocumentsRowChanged" msprop:Generator_RowEvArgName="dtDocumentsRowChangeEvent" msprop:Generator_RowClassName="dtDocumentsRow">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="Fecha" msprop:Generator_ColumnVarNameInTable="columnFecha" msprop:Generator_ColumnPropNameInRow="Fecha" msprop:Generator_ColumnPropNameInTable="FechaColumn" msprop:Generator_UserColumnName="Fecha" type="xs:dateTime" minOccurs="0" />
@@ -52,6 +52,101 @@
                 </xs:simpleType>
               </xs:element>
               <xs:element name="Importe" msprop:Generator_ColumnVarNameInTable="columnImporte" msprop:Generator_ColumnPropNameInRow="Importe" msprop:Generator_ColumnPropNameInTable="ImporteColumn" msprop:Generator_UserColumnName="Importe" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtAccountsBal" msprop:Generator_TableClassName="dtAccountsBalDataTable" msprop:Generator_TableVarName="tabledtAccountsBal" msprop:Generator_TablePropName="dtAccountsBal" msprop:Generator_RowDeletingName="dtAccountsBalRowDeleting" msprop:Generator_RowChangingName="dtAccountsBalRowChanging" msprop:Generator_RowEvHandlerName="dtAccountsBalRowChangeEventHandler" msprop:Generator_RowDeletedName="dtAccountsBalRowDeleted" msprop:Generator_UserTableName="dtAccountsBal" msprop:Generator_RowChangedName="dtAccountsBalRowChanged" msprop:Generator_RowEvArgName="dtAccountsBalRowChangeEvent" msprop:Generator_RowClassName="dtAccountsBalRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Codigo" msprop:Generator_ColumnVarNameInTable="columnCodigo" msprop:Generator_ColumnPropNameInRow="Codigo" msprop:Generator_ColumnPropNameInTable="CodigoColumn" msprop:Generator_UserColumnName="Codigo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="5" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Cuenta" msprop:Generator_ColumnVarNameInTable="columnCuenta" msprop:Generator_ColumnPropNameInRow="Cuenta" msprop:Generator_ColumnPropNameInTable="CuentaColumn" msprop:Generator_UserColumnName="Cuenta" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Fecha" msprop:Generator_ColumnVarNameInTable="columnFecha" msprop:Generator_ColumnPropNameInRow="Fecha" msprop:Generator_ColumnPropNameInTable="FechaColumn" msprop:Generator_UserColumnName="Fecha" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Descripcion" msprop:Generator_ColumnVarNameInTable="columnDescripcion" msprop:Generator_ColumnPropNameInRow="Descripcion" msprop:Generator_ColumnPropNameInTable="DescripcionColumn" msprop:Generator_UserColumnName="Descripcion" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Observaciones" msprop:Generator_ColumnVarNameInTable="columnObservaciones" msprop:Generator_ColumnPropNameInRow="Observaciones" msprop:Generator_ColumnPropNameInTable="ObservacionesColumn" msprop:Generator_UserColumnName="Observaciones" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Debito" msprop:Generator_ColumnVarNameInTable="columnDebito" msprop:Generator_ColumnPropNameInRow="Debito" msprop:Generator_ColumnPropNameInTable="DebitoColumn" msprop:Generator_UserColumnName="Debito" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Credito" msprop:Generator_ColumnVarNameInTable="columnCredito" msprop:Generator_ColumnPropNameInRow="Credito" msprop:Generator_ColumnPropNameInTable="CreditoColumn" msprop:Generator_UserColumnName="Credito" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Saldo" msprop:Generator_ColumnVarNameInTable="columnSaldo" msprop:Generator_ColumnPropNameInRow="Saldo" msprop:Generator_ColumnPropNameInTable="SaldoColumn" msprop:Generator_UserColumnName="Saldo" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtTransTBook" msprop:Generator_TableClassName="dtTransTBookDataTable" msprop:Generator_TableVarName="tabledtTransTBook" msprop:Generator_RowChangedName="dtTransTBookRowChanged" msprop:Generator_TablePropName="dtTransTBook" msprop:Generator_RowDeletingName="dtTransTBookRowDeleting" msprop:Generator_RowChangingName="dtTransTBookRowChanging" msprop:Generator_RowEvHandlerName="dtTransTBookRowChangeEventHandler" msprop:Generator_RowDeletedName="dtTransTBookRowDeleted" msprop:Generator_RowClassName="dtTransTBookRow" msprop:Generator_UserTableName="dtTransTBook" msprop:Generator_RowEvArgName="dtTransTBookRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CuentaID" msdata:Caption="Codigo" msprop:Generator_ColumnVarNameInTable="columnCuentaID" msprop:Generator_ColumnPropNameInRow="CuentaID" msprop:Generator_ColumnPropNameInTable="CuentaIDColumn" msprop:Generator_UserColumnName="CuentaID" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="5" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Cuenta" msprop:Generator_ColumnVarNameInTable="columnCuenta" msprop:Generator_ColumnPropNameInRow="Cuenta" msprop:Generator_ColumnPropNameInTable="CuentaColumn" msprop:Generator_UserColumnName="Cuenta" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Fecha" msprop:Generator_ColumnVarNameInTable="columnFecha" msprop:Generator_ColumnPropNameInRow="Fecha" msprop:Generator_ColumnPropNameInTable="FechaColumn" msprop:Generator_UserColumnName="Fecha" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Tipo" msprop:Generator_ColumnVarNameInTable="columnTipo" msprop:Generator_ColumnPropNameInRow="Tipo" msprop:Generator_ColumnPropNameInTable="TipoColumn" msprop:Generator_UserColumnName="Tipo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Importe" msprop:Generator_ColumnVarNameInTable="columnImporte" msprop:Generator_ColumnPropNameInRow="Importe" msprop:Generator_ColumnPropNameInTable="ImporteColumn" msprop:Generator_UserColumnName="Importe" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Estado" msprop:Generator_ColumnVarNameInTable="columnEstado" msprop:Generator_ColumnPropNameInRow="Estado" msprop:Generator_ColumnPropNameInTable="EstadoColumn" msprop:Generator_UserColumnName="Estado" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Comprobante" msprop:Generator_ColumnVarNameInTable="columnComprobante" msprop:Generator_ColumnPropNameInRow="Comprobante" msprop:Generator_ColumnPropNameInTable="ComprobanteColumn" msprop:Generator_UserColumnName="Comprobante" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="15" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="EntidadID" msprop:Generator_ColumnVarNameInTable="columnEntidadID" msprop:Generator_ColumnPropNameInRow="EntidadID" msprop:Generator_ColumnPropNameInTable="EntidadIDColumn" msprop:Generator_UserColumnName="EntidadID" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="5" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Entidad" msprop:Generator_ColumnVarNameInTable="columnEntidad" msprop:Generator_ColumnPropNameInRow="Entidad" msprop:Generator_ColumnPropNameInTable="EntidadColumn" msprop:Generator_UserColumnName="Entidad" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
             </xs:sequence>
           </xs:complexType>
         </xs:element>

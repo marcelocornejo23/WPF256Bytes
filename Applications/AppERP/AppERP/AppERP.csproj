@@ -333,6 +333,12 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Finanzas\rpTransTPen.cs">
+      <DependentUpon>rpTransTPen.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\Finanzas\rpPaymentsVar.cs">
       <DependentUpon>rpPaymentsVar.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -341,6 +347,12 @@
     </Compile>
     <Compile Include="Reports\Finanzas\rpDeposits.cs">
       <DependentUpon>rpDeposits.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Finanzas\rpFAccountBal.cs">
+      <DependentUpon>rpFAccountBal.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1342,6 +1354,10 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpCashTransfers.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Finanzas\rpTransTPen.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpTransTPen.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\Finanzas\rpPaymentsVar.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpPaymentsVar.cs</LastGenOutput>
@@ -1349,6 +1365,10 @@
     <EmbeddedResource Include="Reports\Finanzas\rpDeposits.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpDeposits.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Finanzas\rpFAccountBal.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpFAccountBal.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="AppERP_TemporaryKey.pfx" />
     <None Include="Docs\Afip-Libros de Iva\RegimendeInformaciondeComprasyVentasDisenosdeRegistros.xls" />
