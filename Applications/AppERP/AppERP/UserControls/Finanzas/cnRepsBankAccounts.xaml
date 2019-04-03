@@ -17,7 +17,7 @@
         </Grid.RowDefinitions>
         <my:ccCboBankAccounts Grid.Row="1" x:Name="BankID" 
             Key="Cuenta Bancaria:" valBinding="true" valWidth="250"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
+            Style="{DynamicResource LbvComboMC0Style}"/>
         <cc:ccLblDatePicker Grid.Row="2" x:Name="DateIni" 
             Key="Desde:" valBinding="True"
             Style="{DynamicResource wpfDateStyle}"/>
