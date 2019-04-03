@@ -44,17 +44,26 @@
             Width="821" Height="400" CanUserAddRows="False"
             RowDetailsVisibilityMode="Collapsed"   
             MouseDoubleClick="dtgInvoices_MouseDoubleClick"  
+            RowDetailsVisibilityChanged="dtgInvoices_RowDetailsVisibilityChanged"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding Cuit}" 
                         Header="CUIT" Width="80" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Cliente}" 
-                        Header="NOMBRE" Width="200" IsReadOnly="True"
+                        Header="NOMBRE" Width="150" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Doc}" 
                         Header="DOC" Width="30" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <cc:dgTemplateColumn Header="TMPNUM" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding TmpNum, StringFormat={}{0:00000;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>                
                 <DataGridTextColumn Binding="{Binding Concepto}" 
                         Header="CON" Width="30" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
@@ -103,19 +112,37 @@
             </DataGrid.Columns>
             <DataGrid.RowDetailsTemplate>
                 <DataTemplate>
-                    <Grid Background="LightGray" Height="70">
+                    <Grid Background="LightGray">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>                            
                         </Grid.RowDefinitions>
-                        <cc:ccLblTextBlow Grid.Row="0" x:Name="ErrorMsg" 
-                            cntMargin="10,5,10,0" txtHeight="50" 
+                        <cc:ccDataGrid x:Name="dtgTributos" Grid.Row="0" HorizontalAlignment="Left"
+                            Width="560" Height="100" Margin="80,0,0,0" 
+                            Style="{DynamicResource DataGridStyle}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Binding="{Binding Descripcion}" 
+                                    Header="IMPUESTO" Width="285" 
+                                CellStyle="{DynamicResource DataGridAlignToLeftTotalDisabledCellStyle}"/>
+                                <DataGridTextColumn Binding="{Binding BaseImponible, StringFormat={}{0:#\,#.00;;#}}" 
+                                    Header="MONTO BASE" Width="100" 
+                                    CellStyle="{DynamicResource DataGridAlignToRightTotalDisabledCellStyle}"/>
+                                <DataGridTextColumn Binding="{Binding Tasa, StringFormat={}{0:#\,0.00;;#}}"  
+                                    Header="TASA" Width="50" 
+                                    CellStyle="{DynamicResource DataGridAlignToRightTotalDisabledCellStyle}"/>
+                                <DataGridTextColumn Binding="{Binding Impuesto, StringFormat={}{0:#\,#.00;;#}}"  
+                                    Header="IMPORTE" Width="100" 
+                                    CellStyle="{DynamicResource DataGridAlignToRightTotalDisabledCellStyle}"/>                                
+                            </DataGrid.Columns>
+                        </cc:ccDataGrid>
+                        <cc:ccLblTextBlow Grid.Row="1" x:Name="ErrorMsg" 
+                            cntMargin="10,5,10,0" 
                             VerticalAlignment="Top" HorizontalAlignment="Left"
-                            Key="Error: " lblWidth="60" 
-                            valBinding="True" valWidth="720" 
-                            Style="{DynamicResource LbvTextBlowStyle}"/> 
+                            Key="Error: " lblWidth="35" 
+                            valBinding="True" valWidth="740" 
+                            Style="{DynamicResource LbvTextBlowStyle}"/>                        
                     </Grid>
                 </DataTemplate>
             </DataGrid.RowDetailsTemplate>

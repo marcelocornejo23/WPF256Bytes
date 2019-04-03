@@ -71,3 +71,37 @@ Select EntityID=a.SupplierID,EntityName=a.Name,a.Cuit,
 	From [ERPRosfar].[Purchasing].[Suppliers] a
 	Where a.Active=1
 GO
+
+Create Function [Sales].[ufnFacturacion]
+(
+	@Date char(8)
+)
+Returns Table
+As
+Return
+	(
+	Select a.DocID,DocLet=a.DocL,TmpNum=a.DocNo,a.DocDate,
+		Doc=case when a.Doc in ('FC','FS') then 'FC'
+				when a.Doc in ('CD','CV','CA') then 'NC'
+				when a.Doc in ('DV','DH','DA') then 'ND' end,
+		ConceptoID=case when a.Doc in ('FS','DH') then 2 else 1 end,
+		Concepto=case when a.Doc in ('FS','DH') 
+			then 'SERVICIOS' else 'PRODUCTOS' end,
+		ClienteID=a.CustomerID,Cliente=isnull(b.Name,''),Cuit=isnull(b.Cuit,''),
+		AmountTotal=a.Amount,AmountTributos=a.AmountPIb,
+		AmountNeto=a.Amount-a.AmountPib,
+		TaxID=case when c.AmountPer is not null then 7 else 0 end,
+		TaxName=case when c.AmountPer is not null 
+			then 'PERCEPCION IB '+isnull(d.Name,'') else '' end,
+		AmountBase=isnull(c.AmountBase,0),Tasa=isnull(c.Tasa,0),
+		AmountTax=isnull(c.AmountPer,0)
+		From [Sales].[Invoices] a
+		Left Outer Join [Sales].[Customers] b On a.CustomerID=b.CustomerID
+		Left Outer Join [Accounting].[PerIBBookPasivo] c On a.DocID=c.DocID
+		Left Outer Join [dbo].[States] d On c.ProvinceID=d.StateID
+		Where a.DocDate>=@Date and a.DocDate<dateadd(dd,1,@Date)
+	)
+GO
+
+Select * From  [Sales].[ufnFacturacion]('20190316')
+

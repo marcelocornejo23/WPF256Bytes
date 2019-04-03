@@ -331,6 +331,7 @@ namespace WslAfipFElect
         public List<enRespuestaError> Errores = new List<enRespuestaError>();
 
         public List<enRespuestaObs> Observaciones = new List<enRespuestaObs>();
+        public bool WSError { get; set; }
     }
     public class enRespuestaError
     {

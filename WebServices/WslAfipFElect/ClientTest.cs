@@ -194,6 +194,7 @@ namespace WslAfipFElect
             }
             catch (Exception ex)
             {
+                RetVal.WSError = true;
                 RetVal.Errores.Add(new enRespuestaError() { Code = "99", Msg = ex.Message });
             }
             return RetVal;
@@ -258,6 +259,7 @@ namespace WslAfipFElect
             }
             catch (Exception ex)
             {
+                RetVal.WSError = true;
                 RetVal.Errores.Add(new enRespuestaError() { Code = "99", Msg = ex.Message });
             }
         }

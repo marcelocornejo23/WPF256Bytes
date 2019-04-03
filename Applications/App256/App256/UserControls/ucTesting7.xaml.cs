@@ -40,10 +40,11 @@ namespace App256
             App256.cmTesting7 obj = (App256.cmTesting7)DataContext;
             obj.Testing = true;
             obj.Cuit = "30698255141";
-            obj.FilePath= @"C:\PDFCreator\";
+            obj.FilePath = @"C:\PDFCreator\";
             obj.FileName = "FACTURACION";
-            obj.SqlCommand = "Select * From [SQL2016].[ERPRosfar].[Sales].[ufnFacturacion]";
-            obj.DateFac= new DateTime(2019, 02, 10);
+            obj.SqlCommand = "Select * From [ERPRosfar].[Sales].[ufnFacturacion]";
+            obj.DateFac = new DateTime(2019, 03, 16);
+            obj.DocPto = 7;
             Init();
         }
         #endregion
@@ -68,10 +69,11 @@ namespace App256
             {
                 App256.cmTesting7 obj = (App256.cmTesting7)DataContext;
                 brInvoices oBrl = new brInvoices();
-                //oBrl.GetData(obj.Invoices, obj.SqlCommand);
-                obj.Invoices.Add(new dgInvoice(){ ClienteID=11134, Cliente="OSDE METROPLITANO",Doc="NC",
-                    ImporteNeto =10000000,ImportePerIB=5000000,ImporteTotal=15000000,
-                    DocNum=869875,Cae="88997766443322",Cuit="23178498479",Concepto="PRO"});
+                string sqlcommand = "SELECT * FROM OPENQUERY([SQL2016],'" +
+                    obj.SqlCommand + "(" + Bdl256.fnHelper.DateToYYYYMMDD(obj.DateFac) + ")' ) AS OQ";
+                oBrl.GetData(obj.Invoices, sqlcommand);
+                //SELECT * FROM OPENQUERY([110.10.10.100],
+                //'SELECT * FROM testdbname.dbo.ufn_getdata(''4/25/2013'')') as oq
                 obj.SetTotales();
                 DateFac.IsEnabled = false;
                 btnSearch.IsEnabled = false;
@@ -105,12 +107,12 @@ namespace App256
             try
             {
                 App256.cmTesting7 obj = (App256.cmTesting7)DataContext;
-                WslAfipPCuit.Client client = new WslAfipPCuit.Client(
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWaws"),
+                WslAfipFElect.ClientTest client = new WslAfipFElect.ClientTest(
+                System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsfe"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaa"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrl"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipCertificatePath"),
-                    obj.Testing, System.Configuration.ConfigurationManager.AppSettings.Get("wsInvoice"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrlTest"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipCertificatePathTest"),
+                    obj.Testing, System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipCuit"),
                     Wpf256.bcApplication._UserLog);
                 btnProces.IsEnabled = false;
                 btnCancel.IsEnabled = false;
@@ -120,12 +122,17 @@ namespace App256
                 foreach (dgInvoice item in obj.Invoices)
                 {
                     index++;
-                    CheckCuit(client, item);
+                    item.DocPto = obj.DocPto;
+                    item.FechaFac = DateTime.Now;
+                    item.FechaVto = DateTime.Now;
+                    item.FechaIni = DateTime.Now;
+                    item.FechaEnd = DateTime.Now;
+                    GetCae(client, item);
                     obj.SetTotales();
                     dtgInvoices.SelectedIndex = index;
                     dtgInvoices.ScrollIntoView(dtgInvoices.SelectedItem);
                     pgbProcess.Update(index);
-                    //if (index == 120)
+                    //if (index == 5)
                     //{
                     //    break;
                     //}
@@ -137,7 +144,7 @@ namespace App256
                     index++;
                     if (item.ErrorMsg == "WS-ERROR")
                     {
-                        CheckCuit(client, item);
+                        GetCae(client, item);
                         obj.SetTotales();
                         dtgInvoices.SelectedIndex = index;
                         dtgInvoices.ScrollIntoView(dtgInvoices.SelectedItem);
@@ -151,7 +158,7 @@ namespace App256
                     index++;
                     if (item.ErrorMsg == "WS-ERROR")
                     {
-                        CheckCuit(client, item);
+                        GetCae(client, item);
                         obj.SetTotales();
                         dtgInvoices.SelectedIndex = index;
                         dtgInvoices.ScrollIntoView(dtgInvoices.SelectedItem);
@@ -185,7 +192,7 @@ namespace App256
                 DataGridRow row = dep as DataGridRow;
                 if (row.DetailsVisibility == Visibility.Collapsed)
                 {
-                    row.Height = 90;
+                    row.Height = 150;
                     row.DetailsVisibility = Visibility.Visible;
                 }
                 else
@@ -197,51 +204,92 @@ namespace App256
         }
         #endregion
 
+        #region dtgInvoices_RowDetailsVisibilityChanged
+        private void dtgInvoices_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            App256.cmTesting7 obj = (App256.cmTesting7)DataContext;
+            int DocID = obj.Invoices[dtgInvoices.SelectedIndex].DocID;
+            dgInvoice oEntity = obj.Invoices.Where(x => x.DocID == DocID).First();
+            foreach (DataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+            {
+                dtg.ItemsSource = oEntity.Tributos;
+                dtg.SelectedIndex = -1;
+            }
+        }
+        #endregion
+
         #region Excel
         private void WriteExcel(string FilePath, string FileName)
         {
-            FileName=FileName + "_" + BaseHelper.DateToTime(DateTime.Now);
+            FileName = FileName + "_" + BaseHelper.DateToTime(DateTime.Now);
             App256.cmTesting7 obj = (App256.cmTesting7)DataContext;
             List<dgInvoice> oCol = obj.Invoices.Where(x => x.Flag == "green").ToList();
             List<enInvoice> FacturasAprobadas = new List<enInvoice>();
             for (int i = 0; i < oCol.Count; i++)
             {
-                //FacturasAprobadas.Add(new enInvoice(){
-                //    Actividades =oCol[i].Actividades,
-                //    Categoria = oCol[i].Categoria,
-                //    Cuit = oCol[i].Cuit,
-                //    Facturas = oCol[i].Facturas,
-                //    DomicilioCodigoPostal = oCol[i].DomicilioCodigoPostal,
-                //    DomicilioDireccion = oCol[i].DomicilioDireccion,
-                //    DomicilioLocalidad = oCol[i].DomicilioLocalidad,
-                //    DomicilioProvincia = oCol[i].DomicilioProvincia,
-                //    DocID = oCol[i].DocID,
-                //    EntityName = oCol[i].EntityName,
-                //    ErrorConstancia = oCol[i].ErrorConstancia,
-                //    ErrorMensaje = oCol[i].ErrorMensaje,
-                //    ErrorRegimen = oCol[i].ErrorRegimen,
-                //    Estado = oCol[i].Estado,
-                //    Impuestos = oCol[i].Impuestos,
-                //    RazonSocial = oCol[i].RazonSocial,
-                //    Regimen = oCol[i].Regimen,
-                //    Regimenes = oCol[i].Regimenes,
-                //    TipoPersona = oCol[i].TipoPersona
-                //});
+                FacturasAprobadas.Add(new enInvoice()
+                {
+                    Cae = oCol[i].Cae,
+                    CaeVto = oCol[i].CaeVto,
+                    Cliente = oCol[i].Cliente,
+                    ClienteID = oCol[i].ClienteID,
+                    Comprobante = oCol[i].Doc,
+                    Concepto = oCol[i].Concepto,
+                    ConceptoID = oCol[i].ConceptoID,
+                    Cuit = oCol[i].Cuit,
+                    DocNum = oCol[i].DocNum,
+                    ImporteNeto = oCol[i].ImporteNeto,
+                    ImportePerIB = oCol[i].ImportePerIB,
+                    ImporteTotal = oCol[i].ImporteTotal,
+                    TmpFec = oCol[i].TmpFec,
+                    TmpNum = oCol[i].TmpNum
+                });
             }
 
             oCol = obj.Invoices.Where(x => x.Flag == "red").ToList();
             List<enInvoice> FacturasRechazadas = new List<enInvoice>();
             for (int i = 0; i < oCol.Count; i++)
             {
-;
+                FacturasRechazadas.Add(new enInvoice()
+                {
+                    Cae = oCol[i].Cae,
+                    CaeVto = oCol[i].CaeVto,
+                    Cliente = oCol[i].Cliente,
+                    ClienteID = oCol[i].ClienteID,
+                    Comprobante = oCol[i].Doc,
+                    Concepto = oCol[i].Concepto,
+                    ConceptoID = oCol[i].ConceptoID,
+                    Cuit = oCol[i].Cuit,
+                    DocNum = oCol[i].DocNum,
+                    ImporteNeto = oCol[i].ImporteNeto,
+                    ImportePerIB = oCol[i].ImportePerIB,
+                    ImporteTotal = oCol[i].ImporteTotal,
+                    TmpFec = oCol[i].TmpFec,
+                    TmpNum = oCol[i].TmpNum
+                });
+
             }
-
-
-            oCol = obj.Invoices.Where(x => x.Flag=="yellow").ToList();
+            oCol = obj.Invoices.Where(x => x.Flag == "yellow").ToList();
             List<enInvoice> FacturasErroneas = new List<enInvoice>();
             for (int i = 0; i < oCol.Count; i++)
             {
-
+                FacturasErroneas.Add(new enInvoice()
+                {
+                    Cae = oCol[i].Cae,
+                    CaeVto = oCol[i].CaeVto,
+                    Cliente = oCol[i].Cliente,
+                    ClienteID = oCol[i].ClienteID,
+                    Comprobante = oCol[i].Doc,
+                    Concepto = oCol[i].Concepto,
+                    ConceptoID = oCol[i].ConceptoID,
+                    Cuit = oCol[i].Cuit,
+                    DocNum = oCol[i].DocNum,
+                    ImporteNeto = oCol[i].ImporteNeto,
+                    ImportePerIB = oCol[i].ImportePerIB,
+                    ImporteTotal = oCol[i].ImporteTotal,
+                    TmpFec = oCol[i].TmpFec,
+                    TmpNum = oCol[i].TmpNum
+                });
             }
 
 
@@ -262,7 +310,7 @@ namespace App256
             {
                 expXLS.sheet = (Worksheet)(expXLS.sheets.Add());
                 expXLS.header = objHeaders.ToArray();
-                expXLS.sheet.Name = "APROVADAS";
+                expXLS.sheet.Name = "APROBADAS";
                 expXLS.dataToPrint = FacturasAprobadas;
                 expXLS.FillSheet();
             }
@@ -293,10 +341,50 @@ namespace App256
         }
         #endregion
 
-        #region CheckCuit
-        private void CheckCuit(WslAfipPCuit.Client client, dgInvoice item)
+        #region GetCae
+        private void GetCae(WslAfipFElect.ClientTest client, dgInvoice item)
         {
-            WslAfipPCuit.Constancia RetVal = client.CheckCuit(item.Cuit);
+            WslAfipFElect.enFacturas Facturas = new WslAfipFElect.enFacturas();
+            Facturas.Cab.CantReg = 1;
+            Facturas.Cab.PtoVta = item.DocPto;
+            Facturas.Cab.ComprobanteLetra = item.DocLet;
+            Facturas.Cab.Comprobante = item.Doc;
+            WslAfipFElect.enFacturaDet Det = new WslAfipFElect.enFacturaDet();
+            Det.CbteFch = item.FechaFac;
+            Det.FchVtoPago =item.FechaVto;
+            Det.FchServDesde = item.FechaIni;
+            Det.FchServHasta = item.FechaEnd;
+            Det.Concepto = 2;
+            Det.DocTipo = 80;
+            Det.DocNro = Convert.ToInt64(item.Cuit);
+            Det.CbteDesde = 1;
+            Det.CbteHasta = 1;
+            Det.ImpTotal = item.ImporteTotal;
+            Det.ImpTotConc = 0;
+            Det.ImpNeto = item.ImporteNeto;
+            Det.ImpIVA = 0;
+            Det.ImpTrib = item.ImportePerIB;
+            Det.ImpOpEx = 0;
+            Det.MonId = "PES";
+            Det.MonCotiz = (decimal)1;
+            // al menos en el webservice de testing si informo un cuit que no existe en la bd de afip, rechaza
+            // si el cuit esta bloqueado igual aprueba el cae
+            // si el calculo de base imponible, impuesto y tasa es incorrecto igual devuelve el cae 
+            foreach (cmTributo trib in item.Tributos)
+            {
+                Det.Tributos.Add(new WslAfipFElect.enFacturaTributos()
+                {
+                    Id = trib.IDTributo,
+                    Desc = trib.Descripcion,
+                    BaseImp = trib.BaseImponible,
+                    Alic = trib.Tasa,
+                    Importe = trib.Impuesto
+                });
+            }
+            Facturas.Det.Add(Det);
+            WslAfipFElect.enRespuestaCAE RetVal = null;
+            RetVal = client.GetCae(Facturas);
+
             if (RetVal.WSError)
             {
                 bool wsOk = false;
@@ -306,7 +394,7 @@ namespace App256
                     Thread.Sleep(milliseconds);
                     try
                     {
-                        RetVal = client.CheckCuit(item.Cuit);
+                        RetVal = client.GetCae(Facturas);
                     }
                     catch
                     {
@@ -321,10 +409,44 @@ namespace App256
                 if (!wsOk)
                 {
                     Thread.Sleep(milliseconds);
-                    RetVal = client.CheckCuit(item.Cuit);
+                    RetVal = client.GetCae(Facturas);
                 }
             }
-            item.Valido = RetVal.IsValid;
+
+
+            item.Valido = false;
+            if (RetVal.Autorizado)
+            {
+                item.Cae = RetVal.CAE;
+                item.CaeVto = Bdl256.fnHelper.ConvertToYYYYMMDDDateTime(RetVal.CAEVto);
+                item.DocNum = RetVal.CbteNro;
+                item.Valido = true;
+            }
+            else
+            {
+                if (RetVal.Errores != null)
+                {
+                    if (RetVal.Errores.Count != 0)
+                    {
+                        item.ErrorMsg = "ERRORES: ";
+                        foreach (WslAfipFElect.enRespuestaError err in RetVal.Errores)
+                        {
+                            item.ErrorMsg = item.ErrorMsg + err.Code + " " + err.Msg + Environment.NewLine;
+                        }
+                    }
+                }
+                if (RetVal.Observaciones != null)
+                {
+                    if (RetVal.Observaciones.Count != 0)
+                    {
+                        item.ErrorMsg = item.ErrorMsg + "OBSERVACIONES: ";
+                        foreach (WslAfipFElect.enRespuestaObs obs in RetVal.Observaciones)
+                        {
+                            item.ErrorMsg = item.ErrorMsg + obs.Obs + Environment.NewLine;
+                        }
+                    }
+                }
+            }
         }
         #endregion
     }
@@ -332,10 +454,8 @@ namespace App256
     #region enInvoice
     public class enInvoice
     {
-        public DateTime FechaFac { get; set; }
-        public DateTime FechaVto { get; set; }
-        public DateTime FechaIni { get; set; }
-        public DateTime FechaEnd { get; set; }
+        public DateTime TmpFec { get; set; }
+        public int TmpNum { get; set; }
         public int ClienteID { get; set; }
         public string Cliente { get; set; }
         public string Cuit { get; set; }
@@ -345,13 +465,14 @@ namespace App256
         public decimal ImporteNeto { get; set; }
         public decimal ImportePerIB { get; set; }
         public decimal ImporteTotal { get; set; }
+        public int DocNum { get; set; }
         public string Cae { get; set; }
         public DateTime CaeVto { get; set; }
     }
     #endregion
 
     #region cmTributo
-    public  class cmTributo: Edl256.cmBaseINPC
+    public class cmTributo : Edl256.cmBaseINPC
     {
         public int IDTributo { get; set; }
         public string Descripcion { get; set; }
@@ -368,6 +489,8 @@ namespace App256
         private int _docid;
         private string _doclet;
         private string _doc;
+        private int _tmpnum;
+        private DateTime _tmpfec;
         private int _docpto;
         private int _docnum;
         private DateTime _fechafac;
@@ -419,6 +542,16 @@ namespace App256
         {
             get { return _doc; }
             set { _doc = value; RaisePropertyChanged("Doc"); }
+        }
+        public int TmpNum
+        {
+            get { return _tmpnum; }
+            set { _tmpnum = value; RaisePropertyChanged("TmpNum"); }
+        }
+        public DateTime TmpFec
+        {
+            get { return _tmpfec; }
+            set { _tmpfec = value; RaisePropertyChanged("TmpFec"); }
         }
         public int DocPto
         {
@@ -546,7 +679,7 @@ namespace App256
             get
             {
                 string RetVal = "";
-                if (ImporteDif > 0 || ImportePerIB!=ImporteImpuesto)
+                if (ImporteDif > 0 || ImportePerIB != ImporteImpuesto)
                 {
                     RetVal = "yellow";
                 }
@@ -554,7 +687,7 @@ namespace App256
                 {
                     if (Valido != null)
                     {
-                        if (!String.IsNullOrEmpty(Cae))
+                        if (String.IsNullOrEmpty(Cae))
                             RetVal = "red";
                         else
                             RetVal = "green";
@@ -599,7 +732,7 @@ namespace App256
     public class cmTesting7 : Edl256.cmBaseINPC
     {
         #region Fields
-        private bool _testing=true;
+        private bool _testing = true;
         private string _cuit;
         private string _doclet;
         private int _docpto;
@@ -710,14 +843,51 @@ namespace App256
             {
                 Edl256.FullObservableCollection<dgInvoice> oEntities = new Edl256.FullObservableCollection<dgInvoice>();
                 System.Data.DataTable dt = oDal.GetData(SQLCommand);
+                int docid = 0;
                 foreach (DataRow dr in dt.Rows)
                 {
-                    dgInvoice oEntity = new dgInvoice();
-                    oEntity.ClienteID = Bdl256.fnHelper.ConvertToInt32(dr["ClienteID"]);
-                    oEntity.Cliente = dr["Cliente"].ToString().Trim();
-                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.ConceptoID = Bdl256.fnHelper.ConvertToInt32(dr["ConceptoID"]);
-                    oEntities.Add(oEntity);
+                    if (docid != Bdl256.fnHelper.ConvertToInt32(dr["DocID"]))
+                    {
+                        dgInvoice oEntity = new dgInvoice();
+                        oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                        oEntity.Doc = dr["Doc"].ToString().Trim();
+                        oEntity.DocLet = dr["DocLet"].ToString().Trim();
+                        oEntity.TmpNum = Bdl256.fnHelper.ConvertToInt32(dr["TmpNum"]);
+                        oEntity.TmpFec = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                        oEntity.ClienteID = Bdl256.fnHelper.ConvertToInt32(dr["ClienteID"]);
+                        oEntity.Cliente = dr["Cliente"].ToString().Trim();
+                        oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                        oEntity.ConceptoID = Bdl256.fnHelper.ConvertToInt32(dr["ConceptoID"]);
+                        oEntity.Concepto = dr["Concepto"].ToString().Trim();
+                        oEntity.ImporteTotal = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTotal"]);
+                        oEntity.ImportePerIB = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTributos"]);
+                        oEntity.ImporteNeto = Bdl256.fnHelper.ConvertToDecimal(dr["AmountNeto"]);
+                        oEntities.Add(oEntity);
+                        docid = oEntity.DocID;
+                    }
+                }
+                foreach (DataRow dr in dt.Rows)
+                {
+                    if (Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]) != 0)
+                    {
+                        docid = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                        cmTributo oEntity = new cmTributo()
+                        {
+                            IDTributo = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]),
+                            Descripcion = dr["TaxName"].ToString().Trim(),
+                            BaseImponible = Bdl256.fnHelper.ConvertToDecimal(dr["AmountBase"]),
+                            Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]),
+                            Impuesto = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"])
+                        };
+                        foreach (dgInvoice item in oEntities)
+                        {
+                            if (item.DocID == docid)
+                            {
+                                item.Tributos.Add(oEntity);
+                                break;
+                            }
+                        }
+                    }
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Cuit));
             }
