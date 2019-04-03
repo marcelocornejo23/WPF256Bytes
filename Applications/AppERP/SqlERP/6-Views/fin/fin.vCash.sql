@@ -7,6 +7,7 @@ As
 	Select a.CashID,a.Name,a.ShortName,a.Active,a.Enabled,
 		a.accountid,AccountName=isnull(c.Name,''),
 		a.currencyid,currencyname=isnull(b.name,''),
+		currency=isnull(b.currency,''),
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [fin].[Cash] a
 		Left Outer Join [fin].[Currencies] b On a.currencyid=b.currencyid

@@ -63,6 +63,7 @@ namespace BrlERP
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
                     oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.BTypeName = dr["BTypeName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }

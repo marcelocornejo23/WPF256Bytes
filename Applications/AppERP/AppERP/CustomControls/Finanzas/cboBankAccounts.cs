@@ -46,6 +46,44 @@ namespace AppERP
         #endregion
     }
 
+    public class ccCboBankCtaRep : Wpf256.CustomControls.ccLblComboMul
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlERP.brBankAccounts oBrl = new BrlERP.brBankAccounts();
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    if (!String.IsNullOrEmpty(val.SearchText))
+                    {
+                        List<EdlERP.enBankAccount> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
+                        {
+                            IdInt = y.BankID,
+                            Name = y.Name.ToString(),
+                            Active = y.Active,
+                            ValStr0 = Wpf256.BaseHelper.StrZero(y.BankID, 3),
+                            ValStr1 = y.Name,
+                            ValStr2 = y.Currency,
+                            ValStr3 = y.BTypeName
+                        }).ToList());
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
     public class ccCboBankAccounts : Wpf256.CustomControls.ccLblComboMul
     {
         #region UpdList

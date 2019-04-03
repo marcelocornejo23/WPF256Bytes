@@ -51,6 +51,8 @@ namespace BrlERP
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

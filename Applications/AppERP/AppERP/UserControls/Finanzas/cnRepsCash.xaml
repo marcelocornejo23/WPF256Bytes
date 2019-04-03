@@ -15,9 +15,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <my:ccCboCash Grid.Row="1" x:Name="CashID" 
-            Key="Caja:" valBinding="true" valWidth="250"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboCashRep Grid.Row="1" x:Name="CashID" 
+            Style="{DynamicResource gerCashStyle}"/>
         <cc:ccLblDatePicker Grid.Row="2" x:Name="DateIni" 
             Key="Desde:" valBinding="True"
             Style="{DynamicResource wpfDateStyle}"/>

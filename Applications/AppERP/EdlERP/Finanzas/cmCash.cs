@@ -15,6 +15,7 @@ namespace EdlERP
         public string AccountName { get; set; }
         public string CurrencyID { get; set; }
         public string CurrencyName { get; set; }
+        public string Currency { get; set; }
     }
     #endregion
 

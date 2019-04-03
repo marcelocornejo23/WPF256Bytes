@@ -21,6 +21,7 @@ namespace EdlERP
         public string AccPTraID { get; set; }
         public int CurrencyID { get; set; }
         public string CurrencyName { get; set; }
+        public string Currency { get; set; }
         public string BTypeName { get; set; }
         public int Hsa  { get; set; }
         public string CityName { get; set; }
