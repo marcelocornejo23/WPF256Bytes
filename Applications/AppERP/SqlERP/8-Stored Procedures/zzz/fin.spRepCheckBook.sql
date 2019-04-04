@@ -1,0 +1,170 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspRepCheckPBook]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckPBook]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspRepCheckPSupp]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckPSupp]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspRepCheckPCust]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckPCust]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspRepCheckPVarE]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckPVarE]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspRepCheckPVarI]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckPVarI]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspRepCheckDepos]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckDepos]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspRepCheckTPend]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckTPend]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspRepCheckTRech]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckTRech]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspRepCheckTRPen]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckTRPen]
+GO
+
+Create Procedure [fin].[uspRepCheckPBook]
+(
+	@BankID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount
+			From [fin].[vCheckPBook] a
+			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
+				and (@BankID=0 or a.BankID=@BankID)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Procedure [fin].[uspRepCheckPSupp]
+(
+	@SupplierID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
+			b.Supplierid,b.SupplierName,b.CityName,b.ProvinceID,a.Doc
+			From [fin].[vCheckPBook] a
+			Left Outer Join [pur].[vPayments] b On a.DocID=b.DocID
+			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
+				and substring(a.Doc,1,2)='OP'
+				and (@SupplierID=0 or a.BankID=@SupplierID)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Procedure [fin].[uspRepCheckPCust]
+(
+	@CustomerID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
+			b.CustomerID,b.CustomerName,b.CityName,b.ProvinceID,
+			a.DocIDI,DocIDO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocIDO end
+			From [fin].[vCheckTBook] a
+			Left Outer Join [sal].[vPayments] b On a.DocIDI=b.DocID
+			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
+				and substring(a.DocI,1,2)='RE'
+				and (@CustomerID=0 or a.BankID=@CustomerID)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Procedure [fin].[uspRepCheckPVarE]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
+			b.Description,a.Doc
+			From [fin].[vCheckPBook] a
+			Left Outer Join [fin].[vPaymentsVarE] b On a.DocID=b.DocID
+			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
+				and substring(a.Doc,1,2)='PG'
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Procedure [fin].[uspRepCheckPVarI]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
+			b.Description,a.DocI,
+			DocIDO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocIDO end
+			From [fin].[vCheckTBook] a
+			Left Outer Join [fin].[vPaymentsVarI] b On a.DocIDI=b.DocID
+			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
+				and substring(a.DocI,1,2)='IV'
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Procedure [fin].[uspRepCheckTPend]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount
+			From [fin].[vCheckTBook] a
+			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
+				and a.DocIDO=0
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
