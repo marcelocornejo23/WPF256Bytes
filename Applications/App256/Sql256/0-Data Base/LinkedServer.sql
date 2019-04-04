@@ -103,5 +103,9 @@ Return
 	)
 GO
 
-Select * From  [Sales].[ufnFacturacion]('20190316')
+Select * From  [Sales].[ufnFacturacion]('20190311')
 
+-- no tiene grabadas las percepciones en peribookpasivo
+Select * From Sales.Invoices Where SUCNO=5 and docno=540579
+select * from Accounting.PerIBBookPasivo where docid=2191329
+select * from Accounting.EntryDetails where EntryID=2008654

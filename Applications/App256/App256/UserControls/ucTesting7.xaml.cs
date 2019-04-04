@@ -104,6 +104,8 @@ namespace App256
         #region btnProces
         private void btnProces_Click(object sender, RoutedEventArgs e)
         {
+            string wsAfipCertificatePathTest = "C:\\256Bytes\\Certificates\\RosfarTesting\\CertificadoPruebaDR2019.pfx";
+            string wsAfipCuit = "30698255141";
             try
             {
                 App256.cmTesting7 obj = (App256.cmTesting7)DataContext;
@@ -111,8 +113,7 @@ namespace App256
                 System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsfe"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaa"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrlTest"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipCertificatePathTest"),
-                    obj.Testing, System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipCuit"),
+                    wsAfipCertificatePathTest,obj.Testing, wsAfipCuit,
                     Wpf256.bcApplication._UserLog);
                 btnProces.IsEnabled = false;
                 btnCancel.IsEnabled = false;
@@ -132,40 +133,40 @@ namespace App256
                     dtgInvoices.SelectedIndex = index;
                     dtgInvoices.ScrollIntoView(dtgInvoices.SelectedItem);
                     pgbProcess.Update(index);
-                    //if (index == 5)
+                    //if (index == 1)
                     //{
                     //    break;
                     //}
                 }
-                pgbProcess.Begin(obj.Invoices.Count);
-                index = 0;
-                foreach (dgInvoice item in obj.Invoices)
-                {
-                    index++;
-                    if (item.ErrorMsg == "WS-ERROR")
-                    {
-                        GetCae(client, item);
-                        obj.SetTotales();
-                        dtgInvoices.SelectedIndex = index;
-                        dtgInvoices.ScrollIntoView(dtgInvoices.SelectedItem);
-                    }
-                    pgbProcess.Update(index);
-                }
-                pgbProcess.Begin(obj.Invoices.Count);
-                index = 0;
-                foreach (dgInvoice item in obj.Invoices)
-                {
-                    index++;
-                    if (item.ErrorMsg == "WS-ERROR")
-                    {
-                        GetCae(client, item);
-                        obj.SetTotales();
-                        dtgInvoices.SelectedIndex = index;
-                        dtgInvoices.ScrollIntoView(dtgInvoices.SelectedItem);
-                    }
-                    pgbProcess.Update(index);
-                }
-                WriteExcel(obj.FilePath, obj.FileName);
+                //pgbProcess.Begin(obj.Invoices.Count);
+                //index = 0;
+                //foreach (dgInvoice item in obj.Invoices)
+                //{
+                //    index++;
+                //    if (item.ErrorMsg == "WS-ERROR")
+                //    {
+                //        GetCae(client, item);
+                //        obj.SetTotales();
+                //        dtgInvoices.SelectedIndex = index;
+                //        dtgInvoices.ScrollIntoView(dtgInvoices.SelectedItem);
+                //    }
+                //    pgbProcess.Update(index);
+                //}
+                //pgbProcess.Begin(obj.Invoices.Count);
+                //index = 0;
+                //foreach (dgInvoice item in obj.Invoices)
+                //{
+                //    index++;
+                //    if (item.ErrorMsg == "WS-ERROR")
+                //    {
+                //        GetCae(client, item);
+                //        obj.SetTotales();
+                //        dtgInvoices.SelectedIndex = index;
+                //        dtgInvoices.ScrollIntoView(dtgInvoices.SelectedItem);
+                //    }
+                //    pgbProcess.Update(index);
+                //}
+                WriteExcel(obj.FilePath, obj.FileName, obj.DateFac);
             }
             catch (Exception ex)
             {
@@ -219,9 +220,9 @@ namespace App256
         #endregion
 
         #region Excel
-        private void WriteExcel(string FilePath, string FileName)
+        private void WriteExcel(string FilePath, string FileName, DateTime DateFac)
         {
-            FileName = FileName + "_" + BaseHelper.DateToTime(DateTime.Now);
+            FileName = FileName + "_" + BaseHelper.DateToYYYYMMDD(DateFac);
             App256.cmTesting7 obj = (App256.cmTesting7)DataContext;
             List<dgInvoice> oCol = obj.Invoices.Where(x => x.Flag == "green").ToList();
             List<enInvoice> FacturasAprobadas = new List<enInvoice>();
@@ -242,7 +243,8 @@ namespace App256
                     ImportePerIB = oCol[i].ImportePerIB,
                     ImporteTotal = oCol[i].ImporteTotal,
                     TmpFec = oCol[i].TmpFec,
-                    TmpNum = oCol[i].TmpNum
+                    TmpNum = oCol[i].TmpNum,
+                    ErrorMsg= oCol[i].ErrorMsg
                 });
             }
 
@@ -265,7 +267,8 @@ namespace App256
                     ImportePerIB = oCol[i].ImportePerIB,
                     ImporteTotal = oCol[i].ImporteTotal,
                     TmpFec = oCol[i].TmpFec,
-                    TmpNum = oCol[i].TmpNum
+                    TmpNum = oCol[i].TmpNum,
+                    ErrorMsg = oCol[i].ErrorMsg
                 });
 
             }
@@ -288,7 +291,8 @@ namespace App256
                     ImportePerIB = oCol[i].ImportePerIB,
                     ImporteTotal = oCol[i].ImporteTotal,
                     TmpFec = oCol[i].TmpFec,
-                    TmpNum = oCol[i].TmpNum
+                    TmpNum = oCol[i].TmpNum,
+                    ErrorMsg = oCol[i].ErrorMsg
                 });
             }
 
@@ -468,6 +472,7 @@ namespace App256
         public int DocNum { get; set; }
         public string Cae { get; set; }
         public DateTime CaeVto { get; set; }
+        public string ErrorMsg { get; set; }
     }
     #endregion
 
