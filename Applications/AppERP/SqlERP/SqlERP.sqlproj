@@ -257,6 +257,7 @@
     <None Include="8-Stored Procedures\zzz\fin.spRepBankBook.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spRepCashBook.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spRepCheckBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spRepTransTBook.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
