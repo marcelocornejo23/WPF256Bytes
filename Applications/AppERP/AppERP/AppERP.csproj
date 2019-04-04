@@ -316,6 +316,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>dsRepPeriod.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Reports\Finanzas\dsRepFinanzas.cs">
+      <DependentUpon>dsRepFinanzas.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Reports\Finanzas\dsRepFinanzas.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -333,8 +336,26 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Finanzas\rpTransTPen.cs">
-      <DependentUpon>rpTransTPen.rpt</DependentUpon>
+    <Compile Include="Reports\Finanzas\rpCheckBook.cs">
+      <DependentUpon>rpCheckBook.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Finanzas\rpTransTBookC.cs">
+      <DependentUpon>rpTransTBookC.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Finanzas\rpCheckPend.cs">
+      <DependentUpon>rpCheckPend.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Finanzas\rpTransTBookP.cs">
+      <DependentUpon>rpTransTBookP.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1354,9 +1375,21 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpCashTransfers.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Finanzas\rpTransTPen.rpt">
+    <EmbeddedResource Include="Reports\Finanzas\rpCheckBook.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpTransTPen.cs</LastGenOutput>
+      <LastGenOutput>rpCheckBook.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Finanzas\rpTransTBookC.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpTransTBookC.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Finanzas\rpCheckPend.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpCheckPend.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Finanzas\rpTransTBookP.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpTransTBookP.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Finanzas\rpPaymentsVar.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
