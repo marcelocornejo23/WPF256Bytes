@@ -698,11 +698,11 @@
     <Compile Include="UserControls\Finanzas\cnRepFDocs.xaml.cs">
       <DependentUpon>cnRepFDocs.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnRepsBankAccounts.xaml.cs">
-      <DependentUpon>cnRepsBankAccounts.xaml</DependentUpon>
+    <Compile Include="UserControls\Finanzas\cnRepsBankBook.xaml.cs">
+      <DependentUpon>cnRepsBankBook.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnRepsCash.xaml.cs">
-      <DependentUpon>cnRepsCash.xaml</DependentUpon>
+    <Compile Include="UserControls\Finanzas\cnRepsCashBook.xaml.cs">
+      <DependentUpon>cnRepsCashBook.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Finanzas\cnRepsChecks.xaml.cs">
       <DependentUpon>cnRepsChecks.xaml</DependentUpon>
@@ -1168,11 +1168,11 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Finanzas\cnRepsBankAccounts.xaml">
+    <Page Include="UserControls\Finanzas\cnRepsBankBook.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Finanzas\cnRepsCash.xaml">
+    <Page Include="UserControls\Finanzas\cnRepsCashBook.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -85,7 +85,7 @@ Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
 			b.CustomerID,b.CustomerName,b.CityName,b.ProvinceID,
-			a.DocIDI,DocIDO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocIDO end
+			a.DocI,DocO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
 			From [fin].[vCheckTBook] a
 			Left Outer Join [sal].[vPayments] b On a.DocIDI=b.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
@@ -133,7 +133,7 @@ Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
 			b.Description,a.DocI,
-			DocIDO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocIDO end
+			DocI=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
 			From [fin].[vCheckTBook] a
 			Left Outer Join [fin].[vPaymentsVarI] b On a.DocIDI=b.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
@@ -168,3 +168,59 @@ Begin
 End
 GO
 
+Create Procedure [fin].[uspRepCheckTRech]
+(
+	@CustomerID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
+			b.CustomerID,b.CustomerName,b.CityName,b.ProvinceID,a.StdID,a.DocI,
+			DocO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end,
+			DocD=case when d.Doc is null then 'PENDIENTE' else d.Doc end
+			From [fin].[vCheckTBook] a
+			Left Outer Join [sal].[vPayments] b On a.DocIDI=b.DocID
+			Left Outer Join [sal].[InvDesCheck] c On a.TBankID=c.TBankID
+			Left Outer Join [sal].[Accounts] d On c.DocID=d.DocID
+			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
+				and substring(a.DocI,1,2)='RE' 
+				and a.StdID<>' ' 
+				and (@CustomerID=0 or b.CustomerID=@CustomerID)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Procedure [fin].[uspRepCheckTRPen]
+(
+	@CustomerID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
+			b.CustomerID,b.CustomerName,b.CityName,b.ProvinceID,a.StdID,a.DocI,
+			DocO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
+			From [fin].[vCheckTBook] a
+			Left Outer Join [sal].[vPayments] b On a.DocIDI=b.DocID
+			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
+				and substring(a.DocI,1,2)='RE' 
+				and a.StdID='R' 
+				and (@CustomerID=0 or b.CustomerID=@CustomerID)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO

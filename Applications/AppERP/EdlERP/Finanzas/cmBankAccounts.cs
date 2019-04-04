@@ -214,13 +214,6 @@ namespace EdlERP
     }
     #endregion
 
-    #region rfBankAccount
-    public class rfBankAccount : Edl256.cmReps
-    {
-        public int BankID { get; set; }
-    }
-    #endregion
-
     #region enBankTrans
     public class enBankTrans
     {

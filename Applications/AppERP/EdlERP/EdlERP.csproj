@@ -98,9 +98,11 @@
     <Compile Include="Estadisticas\cmSttReports.cs" />
     <Compile Include="Finanzas\cmBankAccounts.cs" />
     <Compile Include="Finanzas\cmBankAccountTypes.cs" />
+    <Compile Include="Finanzas\cmBankBook.cs" />
     <Compile Include="Finanzas\cmBankExpenses.cs" />
     <Compile Include="Finanzas\cmBanks.cs" />
     <Compile Include="Finanzas\cmCash.cs" />
+    <Compile Include="Finanzas\cmCashBook.cs" />
     <Compile Include="Finanzas\cmCheckPBook.cs" />
     <Compile Include="Finanzas\cmChecks.cs" />
     <Compile Include="Finanzas\cmChecksBook.cs" />

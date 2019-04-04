@@ -76,13 +76,6 @@ namespace EdlERP
     }
     #endregion
 
-    #region rfCash
-    public class rfCash : Edl256.cmReps
-    {
-        public int BankID { get; set; }
-    }
-    #endregion
-
     #region dgCashDocs
     public class dgCashDocs : Edl256.dgRowCrud
     {

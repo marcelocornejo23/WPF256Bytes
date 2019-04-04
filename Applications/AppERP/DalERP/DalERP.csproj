@@ -94,9 +94,11 @@
     <Compile Include="Deudores\daSubAccounts.cs" />
     <Compile Include="Finanzas\daBankAccounts.cs" />
     <Compile Include="Finanzas\daBankAccountTypes.cs" />
+    <Compile Include="Finanzas\daBankBook.cs" />
     <Compile Include="Finanzas\daBankExpenses.cs" />
     <Compile Include="Finanzas\daBanks.cs" />
     <Compile Include="Finanzas\daCash.cs" />
+    <Compile Include="Finanzas\daCashBook.cs" />
     <Compile Include="Finanzas\daCheckPBook.cs" />
     <Compile Include="Finanzas\daChecksBook.cs" />
     <Compile Include="Finanzas\daCheckTBook.cs" />

@@ -98,6 +98,7 @@
     <Compile Include="Deudores\brSRepInvoices.cs" />
     <Compile Include="Deudores\brSRepPayments.cs" />
     <Compile Include="Deudores\brSubAccounts.cs" />
+    <Compile Include="Finanzas\brBankBook.cs" />
     <Compile Include="Finanzas\brBankExpenses.cs" />
     <Compile Include="Finanzas\brBanks.cs" />
     <Compile Include="Deudores\brCustomerTypes.cs" />
@@ -105,6 +106,7 @@
     <Compile Include="Finanzas\brBankAccounts.cs" />
     <Compile Include="Finanzas\brBankAccountTypes.cs" />
     <Compile Include="Finanzas\brCash.cs" />
+    <Compile Include="Finanzas\brCashBook.cs" />
     <Compile Include="Finanzas\brCheckPBook.cs" />
     <Compile Include="Finanzas\brCheckTBook.cs" />
     <Compile Include="Finanzas\brCheksBook.cs" />
