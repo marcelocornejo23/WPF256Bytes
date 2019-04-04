@@ -252,6 +252,8 @@
     <None Include="8-Stored Procedures\zzz\pur.spRepAccounts.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spRepDocs.sql" />
     <None Include="8-Stored Procedures\zzz\fin.vCash.sql" />
+    <None Include="2-Tables\fin\fin.tbCheckFBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.vBankBook.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
