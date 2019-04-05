@@ -6,6 +6,79 @@ using System.Threading.Tasks;
 
 namespace EdlERP.Deudores
 {
+    #region dgDiscFinc
+    public class dgDiscFinc : Edl256.dgDocDetail
+    {
+        private int _entityid;
+        private string _entityname;
+        private string _doc;
+        private DateTime _expdate;
+        private DateTime _docdate;
+        private DateTime _findate;
+        private decimal _discfinc;
+        private decimal _amountdoc;
+
+        #region Properties
+        public int EntityID
+        {
+            get { return _entityid; }
+            set { _entityid = value; RaisePropertyChanged("EntityID"); }
+        }
+        public string EntityName
+        {
+            get { return _entityname; }
+            set { _entityname = value; RaisePropertyChanged("EntityName"); }
+        }
+        public string Doc
+        {
+            get { return _doc; }
+            set { _doc = value; RaisePropertyChanged("Doc"); }
+        }
+        public DateTime ExpDate
+        {
+            get { return _expdate; }
+            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public DateTime FinDate
+        {
+            get { return _findate; }
+            set { _findate = value; RaisePropertyChanged("FinDate"); }
+        }
+        public decimal DiscFinc
+        {
+            get { return _discfinc; }
+            set
+            {
+                _discfinc = value;
+                RaisePropertyChanged("DiscFinc");
+                RaisePropertyChanged("AmountDto");
+            }
+        }
+        public decimal AmountDoc
+        {
+            get { return _amountdoc; }
+            set
+            {
+                _amountdoc = value;
+                RaisePropertyChanged("AmountDoc");
+                RaisePropertyChanged("AmountDto");
+            }
+        }
+        public decimal AmountDto
+        {
+            get
+            {
+                return Math.Round(AmountDoc * DiscFinc / 100, 2);
+            }
+        }
+        #endregion
+    }
+    #endregion
     public class cmDocPayments : EdlERP.Finanzas.cmDocFincBInv
     {
         #region Fields
@@ -47,10 +120,38 @@ namespace EdlERP.Deudores
         public int SInvTypeID { get; set; }
         #endregion
 
+        #region Detail
+        public Edl256.FullObservableCollection<dgDiscFinc> DiscFinc = new Edl256.FullObservableCollection<dgDiscFinc>();
+
         public cmDocPayments()
         {
             Entity = new EdlERP.cmCustomer();
+            DiscFinc.CollectionChanged += DiscFinc_CollectionChanged;
         }
+
+        private void DiscFinc_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumAmountDto");
+        }
+        #endregion
+
+        #region SubTotales
+        public decimal SumAmountDto
+        {
+            get { return DiscFinc.Select(x => x.AmountDto).Sum(); }
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            BaseResetList();
+            FincResetList();
+            if (Invoices != null) Invoices.Clear();
+            if (AccRel != null) AccRel.Clear();
+            if (DiscFinc != null) DiscFinc.Clear();
+        }
+        #endregion
 
         #region SetTotal
         public override void SetTotal()
