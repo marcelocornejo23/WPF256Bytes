@@ -73,18 +73,61 @@ namespace AppERP
                                 item.CheckNum,
                                 bankname,
                                 item.Amount,
-                                "","","","");
+                                "", "", "", "");
                         }
                         oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckPend(), dt, oCF);
                         break;
                     #endregion
                     case 1:
-                        #region CheckPBook
-                        List<EdlERP.rpCheckBook> oCol1 = oBiz.RepCheckPBook(obj.BankID,
+                        #region CheckDepos
+                        List<EdlERP.rpCheckBook> oCol1 = oBiz.RepCheckDepos(obj.BankID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList1)
+                        {
+                            string entityname = item.EntityName.Trim() + "     " + item.BankAccount.Trim() + " " + item.BTypeName.Trim();
+                            dt.AdddtChecksRow(item.CheckDate,
+                                item.CheckNum,
+                                item.BankName,
+                                item.Amount,
+                                Wpf256.BaseHelper.StrZero(item.EntityID, 5),
+                                entityname,
+                                item.DocI,
+                                item.DocO);
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckPend(), dt, oCF);
+                        break;
+                    #endregion
+                    case 2:
+                        #region CheckPBook
+                        List<EdlERP.rpCheckBook> oCol2 = oBiz.RepCheckPBook(obj.BankID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList2 = oCol2.OrderBy(x => x.CheckDate);
+                        foreach (EdlERP.rpCheckBook item in SortedList2)
+                        {
+                            string entityname = item.BankName.Trim() + "     " + item.BankAccount.Trim();
+                            string bankname = item.BankName.Trim() + "     " + item.ProvinceID + " " + item.CityName.Trim();
+                            dt.AdddtChecksRow(item.CheckDate,
+                                item.CheckNum,
+                                bankname,
+                                item.Amount,
+                                Wpf256.BaseHelper.StrZero(item.EntityID, 5),
+                                entityname,
+                                item.DocI,
+                                item.DocO);
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckPend(), dt, oCF);
+                        break;
+                    #endregion
+                    case 3:
+                        #region CheckPCust
+                        List<EdlERP.rpCheckBook> oCol3 = oBiz.RepCheckPCust(obj.CustomerID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList3 = oCol3.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
+                        foreach (EdlERP.rpCheckBook item in SortedList3)
                         {
                             string entityname = item.EntityName.Trim() + "     " + item.EntityProvinceID + " " + item.EntityCityName.Trim();
                             dt.AdddtChecksRow(item.CheckDate,
@@ -93,11 +136,115 @@ namespace AppERP
                                 item.Amount,
                                 Wpf256.BaseHelper.StrZero(item.EntityID, 5),
                                 entityname,
-                                item.DocI, 
+                                item.DocI,
                                 item.DocO);
                         }
                         oCF.Clear();
-                        FormRep.BuildReport(new Reports.Finanzas.rpCheckPend(), dt, oCF);
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
+                        break;
+                    #endregion
+                    case 4:
+                        #region CheckPVarI
+                        List<EdlERP.rpCheckBook> oCol4 = oBiz.RepCheckPVarI(
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList4 = oCol4.OrderBy(x => x.DocI).ThenBy(x => x.CheckDate);
+                        foreach (EdlERP.rpCheckBook item in SortedList4)
+                        {
+                            string bankname = item.BankName.Trim() + "     " + item.ProvinceID + " " + item.CityName.Trim();
+                            dt.AdddtChecksRow(item.CheckDate,
+                                item.CheckNum,
+                                bankname,
+                                item.Amount,
+                                item.DocI.Substring(9, 5),
+                                item.EntityName,
+                                item.DocI,
+                                item.DocO);
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
+                        break;
+                    #endregion
+                    case 5:
+                        #region CheckPSupp
+                        List<EdlERP.rpCheckBook> oCol5 = oBiz.RepCheckPSupp(obj.SupplierID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList5 = oCol5.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
+                        foreach (EdlERP.rpCheckBook item in SortedList5)
+                        {
+                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvinceID + " " + item.EntityCityName.Trim();
+                            dt.AdddtChecksRow(item.CheckDate,
+                                item.CheckNum,
+                                item.BankName,
+                                item.Amount,
+                                Wpf256.BaseHelper.StrZero(item.EntityID, 5),
+                                entityname,
+                                item.DocI,
+                                "");
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
+                        break;
+                    #endregion
+                    case 6:
+                        #region CheckPVarE
+                        List<EdlERP.rpCheckBook> oCol6 = oBiz.RepCheckPVarE(
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList6 = oCol6.OrderBy(x=>x.DocI).ThenBy(x => x.CheckDate);
+                        foreach (EdlERP.rpCheckBook item in SortedList6)
+                        {
+                            dt.AdddtChecksRow(item.CheckDate,
+                                item.CheckNum,
+                                item.BankName,
+                                item.Amount,
+                                item.DocI.Substring(9,5),
+                                item.EntityName,
+                                item.DocI,
+                                "");
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
+                        break;
+                    #endregion
+                    case 7:
+                        #region CheckTRech
+                        List<EdlERP.rpCheckBook> oCol7 = oBiz.RepCheckTRech(obj.CustomerID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList7 = oCol7.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
+                        foreach (EdlERP.rpCheckBook item in SortedList7)
+                        {
+                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvinceID + " " + item.EntityCityName.Trim();
+                            dt.AdddtChecksRow(item.CheckDate,
+                                item.CheckNum,
+                                item.BankName,
+                                item.Amount,
+                                Wpf256.BaseHelper.StrZero(item.EntityID, 5),
+                                entityname,
+                                item.DocI,
+                                item.DocO);
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
+                        break;
+                    #endregion
+                    case 8:
+                        #region CheckTRPen
+                        List<EdlERP.rpCheckBook> oCol8 = oBiz.RepCheckTRPen(obj.CustomerID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList8 = oCol8.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
+                        foreach (EdlERP.rpCheckBook item in SortedList8)
+                        {
+                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvinceID + " " + item.EntityCityName.Trim();
+                            dt.AdddtChecksRow(item.CheckDate,
+                                item.CheckNum,
+                                item.BankName,
+                                item.Amount,
+                                Wpf256.BaseHelper.StrZero(item.EntityID, 5),
+                                entityname,
+                                item.DocI,
+                                item.DocO);
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                         #endregion
                 }

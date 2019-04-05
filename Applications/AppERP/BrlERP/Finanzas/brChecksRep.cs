@@ -192,7 +192,7 @@ namespace BrlERP
         #endregion
 
         #region RepCheckDepos
-        public List<EdlERP.rpCheckBook> RepCheckDeposk(int BankID,
+        public List<EdlERP.rpCheckBook> RepCheckDepos(int BankID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
@@ -263,7 +263,7 @@ namespace BrlERP
         #endregion
 
         #region RepCheckTRech
-        public List<EdlERP.rpCheckBook> RepCheckPTRech(int CustomerID,
+        public List<EdlERP.rpCheckBook> RepCheckTRech(int CustomerID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
