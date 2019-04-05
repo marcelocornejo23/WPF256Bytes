@@ -78,6 +78,27 @@ namespace AppERP
                         oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckPend(), dt, oCF);
                         break;
+                    #endregion
+                    case 1:
+                        #region CheckPBook
+                        List<EdlERP.rpCheckBook> oCol1 = oBiz.RepCheckPBook(obj.BankID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList1 = oCol1.OrderBy(x => x.CheckDate);
+                        foreach (EdlERP.rpCheckBook item in SortedList1)
+                        {
+                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvinceID + " " + item.EntityCityName.Trim();
+                            dt.AdddtChecksRow(item.CheckDate,
+                                item.CheckNum,
+                                item.BankName,
+                                item.Amount,
+                                Wpf256.BaseHelper.StrZero(item.EntityID, 5),
+                                entityname,
+                                item.DocI, 
+                                item.DocO);
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckPend(), dt, oCF);
+                        break;
                         #endregion
                 }
             }
