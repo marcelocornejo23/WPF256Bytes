@@ -101,6 +101,7 @@
     <Compile Include="Finanzas\daCashBook.cs" />
     <Compile Include="Finanzas\daCheckPBook.cs" />
     <Compile Include="Finanzas\daChecksBook.cs" />
+    <Compile Include="Finanzas\daChecksRep.cs" />
     <Compile Include="Finanzas\daCheckTBook.cs" />
     <Compile Include="Finanzas\daCurrencies.cs" />
     <Compile Include="Finanzas\daDeposits.cs" />

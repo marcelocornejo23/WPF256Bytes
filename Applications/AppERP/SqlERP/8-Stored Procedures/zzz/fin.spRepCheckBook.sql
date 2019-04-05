@@ -113,7 +113,7 @@ Create Procedure [fin].[uspRepCheckPVarE]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
+		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvinceID,
 			a.CheckDate,a.CheckNum,a.Amount,
 			b.Description,a.Doc
 			From [fin].[vCheckPBook] a

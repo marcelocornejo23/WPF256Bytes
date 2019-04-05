@@ -34,6 +34,7 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES EMITIDOS EN PAGOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES EMITIDOS EN PAGOS VARIOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES RECHAZADOS" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES RECHAZADOS ND PENDIENTE" });
             InitializeComponent();
         }
 
@@ -42,8 +43,11 @@ namespace AppERP
         {
             EdlERP.rfCashBook obj = (EdlERP.rfCashBook)_oEntContext;
             BankID.IsEnabled = obj.Report == 1 ? true : false;
-            CustomerID.IsEnabled = obj.Report == 3 ? true : false;
+            BankID.Visibility = obj.Report < 3 || obj.Report == 4 || obj.Report == 6 ? Visibility.Visible : Visibility.Collapsed;
+            CustomerID.IsEnabled = obj.Report == 3 || obj.Report == 7 || obj.Report == 8 ? true : false;
+            CustomerID.Visibility = obj.Report == 3 || obj.Report == 7 || obj.Report == 8 ? Visibility.Visible : Visibility.Collapsed;
             SupplierID.IsEnabled = obj.Report == 5 ? true : false;
+            SupplierID.Visibility = obj.Report == 5 ? Visibility.Visible : Visibility.Collapsed;
         }
         #endregion
 
@@ -53,23 +57,29 @@ namespace AppERP
             try
             {
                 EdlERP.rfCheck obj = (EdlERP.rfCheck)_oEntContext;
-                BrlERP.brCustomers oBiz = new BrlERP.brCustomers();
-                //List<EdlERP.cmCustomer> oCol = oBiz.RepData(obj.Report, obj.CustomerGroupID, obj.CustomerLevelID,
-                //    Wpf256.bcApplication._UserLog);
-                //var SortedList = oCol.OrderBy(x => x.CustomerGroupName).ThenBy(x => x.CustomerName);
-                //Reports.dsRepUtilidades.dtCustomersDataTable dt = new Reports.dsRepUtilidades.dtCustomersDataTable();
-                //foreach (EdlERP.cmCustomer oEnt in SortedList)
-                //{
-                //    dt.AdddtCustomersRow(Wpf256.BaseHelper.StrZero(oEnt.CustomerID, 3),
-                //        oEnt.CustomerName,
-                //        Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
-                //        oEnt.Resolution,
-                //        oEnt.FormZoom,
-                //        oEnt.CustomerGroupName,
-                //        oEnt.CustomerLevelName);
-                //}
-                //oCF.Clear();
-                //FormRep.BuildReport(new Reports.rfEntrys(), dt, oCF);
+                BrlERP.brChecksRep oBiz = new BrlERP.brChecksRep();
+                Reports.Finanzas.dsRepFinanzas.dtChecksDataTable dt = new Reports.Finanzas.dsRepFinanzas.dtChecksDataTable();
+                switch (obj.Report)
+                {
+                    case 0:
+                        #region CheckTPend
+                        List<EdlERP.rpCheckBook> oCol0 = oBiz.RepCheckTPend(
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList0 = oCol0.OrderBy(x => x.CheckDate);
+                        foreach (EdlERP.rpCheckBook item in SortedList0)
+                        {
+                            string bankname = item.BankName.Trim() + "     " + item.ProvinceID + " " + item.CityName.Trim();
+                            dt.AdddtChecksRow(item.CheckDate,
+                                item.CheckNum,
+                                bankname,
+                                item.Amount,
+                                "","","","");
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckPend(), dt, oCF);
+                        break;
+                        #endregion
+                }
             }
             catch (Exception exCmd)
             {

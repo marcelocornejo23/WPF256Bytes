@@ -108,6 +108,7 @@
     <Compile Include="Finanzas\brCash.cs" />
     <Compile Include="Finanzas\brCashBook.cs" />
     <Compile Include="Finanzas\brCheckPBook.cs" />
+    <Compile Include="Finanzas\brChecksRep.cs" />
     <Compile Include="Finanzas\brCheckTBook.cs" />
     <Compile Include="Finanzas\brCheksBook.cs" />
     <Compile Include="Finanzas\brCurrencies.cs" />
