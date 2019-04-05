@@ -16,14 +16,14 @@ namespace AppERP.Reports.Finanzas {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpTransTBookC : ReportClass {
+    public class rpTransTBook : ReportClass {
         
-        public rpTransTBookC() {
+        public rpTransTBook() {
         }
         
         public override string ResourceName {
             get {
-                return "rpTransTBookC.rpt";
+                return "rpTransTBook.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppERP.Reports.Finanzas {
         
         public override string FullResourceName {
             get {
-                return "AppERP.Reports.Finanzas.rpTransTBookC.rpt";
+                return "AppERP.Reports.Finanzas.rpTransTBook.rpt";
             }
             set {
                 // Do nothing
@@ -106,9 +106,9 @@ namespace AppERP.Reports.Finanzas {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpTransTBookC : Component, ICachedReport {
+    public class CachedrpTransTBook : Component, ICachedReport {
         
-        public CachedrpTransTBookC() {
+        public CachedrpTransTBook() {
         }
         
         [Browsable(false)]
@@ -145,7 +145,7 @@ namespace AppERP.Reports.Finanzas {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpTransTBookC rpt = new rpTransTBookC();
+            rpTransTBook rpt = new rpTransTBook();
             rpt.Site = this.Site;
             return rpt;
         }

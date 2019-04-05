@@ -1079,8 +1079,6 @@ namespace AppERP.Reports.Finanzas {
             
             private global::System.Data.DataColumn columnImporte;
             
-            private global::System.Data.DataColumn columnEstado;
-            
             private global::System.Data.DataColumn columnComprobante;
             
             private global::System.Data.DataColumn columnEntidadID;
@@ -1162,14 +1160,6 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn EstadoColumn {
-                get {
-                    return this.columnEstado;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn ComprobanteColumn {
                 get {
                     return this.columnComprobante;
@@ -1229,7 +1219,7 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtTransTBookRow AdddtTransTBookRow(string CuentaID, string Cuenta, System.DateTime Fecha, string Tipo, decimal Importe, string Estado, string Comprobante, string EntidadID, string Entidad) {
+            public dtTransTBookRow AdddtTransTBookRow(string CuentaID, string Cuenta, System.DateTime Fecha, string Tipo, decimal Importe, string Comprobante, string EntidadID, string Entidad) {
                 dtTransTBookRow rowdtTransTBookRow = ((dtTransTBookRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         CuentaID,
@@ -1237,7 +1227,6 @@ namespace AppERP.Reports.Finanzas {
                         Fecha,
                         Tipo,
                         Importe,
-                        Estado,
                         Comprobante,
                         EntidadID,
                         Entidad};
@@ -1268,7 +1257,6 @@ namespace AppERP.Reports.Finanzas {
                 this.columnFecha = base.Columns["Fecha"];
                 this.columnTipo = base.Columns["Tipo"];
                 this.columnImporte = base.Columns["Importe"];
-                this.columnEstado = base.Columns["Estado"];
                 this.columnComprobante = base.Columns["Comprobante"];
                 this.columnEntidadID = base.Columns["EntidadID"];
                 this.columnEntidad = base.Columns["Entidad"];
@@ -1287,8 +1275,6 @@ namespace AppERP.Reports.Finanzas {
                 base.Columns.Add(this.columnTipo);
                 this.columnImporte = new global::System.Data.DataColumn("Importe", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporte);
-                this.columnEstado = new global::System.Data.DataColumn("Estado", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnEstado);
                 this.columnComprobante = new global::System.Data.DataColumn("Comprobante", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobante);
                 this.columnEntidadID = new global::System.Data.DataColumn("EntidadID", typeof(string), null, global::System.Data.MappingType.Element);
@@ -1299,7 +1285,6 @@ namespace AppERP.Reports.Finanzas {
                 this.columnCuentaID.MaxLength = 5;
                 this.columnCuenta.MaxLength = 100;
                 this.columnTipo.MaxLength = 30;
-                this.columnEstado.MaxLength = 10;
                 this.columnComprobante.MaxLength = 15;
                 this.columnEntidadID.MaxLength = 5;
                 this.columnEntidad.MaxLength = 50;
@@ -2326,22 +2311,6 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string Estado {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtTransTBook.EstadoColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Estado\' in table \'dtTransTBook\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtTransTBook.EstadoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string Comprobante {
                 get {
                     try {
@@ -2446,18 +2415,6 @@ namespace AppERP.Reports.Finanzas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetImporteNull() {
                 this[this.tabledtTransTBook.ImporteColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsEstadoNull() {
-                return this.IsNull(this.tabledtTransTBook.EstadoColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetEstadoNull() {
-                this[this.tabledtTransTBook.EstadoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

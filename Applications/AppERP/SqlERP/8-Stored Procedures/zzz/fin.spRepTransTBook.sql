@@ -14,7 +14,7 @@ Create Procedure [fin].[uspRepTransTPend]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,a.Currency,
+		Select a.BankID,a.BankName,a.Currency,a.BankDate,
 			a.TTypeID,a.TTypeName,a.Amount,a.DocI
 			From [fin].[vTransTBook] a
 			Where a.BankDate>=@DateIni and a.BankDate<dateadd(dd,1,@DateEnd)
@@ -37,8 +37,9 @@ Create Procedure [fin].[uspRepTransTBook]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,a.Currency,
-			a.TTypeID,a.TTypeName,a.Amount,a.DocI
+		Select a.BankID,a.BankName,a.Currency,a.BankDate,
+			a.TTypeID,a.TTypeName,a.Amount,a.DocI,a.DocO,
+			b.CustomerID,b.CustomerName,b.CityName,b.ProvinceID
 			From [fin].[vTransTBook] a
 			Left Outer Join [sal].[vPayments] b On a.DocIDO=b.DocID
 			Where a.BankDate>=@DateIni and a.BankDate<dateadd(dd,1,@DateEnd)

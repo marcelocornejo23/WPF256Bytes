@@ -1,0 +1,100 @@
+﻿using CrystalDecisions.CrystalReports.Engine;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace AppERP
+{
+    public partial class cnRepsTransTBook : Wpf256.cnReps
+    {
+        public cnRepsTransTBook()
+        {
+            EdlERP.rfTransTBook def = new EdlERP.rfTransTBook();
+            Wpf256.InpcHelper.ResetProperties(def);
+            _oDefContext = def;
+            _oEntContext = new EdlERP.rfTransTBook();
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS PENDIENTES" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS RECIBIDAS" });
+            InitializeComponent();
+        }
+
+        #region SelReport
+        public override void SelReport(Wpf256.ucReps FormRep)
+        {
+            EdlERP.rfCashBook obj = (EdlERP.rfCashBook)_oEntContext;
+            CustomerID.IsEnabled = obj.Report == 1 ? false : true;
+        }
+        #endregion
+
+        #region SetReport
+        public override void SetReport(Wpf256.ucReps FormRep)
+        {
+            try
+            {
+                EdlERP.rfTransTBook obj = (EdlERP.rfTransTBook)_oEntContext;
+                BrlERP.brTransTBook oBiz = new BrlERP.brTransTBook();
+                switch (obj.Report)
+                {
+                    case 0:
+                        #region Pendientes
+                        List<EdlERP.rpTransTPend> oCol0 = oBiz.RepDataPend(
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList0 = oCol0.OrderBy(x => x.Amount);
+                        Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable dt0 = new Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable();
+                        foreach (EdlERP.rpTransTPend item in SortedList0)
+                        {
+                            dt0.AdddtTransTBookRow(Wpf256.BaseHelper.StrZero(item.BankID, 5),
+                                item.BankName,
+                                item.BankDate,
+                                item.TTypeName,
+                                item.Amount,
+                                "","","");
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Finanzas.rpTransTPend(), dt0, oCF);
+                        break;
+                    #endregion
+                    case 1:
+                        #region Por Clientes
+                        List<EdlERP.rpTransTBook> oCol1 = oBiz.RepDataBook(obj.CustomerID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList1 = oCol1.OrderBy(x => x.CustomerName).ThenBy(x=>x.BankDate);
+                        Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable dt1 = new Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable();
+                        foreach (EdlERP.rpTransTBook item in SortedList1)
+                        {
+                            dt1.AdddtTransTBookRow(Wpf256.BaseHelper.StrZero(item.BankID, 5),
+                                item.BankName,
+                                item.BankDate,
+                                item.TTypeName,
+                                item.Amount,
+                                item.DocO,
+                                Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
+                                item.CustomerName);
+                        }
+                        oCF.Clear();
+                        FormRep.BuildReport(new Reports.Finanzas.rpTransTBook(), dt1, oCF);
+                        break;
+                        #endregion
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+    }
+}

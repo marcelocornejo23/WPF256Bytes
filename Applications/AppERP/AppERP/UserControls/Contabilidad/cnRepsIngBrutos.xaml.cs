@@ -25,7 +25,7 @@ namespace AppERP
             EdlERP.rfIngBrutos def = new EdlERP.rfIngBrutos();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new EdlERP.rfEntry();
+            _oEntContext = new EdlERP.rfIngBrutos();
             ReportTypes.Add(new Edl256.edReportType { Name = "PERCEPCIONES DE INGRESOS BRUTOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "RETENCIONES DE INGRESOS BRUTOS" });
             InitializeComponent();

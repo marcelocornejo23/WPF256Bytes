@@ -119,6 +119,7 @@
     <Compile Include="Finanzas\brCashTransfers.cs" />
     <Compile Include="Finanzas\brRepFDocs.cs" />
     <Compile Include="Finanzas\brTransfTypes.cs" />
+    <Compile Include="Finanzas\brTransTBook.cs" />
     <Compile Include="General\brAdmDocs.cs" />
     <Compile Include="General\brAppDocs.cs" />
     <Compile Include="General\brCities.cs" />

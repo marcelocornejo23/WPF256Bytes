@@ -25,7 +25,7 @@ namespace AppERP
             EdlERP.rfCheck def = new EdlERP.rfCheck();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new EdlERP.rfEntry();
+            _oEntContext = new EdlERP.rfCheck();
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES EN CARTERA" });
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES DEPOSITADOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES EMITIDOS" });
@@ -37,7 +37,17 @@ namespace AppERP
             InitializeComponent();
         }
 
+        #region SelReport
+        public override void SelReport(Wpf256.ucReps FormRep)
+        {
+            EdlERP.rfCashBook obj = (EdlERP.rfCashBook)_oEntContext;
+            BankID.IsEnabled = obj.Report == 1 ? true : false;
+            CustomerID.IsEnabled = obj.Report == 3 ? true : false;
+            SupplierID.IsEnabled = obj.Report == 5 ? true : false;
+        }
+        #endregion
 
+        #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
             try
@@ -66,5 +76,6 @@ namespace AppERP
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
+        #endregion
     }
 }
