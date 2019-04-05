@@ -7,7 +7,7 @@ As
 	Select a.TBankID,a.bankid,bankname=isnull(b.name,''),
 		a.checknum,a.checkdate,a.depodate,a.bankdate,
 		b.currencyid,b.currency,checktype='P',
-		b.cityID,b.cityname,b.provinceid,
+		b.cityID,b.cityname,b.provinceid,b.bankaccount,
 		AccountID=b.AccPDebID,AccountName=isnull(c.name,''),
 		a.hsa,a.amount,a.doc,a.docid,a.stdid,
 		a.upduser,a.upddate,a.creuser,a.credate

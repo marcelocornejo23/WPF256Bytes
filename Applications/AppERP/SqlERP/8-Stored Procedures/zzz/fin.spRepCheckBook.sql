@@ -36,7 +36,8 @@ Create Procedure [fin].[uspRepCheckPBook]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount
+		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvinceID,
+			a.CheckDate,a.CheckNum,a.Amount
 			From [fin].[vCheckPBook] a
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and (@BankID=0 or a.BankID=@BankID)
@@ -58,8 +59,10 @@ Create Procedure [fin].[uspRepCheckPSupp]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
-			b.Supplierid,b.SupplierName,b.CityName,b.ProvinceID,a.Doc
+		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvinceID,
+			a.CheckDate,a.CheckNum,a.Amount,
+			EntityID=b.SupplierID,EntityName=b.SupplierName,
+			EntityCityName=b.CityName,EntityProvinceID=b.ProvinceID,a.Doc
 			From [fin].[vCheckPBook] a
 			Left Outer Join [pur].[vPayments] b On a.DocID=b.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
@@ -83,9 +86,11 @@ Create Procedure [fin].[uspRepCheckPCust]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
-			b.CustomerID,b.CustomerName,b.CityName,b.ProvinceID,
-			a.DocI,DocO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
+		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
+			a.CheckDate,a.CheckNum,a.Amount,
+			EntityID=b.CustomerID,EntityName=b.CustomerName,
+			EntityCityName=b.CityName,EntityProvinceID=b.ProvinceID,a.DocI,
+			DocO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
 			From [fin].[vCheckTBook] a
 			Left Outer Join [sal].[vPayments] b On a.DocIDI=b.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
@@ -108,7 +113,8 @@ Create Procedure [fin].[uspRepCheckPVarE]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
+		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
+			a.CheckDate,a.CheckNum,a.Amount,
 			b.Description,a.Doc
 			From [fin].[vCheckPBook] a
 			Left Outer Join [fin].[vPaymentsVarE] b On a.DocID=b.DocID
@@ -131,13 +137,41 @@ Create Procedure [fin].[uspRepCheckPVarI]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
+		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
+			a.CheckDate,a.CheckNum,a.Amount,
 			b.Description,a.DocI,
 			DocI=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
 			From [fin].[vCheckTBook] a
 			Left Outer Join [fin].[vPaymentsVarI] b On a.DocIDI=b.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and substring(a.DocI,1,2)='IV'
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Procedure [fin].[uspRepCheckDepos]
+(
+	@BankID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
+			a.CheckDate,a.CheckNum,a.Amount,
+			EntityID=b.BankID,EntityName=b.BankName,
+			b.BankAccount,b.BTypeName,a.DocI,a.DocO
+			From [fin].[vCheckTBook] a
+			Left Outer Join [fin].[vDeposits] b On a.DocIDO=b.DocID
+			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
+				and substring(a.DocO,1,2)='DP'
+				and (@BankID=0 or b.BankID=@BankID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -155,7 +189,8 @@ Create Procedure [fin].[uspRepCheckTPend]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount
+		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
+			a.CheckDate,a.CheckNum,a.Amount
 			From [fin].[vCheckTBook] a
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and a.DocIDO=0
@@ -177,8 +212,11 @@ Create Procedure [fin].[uspRepCheckTRech]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
-			b.CustomerID,b.CustomerName,b.CityName,b.ProvinceID,a.StdID,a.DocI,
+		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
+			a.CheckDate,a.CheckNum,a.Amount,
+			EntityID=b.CustomerID,EntityName=b.CustomerName,
+			EntityCityName=b.CityName,EntityProvinceID=b.ProvinceID,
+			a.StdID,a.DocI,
 			DocO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end,
 			DocD=case when d.Doc is null then 'PENDIENTE' else d.Doc end
 			From [fin].[vCheckTBook] a
@@ -207,8 +245,11 @@ Create Procedure [fin].[uspRepCheckTRPen]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,a.CityName,a.CheckDate,a.CheckNum,a.Amount,
-			b.CustomerID,b.CustomerName,b.CityName,b.ProvinceID,a.StdID,a.DocI,
+		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
+			a.CheckDate,a.CheckNum,a.Amount,
+			EntityID=b.CustomerID,EntityName=b.CustomerName,
+			EntityCityName=b.CityName,EntityProvinceID=b.ProvinceID,
+			a.StdID,a.DocI,
 			DocO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
 			From [fin].[vCheckTBook] a
 			Left Outer Join [sal].[vPayments] b On a.DocIDI=b.DocID

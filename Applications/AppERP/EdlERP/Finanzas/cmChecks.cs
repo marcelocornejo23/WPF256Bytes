@@ -13,5 +13,27 @@ namespace EdlERP
         public int SupplierID { get; set; }
         public int BankID { get; set; }
     }
-    #endregion    
+    #endregion
+
+    #region rpCheckBook
+    public class rpCheckBook
+    {
+        public DateTime CheckDate { get; set; }
+        public string CheckNum { get; set; }
+        public int BankID { get; set; }
+        public string BankName { get; set; }
+        public string CityName { get; set; }
+        public string ProvinceID { get; set; }
+        public int EntityID { get; set; }
+        public string EntityName { get; set; }
+        public string EntityCityName { get; set; }
+        public string EntityProvinceID { get; set; }
+        public string BankAccount { get; set; }
+        public string BTypeName { get; set; }
+        public decimal Amount { get; set; }
+        public string DocI { get; set; }
+        public string DocO { get; set; }
+        public string DocD { get; set; }
+    }
+    #endregion
 }
