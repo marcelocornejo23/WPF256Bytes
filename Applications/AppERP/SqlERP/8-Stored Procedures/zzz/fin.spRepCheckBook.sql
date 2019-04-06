@@ -37,7 +37,7 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvinceID,
-			a.CheckDate,a.CheckNum,a.Amount
+			a.CheckDate,a.CheckNum,a.Amount,a.Doc
 			From [fin].[vCheckPBook] a
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and (@BankID=0 or a.BankID=@BankID)
@@ -67,7 +67,7 @@ Begin
 			Left Outer Join [pur].[vPayments] b On a.DocID=b.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='OP'
-				and (@SupplierID=0 or a.BankID=@SupplierID)
+				and (@SupplierID=0 or b.SupplierID=@SupplierID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -95,7 +95,7 @@ Begin
 			Left Outer Join [sal].[vPayments] b On a.DocIDI=b.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and substring(a.DocI,1,2)='RE'
-				and (@CustomerID=0 or a.BankID=@CustomerID)
+				and (@CustomerID=0 or b.CustomerID=@CustomerID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -140,7 +140,7 @@ Begin
 		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
 			a.CheckDate,a.CheckNum,a.Amount,
 			b.Description,a.DocI,
-			DocI=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
+			DocO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
 			From [fin].[vCheckTBook] a
 			Left Outer Join [fin].[vPaymentsVarI] b On a.DocIDI=b.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)

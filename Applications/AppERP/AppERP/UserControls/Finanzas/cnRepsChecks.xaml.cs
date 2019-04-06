@@ -41,8 +41,8 @@ namespace AppERP
         #region SelReport
         public override void SelReport(Wpf256.ucReps FormRep)
         {
-            EdlERP.rfCashBook obj = (EdlERP.rfCashBook)_oEntContext;
-            BankID.IsEnabled = obj.Report == 1 ? true : false;
+            EdlERP.rfCheck obj = (EdlERP.rfCheck)_oEntContext;
+            BankID.IsEnabled = obj.Report == 1 || obj.Report == 2 ? true : false;
             BankID.Visibility = obj.Report < 3 || obj.Report == 4 || obj.Report == 6 ? Visibility.Visible : Visibility.Collapsed;
             CustomerID.IsEnabled = obj.Report == 3 || obj.Report == 7 || obj.Report == 8 ? true : false;
             CustomerID.Visibility = obj.Report == 3 || obj.Report == 7 || obj.Report == 8 ? Visibility.Visible : Visibility.Collapsed;
@@ -97,7 +97,7 @@ namespace AppERP
                                 item.DocO);
                         }
                         oCF.Clear();
-                        FormRep.BuildReport(new Reports.Finanzas.rpCheckPend(), dt, oCF);
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
                     case 2:
@@ -113,13 +113,13 @@ namespace AppERP
                                 item.CheckNum,
                                 bankname,
                                 item.Amount,
-                                Wpf256.BaseHelper.StrZero(item.EntityID, 5),
+                                Wpf256.BaseHelper.StrZero(item.BankID, 5),
                                 entityname,
                                 item.DocI,
                                 item.DocO);
                         }
                         oCF.Clear();
-                        FormRep.BuildReport(new Reports.Finanzas.rpCheckPend(), dt, oCF);
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
                     case 3:
@@ -155,7 +155,7 @@ namespace AppERP
                                 item.CheckNum,
                                 bankname,
                                 item.Amount,
-                                item.DocI.Substring(9, 5),
+                                item.DocI.Substring(10, 5),
                                 item.EntityName,
                                 item.DocI,
                                 item.DocO);
@@ -196,7 +196,7 @@ namespace AppERP
                                 item.CheckNum,
                                 item.BankName,
                                 item.Amount,
-                                item.DocI.Substring(9,5),
+                                item.DocI.Substring(10,5),
                                 item.EntityName,
                                 item.DocI,
                                 "");

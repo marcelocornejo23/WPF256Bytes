@@ -34,8 +34,8 @@ namespace AppERP
         #region SelReport
         public override void SelReport(Wpf256.ucReps FormRep)
         {
-            EdlERP.rfCashBook obj = (EdlERP.rfCashBook)_oEntContext;
-            CustomerID.IsEnabled = obj.Report == 1 ? false : true;
+            EdlERP.rfTransTBook obj = (EdlERP.rfTransTBook)_oEntContext;
+            CustomerID.IsEnabled = obj.Report == 0 ? false : true;
         }
         #endregion
 

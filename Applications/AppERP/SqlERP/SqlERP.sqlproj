@@ -235,8 +235,6 @@
     <None Include="6-Views\fin\fin.vDeposits.sql" />
     <None Include="6-Views\fin\fin.vBankTransfers.sql" />
     <None Include="6-Views\fin\fin.vCashTransfers.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.vPaymentsVarE.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.vPaymentsVarI.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spPaymentsVarE.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spPaymentsVarI.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spDeposits.sql" />
@@ -251,9 +249,7 @@
     <None Include="8-Stored Procedures\sal\sal.spRepInvoices.sql" />
     <None Include="8-Stored Procedures\zzz\pur.spRepAccounts.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spRepDocs.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.vCash.sql" />
     <None Include="2-Tables\fin\fin.tbCheckFBook.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.vBankBook.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spRepBankBook.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spRepCashBook.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spRepCheckBook.sql" />
@@ -630,5 +626,14 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\zzz\sal.spRepAccounts.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\fin\fin.vBankBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\fin\fin.vPaymentsVarE.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\fin\fin.vPaymentsVarI.sql" />
   </ItemGroup>
 </Project>

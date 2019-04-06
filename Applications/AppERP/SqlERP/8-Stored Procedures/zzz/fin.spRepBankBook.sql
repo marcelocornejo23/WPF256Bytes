@@ -48,6 +48,7 @@ Begin
 		Select a.BankID,a.BankName,AmountSal=sum(a.AmountDeb-a.AmountCre)
 			From [fin].[vBankBook] a
 			Where a.BankDate<dateadd(dd,1,@DateEnd)
+				and (a.BankID=@BankID or @BankID=0)
 			Group By a.BankID,a.BankName
 	End Try
 	Begin Catch

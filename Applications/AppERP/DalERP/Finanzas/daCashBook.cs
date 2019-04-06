@@ -61,6 +61,7 @@ namespace DalERP
                 SqlCommand oCmd = new SqlCommand("[fin].[uspRepCashBookSum]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@CashID", SqlDbType.Int).Value = CashID;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try

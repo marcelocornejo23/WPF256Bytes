@@ -143,7 +143,7 @@ namespace BrlERP
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.EntityName = dr["Description"].ToString().Trim();
-                    oEntity.DocI = dr["DocI"].ToString().Trim();
+                    oEntity.DocI = dr["Doc"].ToString().Trim();
                     oCollection.Add(oEntity);
                 }
             }
@@ -173,7 +173,6 @@ namespace BrlERP
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();
-                    oEntity.BankAccount = dr["BankAccount"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
@@ -216,7 +215,6 @@ namespace BrlERP
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.BankAccount = dr["BankAccount"].ToString().Trim();
                     oEntity.BTypeName = dr["BTypeName"].ToString().Trim();
-                    oEntity.EntityProvinceID = dr["EntityProvinceID"].ToString().Trim();
                     oEntity.DocI = dr["DocI"].ToString().Trim();
                     oEntity.DocO = dr["DocO"].ToString().Trim();
                     oCollection.Add(oEntity);

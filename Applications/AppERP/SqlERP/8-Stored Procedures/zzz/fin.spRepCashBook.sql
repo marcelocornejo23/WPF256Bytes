@@ -56,6 +56,7 @@ Begin
 				then a.Amount else a.Amount*-1 end)
 			From [fin].[vCashBook] a
 			Where a.DocDate<dateadd(dd,1,@DateEnd)
+				and (a.CashID=@CashID or @CashID=0)
 			Group By a.CashID,a.CashName
 	End Try
 	Begin Catch
