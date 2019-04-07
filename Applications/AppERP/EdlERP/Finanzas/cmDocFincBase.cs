@@ -1160,6 +1160,7 @@ namespace EdlERP.Finanzas
         private DateTime _docdate;
         private DateTime _findate;
         private decimal _discfinc;
+        private decimal _amounttax;
         private decimal _amountdoc;
         private decimal _amountpay;
         private decimal _amountpan;
@@ -1214,6 +1215,23 @@ namespace EdlERP.Finanzas
                 return Math.Round(AmountDoc * DiscFinc / 100, 2);
             }
         }
+        public decimal AmountTax
+        {
+            get { return _amounttax; }
+            set
+            {
+                _amounttax = value;
+                RaisePropertyChanged("AmountTax");
+                RaisePropertyChanged("AmountDtx");
+            }
+        }
+        public decimal AmountDtx
+        {
+            get
+            {
+                return Math.Round((AmountDoc-AmountTax) * DiscFinc / 100, 2);
+            }
+        }
         public bool ApplyDisc
         {
             get { return _applydisc; }
@@ -1233,6 +1251,7 @@ namespace EdlERP.Finanzas
                 RaisePropertyChanged("AmountDoc");
                 RaisePropertyChanged("AmountSal");
                 RaisePropertyChanged("AmountDto");
+                RaisePropertyChanged("AmountDtx");
                 RaisePropertyChanged("Flag");
             }
         }

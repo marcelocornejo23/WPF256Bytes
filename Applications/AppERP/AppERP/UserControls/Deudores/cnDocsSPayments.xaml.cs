@@ -27,6 +27,8 @@ namespace AppERP
         private int SubDiaID = 2;
         private int _IvaTasaID = 0;
         private int _CustIvaID = 0;
+        private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
+        private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
         private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
         public cnDocsSPayments()
         {

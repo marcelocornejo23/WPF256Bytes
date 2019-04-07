@@ -12,6 +12,7 @@ namespace EdlERP.Deudores
         private string _doc;
         private decimal _discfinc;
         private decimal _amountdoc;
+        private decimal _amounttax;
 
         #region Properties
         public string Doc
@@ -37,6 +38,7 @@ namespace EdlERP.Deudores
                 _amountdoc = value;
                 RaisePropertyChanged("AmountDoc");
                 RaisePropertyChanged("AmountDto");
+                RaisePropertyChanged("AmountDtx");
             }
         }
         public decimal AmountDto
@@ -44,6 +46,23 @@ namespace EdlERP.Deudores
             get
             {
                 return Math.Round(AmountDoc * DiscFinc / 100, 2);
+            }
+        }
+        public decimal AmountTax
+        {
+            get { return _amounttax; }
+            set
+            {
+                _amounttax = value;
+                RaisePropertyChanged("AmountTax");
+                RaisePropertyChanged("AmountDtx");
+            }
+        }
+        public decimal AmountDtx
+        {
+            get
+            {
+                return Math.Round((AmountDoc-AmountTax) * DiscFinc / 100, 2);
             }
         }
         #endregion
@@ -167,7 +186,8 @@ namespace EdlERP.Deudores
                         DocID = item.DocID,
                         Doc = item.Doc,
                         AmountDoc=item.AmountDoc,
-                        DiscFinc=item.DiscFinc
+                        DiscFinc=item.DiscFinc,
+                        AmountTax=item.AmountTax
                     });
                 }
             }
@@ -192,9 +212,22 @@ namespace EdlERP.Deudores
             NCFinc.IvaID = IvaID;
             NCFinc.IvaName = IvaName;
             NCFinc.Doc = "NC";
-            NCFinc.DocTyp = "NC";
+            NCFinc.DocTyp = "FV";
             NCFinc.DocDate = DateTime.Now;
             NCFinc.ExpDate = DateTime.Now;
+            NCFinc.Detail.Clear();
+            int index = 0;
+            foreach (dgDiscFinc item in DiscFinc)
+            {
+                index++;
+                NCFinc.Detail.Add(new dgInvDesDetail()
+                {
+                    Item = index,
+                    Description = Math.Round(item.DiscFinc, 0).ToString().Trim() + " % DTO SOBRE " + item.Doc,
+                    Price = item.AmountDtx,
+                    Quantity = 1
+                });
+            }
         }
         #endregion
     }
