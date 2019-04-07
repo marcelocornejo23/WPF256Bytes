@@ -187,22 +187,40 @@ namespace AppERP
                 EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
                 obj.SetTotal();
                 obj.InvoicesRaise();
-                if (obj.Amount == 0)
-                    RetVal = "NO HA INGRESADO NINGUN VALOR";
+                if (obj.Amount == 0 & obj.SumAmountDeb == 0)
+                    RetVal = "NO HA INGRESADO NINGUN VALOR, NI CANCELADO NINGUN COMPROBANTE";
                 else
                 {
                     if (obj.SumAmountPag > obj.Amount + obj.SumAmountDto)
                         RetVal = "LA SUMA DE LOS COMPROBANTES A CANCELAR SUPERAN LOS VALORES INGRESADOS";
                     else
                     {
-                        if (obj.Amount > obj.SumAmountPag)
+                        if (obj.Amount == 0 & obj.SumAmountDeb != obj.SumAmountCre + obj.SumAmountDto)
                         {
-                            string saldo = obj.AmountDif.ToString("0.00").Trim();
-                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
-                                "DESEA REGISTRAR ESTE COMPROBANTE CON EL SIGUIENTE IMPORTE SIN IMPUTAR: " +
-                                saldo) == MessageBoxResult.No)
+                            RetVal = "NO COINCIDE LA SUMA DE DEBITOS CON LA DE CREDITOS";
+                        }
+                        else
+                        {
+                            if (obj.Amount == 0)
                             {
-                                RetVal = "NODIALOG";
+                                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                                    "ESTE COMPROBANTE SOLO REGISTRARA LA APLICACION DE LAS NOTAS DE CREDITO, DESEA CONTINUAR") == MessageBoxResult.No)
+                                {
+                                    RetVal = "NODIALOG";
+                                }
+                            }
+                            else
+                            {
+                                if (obj.Amount + obj.SumAmountDto > obj.SumAmountPag)
+                                {
+                                    string saldo = obj.AmountDif.ToString("0.00").Trim();
+                                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                                        "DESEA REGISTRAR ESTE COMPROBANTE CON EL SIGUIENTE IMPORTE SIN IMPUTAR: " +
+                                        saldo) == MessageBoxResult.No)
+                                    {
+                                        RetVal = "NODIALOG";
+                                    }
+                                }
                             }
                         }
                     }
@@ -286,7 +304,7 @@ namespace AppERP
                         {
                             amountdto = obj.Invoices.Where(x => x.AmountDoc == x.AmountSal).Sum(x => x.AmountDto);
                             obj.Invoices.Where(x => x.AmountDoc == x.AmountSal).Update(x => x.AmountPag = x.AmountDto);
-                            obj.Invoices.Where(x => x.AmountPag>0).Update(x => x.ApplyDisc=true);
+                            obj.Invoices.Where(x => x.AmountPag > 0).Update(x => x.ApplyDisc = true);
                         }
                         decimal amountpag = obj.Amount;
                         if (amountdeb >= amountpag + amountcre + amountdto)
@@ -294,7 +312,7 @@ namespace AppERP
                         else
                         {
                             decimal amountpac = 0;
-                            if (amountdeb-amountdto > amountpag)
+                            if (amountdeb - amountdto > amountpag)
                             {
                                 amountpac = amountdeb - amountdto - amountpag > amountcre ? amountcre : amountdeb - amountdto - amountpag;
                             }
@@ -305,10 +323,10 @@ namespace AppERP
                         foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
                         {
                             decimal amountitem = 0;
-                            if (item.AmountSal-item.AmountPag > 0)
+                            if (item.AmountSal - item.AmountPag > 0)
                             {
-                                if (amountpax >= item.AmountSal-item.AmountPag)
-                                    amountitem = item.AmountSal-item.AmountPag;
+                                if (amountpax >= item.AmountSal - item.AmountPag)
+                                    amountitem = item.AmountSal - item.AmountPag;
                                 else
                                     amountitem = amountpax;
                                 amountpax = amountpax - amountitem;
@@ -351,7 +369,7 @@ namespace AppERP
                     decimal DiscFinc = obj.Invoices[IndexRow].DiscFinc;
                     if (Enabled)
                     {
-                        if (DiscFinc > 0)
+                        if (ApplyDiscFinc & DiscFinc > 0)
                             obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.ApplyDisc = true);
                         obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountSal);
                     }

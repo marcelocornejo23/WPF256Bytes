@@ -1296,7 +1296,7 @@ namespace EdlERP.Finanzas
                 string RetVal = "";
                 if (AmountPag != 0)
                 {
-                    RetVal = AmountPag == AmountSal ? (ApplyDisc? "red":"green") : "yellow";
+                    RetVal = AmountPag == AmountSal ? (ApplyDisc ? "red" : "green") : "yellow";
                 }
                 else
                 {
@@ -1514,6 +1514,14 @@ namespace EdlERP.Finanzas
         public decimal SumAmountPag
         {
             get { return Invoices.Select(x => x.AmountPag).Sum(); }
+        }
+        public decimal SumAmountDeb
+        {
+            get { return Invoices.Where(x => x.Doc.Substring(0, 2) == "FC" || x.Doc.Substring(0, 2) == "ND").Select(x => x.AmountPag).Sum(); }
+        }
+        public decimal SumAmountCre
+        {
+            get { return Invoices.Where(x => x.Doc.Substring(0, 2) == "NC" || x.Doc.Substring(0, 2) == "RE" || x.Doc.Substring(0, 2) == "OP").Select(x => x.AmountPag * -1).Sum(); }
         }
         #endregion
 
