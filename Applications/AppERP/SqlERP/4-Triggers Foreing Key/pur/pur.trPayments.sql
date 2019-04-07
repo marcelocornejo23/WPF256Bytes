@@ -18,7 +18,7 @@ Begin
 			Select DocTyp+DocLet+Right('0000'+Convert(varchar(4),DocPto),4)+
 				Right('00000000'+Convert(varchar(8),DocNum),8),
 				docid,docdate,docdate,SuppPayID,amount	
-				From Inserted Where StdID<>'A'			
+				From Inserted Where StdID<>'A' and Amount>0			
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
