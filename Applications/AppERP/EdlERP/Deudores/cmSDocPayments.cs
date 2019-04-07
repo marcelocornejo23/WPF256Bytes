@@ -9,45 +9,15 @@ namespace EdlERP.Deudores
     #region dgDiscFinc
     public class dgDiscFinc : Edl256.dgDocDetail
     {
-        private int _entityid;
-        private string _entityname;
         private string _doc;
-        private DateTime _expdate;
-        private DateTime _docdate;
-        private DateTime _findate;
         private decimal _discfinc;
         private decimal _amountdoc;
 
         #region Properties
-        public int EntityID
-        {
-            get { return _entityid; }
-            set { _entityid = value; RaisePropertyChanged("EntityID"); }
-        }
-        public string EntityName
-        {
-            get { return _entityname; }
-            set { _entityname = value; RaisePropertyChanged("EntityName"); }
-        }
         public string Doc
         {
             get { return _doc; }
             set { _doc = value; RaisePropertyChanged("Doc"); }
-        }
-        public DateTime ExpDate
-        {
-            get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
-        }
-        public DateTime DocDate
-        {
-            get { return _docdate; }
-            set { _docdate = value; RaisePropertyChanged("DocDate"); }
-        }
-        public DateTime FinDate
-        {
-            get { return _findate; }
-            set { _findate = value; RaisePropertyChanged("FinDate"); }
         }
         public decimal DiscFinc
         {
@@ -156,9 +126,11 @@ namespace EdlERP.Deudores
         #region SetTotal
         public override void SetTotal()
         {
+            SetDiscFinc();
             AmountVar = CashsBook.Where(x => x.CashID == 0).Sum(x => x.Amount);
             Amount = SumChecTTot + SumTranTTot + SumTaxesTot + SumCashsTot;
-            AmountDif=Amount- Invoices.Sum(x => x.AmountPag);
+            decimal toto = Invoices.Sum(x => x.AmountPag);
+            AmountDif = (Amount + SumAmountDto) - Invoices.Sum(x => x.AmountPag);
             UpdEntry();
             SetAccRel();
         }
@@ -177,6 +149,26 @@ namespace EdlERP.Deudores
                 if (DocTyp != "" & Amount != 0)
                 {
                     SetEntry(DocTyp, Amount, 0, null, ValEntry());
+                }
+            }
+        }
+        #endregion
+
+        #region SetDiscFinc
+        private void SetDiscFinc()
+        {
+            DiscFinc.Clear();
+            foreach (EdlERP.Finanzas.dgInvoices item in Invoices)
+            {
+                if(item.ApplyDisc)
+                {
+                    DiscFinc.Add(new dgDiscFinc()
+                    {
+                        DocID = item.DocID,
+                        Doc = item.Doc,
+                        AmountDoc=item.AmountDoc,
+                        DiscFinc=item.DiscFinc
+                    });
                 }
             }
         }

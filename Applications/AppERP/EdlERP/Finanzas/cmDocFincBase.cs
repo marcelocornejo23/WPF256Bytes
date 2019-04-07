@@ -1165,6 +1165,7 @@ namespace EdlERP.Finanzas
         private decimal _amountpan;
         private decimal _amountpag;
         private bool _applydisc;
+
         #region Properties
         public int EntityID
         {
@@ -1199,7 +1200,19 @@ namespace EdlERP.Finanzas
         public decimal DiscFinc
         {
             get { return _discfinc; }
-            set { _discfinc = value; RaisePropertyChanged("DiscFinc"); }
+            set
+            {
+                _discfinc = value;
+                RaisePropertyChanged("DiscFinc");
+                RaisePropertyChanged("AmountDto");
+            }
+        }
+        public decimal AmountDto
+        {
+            get
+            {
+                return Math.Round(AmountDoc * DiscFinc / 100, 2);
+            }
         }
         public bool ApplyDisc
         {
@@ -1219,6 +1232,7 @@ namespace EdlERP.Finanzas
                 _amountdoc = value;
                 RaisePropertyChanged("AmountDoc");
                 RaisePropertyChanged("AmountSal");
+                RaisePropertyChanged("AmountDto");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -1282,7 +1296,11 @@ namespace EdlERP.Finanzas
                 string RetVal = "";
                 if (AmountPag != 0)
                 {
-                    RetVal = AmountPag == AmountSal ? (ApplyDisc? "olive":"green") : "yellow";
+                    RetVal = AmountPag == AmountSal ? (ApplyDisc? "red":"green") : "yellow";
+                }
+                else
+                {
+                    RetVal = DiscFinc > 0 ? "gray" : "";
                 }
                 return RetVal;
             }

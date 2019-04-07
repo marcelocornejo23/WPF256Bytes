@@ -71,7 +71,7 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Update)
             {
                 EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
-                obj.DateIni= new DateTime(2001, 01, 01);
+                obj.DateIni = new DateTime(2001, 01, 01);
                 obj.DateEnd = DateTime.Now;
                 EntityID.SetCtrEnabled(false);
                 btnSearch.IsEnabled = true;
@@ -271,23 +271,28 @@ namespace AppERP
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 int IndexCol = columnHeader.DisplayIndex;
-                if (IndexCol == 6)
+                bool ApplyDisc = IndexCol == 5 ? true : false;
+                if (IndexCol == 5 || IndexCol == 6)
                 {
                     if (Enabled)
                     {
                         decimal amountdeb = obj.Invoices.Where(x => x.AmountSal > 0).Sum(x => x.AmountSal);
                         decimal amountcre = obj.Invoices.Where(x => x.AmountSal < 0).Sum(x => x.AmountSal * -1);
+                        // solo se aplica el descuento financiero si la factura esta totalmente impaga (AmountDoc=AmountSal)
+                        decimal amountdto = 0;
+                        if (ApplyDisc)
+                            amountdto = obj.Invoices.Where(x => x.AmountDoc == x.AmountSal).Sum(x => x.AmountDto);
                         decimal amountpag = obj.Amount;
-                        if (amountdeb >= amountpag + amountcre)
-                            amountpag = amountpag + amountcre;
+                        if (amountdeb >= amountpag + amountcre + amountdto)
+                            amountpag = amountpag + amountcre + amountdto;
                         else
                         {
                             decimal amountpac = 0;
-                            if (amountdeb > amountpag)
+                            if (amountdeb > amountpag + amountdto)
                             {
-                                amountpac = amountdeb - amountpag > amountcre ? amountcre : amountdeb - amountpag;
+                                amountpac = amountdeb - (amountpag + amountdto) > amountcre ? amountcre : amountdeb - (amountpag + amountdto);
                             }
-                            amountpag = amountpag + amountpac;
+                            amountpag = amountpag + amountpac + amountdto;
                         }
                         int index = 0;
                         decimal amountpax = amountpag;
@@ -301,6 +306,8 @@ namespace AppERP
                                 else
                                     amountitem = amountpax;
                                 amountpax = amountpax - amountitem;
+                                if (ApplyDisc & obj.Invoices[index].AmountDoc == obj.Invoices[index].AmountSal)
+                                    obj.Invoices[index].ApplyDisc = true;
                                 obj.Invoices[index].AmountPag = amountitem;
                             }
                             if (amountpax == 0)
@@ -308,7 +315,7 @@ namespace AppERP
                             index++;
                         }
                         index = 0;
-                        amountpax = amountpag - obj.Amount;
+                        amountpax = amountpag - (obj.Amount + amountdto);
                         foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
                         {
                             decimal amountitem = 0;
@@ -327,7 +334,10 @@ namespace AppERP
                         }
                     }
                     else
+                    {
+                        obj.Invoices.Update(x => x.ApplyDisc = false);
                         obj.Invoices.Update(x => x.AmountPag = 0);
+                    }
                 }
             }
             else
@@ -335,12 +345,22 @@ namespace AppERP
                 if (dep is DataGridCell)
                 {
                     DataGridCell cell = dep as DataGridCell;
+                    int IndexCol = dtgInvoices.CurrentColumn.DisplayIndex;
+                    bool ApplyDiscFinc = IndexCol == 5 ? true : false;
                     int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
                     int DocID = obj.Invoices[IndexRow].DocID;
+                    decimal DiscFinc = obj.Invoices[IndexRow].DiscFinc;
                     if (Enabled)
+                    {
+                        if (DiscFinc > 0)
+                            obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.ApplyDisc = true);
                         obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountSal);
+                    }
                     else
+                    {
+                        obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.ApplyDisc = false);
                         obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = 0);
+                    }
                 }
             }
             obj.InvoicesRaise();

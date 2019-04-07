@@ -176,7 +176,6 @@ namespace EdlDRO
     public class rpSupplier : cdSupplier
     {
         private string _atypename;
-        private string _ivaname;
         private string _supptypename;
         private string _paytypename;
         private string _ingbtypename;
@@ -185,11 +184,6 @@ namespace EdlDRO
         {
             get { return _atypename; }
             set { _atypename = value; RaisePropertyChanged("ATypeName"); }
-        }
-        public string IvaName
-        {
-            get { return _ivaname; }
-            set { _ivaname = value; RaisePropertyChanged("IvaName"); }
         }
         public string SuppTypeName
         {
