@@ -201,24 +201,35 @@ namespace AppERP
                         }
                         else
                         {
-                            if (obj.Amount == 0)
+                            foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
                             {
-                                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
-                                    "ESTE COMPROBANTE SOLO REGISTRARA LA APLICACION DE LAS NOTAS DE CREDITO, DESEA CONTINUAR") == MessageBoxResult.No)
+                                if (item.ApplyDisc & item.Flag.ToLower() == "yellow")
                                 {
-                                    RetVal = "NODIALOG";
+                                    RetVal = "EXISTEN FACTURAS A LAS QUE SE LE ESTA APLICANDO EL DESCUENTO FINANCIERO QUE TIENEN CANCELACION PARCIAL";
+                                    break;
                                 }
                             }
-                            else
+                            if (RetVal == "")
                             {
-                                if (obj.Amount + obj.SumAmountDto > obj.SumAmountPag)
+                                if (obj.Amount == 0)
                                 {
-                                    string saldo = obj.AmountDif.ToString("0.00").Trim();
                                     if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
-                                        "DESEA REGISTRAR ESTE COMPROBANTE CON EL SIGUIENTE IMPORTE SIN IMPUTAR: " +
-                                        saldo) == MessageBoxResult.No)
+                                        "ESTE COMPROBANTE SOLO REGISTRARA LA APLICACION DE LAS NOTAS DE CREDITO, DESEA CONTINUAR") == MessageBoxResult.No)
                                     {
                                         RetVal = "NODIALOG";
+                                    }
+                                }
+                                else
+                                {
+                                    if (obj.Amount + obj.SumAmountDto > obj.SumAmountPag)
+                                    {
+                                        string saldo = obj.AmountDif.ToString("0.00").Trim();
+                                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                                            "DESEA REGISTRAR ESTE COMPROBANTE CON EL SIGUIENTE IMPORTE SIN IMPUTAR: " +
+                                            saldo) == MessageBoxResult.No)
+                                        {
+                                            RetVal = "NODIALOG";
+                                        }
                                     }
                                 }
                             }
