@@ -289,7 +289,7 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <cc:ccPopupExpander Grid.Row="0"
+                    <cc:ccPopupExpander Grid.Row="0" x:Name="NCFinc"
                         BarTitle=" NOTA DE CREDITO FINANCIERA"   
                         CntChild="AppERP.cnDocsSPayDisc,AppERP"         
                         ChildTop="True" Width="380" PopType="2"           

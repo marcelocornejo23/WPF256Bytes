@@ -198,6 +198,7 @@ namespace Wpf256
         }
         public virtual void GetEntity(Edl256.cmBaseINPC oEntity) { }
         public virtual void SetCtrEnabled(Forms.Action FormAction, bool ctrlsEnabled) { }
+        public virtual void InitCtrls() { }
         public virtual void TabFocus() { }
         public virtual void AfterAddItem() { }
         // se ejecuta una sola vez en los eventos new, duplicate o search

@@ -26,6 +26,7 @@ namespace Wpf256
         {
             try
             {
+                InitCtrls();
                 cntIsEditing = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update));
                 _oEntContext.IsFormEditing = cntIsEditing;
                 foreach (Wpf256.CustomControls.bcDataGrid ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(this))

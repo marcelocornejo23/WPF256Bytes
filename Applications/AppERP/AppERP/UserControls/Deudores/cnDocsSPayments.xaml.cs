@@ -191,7 +191,7 @@ namespace AppERP
                     RetVal = "NO HA INGRESADO NINGUN VALOR";
                 else
                 {
-                    if (obj.SumAmountPag > obj.Amount)
+                    if (obj.SumAmountPag > obj.Amount + obj.SumAmountDto)
                         RetVal = "LA SUMA DE LOS COMPROBANTES A CANCELAR SUPERAN LOS VALORES INGRESADOS";
                     else
                     {
@@ -274,6 +274,8 @@ namespace AppERP
                 bool ApplyDisc = IndexCol == 5 ? true : false;
                 if (IndexCol == 5 || IndexCol == 6)
                 {
+                    obj.Invoices.Update(x => x.ApplyDisc = false);
+                    obj.Invoices.Update(x => x.AmountPag = 0);
                     if (Enabled)
                     {
                         decimal amountdeb = obj.Invoices.Where(x => x.AmountSal > 0).Sum(x => x.AmountSal);
@@ -281,41 +283,43 @@ namespace AppERP
                         // solo se aplica el descuento financiero si la factura esta totalmente impaga (AmountDoc=AmountSal)
                         decimal amountdto = 0;
                         if (ApplyDisc)
+                        {
                             amountdto = obj.Invoices.Where(x => x.AmountDoc == x.AmountSal).Sum(x => x.AmountDto);
+                            obj.Invoices.Where(x => x.AmountDoc == x.AmountSal).Update(x => x.AmountPag = x.AmountDto);
+                            obj.Invoices.Where(x => x.AmountPag>0).Update(x => x.ApplyDisc=true);
+                        }
                         decimal amountpag = obj.Amount;
                         if (amountdeb >= amountpag + amountcre + amountdto)
-                            amountpag = amountpag + amountcre + amountdto;
+                            amountpag = amountpag + amountcre;
                         else
                         {
                             decimal amountpac = 0;
-                            if (amountdeb > amountpag + amountdto)
+                            if (amountdeb-amountdto > amountpag)
                             {
-                                amountpac = amountdeb - (amountpag + amountdto) > amountcre ? amountcre : amountdeb - (amountpag + amountdto);
+                                amountpac = amountdeb - amountdto - amountpag > amountcre ? amountcre : amountdeb - amountdto - amountpag;
                             }
-                            amountpag = amountpag + amountpac + amountdto;
+                            amountpag = amountpag + amountpac;
                         }
                         int index = 0;
                         decimal amountpax = amountpag;
                         foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
                         {
                             decimal amountitem = 0;
-                            if (item.AmountSal > 0)
+                            if (item.AmountSal-item.AmountPag > 0)
                             {
-                                if (amountpax >= item.AmountSal)
-                                    amountitem = item.AmountSal;
+                                if (amountpax >= item.AmountSal-item.AmountPag)
+                                    amountitem = item.AmountSal-item.AmountPag;
                                 else
                                     amountitem = amountpax;
                                 amountpax = amountpax - amountitem;
-                                if (ApplyDisc & obj.Invoices[index].AmountDoc == obj.Invoices[index].AmountSal)
-                                    obj.Invoices[index].ApplyDisc = true;
-                                obj.Invoices[index].AmountPag = amountitem;
+                                obj.Invoices[index].AmountPag += amountitem;
                             }
                             if (amountpax == 0)
                                 break;
                             index++;
                         }
                         index = 0;
-                        amountpax = amountpag - (obj.Amount + amountdto);
+                        amountpax = amountpag - obj.Amount;
                         foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
                         {
                             decimal amountitem = 0;
@@ -332,11 +336,6 @@ namespace AppERP
                                 break;
                             index++;
                         }
-                    }
-                    else
-                    {
-                        obj.Invoices.Update(x => x.ApplyDisc = false);
-                        obj.Invoices.Update(x => x.AmountPag = 0);
                     }
                 }
             }
@@ -365,6 +364,7 @@ namespace AppERP
             }
             obj.InvoicesRaise();
             obj.SetTotal();
+            InitCtrls();
         }
         #endregion
 
@@ -373,6 +373,20 @@ namespace AppERP
         {
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             obj.InvoicesRaise();
+        }
+        #endregion
+
+        #region InitCtrls
+        public override void InitCtrls()
+        {
+            EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            string BarTitle = "NOTA DE CREDITO FINANCIERA";
+            if (obj.SumAmountDto > 0)
+                BarTitle = "NOTA DE CREDITO FINANCIERA:      " + obj.SumAmountDto.ToString("0.##");
+            foreach (Wpf256.CustomControls.ccLblTextBlock txt in ControlsHelper.FindVisualChildren<Wpf256.CustomControls.ccLblTextBlock>(NCFinc))
+            {
+                txt.Key = BarTitle;
+            }
         }
         #endregion
 
