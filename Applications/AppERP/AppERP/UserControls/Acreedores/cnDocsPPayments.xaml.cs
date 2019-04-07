@@ -181,22 +181,40 @@ namespace AppERP
                 EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
                 obj.SetTotal();
                 obj.InvoicesRaise();
-                if (obj.Amount == 0)
-                    RetVal = "NO HA INGRESADO NINGUN VALOR";
+                if (obj.Amount == 0 & obj.SumAmountDeb == 0)
+                    RetVal = "NO HA INGRESADO NINGUN VALOR, NI CANCELADO NINGUN COMPROBANTE";
                 else
                 {
                     if (obj.SumAmountPag > obj.Amount)
                         RetVal = "LA SUMA DE LOS COMPROBANTES A CANCELAR SUPERAN LOS VALORES INGRESADOS";
                     else
                     {
-                        if (obj.Amount > obj.SumAmountPag)
+                        if (obj.Amount == 0 & obj.SumAmountDeb != obj.SumAmountCre)
                         {
-                            string saldo = obj.AmountDif.ToString("0.00").Trim();
-                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
-                                "DESEA REGISTRAR ESTE COMPROBANTE CON EL SIGUIENTE IMPORTE SIN IMPUTAR: " +
-                                saldo) == MessageBoxResult.No)
+                            RetVal = "NO COINCIDE LA SUMA DE DEBITOS CON LA DE CREDITOS";
+                        }
+                        else
+                        {
+                            if (obj.Amount == 0)
                             {
-                                RetVal = "NODIALOG";
+                                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                                    "ESTE COMPROBANTE SOLO REGISTRARA LA APLICACION DE LAS NOTAS DE CREDITO, DESEA CONTINUAR") == MessageBoxResult.No)
+                                {
+                                    RetVal = "NODIALOG";
+                                }
+                            }
+                            else
+                            {
+                                if (obj.Amount> obj.SumAmountPag)
+                                {
+                                    string saldo = obj.AmountDif.ToString("0.00").Trim();
+                                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                                        "DESEA REGISTRAR ESTE COMPROBANTE CON EL SIGUIENTE IMPORTE SIN IMPUTAR: " +
+                                        saldo) == MessageBoxResult.No)
+                                    {
+                                        RetVal = "NODIALOG";
+                                    }
+                                }
                             }
                         }
                     }
