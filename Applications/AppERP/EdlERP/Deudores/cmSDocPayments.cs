@@ -92,7 +92,7 @@ namespace EdlERP.Deudores
 
         #region Detail
         public Edl256.FullObservableCollection<dgDiscFinc> DiscFinc = new Edl256.FullObservableCollection<dgDiscFinc>();
-
+        public cmDocInvDes NCFinc = new cmDocInvDes();
         public cmDocPayments()
         {
             Entity = new EdlERP.cmCustomer();
@@ -171,6 +171,30 @@ namespace EdlERP.Deudores
                     });
                 }
             }
+        }
+        #endregion
+
+        #region SetNCFinc
+        public void SetNCFinc()
+        {
+            NCFinc.AccAcrID = AccAcrID;
+            NCFinc.AccAcrName = AccAcrName;
+            NCFinc.AccDeuID = AccDeuID;
+            NCFinc.AccDeuName = AccDeuName;
+            NCFinc.Address = Address;
+            NCFinc.CityName = CityName;
+            NCFinc.ProvinceID = ProvinceID;
+            NCFinc.ProvinceName = ProvinceName;
+            NCFinc.CustomerID = CustomerID;
+            NCFinc.CustomerName = CustomerName;
+            NCFinc.CustPayID = CustPayID;
+            NCFinc.Cuit = Cuit;
+            NCFinc.IvaID = IvaID;
+            NCFinc.IvaName = IvaName;
+            NCFinc.Doc = "NC";
+            NCFinc.DocTyp = "NC";
+            NCFinc.DocDate = DateTime.Now;
+            NCFinc.ExpDate = DateTime.Now;
         }
         #endregion
     }

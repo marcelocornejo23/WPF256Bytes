@@ -50,7 +50,7 @@ namespace AppERP
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
             _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1RERE");
-            //_wsAfipFElect = _Parameters.wsAfipFElect;
+            _wsAfipFElect = _Parameters.wsAfipFElect;
             _IvaTasaID = bcApplication.IvaID == 1 ? _Parameters.IvaTasaID : 0;
             //_IvaTasas = _Parameters.IvaTasas;
             //_Taxes = _Parameters.Taxes;
@@ -236,6 +236,10 @@ namespace AppERP
                         }
                     }
                 }
+                if(obj.SumAmountDto>0 & String.IsNullOrEmpty(RetVal))
+                {
+                    RetVal=SetNCFinc();
+                }
             }
             catch (Exception ex)
             {
@@ -419,6 +423,41 @@ namespace AppERP
         }
         #endregion
 
+        #region SetNCFinc
+        private string SetNCFinc()
+        {
+            EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            obj.SetNCFinc();
+            EdlERP.Deudores.cmDocInvDes objNC = obj.NCFinc;
+            string RetVal = "TESTING";
+            _wsAfipFElect = false;
+            if (_wsAfipFElect)
+            {
+                try
+                {
+                    BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+                    RetVal = oBiz.GetCae(objNC, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception ex)
+                {
+                    RetVal = ex.Message;
+                }
+            }
+            if(String.IsNullOrEmpty(RetVal))
+            {
+                try
+                {
+                    BrlERP.Deudores.brDocsInvDes oBiz = new BrlERP.Deudores.brDocsInvDes();
+                    RetVal = oBiz.AddData(objNC, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception ex)
+                {
+                    RetVal = ex.Message; ;
+                }
+            }
+            return RetVal;
+        }
+        #endregion
         public override void Debug()
         {
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
