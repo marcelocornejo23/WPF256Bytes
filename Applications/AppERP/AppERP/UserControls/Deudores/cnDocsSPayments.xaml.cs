@@ -23,12 +23,7 @@ namespace AppERP
 {
     public partial class cnDocsSPayments : Wpf256.cnDocs
     {
-        private bool _wsAfipFElect = false;
         private int SubDiaID = 2;
-        private int _IvaTasaID = 0;
-        private int _CustIvaID = 0;
-        private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
-        private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
         private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
         public cnDocsSPayments()
         {
@@ -52,10 +47,6 @@ namespace AppERP
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
             _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1RERE");
-            _wsAfipFElect = _Parameters.wsAfipFElect;
-            _IvaTasaID = bcApplication.IvaID == 1 ? _Parameters.IvaTasaID : 0;
-            //_IvaTasas = _Parameters.IvaTasas;
-            //_Taxes = _Parameters.Taxes;
             EdlERP.Deudores.cmDocPayments def = new EdlERP.Deudores.cmDocPayments();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
@@ -118,6 +109,10 @@ namespace AppERP
                     obj.PostalCode = oCustomer.PostalCode;
                     obj.ProvinceName = oCustomer.ProvinceName;
                     obj.IvaName = oCustomer.IvaName;
+                    obj.NoteInv = oCustomer.NoteInv;
+                    obj.PayTypeID = oCustomer.PayTypeID;
+                    obj.PayTypeName = oCustomer.PayTypeName;
+                    _CustIvaID = oCustomer.IvaID;
                     if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
                     {
                         obj.CustomerID = oCustomer.CustomerID;
@@ -238,9 +233,9 @@ namespace AppERP
                         }
                     }
                 }
-                if(obj.SumAmountDto>0 & String.IsNullOrEmpty(RetVal))
+                if (obj.SumAmountDto > 0 & String.IsNullOrEmpty(RetVal))
                 {
-                    RetVal=SetNCFinc();
+                    RetVal = SetNCFinc();
                 }
             }
             catch (Exception ex)
@@ -425,36 +420,134 @@ namespace AppERP
         }
         #endregion
 
+
+        #region GetNCParams
+        private bool _wsAfipFElect = false;
+        private int _IvaTasaID = 0;
+        private int _CustIvaID = 0;
+        private List<EdlERP.enIvaTasa> _NCIvaTasas = new List<EdlERP.enIvaTasa>();
+        private List<EdlERP.enTaxes> _NCTaxes = new List<EdlERP.enTaxes>();
+        private EdlERP.enParameters _NCParameters = new EdlERP.enParameters();
+        private string GetNCParam(EdlERP.Deudores.cmDocInvDes objNC)
+        {
+            string RetVal = "";
+            try
+            {
+                BrlERP.brParameters oBiz = new BrlERP.brParameters();
+                _NCParameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
+                _wsAfipFElect = _NCParameters.wsAfipFElect;
+                _IvaTasaID = bcApplication.IvaID == 1 ? _NCParameters.IvaTasaID : 0;
+                _NCIvaTasas = _NCParameters.IvaTasas;
+                _NCTaxes = _NCParameters.Taxes;
+                objNC.IvaTaxID = _NCParameters.IvaTaxIDSal;
+                objNC.Doc = "NC";
+                objNC.DocTyp = "FV";
+                objNC.DocDate = DateTime.Now;
+                objNC.ExpDate = DateTime.Now;
+                objNC.FinDate = DateTime.Now;
+                objNC.DocTypeID = 3;
+                GetDocNum(objNC, objNC.IvaID);
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region GetDocNum
+        private void GetDocNum(EdlERP.Deudores.cmDocInvDes obj, int IvaID)
+        {
+            if (bcApplication.IvaID == 1)
+            {
+                if (IvaID == 1 || IvaID == 2)
+                {
+                    for (int i = 0; i < _NCParameters.DocNums.Count; i++)
+                    {
+                        if (_NCParameters.DocNums[i].DocLet == "A" & _NCParameters.DocNums[i].Doc == obj.Doc)
+                        {
+                            obj.DocLet = _NCParameters.DocNums[i].DocLet;
+                            obj.Doc = _NCParameters.DocNums[i].Doc;
+                            obj.DocPto = _NCParameters.DocNums[i].DocPto;
+                            obj.DocNum = _NCParameters.DocNums[i].DocNum;
+                            obj.Cai = _NCParameters.DocNums[i].Cai;
+                            obj.CaiExp = _NCParameters.DocNums[i].CaiExp;
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < _NCParameters.DocNums.Count; i++)
+                    {
+                        if (_NCParameters.DocNums[i].DocLet == "B" & _NCParameters.DocNums[i].Doc == obj.Doc)
+                        {
+                            obj.DocLet = _NCParameters.DocNums[i].DocLet;
+                            obj.Doc = _NCParameters.DocNums[i].Doc;
+                            obj.DocPto = _NCParameters.DocNums[i].DocPto;
+                            obj.DocNum = _NCParameters.DocNums[i].DocNum;
+                            obj.Cai = _NCParameters.DocNums[i].Cai;
+                            obj.CaiExp = _NCParameters.DocNums[i].CaiExp;
+                            break;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                for (int i = 0; i < _NCParameters.DocNums.Count; i++)
+                {
+                    if (_NCParameters.DocNums[i].DocLet == "C" & _NCParameters.DocNums[i].Doc == obj.Doc)
+                    {
+                        obj.DocLet = _NCParameters.DocNums[i].DocLet;
+                        obj.Doc = _NCParameters.DocNums[i].Doc;
+                        obj.DocPto = _NCParameters.DocNums[i].DocPto;
+                        obj.DocNum = _NCParameters.DocNums[i].DocNum;
+                        obj.Cai = _NCParameters.DocNums[i].Cai;
+                        obj.CaiExp = _NCParameters.DocNums[i].CaiExp;
+                        break;
+                    }
+                }
+            }
+        }
+        #endregion
+
         #region SetNCFinc
         private string SetNCFinc()
         {
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
-            obj.SetNCFinc();
             EdlERP.Deudores.cmDocInvDes objNC = obj.NCFinc;
-            string RetVal = "TESTING";
-            _wsAfipFElect = false;
-            if (_wsAfipFElect)
+            objNC.IvaID = obj.IvaID;
+            string RetVal = GetNCParam(objNC);
+            obj.SetNCFinc();
+            if (String.IsNullOrEmpty(RetVal))
             {
-                try
+                RetVal = "TESTING";
+                _wsAfipFElect = false;
+                if (_wsAfipFElect)
                 {
-                    BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
-                    RetVal = oBiz.GetCae(objNC, Wpf256.bcApplication._UserLog);
+                    try
+                    {
+                        BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+                        RetVal = oBiz.GetCae(objNC, Wpf256.bcApplication._UserLog);
+                    }
+                    catch (Exception ex)
+                    {
+                        RetVal = ex.Message;
+                    }
                 }
-                catch (Exception ex)
+                if (String.IsNullOrEmpty(RetVal))
                 {
-                    RetVal = ex.Message;
-                }
-            }
-            if(String.IsNullOrEmpty(RetVal))
-            {
-                try
-                {
-                    BrlERP.Deudores.brDocsInvDes oBiz = new BrlERP.Deudores.brDocsInvDes();
-                    RetVal = oBiz.AddData(objNC, Wpf256.bcApplication._UserLog);
-                }
-                catch (Exception ex)
-                {
-                    RetVal = ex.Message; ;
+                    try
+                    {
+                        BrlERP.Deudores.brDocsInvDes oBiz = new BrlERP.Deudores.brDocsInvDes();
+                        RetVal = oBiz.AddData(objNC, Wpf256.bcApplication._UserLog);
+                    }
+                    catch (Exception ex)
+                    {
+                        RetVal = ex.Message; ;
+                    }
                 }
             }
             return RetVal;

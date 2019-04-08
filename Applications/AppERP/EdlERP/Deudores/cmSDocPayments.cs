@@ -76,6 +76,9 @@ namespace EdlERP.Deudores
         private int _custpayid;
         private DateTime _prvdate;
         private int _prvnum;
+        private int _paytypeid;
+        private string _paytypename;
+        private string _noteinv;
         #endregion
 
         #region Properties
@@ -103,6 +106,21 @@ namespace EdlERP.Deudores
         {
             get { return _prvnum; }
             set { _prvnum = value; RaisePropertyChanged("PrvNum"); }
+        }
+        public int PayTypeID
+        {
+            get { return _paytypeid; }
+            set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
+        }
+        public string PayTypeName
+        {
+            get { return _paytypename; }
+            set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
+        }
+        public string NoteInv
+        {
+            get { return _noteinv; }
+            set { _noteinv = value; RaisePropertyChanged("NoteInv"); }
         }
 
         public int SCustInvID { get; set; }
@@ -201,20 +219,20 @@ namespace EdlERP.Deudores
             NCFinc.AccAcrName = AccAcrName;
             NCFinc.AccDeuID = AccDeuID;
             NCFinc.AccDeuName = AccDeuName;
-            NCFinc.Address = Address;
-            NCFinc.CityName = CityName;
-            NCFinc.ProvinceID = ProvinceID;
-            NCFinc.ProvinceName = ProvinceName;
             NCFinc.CustomerID = CustomerID;
             NCFinc.CustomerName = CustomerName;
             NCFinc.CustPayID = CustPayID;
             NCFinc.Cuit = Cuit;
             NCFinc.IvaID = IvaID;
             NCFinc.IvaName = IvaName;
-            NCFinc.Doc = "NC";
-            NCFinc.DocTyp = "FV";
-            NCFinc.DocDate = DateTime.Now;
-            NCFinc.ExpDate = DateTime.Now;
+            NCFinc.PayTypeID = PayTypeID;
+            NCFinc.PayTypeName = PayTypeName;
+            NCFinc.Address = Address;
+            NCFinc.CityName = CityName;
+            NCFinc.PostalCode = PostalCode;
+            NCFinc.ProvinceID = ProvinceID;
+            NCFinc.ProvinceName = ProvinceName;
+            NCFinc.Note = NoteInv;
             NCFinc.Detail.Clear();
             int index = 0;
             foreach (dgDiscFinc item in DiscFinc)

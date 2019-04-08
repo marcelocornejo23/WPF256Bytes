@@ -60,21 +60,17 @@ namespace AppERP
             _IvaTasas = _Parameters.IvaTasas;
             _Taxes = _Parameters.Taxes;
             EdlERP.Deudores.cmDocInvCheck def = new EdlERP.Deudores.cmDocInvCheck();
+            def.Doc = "ND";
+            def.DocTypeID = 2
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
                 def.IvaTaxID = _Parameters.IvaTaxIDSal;
-                def.DocLet = _Parameters.DocNums[0].DocLet;
-                def.DocPto = _Parameters.DocNums[0].DocPto;
-                def.DocNum = _Parameters.DocNums[0].DocNum;
-                def.Cai = _Parameters.DocNums[0].Cai;
-                def.CaiExp = _Parameters.DocNums[0].CaiExp;
                 def.DocDate = DateTime.Now;
                 def.ExpDate = DateTime.Now;
                 def.FinDate = DateTime.Now;
+                GetDocNum(def, 1);
             }
-            def.Doc = "ND";
-            def.DocTypeID = 2;
             _oDefContext = def;
             _oNewContext = def;
         }
@@ -199,6 +195,22 @@ namespace AppERP
                                 obj.CaiExp = _Parameters.DocNums[i].CaiExp;
                                 break;
                             }
+                        }
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < _Parameters.DocNums.Count; i++)
+                    {
+                        if (_Parameters.DocNums[i].DocLet == "C" & _Parameters.DocNums[i].Doc == obj.Doc)
+                        {
+                            obj.DocLet = _Parameters.DocNums[i].DocLet;
+                            obj.Doc = _Parameters.DocNums[i].Doc;
+                            obj.DocPto = _Parameters.DocNums[i].DocPto;
+                            obj.DocNum = _Parameters.DocNums[i].DocNum;
+                            obj.Cai = _Parameters.DocNums[i].Cai;
+                            obj.CaiExp = _Parameters.DocNums[i].CaiExp;
+                            break;
                         }
                     }
                 }
