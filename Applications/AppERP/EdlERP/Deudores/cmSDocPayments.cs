@@ -226,14 +226,16 @@ namespace EdlERP.Deudores
             NCFinc.PostalCode = PostalCode;
             NCFinc.ProvinceID = ProvinceID;
             NCFinc.ProvinceName = ProvinceName;
+            NCFinc.Gln = "";
             NCFinc.Note = "";
             NCFinc.NoteFooter = "";
-            NCFinc.NoteFooter = "";
+            NCFinc.NoteHeader = "";
             NCFinc.ObsAdicionales1 = "";
             NCFinc.ObsAdicionales2 = "";
             NCFinc.ObsAdicionales3 = "";
             NCFinc.ObsAdicionales4 = "";
             NCFinc.ObsAdicionales5 = "";
+            NCFinc.ObsAdicionales6 = "";
             NCFinc.InEdition = true;
             NCFinc.Detail.Clear();
             int index = 0;

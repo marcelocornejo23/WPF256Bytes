@@ -445,7 +445,9 @@ namespace AppERP
                 objNC.ExpDate = DateTime.Now;
                 objNC.FinDate = DateTime.Now;
                 objNC.DocTypeID = 3;
+                objNC.InvTypeID = 1;
                 objNC.FacTypeID = 1;
+                objNC.Concepto = 1;
                 GetDocNum(objNC, objNC.IvaID);
                 BrlERP.brPercepcionesIBCust oBip = new BrlERP.brPercepcionesIBCust();
                 List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBip.GetList(objNC.FacTypeID == 0 ? 0 : objNC.CustomerID, Wpf256.bcApplication._UserLog);
