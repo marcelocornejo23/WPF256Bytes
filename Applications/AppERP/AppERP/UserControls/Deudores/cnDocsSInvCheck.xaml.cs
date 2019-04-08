@@ -61,7 +61,7 @@ namespace AppERP
             _Taxes = _Parameters.Taxes;
             EdlERP.Deudores.cmDocInvCheck def = new EdlERP.Deudores.cmDocInvCheck();
             def.Doc = "ND";
-            def.DocTypeID = 2
+            def.DocTypeID = 2;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);

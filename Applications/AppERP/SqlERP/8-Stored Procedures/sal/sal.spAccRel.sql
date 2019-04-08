@@ -27,7 +27,7 @@ Begin
 		Where a.CustomerID=@CustomerID
 			and substring(a.Doc,1,2) In ('FC','ND')
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
-			and a.ExpDate>@DateIni and a.ExpDate<dateadd(dd,1,@DateEnd)
+			and a.DocDate>@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),

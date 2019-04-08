@@ -78,7 +78,6 @@ namespace EdlERP.Deudores
         private int _prvnum;
         private int _paytypeid;
         private string _paytypename;
-        private string _noteinv;
         #endregion
 
         #region Properties
@@ -116,11 +115,6 @@ namespace EdlERP.Deudores
         {
             get { return _paytypename; }
             set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
-        }
-        public string NoteInv
-        {
-            get { return _noteinv; }
-            set { _noteinv = value; RaisePropertyChanged("NoteInv"); }
         }
 
         public int SCustInvID { get; set; }
@@ -232,7 +226,15 @@ namespace EdlERP.Deudores
             NCFinc.PostalCode = PostalCode;
             NCFinc.ProvinceID = ProvinceID;
             NCFinc.ProvinceName = ProvinceName;
-            NCFinc.Note = NoteInv;
+            NCFinc.Note = "";
+            NCFinc.NoteFooter = "";
+            NCFinc.NoteFooter = "";
+            NCFinc.ObsAdicionales1 = "";
+            NCFinc.ObsAdicionales2 = "";
+            NCFinc.ObsAdicionales3 = "";
+            NCFinc.ObsAdicionales4 = "";
+            NCFinc.ObsAdicionales5 = "";
+            NCFinc.InEdition = true;
             NCFinc.Detail.Clear();
             int index = 0;
             foreach (dgDiscFinc item in DiscFinc)
@@ -246,6 +248,19 @@ namespace EdlERP.Deudores
                     Quantity = 1
                 });
             }
+            NCFinc.CalTotal();
+            if(NCFinc.Amount!=SumAmountDto)
+            {
+                index++;
+                NCFinc.Detail.Add(new dgInvDesDetail()
+                {
+                    Item = index,
+                    Description = "AJUSTE POR DIFERENCIA DE CALCULO",
+                    Price = SumAmountDto-NCFinc.Amount,
+                    Quantity = 1
+                });
+            }
+            NCFinc.CalTotal();
         }
         #endregion
     }

@@ -109,7 +109,6 @@ namespace AppERP
                     obj.PostalCode = oCustomer.PostalCode;
                     obj.ProvinceName = oCustomer.ProvinceName;
                     obj.IvaName = oCustomer.IvaName;
-                    obj.NoteInv = oCustomer.NoteInv;
                     obj.PayTypeID = oCustomer.PayTypeID;
                     obj.PayTypeName = oCustomer.PayTypeName;
                     _CustIvaID = oCustomer.IvaID;
@@ -446,7 +445,17 @@ namespace AppERP
                 objNC.ExpDate = DateTime.Now;
                 objNC.FinDate = DateTime.Now;
                 objNC.DocTypeID = 3;
+                objNC.FacTypeID = 1;
                 GetDocNum(objNC, objNC.IvaID);
+                BrlERP.brPercepcionesIBCust oBip = new BrlERP.brPercepcionesIBCust();
+                List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBip.GetList(objNC.FacTypeID == 0 ? 0 : objNC.CustomerID, Wpf256.bcApplication._UserLog);
+                for (int i = 0; i < _NCTaxes.Count; i++)
+                {
+                    if (_NCTaxes[i].TaxTypeID == 3)
+                        _NCTaxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _NCTaxes[i].TaxID).Select(x => x.Tasa).Single();
+                }
+                objNC.IvaTaxID = _NCParameters.IvaTaxIDSal;
+                objNC.Taxes = _NCTaxes;
             }
             catch (Exception ex)
             {
