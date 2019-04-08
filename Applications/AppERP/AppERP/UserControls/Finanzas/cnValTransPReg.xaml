@@ -42,7 +42,8 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <erp:dgCboTransfTypes x:Name="cbo" Style="{DynamicResource ComboBoxGridStyle}"/>
+                            <erp:dgCboTransfTypes x:Name="cbo" 
+                                Style="{DynamicResource findgTransfTypesStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>

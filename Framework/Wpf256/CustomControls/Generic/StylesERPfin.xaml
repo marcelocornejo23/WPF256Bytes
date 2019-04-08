@@ -408,7 +408,7 @@
 
     <Style x:Key="findgBankTransTStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridTransTStyle}">
-        <Setter Property="cboMinLengthToSearch" Value="7"/>
+        <Setter Property="cboMinLengthToSearch" Value="1"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>
         <Setter Property="cboIsEnterSearch" Value="True"/>
@@ -426,5 +426,14 @@
         <Setter Property="col2Width" Value="150"/>
         <Setter Property="col3Width" Value="55"/>
         <Setter Property="col4Width" Value="100"/>
+    </Style>
+
+    <Style x:Key="findgTransfTypesStyle" TargetType="{x:Type cc:dgComboBox}" 
+        BasedOn="{StaticResource ComboBoxGridStyle}">
+        <Setter Property="cboMinLengthToSearch" Value="0"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="False"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=TTypeID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="cboParentName" Value=""/>
     </Style>
 </ResourceDictionary>

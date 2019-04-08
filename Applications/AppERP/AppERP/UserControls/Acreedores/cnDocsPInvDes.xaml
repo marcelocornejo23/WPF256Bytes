@@ -62,7 +62,8 @@
                     Key="Tipo de Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
                     valWidth="195" cntMargin="50,0,0,0" 
-                    RaiseValueChanged="FacTypeID_RaiseValueChanged"                     
+                    RaiseValueChanged="FacTypeID_RaiseValueChanged" 
+                    cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <local:ccCboPInvTypeSupp Grid.Row="2" x:Name="InvTypeID" 
                     Key="Tipo de Compra:" cntTabOrder="1"
@@ -74,6 +75,7 @@
                     Key="Forma de Pago:" cntTabOrder="4" 
                     valBinding="true" cntMargin="50,0,0,0" 
                     valWidth="195" cntIsRequired="true"
+                    cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>                
                 <cc:ccLblTextBox Grid.Row="3" x:Name="DaysExp" 
                     cntTabOrder="4" Key="Vto.:" lblWidth="30"
