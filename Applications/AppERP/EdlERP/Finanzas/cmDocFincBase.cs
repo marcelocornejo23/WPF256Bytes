@@ -1229,7 +1229,7 @@ namespace EdlERP.Finanzas
         {
             get
             {
-                return Math.Round((AmountDoc-AmountTax) * DiscFinc / 100, 2);
+                return Math.Round((AmountDoc - AmountTax) * DiscFinc / 100, 2);
             }
         }
         public bool ApplyDisc
@@ -1457,7 +1457,13 @@ namespace EdlERP.Finanzas
             RaisePropertyChanged("SumAmountSal");
             InvoicesRaise();
         }
+        public void InvoicesRaise()
+        {
+            RaisePropertyChanged("SumAmountPag");
+        }
+        #endregion
 
+        #region SetAccRel
         public void SetAccRel()
         {
             AccRel.Clear();
@@ -1472,7 +1478,7 @@ namespace EdlERP.Finanzas
                 {
                     int docidd = item.DocID;
                     string docd = item.Doc;
-                    decimal amountpag = item.AmountPag;
+                    decimal amountpag = item.ApplyDisc ? item.AmountPag - item.AmountDto : item.AmountPag;
                     int index = 0;
                     foreach (dgInvoices itec in Cred)
                     {
@@ -1510,10 +1516,6 @@ namespace EdlERP.Finanzas
                     }
                 }
             }
-        }
-        public void InvoicesRaise()
-        {
-            RaisePropertyChanged("SumAmountPag");
         }
         #endregion
 

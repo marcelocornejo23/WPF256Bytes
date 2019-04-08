@@ -109,6 +109,8 @@ namespace Edl256
 
         public bool IsFormEditing;
 
+        public bool IsGenByCode;
+
         public virtual string ChildrenQueryCondition() { return ""; }
 
         private bool? _inedition;

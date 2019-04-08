@@ -125,18 +125,33 @@ namespace EdlERP.Deudores
 
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumQuantity");
-            RaisePropertyChanged("SumTotal");
+            if (!IsGenByCode)
+            {
+                RaisePropertyChanged("SumQuantity");
+                RaisePropertyChanged("SumTotal");
+            }
         }
         #endregion
 
         #region SubTotales
+        public void CalTotal()
+        {
+            RaisePropertyChanged("SumQuantity");
+            RaisePropertyChanged("SumTotal");
+        }
         public int SumQuantity
         {
             get { return Detail.Where(x => !String.IsNullOrWhiteSpace(x.Description)).Select(x => x.Quantity).Sum(); }
         }
 
-        public decimal CalTotal()
+        public decimal SumTotal
+        {
+            get
+            {
+                return GetTotal();
+            }
+        }
+        private decimal GetTotal()
         {
             decimal RetVal = 0;
             subtotal = Detail.Where(x => !String.IsNullOrWhiteSpace(x.Description)).Select(x => x.Total - Math.Round(x.Total * Discount1 / 100, 2) -
@@ -259,15 +274,8 @@ namespace EdlERP.Deudores
             AmountDisc2 = Math.Round((ZumTotal - Math.Round(ZumTotal * Discount1 / 100, 2)) * Discount2 / 100, 2);
             SubTotal = Math.Round(ZumTotal - Math.Round(ZumTotal * Discount1 / 100, 2) -
                 (ZumTotal - Math.Round(ZumTotal * Discount1 / 100, 2)) * Discount2 / 100, 2);
-            RetVal=ZumTotal;
+            RetVal = ZumTotal;
             return RetVal;
-        }
-        public decimal SumTotal
-        {
-            get
-            {
-                return CalTotal();
-            }
         }
         #endregion
 

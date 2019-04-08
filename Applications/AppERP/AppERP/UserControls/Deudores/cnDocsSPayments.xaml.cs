@@ -448,8 +448,8 @@ namespace AppERP
                 objNC.InvTypeID = 1;
                 objNC.FacTypeID = 1;
                 objNC.Concepto = 1;
-                objNC.PrnDocCopie = "DUPLICADO";
-                objNC.PrnTrayName = "PDFCreator";
+                objNC.PrnDocCopie = "ORIGINALDUPLICADO";
+                objNC.PrnTrayName = "PDFCreator"; //\\VSBOSCH02\HP-LJ-4015-01-2-FACTURAS
                 NCGetDocNum(objNC, objNC.IvaID);
                 BrlERP.brPercepcionesIBCust oBip = new BrlERP.brPercepcionesIBCust();
                 List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBip.GetList(objNC.FacTypeID == 0 ? 0 : objNC.CustomerID, Wpf256.bcApplication._UserLog);
@@ -557,6 +557,18 @@ namespace AppERP
                     {
                         BrlERP.Deudores.brDocsInvDes oBiz = new BrlERP.Deudores.brDocsInvDes();
                         RetVal = oBiz.AddData(objNC, Wpf256.bcApplication._UserLog);
+                        if (!String.IsNullOrEmpty(RetVal))
+                        {
+                            if (RetVal.Length == 20)
+                            {
+                                objNC.DocID = Convert.ToInt32(RetVal.Substring(0, 12));
+                                if(objNC.DocNum==0)
+                                {
+                                    objNC.DocNum= Convert.ToInt32(RetVal.Substring(12, 8));
+                                }
+                                obj.SetNCFincAccRel();
+                            }
+                        }
                     }
                     catch (Exception ex)
                     {
@@ -713,13 +725,13 @@ namespace AppERP
                 {
                     if (oDT.Rows.Count == 0)
                     {
-                        Wpf256.CustomControls.TaskDialog.ShowWarning("NO EXISTEN DATOS PARA ESTE REPORTE");
+                        Wpf256.CustomControls.TaskDialog.ShowWarning("NO EXISTEN DATOS PARA LA IMPRESION DE LA NOTA DE CREDITO");
                     }
                     else
                     {
                         if (oCR == null)
                         {
-                            throw new Exception("NO SE PUDO GENERAR EL REPORTE");
+                            throw new Exception("NO SE PUDO GENERAR LA IMPRESION DE LA NOTA DE CREDITO");
                         }
                         if (Preview)
                         {
@@ -812,15 +824,8 @@ namespace AppERP
                         else
                         {
                             #region Impresion Directa
-                            if (String.IsNullOrEmpty(objNC.PrnTrayName))
-                            {
-                                Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE SELECCIONAR LA IMPRESORA");
-                            }
-                            else
-                            {
-                                oCR.PrintOptions.PrinterName = objNC.PrnTrayName;
-                                oCR.PrintToPrinter(objRep.PrnCopies, false, objRep.PrnPageIni, objRep.PrnPageEnd);
-                            }
+                            oCR.PrintOptions.PrinterName = objNC.PrnTrayName;
+                            oCR.PrintToPrinter(objRep.PrnCopies, false, 0, 0);
                             #endregion
                         }
                     }

@@ -1186,6 +1186,9 @@ namespace Wpf256
                 //case "SEXTUPLICADO":
                 //    RetVal = "6";
                 //    break;
+                case "ORIGINALDUPLICADO":
+                    RetVal = "12";
+                    break;
                 default:
                     RetVal = "123";
                     break;

@@ -238,6 +238,7 @@ namespace EdlERP.Deudores
             NCFinc.ObsAdicionales5 = "";
             NCFinc.ObsAdicionales6 = "";
             NCFinc.InEdition = true;
+            NCFinc.IsGenByCode = true;
             NCFinc.Detail.Clear();
             int index = 0;
             foreach (dgDiscFinc item in DiscFinc)
@@ -264,6 +265,26 @@ namespace EdlERP.Deudores
                 });
             }
             NCFinc.CalTotal();
+        }
+        #endregion
+
+        #region SetNCFincAccRel
+        public void SetNCFincAccRel()
+        {
+            foreach (EdlERP.Finanzas.dgInvoices item in Invoices)
+            {
+                if (item.AmountPag > 0 & item.ApplyDisc)
+                {
+                    AccRel.Add(new EdlERP.Finanzas.enAccRel
+                    {
+                        DocIDD = item.DocID,
+                        DocD = item.Doc,
+                        DocIDC = NCFinc.DocID,
+                        DocC = NCFinc.DocFull,
+                        Amount = item.AmountDto
+                    });
+                }
+            }
         }
         #endregion
     }

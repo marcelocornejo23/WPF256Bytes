@@ -45,17 +45,26 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int,@DocLet char(1),@Doc char(2),
-				@DocPto int,@DocNum int,@EntityID int
+				@DocPto int,@DocNum int=0,@EntityID int
 			Select Top 1 @DocLet=DocLet,@Doc=Doc,@DocPto=DocPto,@DocNum=DocNum,
 				@EntityID=CustomerID
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocLet char(1),Doc char(2),DocPto int,DocNum int,CustomerID int)
-			Set @DocNum=(Select Top 1 DocNum From [gen].[DocNums] 
-				Where DocTyp='FV' and Active=1 and DocLet=@DocLet and DocPto=@DocPto)
+			If @DocNum=0
+				Begin
+					Set @DocNum=(Select Top 1 DocNum From [gen].[DocNums] 
+						Where DocTyp='FV' and Active=1 and DocLet=@DocLet and DocPto=@DocPto)
+				End
 			Update [gen].[DocNums] Set DocNum=DocNum+1
 				From [gen].[DocNums] 
 				Where DocTyp='FV' and Active=1 and DocLet=@DocLet 
 					and Doc=@Doc and DocPto=@DocPto
+			If @@ROWCOUNT=0
+				Begin
+					Insert Into [gen].[DocNums] 
+						(DocTyp,DocLet,Doc,DocPto,DocNum,Active,UpdUser,UpdDate)
+						Values ('FV',@DocLet,@Doc,@DocPto,@DocNum+1,1,@UserLog,GETDATE())
+				End
 			Exec [gen].[uspAddDocuments] @DocLet,@Doc,@DocPto,@DocNum,0,@DocID output
 			Insert Into [sal].[Invoices]
 				(DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
