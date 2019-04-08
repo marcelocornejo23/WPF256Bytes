@@ -900,8 +900,8 @@ namespace Wpf256
 
         #region ItemPrint
         public virtual void SetReport(cnDocs FormRep) { }
-        private CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
-        private DataTable oDT;
+        public CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
+        public DataTable oDT;
         private int DocNum;
         public bool _ReportVisible = false;
         public Edl256.cmReps objRep = new Edl256.cmReps();

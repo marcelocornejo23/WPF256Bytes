@@ -226,6 +226,7 @@ namespace EdlERP.Deudores
             NCFinc.PostalCode = PostalCode;
             NCFinc.ProvinceID = ProvinceID;
             NCFinc.ProvinceName = ProvinceName;
+            NCFinc.ProvinceID = ProvinceID;
             NCFinc.Gln = "";
             NCFinc.Note = "";
             NCFinc.NoteFooter = "";
