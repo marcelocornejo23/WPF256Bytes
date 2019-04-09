@@ -429,7 +429,7 @@ namespace Wpf256
                     if (IsEmpty)
                     {
                         if (ctrl.cntIsRequired)
-                            MsgEGrid = MsgEGrid + ctrl.cntMsgRequired + " " + ctrl.cntDescription +  Environment.NewLine;
+                            MsgEGrid = MsgEGrid + ctrl.cntMsgRequired + " " + ctrl.cntDescription + Environment.NewLine;
                     }
                     else
                     {
@@ -455,12 +455,11 @@ namespace Wpf256
                         }
                         if (!String.IsNullOrEmpty(ValidError))
                         {
-                            string gridname = ctrl.cntDescription;
-                            if (!String.IsNullOrEmpty(gridname))
+                            if (!String.IsNullOrEmpty(ctrl.cntDescription))
                             {
-                                gridname = "GRILLA " + gridname + Environment.NewLine;
+                                MsgEGrid = MsgEGrid + ctrl.cntDescription + Environment.NewLine;
                             }
-                            MsgEGrid = MsgEGrid + gridname + ValidError + Environment.NewLine;
+                            MsgEGrid = MsgEGrid + BaseHelper.ToTitleCase(ValidError) + Environment.NewLine;
                         }
                     }
                 }
@@ -492,7 +491,7 @@ namespace Wpf256
             if (MsgEmpty.Length == 0)
             {
                 MsgForm = ValidFormSave();
-                if(MsgForm=="NODIALOG")
+                if (MsgForm == "NODIALOG")
                 {
                     return false;
                 }
@@ -1152,7 +1151,7 @@ namespace Wpf256
         #endregion
 
         #region BuildReport
-        public void BuildReport(ReportClass rc, int DocNum, DataSet dsSource, 
+        public void BuildReport(ReportClass rc, int DocNum, DataSet dsSource,
             string dsSort, string Copies, bool GroupCopy)
         {
             try

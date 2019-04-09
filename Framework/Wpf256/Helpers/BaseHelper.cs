@@ -19,6 +19,10 @@ namespace Wpf256
     public class BaseHelper
     {
         #region Generics
+        public static string ToTitleCase(string str)
+        {
+            return CultureInfo.CurrentCulture.TextInfo.ToTitleCase(str.ToLower());
+        }
         public static string AccountFormat(string AccountID, string AccountName)
         {
             string RetVal = AccountName;
