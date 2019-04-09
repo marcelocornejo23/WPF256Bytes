@@ -260,12 +260,12 @@ namespace AppERP
         #region dtgInvoices_MouseClick
         private void dtgInvoices_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
-            dtgInvoices_MouseClick(e, false);
+            dtgInvoices_MouseClick(e, true);
         }
 
         private void dtgInvoices_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            dtgInvoices_MouseClick(e, true);
+            dtgInvoices_MouseClick(e, false);
         }
 
         private void dtgInvoices_MouseClick(MouseButtonEventArgs e, bool Enabled)
@@ -348,11 +348,14 @@ namespace AppERP
                 {
                     DataGridCell cell = dep as DataGridCell;
                     int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
-                    int DocID = obj.Invoices[IndexRow].DocID;
-                    if (Enabled)
-                        obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountSal);
-                    else
-                        obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = 0);
+                    if (dtgInvoices.CurrentColumn != null)
+                    {
+                        int DocID = obj.Invoices[IndexRow].DocID;
+                        if (Enabled)
+                            obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountSal);
+                        else
+                            obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = 0);
+                    }
                 }
             }
             obj.InvoicesRaise();

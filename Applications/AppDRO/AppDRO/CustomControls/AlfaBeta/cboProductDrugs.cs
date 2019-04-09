@@ -29,6 +29,7 @@ namespace AppDRO
             BrlDRO.AlfaBeta.brProductDrugs oBrl = new BrlDRO.AlfaBeta.brProductDrugs();
             try
             {
+                //EdlDRO.Ventas.dgTenderDetail obj = (EdlDRO.Ventas.dgTenderDetail)dgParent.Items[dgParent.SelectedIndex];
                 EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
                 List<EdlDRO.AlfaBeta.cmProductDrug> oEntities = oBrl.GetList(obj.DrugID, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.PowerName).ThenBy(x => x.DosageName).ToList();
@@ -62,13 +63,18 @@ namespace AppDRO
         #region ValueChanged
         public override void ValueChanged()
         {
-            EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
-            obj.Power = oEntity.ValStr4;
-            obj.DosageID = oEntity.ValInt1;
-            obj.DosageName = oEntity.ValStr1;
-            obj.MUnitID = oEntity.ValInt3;
-            obj.MUnitName = oEntity.ValStr3;
-            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+            //EdlDRO.Ventas.dgTenderDetail obj = (EdlDRO.Ventas.dgTenderDetail)dgParent.Items[dgParent.SelectedIndex];
+            try
+            {
+                EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
+                obj.Power = oEntity.ValStr4;
+                obj.DosageID = oEntity.ValInt1;
+                obj.DosageName = oEntity.ValStr1;
+                obj.MUnitID = oEntity.ValInt3;
+                obj.MUnitName = oEntity.ValStr3;
+                RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+            }
+            catch { }
         }
         #endregion
     }

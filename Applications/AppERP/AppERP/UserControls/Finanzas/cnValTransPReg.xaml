@@ -16,7 +16,9 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-            Width="465" Height="80" cntIsRequired="False"
+            Width="465" Height="80" 
+            cntIsRequired="False" cntValidate="True"
+            cntDescription="TRANSFERENCIAS EMITIDAS"
             UniqueErrorMsg="LOS TRANSFERENCIAS NO PUEDEN REPETIRSE"
             DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">

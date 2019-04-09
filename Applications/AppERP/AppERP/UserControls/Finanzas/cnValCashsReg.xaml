@@ -16,7 +16,9 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-            Width="225" Height="80" cntIsRequired="False"
+            Width="225" Height="80" 
+            cntIsRequired="False" cntValidate="True"
+            cntDescription="EFECTIVO"
             CanUserAddRows="False" CanUserDeleteRows="False"
             DataGridCellValue="dtgDetail_DataGridCellValue"
             Style="{DynamicResource DataGridEditErrorStyle}">

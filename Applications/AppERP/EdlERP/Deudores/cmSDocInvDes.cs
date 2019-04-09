@@ -136,8 +136,7 @@ namespace EdlERP.Deudores
         #region SubTotales
         public void CalTotal()
         {
-            RaisePropertyChanged("SumQuantity");
-            RaisePropertyChanged("SumTotal");
+            GetTotal();
         }
         public int SumQuantity
         {

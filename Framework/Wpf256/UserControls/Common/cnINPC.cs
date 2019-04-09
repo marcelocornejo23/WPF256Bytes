@@ -413,8 +413,9 @@ namespace Wpf256
             string MsgEGrid = "";
             foreach (Wpf256.CustomControls.ceDataGrid ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ceDataGrid>(this))
             {
-                if (ctrl.cntIsRequired & ctrl.cntMsgRequired != "" & ctrl.Visibility == Visibility.Visible)
+                if (((ctrl.cntIsRequired & ctrl.cntMsgRequired != "") || ctrl.cntValidate) & ctrl.Visibility == Visibility.Visible)
                 {
+                    string ValidError = "";
                     bool IsEmpty = true;
                     List<Edl256.dgRow> obj = ctrl.ItemsSource.Cast<Edl256.dgRow>().ToList();
                     for (int i = 0; i < obj.Count; i++)
@@ -427,7 +428,45 @@ namespace Wpf256
                     }
                     if (IsEmpty)
                     {
-                        MsgEGrid = MsgEGrid + ctrl.cntMsgRequired + Environment.NewLine;
+                        if (ctrl.cntIsRequired)
+                            MsgEGrid = MsgEGrid + ctrl.cntMsgRequired + " " + ctrl.cntDescription +  Environment.NewLine;
+                    }
+                    else
+                    {
+                        string tooltip = "";
+                        var rows = DataGridHelper.GetDataGridRows(ctrl);
+                        foreach (DataGridRow row in rows)
+                        {
+                            if(row.ToolTip!=null)
+                            {
+                                tooltip= row.ToolTip.ToString();
+                            }
+                        }
+
+                        if (!String.IsNullOrEmpty(ctrl.ValidErrorMsg))
+                        {
+                            ValidError = ctrl.ValidErrorMsg;
+                        }
+                        else
+                        {
+                            for (int i = 0; i < obj.Count; i++)
+                            {
+                                if (!String.IsNullOrEmpty(obj[i].Error))
+                                {
+                                    ValidError = obj[i].Error;
+                                    break;
+                                }
+                            }
+                        }
+                        if (!String.IsNullOrEmpty(ValidError))
+                        {
+                            string gridname = ctrl.cntDescription;
+                            if (!String.IsNullOrEmpty(gridname))
+                            {
+                                gridname = "GRILLA " + gridname + Environment.NewLine;
+                            }
+                            MsgEGrid = MsgEGrid + gridname + ValidError + Environment.NewLine;
+                        }
                     }
                 }
             }

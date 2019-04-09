@@ -255,14 +255,21 @@ namespace EdlERP.Deudores
             NCFinc.CalTotal();
             if(NCFinc.Amount!=SumAmountDto)
             {
-                index++;
-                NCFinc.Detail.Add(new dgInvDesDetail()
+                if (SumAmountDto- NCFinc.Amount<1 & NCFinc.Detail.Count>0)
                 {
-                    Item = index,
-                    Description = "AJUSTE POR DIFERENCIA DE CALCULO",
-                    Price = SumAmountDto-NCFinc.Amount,
-                    Quantity = 1
-                });
+                    NCFinc.Detail[0].Price += SumAmountDto - NCFinc.Amount;
+                }
+                else
+                {
+                    index++;
+                    NCFinc.Detail.Add(new dgInvDesDetail()
+                    {
+                        Item = index,
+                        Description = "AJUSTE POR DIFERENCIA DE CALCULO",
+                        Price = SumAmountDto - NCFinc.Amount,
+                        Quantity = 1
+                    });
+                }
             }
             NCFinc.CalTotal();
         }

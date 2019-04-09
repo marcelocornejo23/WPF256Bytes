@@ -21,6 +21,13 @@ namespace Wpf256.CustomControls
     public class bcDataGrid : DataGrid
     {
         #region Properties
+        public static DependencyProperty cntDescriptionProperty =
+            DependencyProperty.Register("cntDescription", typeof(string), typeof(bcDataGrid), new UIPropertyMetadata(""));
+        public string cntDescription
+        {
+            get { return (string)base.GetValue(cntDescriptionProperty); }
+            set { SetValue(cntDescriptionProperty, value); }
+        }
         public bool AddValidationRules;
         public bool DeleteRow;
         public List<Edl256.edComboBox> cboExcludeItems = new List<Edl256.edComboBox>();
@@ -409,6 +416,13 @@ namespace Wpf256.CustomControls
         {
             get { return (int)base.GetValue(cntColSubEnterEventProperty); }
             set { SetValue(cntColSubEnterEventProperty, value); }
+        }
+        public static DependencyProperty cntValidateProperty =
+            DependencyProperty.Register("cntValidate", typeof(bool), typeof(bcDataGrid), new UIPropertyMetadata(false));
+        public bool cntValidate
+        {
+            get { return (bool)base.GetValue(cntValidateProperty); }
+            set { SetValue(cntValidateProperty, value); }
         }
         public static DependencyProperty cntIsRequiredProperty =
             DependencyProperty.Register("cntIsRequired", typeof(bool), typeof(bcDataGrid), new UIPropertyMetadata(true));

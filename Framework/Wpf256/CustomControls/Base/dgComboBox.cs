@@ -310,9 +310,9 @@ namespace Wpf256.CustomControls
         private void LoadItems(List<Edl256.edComboBox> oItems, bool ctrMaxItemsCollection)
         {
             Items.Clear();
-            if(oItems.Count>0) AddHeader();
+            if (oItems.Count > 0) AddHeader();
             Index = -1;
-            int i= FirstItem;
+            int i = FirstItem;
             foreach (Edl256.edComboBox oEntity in oItems)
             {
                 if (oEntity.Active == true || !cboActiveOnly)
@@ -488,9 +488,9 @@ namespace Wpf256.CustomControls
                     // aqui atrapo la salida del item seleccionado del dropdown
                     // luego de actualizar sus datos paso al proximo control */*
                     // no estoy seguro si solo debo aplicarlo cuando cboSetDataGridColumnEdit=true
-                  if ((!dgParent.IsEnabledKeyEnterMoveFocus & (_oItems.Count > 1 || AlternativeSearch) & cboSetDataGridColumnEdit)
-                           || (dgParent.IsEnabledKeyEnterMoveFocus & _oItems.Count > 1)
-                           || (!dgParent.IsEnabledKeyEnterMoveFocus & _oItems.Count > 1 & cboIsEnterSearch))
+                    if ((!dgParent.IsEnabledKeyEnterMoveFocus & (_oItems.Count > 1 || AlternativeSearch) & cboSetDataGridColumnEdit)
+                             || (dgParent.IsEnabledKeyEnterMoveFocus & _oItems.Count > 1)
+                             || (!dgParent.IsEnabledKeyEnterMoveFocus & _oItems.Count > 1 & cboIsEnterSearch))
                     {
                         if (SelectedIndex > -1)
                         {
@@ -504,7 +504,7 @@ namespace Wpf256.CustomControls
                                 dgParent.IsEnabledKeyEnterMoveFocus = true;
                                 ValueChanged();
                                 dgParent.SetDataGridColumnEdit(oEntity);
-                                if(eKey!=null)
+                                if (eKey != null)
                                     dgParent.MoveFocusNavigation(eKey);
                             }
                         }
@@ -658,6 +658,14 @@ namespace Wpf256.CustomControls
                     if (_oItems.Count <= cboMaxItemsCollection)
                     {
                         LoadItems(_oItems, true);
+                        for (int i = 0; i < _oItems.Count; i++)
+                        {
+                            if (_oItems[i].IdInt.ToString() == SelectedId || _oItems[i].IdStr == SelectedId)
+                            {
+                                Index = i + FirstItem;
+                                break;
+                            }
+                        }
                         SelectedIndex = Index;
                     }
                     else
@@ -696,7 +704,7 @@ namespace Wpf256.CustomControls
                 ResetSearch();
                 return;
             }
-            if (dgParent.ExecGetPostList || cboMinLengthToSearch==0)
+            if (dgParent.ExecGetPostList || cboMinLengthToSearch == 0)
             {
                 dgParent.ExecGetPostList = false;
                 return;

@@ -152,13 +152,13 @@ namespace EdlERP.Finanzas
                 RaisePropertyChanged("UniqueID");
             }
         }
-        //public override string UniqueID
-        //{
-        //    get
-        //    {
-        //        return BankID.ToString() + CityID.ToString() + CheckNum + Currency;
-        //    }
-        //}
+        public override string UniqueID
+        {
+            get
+            {
+                return BankID.ToString() + CityID.ToString() + CheckNum + Currency;
+            }
+        }
         #endregion
 
         #region IDataErrorInfo

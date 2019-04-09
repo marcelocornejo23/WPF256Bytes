@@ -277,12 +277,12 @@ namespace AppERP
         #region dtgInvoices_MouseClick
         private void dtgInvoices_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
-            dtgInvoices_MouseClick(e, false);
+            dtgInvoices_MouseClick(e, true);
         }
 
         private void dtgInvoices_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            dtgInvoices_MouseClick(e, true);
+            dtgInvoices_MouseClick(e, false);
         }
 
         private void dtgInvoices_MouseClick(MouseButtonEventArgs e, bool Enabled)
@@ -373,21 +373,24 @@ namespace AppERP
                 if (dep is DataGridCell)
                 {
                     DataGridCell cell = dep as DataGridCell;
-                    int IndexCol = dtgInvoices.CurrentColumn.DisplayIndex;
-                    bool ApplyDiscFinc = IndexCol == 5 ? true : false;
-                    int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
-                    int DocID = obj.Invoices[IndexRow].DocID;
-                    decimal DiscFinc = obj.Invoices[IndexRow].DiscFinc;
-                    if (Enabled)
+                    if (dtgInvoices.CurrentColumn != null)
                     {
-                        if (ApplyDiscFinc & DiscFinc > 0)
-                            obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.ApplyDisc = true);
-                        obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountSal);
-                    }
-                    else
-                    {
-                        obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.ApplyDisc = false);
-                        obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = 0);
+                        int IndexCol = dtgInvoices.CurrentColumn.DisplayIndex;
+                        bool ApplyDiscFinc = IndexCol == 5 ? true : false;
+                        int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
+                        int DocID = obj.Invoices[IndexRow].DocID;
+                        decimal DiscFinc = obj.Invoices[IndexRow].DiscFinc;
+                        if (Enabled)
+                        {
+                            if (ApplyDiscFinc & DiscFinc > 0)
+                                obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.ApplyDisc = true);
+                            obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountSal);
+                        }
+                        else
+                        {
+                            obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.ApplyDisc = false);
+                            obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = 0);
+                        }
                     }
                 }
             }
@@ -421,6 +424,7 @@ namespace AppERP
 
 
         #region NCGetParameters
+        private bool _NCPrintPreview = true;
         private bool _wsAfipFElect = false;
         private int _IvaTasaID = 0;
         private int _CustIvaID = 0;
@@ -444,22 +448,28 @@ namespace AppERP
                 objNC.DocDate = DateTime.Now;
                 objNC.ExpDate = DateTime.Now;
                 objNC.FinDate = DateTime.Now;
+                objNC.PerSerIni = DateTime.Now;
+                objNC.PerSerEnd = DateTime.Now;
                 objNC.DocTypeID = 3;
                 objNC.InvTypeID = 1;
                 objNC.FacTypeID = 1;
                 objNC.Concepto = 1;
+                objNC.StdID = "";
                 objNC.PrnDocCopie = "ORIGINALDUPLICADO";
                 objNC.PrnTrayName = "PDFCreator"; //\\VSBOSCH02\HP-LJ-4015-01-2-FACTURAS
                 NCGetDocNum(objNC, objNC.IvaID);
-                BrlERP.brPercepcionesIBCust oBip = new BrlERP.brPercepcionesIBCust();
-                List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBip.GetList(objNC.FacTypeID == 0 ? 0 : objNC.CustomerID, Wpf256.bcApplication._UserLog);
-                for (int i = 0; i < _NCTaxes.Count; i++)
-                {
-                    if (_NCTaxes[i].TaxTypeID == 3)
-                        _NCTaxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _NCTaxes[i].TaxID).Select(x => x.Tasa).Single();
-                }
                 objNC.IvaTaxID = _NCParameters.IvaTaxIDSal;
                 objNC.Taxes = _NCTaxes;
+                BrlERP.brPercepcionesIBCust oBip = new BrlERP.brPercepcionesIBCust();
+                List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBip.GetList(objNC.FacTypeID == 0 ? 0 : objNC.CustomerID, Wpf256.bcApplication._UserLog);
+                for (int i = 0; i < objNC.Taxes.Count; i++)
+                {
+                    if (objNC.Taxes[i].TaxTypeID == 3)
+                    {
+                        decimal tasa= oPerIBCust.Where(x => x.TaxID == objNC.Taxes[i].TaxID).Select(x => x.Tasa).Single();
+                        objNC.Taxes[i].Tasa = tasa;
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -531,48 +541,51 @@ namespace AppERP
         {
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             EdlERP.Deudores.cmDocInvDes objNC = obj.NCFinc;
+            objNC.CustomerID = obj.CustomerID;
             objNC.IvaID = obj.IvaID;
             string RetVal = NCGetParameters(objNC);
-            obj.SetNCFinc();
-            NCItemPrint(true);
             if (String.IsNullOrEmpty(RetVal))
             {
-                RetVal = "TESTING";
-                _wsAfipFElect = false;
-                if (_wsAfipFElect)
-                {
-                    try
-                    {
-                        BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
-                        RetVal = oBiz.GetCae(objNC, Wpf256.bcApplication._UserLog);
-                    }
-                    catch (Exception ex)
-                    {
-                        RetVal = ex.Message;
-                    }
-                }
+                obj.SetNCFinc();
                 if (String.IsNullOrEmpty(RetVal))
                 {
-                    try
+                   _wsAfipFElect = false;
+                    if (_wsAfipFElect)
                     {
-                        BrlERP.Deudores.brDocsInvDes oBiz = new BrlERP.Deudores.brDocsInvDes();
-                        RetVal = oBiz.AddData(objNC, Wpf256.bcApplication._UserLog);
-                        if (!String.IsNullOrEmpty(RetVal))
+                        try
                         {
-                            if (RetVal.Length == 20)
-                            {
-                                objNC.DocID = Convert.ToInt32(RetVal.Substring(0, 12));
-                                if(objNC.DocNum==0)
-                                {
-                                    objNC.DocNum= Convert.ToInt32(RetVal.Substring(12, 8));
-                                }
-                                obj.SetNCFincAccRel();
-                            }
+                            BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+                            RetVal = oBiz.GetCae(objNC, Wpf256.bcApplication._UserLog);
+                        }
+                        catch (Exception ex)
+                        {
+                            RetVal = ex.Message;
                         }
                     }
-                    catch (Exception ex)
+                    if (String.IsNullOrEmpty(RetVal))
                     {
-                        RetVal = ex.Message; ;
+                        try
+                        {
+                            BrlERP.Deudores.brDocsInvDes oBiz = new BrlERP.Deudores.brDocsInvDes();
+                            string RetSql = oBiz.AddData(objNC, Wpf256.bcApplication._UserLog);
+                            if (!String.IsNullOrEmpty(RetSql))
+                            {
+                                if (RetSql.Length == 20)
+                                {
+                                    objNC.DocID = Convert.ToInt32(RetSql.Substring(0, 12));
+                                    if (objNC.DocNum == 0)
+                                    {
+                                        objNC.DocNum = Convert.ToInt32(RetSql.Substring(12, 8));
+                                    }
+                                    NCItemPrint(_NCPrintPreview);
+                                    obj.SetNCFincAccRel();
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            RetVal = ex.Message; ;
+                        }
                     }
                 }
             }
