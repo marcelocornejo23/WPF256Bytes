@@ -413,7 +413,7 @@ namespace Wpf256
             string MsgEGrid = "";
             foreach (Wpf256.CustomControls.ceDataGrid ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ceDataGrid>(this))
             {
-                if (((ctrl.cntIsRequired & ctrl.cntMsgRequired != "") || ctrl.cntValidate) & ctrl.Visibility == Visibility.Visible)
+                if ((ctrl.cntIsRequired || ctrl.cntValidate) & ctrl.Visibility == Visibility.Visible)
                 {
                     string ValidError = "";
                     bool IsEmpty = true;
@@ -433,21 +433,16 @@ namespace Wpf256
                     }
                     else
                     {
-                        string tooltip = "";
-                        var rows = DataGridHelper.GetDataGridRows(ctrl);
-                        foreach (DataGridRow row in rows)
+                        for (int i = 0; i < ctrl.Items.Count; i++)
                         {
-                            if(row.ToolTip!=null)
+                            DataGridRow row = DataGridHelper.GetRow(ctrl, i);
+                            if (row != null && Validation.GetHasError(row))
                             {
-                                tooltip= row.ToolTip.ToString();
+                                ValidError = ctrl.UniqueErrorMsg;
+                                break;
                             }
                         }
-
-                        if (!String.IsNullOrEmpty(ctrl.ValidErrorMsg))
-                        {
-                            ValidError = ctrl.ValidErrorMsg;
-                        }
-                        else
+                        if (!String.IsNullOrEmpty(ValidError))
                         {
                             for (int i = 0; i < obj.Count; i++)
                             {
