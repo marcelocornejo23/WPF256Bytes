@@ -138,34 +138,6 @@ namespace App256
                     //    break;
                     //}
                 }
-                //pgbProcess.Begin(obj.Invoices.Count);
-                //index = 0;
-                //foreach (dgInvoice item in obj.Invoices)
-                //{
-                //    index++;
-                //    if (item.ErrorMsg == "WS-ERROR")
-                //    {
-                //        GetCae(client, item);
-                //        obj.SetTotales();
-                //        dtgInvoices.SelectedIndex = index;
-                //        dtgInvoices.ScrollIntoView(dtgInvoices.SelectedItem);
-                //    }
-                //    pgbProcess.Update(index);
-                //}
-                //pgbProcess.Begin(obj.Invoices.Count);
-                //index = 0;
-                //foreach (dgInvoice item in obj.Invoices)
-                //{
-                //    index++;
-                //    if (item.ErrorMsg == "WS-ERROR")
-                //    {
-                //        GetCae(client, item);
-                //        obj.SetTotales();
-                //        dtgInvoices.SelectedIndex = index;
-                //        dtgInvoices.ScrollIntoView(dtgInvoices.SelectedItem);
-                //    }
-                //    pgbProcess.Update(index);
-                //}
                 WriteExcel(obj.FilePath, obj.FileName, obj.DateFac);
             }
             catch (Exception ex)

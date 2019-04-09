@@ -100,6 +100,7 @@ Return
 		Left Outer Join [Accounting].[PerIBBookPasivo] c On a.DocID=c.DocID
 		Left Outer Join [dbo].[States] d On c.ProvinceID=d.StateID
 		Where a.DocDate>=@Date and a.DocDate<dateadd(dd,1,@Date)
+			and a.State<>'A'
 	)
 GO
 
