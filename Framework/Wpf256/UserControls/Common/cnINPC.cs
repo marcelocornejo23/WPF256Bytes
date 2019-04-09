@@ -428,6 +428,7 @@ namespace Wpf256
                     }
                     if (IsEmpty)
                     {
+                        if (MsgEGrid != "") MsgEmpty = MsgEGrid + Environment.NewLine;
                         if (ctrl.cntIsRequired)
                             MsgEGrid = MsgEGrid + ctrl.cntMsgRequired + " " + ctrl.cntDescription + Environment.NewLine;
                     }
@@ -455,6 +456,7 @@ namespace Wpf256
                         }
                         if (!String.IsNullOrEmpty(ValidError))
                         {
+                            if (MsgEGrid != "") MsgEmpty = MsgEGrid + Environment.NewLine;
                             if (!String.IsNullOrEmpty(ctrl.cntDescription))
                             {
                                 MsgEGrid = MsgEGrid + ctrl.cntDescription + Environment.NewLine;
@@ -522,7 +524,7 @@ namespace Wpf256
                 else
                 {
                     if (MsgError.Length != 0)
-                        Wpf256.CustomControls.TaskDialog.Show("DEBEN COMPLETARSE LOS SIGUIENTES DATOS", MsgEmpty, MsgError, CustomControls.TaskDialogIcon.Warning, CustomControls.TaskDialogIcon.Error);
+                        Wpf256.CustomControls.TaskDialog.Show("DEBEN COMPLETARSE CORRECTAMENTE LOS SIGUIENTES DATOS", MsgEmpty, MsgError, CustomControls.TaskDialogIcon.Warning, CustomControls.TaskDialogIcon.Error);
                     else
                         Wpf256.CustomControls.TaskDialog.Show("DEBEN COMPLETARSE LOS SIGUIENTES DATOS", MsgEmpty);
                 }
