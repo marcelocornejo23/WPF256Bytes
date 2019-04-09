@@ -428,7 +428,7 @@ namespace Wpf256
                     }
                     if (IsEmpty)
                     {
-                        if (MsgEGrid != "") MsgEmpty = MsgEGrid + Environment.NewLine;
+                        if (MsgEGrid != "") MsgEGrid = MsgEGrid + Environment.NewLine;
                         if (ctrl.cntIsRequired)
                             MsgEGrid = MsgEGrid + ctrl.cntMsgRequired + " " + ctrl.cntDescription + Environment.NewLine;
                     }
@@ -456,7 +456,7 @@ namespace Wpf256
                         }
                         if (!String.IsNullOrEmpty(ValidError))
                         {
-                            if (MsgEGrid != "") MsgEmpty = MsgEGrid + Environment.NewLine;
+                            if (MsgEGrid != "") MsgEGrid = MsgEGrid + Environment.NewLine;
                             if (!String.IsNullOrEmpty(ctrl.cntDescription))
                             {
                                 MsgEGrid = MsgEGrid + ctrl.cntDescription + Environment.NewLine;
