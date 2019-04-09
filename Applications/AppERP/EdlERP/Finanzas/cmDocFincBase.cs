@@ -470,22 +470,26 @@ namespace EdlERP.Finanzas
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "BankID":
-                    if (BankID == 0)
-                        ErrorMsg = "DEBE INGRESARSE EL BANCO";
+                case "TBankID":
+                    if (TBankID == 0)
+                        ErrorMsg = "DEBE SELECCIONAR UNA TRANSFERENCIA";
                     break;
-                case "TTypeID":
-                    if (TTypeID == 0)
-                        ErrorMsg = "DEBE INGRESARSE EL TIPO DE TRANSFERENCIA";
-                    break;
-                case "BankDate":
-                    if (BankDate == new DateTime(2001, 01, 01))
-                        ErrorMsg = "DEBE INGRESARSE LA FECHA";
-                    break;
-                case "Amount":
-                    if (Amount <= 0)
-                        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
-                    break;
+                    //case "BankID":
+                    //    if (BankID == 0)
+                    //        ErrorMsg = "DEBE INGRESARSE EL BANCO";
+                    //    break;
+                    //case "TTypeID":
+                    //    if (TTypeID == 0)
+                    //        ErrorMsg = "DEBE INGRESARSE EL TIPO DE TRANSFERENCIA";
+                    //    break;
+                    //case "BankDate":
+                    //    if (BankDate == new DateTime(2001, 01, 01))
+                    //        ErrorMsg = "DEBE INGRESARSE LA FECHA";
+                    //    break;
+                    //case "Amount":
+                    //    if (Amount <= 0)
+                    //        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    //    break;
             }
             return ErrorMsg;
         }
