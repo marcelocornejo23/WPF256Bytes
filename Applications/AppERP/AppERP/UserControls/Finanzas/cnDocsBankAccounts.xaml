@@ -34,7 +34,6 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Grid Grid.Column="0">
                 <Grid.RowDefinitions>
@@ -43,77 +42,72 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>                    
                 </Grid.RowDefinitions>
-                <cc:ccPopupExpander Grid.Row="0" Margin="0,0,0,0"   
+                <cc:ccPopupExpander Grid.Row="0" Margin="0,0,0,10"   
                     IsEntity="True" Height="75"     
                     BarTitle="    B A N C O"   
                     CntMain="AppERP.cnEntBankAccountDoc,AppERP"     
                     CntChild="AppERP.cnEntBankAccountDet,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>                
                 <cc:ccPopupExpander Grid.Row="1"  
-                    IsEntity="False" Height="110"
-                    Param1="60" Param2="100"
+                    IsEntity="False" Height="55"
+                    Param1="20" Param2="400"
                     BarTitle="    C H E Q U E S  D E  T E R C E R O S  D E P O S I T A D O S"   
                     CntMain="AppERP.cnValCheckTSum,AppERP"     
                     CntChild="AppERP.cnValCheckTSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="2"
-                    IsEntity="False" Height="110"
-                    Param1="60" Param2="100"
+                    IsEntity="False" Height="55"
+                    Param1="20" Param2="340"
                     BarTitle="    C H E Q U E S  P R O P I O S  D E B I T A D O S"   
                     CntMain="AppERP.cnValCheckPSum,AppERP"     
                     CntChild="AppERP.cnValCheckPSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="3"  
-                    IsEntity="False" Height="110"
-                    Param1="60" Param2="100"
+                    IsEntity="False" Height="55"
+                    Param1="20" Param2="280"
                     BarTitle="    T R A N S F E R E N C I A S  E M I T I D A S  D E B I T A D A S"   
                     CntMain="AppERP.cnValTransPSum,AppERP"     
                     CntChild="AppERP.cnValTransPSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="4"  
-                    IsEntity="False" Height="110"
-                    Param1="60" Param2="100"
+                    IsEntity="False" Height="55"
+                    Param1="20" Param2="230"
                     BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S  C U E N T A S  P R O P I A S"   
                     CntMain="AppERP.cnValTransRSum,AppERP"     
                     CntChild="AppERP.cnValTransRSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            </Grid>
-            <Grid Grid.Column="1" Margin="10,0,10,0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-                <cc:ccLblTextBox Grid.Row="0" x:Name="Note" 
-                    valBinding="True" cntMargin="0,0,0,0" 
-                    valWidth="465" txtHeight="55"          
-                    Style="{DynamicResource genNoteHStyle}"/>
-                <cc:ccPopupExpander Grid.Row="1"  
-                    IsEntity="False" Height="110"
-                    Param1="60" Param2="100"
-                    BarTitle="    E F E C T I V O   D E P O S I T A D O"   
-                    CntMain="AppERP.cnValCashsSum,AppERP"     
-                    CntChild="AppERP.cnValCashsSum,AppERP"           
-                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                <cc:ccPopupExpander Grid.Row="2"  
-                    IsEntity="False" Height="170"
-                    Param1="120" Param2="100"
-                    BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S  D E  T E R C E R O S"   
-                    CntMain="AppERP.cnValTransTSum,AppERP"     
-                    CntChild="AppERP.cnValTransTSum,AppERP"           
-                    HorizontalAlignment="Left" VerticalAlignment="Top"/>                
-                <cc:ccPopupExpander Grid.Row="3"  
-                    IsEntity="False" Height="160"
-                    Param1="110" Param2="100"
+                <cc:ccPopupExpander Grid.Row="5"  
+                    IsEntity="False" Height="55"
+                    Param1="20" Param2="180"
                     BarTitle="    G A S T O S   B A N C A R I O S"   
                     CntMain="AppERP.cnValExpensSum,AppERP"     
                    CntChild="AppERP.cnValExpensSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                <cc:ccPopupExpander Grid.Row="6"  
+                    IsEntity="False" Height="55"
+                    Param1="20" Param2="120"
+                    BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S  D E  T E R C E R O S"   
+                    CntMain="AppERP.cnValTransTSum,AppERP"     
+                    CntChild="AppERP.cnValTransTSum,AppERP"           
+                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                <cc:ccPopupExpander Grid.Row="7"  
+                    IsEntity="False" Height="55"
+                    Param1="20" Param2="60"
+                    BarTitle="    E F E C T I V O   D E P O S I T A D O"   
+                    CntMain="AppERP.cnValCashsSum,AppERP"     
+                    CntChild="AppERP.cnValCashsSum,AppERP"           
+                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                <cc:ccLblTextBox Grid.Row="8" x:Name="Note" 
+                    valBinding="True" cntMargin="0,0,0,0" 
+                    valWidth="465" txtHeight="30"          
+                    Style="{DynamicResource genNoteHStyle}"/>       
             </Grid>
-            <Grid Grid.Column="2">
+            <Grid Grid.Column="1" Margin="20,0,0,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -183,7 +177,7 @@
                             VerticalAlignment="Top"/>
                     </Grid>
                 </Grid>
-                <cc:bcTextBlock Grid.Row="1" x:Name="txt" 
+                <cc:bcTextBlock Grid.Row="1" x:Name="txt" Margin="0,10,0,0"
                     Background="WhiteSmoke" Foreground="Black"
                     Text="D E T A L L E  D E  I M P U T A C I O N" Width="520" 
                     TextAlignment="Center" Height="15" 
