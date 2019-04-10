@@ -296,16 +296,16 @@ namespace BrlERP
     public class brBankCheckP
     {
         #region GetList
-        public List<EdlERP.enBankCheck> GetList(string SearchText, string UserLog)
+        public List<EdlERP.cmBankCheck> GetList(string SearchText, string UserLog)
         {
-            List<EdlERP.enBankCheck> oEntities = new List<EdlERP.enBankCheck>();
+            List<EdlERP.cmBankCheck> oEntities = new List<EdlERP.cmBankCheck>();
             try
             {
                 DalERP.daBankCheckP oDal = new DalERP.daBankCheckP();
                 DataTable dt = oDal.GetList(Convert.ToInt32(SearchText), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.enBankCheck oEntity = new EdlERP.enBankCheck();
+                    EdlERP.cmBankCheck oEntity = new EdlERP.cmBankCheck();
                     oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
@@ -330,16 +330,16 @@ namespace BrlERP
     public class brBankTransP
     {
         #region GetList
-        public List<EdlERP.enBankCheck> GetList(string SearchText, string UserLog)
+        public List<EdlERP.cmBankCheck> GetList(string SearchText, string UserLog)
         {
-            List<EdlERP.enBankCheck> oEntities = new List<EdlERP.enBankCheck>();
+            List<EdlERP.cmBankCheck> oEntities = new List<EdlERP.cmBankCheck>();
             try
             {
                 DalERP.daBankTransP oDal = new DalERP.daBankTransP();
                 DataTable dt = oDal.GetList(Convert.ToInt32(SearchText), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.enBankCheck oEntity = new EdlERP.enBankCheck();
+                    EdlERP.cmBankCheck oEntity = new EdlERP.cmBankCheck();
                     oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());

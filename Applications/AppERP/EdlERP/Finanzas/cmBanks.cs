@@ -46,13 +46,47 @@ namespace EdlERP
     }
     #endregion
 
-    #region enBankCheck
-    public class enBankCheck
+    #region cmBankCheck
+    public class cmBankCheck: Edl256.cmBaseINPC
     {
-        public string BankCityID { get; set; }
-        public int BankID { get; set; }
+        private string _bankcityid;
+        private int _bankid;
+        private int _cityid;
+        public int BankID
+        {
+            get { return _bankid; }
+            set
+            {
+                _bankid = value;
+                RaisePropertyChanged("BankID");
+            }
+        }
+        public int CityID
+        {
+            get { return _cityid; }
+            set
+            {
+                _cityid = value;
+                RaisePropertyChanged("CityID");
+            }
+        }
+        public string BankCityID
+        {
+            get { return _bankcityid; }
+            set
+            {
+                _bankcityid = value;
+                RaisePropertyChanged("BankCityID");
+            }
+        }
+        ////public string BankCityID
+        ////{
+        ////    get
+        ////    {
+        ////        return BankID.ToString().Trim() + CityID.ToString().Trim();
+        ////    }
+        ////}
         public string BankName { get; set; }
-        public int CityID { get; set; }
         public string CityName { get; set; }
         public string ProvinceID { get; set; }
         public string PostalCode { get; set; }

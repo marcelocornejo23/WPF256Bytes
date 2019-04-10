@@ -264,10 +264,11 @@ namespace Wpf256.CustomControls
                     }
                 }
             }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            catch { }
+            //catch (Exception ex)
+            //{
+            //    throw ex;
+            //}
         }
         #endregion
 

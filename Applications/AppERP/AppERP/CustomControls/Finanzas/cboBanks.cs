@@ -65,13 +65,13 @@ namespace AppERP
             BrlERP.brBankCheckT oBrl = new BrlERP.brBankCheckT();
             try
             {
-                List<EdlERP.enBankCheck> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
+                List<EdlERP.cmBankCheck> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.CityName).ToList();
-                foreach (EdlERP.enBankCheck oEntity in SortedList)
+                foreach (EdlERP.cmBankCheck oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {
-                        IdInt = oEntity.BankID,
+                        IdStr = oEntity.BankCityID,
                         Name = oEntity.BankName.ToString(),
                         ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.BankID, 3),
                         ValStr1 = oEntity.BankName.ToString(),
@@ -81,8 +81,9 @@ namespace AppERP
                         ValStr5 = oEntity.Currency.ToString(),
                         ValStr6 = oEntity.AccountID.ToString(),
                         ValStr7 = oEntity.AccountName.ToString(),
-                        ValInt1 = oEntity.CityID,
-                        ValInt2 = oEntity.CurrencyID
+                        ValInt1 = oEntity.BankID,
+                        ValInt2 = oEntity.CityID,
+                        ValInt3 = oEntity.CurrencyID
                     });
                 }
             }
@@ -101,15 +102,15 @@ namespace AppERP
         public override void ValueChanged()
         {
             EdlERP.Finanzas.dgChecTBook obj = (EdlERP.Finanzas.dgChecTBook)dgParent.Items[dgParent.SelectedIndex];
-            obj.BankID = (int)oEntity.IdInt;
+            obj.BankID = (int)oEntity.ValInt1;
             obj.BankName = oEntity.ValStr1;
-            obj.CityID = (int)oEntity.ValInt1;
+            obj.CityID = (int)oEntity.ValInt2;
             obj.ProvinceID = oEntity.ValStr3;
             obj.CityName = oEntity.ValStr4;
             obj.Currency = oEntity.ValStr5;
             obj.AccountID = oEntity.ValStr6;
             obj.AccountName = oEntity.ValStr7;
-            obj.CurrencyID = oEntity.ValInt2;
+            obj.CurrencyID = oEntity.ValInt3;
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion

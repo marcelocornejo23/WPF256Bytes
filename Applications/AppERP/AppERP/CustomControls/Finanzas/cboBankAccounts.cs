@@ -226,9 +226,9 @@ namespace AppERP
             BrlERP.brBankCheckP oBrl = new BrlERP.brBankCheckP();
             try
             {
-                List<EdlERP.enBankCheck> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
+                List<EdlERP.cmBankCheck> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.CityName).ToList();
-                foreach (EdlERP.enBankCheck oEntity in SortedList)
+                foreach (EdlERP.cmBankCheck oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {
@@ -292,9 +292,9 @@ namespace AppERP
             BrlERP.brBankTransP oBrl = new BrlERP.brBankTransP();
             try
             {
-                List<EdlERP.enBankCheck> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
+                List<EdlERP.cmBankCheck> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.CityName).ToList();
-                foreach (EdlERP.enBankCheck oEntity in SortedList)
+                foreach (EdlERP.cmBankCheck oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {

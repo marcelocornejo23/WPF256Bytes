@@ -35,13 +35,17 @@ namespace Edl256
         #region Implementacion INotifyPropertyChanged
         protected void RaisePropertyChanged(string propertyName)
         {
-            var handler = PropertyChanged;
-
-            if (handler != null)
+            try
             {
-                handler(this,
-                        new PropertyChangedEventArgs(propertyName));
+                var handler = PropertyChanged;
+
+                if (handler != null)
+                {
+                    handler(this,
+                            new PropertyChangedEventArgs(propertyName));
+                }
             }
+            catch { }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

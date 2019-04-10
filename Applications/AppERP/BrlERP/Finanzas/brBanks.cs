@@ -99,9 +99,9 @@ namespace BrlERP
     public class brBankCheckT
     {
         #region GetList
-        public List<EdlERP.enBankCheck> GetList(string SearchText, string UserLog)
+        public List<EdlERP.cmBankCheck> GetList(string SearchText, string UserLog)
         {
-            List<EdlERP.enBankCheck> oEntities = new List<EdlERP.enBankCheck>();
+            List<EdlERP.cmBankCheck> oEntities = new List<EdlERP.cmBankCheck>();
             try
             {
                 int BankID = 0;
@@ -115,7 +115,7 @@ namespace BrlERP
                 DataTable dt = oDal.GetList(BankID, PostalCode, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.enBankCheck oEntity = new EdlERP.enBankCheck();
+                    EdlERP.cmBankCheck oEntity = new EdlERP.cmBankCheck();
                     oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
