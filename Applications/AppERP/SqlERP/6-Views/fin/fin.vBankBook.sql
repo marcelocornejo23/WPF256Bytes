@@ -65,7 +65,9 @@ Create View [fin].[vCheckFBook]
 As
 	Select a.BankID,BankName=isnull(b.Name,''),
 		b.CurrencyID,c.Currency,CheckType='F',a.CheckNum,a.CheckDate,a.DepoDate,
-		a.BankDate,a.Amount,a.TBankID,b.CityID,CityName=isnull(d.Name,''),
+		a.BankDate,a.Amount,a.TBankID,b.CityID,
+		CityName=isnull(d.Name,''),ProvinceID=isnull(d.ProvinceID,''),
+		City=isnull(d.ProvinceID,'')+' '+isnull(d.Name,''),
 		a.Doc,DocO=a.Doc,DocIDO=a.DocID,b.AccountID,AccountName=isnull(e.Name,'')
 		From [fin].[CheckFBook] a
 		Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID

@@ -7,6 +7,6 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	BEGIN
 		ALTER TABLE [dbo].[StdWFlows]
 		   ADD CONSTRAINT FK_dboStdWFlows_dboAppDocs_Cascade
-		   FOREIGN KEY (DocTyp) REFERENCES [dbo].[StdWFlows](DocTyp) ON DELETE CASCADE
+		   FOREIGN KEY (DocTyp) REFERENCES [dbo].[AppDocs](DocTyp) ON DELETE CASCADE
 	END
 GO

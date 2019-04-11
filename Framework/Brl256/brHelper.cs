@@ -196,6 +196,27 @@ namespace Brl256
             }
         }
         #endregion
+
+        #region DeserializeXMLToObject
+        //enInvoice Invoice = Helper.DeserializeXMLToObject<enInvoice>(XmlInvoice);
+        public static T DeserializeXMLToObject<T>(string Xml)
+        {
+            Type type = typeof(T);
+            XmlSerializer xmlSerializer;
+            byte[] byteArray = Encoding.UTF8.GetBytes(Xml);
+            MemoryStream stream = new MemoryStream(byteArray);
+            try
+            {
+                xmlSerializer = new XmlSerializer(type);
+                T objectFromXml = (T)xmlSerializer.Deserialize(stream);
+                return objectFromXml;
+            }
+            catch (Exception Ex)
+            {
+                throw Ex;
+            }
+        }
+        #endregion
     }
 
     public static class ObjectExtensions

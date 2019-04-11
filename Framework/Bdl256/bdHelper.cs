@@ -244,6 +244,27 @@ namespace Bdl256
             }
         }
         #endregion
+
+        #region DeserializeXMLToObject
+        //enInvoice Invoice = Helper.DeserializeXMLToObject<enInvoice>(XmlInvoice);
+        public static T DeserializeXMLToObject<T>(string Xml)
+        {
+            Type type = typeof(T);
+            XmlSerializer xmlSerializer;
+            byte[] byteArray = Encoding.UTF8.GetBytes(Xml);
+            MemoryStream stream = new MemoryStream(byteArray);
+            try
+            {
+                xmlSerializer = new XmlSerializer(type);
+                T objectFromXml = (T)xmlSerializer.Deserialize(stream);
+                return objectFromXml;
+            }
+            catch (Exception Ex)
+            {
+                throw Ex;
+            }
+        }
+        #endregion
     }
 
     public class fnHelper
@@ -818,7 +839,7 @@ namespace Bdl256
             }
             catch (Exception ex)
             {
-                throw new Exception("NO PUDO ENVIASE EL EMAIL " + ex.Message);
+                throw new Exception("NO PUDO ENVIARSE EL EMAIL " + ex.Message);
             }
         }
         #endregion

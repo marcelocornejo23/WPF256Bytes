@@ -240,6 +240,14 @@
     <None Include="8-Stored Procedures\pur\pur.spRepInvoices.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRepInvoices.sql" />
     <None Include="2-Tables\fin\fin.tbCheckFBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocACheckPBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocACheckTBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocABankBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocACashBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocABankExpen.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocATransFBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocATransPBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spDocATransTBook.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
