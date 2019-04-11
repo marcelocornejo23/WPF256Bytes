@@ -1,10 +1,10 @@
 ﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[fin].[ufnGetBSExpensesDocID]') 
+	object_id(N'[fin].[ufnGetBSExpensDocID]') 
     AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [fin].[ufnGetBSExpensesDocID]
+    DROP FUNCTION [fin].[ufnGetBSExpensDocID]
 GO
 
-Create Function [fin].[ufnGetBSExpensesDocID]
+Create Function [fin].[ufnGetBSExpensDocID]
 	(
 		@DocID int
 	)
@@ -49,14 +49,14 @@ Return
 GO
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspGetBSExpensesBankID]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [fin].[uspGetBSExpensesBankID]
+	OBJECT_ID(N'[fin].[uspGetBSExpensBankID]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetBSExpensBankID]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspGetBSExpensesDocID]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [fin].[uspGetBSExpensesDocID]
+	OBJECT_ID(N'[fin].[uspGetBSExpensDocID]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetBSExpensDocID]
 GO
 
-Create Procedure [fin].[uspGetBSExpensesBankID] 
+Create Procedure [fin].[uspGetBSExpensBankID] 
 (
 	@BankID int,@UserLog varchar(20)
 )	
@@ -84,7 +84,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [fin].[uspGetBSExpensesDocID] 
+Create Procedure [fin].[uspGetBSExpensDocID] 
 (
 	@DocID int,@UserLog varchar(20)
 )	
@@ -94,7 +94,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select *
-			From [fin].[ufnGetBSExpensesDocID](@DocID)
+			From [fin].[ufnGetBSExpensDocID](@DocID)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

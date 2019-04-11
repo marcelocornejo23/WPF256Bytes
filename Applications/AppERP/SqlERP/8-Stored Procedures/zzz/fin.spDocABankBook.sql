@@ -1,9 +1,9 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspGetBSBankBookDocID]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [fin].[uspGetBSBankBookDocID]
+	OBJECT_ID(N'[fin].[uspGetBSBankBkDocID]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetBSBankBkDocID]
 GO
 
-Create Procedure [fin].[uspGetBSBankBookDocID] 
+Create Procedure [fin].[uspGetBSBankBkDocID] 
 (
 	@DocID int,@UserLog varchar(20)
 )	
@@ -26,4 +26,3 @@ Begin
 End
 Return @Flag
 GO
-

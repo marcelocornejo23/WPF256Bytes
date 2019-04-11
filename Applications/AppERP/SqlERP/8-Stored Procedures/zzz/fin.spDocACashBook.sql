@@ -1,10 +1,10 @@
 ﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[fin].[ufnGetBSCashDepBankID]') 
+	object_id(N'[fin].[ufnGetBSCashDpBankID]') 
     AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [fin].[ufnGetBSCashDepBankID]
+    DROP FUNCTION [fin].[ufnGetBSCashDpBankID]
 GO
 
-Create Function [fin].[ufnGetBSCashDepBankID]
+Create Function [fin].[ufnGetBSCashDpBankID]
 	(
 		@BankID int,@DocID int
 	)
@@ -23,17 +23,17 @@ Return
 GO
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspGetBSCashDepBankID]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [fin].[uspGetBSCashDepBankID]
+	OBJECT_ID(N'[fin].[uspGetBSCashDpBankID]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetBSCashDpBankID]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspGetBSCashDepDocID]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [fin].[uspGetBSCashDepDocID]
+	OBJECT_ID(N'[fin].[uspGetBSCashDpDocID]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetBSCashDpDocID]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspGetBSCashDepDate]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [fin].[uspGetBSCashDepDate]
+	OBJECT_ID(N'[fin].[uspGetBSCashDpDate]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetBSCashDpDate]
 GO
 
-Create Procedure [fin].[uspGetBSCashDepBankID] 
+Create Procedure [fin].[uspGetBSCashDpBankID] 
 (
 	@BankID int,@DocID int,
 	@Condition varchar(250),@UserLog varchar(20)
@@ -45,7 +45,7 @@ Begin
 	Begin Try
 		Declare @Sql varchar(1700)
 		Set @Sql='Select * From '+
-			'[fin].[ufnGetBSCashDepBankID]('+rtrim(str(@BankID))+','+
+			'[fin].[ufnGetBSCashDpBankID]('+rtrim(str(@BankID))+','+
 				rtrim(str(@DocID))+') Where '+rtrim(@Condition)
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -61,7 +61,7 @@ Return @Flag
 GO
 
 
-Create Procedure [fin].[uspGetBSCashDepDate] 
+Create Procedure [fin].[uspGetBSCashDpDate] 
 (
 	@BankID int,@Date char(8),
 	@UserLog varchar(20)
@@ -90,7 +90,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [fin].[uspGetBSCashDepDocID] 
+Create Procedure [fin].[uspGetBSCashDpDocID] 
 (
 	@DocID int,@UserLog varchar(20)
 )	
