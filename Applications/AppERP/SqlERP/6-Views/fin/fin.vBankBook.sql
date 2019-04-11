@@ -80,87 +80,97 @@ Create View [fin].[vBankBook]
 As
 	Select a.DocID,a.TBankID,a.BankDate,a.BankID,
 		BankName=isnull(c.Name,''),AccountID='',AccountName='',
-		a.TypeID,TypeName='CHD',Descrip=b.CheckNum+' '+b.BankName,
+		a.TypeID,TypeName=z.ShortName,Descrip=b.CheckNum+' '+b.BankName,
 		AmountDeb=case when a.IsDebit=1 then a.Amount else 0 end,
 		AmountCre=case when a.IsDebit=0 then a.Amount else 0 end
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vCheckTBook] b On a.TBankID=b.TBankID
 		Left Outer Join [fin].[BankAccounts] c On a.BankID=c.BankID
+		Left Outer Join [fin].[BankBookTypes] z On a.TypeID=z.TypeID
 		Where a.TypeID=1
 	Union
 	Select a.DocID,a.TBankID,a.BankDate,a.BankID,
 		BankName=isnull(b.BankName,''),AccountID='',AccountName='',
-		a.TypeID,TypeName='CHE',Descrip=b.CheckNum,
+		a.TypeID,TypeName=z.ShortName,Descrip=b.CheckNum,
 		AmountDeb=case when a.IsDebit=1 then a.Amount else 0 end,
 		AmountCre=case when a.IsDebit=0 then a.Amount else 0 end
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vCheckPBook] b On a.TBankID=b.TBankID
+		Left Outer Join [fin].[BankBookTypes] z On a.TypeID=z.TypeID
 		Where a.TypeID=2
 	Union
 	Select a.DocID,a.TBankID,a.BankDate,a.BankID,
 		BankName=isnull(b.BankName,''),AccountID='',AccountName='',
-		a.TypeID,TypeName='TRD',Descrip=b.TTypeName,
+		a.TypeID,TypeName=z.ShortName,Descrip=b.TTypeName,
 		AmountDeb=case when a.IsDebit=1 then a.Amount else 0 end,
 		AmountCre=case when a.IsDebit=0 then a.Amount else 0 end
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vTransTBook] b On a.TBankID=b.TBankID
+		Left Outer Join [fin].[BankBookTypes] z On a.TypeID=z.TypeID
 		Where a.TypeID=3
 	Union
 	Select a.DocID,a.TBankID,a.BankDate,a.BankID,
 		BankName=isnull(b.BankName,''),AccountID='',AccountName='',
-		a.TypeID,TypeName='TRE',Descrip=b.TTypeName,
+		a.TypeID,TypeName=z.ShortName,Descrip=b.TTypeName,
 		AmountDeb=case when a.IsDebit=1 then a.Amount else 0 end,
 		AmountCre=case when a.IsDebit=0 then a.Amount else 0 end
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vTransPBook] b On a.TBankID=b.TBankID
+		Left Outer Join [fin].[BankBookTypes] z On a.TypeID=z.TypeID
 		Where a.TypeID=4
 	Union
 	Select a.DocID,a.TBankID,a.BankDate,a.BankID,
 		BankName=isnull(c.Name,''),AccountID='',AccountName='',
-		a.TypeID,TypeName='EFD',Descrip=b.CashName,
+		a.TypeID,TypeName=z.ShortName,Descrip=b.CashName,
 		AmountDeb=case when a.IsDebit=1 then a.Amount else 0 end,
 		AmountCre=case when a.IsDebit=0 then a.Amount else 0 end
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vCashBook] b On a.TBankID=b.TBankID
 		Left Outer Join [fin].[BankAccounts] c On a.BankID=c.BankID
+		Left Outer Join [fin].[BankBookTypes] z On a.TypeID=z.TypeID
 		Where a.TypeID=5
 	Union
 	Select a.DocID,a.TBankID,a.BankDate,a.BankID,
 		BankName=isnull(c.Name,''),b.AccountID,AccountName=isnull(d.Name,''),
-		a.TypeID,TypeName='GAS',Descrip=b.Name,
+		a.TypeID,TypeName=z.ShortName,Descrip=b.Name,
 		AmountDeb=case when a.IsDebit=1 then a.Amount else 0 end,
 		AmountCre=case when a.IsDebit=0 then a.Amount else 0 end
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[BankExpenses] b On a.TBankID=b.BExpID
 		Left Outer Join [fin].[BankAccounts] c On a.BankID=c.BankID
 		Left Outer Join [acc].[Accounts] d On b.AccountID=d.AccountID
+		Left Outer Join [fin].[BankBookTypes] z On a.TypeID=z.TypeID
 		Where a.TypeID=6
 	Union
 	Select a.DocID,a.TBankID,a.BankDate,a.BankID,
 		BankName=isnull(c.Name,''),AccountID='',AccountName='',
-		a.TypeID,TypeName='IVA',Descrip=b.Name,
+		a.TypeID,TypeName=z.ShortName,Descrip=b.Name,
 		AmountDeb=case when a.IsDebit=1 then a.Amount else 0 end,
 		AmountCre=case when a.IsDebit=0 then a.Amount else 0 end
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[BankExpenses] b On a.TBankID=b.BExpID
 		Left Outer Join [fin].[BankAccounts] c On a.BankID=c.BankID
+		Left Outer Join [fin].[BankBookTypes] z On a.TypeID=z.TypeID
 		Where a.TypeID=7
 	Union
 	Select a.DocID,a.TBankID,a.BankDate,a.BankID,
 		BankName=isnull(b.BankName,''),AccountID='',AccountName='',
-		a.TypeID,TypeName='CHD',Descrip=b.CheckNum+' '+b.BankName,
+		a.TypeID,TypeName=z.ShortName,Descrip=b.CheckNum+' '+b.BankName,
 		AmountDeb=case when a.IsDebit=1 then a.Amount else 0 end,
 		AmountCre=case when a.IsDebit=0 then a.Amount else 0 end
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vCheckFBook] b On a.TBankID=b.TBankID
+		Left Outer Join [fin].[BankBookTypes] z On a.TypeID=z.TypeID
 		Where a.TypeID=8
 	Union
 	Select a.DocID,a.TBankID,a.BankDate,a.BankID,
 		BankName=isnull(b.BankName,''),AccountID='',AccountName='',
-		a.TypeID,TypeName='TRP',Descrip=b.TTypeName,
+		a.TypeID,TypeName=z.ShortName,Descrip=b.TTypeName,
 		AmountDeb=case when a.IsDebit=1 then a.Amount else 0 end,
 		AmountCre=case when a.IsDebit=0 then a.Amount else 0 end
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vTransFBook] b On a.TBankID=b.TBankID
+		Left Outer Join [fin].[BankBookTypes] z On a.TypeID=z.TypeID
 		Where a.TypeID=9
 GO
+

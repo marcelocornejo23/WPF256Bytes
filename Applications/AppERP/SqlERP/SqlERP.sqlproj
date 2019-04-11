@@ -248,6 +248,7 @@
     <None Include="8-Stored Procedures\zzz\fin.spDocATransFBook.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spDocATransPBook.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spDocATransTBook.sql" />
+    <None Include="2-Tables\fin\fin.tbBankBookTypes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

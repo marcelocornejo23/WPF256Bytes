@@ -137,6 +137,28 @@ namespace Wsl256.Helpers
             }
         }
         #endregion
+
+        #region ObjectToDataTable
+        public static DataTable ObjectToDataTable(object o)
+        {
+            DataTable dt = new DataTable("OutputData");
+
+            DataRow dr = dt.NewRow();
+            dt.Rows.Add(dr);
+
+            o.GetType().GetProperties().ToList().ForEach(f =>
+            {
+                try
+                {
+                    f.GetValue(o, null);
+                    dt.Columns.Add(f.Name, f.PropertyType);
+                    dt.Rows[0][f.Name] = f.GetValue(o, null);
+                }
+                catch { }
+            });
+            return dt;
+        }
+        #endregion
     }
 
     public class Base

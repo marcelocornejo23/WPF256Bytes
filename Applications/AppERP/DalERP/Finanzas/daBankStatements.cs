@@ -148,8 +148,11 @@ namespace DalERP.Finanzas
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@BankID", SqlDbType.Int).Value = BankID;
-                oCmd.Parameters.Add("@DocID", SqlDbType.Int).Value = DocID;
-                oCmd.Parameters.Add("@Condition", SqlDbType.VarChar).Value = Condition;
+                if (SpName != "Expens")
+                {
+                    oCmd.Parameters.Add("@DocID", SqlDbType.Int).Value = DocID;
+                    oCmd.Parameters.Add("@Condition", SqlDbType.VarChar).Value = Condition;
+                }
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -186,9 +189,6 @@ namespace DalERP.Finanzas
                 string SpName = "";
                 switch (Type)
                 {
-                    case "BankBk":
-                        SpName = "[fin].[uspGetBSBankBkDate]";
-                        break;
                     case "CashDp":
                         SpName = "[fin].[uspGetBSCashDpDate]";
                         break;
