@@ -58,7 +58,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.TBankID,a.BankID,BankName=isnull(b.Name,''),
-			a.TTypeID,TTypeName=isnull(c.Name,''),a.Amount,
+			a.TTypeID,TTypeName=isnull(c.Name,''),a.Amount,a.BankDate,
 			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 			b.CurrencyID,Currency=isnull(d.Currency,''),
 			CurrencyName=isnull(d.Name,'')
