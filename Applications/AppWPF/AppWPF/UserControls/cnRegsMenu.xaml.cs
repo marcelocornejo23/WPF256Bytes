@@ -71,9 +71,12 @@ namespace AppWPF
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(true, true);
                 }
-                dtgParent.SelectedIndex = 0;
-                DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 1);
-                if (FirstCell != null) FirstCell.Focus();
+                if (obj.Detail.Count > 0)
+                {
+                    dtgParent.SelectedIndex = 0;
+                    DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 1);
+                    if (FirstCell != null) FirstCell.Focus();
+                }
             }
             catch (Exception exCmd)
             {

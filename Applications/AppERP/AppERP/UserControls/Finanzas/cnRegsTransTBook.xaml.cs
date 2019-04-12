@@ -76,9 +76,12 @@ namespace AppERP
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(true, true);
                 }
-                dtgDetail.SelectedIndex = 0;
-                DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgDetail, 0, 1);
-                if (FirstCell != null) FirstCell.Focus();
+                if (obj.Detail.Count > 0)
+                {
+                    dtgDetail.SelectedIndex = 0;
+                    DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgDetail, 0, 1);
+                    if (FirstCell != null) FirstCell.Focus();
+                }
             }
             catch (Exception exCmd)
             {
