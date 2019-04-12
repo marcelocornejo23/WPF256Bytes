@@ -629,6 +629,9 @@
     <Compile Include="UserControls\Finanzas\cnEntCashDoc.xaml.cs">
       <DependentUpon>cnEntCashDoc.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Finanzas\cnRegsTransTBook.xaml.cs">
+      <DependentUpon>cnRegsTransTBook.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Finanzas\cnValCashsReg.xaml.cs">
       <DependentUpon>cnValCashsReg.xaml</DependentUpon>
     </Compile>
@@ -1076,6 +1079,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Finanzas\cnEntCashDoc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Finanzas\cnRegsTransTBook.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

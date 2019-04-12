@@ -385,6 +385,7 @@ namespace BrlERP
                     oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

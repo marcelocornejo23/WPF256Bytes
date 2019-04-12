@@ -401,7 +401,7 @@ Begin
 		Select a.TBankID,a.BankDate,a.Amount,
 			a.BankID,BankName=isnull(b.Name,''),
 			a.TTypeID,TTypeName=isnull(e.Name,''),
-			Currency=isnull(c.Currency,''),
+			Currency=isnull(c.Currency,''),a.Note,
 			AccountID=b.AccPTraID,AccountName=isnull(d.Name,'')
 			From [fin].[TransTBook] a
 			Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID

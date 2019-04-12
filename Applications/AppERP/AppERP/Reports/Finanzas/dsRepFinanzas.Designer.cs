@@ -1085,6 +1085,8 @@ namespace AppERP.Reports.Finanzas {
             
             private global::System.Data.DataColumn columnEntidad;
             
+            private global::System.Data.DataColumn columnNote;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtTransTBookDataTable() {
@@ -1184,6 +1186,14 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn NoteColumn {
+                get {
+                    return this.columnNote;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -1219,7 +1229,7 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtTransTBookRow AdddtTransTBookRow(string CuentaID, string Cuenta, System.DateTime Fecha, string Tipo, decimal Importe, string Comprobante, string EntidadID, string Entidad) {
+            public dtTransTBookRow AdddtTransTBookRow(string CuentaID, string Cuenta, System.DateTime Fecha, string Tipo, decimal Importe, string Comprobante, string EntidadID, string Entidad, string Note) {
                 dtTransTBookRow rowdtTransTBookRow = ((dtTransTBookRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         CuentaID,
@@ -1229,7 +1239,8 @@ namespace AppERP.Reports.Finanzas {
                         Importe,
                         Comprobante,
                         EntidadID,
-                        Entidad};
+                        Entidad,
+                        Note};
                 rowdtTransTBookRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtTransTBookRow);
                 return rowdtTransTBookRow;
@@ -1260,6 +1271,7 @@ namespace AppERP.Reports.Finanzas {
                 this.columnComprobante = base.Columns["Comprobante"];
                 this.columnEntidadID = base.Columns["EntidadID"];
                 this.columnEntidad = base.Columns["Entidad"];
+                this.columnNote = base.Columns["Note"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1281,6 +1293,8 @@ namespace AppERP.Reports.Finanzas {
                 base.Columns.Add(this.columnEntidadID);
                 this.columnEntidad = new global::System.Data.DataColumn("Entidad", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntidad);
+                this.columnNote = new global::System.Data.DataColumn("Note", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnNote);
                 this.columnCuentaID.Caption = "Codigo";
                 this.columnCuentaID.MaxLength = 5;
                 this.columnCuenta.MaxLength = 100;
@@ -1288,6 +1302,7 @@ namespace AppERP.Reports.Finanzas {
                 this.columnComprobante.MaxLength = 15;
                 this.columnEntidadID.MaxLength = 5;
                 this.columnEntidad.MaxLength = 50;
+                this.columnNote.MaxLength = 250;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2359,6 +2374,22 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Note {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtTransTBook.NoteColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Note\' in table \'dtTransTBook\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtTransTBook.NoteColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsCuentaIDNull() {
                 return this.IsNull(this.tabledtTransTBook.CuentaIDColumn);
             }
@@ -2451,6 +2482,18 @@ namespace AppERP.Reports.Finanzas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntidadNull() {
                 this[this.tabledtTransTBook.EntidadColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsNoteNull() {
+                return this.IsNull(this.tabledtTransTBook.NoteColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetNoteNull() {
+                this[this.tabledtTransTBook.NoteColumn] = global::System.Convert.DBNull;
             }
         }
         

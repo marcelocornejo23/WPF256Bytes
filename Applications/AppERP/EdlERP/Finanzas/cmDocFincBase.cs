@@ -395,6 +395,7 @@ namespace EdlERP.Finanzas
         private string _accountid;
         private string _accountname;
         private string _currency;
+        private string _note;
 
         #region Properties
         public int BankID
@@ -441,6 +442,11 @@ namespace EdlERP.Finanzas
         {
             get { return _currency; }
             set { _currency = value; RaisePropertyChanged("Currency"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
         }
         #endregion
 

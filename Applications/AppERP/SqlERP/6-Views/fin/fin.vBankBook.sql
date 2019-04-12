@@ -17,7 +17,8 @@ As
 	Select a.BankID,BankName=isnull(b.Name,''),b.CurrencyID,d.Currency,
 		a.BankDate,a.Amount,a.TTypeID,TTypeName=isnull(c.Name,''),
 		a.TBankID,a.DocDate,c.BExpID,c.Ich,a.DocI,a.DocIDI,a.DocO,a.DocIDO,
-		AccountID=isnull(b.AccPTraID,''),AccountName=isnull(e.Name,'')
+		AccountID=isnull(b.AccPTraID,''),AccountName=isnull(e.Name,''),
+		a.Note
 		From [fin].[TransTBook] a
 		Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 		Left Outer Join [fin].[TransfTypes] c On a.TTypeID=c.TTypeID

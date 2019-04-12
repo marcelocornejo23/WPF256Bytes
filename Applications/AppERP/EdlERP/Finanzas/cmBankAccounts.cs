@@ -227,6 +227,7 @@ namespace EdlERP
         public string Currency { get; set; }
         public string AccountID { get; set; }
         public string AccountName { get; set; }
+        public string Note { get; set; }
     }
     #endregion
 }
