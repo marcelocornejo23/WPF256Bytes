@@ -287,6 +287,62 @@ namespace Bdl256
             return dt;
         }
         #endregion
+
+        #region XmlToDataTable
+        public static System.Data.DataTable XmlToDataTable(string XMLString, string XMLNodePath = null, string Name = null)
+        {
+            System.Data.DataTable DT = new System.Data.DataTable(Name);
+            try
+            {
+                XmlDocument doc = new XmlDocument();
+                doc.Load(new StringReader(XMLString));
+                XmlElement root = doc.DocumentElement;
+                XmlNodeList elemList = root.GetElementsByTagName(root.LastChild.Name);
+                int TempColumn = 0;
+                foreach (XmlNode node in elemList.Item(0).ChildNodes)
+                {
+                    TempColumn++;
+                    DataColumn dc = new DataColumn(node.Name, System.Type.GetType("System.String"));
+                    if (DT.Columns.Contains(node.Name))
+                    {
+                        DT.Columns.Add(dc.ColumnName = dc.ColumnName + TempColumn.ToString());
+                    }
+                    else
+                    {
+                        DT.Columns.Add(dc);
+                    }
+                }
+                int ColumnsCount = DT.Columns.Count;
+                for (int i = 0; i < elemList.Count; i++)
+                {
+                    DataRow dr = DT.NewRow();
+                    for (int j = 0; j < ColumnsCount; j++)
+                    {
+                        dr[j] = elemList.Item(i).ChildNodes[j].InnerText;
+                    }
+                    DT.Rows.Add(dr);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return DT;
+        }
+        #endregion
+
+        #region XmlToString
+        public static string XmlToString(XmlDocument myxml)
+        {
+
+            StringWriter sw = new StringWriter();
+            XmlTextWriter tx = new XmlTextWriter(sw);
+            myxml.WriteTo(tx);
+
+            string str = sw.ToString();// 
+            return str;
+        }
+        #endregion
     }
 
     public class fnHelper
