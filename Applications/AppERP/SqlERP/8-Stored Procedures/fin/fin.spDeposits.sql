@@ -242,7 +242,7 @@ GO
 Create Procedure [fin].[uspActDocsDeposits] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@Active bit,@Enabled bit,@UserLog varchar(20)
+		@Active bit,@UserLog varchar(20)
 	)
 As
 Begin

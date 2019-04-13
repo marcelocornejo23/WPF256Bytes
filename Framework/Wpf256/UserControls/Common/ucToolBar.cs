@@ -500,10 +500,10 @@ namespace Wpf256
                             switch (tbBtnTag)
                             {
                                 case "Annul":
-                                    Flag = cnChild.ItemAnnul(_ItemIndex);
+                                    Flag = cnChild.ItemDeactive(_ItemIndex);
                                     break;
                                 case "UnAnnul":
-                                    Flag = cnChild.ItemUnAnnul(_ItemIndex);
+                                    Flag = cnChild.ItemActive(_ItemIndex);
                                     break;
                                 case "Deactivate":
                                     Flag = cnChild.ItemDeactive(_ItemIndex);

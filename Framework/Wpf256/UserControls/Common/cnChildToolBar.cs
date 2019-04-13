@@ -211,8 +211,6 @@ namespace Wpf256
         public virtual Boolean ItemDuplicate() { return false; }
         public virtual Boolean ItemSearch() { return false; }
         public virtual Boolean ItemActive(int Index) { return false; }
-        public virtual Boolean ItemAnnul(int Index) { return false; }
-        public virtual Boolean ItemUnAnnul(int Index) { return false; }
         public virtual Boolean ItemDeactive(int Index) { return false; }
         public virtual Boolean ItemDelete(int Index) { return false; }
         public virtual Boolean ItemEnable(int Index) { return false; }
