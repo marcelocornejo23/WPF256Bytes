@@ -54,25 +54,25 @@ Returns Table
 As
 Return
 (	
-	Select a.TBankID,a.BankID,b.BankName,
+	Select a.TBankID,a.BankID,a.BankDate,b.BankName,
 		b.CheckNum,b.CheckDate,b.Amount,b.DepoDate,b.AccountID,b.AccountName,CheckType='T',
 		AmountDebCre=sum(case when a.IsDebit=0 then a.Amount else a.Amount*-1 end),
 		b.CityID,b.CityName,b.ProvinceID,b.City,b.Currency
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vCheckTBook] b On a.TBankID=b.TBankID
 		Where a.DocID=@DocID and a.TypeID=1
-		Group By a.TBankID,a.BankID,b.BankName,b.cityID,b.CityName,b.ProvinceID,
+		Group By a.TBankID,a.BankID,a.BankDate,b.BankName,b.cityID,b.CityName,b.ProvinceID,
 			b.City,b.currency,b.CheckNum,b.CheckDate,b.Amount,b.DepoDate,
 			b.AccountID,b.AccountName
 	Union
-	Select a.TBankID,a.BankID,b.BankName,
+	Select a.TBankID,a.BankID,a.BankDate,b.BankName,
 		b.CheckNum,b.CheckDate,b.Amount,b.DepoDate,b.AccountID,b.AccountName,CheckType='F',
 		AmountDebCre=sum(case when a.IsDebit=0 then a.Amount else a.Amount*-1 end),
 		b.CityID,b.CityName,b.ProvinceID,b.City,b.Currency
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vCheckFBook] b On a.TBankID=b.TBankID
 		Where a.DocID=@DocID and a.TypeID=8
-		Group By a.TBankID,a.BankID,b.BankName,b.cityID,b.CityName,b.ProvinceID,
+		Group By a.TBankID,a.BankID,a.BankDate,b.BankName,b.cityID,b.CityName,b.ProvinceID,
 			b.City,b.currency,b.CheckNum,b.CheckDate,b.Amount,b.DepoDate,
 			b.AccountID,b.AccountName
 )

@@ -33,7 +33,7 @@ namespace DalERP.Finanzas
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
-                oCmd.Parameters.Add("@XmlPathTranP", SqlDbType.VarChar).Value = XmlPathTranP;
+                oCmd.Parameters.Add("@XmlPathTranT", SqlDbType.VarChar).Value = XmlPathTranP;
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
@@ -82,7 +82,7 @@ namespace DalERP.Finanzas
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
-                oCmd.Parameters.Add("@XmlPathTranP", SqlDbType.VarChar).Value = XmlPathTranP;
+                oCmd.Parameters.Add("@XmlPathTranT", SqlDbType.VarChar).Value = XmlPathTranP;
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);

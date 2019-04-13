@@ -106,10 +106,12 @@ namespace EdlERP.Finanzas
         private string _checktype;
         private DateTime _checkdate;
         private DateTime _depodate;
+        private DateTime _bankdate;
         private decimal _amount;
         private decimal _amountdebcre;
         private bool _acre;
         private bool _rech;
+        private string _currency;
         private string _bankname;
         private string _cityname;
         private string _provinceid;
@@ -137,6 +139,11 @@ namespace EdlERP.Finanzas
             get { return _checktype; }
             set { _checktype = value; RaisePropertyChanged("CheckType"); }
         }
+        public string Currency
+        {
+            get { return _currency; }
+            set { _currency = value; RaisePropertyChanged("Currency"); }
+        }
         public DateTime CheckDate
         {
             get { return _checkdate; }
@@ -146,6 +153,11 @@ namespace EdlERP.Finanzas
         {
             get { return _depodate; }
             set { _depodate = value; RaisePropertyChanged("DepoDate"); }
+        }
+        public DateTime BankDate
+        {
+            get { return _bankdate; }
+            set { _bankdate = value; RaisePropertyChanged("BankDate"); }
         }
         public decimal Amount
         {
@@ -266,6 +278,7 @@ namespace EdlERP.Finanzas
         private string _checktype;
         private DateTime _checkdate;
         private DateTime _depodate;
+        private DateTime _bankdate;
         private decimal _amount;
         private decimal _amountdebcre;
         private bool _acre;
@@ -297,6 +310,11 @@ namespace EdlERP.Finanzas
         {
             get { return _depodate; }
             set { _depodate = value; RaisePropertyChanged("DepoDate"); }
+        }
+        public DateTime BankDate
+        {
+            get { return _bankdate; }
+            set { _bankdate = value; RaisePropertyChanged("BankDate"); }
         }
         public decimal Amount
         {
@@ -369,7 +387,7 @@ namespace EdlERP.Finanzas
         private int _bankid;
         private int _typeid;
         private int _bexpid;
-        private DateTime _docdate;
+        private DateTime _bankdate;
         private decimal _amount;
         private decimal _amountdebcre;
         private bool _acre;
@@ -396,10 +414,10 @@ namespace EdlERP.Finanzas
             get { return _bexpid; }
             set { _bexpid = value; RaisePropertyChanged("BExpID"); }
         }
-        public DateTime DocDate
+        public DateTime BankDate
         {
-            get { return _docdate; }
-            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+            get { return _bankdate; }
+            set { _bankdate = value; RaisePropertyChanged("BankDate"); }
         }
         public decimal Amount
         {
@@ -493,6 +511,7 @@ namespace EdlERP.Finanzas
         private int _ttypeid;
         private int _typeid;
         private int _bexpid;
+        private DateTime _bankdate;
         private DateTime _docdate;
         private decimal _amount;
         private decimal _amountdebcre;
@@ -529,6 +548,11 @@ namespace EdlERP.Finanzas
         {
             get { return _docdate; }
             set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public DateTime BankDate
+        {
+            get { return _bankdate; }
+            set { _bankdate = value; RaisePropertyChanged("BankDate"); }
         }
         public decimal Amount
         {
@@ -622,6 +646,7 @@ namespace EdlERP.Finanzas
         private int _ttypeid;
         private int _typeid;
         private int _bexpid;
+        private DateTime _bankdate;
         private DateTime _docdate;
         private decimal _amount;
         private decimal _amountdebcre;
@@ -658,6 +683,11 @@ namespace EdlERP.Finanzas
         {
             get { return _docdate; }
             set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public DateTime BankDate
+        {
+            get { return _bankdate; }
+            set { _bankdate = value; RaisePropertyChanged("BankDate"); }
         }
         public decimal Amount
         {
@@ -748,6 +778,7 @@ namespace EdlERP.Finanzas
     {
         private int _tbankid;
         private int _bankid;
+        private DateTime _bankdate;
         private DateTime _docdate;
         private decimal _amount;
         private decimal _amountdebcre;
@@ -760,6 +791,11 @@ namespace EdlERP.Finanzas
         {
             get { return _bankid; }
             set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public DateTime BankDate
+        {
+            get { return _bankdate; }
+            set { _bankdate = value; RaisePropertyChanged("BankDate"); }
         }
         public DateTime DocDate
         {
@@ -940,7 +976,7 @@ namespace EdlERP.Finanzas
         #endregion
     }
     #endregion
-    public class cmDocBankStatement : EdlERP.cmDocEntry
+    public class cmDocBankStatements : EdlERP.cmDocEntry
     {
         #region Fields
         private int _bankid;
@@ -978,7 +1014,7 @@ namespace EdlERP.Finanzas
         }
         #endregion
 
-        public cmDocBankStatement()
+        public cmDocBankStatements()
         {
             Entity = new EdlERP.cmBankAccount();
             BankBSumm.CollectionChanged += BankBSumm_CollectionChanged;
@@ -1106,12 +1142,12 @@ namespace EdlERP.Finanzas
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
                 SubDiaID = 2;
-                EntDate = DocDate;
-                EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
-                if (DocTyp != "" & Amount != 0)
-                {
-                    SetEntry(DocTyp, Amount, 0, null, ValEntry());
-                }
+                //EntDate = DocDate;
+                //EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
+                //if (DocTyp != "" & Amount != 0)
+                //{
+                //    SetEntry(DocTyp, Amount, 0, null, ValEntry());
+                //}
             }
         }
         #endregion

@@ -641,8 +641,8 @@
     <Compile Include="UserControls\Finanzas\cnValCheckPReg.xaml.cs">
       <DependentUpon>cnValCheckPReg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnDocsBankAccounts.xaml.cs">
-      <DependentUpon>cnDocsBankAccounts.xaml</DependentUpon>
+    <Compile Include="UserControls\Finanzas\cnDocsBankStatements.xaml.cs">
+      <DependentUpon>cnDocsBankStatements.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Finanzas\cnDocsCashTransfers.xaml.cs">
       <DependentUpon>cnDocsCashTransfers.xaml</DependentUpon>
@@ -1098,7 +1098,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnDocsBankAccounts.xaml">
+    <Page Include="UserControls\Finanzas\cnDocsBankStatements.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

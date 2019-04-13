@@ -27,8 +27,8 @@ namespace AppERP
         {
             if (this.DataContext != null)
             {
-                EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
-                dtgDetail.ItemsSource = obj.ChecTBook;
+                EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
+                dtgDetail.ItemsSource = obj.TranFSumm;
             }
         }
 

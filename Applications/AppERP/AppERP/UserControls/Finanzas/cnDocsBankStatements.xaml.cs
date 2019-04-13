@@ -1,0 +1,198 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using CrystalDecisions.CrystalReports.Engine;
+using Edl256;
+using Wpf256;
+
+namespace AppERP
+{
+    public partial class cnDocsBankStatements : Wpf256.cnDocs
+    {
+        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
+        private int SubDiaID = 2;
+        public cnDocsBankStatements()
+        {
+            _IsCnDocs = true;
+            _PrintAfterInsert = true;
+            _PrintAfterUpdate = false;
+            _PrintPreview = false;
+            EdlERP.Finanzas.cmDocBankStatements def = new EdlERP.Finanzas.cmDocBankStatements();
+            Wpf256.InpcHelper.ResetProperties(def);
+            _oDefContext = def;
+            _oNewContext = def;
+            _oEntContext = new EdlERP.Finanzas.cmDocBankStatements();
+            _oBrl = new BrlERP.Finanzas.brBankStatements();
+            InitializeComponent();
+            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+        }
+
+        #region GetParameters
+        public override void GetParameters()
+        {
+            //BrlERP.brParameters oBiz = new BrlERP.brParameters();
+            //_Parameters = (EdlERP.enParameters)oBiz.GetParameters("1DPDP");
+            EdlERP.Finanzas.cmDocBankStatements def = new EdlERP.Finanzas.cmDocBankStatements();
+            //if (FormAction == Wpf256.Forms.Action.Insert)
+            //{
+            //    Wpf256.InpcHelper.ResetProperties(def);
+            //    def.DocLet = _Parameters.DocNums[0].DocLet;
+            //    def.DocPto = _Parameters.DocNums[0].DocPto;
+            //    def.DocNum = _Parameters.DocNums[0].DocNum;
+            //    def.DocDate = DateTime.Now;
+            //    def.DateEnd = DateTime.Now;
+            //}
+            def.DocTyp = "DP";
+            //def.DocLet = "X";
+            _oDefContext = def;
+            _oNewContext = def;
+            //if (FormAction == Wpf256.Forms.Action.Update)
+            //{
+            //    EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+            //    obj.DateIni = new DateTime(2001, 01, 01);
+            //    obj.DateEnd = DateTime.Now;
+            //    EntityID.SetCtrEnabled(false);
+            //    btnSearch.IsEnabled = true;
+            //}
+        }
+        #endregion
+
+        #region GetEntity
+        public override void GetEntity(cmBaseINPC oEntity)
+        {
+            EdlERP.cmBankAccount oBankAccount = (EdlERP.cmBankAccount)oEntity;
+            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            {
+                if (oBankAccount.Name != null)
+                {
+                    obj.BankID = oBankAccount.BankID;
+                    obj.BankName = oBankAccount.Name;
+                    obj.CurrencyID = oBankAccount.CurrencyID;
+                    obj.AccDeuID = oBankAccount.AccountID;
+                    obj.AccDeuName = oBankAccount.AccountName;
+                }
+            }
+        }
+        #endregion
+
+        #region ItemDetail
+        public override void ItemDetailShow()
+        {
+            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+            if (obj.DocID != 0)
+            {
+                BrlERP.Finanzas.brBankStatements oBrl = new BrlERP.Finanzas.brBankStatements();
+                try
+                {
+                    oBrl.GetDocsBankBkDocID(obj.BankBSumm, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsCashDpDocID(obj.CashsSumm, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsExpensDocID(obj.ExpenSumm, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsCheckTDocID(obj.ChecTSumm, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsCheckPDocID(obj.ChecPSumm, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsTransFDocID(obj.TranFSumm, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsTransPDocID(obj.TranPSumm, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsTransTDocID(obj.TranTSumm, obj.DocID, Wpf256.bcApplication._UserLog);
+                    obj.SetTotal();
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally { oBrl = null; }
+                BrlERP.brDocsEntry oBrE = new BrlERP.brDocsEntry();
+                try
+                {
+                    oBrE.GetData(obj, SubDiaID, obj.DocTyp);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally
+                {
+                    oBrE = null;
+                }
+            }
+        }
+        #endregion
+
+        #region SetReport
+        public override void SetReport(Wpf256.cnDocs FormRep)
+        {
+            try
+            {
+
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region ValidFormSave
+        public override string ValidFormSave()
+        {
+            string RetVal = "";
+            try
+            {
+                EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+                obj.SetTotal();
+                if (obj.AmountSRB == 0)
+                    RetVal = "NO HA INGRESADO NINGUN VALOR";
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region btnSearch
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+            BrlERP.Finanzas.brBankStatements oBrl = new BrlERP.Finanzas.brBankStatements();
+            try
+            {
+                //oBrl.GetCheckTPen(obj.ChecTBook, obj.CurrencyID,
+                //    obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                //EntityID.SetCtrEnabled(false);
+                //DateIni.IsEnabled = false;
+                //DateEnd.IsEnabled = false;
+                //btnSearch.IsEnabled = false;
+                //foreach (Wpf256.CustomControls.bcDataGrid dtg in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(CheckT))
+                //{
+                //    dtg.IsReadOnly = true;
+                //    dtg.SelectedIndex = 0;
+                //}
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        public override void Debug()
+        {
+            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+        }
+    }
+}
+

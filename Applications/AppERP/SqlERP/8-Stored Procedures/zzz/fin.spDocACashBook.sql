@@ -99,12 +99,12 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.TBankID,a.BankID,b.CashName,b.DocDate,b.Amount,
+		Select a.TBankID,a.BankID,a.BankDate,b.CashName,b.DocDate,b.Amount,
 			AmountDebCre=sum(case when a.IsDebit=0 then a.Amount else a.Amount*-1 end)
 			From [fin].[BankBook] a
 			Left Outer Join [fin].[vCashBook] b On a.TBankID=b.TBankID
 			Where a.DocID=@DocID and a.TypeID=5
-			Group By a.TBankID,a.BankID,b.CashName,b.DocDate,b.Amount
+			Group By a.TBankID,a.BankID,a.BankDate,b.CashName,b.DocDate,b.Amount
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
