@@ -105,6 +105,7 @@
     <Compile Include="Contabilidad\brPaymentTypes.cs" />
     <Compile Include="Finanzas\brBankAccounts.cs" />
     <Compile Include="Finanzas\brBankAccountTypes.cs" />
+    <Compile Include="Finanzas\brBankStatements.cs" />
     <Compile Include="Finanzas\brCash.cs" />
     <Compile Include="Finanzas\brCashBook.cs" />
     <Compile Include="Finanzas\brCheckPBook.cs" />

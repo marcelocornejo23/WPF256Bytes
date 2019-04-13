@@ -1,0 +1,1120 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EdlERP.Finanzas
+{
+    #region dgBankBSumm
+    public class dgBankBSumm : Edl256.dgDocDetail
+    {
+        private int _tbankid;
+        private int _bankid;
+        private int _typeid;
+        private DateTime _bankdate;
+        private decimal _amountdeb;
+        private decimal _amountcre;
+        private string _bankname;
+        private string _typename;
+        private string _accountid;
+        private string _accountname;
+        private string _descrip;
+
+        #region Properties
+        public int BankID
+        {
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public int TypeID
+        {
+            get { return _typeid; }
+            set { _typeid = value; RaisePropertyChanged("TypeID"); }
+        }
+        public DateTime BankDate
+        {
+            get { return _bankdate; }
+            set { _bankdate = value; RaisePropertyChanged("BankDate"); }
+        }
+        public decimal AmountDeb
+        {
+            get { return _amountdeb; }
+            set { _amountdeb = value; RaisePropertyChanged("AmountDeb"); }
+        }
+        public decimal AmountCre
+        {
+            get { return _amountcre; }
+            set { _amountcre = value; RaisePropertyChanged("AmountCre"); }
+        }
+        public string BankName
+        {
+            get { return _bankname; }
+            set { _bankname = value; RaisePropertyChanged("BankName"); }
+        }
+        public string TypeName
+        {
+            get { return _typename; }
+            set { _typename = value; RaisePropertyChanged("TypeName"); }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
+        }
+        public string Descrip
+        {
+            get { return _descrip; }
+            set { _descrip = value; RaisePropertyChanged("Descrip"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public int TBankID
+        {
+            get { return _tbankid; }
+            set
+            {
+                _tbankid = value;
+                RaisePropertyChanged("TBankID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return TBankID.ToString();
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgChecTSumm
+    public class dgChecTSumm : Edl256.dgDocDetail
+    {
+        private int _tbankid;
+        private int _bankid;
+        private int _cityid;
+        private string _checknum;
+        private string _checktype;
+        private DateTime _checkdate;
+        private DateTime _depodate;
+        private decimal _amount;
+        private decimal _amountdebcre;
+        private bool _acre;
+        private bool _rech;
+        private string _bankname;
+        private string _cityname;
+        private string _provinceid;
+        private string _accountid;
+        private string _accountname;
+
+        #region Properties
+        public int BankID
+        {
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public int CityID
+        {
+            get { return _cityid; }
+            set { _cityid = value; RaisePropertyChanged("CityID"); }
+        }
+        public string CheckNum
+        {
+            get { return _checknum; }
+            set { _checknum = value; RaisePropertyChanged("CheckNum"); }
+        }
+        public string CheckType
+        {
+            get { return _checktype; }
+            set { _checktype = value; RaisePropertyChanged("CheckType"); }
+        }
+        public DateTime CheckDate
+        {
+            get { return _checkdate; }
+            set { _checkdate = value; RaisePropertyChanged("CheckDate"); }
+        }
+        public DateTime DepoDate
+        {
+            get { return _depodate; }
+            set { _depodate = value; RaisePropertyChanged("DepoDate"); }
+        }
+        public decimal Amount
+        {
+            get { return _amount; }
+            set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public decimal AmountDebCre
+        {
+            get { return _amountdebcre; }
+            set { _amountdebcre = value; RaisePropertyChanged("AmountDebCre"); }
+        }
+        public bool Acre
+        {
+            get { return _acre; }
+            set { _acre = value; RaisePropertyChanged("Acre"); }
+        }
+        public bool Rech
+        {
+            get { return _rech; }
+            set { _rech = value; RaisePropertyChanged("Rech"); }
+        }
+        public string BankName
+        {
+            get { return _bankname; }
+            set { _bankname = value; RaisePropertyChanged("BankName"); }
+        }
+        public string CityName
+        {
+            get { return _cityname; }
+            set
+            {
+                _cityname = value;
+                RaisePropertyChanged("CityName");
+                RaisePropertyChanged("City");
+            }
+        }
+        public string ProvinceID
+        {
+            get { return _provinceid; }
+            set
+            {
+                _provinceid = value;
+                RaisePropertyChanged("ProvinceID");
+                RaisePropertyChanged("City");
+            }
+        }
+        public string City
+        {
+            get
+            {
+                string RetVal = "";
+                if (!String.IsNullOrEmpty(CityName))
+                {
+                    RetVal = CityName.Trim();
+                    if (!String.IsNullOrEmpty(ProvinceID))
+                    {
+                        RetVal = RetVal + " (" + ProvinceID.Trim() + ")";
+                    }
+                }
+                return RetVal;
+            }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public int TBankID
+        {
+            get { return _tbankid; }
+            set
+            {
+                _tbankid = value;
+                RaisePropertyChanged("TBankID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return TBankID.ToString();
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "Amount":
+                    if (Amount <= 0)
+                        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgChecPSumm
+    public class dgChecPSumm : Edl256.dgDocDetail
+    {
+        private int _tbankid;
+        private int _bankid;
+        private string _checknum;
+        private string _checktype;
+        private DateTime _checkdate;
+        private DateTime _depodate;
+        private decimal _amount;
+        private decimal _amountdebcre;
+        private bool _acre;
+        private bool _rech;
+        private string _bankname;
+
+        #region Properties
+        public int BankID
+        {
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public string CheckNum
+        {
+            get { return _checknum; }
+            set { _checknum = value; RaisePropertyChanged("CheckNum"); }
+        }
+        public string CheckType
+        {
+            get { return _checktype; }
+            set { _checktype = value; RaisePropertyChanged("CheckType"); }
+        }
+        public DateTime CheckDate
+        {
+            get { return _checkdate; }
+            set { _checkdate = value; RaisePropertyChanged("CheckDate"); }
+        }
+        public DateTime DepoDate
+        {
+            get { return _depodate; }
+            set { _depodate = value; RaisePropertyChanged("DepoDate"); }
+        }
+        public decimal Amount
+        {
+            get { return _amount; }
+            set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public decimal AmountDebCre
+        {
+            get { return _amountdebcre; }
+            set { _amountdebcre = value; RaisePropertyChanged("AmountDebCre"); }
+        }
+        public bool Acre
+        {
+            get { return _acre; }
+            set { _acre = value; RaisePropertyChanged("Acre"); }
+        }
+        public bool Rech
+        {
+            get { return _rech; }
+            set { _rech = value; RaisePropertyChanged("Rech"); }
+        }
+        public string BankName
+        {
+            get { return _bankname; }
+            set { _bankname = value; RaisePropertyChanged("BankName"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public int TBankID
+        {
+            get { return _tbankid; }
+            set
+            {
+                _tbankid = value;
+                RaisePropertyChanged("TBankID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return TBankID.ToString();
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "Amount":
+                    if (Amount <= 0)
+                        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgTranTSumm
+    public class dgTranTSumm : Edl256.dgDocDetail
+    {
+        private int _tbankid;
+        private int _bankid;
+        private int _typeid;
+        private int _bexpid;
+        private DateTime _docdate;
+        private decimal _amount;
+        private decimal _amountdebcre;
+        private bool _acre;
+        private bool _rech;
+        private bool _ich;
+        private string _bankname;
+        private string _ttypename;
+        private string _accountid;
+        private string _accountname;
+
+        #region Properties
+        public int BankID
+        {
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public int TypeID
+        {
+            get { return _typeid; }
+            set { _typeid = value; RaisePropertyChanged("TypeID"); }
+        }
+        public int BExpID
+        {
+            get { return _bexpid; }
+            set { _bexpid = value; RaisePropertyChanged("BExpID"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public decimal Amount
+        {
+            get { return _amount; }
+            set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public decimal AmountDebCre
+        {
+            get { return _amountdebcre; }
+            set { _amountdebcre = value; RaisePropertyChanged("AmountDebCre"); }
+        }
+        public bool Acre
+        {
+            get { return _acre; }
+            set { _acre = value; RaisePropertyChanged("Acre"); }
+        }
+        public bool Rech
+        {
+            get { return _rech; }
+            set { _rech = value; RaisePropertyChanged("Rech"); }
+        }
+        public bool Ich
+        {
+            get { return _ich; }
+            set { _ich = value; RaisePropertyChanged("Ich"); }
+        }
+        public string BankName
+        {
+            get { return _bankname; }
+            set { _bankname = value; RaisePropertyChanged("BankName"); }
+        }
+        public string TTypeName
+        {
+            get { return _ttypename; }
+            set { _ttypename = value; RaisePropertyChanged("TTypeName"); }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public int TBankID
+        {
+            get { return _tbankid; }
+            set
+            {
+                _tbankid = value;
+                RaisePropertyChanged("TBankID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return TBankID.ToString();
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "Amount":
+                    if (Amount <= 0)
+                        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgTranPSumm
+    public class dgTranPSumm : Edl256.dgDocDetail
+    {
+        private int _tbankid;
+        private int _bankid;
+        private int _ttypeid;
+        private int _typeid;
+        private int _bexpid;
+        private DateTime _docdate;
+        private decimal _amount;
+        private decimal _amountdebcre;
+        private bool _acre;
+        private bool _rech;
+        private bool _ich;
+        private string _bankname;
+        private string _ttypename;
+        private string _accountid;
+        private string _accountname;
+
+        #region Properties
+        public int BankID
+        {
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public int TTypeID
+        {
+            get { return _ttypeid; }
+            set { _ttypeid = value; RaisePropertyChanged("TTypeID"); }
+        }
+        public int TypeID
+        {
+            get { return _typeid; }
+            set { _typeid = value; RaisePropertyChanged("TypeID"); }
+        }
+        public int BExpID
+        {
+            get { return _bexpid; }
+            set { _bexpid = value; RaisePropertyChanged("BExpID"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public decimal Amount
+        {
+            get { return _amount; }
+            set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public decimal AmountDebCre
+        {
+            get { return _amountdebcre; }
+            set { _amountdebcre = value; RaisePropertyChanged("AmountDebCre"); }
+        }
+        public bool Acre
+        {
+            get { return _acre; }
+            set { _acre = value; RaisePropertyChanged("Acre"); }
+        }
+        public bool Rech
+        {
+            get { return _rech; }
+            set { _rech = value; RaisePropertyChanged("Rech"); }
+        }
+        public bool Ich
+        {
+            get { return _ich; }
+            set { _ich = value; RaisePropertyChanged("Ich"); }
+        }
+        public string BankName
+        {
+            get { return _bankname; }
+            set { _bankname = value; RaisePropertyChanged("BankName"); }
+        }
+        public string TTypeName
+        {
+            get { return _ttypename; }
+            set { _ttypename = value; RaisePropertyChanged("TTypeName"); }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public int TBankID
+        {
+            get { return _tbankid; }
+            set
+            {
+                _tbankid = value;
+                RaisePropertyChanged("TBankID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return TBankID.ToString();
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "Amount":
+                    if (Amount <= 0)
+                        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgTranFSumm
+    public class dgTranFSumm : Edl256.dgDocDetail
+    {
+        private int _tbankid;
+        private int _bankid;
+        private int _ttypeid;
+        private int _typeid;
+        private int _bexpid;
+        private DateTime _docdate;
+        private decimal _amount;
+        private decimal _amountdebcre;
+        private bool _acre;
+        private bool _rech;
+        private bool _ich;
+        private string _bankname;
+        private string _ttypename;
+        private string _accountid;
+        private string _accountname;
+
+        #region Properties
+        public int BankID
+        {
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public int TTypeID
+        {
+            get { return _ttypeid; }
+            set { _ttypeid = value; RaisePropertyChanged("TTypeID"); }
+        }
+        public int TypeID
+        {
+            get { return _typeid; }
+            set { _typeid = value; RaisePropertyChanged("TypeID"); }
+        }
+        public int BExpID
+        {
+            get { return _bexpid; }
+            set { _bexpid = value; RaisePropertyChanged("BExpID"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public decimal Amount
+        {
+            get { return _amount; }
+            set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public decimal AmountDebCre
+        {
+            get { return _amountdebcre; }
+            set { _amountdebcre = value; RaisePropertyChanged("AmountDebCre"); }
+        }
+        public bool Acre
+        {
+            get { return _acre; }
+            set { _acre = value; RaisePropertyChanged("Acre"); }
+        }
+        public bool Rech
+        {
+            get { return _rech; }
+            set { _rech = value; RaisePropertyChanged("Rech"); }
+        }
+        public bool Ich
+        {
+            get { return _ich; }
+            set { _ich = value; RaisePropertyChanged("Ich"); }
+        }
+        public string BankName
+        {
+            get { return _bankname; }
+            set { _bankname = value; RaisePropertyChanged("BankName"); }
+        }
+        public string TTypeName
+        {
+            get { return _ttypename; }
+            set { _ttypename = value; RaisePropertyChanged("TTypeName"); }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public int TBankID
+        {
+            get { return _tbankid; }
+            set
+            {
+                _tbankid = value;
+                RaisePropertyChanged("TBankID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return TBankID.ToString();
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "Amount":
+                    if (Amount <= 0)
+                        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgCashsSumm
+    public class dgCashsSumm : Edl256.dgDocDetail
+    {
+        private int _tbankid;
+        private int _bankid;
+        private DateTime _docdate;
+        private decimal _amount;
+        private decimal _amountdebcre;
+        private bool _acre;
+        private bool _rech;
+        private string _cashname;
+
+        #region Properties
+        public int BankID
+        {
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public decimal Amount
+        {
+            get { return _amount; }
+            set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public decimal AmountDebCre
+        {
+            get { return _amountdebcre; }
+            set { _amountdebcre = value; RaisePropertyChanged("AmountDebCre"); }
+        }
+        public bool Acre
+        {
+            get { return _acre; }
+            set { _acre = value; RaisePropertyChanged("Acre"); }
+        }
+        public bool Rech
+        {
+            get { return _rech; }
+            set { _rech = value; RaisePropertyChanged("Rech"); }
+        }
+        public string CashName
+        {
+            get { return _cashname; }
+            set { _cashname = value; RaisePropertyChanged("CashName"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public int TBankID
+        {
+            get { return _tbankid; }
+            set
+            {
+                _tbankid = value;
+                RaisePropertyChanged("TBankID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return TBankID.ToString();
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "Amount":
+                    if (Amount <= 0)
+                        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgExpenSumm
+    public class dgExpenSumm : Edl256.dgDocDetail
+    {
+        private int _bexpid;
+        private DateTime _bankdate;
+        private decimal _amount;
+        private decimal _amountgrav;
+        private decimal _amountiva;
+        private decimal _amountexp;
+        private bool _cal;
+        private bool _ich;
+        private bool _iva;
+        private string _bexpname;
+        private string _accountid;
+        private string _accountname;
+
+        #region Properties
+        public DateTime BankDate
+        {
+            get { return _bankdate; }
+            set { _bankdate = value; RaisePropertyChanged("BankDate"); }
+        }
+        public decimal Amount
+        {
+            get { return _amount; }
+            set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public decimal AmountGrav
+        {
+            get { return _amountgrav; }
+            set { _amountgrav = value; RaisePropertyChanged("AmountGrav"); }
+        }
+        public decimal AmountIva
+        {
+            get { return _amountiva; }
+            set { _amountiva = value; RaisePropertyChanged("AmountIva"); }
+        }
+        public decimal AmountExp
+        {
+            get { return _amountexp; }
+            set { _amountexp = value; RaisePropertyChanged("AmountExp"); }
+        }
+        public bool Cal
+        {
+            get { return _cal; }
+            set { _cal = value; RaisePropertyChanged("Cal"); }
+        }
+        public bool Ich
+        {
+            get { return _ich; }
+            set { _ich = value; RaisePropertyChanged("Ich"); }
+        }
+        public bool Iva
+        {
+            get { return _iva; }
+            set { _iva = value; RaisePropertyChanged("Iva"); }
+        }
+        public string BExpName
+        {
+            get { return _bexpname; }
+            set { _bexpname = value; RaisePropertyChanged("BExpName"); }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public int BExpID
+        {
+            get { return _bexpid; }
+            set
+            {
+                _bexpid = value;
+                RaisePropertyChanged("BExpID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return BExpID.ToString();
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "Amount":
+                    if (Amount <= 0)
+                        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+    }
+    #endregion
+    public class cmDocBankStatement : EdlERP.cmDocEntry
+    {
+        #region Fields
+        private int _bankid;
+        private string _bankname;
+        private int _currencyid;
+        private decimal _amountsrb;
+        private decimal _amountsib;
+        #endregion
+
+        #region Properties
+        public int BankID
+        {
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public string BankName
+        {
+            get { return _bankname; }
+            set { _bankname = value; RaisePropertyChanged("BankName"); }
+        }
+        public int CurrencyID
+        {
+            get { return _currencyid; }
+            set { _currencyid = value; RaisePropertyChanged("CurrencyID"); }
+        }
+        public decimal AmountSRB
+        {
+            get { return _amountsrb; }
+            set { _amountsrb = value; RaisePropertyChanged("AmountSRB"); }
+        }
+        public decimal AmountSIB
+        {
+            get { return _amountsib; }
+            set { _amountsib = value; RaisePropertyChanged("AmountSIB"); }
+        }
+        #endregion
+
+        public cmDocBankStatement()
+        {
+            Entity = new EdlERP.cmBankAccount();
+            BankBSumm.CollectionChanged += BankBSumm_CollectionChanged;
+            ChecTSumm.CollectionChanged += ChecTSumm_CollectionChanged;
+            ChecPSumm.CollectionChanged += ChecPSumm_CollectionChanged;
+            TranTSumm.CollectionChanged += TranTSumm_CollectionChanged;
+            TranPSumm.CollectionChanged += TranPSumm_CollectionChanged;
+            TranFSumm.CollectionChanged += TranFSumm_CollectionChanged;
+            CashsSumm.CollectionChanged += CashsSumm_CollectionChanged;
+            ExpenSumm.CollectionChanged += ExpenSumm_CollectionChanged;
+        }
+
+        #region Detail
+        public Edl256.FullObservableCollection<dgBankBSumm> BankBSumm = new Edl256.FullObservableCollection<dgBankBSumm>();
+        public Edl256.FullObservableCollection<dgChecTSumm> ChecTSumm = new Edl256.FullObservableCollection<dgChecTSumm>();
+        public Edl256.FullObservableCollection<dgChecPSumm> ChecPSumm = new Edl256.FullObservableCollection<dgChecPSumm>();
+        public Edl256.FullObservableCollection<dgTranTSumm> TranTSumm = new Edl256.FullObservableCollection<dgTranTSumm>();
+        public Edl256.FullObservableCollection<dgTranPSumm> TranPSumm = new Edl256.FullObservableCollection<dgTranPSumm>();
+        public Edl256.FullObservableCollection<dgTranFSumm> TranFSumm = new Edl256.FullObservableCollection<dgTranFSumm>();
+        public Edl256.FullObservableCollection<dgCashsSumm> CashsSumm = new Edl256.FullObservableCollection<dgCashsSumm>();
+        public Edl256.FullObservableCollection<dgExpenSumm> ExpenSumm = new Edl256.FullObservableCollection<dgExpenSumm>();
+
+        private void BankBSumm_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumBankBDeb");
+            RaisePropertyChanged("SumBankBCre");
+            SetTotal();
+        }
+        private void ChecTSumm_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumChecTTot");
+            SetTotal();
+        }
+        private void ChecPSumm_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumChecPTot");
+            SetTotal();
+        }
+        private void TranTSumm_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumTranTTot");
+            SetTotal();
+        }
+        private void TranPSumm_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumTranPTot");
+            SetTotal();
+        }
+        private void TranFSumm_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumTranFTot");
+            SetTotal();
+        }
+        private void CashsSumm_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            CashsSummRaise();
+        }
+        public void CashsSummRaise()
+        {
+            RaisePropertyChanged("SumCashsTot");
+            SetTotal();
+        }
+        private void ExpenSumm_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            ExpenSummRaise();
+        }
+        public void ExpenSummRaise()
+        {
+            RaisePropertyChanged("SumExpenTot");
+            SetTotal();
+        }
+        #endregion
+
+        #region SubTotales
+        public decimal SumBankBDeb
+        {
+            get { return BankBSumm.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.AmountDeb).Sum(); }
+        }
+        public decimal SumBankBCre
+        {
+            get { return BankBSumm.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.AmountCre).Sum(); }
+        }
+        public decimal SumChecTTot
+        {
+            get { return ChecTSumm.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum)).Select(x => x.Amount).Sum(); }
+        }
+        public decimal SumChecPTot
+        {
+            get { return ChecPSumm.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum)).Select(x => x.Amount).Sum(); }
+        }
+        public decimal SumTranTTot
+        {
+            get { return TranTSumm.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.Amount).Sum(); }
+        }
+        public decimal SumTranPTot
+        {
+            get { return TranPSumm.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.Amount).Sum(); }
+        }
+        public decimal SumTranFTot
+        {
+            get { return TranFSumm.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.Amount).Sum(); }
+        }
+        public decimal SumCashsTot
+        {
+            get { return CashsSumm.Where(x => !String.IsNullOrWhiteSpace(x.CashName)).Select(x => x.Amount).Sum(); }
+        }
+        public decimal SumExpenTot
+        {
+            get { return ExpenSumm.Where(x => !String.IsNullOrWhiteSpace(x.BExpName)).Select(x => x.Amount).Sum(); }
+        }
+        #endregion
+
+        #region SetTotal
+        public void SetTotal()
+        {
+            //Amount = SumChecTTot + SumChecPTot + SumCashsTot;
+            UpdEntry();
+        }
+        #endregion
+
+        #region UpdEntry
+        public decimal subtotal = 0;
+        public override void UpdEntry()
+        {
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                SubDiaID = 2;
+                EntDate = DocDate;
+                EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
+                if (DocTyp != "" & Amount != 0)
+                {
+                    SetEntry(DocTyp, Amount, 0, null, ValEntry());
+                }
+            }
+        }
+        #endregion
+    }
+}
+
