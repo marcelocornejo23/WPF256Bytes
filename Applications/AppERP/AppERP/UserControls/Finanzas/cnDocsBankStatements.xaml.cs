@@ -161,15 +161,15 @@ namespace AppERP
             try
             {
                 btnSearch.IsEnabled = false;
+                obj.AmountSIB = oBrl.GetAmountSIB(obj.BankID, obj.DocDate, obj.DocID, Wpf256.bcApplication._UserLog);
                 oBrl.GetDocsCashDpDate(obj.CashsSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
                 oBrl.GetDocsCheckPDate(obj.ChecPSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
                 oBrl.GetDocsCheckTDate(obj.ChecTSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
                 oBrl.GetDocsTransFDate(obj.TranFSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
                 oBrl.GetDocsTransPDate(obj.TranPSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
-                //oBrl.GetDocsTransTDate(obj.TranTSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
                 if (FormAction == Wpf256.Forms.Action.Insert)
                 {
-                    oBrl.GetDocsExpensBankID(obj.ExpenSumm,obj.BankID,obj.DocID, Wpf256.bcApplication._UserLog)
+                    oBrl.GetDocsExpensBankID(obj.ExpenSumm, obj.BankID, Wpf256.bcApplication._UserLog);
                 }
             }
             catch (Exception exCmd)

@@ -68,6 +68,23 @@ namespace BrlERP.Finanzas
         }
         #endregion
 
+        #region GetAmountSIB
+        public decimal GetAmountSIB(int BankID, DateTime Date, int DocID, string UserLog)
+        {
+            decimal RetVal = 0;
+            DalERP.Finanzas.daBankStatements oDal = new DalERP.Finanzas.daBankStatements();
+            try
+            {
+                RetVal = oDal.GetAmountSIB(BankID, Bdl256.fnHelper.DateToYYYYMMDD(Date), DocID, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
         #region GetDocsBankBkDocID
         public void GetDocsBankBkDocID(Edl256.FullObservableCollection<EdlERP.Finanzas.dgBankBSumm> oCollection,
             int DocID, string UserLog)
@@ -396,14 +413,14 @@ namespace BrlERP.Finanzas
 
         #region GetDocsExpensBankID
         public void GetDocsExpensBankID(Edl256.FullObservableCollection<EdlERP.Finanzas.dgExpenSumm> oCollection,
-            int BankID, int DocID, string UserLog)
+            int BankID, string UserLog)
         {
             DalERP.Finanzas.daBankStatements oDal = new DalERP.Finanzas.daBankStatements();
             try
             {
                 string Type = "Expens";
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgExpenSumm> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgExpenSumm>();
-                DataTable dt = oDal.GetDataByBankID(Type, BankID, DocID, "", UserLog);
+                DataTable dt = oDal.GetDataByBankID(Type, BankID, 0, "", UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Finanzas.dgExpenSumm oEntity = new EdlERP.Finanzas.dgExpenSumm();

@@ -114,6 +114,49 @@ namespace DalERP.Finanzas
         }
         #endregion
 
+        #region GetAmountSIB
+        public decimal GetAmountSIB(int BankID, string Date, int DocID, string UserLog)
+        {
+            decimal RetVal = 0;
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[fin].[uspGetBSAmountDate]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@BankID", SqlDbType.Int).Value = BankID;
+                oCmd.Parameters.Add("@Date", SqlDbType.Char, 8).Value = Date;
+                oCmd.Parameters.Add("@DocID", SqlDbType.Int).Value = DocID;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.Money);
+                parRetVal.Direction = ParameterDirection.Output;
+                oCmd.Parameters.Add(parRetVal);
+                try
+                {
+                    oCon.Open();
+                    oCmd.ExecuteNonQuery();
+                    RetVal = (decimal)parRetVal.Value;
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
         #region GetDataByBankID
         public DataTable GetDataByBankID(string Type, int BankID, 
             int DocID, string Condition, string UserLog)
