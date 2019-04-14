@@ -48,7 +48,7 @@
                     <RowDefinition Height="Auto"/>                    
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0" Margin="0,0,0,10"   
-                    IsEntity="True" Height="75"     
+                    IsEntity="True" Height="75" x:Name="EntityID"       
                     BarTitle="    B A N C O"   
                     CntMain="AppERP.cnEntBankAccountDoc,AppERP"     
                     CntChild="AppERP.cnEntBankAccountDet,AppERP"           
@@ -147,7 +147,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <cc:ccButton Grid.Row="1" x:Name="btnProcess"  
+                        <cc:ccButton Grid.Row="1" x:Name="btnSearch"  
                             Content="BUSCAR" ToolTip="Buscar"         
                             Width="78" Margin="25,0,20,0"
                             Click="btnSearch_Click" Height="20"

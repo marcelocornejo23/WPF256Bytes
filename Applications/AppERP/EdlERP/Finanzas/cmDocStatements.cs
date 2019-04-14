@@ -982,6 +982,7 @@ namespace EdlERP.Finanzas
         private int _bankid;
         private string _bankname;
         private int _currencyid;
+        private DateTime _docdate;
         private decimal _amountsrb;
         private decimal _amountsib;
         #endregion
@@ -1001,6 +1002,11 @@ namespace EdlERP.Finanzas
         {
             get { return _currencyid; }
             set { _currencyid = value; RaisePropertyChanged("CurrencyID"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
         public decimal AmountSRB
         {

@@ -163,13 +163,6 @@ namespace AppERP
         }
         #endregion
 
-        #region btnSearch
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-        #endregion
-
         public override void Debug()
         {
             EdlERP.Finanzas.cmDocBankTransfer obj = (EdlERP.Finanzas.cmDocBankTransfer)_oEntContext;

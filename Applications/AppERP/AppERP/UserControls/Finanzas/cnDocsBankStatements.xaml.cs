@@ -43,30 +43,20 @@ namespace AppERP
         #region GetParameters
         public override void GetParameters()
         {
-            //BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            //_Parameters = (EdlERP.enParameters)oBiz.GetParameters("1DPDP");
             EdlERP.Finanzas.cmDocBankStatements def = new EdlERP.Finanzas.cmDocBankStatements();
-            //if (FormAction == Wpf256.Forms.Action.Insert)
-            //{
-            //    Wpf256.InpcHelper.ResetProperties(def);
-            //    def.DocLet = _Parameters.DocNums[0].DocLet;
-            //    def.DocPto = _Parameters.DocNums[0].DocPto;
-            //    def.DocNum = _Parameters.DocNums[0].DocNum;
-            //    def.DocDate = DateTime.Now;
-            //    def.DateEnd = DateTime.Now;
-            //}
-            def.DocTyp = "DP";
-            //def.DocLet = "X";
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                Wpf256.InpcHelper.ResetProperties(def);
+                def.DocDate = DateTime.Now;
+            }
+            def.DocTyp = "BS";
             _oDefContext = def;
             _oNewContext = def;
-            //if (FormAction == Wpf256.Forms.Action.Update)
-            //{
-            //    EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
-            //    obj.DateIni = new DateTime(2001, 01, 01);
-            //    obj.DateEnd = DateTime.Now;
-            //    EntityID.SetCtrEnabled(false);
-            //    btnSearch.IsEnabled = true;
-            //}
+            if (FormAction == Wpf256.Forms.Action.Update)
+            {
+                EntityID.SetCtrEnabled(false);
+                //btnSearch.IsEnabled = true;
+            }
         }
         #endregion
 
@@ -170,17 +160,17 @@ namespace AppERP
             BrlERP.Finanzas.brBankStatements oBrl = new BrlERP.Finanzas.brBankStatements();
             try
             {
-                //oBrl.GetCheckTPen(obj.ChecTBook, obj.CurrencyID,
-                //    obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                //EntityID.SetCtrEnabled(false);
-                //DateIni.IsEnabled = false;
-                //DateEnd.IsEnabled = false;
-                //btnSearch.IsEnabled = false;
-                //foreach (Wpf256.CustomControls.bcDataGrid dtg in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(CheckT))
-                //{
-                //    dtg.IsReadOnly = true;
-                //    dtg.SelectedIndex = 0;
-                //}
+                btnSearch.IsEnabled = false;
+                oBrl.GetDocsCashDpDate(obj.CashsSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsCheckPDate(obj.ChecPSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsCheckTDate(obj.ChecTSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsTransFDate(obj.TranFSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsTransPDate(obj.TranPSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                //oBrl.GetDocsTransTDate(obj.TranTSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                if (FormAction == Wpf256.Forms.Action.Insert)
+                {
+                    oBrl.GetDocsExpensBankID(obj.ExpenSumm,obj.BankID,obj.DocID, Wpf256.bcApplication._UserLog)
+                }
             }
             catch (Exception exCmd)
             {
