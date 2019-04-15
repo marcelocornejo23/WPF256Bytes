@@ -18,6 +18,9 @@
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
             Width="465" Height="100" cntIsRequired="False"
             CanUserAddRows="False" CanUserDeleteRows="False"  
+            DataGridCellValue="DtgDetail_DataGridCellValue"
+            MouseDoubleClick="DtgDetail_MouseDoubleClick" 
+            MouseDown="DtgDetail_MouseDown" 
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding BankName}" 

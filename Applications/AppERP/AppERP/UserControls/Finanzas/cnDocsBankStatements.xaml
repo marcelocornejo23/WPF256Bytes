@@ -188,29 +188,30 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="2"
-                    Width="520" Height="415"  
-                    Style="{DynamicResource DataGridEditErrorStyle}">
+                    Width="520" Height="415"  IsReadOnly="True"
+                    CanUserAddRows="False" CanUserDeleteRows="False"
+                    Style="{DynamicResource DataGridStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding BankDate, StringFormat=\{0:dd/MM/yy\}}" 
                             Header="FECHA" Width="55" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                        <DataGridTextColumn Binding="{Binding TTypeName}" 
-                            Header="TIPO" Width="40" IsReadOnly="True"
+                        <DataGridTextColumn Binding="{Binding TypeName}" 
+                            Header="TIPO" Width="30" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                        <DataGridTextColumn Binding="{Binding TTypeName}" 
-                            Header="DESCRIPCION" Width="200" IsReadOnly="True"
+                        <DataGridTextColumn Binding="{Binding Descrip}" 
+                            Header="DESCRIPCION" Width="214" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <cc:dgTemplateColumn Header="DEBITO" Width="100" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Total, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                    <TextBlock Text="{Binding AmountDeb, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </cc:dgTemplateColumn>
                         <cc:dgTemplateColumn Header="CREDITO" Width="100" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Total, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                    <TextBlock Text="{Binding AmountCre, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </cc:dgTemplateColumn>

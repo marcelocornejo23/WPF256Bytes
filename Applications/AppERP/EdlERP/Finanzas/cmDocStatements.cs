@@ -1153,6 +1153,42 @@ namespace EdlERP.Finanzas
         }
         #endregion
 
+        #region SetChecT
+        public void SetChecT(dgChecTSumm obj)
+        {
+            if (obj.Acre || obj.Rech)
+            {
+                BankBSumm.Add(new dgBankBSumm()
+                {
+                    TBankID = obj.TBankID,
+                    BankID = obj.BankID,
+                    BankDate = DateTime.Now,
+                    Descrip = obj.CheckNum + " " + obj.BankName,
+                    AmountCre = obj.Acre ? obj.Amount : 0,
+                    AmountDeb = obj.Rech ? obj.Amount : 0,
+                    TypeID = 1,
+                    TypeName = "CHD"
+                });
+            }
+            else DelBankB(obj.TBankID, obj.Acre, obj.Rech);
+        }
+        #endregion
+
+        #region DelBankB
+        private void DelBankB(int TBankID, bool Acre, bool Rech)
+        {
+            Index = 0;
+            foreach (dgBankBSumm item in BankBSumm)
+            {
+                if (item.TBankID == TBankID & (item.AmountCre > 0 & !Acre || item.AmountDeb > 0 & !Rech))
+                {
+                    BankBSumm.RemoveAt(Index);
+                }
+                Index++;
+            }
+        }
+        #endregion
+
         #region SetTotal
         public void SetTotal()
         {

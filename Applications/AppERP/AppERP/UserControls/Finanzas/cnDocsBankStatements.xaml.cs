@@ -38,6 +38,7 @@ namespace AppERP
             _oBrl = new BrlERP.Finanzas.brBankStatements();
             InitializeComponent();
             EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+            dtgDetail.ItemsSource = obj.BankBSumm;
         }
 
         #region GetParameters
@@ -47,7 +48,8 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.DocDate = DateTime.Now;
+                def.DocDate = DateTime.ParseExact("20191231", "yyyyMMdd", null);
+                //DateTime.Now;
             }
             def.DocTyp = "BS";
             _oDefContext = def;
