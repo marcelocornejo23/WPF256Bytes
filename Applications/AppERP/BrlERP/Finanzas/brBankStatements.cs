@@ -170,6 +170,7 @@ namespace BrlERP.Finanzas
                     oEntity.CashName = dr["CashName"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.BankDate = Date;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Amount));
@@ -264,6 +265,7 @@ namespace BrlERP.Finanzas
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.BankDate = Date;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Amount));
@@ -365,6 +367,7 @@ namespace BrlERP.Finanzas
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.DepoDate = Bdl256.fnHelper.ConvertToDateTime(dr["DepoDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.BankDate = Date;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Amount));
@@ -540,6 +543,7 @@ namespace BrlERP.Finanzas
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
                     oEntity.Ich = Bdl256.fnHelper.ConvertToBool(dr["Ich"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.BankDate = Date;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Amount));
@@ -644,6 +648,7 @@ namespace BrlERP.Finanzas
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
                     oEntity.Ich = Bdl256.fnHelper.ConvertToBool(dr["Ich"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.BankDate = Date;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Amount));

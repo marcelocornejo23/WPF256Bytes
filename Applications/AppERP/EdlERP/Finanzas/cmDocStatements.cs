@@ -22,6 +22,11 @@ namespace EdlERP.Finanzas
         private string _descrip;
 
         #region Properties
+        public int TBankID
+        {
+            get { return _tbankid; }
+            set { _tbankid = value; RaisePropertyChanged("TBankID"); }
+        }
         public int BankID
         {
             get { return _bankid; }
@@ -71,26 +76,6 @@ namespace EdlERP.Finanzas
         {
             get { return _descrip; }
             set { _descrip = value; RaisePropertyChanged("Descrip"); }
-        }
-        #endregion
-
-        #region Validation Unique
-        public int TBankID
-        {
-            get { return _tbankid; }
-            set
-            {
-                _tbankid = value;
-                RaisePropertyChanged("TBankID");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
-        public override string UniqueID
-        {
-            get
-            {
-                return TBankID.ToString();
-            }
         }
         #endregion
     }
@@ -400,6 +385,11 @@ namespace EdlERP.Finanzas
         private string _accountname;
 
         #region Properties
+        public int TBankID
+        {
+            get { return _tbankid; }
+            set { _tbankid = value; RaisePropertyChanged("TBankID"); }
+        }
         public int BankID
         {
             get { return _bankid; }
@@ -469,26 +459,6 @@ namespace EdlERP.Finanzas
         {
             get { return _accountname; }
             set { _accountname = value; RaisePropertyChanged("AccountName"); }
-        }
-        #endregion
-
-        #region Validation Unique
-        public int TBankID
-        {
-            get { return _tbankid; }
-            set
-            {
-                _tbankid = value;
-                RaisePropertyChanged("TBankID");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
-        public override string UniqueID
-        {
-            get
-            {
-                return TBankID.ToString();
-            }
         }
         #endregion
 
@@ -1103,11 +1073,23 @@ namespace EdlERP.Finanzas
         #region SubTotales
         public decimal SumBankBDeb
         {
-            get { return BankBSumm.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.AmountDeb).Sum(); }
+            get { return BankBSumm.Select(x => x.AmountDeb).Sum(); }
         }
         public decimal SumBankBCre
         {
-            get { return BankBSumm.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.AmountCre).Sum(); }
+            get { return BankBSumm.Select(x => x.AmountCre).Sum(); }
+        }
+        public decimal Amount
+        {
+            get { return AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum()-BankBSumm.Select(x => x.AmountCre).Sum(); }
+        }
+        public decimal AmountSRF
+        {
+            get { return AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum() - BankBSumm.Select(x => x.AmountCre).Sum(); }
+        }
+        public decimal AmountSRC
+        {
+            get { return AmountSRB - (AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum() - BankBSumm.Select(x => x.AmountCre).Sum()); }
         }
         public decimal SumChecTTot
         {
@@ -1119,7 +1101,7 @@ namespace EdlERP.Finanzas
         }
         public decimal SumTranTTot
         {
-            get { return TranTSumm.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.Amount).Sum(); }
+            get { return TranTSumm.Where(x => !String.IsNullOrWhiteSpace(x.TTypeName)).Select(x => x.Amount).Sum(); }
         }
         public decimal SumTranPTot
         {
@@ -1156,37 +1138,44 @@ namespace EdlERP.Finanzas
         #region SetChecT
         public void SetChecT(dgChecTSumm obj)
         {
-            if (obj.Acre || obj.Rech)
+            BankBRemove(obj.TBankID);
+            if (obj.Acre)
             {
                 BankBSumm.Add(new dgBankBSumm()
                 {
                     TBankID = obj.TBankID,
                     BankID = obj.BankID,
-                    BankDate = DateTime.Now,
+                    BankDate = obj.BankDate,
                     Descrip = obj.CheckNum + " " + obj.BankName,
-                    AmountCre = obj.Acre ? obj.Amount : 0,
-                    AmountDeb = obj.Rech ? obj.Amount : 0,
+                    AmountCre = obj.Amount,
+                    AmountDeb = 0,
                     TypeID = 1,
                     TypeName = "CHD"
                 });
             }
-            else DelBankB(obj.TBankID, obj.Acre, obj.Rech);
+            if (obj.Rech)
+            {
+                BankBSumm.Add(new dgBankBSumm()
+                {
+                    TBankID = obj.TBankID,
+                    BankID = obj.BankID,
+                    BankDate = obj.BankDate,
+                    Descrip = obj.CheckNum + " " + obj.BankName,
+                    AmountCre = 0,
+                    AmountDeb = obj.Amount,
+                    TypeID = 1,
+                    TypeName = "CHD"
+                });
+            }
         }
         #endregion
 
-        #region DelBankB
-        private void DelBankB(int TBankID, bool Acre, bool Rech)
+        #region BankBRemove
+        private void BankBRemove(int TBankID)
         {
-//            BankBSumm.Where(x => x.TBankID == TBankID & (x.AmountCre > 0 & !Acre || x.AmountDeb > 0 & !Rech));
-
-            foreach (dgBankBSumm item in BankBSumm)
-            {
-                if (item.TBankID == TBankID & (item.AmountCre > 0 & !Acre || item.AmountDeb > 0 & !Rech))
-                {
-                    BankBSumm.Remove(item);
-                    break;
-                }
-            }
+            var toRemove = BankBSumm.Where(x => x.TBankID == TBankID).ToList();
+            foreach (var item in toRemove)
+                BankBSumm.Remove(item);
         }
         #endregion
 

@@ -45,7 +45,9 @@ namespace AppERP
 
         private void DtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
+            EdlERP.Finanzas.cmDocBankStatements objDoc = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
+            EdlERP.Finanzas.dgChecTSumm obj = (EdlERP.Finanzas.dgChecTSumm)dtgDetail.Items[dtgDetail.SelectedIndex];
+            objDoc.SetChecT(obj);
         }
 
         private void DtgDetail_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -63,7 +65,7 @@ namespace AppERP
             {
                 DataGridCell cell = dep as DataGridCell;
                 int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
-                switch(IndexCol)
+                switch (IndexCol)
                 {
                     case 3:
                         obj.Acre = !obj.Acre;
