@@ -55,7 +55,6 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Update)
             {
                 EntityID.SetCtrEnabled(false);
-                //btnSearch.IsEnabled = true;
             }
         }
         #endregion
@@ -161,6 +160,7 @@ namespace AppERP
             try
             {
                 btnSearch.IsEnabled = false;
+                EntityID.SetCtrEnabled(false);
                 obj.AmountSIB = oBrl.GetAmountSIB(obj.BankID, obj.DocDate, obj.DocID, Wpf256.bcApplication._UserLog);
                 oBrl.GetDocsCashDpDate(obj.CashsSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
                 oBrl.GetDocsCheckPDate(obj.ChecPSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);

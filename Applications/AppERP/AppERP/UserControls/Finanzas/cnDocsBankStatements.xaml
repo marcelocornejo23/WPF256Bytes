@@ -70,30 +70,30 @@
                 <cc:ccPopupExpander Grid.Row="3"  
                     IsEntity="False" Height="55"
                     Param1="20" Param2="280"
-                    BarTitle="    T R A N S F E R E N C I A S  E M I T I D A S  D E B I T A D A S"   
-                    CntMain="AppERP.cnValTransPSum,AppERP"     
-                    CntChild="AppERP.cnValTransPSum,AppERP"           
+                    BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S  D E  T E R C E R O S"   
+                    CntMain="AppERP.cnValTransTSum,AppERP"     
+                    CntChild="AppERP.cnValTransTSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="4"  
                     IsEntity="False" Height="55"
                     Param1="20" Param2="230"
-                    BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S  C U E N T A S  P R O P I A S"   
-                    CntMain="AppERP.cnValTransRSum,AppERP"     
-                    CntChild="AppERP.cnValTransRSum,AppERP"           
+                    BarTitle="    T R A N S F E R E N C I A S  E M I T I D A S  D E B I T A D A S"   
+                    CntMain="AppERP.cnValTransPSum,AppERP"     
+                    CntChild="AppERP.cnValTransPSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="5"  
                     IsEntity="False" Height="55"
                     Param1="20" Param2="180"
-                    BarTitle="    G A S T O S   B A N C A R I O S"   
-                    CntMain="AppERP.cnValExpensSum,AppERP"     
-                   CntChild="AppERP.cnValExpensSum,AppERP"           
+                    BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S  C U E N T A S  P R O P I A S"   
+                    CntMain="AppERP.cnValTransFSum,AppERP"     
+                    CntChild="AppERP.cnValTransFSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="6"  
                     IsEntity="False" Height="55"
                     Param1="20" Param2="120"
-                    BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S  D E  T E R C E R O S"   
-                    CntMain="AppERP.cnValTransTSum,AppERP"     
-                    CntChild="AppERP.cnValTransTSum,AppERP"           
+                    BarTitle="    G A S T O S   B A N C A R I O S"   
+                    CntMain="AppERP.cnValExpensSum,AppERP"     
+                   CntChild="AppERP.cnValExpensSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="7"  
                     IsEntity="False" Height="55"
@@ -132,14 +132,14 @@
                             cntMargin="0,0,0,0"
                             cntIsGridQuery="true" cntIsRequired="True"           
                             Style="{DynamicResource wpfAmount2DecStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="1" x:Name="AmountSRC" 
-                            Key="Control:" lblWidth="80" valBinding="True" 
+                        <cc:ccLblTextBox Grid.Row="1" x:Name="AmountSIB" 
+                            Key="Saldo Inicial:" lblWidth="80" valBinding="True" 
                             cntMargin="0,0,0,0" cntIsReadOnly="True"
                             Style="{DynamicResource wpfAmount2DecStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="2" x:Name="AmountSRD" 
+                        <cc:ccLblTextBox Grid.Row="2" x:Name="AmountSRF" 
                             Key="Saldo Final:" lblWidth="80" valBinding="True" 
                             cntMargin="0,0,0,0" cntIsReadOnly="True"
-                            Style="{DynamicResource wpfAmount2DecStyle}"/>                        
+                            Style="{DynamicResource wpfAmount2DecStyle}"/>
                     </Grid>
                     <Grid Grid.Column="1">
                         <Grid.RowDefinitions>
@@ -149,9 +149,13 @@
                         </Grid.RowDefinitions>
                         <cc:ccButton Grid.Row="1" x:Name="btnSearch"  
                             Content="BUSCAR" ToolTip="Buscar"         
-                            Width="78" Margin="25,0,20,0"
+                            Width="90" Margin="20,0,15,0" 
                             Click="btnSearch_Click" Height="20"
                             Style="{DynamicResource ButtonStyle}"/>
+                        <cc:ccLblTextBox Grid.Row="3" x:Name="AmountSRC" 
+                            Key="Control:" valBinding="True" 
+                            cntMargin="20,12,0,0" cntIsReadOnly="True"
+                            Style="{DynamicResource wpfAmount2DehStyle}"/>                        
                     </Grid>
                     <Grid Grid.Column="2">
                         <Grid.RowDefinitions>

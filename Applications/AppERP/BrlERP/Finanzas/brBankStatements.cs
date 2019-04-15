@@ -363,6 +363,7 @@ namespace BrlERP.Finanzas
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
+                    oEntity.DepoDate = Bdl256.fnHelper.ConvertToDateTime(dr["DepoDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntities.Add(oEntity);
                 }

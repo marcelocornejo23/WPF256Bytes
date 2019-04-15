@@ -20,19 +20,30 @@
             CanUserAddRows="False" CanUserDeleteRows="False" 
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding BankName}" 
-                    Header="BANCO" Width="154" IsReadOnly="True"
+                <DataGridTextColumn Binding="{Binding TTypeName}" 
+                    Header="TIPO" Width="159" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding BankName}" 
-                    Header="TIPO" Width="60" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
+                <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
                     Header="FECHA" Width="55" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsEnabled}" 
-                    Header="DEB" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsShortCut}" 
-                    Header="REC" Width="30" />                
+                <DataGridCheckBoxColumn Binding="{Binding Acre}" 
+                    Header="ACR" Width="30" IsReadOnly="False"/>
+                <DataGridCheckBoxColumn Binding="{Binding Rech}" 
+                    Header="REC" Width="30" />
+                <cc:dgDatePickerColumn Header="FEC.RES" Width="55">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{DynamicResource TextBlockBankDateStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
+                                SelectedDate="{Binding Path=BankDate, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgDatePickerColumn>               
                 <cc:dgTemplateColumn Header="IMPORTE" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

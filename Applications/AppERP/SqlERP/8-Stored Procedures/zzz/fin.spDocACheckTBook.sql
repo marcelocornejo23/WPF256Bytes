@@ -91,7 +91,7 @@ Return
 		From [fin].[CheckTBook] a
 		Left Outer Join [fin].[Deposits] b On a.DocIDO=b.DocID and substring(a.DocO,1,2)='DP'
 		Left Outer Join [fin].[Banks] c On a.BankID=c.BankID
-		Where a.BankID=@BankID and a.DepoDate<dateadd(dd,1,@Date)
+		Where b.BankID=@BankID and a.DepoDate<dateadd(dd,1,@Date)
 			and a.BankDate is null
 	Union
 	Select a.TBankID,a.BankID,a.CheckNum,a.CheckDate,a.DepoDate,a.Amount,
@@ -99,7 +99,7 @@ Return
 		From [fin].[CheckFBook] a
 		Left Outer Join [fin].[BankTransfers] b On a.DocID=b.DocID 
 		Left Outer Join [fin].[BankAccounts] c On a.BankID=c.BankID
-		Where a.BankID=@BankID and a.DepoDate<dateadd(dd,1,@Date)
+		Where b.BankID=@BankID and a.DepoDate<dateadd(dd,1,@Date)
 			and a.BankDate is null
 )
 GO

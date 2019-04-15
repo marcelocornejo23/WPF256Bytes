@@ -15,9 +15,9 @@ using System.Windows.Shapes;
 
 namespace AppERP
 {
-    public partial class cnValTransRSum : Wpf256.ucDocExp
+    public partial class cnValTransFSum : Wpf256.ucDocExp
     {
-        public cnValTransRSum()
+        public cnValTransFSum()
         {
             InitializeComponent();
             Loaded += OnLoaded;

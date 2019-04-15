@@ -385,6 +385,7 @@ namespace EdlERP.Finanzas
     {
         private int _tbankid;
         private int _bankid;
+        private int _ttypeid;
         private int _typeid;
         private int _bexpid;
         private DateTime _bankdate;
@@ -403,6 +404,11 @@ namespace EdlERP.Finanzas
         {
             get { return _bankid; }
             set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public int TTypeID
+        {
+            get { return _ttypeid; }
+            set { _ttypeid = value; RaisePropertyChanged("TTypeID"); }
         }
         public int TypeID
         {
@@ -1130,6 +1136,20 @@ namespace EdlERP.Finanzas
         public decimal SumExpenTot
         {
             get { return ExpenSumm.Where(x => !String.IsNullOrWhiteSpace(x.BExpName)).Select(x => x.Amount).Sum(); }
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (BankBSumm != null) BankBSumm.Clear();
+            if (ChecTSumm != null) ChecTSumm.Clear();
+            if (ChecPSumm != null) ChecPSumm.Clear();
+            if (TranFSumm != null) TranFSumm.Clear();
+            if (TranPSumm != null) TranPSumm.Clear();
+            if (TranTSumm != null) TranTSumm.Clear();
+            if (CashsSumm != null) CashsSumm.Clear();
+            if (ExpenSumm != null) ExpenSumm.Clear();
         }
         #endregion
 

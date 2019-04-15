@@ -191,7 +191,7 @@ namespace DalERP.Finanzas
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@BankID", SqlDbType.Int).Value = BankID;
-                if (SpName != "Expens")
+                if (Type != "Expens")
                 {
                     oCmd.Parameters.Add("@DocID", SqlDbType.Int).Value = DocID;
                     oCmd.Parameters.Add("@Condition", SqlDbType.VarChar).Value = Condition;

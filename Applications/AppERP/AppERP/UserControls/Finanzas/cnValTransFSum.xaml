@@ -1,4 +1,4 @@
-﻿<ui:ucDocExp x:Class="AppERP.cnValTransRSum"
+﻿<ui:ucDocExp x:Class="AppERP.cnValTransFSum"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -20,19 +20,30 @@
             CanUserAddRows="False" CanUserDeleteRows="False"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding BankName}" 
-                    Header="BANCO" Width="154" IsReadOnly="True"
+                <DataGridTextColumn Binding="{Binding TTypeName}" 
+                    Header="TIPO" Width="159" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding BankName}" 
-                    Header="TIPO" Width="60" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
+                <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
                     Header="FECHA" Width="55" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsEnabled}" 
+                <DataGridCheckBoxColumn Binding="{Binding Acre}" 
                     Header="ACR" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsShortCut}" 
-                    Header="REC" Width="30" />                
+                <DataGridCheckBoxColumn Binding="{Binding Rech}" 
+                    Header="REC" Width="30" />
+                <cc:dgDatePickerColumn Header="FEC.RES" Width="55">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Style="{DynamicResource TextBlockBankDateStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
+                                SelectedDate="{Binding Path=BankDate, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgDatePickerColumn>
                 <cc:dgTemplateColumn Header="IMPORTE" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -42,7 +53,7 @@
                 </cc:dgTemplateColumn>
             </DataGrid.Columns>
         </cc:ceDataGrid>
-        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTranPTot" 
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTranFTot" 
             valWidth="100" cntMargin="345,0,0,0" valBinding="True"
             txtStringFormatDisabled="0.00;;#"             
             Style="{DynamicResource LbvDGTotRightStyle}"/>
