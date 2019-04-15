@@ -1177,14 +1177,15 @@ namespace EdlERP.Finanzas
         #region DelBankB
         private void DelBankB(int TBankID, bool Acre, bool Rech)
         {
-            Index = 0;
+//            BankBSumm.Where(x => x.TBankID == TBankID & (x.AmountCre > 0 & !Acre || x.AmountDeb > 0 & !Rech));
+
             foreach (dgBankBSumm item in BankBSumm)
             {
                 if (item.TBankID == TBankID & (item.AmountCre > 0 & !Acre || item.AmountDeb > 0 & !Rech))
                 {
-                    BankBSumm.RemoveAt(Index);
+                    BankBSumm.Remove(item);
+                    break;
                 }
-                Index++;
             }
         }
         #endregion
