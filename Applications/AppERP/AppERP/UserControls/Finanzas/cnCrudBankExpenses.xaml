@@ -31,7 +31,7 @@
                     valBinding="True"      
                     Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="2" x:Name="Cal" 
-                    Key="Automático:"      
+                    Key="Cálculo Automático:"      
                     cntTabOrder="3" 
                     valBinding="True"    
                     cntIsRequired="true"       

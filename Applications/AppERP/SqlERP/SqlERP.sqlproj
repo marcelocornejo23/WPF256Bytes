@@ -250,6 +250,8 @@
     <None Include="2-Tables\fin\fin.tbBankBookTypes.sql" />
     <None Include="8-Stored Procedures\fin\fin.spRegsTransTBook.sql" />
     <None Include="8-Stored Procedures\zzz\fin.spBankExpRel.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.vBankStatements.sql" />
+    <None Include="4-Triggers Foreing Key\fin\fin.trBankStatements.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -553,6 +555,7 @@
     <None Include="8-Stored Procedures\acc\acc.spRepEntries.sql" />
     <None Include="4-Triggers Foreing Key\sal\sal.trPayments.sql" />
     <None Include="6-Views\pur\pur.vPayments.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spBankStatements.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\sal\sal.tbCustomerGroups.sql" />

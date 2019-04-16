@@ -20,6 +20,7 @@ GO
 
 CREATE TABLE [fin].[BankStatements](
 	[DocID] [gen].[DocID] NOT NULL,
+	[DocTyp] [gen].[Doc] NOT NULL default('BS'),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[BankID] [fin].[BankID] NOT NULL,
 	[AmountSRB] [gen].[Amount] NOT NULL,
