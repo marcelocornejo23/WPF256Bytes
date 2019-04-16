@@ -16,7 +16,7 @@ namespace EdlERP
         private int _bexpid;
         private string _name;
         private bool? _iva;
-        private bool? _ich;
+        private bool? _idc;
         private bool? _cal;
         private string _accountid;
 
@@ -36,10 +36,10 @@ namespace EdlERP
             get { return _iva; }
             set { _iva = value; RaisePropertyChanged("Iva"); }
         }
-        public bool? Ich
+        public bool? Idc
         {
-            get { return _ich; }
-            set { _ich = value; RaisePropertyChanged("Ich"); }
+            get { return _idc; }
+            set { _idc = value; RaisePropertyChanged("Idc"); }
         }
         public bool? Cal
         {

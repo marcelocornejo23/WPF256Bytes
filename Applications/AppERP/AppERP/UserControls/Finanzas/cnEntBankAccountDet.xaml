@@ -78,7 +78,7 @@
             txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"      
             valBinding="True" cntMargin="50,0,0,0"   
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="9" x:Name="Ich" 
+        <cc:ccLblCheckBox Grid.Row="9" x:Name="Idc" 
             Key="Imp Deb y Créd:"    
             lblWidth="105"      
             cntTabOrder="14" 

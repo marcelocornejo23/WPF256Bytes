@@ -89,50 +89,50 @@ Insert Into [fin].[BankAccountTypes]
 	(name) values ('FONDO DE INVERSION')
 GO
 Insert Into [fin].[TransfTypes]
-	(name,ich,bexpid) values ('TRANSFERENCIA',1,0)
+	(name,idc,bexpid) values ('TRANSFERENCIA',1,0)
 Insert Into [fin].[TransfTypes]
-	(name,ich,bexpid) values ('DEBITO DIRECTO',1,0)
+	(name,idc,bexpid) values ('DEBITO DIRECTO',1,0)
 Insert Into [fin].[TransfTypes]
-	(name,ich,bexpid) values ('DEPOSITO EFECTIVO',1,0)
+	(name,idc,bexpid) values ('DEPOSITO EFECTIVO',1,0)
 Insert Into [fin].[TransfTypes]
-	(name,ich,bexpid) values ('DEPOSITO PROPIA PZA',1,0)
+	(name,idc,bexpid) values ('DEPOSITO PROPIA PZA',1,0)
 Insert Into [fin].[TransfTypes]
-	(name,ich,bexpid) values ('DATANET',1,0)
+	(name,idc,bexpid) values ('DATANET',1,0)
 Insert Into [fin].[TransfTypes]
-	(name,ich,bexpid) values ('DEPOSITO CHEQUES',1,0)
+	(name,idc,bexpid) values ('DEPOSITO CHEQUES',1,0)
 Insert Into [fin].[TransfTypes]
-	(name,ich,bexpid) values ('TRANSF. CTA.PROPIA',0,0)
+	(name,idc,bexpid) values ('TRANSF. CTA.PROPIA',0,0)
 Insert Into [fin].[TransfTypes]
-	(name,ich,bexpid) values ('SALDO INICIAL',0,0)
+	(name,idc,bexpid) values ('SALDO INICIAL',0,0)
 GO
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('COM.MANTENIM.PROMEDIO','',1,1,0)
+	(name,accountid,iva,idc,cal) values ('COM.MANTENIM.PROMEDIO','',1,1,0)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('COM.RESUMEN','',1,1,0)
+	(name,accountid,iva,idc,cal) values ('COM.RESUMEN','',1,1,0)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('COM.CH.DEVUELTO DEPOSITADO','',1,1,1)
+	(name,accountid,iva,idc,cal) values ('COM.CH.DEVUELTO DEPOSITADO','',1,1,1)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('COM.MOVIMIENTO INTERSUCURSAL','',1,1,1)
+	(name,accountid,iva,idc,cal) values ('COM.MOVIMIENTO INTERSUCURSAL','',1,1,1)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('COM.SNP.TRANSF.','',1,1,0)
+	(name,accountid,iva,idc,cal) values ('COM.SNP.TRANSF.','',1,1,0)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('FRANQUEO','',0,1,0)
+	(name,accountid,iva,idc,cal) values ('FRANQUEO','',0,1,0)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('COM.CH.DEVUELTO PROPIO,','',1,1,1)
+	(name,accountid,iva,idc,cal) values ('COM.CH.DEVUELTO PROPIO,','',1,1,1)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('IMPUESTO DEBITOS/CREDITOS','',0,0,1)
+	(name,accountid,iva,idc,cal) values ('IMPUESTO DEBITOS/CREDITOS','',0,0,1)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('AJUSTE DE SALDO','',0,0,0)
+	(name,accountid,iva,idc,cal) values ('AJUSTE DE SALDO','',0,0,0)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('CAJAS DE SEGURIDAD','',1,1,0)
+	(name,accountid,iva,idc,cal) values ('CAJAS DE SEGURIDAD','',1,1,0)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('IMPUESTO AL CHEQUE','',0,0,0)
+	(name,accountid,iva,idc,cal) values ('IMPUESTO AL CHEQUE','',0,0,0)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('ING. BRUTOS CONVENIO','',0,0,0)
+	(name,accountid,iva,idc,cal) values ('ING. BRUTOS CONVENIO','',0,0,0)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('COM.MOVIMIENTOS','',1,1,0)
+	(name,accountid,iva,idc,cal) values ('COM.MOVIMIENTOS','',1,1,0)
 Insert Into [fin].[BankExpenses]
-	(name,accountid,iva,ich,cal) values ('CHEQUERAS','',1,1,0)
+	(name,accountid,iva,idc,cal) values ('CHEQUERAS','',1,1,0)
 GO					
 
 

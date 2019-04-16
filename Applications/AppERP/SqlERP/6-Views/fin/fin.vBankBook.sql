@@ -16,7 +16,7 @@ Create View [fin].[vTransTBook]
 As
 	Select a.BankID,BankName=isnull(b.Name,''),b.CurrencyID,d.Currency,
 		a.BankDate,a.Amount,a.TTypeID,TTypeName=isnull(c.Name,''),
-		a.TBankID,a.DocDate,c.BExpID,c.Ich,a.DocI,a.DocIDI,a.DocO,a.DocIDO,
+		a.TBankID,a.DocDate,c.BExpID,c.Idc,a.DocI,a.DocIDI,a.DocO,a.DocIDO,
 		AccountID=isnull(b.AccPTraID,''),AccountName=isnull(e.Name,''),
 		a.Note
 		From [fin].[TransTBook] a
@@ -30,7 +30,7 @@ Create View [fin].[vTransPBook]
 As
 	Select a.BankID,BankName=isnull(b.Name,''),b.CurrencyID,d.Currency,
 		a.BankDate,a.Amount,a.TTypeID,TTypeName=isnull(c.Name,''),
-		a.TBankID,a.DocDate,c.BExpID,c.Ich,a.Doc,a.DocID,
+		a.TBankID,a.DocDate,c.BExpID,c.Idc,a.Doc,a.DocID,
 		AccountID=isnull(b.AccPDebID,''),AccountName=isnull(e.Name,'')
 		From [fin].[TransPBook] a
 		Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
@@ -43,7 +43,7 @@ Create View [fin].[vTransFBook]
 As
 	Select a.BankID,BankName=isnull(b.Name,''),b.CurrencyID,d.Currency,
 		a.BankDate,a.Amount,a.TTypeID,TTypeName=isnull(c.Name,''),
-		a.TBankID,a.DocDate,c.BExpID,c.Ich,a.Doc,a.DocID,
+		a.TBankID,a.DocDate,c.BExpID,c.Idc,a.Doc,a.DocID,
 		AccountID=isnull(b.AccPDebID,''),AccountName=isnull(e.Name,'')
 		From [fin].[TransFBook] a
 		Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID

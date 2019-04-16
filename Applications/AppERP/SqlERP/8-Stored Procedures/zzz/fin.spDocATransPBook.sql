@@ -13,14 +13,14 @@ As
 Return
 (	
 	Select a.TBankID,a.BankID,b.BankName,a.BankDate,b.Amount,b.TTypeID,b.TTypeName,
-		b.DocDate,b.AccountID,b.AccountName,b.BExpID,b.Ich,
+		b.DocDate,b.AccountID,b.AccountName,b.BExpID,b.Idc,
 		Acre=case when sum(case when a.IsDebit=0 then a.Amount else a.Amount*-1 end)<=0 then 1 else 0 end,
 		Rech=case when sum(case when a.IsDebit=0 then a.Amount else a.Amount*-1 end)>=0 then 1 else 0 end
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vTransPBook] b On a.TBankID=b.TBankID
 		Where a.BankID=@BankID and a.DocID<>@DocID and a.TypeID=4
 		Group By a.TBankID,a.BankID,b.BankName,a.BankDate,b.Amount,b.TTypeID,b.TTypeName,
-			b.DocDate,b.AccountID,b.AccountName,b.BExpID,b.Ich
+			b.DocDate,b.AccountID,b.AccountName,b.BExpID,b.Idc
 )
 GO
 
@@ -75,7 +75,7 @@ Begin
 	Begin Try
 		Select a.TBankID,a.BankID,BankName=isnull(b.Name,''),
 			a.TTypeID,TTypeName=isnull(c.Name,''),
-			a.DocDate,c.BExpID,c.Ich,a.Amount
+			a.DocDate,c.BExpID,c.Idc,a.Amount
 			From [fin].[TransPBook] a
 			Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 			Left Outer Join [fin].[TransfTypes] c On a.TTypeID=c.TTypeID
@@ -103,13 +103,13 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.TBankID,a.BankID,a.BankDate,b.BankName,a.TypeID,b.TTypeName,
-			b.BExpID,b.DocDate,b.Ich,b.AccountID,b.AccountName,b.Amount,
+			b.BExpID,b.DocDate,b.Idc,b.AccountID,b.AccountName,b.Amount,
 			AmountDebCre=sum(case when a.IsDebit=0 then a.Amount else a.Amount*-1 end)
 			From [fin].[BankBook] a
 			Left Outer Join [fin].[vTransPBook] b On a.TBankID=b.TBankID
 			Where a.DocID=@DocID and a.TypeID=4
 			Group By a.TBankID,a.BankID,a.BankDate,b.BankName,a.TypeID,b.TTypeName,
-				b.BExpID,b.DocDate,b.Ich,b.AccountID,b.AccountName,b.Amount
+				b.BExpID,b.DocDate,b.Idc,b.AccountID,b.AccountName,b.Amount
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

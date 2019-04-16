@@ -7,7 +7,7 @@ CREATE TABLE [fin].[TransfTypes](
 	[TTypeID] [fin].[TTypeID] IDENTITY(1,1) NOT NULL,
 	[Name] [char](30) NOT NULL,
 	[BExpID] [fin].[BExpID] NOT NULL,
-	[Ich] [bit] NOT NULL,
+	[Idc] [bit] NOT NULL,
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

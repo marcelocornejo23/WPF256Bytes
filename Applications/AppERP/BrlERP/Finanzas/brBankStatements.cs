@@ -434,7 +434,7 @@ namespace BrlERP.Finanzas
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.AmountExp = Bdl256.fnHelper.ConvertToDecimal(dr["AmountExp"]);
                     oEntity.Cal = Bdl256.fnHelper.ConvertToBool(dr["Cal"]);
-                    oEntity.Ich = Bdl256.fnHelper.ConvertToBool(dr["Ich"]);
+                    oEntity.Idc = Bdl256.fnHelper.ConvertToBool(dr["Idc"]);
                     oEntity.Iva = Bdl256.fnHelper.ConvertToBool(dr["Iva"]);
                     oEntity.BankDate = Date;
                     oEntities.Add(oEntity);
@@ -471,7 +471,7 @@ namespace BrlERP.Finanzas
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountExp = Bdl256.fnHelper.ConvertToDecimal(dr["AmountExp"]);
                     oEntity.Cal = Bdl256.fnHelper.ConvertToBool(dr["Cal"]);
-                    oEntity.Ich = Bdl256.fnHelper.ConvertToBool(dr["Ich"]);
+                    oEntity.Idc = Bdl256.fnHelper.ConvertToBool(dr["Idc"]);
                     oEntity.Iva = Bdl256.fnHelper.ConvertToBool(dr["Iva"]);
                     oEntities.Add(oEntity);
                 }
@@ -508,7 +508,7 @@ namespace BrlERP.Finanzas
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
-                    oEntity.Ich = Bdl256.fnHelper.ConvertToBool(dr["Ich"]);
+                    oEntity.Idc = Bdl256.fnHelper.ConvertToBool(dr["Idc"]);
                     oEntity.Acre = Bdl256.fnHelper.ConvertToBool(dr["Acre"]);
                     oEntity.Rech = Bdl256.fnHelper.ConvertToBool(dr["Rech"]);
                     oEntities.Add(oEntity);
@@ -542,7 +542,7 @@ namespace BrlERP.Finanzas
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
-                    oEntity.Ich = Bdl256.fnHelper.ConvertToBool(dr["Ich"]);
+                    oEntity.Idc = Bdl256.fnHelper.ConvertToBool(dr["Idc"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.BankDate = Date;
                     oEntities.Add(oEntity);
@@ -613,7 +613,7 @@ namespace BrlERP.Finanzas
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
-                    oEntity.Ich = Bdl256.fnHelper.ConvertToBool(dr["Ich"]);
+                    oEntity.Idc = Bdl256.fnHelper.ConvertToBool(dr["Idc"]);
                     oEntity.Acre = Bdl256.fnHelper.ConvertToBool(dr["Acre"]);
                     oEntity.Rech = Bdl256.fnHelper.ConvertToBool(dr["Rech"]);
                     oEntities.Add(oEntity);
@@ -647,7 +647,7 @@ namespace BrlERP.Finanzas
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
-                    oEntity.Ich = Bdl256.fnHelper.ConvertToBool(dr["Ich"]);
+                    oEntity.Idc = Bdl256.fnHelper.ConvertToBool(dr["Idc"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.BankDate = Date;
                     oEntities.Add(oEntity);
@@ -683,7 +683,7 @@ namespace BrlERP.Finanzas
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
-                    oEntity.Ich = Bdl256.fnHelper.ConvertToBool(dr["Ich"]);
+                    oEntity.Idc = Bdl256.fnHelper.ConvertToBool(dr["Idc"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountDebCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDebCre"]);
                     oEntities.Add(oEntity);
@@ -719,7 +719,7 @@ namespace BrlERP.Finanzas
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
-                    oEntity.Ich = Bdl256.fnHelper.ConvertToBool(dr["Ich"]);
+                    oEntity.Idc = Bdl256.fnHelper.ConvertToBool(dr["Idc"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountDebCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDebCre"]);
                     oEntities.Add(oEntity);

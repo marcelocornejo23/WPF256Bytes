@@ -378,7 +378,7 @@ namespace EdlERP.Finanzas
         private decimal _amountdebcre;
         private bool _acre;
         private bool _rech;
-        private bool _ich;
+        private bool _idc;
         private string _bankname;
         private string _ttypename;
         private string _accountid;
@@ -435,10 +435,10 @@ namespace EdlERP.Finanzas
             get { return _rech; }
             set { _rech = value; RaisePropertyChanged("Rech"); }
         }
-        public bool Ich
+        public bool Idc
         {
-            get { return _ich; }
-            set { _ich = value; RaisePropertyChanged("Ich"); }
+            get { return _idc; }
+            set { _idc = value; RaisePropertyChanged("Idc"); }
         }
         public string BankName
         {
@@ -493,7 +493,7 @@ namespace EdlERP.Finanzas
         private decimal _amountdebcre;
         private bool _acre;
         private bool _rech;
-        private bool _ich;
+        private bool _idc;
         private string _bankname;
         private string _ttypename;
         private string _accountid;
@@ -550,10 +550,10 @@ namespace EdlERP.Finanzas
             get { return _rech; }
             set { _rech = value; RaisePropertyChanged("Rech"); }
         }
-        public bool Ich
+        public bool Idc
         {
-            get { return _ich; }
-            set { _ich = value; RaisePropertyChanged("Ich"); }
+            get { return _idc; }
+            set { _idc = value; RaisePropertyChanged("Idc"); }
         }
         public string BankName
         {
@@ -628,7 +628,7 @@ namespace EdlERP.Finanzas
         private decimal _amountdebcre;
         private bool _acre;
         private bool _rech;
-        private bool _ich;
+        private bool _idc;
         private string _bankname;
         private string _ttypename;
         private string _accountid;
@@ -685,10 +685,10 @@ namespace EdlERP.Finanzas
             get { return _rech; }
             set { _rech = value; RaisePropertyChanged("Rech"); }
         }
-        public bool Ich
+        public bool Idc
         {
-            get { return _ich; }
-            set { _ich = value; RaisePropertyChanged("Ich"); }
+            get { return _idc; }
+            set { _idc = value; RaisePropertyChanged("Idc"); }
         }
         public string BankName
         {
@@ -852,7 +852,7 @@ namespace EdlERP.Finanzas
         private decimal _amountiva;
         private decimal _amountexp;
         private bool _cal;
-        private bool _ich;
+        private bool _idc;
         private bool _iva;
         private string _bexpname;
         private string _accountid;
@@ -884,10 +884,10 @@ namespace EdlERP.Finanzas
             get { return _cal; }
             set { _cal = value; RaisePropertyChanged("Cal"); }
         }
-        public bool Ich
+        public bool Idc
         {
-            get { return _ich; }
-            set { _ich = value; RaisePropertyChanged("Ich"); }
+            get { return _idc; }
+            set { _idc = value; RaisePropertyChanged("Idc"); }
         }
         public bool Iva
         {

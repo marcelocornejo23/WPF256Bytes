@@ -8,7 +8,7 @@ CREATE TABLE [fin].[BankExpenses](
 	[Name] [char](30) NOT NULL,
 	[AccountID] [acc].[AccountID] NOT NULL,
 	[Iva] [bit] NOT NULL,
-	[Ich] [bit] NOT NULL,
+	[Idc] [bit] NOT NULL,
 	[Cal] [bit] NOT NULL,
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],

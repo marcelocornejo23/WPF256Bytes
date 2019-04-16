@@ -16,7 +16,7 @@ namespace EdlERP
         private int _ttypeid;
         private string _name;
         private int _bexpid;
-        private bool? _ich;
+        private bool? _idc;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int TTypeID
@@ -34,10 +34,10 @@ namespace EdlERP
             get { return _bexpid; }
             set { _bexpid = value; RaisePropertyChanged("BExpID"); }
         }
-        public bool? Ich
+        public bool? Idc
         {
-            get { return _ich; }
-            set { _ich = value; RaisePropertyChanged("Ich"); }
+            get { return _idc; }
+            set { _idc = value; RaisePropertyChanged("Idc"); }
         }
     }
 }

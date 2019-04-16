@@ -18,7 +18,7 @@ CREATE TABLE [fin].[BankAccounts](
 	[AccPDebID] [acc].[AccountID] NOT NULL,
 	[AccPCreID] [acc].[AccountID] NOT NULL,
 	[AccPTraID] [acc].[AccountID] NOT NULL,
-	[Ich] [bit] NOT NULL default(0),
+	[Idc] [bit] NOT NULL default(0),
 	[Hsa] [tinyint] NOT NULL default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],

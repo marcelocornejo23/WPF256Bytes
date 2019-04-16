@@ -52,7 +52,7 @@ namespace BrlERP
                     EdlERP.cmTransfType oEntity = new EdlERP.cmTransfType();
                     oEntity.TTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TTypeID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.Ich = Bdl256.fnHelper.ConvertToBoolean(dr["Ich"]);
+                    oEntity.Idc = Bdl256.fnHelper.ConvertToBoolean(dr["Idc"]);
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);

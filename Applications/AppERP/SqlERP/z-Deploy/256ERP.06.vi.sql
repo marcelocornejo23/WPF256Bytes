@@ -131,7 +131,7 @@ As
 		ProvinceName=isnull(d.ProvinceName,''),
 		CityName=isnull(d.name,''),
 		CityPostalCode=isnull(d.PostalCode,''),
-		a.btypeid,btypename=isnull(c.name,''),a.hsa,a.ich,
+		a.btypeid,btypename=isnull(c.name,''),a.hsa,a.idc,
 		a.accountid,a.accpdebid,a.accpcreid,a.accptraid,
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [fin].[BankAccounts] a

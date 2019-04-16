@@ -44,11 +44,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [fin].[BankExpenses]
-				(Name,AccountID,Iva,Ich,Cal,CreUser)
-				Select Name,AccountID,Iva,Ich,Cal,@UserLog
+				(Name,AccountID,Iva,Idc,Cal,CreUser)
+				Select Name,AccountID,Iva,Idc,Cal,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),AccountID char(7),
-						Iva bit,Ich bit,Cal bit)
+						Iva bit,Idc bit,Cal bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -82,12 +82,12 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [fin].[BankExpenses]
 				Set Name=x.Name,AccountID=x.AccountID,
-					Iva=x.Iva,Ich=x.Ich,Cal=x.Cal,
+					Iva=x.Iva,Idc=x.Idc,Cal=x.Cal,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [fin].[BankExpenses] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (BExpID int,Name char(30),
-					AccountID char(7),Iva bit,Ich bit,Cal bit) x
+					AccountID char(7),Iva bit,Idc bit,Cal bit) x
 				Where a.BExpID=x.BExpID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -148,7 +148,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[BankExpenses]'
-		Set @Columns='BExpID,name,accountid,iva,ich,cal,
+		Set @Columns='BExpID,name,accountid,iva,idc,cal,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

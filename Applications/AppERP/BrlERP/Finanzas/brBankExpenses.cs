@@ -53,7 +53,7 @@ namespace BrlERP
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Iva = Bdl256.fnHelper.ConvertToBoolean(dr["Iva"]);
-                    oEntity.Ich = Bdl256.fnHelper.ConvertToBoolean(dr["Ich"]);
+                    oEntity.Idc = Bdl256.fnHelper.ConvertToBoolean(dr["Idc"]);
                     oEntity.Cal = Bdl256.fnHelper.ConvertToBoolean(dr["Cal"]);
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();

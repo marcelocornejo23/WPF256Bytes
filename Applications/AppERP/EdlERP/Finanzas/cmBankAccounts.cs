@@ -43,7 +43,7 @@ namespace EdlERP
         private string _cbu;
         private string _aliascbu;
         private string _bankaccount;
-        private bool? _ich;
+        private bool? _idc;
         private int _hsa;
         private string _accountid;
         private string _accountname;
@@ -114,10 +114,10 @@ namespace EdlERP
             get { return _bankaccount; }
             set { _bankaccount = value; RaisePropertyChanged("BankAccount"); }
         }
-        public bool? Ich
+        public bool? Idc
         {
-            get { return _ich; }
-            set { _ich = value; RaisePropertyChanged("Ich"); }
+            get { return _idc; }
+            set { _idc = value; RaisePropertyChanged("Idc"); }
         }
         public int Hsa
         {

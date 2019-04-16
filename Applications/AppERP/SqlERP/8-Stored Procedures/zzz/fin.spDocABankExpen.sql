@@ -14,7 +14,7 @@ Return
 (	
 	Select b.BExpID,a.BankDate,AmountGrav=a.Amount,AmountIva=0,a.Amount,
 		BExpName=isnull(b.Name,''),b.AccountID,AccountName=isnull(d.Name,''),
-		b.Cal,b.Iva,b.Ich,AmountExp=isnull(c.Amount,0)
+		b.Cal,b.Iva,b.Idc,AmountExp=isnull(c.Amount,0)
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[BankExpenses] b On a.TBankID=b.BExpID
 		Left Outer Join [fin].[BankExpRel] c On a.BankID=c.BankID
@@ -24,7 +24,7 @@ Return
 	Union
 	Select b.BExpID,a.BankDate,AmountGrav=0,AmountIva=a.Amount,a.Amount,
 		BExpName=isnull(b.Name,''),b.AccountID,AccountName=isnull(d.Name,''),
-		b.Cal,b.Iva,b.Ich,AmountExp=isnull(c.Amount,0)
+		b.Cal,b.Iva,b.Idc,AmountExp=isnull(c.Amount,0)
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[BankExpenses] b On a.TBankID=b.BExpID
 		Left Outer Join [fin].[BankExpRel] c On a.BankID=c.BankID
@@ -34,7 +34,7 @@ Return
 	Union
 	Select b.BExpID,BankDate=c.DocDate,AmountGrav=0,AmountIva=0,Amount=0,
 		BExpName=isnull(b.Name,''),b.AccountID,AccountName=isnull(d.Name,''),
-		b.Cal,b.Iva,b.Ich,AmountExp=a.Amount
+		b.Cal,b.Iva,b.Idc,AmountExp=a.Amount
 		From [fin].[BankExpRel] a
 		Left Outer Join [fin].[BankExpenses] b On a.BExpID=b.BExpID
 		Left Outer Join [fin].[BankStatements] c On c.DocID=@DocID
@@ -67,7 +67,7 @@ Begin
 	Begin Try
 		Select a.BExpID,BExpName=isnull(b.Name,''),
 			b.AccountID,AccountName=isnull(c.Name,''),
-			b.Cal,b.Ich,b.Iva,AmountExp=a.Amount
+			b.Cal,b.Idc,b.Iva,AmountExp=a.Amount
 		From [fin].[BankExpRel] a
 		Left Outer Join [fin].[BankExpenses] b On a.BExpID=b.BExpID
 		Left Outer Join [acc].[Accounts] c On b.AccountID=c.AccountID

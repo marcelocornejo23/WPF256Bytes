@@ -36,7 +36,7 @@
                     valBinding="True"    
                     cntIsRequired="true"       
                     Style="{DynamicResource LblCheckBoxStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="2" x:Name="Ich" 
+        <cc:ccLblCheckBox Grid.Row="2" x:Name="Idc" 
                     Key="Impuesto Deb y Créd:"    
                     lblWidth="105"      
                     cntTabOrder="4" 
