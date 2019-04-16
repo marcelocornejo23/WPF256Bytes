@@ -129,25 +129,15 @@
                         <RowDefinition Height="10px"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_Name" 
                         Key="Nombre:" valWidth="270"
                         valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-                    <cc:ceDataGrid x:Name="dtgExpenses" Grid.Row="5" Margin="10,10,10,10" 
-                            Width="402" Height="300" cntIsRequired="False"
-                            Style="{DynamicResource DataGridStyle}">
+                    <cc:ceDataGrid x:Name="dtgExpenses" Grid.Row="2" 
+                        Margin="10,10,10,10" Width="417" Height="300" 
+                        CanUserAddRows="False" CanUserDeleteRows="False"
+                        Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding BExpName}" 
                                 Header="GASTO BANCARIO" Width="250" IsReadOnly="True"

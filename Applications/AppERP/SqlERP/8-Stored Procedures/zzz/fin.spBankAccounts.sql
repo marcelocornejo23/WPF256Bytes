@@ -36,31 +36,21 @@ GO
 Create Procedure [fin].[uspGetBankAccounts]
 	(
 		@SearchText varchar(100),@SearchByID bit,
-		@BTypeID int,@UserLog varchar(20)
+		@UserLog varchar(20)
 	)
 As
 Begin
 	Begin Try
-		If len(@SearchText)=0
+		If IsNumeric(@SearchText)=0
 			Select *
-				From [fin].[vBankAccounts]
-				Where Enabled=1
-					and (@BTypeID=0 Or BTypeID=@BTypeID)
+			From [fin].[vBankAccounts]
+			Where Substring(Name,1,len(@SearchText))=@SearchText
+				and Enabled=1
 		Else
-			Begin
-				If IsNumeric(@SearchText)=0
-					Select *
-					From [fin].[vBankAccounts]
-					Where Substring(Name,1,len(@SearchText))=@SearchText
-						and Enabled=1
-						and (@BTypeID=0 Or BTypeID=@BTypeID)
-				Else
-					Select *
-					From [fin].[vBankAccounts]
-					Where Convert(int,@SearchText)=BankID
-						and Enabled=1
-						and (@BTypeID=0 Or BTypeID=@BTypeID)
-			End
+			Select *
+			From [fin].[vBankAccounts]
+			Where Convert(int,@SearchText)=BankID
+				and Enabled=1
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -73,7 +63,7 @@ GO
 Create Procedure [fin].[uspAddCrudBankAccounts]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@XmlPathTaxes varchar(100),@UserLog varchar(20),
+		@XmlPathExpenses varchar(100),@UserLog varchar(20),
 		@RetVal Varchar(100) output
 )
 As
@@ -100,7 +90,7 @@ Begin
 			Declare @EntityID int=(Select BankID 
 				From OpenXml (@iDoc,@XmlPath,2) With (BankID int))	
 			Exec sp_xml_removedocument @iDoc
-			Exec [acc].[uspUpdCrudTaxesBank] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
+			Exec [fin].[uspUpdCrudBankExpRel] @XmlPathExpenses,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -121,7 +111,7 @@ GO
 Create Procedure [fin].[uspUpdCrudBankAccounts]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@XmlPathTaxes varchar(100),@UserLog varchar(20)
+		@XmlPathExpenses varchar(100),@UserLog varchar(20)
 )
 As
 Begin
@@ -152,7 +142,7 @@ Begin
 			Declare @EntityID int=(Select BankID 
 				From OpenXml (@iDoc,@XmlPath,2) With (BankID int))	
 			Exec sp_xml_removedocument @iDoc
-			Exec [acc].[uspUpdCrudTaxesBank] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
+			Exec [fin].[uspUpdCrudBankExpRel] @XmlPathExpenses,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch

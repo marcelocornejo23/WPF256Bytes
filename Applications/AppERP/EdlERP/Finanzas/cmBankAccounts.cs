@@ -234,9 +234,9 @@ namespace EdlERP
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "BExpID":
-                    if (BExpID == 0)
-                        ErrorMsg = "DEBE SELECCIONARSE EL TIPO DE IMPUESTO";
+                case "Amount":
+                    if (Amount < 0)
+                        ErrorMsg = "EL IMPORTE NO PUEDE SER NEGATIVO";
                     break;
             }
             return ErrorMsg;
@@ -248,32 +248,12 @@ namespace EdlERP
     #region cmCrudBankAccount
     public class cmCrudBankAccount: cmBankAccount
     {
-        public Edl256.FullObservableCollection<dgTaxes> Taxes = new Edl256.FullObservableCollection<dgTaxes>();
-        public Edl256.FullObservableCollection<dgBankExpRel> Expenes = new Edl256.FullObservableCollection<dgBankExpRel>();
+        public Edl256.FullObservableCollection<dgBankExpRel> Expenses = new Edl256.FullObservableCollection<dgBankExpRel>();
 
         #region ResetList
         public override void ResetList()
         {
-            if (Taxes != null) Taxes.Clear();
-            if (Expenes != null) Expenes.Clear();
-        }
-        #endregion
-
-        #region RemoveInvalidItems
-        public override void RemoveInvalidItems()
-        {
-            List<Edl256.dgRow> dgRow = new List<Edl256.dgRow>();
-            dgRow.AddRange(Taxes.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
-            int j = 0;
-            for (int i = 0; i < dgRow.Count; i++)
-            {
-                if (dgRow[i].RowInvalid)
-                {
-                    Taxes.RemoveAt(j);
-                    j--;
-                }
-                j++;
-            }
+            if (Expenses != null) Expenses.Clear();
         }
         #endregion
     }

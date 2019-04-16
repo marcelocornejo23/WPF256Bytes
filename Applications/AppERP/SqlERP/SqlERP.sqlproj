@@ -97,6 +97,7 @@
     <Folder Include="9-Afip" />
     <Folder Include="8-Stored Procedures\zzz" />
     <Folder Include="4-Triggers Foreing Key\fin" />
+    <Folder Include="8-Stored Procedures\yyy" />
   </ItemGroup>
   <ItemGroup>
     <None Include="9-Data\00-Menu\02-MenuPad.sql" />
@@ -130,14 +131,12 @@
     <None Include="8-Stored Procedures\acc\acc.spEntries.sql" />
     <None Include="8-Stored Procedures\acc\acc.spParIngBrutos.sql" />
     <None Include="8-Stored Procedures\acc\acc.spIvaTasas.sql" />
-    <None Include="8-Stored Procedures\acc\acc.spTaxesBank.sql" />
     <None Include="8-Stored Procedures\acc\acc.spTaxesCust.sql" />
     <None Include="8-Stored Procedures\acc\acc.spTaxesSupp.sql" />
     <None Include="8-Stored Procedures\acc\acc.spPercepcionesIBCust.sql" />
     <None Include="8-Stored Procedures\acc\acc.spRetencionesIBSupp.sql" />
     <None Include="8-Stored Procedures\fin\fin.spCurrencies.sql" />
     <None Include="8-Stored Procedures\fin\fin.spBankAccountTypes.sql" />
-    <None Include="8-Stored Procedures\fin\fin.spBankAccounts.sql" />
     <None Include="8-Stored Procedures\fin\fin.spBanks.sql" />
     <None Include="8-Stored Procedures\fin\fin.spCash.sql" />
     <None Include="8-Stored Procedures\fin\fin.spBankExpenses.sql" />
@@ -250,6 +249,7 @@
     <None Include="8-Stored Procedures\zzz\fin.spDocATransTBook.sql" />
     <None Include="2-Tables\fin\fin.tbBankBookTypes.sql" />
     <None Include="8-Stored Procedures\fin\fin.spRegsTransTBook.sql" />
+    <None Include="8-Stored Procedures\zzz\fin.spBankExpRel.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -343,9 +343,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\acc\acc.tbTaxes.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="2-Tables\acc\acc.tbTaxesBank.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\acc\acc.tbTaxesCust.sql" />
@@ -683,5 +680,14 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\fin\fin.spRepTransTBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\zzz\fin.spBankAccounts.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\yyy\acc.spTaxesBank.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\yyy\acc.tbTaxesBank.sql" />
   </ItemGroup>
 </Project>

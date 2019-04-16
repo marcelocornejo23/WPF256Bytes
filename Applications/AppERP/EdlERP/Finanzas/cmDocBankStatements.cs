@@ -859,11 +859,6 @@ namespace EdlERP.Finanzas
         private string _accountname;
 
         #region Properties
-        public DateTime BankDate
-        {
-            get { return _bankdate; }
-            set { _bankdate = value; RaisePropertyChanged("BankDate"); }
-        }
         public decimal Amount
         {
             get { return _amount; }
@@ -927,11 +922,21 @@ namespace EdlERP.Finanzas
                 RaisePropertyChanged("UniqueID");
             }
         }
+        public DateTime BankDate
+        {
+            get { return _bankdate; }
+            set
+            {
+                _bankdate = value;
+                RaisePropertyChanged("BankDate");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
         public override string UniqueID
         {
             get
             {
-                return BExpID.ToString();
+                return BExpID.ToString() + BankDate.ToString();
             }
         }
         #endregion
@@ -943,8 +948,8 @@ namespace EdlERP.Finanzas
             switch (ColumnName)
             {
                 case "Amount":
-                    if (Amount <= 0)
-                        ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    if (Amount < 0)
+                        ErrorMsg = "EL IMPORTE DEBE SER POSITIVO";
                     break;
             }
             return ErrorMsg;
@@ -1004,6 +1009,13 @@ namespace EdlERP.Finanzas
         }
         #endregion
 
+        public int BExpCdtID = 0;
+        public int BExpCdpID = 0;
+        public int BExpIdcID = 0;
+        public string AccCheID = "";
+        public string AccIbaID = "";
+        public decimal IvaTasa = 0;
+        public decimal IchTasa = 0;
         public cmDocBankStatements()
         {
             Entity = new EdlERP.cmBankAccount();

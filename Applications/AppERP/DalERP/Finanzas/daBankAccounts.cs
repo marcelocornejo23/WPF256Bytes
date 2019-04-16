@@ -58,14 +58,14 @@ namespace DalERP
         }
         #endregion
 
-        #region GetTaxes
-        public DataTable GetTaxes(int EntityID, string UserLog)
+        #region GetExpenses
+        public DataTable GetExpenses(int EntityID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[acc].[uspGetCrudTaxesBank]", oCon);
+                SqlCommand oCmd = new SqlCommand("[fin].[uspGetCrudBankExpRel]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
@@ -97,7 +97,7 @@ namespace DalERP
         #endregion
 
         #region AddData
-        public string AddData(string XmlPath, string XmlEntity, string XmlPathTaxes, string UserLog)
+        public string AddData(string XmlPath, string XmlEntity, string XmlPathExpenses, string UserLog)
         {
             string RetVal = "";
             int Flag = -1;
@@ -109,7 +109,7 @@ namespace DalERP
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
-                oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
+                oCmd.Parameters.Add("@XmlPathExpenses", SqlDbType.VarChar).Value = XmlPathExpenses;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
                 parRetVal.Direction = ParameterDirection.Output;
@@ -145,7 +145,7 @@ namespace DalERP
         #endregion
 
         #region UpdData
-        public int UpdData(string XmlPath, string XmlEntity, string XmlPathTaxes, string UserLog)
+        public int UpdData(string XmlPath, string XmlEntity, string XmlPathExpenses, string UserLog)
         {
             int Flag = -1;
             try
@@ -156,7 +156,7 @@ namespace DalERP
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
-                oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
+                oCmd.Parameters.Add("@XmlPathExpenses", SqlDbType.VarChar).Value = XmlPathExpenses;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

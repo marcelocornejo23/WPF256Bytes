@@ -417,7 +417,7 @@ namespace BrlERP.Finanzas
 
         #region GetDocsExpensBankID
         public void GetDocsExpensBankID(Edl256.FullObservableCollection<EdlERP.Finanzas.dgExpenSumm> oCollection,
-            int BankID, string UserLog)
+            int BankID, DateTime Date, string UserLog)
         {
             DalERP.Finanzas.daBankStatements oDal = new DalERP.Finanzas.daBankStatements();
             try
@@ -436,6 +436,7 @@ namespace BrlERP.Finanzas
                     oEntity.Cal = Bdl256.fnHelper.ConvertToBool(dr["Cal"]);
                     oEntity.Ich = Bdl256.fnHelper.ConvertToBool(dr["Ich"]);
                     oEntity.Iva = Bdl256.fnHelper.ConvertToBool(dr["Iva"]);
+                    oEntity.BankDate = Date;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Amount));

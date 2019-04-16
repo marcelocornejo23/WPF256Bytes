@@ -113,7 +113,7 @@
     <Compile Include="Finanzas\cmDocPaymentsVar.cs" />
     <Compile Include="Finanzas\cmDocBankTransfer.cs" />
     <Compile Include="Finanzas\cmDocCashTransfer.cs" />
-    <Compile Include="Finanzas\cmDocStatements.cs" />
+    <Compile Include="Finanzas\cmDocBankStatements.cs" />
     <Compile Include="Finanzas\cmFDocs.cs" />
     <Compile Include="Finanzas\cmTransfTypes.cs" />
     <Compile Include="Finanzas\cmTransTBook.cs" />

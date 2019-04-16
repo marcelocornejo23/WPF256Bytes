@@ -132,25 +132,25 @@ namespace BrlERP
         }
         #endregion
 
-        #region GetTaxes
-        public void GetTaxes(Edl256.FullObservableCollection<EdlERP.dgTaxes> oCollection, int EntityID, string UserLog)
+        #region GetExpenses
+        public void GetExpenses(Edl256.FullObservableCollection<EdlERP.dgBankExpRel> oCollection, int EntityID, string UserLog)
         {
             DalERP.daBankAccounts oDal = new DalERP.daBankAccounts();
             try
             {
-                Edl256.FullObservableCollection<EdlERP.dgTaxes> oEntities = new Edl256.FullObservableCollection<EdlERP.dgTaxes>();
-                DataTable dt = oDal.GetTaxes(EntityID, UserLog);
+                Edl256.FullObservableCollection<EdlERP.dgBankExpRel> oEntities = new Edl256.FullObservableCollection<EdlERP.dgBankExpRel>();
+                DataTable dt = oDal.GetExpenses(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.dgTaxes oEntity = new EdlERP.dgTaxes();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["BankAccountID"]);
-                    oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
-                    oEntity.TaxTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TaxTypeID"]);
-                    oEntity.TaxName = dr["TaxName"].ToString().Trim();
+                    EdlERP.dgBankExpRel oEntity = new EdlERP.dgBankExpRel();
+                    oEntity.EntityID = EntityID;
+                    oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
+                    oEntity.BExpName = dr["BExpName"].ToString().Trim();
+                    oEntity.Amount = Convert.ToDecimal(dr["Amount"].ToString());
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.TaxTypeID).ThenBy(x => x.TaxName));
+                oCollection.AddRange(oEntities.OrderBy(x => x.BExpName));
             }
             catch (Exception ex)
             {
@@ -168,8 +168,8 @@ namespace BrlERP
             {
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
-                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathTaxes, UserLog);
+                string XmlPathExpenses = XmlPath + "/Expenses/dgExpenses";
+                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathExpenses, UserLog);
             }
             catch (Exception ex)
             {
@@ -188,8 +188,8 @@ namespace BrlERP
             {
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
-                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathTaxes, UserLog);
+                string XmlPathExpenses = XmlPath + "/Expenses/dgBankExpRel";
+                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathExpenses, UserLog);
             }
             catch (Exception ex)
             {

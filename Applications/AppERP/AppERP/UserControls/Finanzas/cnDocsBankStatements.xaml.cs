@@ -171,7 +171,7 @@ namespace AppERP
                 oBrl.GetDocsTransPDate(obj.TranPSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
                 if (FormAction == Wpf256.Forms.Action.Insert)
                 {
-                    oBrl.GetDocsExpensBankID(obj.ExpenSumm, obj.BankID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsExpensBankID(obj.ExpenSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
                 }
             }
             catch (Exception exCmd)

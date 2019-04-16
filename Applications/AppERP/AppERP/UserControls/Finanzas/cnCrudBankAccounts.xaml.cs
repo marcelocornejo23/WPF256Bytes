@@ -29,8 +29,7 @@ namespace AppERP
             _oBrl = new BrlERP.brCrudBankAccounts();
             InitializeComponent();
             EdlERP.cmCrudBankAccount obj = (EdlERP.cmCrudBankAccount)_oEntContext;
-            dtgExpenses.ItemsSource = obj.Expenes;
-            //dtgTaxes.ItemsSource = obj.Taxes;
+            dtgExpenses.ItemsSource = obj.Expenses;
         }
 
         #region ItemDetails
@@ -44,7 +43,7 @@ namespace AppERP
             BrlERP.brCrudBankAccounts oBrl = new BrlERP.brCrudBankAccounts();
             try
             {
-                oBrl.GetTaxes(obj.Taxes, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetExpenses(obj.Expenses, 0, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -59,31 +58,21 @@ namespace AppERP
                 BrlERP.brCrudBankAccounts oBrl = new BrlERP.brCrudBankAccounts();
                 try
                 {
-                    if (FormAction == Wpf256.Forms.Action.Update)
+                    switch (TabName)
                     {
-                        GetDetail(obj, oBrl, "Tab1");
-                    }
-                    else
-                    {
-                        GetDetail(obj, oBrl, TabName);
+                        case "Tab1":
+                            if (!Tab1Refresh)
+                            {
+                                Tab1Refresh = true;
+                                oBrl.GetExpenses(obj.Expenses, obj.BankID, Wpf256.bcApplication._UserLog);
+                            }
+                            break;
                     }
                 }
                 catch (Exception exCmd)
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
-            }
-        }
-        private void GetDetail(EdlERP.cmCrudBankAccount obj, BrlERP.brCrudBankAccounts oBrl, string TabName)
-        {
-            switch (TabName)
-            {
-                case "Tab1":
-                    if (!Tab1Refresh)
-                    {
-                        oBrl.GetTaxes(obj.Taxes, obj.BankID, Wpf256.bcApplication._UserLog);
-                    }
-                    break;
             }
         }
         #endregion
@@ -98,11 +87,6 @@ namespace AppERP
                 try
                 {
                     EdlERP.cmCrudBankAccount objEnt = (EdlERP.cmCrudBankAccount)_oEntContext;
-                    if (objEnt.Taxes.Count > 0)
-                    {
-                        if (objEnt.Taxes[objEnt.Taxes.Count - 1].TaxID == 0)
-                            objEnt.Taxes.RemoveAt(objEnt.Taxes.Count - 1);
-                    }
                     if (Index > _oEntCollection.Count - 1)
                     {
                         _AddRetVal = oBrl.AddData(_oEntContext, Wpf256.bcApplication._UserLog);
@@ -137,6 +121,11 @@ namespace AppERP
             ItemDetailShow();
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlERP.cmCrudBankAccount objEnt = (EdlERP.cmCrudBankAccount)_oEntContext;
+        }
     }
 }
 

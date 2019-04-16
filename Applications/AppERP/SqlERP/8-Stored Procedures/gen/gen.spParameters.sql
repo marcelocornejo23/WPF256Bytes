@@ -12,8 +12,18 @@ CREATE TABLE [dbo].[Parameters](
 	[SRVFilePath] [varchar](100) NOT NULL DEFAULT(''),
 	[IvaTasaID] [acc].[IvaTasaID] NOT NULL,
 	[IvaTasa] [smallmoney] NOT NULL,
+	[IchTasa] [smallmoney] NOT NULL,
 	[AccDeuID] [acc].[AccountID] NOT NULL,
 	[AccAcrID] [acc].[AccountID] NOT NULL,
+	[AccVarID] [acc].[AccountID] NOT NULL,
+	[AccIbaID] [acc].[AccountID] NOT NULL,
+	[AccCheID] [acc].[AccountID] NOT NULL,
+	[AccCdtID] [acc].[AccountID] NOT NULL,
+	[AccCdpID] [acc].[AccountID] NOT NULL,
+	[AccIdcID] [acc].[AccountID] NOT NULL,
+	[BExpCdpID] [int] Default(0),
+	[BExpCdtID] [int] Default(0),
+	[BExpIdcID] [int] Default(0),
 	[wsAfipFElect] [bit] NOT NULL DEFAULT(0),
  CONSTRAINT [PK_dbo.Parameters] PRIMARY KEY CLUSTERED 
 (	[ParameterID] ASC
@@ -30,10 +40,15 @@ As
 Begin
 	Select a.SRVFileName,a.SRVFilePath,
 		a.IvaTasaID,a.IvaTasa,a.AccDeuID,a.AccAcrID,a.wsAfipFElect,
-		IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID
+		IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IchTasa,
+		a.AccCheID,AccCheName=isnull(d.Name,''),
+		a.AccIbaID,AccIbaName=isnull(e.Name,''),
+		BExpCdpID,BExpCdtID,BExpIdcID
 		From [dbo].[Parameters] a
 		Left Outer Join [acc].[Taxes] b On b.Name='IVA DEBITO FISCAL'
 		Left Outer Join [acc].[Taxes] c On c.Name='IVA CREDITO FISCAL'
+		Left Outer Join [acc].[Taxes] d On a.AccCheID=d.AccountID
+		Left Outer Join [acc].[Taxes] e On a.AccIbaID=e.AccountID
 		Where a.ParameterID=1
 End	
 GO
