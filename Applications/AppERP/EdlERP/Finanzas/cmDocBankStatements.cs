@@ -1014,8 +1014,10 @@ namespace EdlERP.Finanzas
         public int BExpIdcID = 0;
         public string AccCheID = "";
         public string AccIbaID = "";
+        public string AccCheName = "";
+        public string AccIbaName = "";
         public decimal IvaTasa = 0;
-        public decimal IchTasa = 0;
+        public decimal IdcTasa = 0;
         public cmDocBankStatements()
         {
             Entity = new EdlERP.cmBankAccount();

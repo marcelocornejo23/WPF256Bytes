@@ -20,7 +20,9 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <erp:ccCboAccounts Grid.Row="2" x:Name="AccDeuID" 
             Key="Cuenta Deudora:" lblWidth="200"
@@ -42,15 +44,15 @@
             Key="Iva Resumen Banco:" lblWidth="200"
             valBinding="true" val1Width="200"         
             Style="{DynamicResource accAccountStyle}"/>
-        <erp:ccCboAccounts Grid.Row="7" x:Name="AccCdtID" 
+        <erp:ccCboBankExpenses Grid.Row="7" x:Name="BExpCdtID" 
             Key="Gasto Chq.Dev Tercero:" lblWidth="200"
             valBinding="true" val1Width="200"         
             Style="{DynamicResource accAccountStyle}"/>
-        <erp:ccCboAccounts Grid.Row="8" x:Name="AccCdpID" 
+        <erp:ccCboBankExpenses Grid.Row="8" x:Name="BExpCdpID" 
             Key="Gasto Chq.Dev Propio:" lblWidth="200"
             valBinding="true" val1Width="200"         
             Style="{DynamicResource accAccountStyle}"/>
-        <erp:ccCboAccounts Grid.Row="9" x:Name="AccIdcID" 
+        <erp:ccCboBankExpenses Grid.Row="9" x:Name="BExpIdcID" 
             Key="Impuesto Deb/Cred:" lblWidth="200"
             valBinding="true" val1Width="200"         
             Style="{DynamicResource accAccountStyle}"/>

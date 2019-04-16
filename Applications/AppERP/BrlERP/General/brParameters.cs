@@ -32,6 +32,14 @@ namespace BrlERP
                     oEntity.IvaTaxIDPur = Bdl256.fnHelper.ConvertToInt32(dp["IvaTaxIDPur"]);
                     oEntity.IvaTaxIDSal = Bdl256.fnHelper.ConvertToInt32(dp["IvaTaxIDSal"]);
                     oEntity.wsAfipFElect= Bdl256.fnHelper.ConvertToBool(dp["wsAfipFElect"]);
+                    oEntity.IdcTasa = Bdl256.fnHelper.ConvertToDecimal(dp["IdcTasa"]);
+                    oEntity.BExpCdpID = Bdl256.fnHelper.ConvertToInt32(dp["BExpCdpID"]);
+                    oEntity.BExpCdtID = Bdl256.fnHelper.ConvertToInt32(dp["BExpCdtID"]);
+                    oEntity.BExpIdcID = Bdl256.fnHelper.ConvertToInt32(dp["BExpIdcID"]);
+                    oEntity.AccCheID= dp["AccCheID"].ToString().Trim();
+                    oEntity.AccCheName = dp["AccCheName"].ToString().Trim();
+                    oEntity.AccIbaID = dp["AccIbaID"].ToString().Trim();
+                    oEntity.AccIbaName = dp["AccIbaName"].ToString().Trim();
                 }
                 DalERP.daDocNums oDan = new DalERP.daDocNums();
                 dt = oDan.GetList(DocTyp);
@@ -122,10 +130,13 @@ namespace BrlERP
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
                     oEntity.AccCheID = dr["AccCheID"].ToString().Trim();
                     oEntity.AccVarID = dr["AccVarID"].ToString().Trim();
-                    oEntity.AccCdtID = dr["AccCdtID"].ToString().Trim();
-                    oEntity.AccCdpID = dr["AccCdpID"].ToString().Trim();
+                    oEntity.AccCheID = dr["AccCdtID"].ToString().Trim();
                     oEntity.AccIbaID = dr["AccIbaID"].ToString().Trim();
-                    oEntity.AccIdcID = dr["AccIdcID"].ToString().Trim();
+                    oEntity.BExpCdpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpCdpID"]);
+                    oEntity.BExpCdtID = Bdl256.fnHelper.ConvertToInt32(dr["BExpCdtID"]);
+                    oEntity.BExpIdcID = Bdl256.fnHelper.ConvertToInt32(dr["BExpIdcID"]);
+                    oEntity.IvaTasa = Bdl256.fnHelper.ConvertToDecimal(dr["IvaTasa"]);
+                    oEntity.IdcTasa = Bdl256.fnHelper.ConvertToDecimal(dr["IdcTasa"]);
                 }
             }
             catch (Exception ex)

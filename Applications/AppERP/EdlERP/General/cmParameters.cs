@@ -16,6 +16,16 @@ namespace EdlERP
         public int IvaTaxIDPur { get; set; }
 
         public bool wsAfipFElect { get; set; }
+        public decimal IdcTasa { get; set; }
+
+        public int BExpCdpID { get; set; }
+        public int BExpCdtID { get; set; }
+        public int BExpIdcID { get; set; }
+
+        public string AccCheID { get; set; }
+        public string AccCheName { get; set; }
+        public string AccIbaID { get; set; }
+        public string AccIbaName { get; set; }
 
         public List<enDocNum> DocNums = new List<enDocNum>();
         public List<enIvaTasa> IvaTasas = new List<enIvaTasa>();
@@ -31,9 +41,11 @@ namespace EdlERP
         private string _acccheid;
         private string _accvarid;
         private string _accibaid;
-        private string _acccdtid;
-        private string _acccdpid;
-        private string _accidcid;
+        private int _bexpcdtid;
+        private int _bexpcdpid;
+        private int _bexpidcid;
+        private decimal _ivatasa;
+        private decimal _idctasa;
         public string AccDeuID
         {
             get { return _accdeuid; }
@@ -59,20 +71,30 @@ namespace EdlERP
             get { return _accibaid; }
             set { _accibaid = value; RaisePropertyChanged("AccIbaID"); }
         }
-        public string AccCdtID
+        public int BExpCdtID
         {
-            get { return _acccdtid; }
-            set { _acccdtid = value; RaisePropertyChanged("AccCdtID"); }
+            get { return _bexpcdtid; }
+            set { _bexpcdtid = value; RaisePropertyChanged("BExpCdtID"); }
         }
-        public string AccCdpID
+        public int BExpCdpID
         {
-            get { return _acccdpid; }
-            set { _acccdpid = value; RaisePropertyChanged("AccCdpID"); }
+            get { return _bexpcdpid; }
+            set { _bexpcdpid = value; RaisePropertyChanged("BExpCdpID"); }
         }
-        public string AccIdcID
+        public int BExpIdcID
         {
-            get { return _accidcid; }
-            set { _accidcid = value; RaisePropertyChanged("AccIdcID"); }
+            get { return _bexpidcid; }
+            set { _bexpidcid = value; RaisePropertyChanged("BExpIdcID"); }
+        }
+        public decimal IvaTasa
+        {
+            get { return _ivatasa; }
+            set { _ivatasa = value; RaisePropertyChanged("IvaTasa"); }
+        }
+        public decimal IdcTasa
+        {
+            get { return _idctasa; }
+            set { _idctasa = value; RaisePropertyChanged("IdcTasa"); }
         }
     }
     #endregion

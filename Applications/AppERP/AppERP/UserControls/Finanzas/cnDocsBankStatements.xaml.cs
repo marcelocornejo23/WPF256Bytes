@@ -44,6 +44,8 @@ namespace AppERP
         #region GetParameters
         public override void GetParameters()
         {
+            BrlERP.brParameters oBiz = new BrlERP.brParameters();
+            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1RERE");
             EdlERP.Finanzas.cmDocBankStatements def = new EdlERP.Finanzas.cmDocBankStatements();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
@@ -52,6 +54,15 @@ namespace AppERP
                 //DateTime.Now;
             }
             def.DocTyp = "BS";
+            def.IvaTasa = _Parameters.IvaTasa;
+            def.IdcTasa = _Parameters.IdcTasa;
+            def.BExpCdpID = _Parameters.BExpCdpID;
+            def.BExpCdtID = _Parameters.BExpCdtID;
+            def.BExpIdcID = _Parameters.BExpIdcID;
+            def.AccCheID = _Parameters.AccCheID;
+            def.AccCheName = _Parameters.AccCheName;
+            def.AccIbaID = _Parameters.AccIbaID;
+            def.AccIbaName = _Parameters.AccIbaName;
             _oDefContext = def;
             _oNewContext = def;
             if (FormAction == Wpf256.Forms.Action.Update)
