@@ -1,7 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[gen].[uspGetParameters]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [gen].[uspGetParameters]
-IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+﻿IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'Parameters' AND TABLE_SCHEMA = 'dbo')
     DROP TABLE  [dbo].[Parameters]
 GO
@@ -18,9 +15,6 @@ CREATE TABLE [dbo].[Parameters](
 	[AccVarID] [acc].[AccountID] NOT NULL,
 	[AccIbaID] [acc].[AccountID] NOT NULL,
 	[AccCheID] [acc].[AccountID] NOT NULL,
-	[AccCdtID] [acc].[AccountID] NOT NULL,
-	[AccCdpID] [acc].[AccountID] NOT NULL,
-	[AccIdcID] [acc].[AccountID] NOT NULL,
 	[BExpCdpID] [int] Default(0),
 	[BExpCdtID] [int] Default(0),
 	[BExpIdcID] [int] Default(0),
@@ -32,6 +26,10 @@ CREATE TABLE [dbo].[Parameters](
 ) ON [PRIMARY]
 GO
 
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspGetParameters]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspGetParameters]
+GO
 Create Procedure [gen].[uspGetParameters]
 (
 	@Condition varchar(200)
@@ -43,12 +41,20 @@ Begin
 		IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IchTasa,
 		a.AccCheID,AccCheName=isnull(d.Name,''),
 		a.AccIbaID,AccIbaName=isnull(e.Name,''),
-		BExpCdpID,BExpCdtID,BExpIdcID
+		BExpCdpID,AccCdpID=isnull(f.AccountID,''),AccCdpName=isnull(g.Name,''),
+		BExpCdtID,AccCdtID=isnull(h.AccountID,''),AccCdtName=isnull(i.Name,''),
+		BExpIdcID,AccIdcID=isnull(j.AccountID,''),AccIdcName=isnull(k.Name,'')
 		From [dbo].[Parameters] a
 		Left Outer Join [acc].[Taxes] b On b.Name='IVA DEBITO FISCAL'
 		Left Outer Join [acc].[Taxes] c On c.Name='IVA CREDITO FISCAL'
 		Left Outer Join [acc].[Taxes] d On a.AccCheID=d.AccountID
 		Left Outer Join [acc].[Taxes] e On a.AccIbaID=e.AccountID
+		Left Outer Join [fin].[BankExpenses] f On a.BExpCdpID=f.BExpID
+		Left Outer Join [acc].[Taxes] g On f.AccountID=g.AccountID
+		Left Outer Join [fin].[BankExpenses] h On a.BExpCdtID=h.BExpID
+		Left Outer Join [acc].[Taxes] i On h.AccountID=i.AccountID
+		Left Outer Join [fin].[BankExpenses] j On a.BExpIdcID=j.BExpID
+		Left Outer Join [acc].[Taxes] k On j.AccountID=k.AccountID
 		Where a.ParameterID=1
 End	
 GO
@@ -97,13 +103,18 @@ Begin
 				Set AccDeuID=x.AccDeuID,AccAcrID=x.AccAcrID,
 					AccCheID=x.AccCheID,AccVarID=x.AccVarID,
 					AccCdtID=x.AccCdtID,AccCdpID=x.AccCdpID,
-					AccIbaID=x.AccIbaID,AccIdcID=x.AccIdcID
+					AccIbaID=x.AccIbaID,AccIdcID=x.AccIdcID,
+					IvaTasa=x.IvaTasa,IchTasa=x.IchTasa,
+					BExpCdpID=x.BExpCdpID,BExpCdtID=x.BExpCdtID,
+					BExpIdcID=x.BExpIdcID
 				From [dbo].[Parameters] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (AccDeuID char(7),AccAcrID char(7),
 						AccCheID char(7),AccVarID char(7),
 						AccCdtID char(7),AccCdpID char(7),
-						AccIbaID char(7),AccIdcID char(7)) x
+						AccIbaID char(7),AccIdcID char(7),
+						IvaTasa smallmoney,IchTasa smallmoney,
+						BExpCdpID int,BExpCdtID int,BExpIdcID int) x
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
