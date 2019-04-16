@@ -1009,6 +1009,7 @@ namespace EdlERP.Finanzas
         }
         #endregion
 
+        public bool Idc = false;
         public int BExpCdtID = 0;
         public int BExpCdpID = 0;
         public int BExpIdcID = 0;
