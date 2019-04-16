@@ -959,8 +959,11 @@ namespace EdlERP.Finanzas
         private string _bankname;
         private int _currencyid;
         private DateTime _docdate;
+        private decimal _amount;
         private decimal _amountsrb;
         private decimal _amountsib;
+        private decimal _amountsrf;
+        private decimal _amountsrc;
         #endregion
 
         #region Properties
@@ -983,6 +986,11 @@ namespace EdlERP.Finanzas
         {
             get { return _docdate; }
             set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public decimal Amount
+        {
+            get { return _amount; }
+            set { _amount = value; RaisePropertyChanged("Amount"); }
         }
         public decimal AmountSRB
         {
@@ -1023,6 +1031,8 @@ namespace EdlERP.Finanzas
         {
             RaisePropertyChanged("SumBankBDeb");
             RaisePropertyChanged("SumBankBCre");
+            RaisePropertyChanged("AmountSRC");
+            RaisePropertyChanged("AmountSRF");
             SetTotal();
         }
         private void ChecTSumm_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -1079,17 +1089,23 @@ namespace EdlERP.Finanzas
         {
             get { return BankBSumm.Select(x => x.AmountCre).Sum(); }
         }
-        public decimal Amount
-        {
-            get { return AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum()-BankBSumm.Select(x => x.AmountCre).Sum(); }
-        }
         public decimal AmountSRF
         {
             get { return AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum() - BankBSumm.Select(x => x.AmountCre).Sum(); }
+            set
+            {
+                _amountsrf = AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum() - BankBSumm.Select(x => x.AmountCre).Sum(); ;
+                RaisePropertyChanged("AmountSRF");
+            }
         }
         public decimal AmountSRC
         {
             get { return AmountSRB - (AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum() - BankBSumm.Select(x => x.AmountCre).Sum()); }
+            set
+            {
+                _amountsrc = AmountSRB - (AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum() - BankBSumm.Select(x => x.AmountCre).Sum()); ;
+                RaisePropertyChanged("AmountSRF");
+            }
         }
         public decimal SumChecTTot
         {
@@ -1182,7 +1198,7 @@ namespace EdlERP.Finanzas
         #region SetTotal
         public void SetTotal()
         {
-            //Amount = SumChecTTot + SumChecPTot + SumCashsTot;
+            Amount = AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum() - BankBSumm.Select(x => x.AmountCre).Sum();
             UpdEntry();
         }
         #endregion

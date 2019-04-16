@@ -182,15 +182,80 @@ namespace EdlERP
     }
     #endregion
 
+    #region dgBankExpRel
+    public class dgBankExpRel : Edl256.dgRowCrud
+    {
+        private int _bexpid;
+        private string _bexpname;
+        private decimal _amount;
+        private bool _active;
+
+        #region Properties
+        public string BExpName
+        {
+            get { return _bexpname; }
+            set { _bexpname = value; RaisePropertyChanged("BExpName"); }
+        }
+        public decimal Amount
+        {
+            get { return _amount; }
+            set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public bool Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public int BExpID
+        {
+            get { return _bexpid; }
+            set
+            {
+                _bexpid = value;
+                RaisePropertyChanged("BExpID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return BExpID.ToString();
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "BExpID":
+                    if (BExpID == 0)
+                        ErrorMsg = "DEBE SELECCIONARSE EL TIPO DE IMPUESTO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+    }
+    #endregion
+
     #region cmCrudBankAccount
     public class cmCrudBankAccount: cmBankAccount
     {
         public Edl256.FullObservableCollection<dgTaxes> Taxes = new Edl256.FullObservableCollection<dgTaxes>();
+        public Edl256.FullObservableCollection<dgBankExpRel> Expenes = new Edl256.FullObservableCollection<dgBankExpRel>();
 
         #region ResetList
         public override void ResetList()
         {
             if (Taxes != null) Taxes.Clear();
+            if (Expenes != null) Expenes.Clear();
         }
         #endregion
 

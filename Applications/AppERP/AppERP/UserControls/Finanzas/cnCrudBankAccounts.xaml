@@ -31,6 +31,10 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>                        
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="BankID" 
                                 cntTabOrder="1" cntMargin="50,0,0,0"
@@ -91,6 +95,31 @@
                                 valBinding="True"    
                                 cntMargin="230,0,10,0"                             
                                 Style="{DynamicResource LblCheckBoxStyle}"/>
+
+                    <erp:ccCboAccounts Grid.Row="11" x:Name="AccountID" 
+                        Key="Cuenta Contable:" cntTabOrder="9"
+                        valBinding="true" 
+                        valWidth="200"
+                        cntIsRequired="true" cntMargin="50,0,0,0"
+                        Style="{DynamicResource accAccountStyle}"/>
+                    <erp:ccCboAccounts Grid.Row="12" x:Name="AccPDebID" 
+                        Key="Valores a Debitar:" cntTabOrder="10"
+                        valBinding="true" 
+                        valWidth="200"
+                        cntIsRequired="true" cntMargin="50,0,0,0"
+                        Style="{DynamicResource accAccountStyle}"/>
+                    <erp:ccCboAccounts Grid.Row="13" x:Name="AccPCreID" 
+                        Key="Valores a Acreditar:" cntTabOrder="11"
+                        valBinding="true" 
+                        valWidth="200"
+                        cntIsRequired="true" cntMargin="50,0,0,0"
+                        Style="{DynamicResource accAccountStyle}"/>
+                    <erp:ccCboAccounts Grid.Row="14" x:Name="AccPTraID" 
+                        Key="Transf. Recibidas:" cntTabOrder="12"
+                        valBinding="true" 
+                        valWidth="200"
+                        cntIsRequired="true" cntMargin="50,0,0,0"
+                        Style="{DynamicResource accAccountStyle}"/>
                 </Grid>                    
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab1" Header="Datos Adicionales" Width="230"
@@ -112,53 +141,36 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <erp:ccCboAccounts Grid.Row="1" x:Name="AccountID" 
-                        Key="Cuenta Contable:" cntTabOrder="9"
-                        valBinding="true" 
-                        valWidth="200"
-                        cntIsRequired="true" cntMargin="70,0,0,0"
-                        Style="{DynamicResource accAccountStyle}"/>
-                    <erp:ccCboAccounts Grid.Row="2" x:Name="AccPDebID" 
-                        Key="Valores a Debitar:" cntTabOrder="10"
-                        valBinding="true" 
-                        valWidth="200"
-                        cntIsRequired="true" cntMargin="70,0,0,0"
-                        Style="{DynamicResource accAccountStyle}"/>
-                    <erp:ccCboAccounts Grid.Row="3" x:Name="AccPCreID" 
-                        Key="Valores a Acreditar:" cntTabOrder="11"
-                        valBinding="true" 
-                        valWidth="200"
-                        cntIsRequired="true" cntMargin="70,0,0,0"
-                        Style="{DynamicResource accAccountStyle}"/>
-                    <erp:ccCboAccounts Grid.Row="4" x:Name="AccPTraID" 
-                        Key="Transf. Recibidas:" cntTabOrder="12"
-                        valBinding="true" 
-                        valWidth="200"
-                        cntIsRequired="true" cntMargin="70,0,0,0"
-                        Style="{DynamicResource accAccountStyle}"/>
-                    <cc:ceDataGrid x:Name="dtgTaxes" Grid.Row="5" Margin="10,10,10,10" 
-                            Width="330" Height="80" cntIsRequired="False"
-                            Style="{DynamicResource DataGridEditErrorStyle}">
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="x_Name" 
+                        Key="Nombre:" valWidth="270"
+                        valBinding="True" 
+                        Style="{DynamicResource LbvTextBlockStyle}"/>
+                    <cc:ceDataGrid x:Name="dtgExpenses" Grid.Row="5" Margin="10,10,10,10" 
+                            Width="402" Height="300" cntIsRequired="False"
+                            Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
-                            <cc:dgTemplateColumn Header="IMPUESTOS Y GASTOS" Width="260">
+                            <DataGridTextColumn Binding="{Binding BExpName}" 
+                                Header="GASTO BANCARIO" Width="250" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <cc:dgTemplateColumn Header="IMPORTE" Width="100">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding TaxName}" 
-                                            Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                        <TextBlock Text="{Binding Amount, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <erp:dgCboTaxesBank Style="{DynamicResource ComboBoxGridStyle}"  
-                                            cboParentName="TaxName"
-                                            cboIsEnabledDoubleClickClearText="False"
-                                            SelectedValue="{Binding Path=TaxID, Mode=TwoWay, 
-                                            UpdateSourceTrigger=PropertyChanged}"/>
+                                        <cc:dgTextBoxDecimal Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgAmount">
+                                            <TextBox.Text>
+                                                <Binding Path="Amount" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}">
+                                                </Binding>
+                                            </TextBox.Text>
+                                        </cc:dgTextBoxDecimal>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>                            
+                            </cc:dgTemplateColumn>
                             <DataGridCheckBoxColumn Binding="{Binding Active}" 
-                                Header="ACT" Width="40" IsReadOnly="False"/>
+                                Header="ACT" Width="30" IsReadOnly="False"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                 </Grid>                    

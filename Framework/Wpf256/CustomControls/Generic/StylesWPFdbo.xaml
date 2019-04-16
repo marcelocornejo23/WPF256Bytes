@@ -70,6 +70,14 @@
         <Setter Property="dtpDateNow" Value="True"/>
     </Style>
 
+    <Style x:Key="wpfAmount2DelStyle" TargetType="{x:Type cc:ccLblTextBlock}" 
+        BasedOn="{StaticResource LbvTextBlockNumericStyle}">
+        <Setter Property="valWidth" Value="90"/>
+        <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="txtStringFormatDisabled" Value="0.00;;#"/>
+        <Setter Property="txtStringFormatEnabled" Value="0.00;;#"/>
+    </Style>
+
     <Style x:Key="wpfAmount2DecStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
         <Setter Property="valWidth" Value="90"/>

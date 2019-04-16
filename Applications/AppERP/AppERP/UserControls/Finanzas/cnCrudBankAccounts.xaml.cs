@@ -29,7 +29,8 @@ namespace AppERP
             _oBrl = new BrlERP.brCrudBankAccounts();
             InitializeComponent();
             EdlERP.cmCrudBankAccount obj = (EdlERP.cmCrudBankAccount)_oEntContext;
-            dtgTaxes.ItemsSource = obj.Taxes;
+            dtgExpenses.ItemsSource = obj.Expenes;
+            //dtgTaxes.ItemsSource = obj.Taxes;
         }
 
         #region ItemDetails
