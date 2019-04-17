@@ -1087,6 +1087,8 @@ namespace AppERP.Reports.Finanzas {
             
             private global::System.Data.DataColumn columnNote;
             
+            private global::System.Data.DataColumn columnReceived;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtTransTBookDataTable() {
@@ -1194,6 +1196,14 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ReceivedColumn {
+                get {
+                    return this.columnReceived;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -1229,7 +1239,7 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtTransTBookRow AdddtTransTBookRow(string CuentaID, string Cuenta, System.DateTime Fecha, string Tipo, decimal Importe, string Comprobante, string EntidadID, string Entidad, string Note) {
+            public dtTransTBookRow AdddtTransTBookRow(string CuentaID, string Cuenta, System.DateTime Fecha, string Tipo, decimal Importe, string Comprobante, string EntidadID, string Entidad, string Note, string Received) {
                 dtTransTBookRow rowdtTransTBookRow = ((dtTransTBookRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         CuentaID,
@@ -1240,7 +1250,8 @@ namespace AppERP.Reports.Finanzas {
                         Comprobante,
                         EntidadID,
                         Entidad,
-                        Note};
+                        Note,
+                        Received};
                 rowdtTransTBookRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtTransTBookRow);
                 return rowdtTransTBookRow;
@@ -1272,6 +1283,7 @@ namespace AppERP.Reports.Finanzas {
                 this.columnEntidadID = base.Columns["EntidadID"];
                 this.columnEntidad = base.Columns["Entidad"];
                 this.columnNote = base.Columns["Note"];
+                this.columnReceived = base.Columns["Received"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1295,6 +1307,8 @@ namespace AppERP.Reports.Finanzas {
                 base.Columns.Add(this.columnEntidad);
                 this.columnNote = new global::System.Data.DataColumn("Note", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnNote);
+                this.columnReceived = new global::System.Data.DataColumn("Received", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnReceived);
                 this.columnCuentaID.Caption = "Codigo";
                 this.columnCuentaID.MaxLength = 5;
                 this.columnCuenta.MaxLength = 100;
@@ -1303,6 +1317,7 @@ namespace AppERP.Reports.Finanzas {
                 this.columnEntidadID.MaxLength = 5;
                 this.columnEntidad.MaxLength = 50;
                 this.columnNote.MaxLength = 250;
+                this.columnReceived.MaxLength = 250;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2390,6 +2405,22 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Received {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtTransTBook.ReceivedColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Received\' in table \'dtTransTBook\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtTransTBook.ReceivedColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsCuentaIDNull() {
                 return this.IsNull(this.tabledtTransTBook.CuentaIDColumn);
             }
@@ -2494,6 +2525,18 @@ namespace AppERP.Reports.Finanzas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetNoteNull() {
                 this[this.tabledtTransTBook.NoteColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsReceivedNull() {
+                return this.IsNull(this.tabledtTransTBook.ReceivedColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetReceivedNull() {
+                this[this.tabledtTransTBook.ReceivedColumn] = global::System.Convert.DBNull;
             }
         }
         

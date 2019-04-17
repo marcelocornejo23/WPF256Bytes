@@ -13,13 +13,13 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.TBankID,a.BankID,a.BankDate,b.BankName,a.TypeID,b.TTypeName,
-			b.BExpID,b.Idc,b.AccountID,b.AccountName,b.Amount,
+			b.BExpID,b.Idc,b.AccountID,b.AccountName,b.Amount,b.Note,
 			AmountDebCre=sum(case when a.IsDebit=0 then a.Amount else a.Amount*-1 end)
 			From [fin].[BankBook] a
 			Left Outer Join [fin].[vTransTBook] b On a.TBankID=b.TBankID
 			Where a.DocID=@DocID and a.TypeID=3
 			Group By a.TBankID,a.BankID,a.BankDate,b.BankName,a.TypeID,b.TTypeName,
-				b.BExpID,b.Idc,b.AccountID,b.AccountName,b.Amount
+				b.BExpID,b.Idc,b.AccountID,b.AccountName,b.Amount,b.Note
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

@@ -61,7 +61,7 @@ namespace AppERP
                                 item.BankDate,
                                 item.TTypeName,
                                 item.Amount,
-                                "","","",item.Note);
+                                "","","",item.Note,item.Received);
                         }
                         oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpTransTPend(), dt0, oCF);
@@ -82,7 +82,7 @@ namespace AppERP
                                 item.Amount,
                                 item.DocO,
                                 Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
-                                item.CustomerName,"");
+                                item.CustomerName,"","");
                         }
                         oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpTransTBook(), dt1, oCF);

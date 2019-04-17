@@ -41,5 +41,35 @@ namespace AppERP
             dtgDetail.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
         }
         #endregion
+
+        private void DtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Finanzas.cmDocBankStatements objDoc = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
+            EdlERP.Finanzas.dgTranTSumm obj = (EdlERP.Finanzas.dgTranTSumm)dtgDetail.Items[dtgDetail.SelectedIndex];
+            if(String.IsNullOrEmpty(obj.BankName))
+            {
+                obj.BankName = "c" + objDoc.BankName;
+            }
+        }
+
+        private void DtgDetail_DataGridBeginEdit(object sender, RoutedEventArgs e)
+        {
+            //EdlERP.Finanzas.cmDocBankStatements objDoc = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
+            //EdlERP.Finanzas.dgTranTSumm obj = (EdlERP.Finanzas.dgTranTSumm)dtgDetail.Items[dtgDetail.SelectedIndex];
+            //if (String.IsNullOrEmpty(obj.BankName))
+            //{
+            //    obj.BankName = "a"+objDoc.BankName;
+            //}
+        }
+
+        private void DtgDetail_DataGridColumEdit(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Finanzas.cmDocBankStatements objDoc = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
+            EdlERP.Finanzas.dgTranTSumm obj = (EdlERP.Finanzas.dgTranTSumm)dtgDetail.Items[dtgDetail.SelectedIndex];
+            if (String.IsNullOrEmpty(obj.BankName))
+            {
+                obj.BankName = "b" + objDoc.BankName;
+            }
+        }
     }
 }

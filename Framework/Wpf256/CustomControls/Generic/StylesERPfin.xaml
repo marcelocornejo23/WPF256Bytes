@@ -250,6 +250,7 @@
                                         <ColumnDefinition/>
                                         <ColumnDefinition/>
                                         <ColumnDefinition/>
+                                        <ColumnDefinition/>                                        
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0" Text="{Binding ValStr0}" Width="{Binding ElementName=cbo, Path=col0Width}"/>
                                     <TextBlock Grid.Column="1" Text="{Binding ValStr1}" Width="{Binding ElementName=cbo, Path=col1Width}"/>
@@ -262,6 +263,9 @@
                                     <TextBlock Grid.Column="5" Text="{Binding ValStr5}" 
                                         Margin="10,0,0,0"
                                         Width="{Binding ElementName=cbo, Path=col5Width}"/>
+                                    <TextBlock Grid.Column="6" Text="{Binding ValStr6}" 
+                                        Margin="10,0,0,0"
+                                        Width="{Binding ElementName=cbo, Path=col6Width}"/>                                    
                                 </Grid>
                             </ContentPresenter.Content>
                         </ContentPresenter>
@@ -426,12 +430,14 @@
         <Setter Property="col3Header" Value="fecha"/>
         <Setter Property="col4Header" Value="importe"/>
         <Setter Property="col5Header" Value="observaciones"/>
+        <Setter Property="col6Header" Value="recibido"/>
         <Setter Property="col0Width" Value="30"/>
         <Setter Property="col1Width" Value="99"/>
         <Setter Property="col2Width" Value="150"/>
         <Setter Property="col3Width" Value="55"/>
         <Setter Property="col4Width" Value="100"/>
-        <Setter Property="col5Width" Value="300"/>
+        <Setter Property="col5Width" Value="120"/>
+        <Setter Property="col6Width" Value="300"/>        
     </Style>
 
     <Style x:Key="findgTransfTypesStyle" TargetType="{x:Type cc:dgComboBox}" 

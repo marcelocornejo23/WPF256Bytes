@@ -18,7 +18,7 @@ As
 		a.BankDate,a.Amount,a.TTypeID,TTypeName=isnull(c.Name,''),
 		a.TBankID,a.DocDate,c.BExpID,c.Idc,a.DocI,a.DocIDI,a.DocO,a.DocIDO,
 		AccountID=isnull(b.AccPTraID,''),AccountName=isnull(e.Name,''),
-		a.Note
+		a.Note,a.Received
 		From [fin].[TransTBook] a
 		Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 		Left Outer Join [fin].[TransfTypes] c On a.TTypeID=c.TTypeID

@@ -33,6 +33,7 @@ namespace BrlERP
                     oEntity.DocI = dr["DocI"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.Received = dr["Received"].ToString().Trim();
                     oCollection.Add(oEntity);
                 }
             }
@@ -106,6 +107,7 @@ namespace BrlERP
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
                     oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.Received = dr["Received"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntities.Add(oEntity);
                 }

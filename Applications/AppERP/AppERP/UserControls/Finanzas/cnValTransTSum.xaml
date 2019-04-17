@@ -17,6 +17,9 @@
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
             Width="465" Height="100" cntIsRequired="False"
+            DataGridCellValue="DtgDetail_DataGridCellValue"
+            DataGridBeginEdit="DtgDetail_DataGridBeginEdit"
+            DataGridColumEdit="DtgDetail_DataGridColumEdit"
             CanUserAddRows="True" CanUserDeleteRows="False"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
@@ -33,9 +36,12 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridTextColumn Binding="{Binding BankName}" 
-                    Header="BANCO" Width="99" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header="OBS" Width="99" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                    <DataGridTextColumn.Binding>
+                        <Binding Path="Note" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
                 <cc:dgDatePickerColumn Header="FEC.RES" Width="55">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

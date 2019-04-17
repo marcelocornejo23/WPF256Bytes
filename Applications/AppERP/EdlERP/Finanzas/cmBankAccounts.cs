@@ -273,6 +273,7 @@ namespace EdlERP
         public string AccountID { get; set; }
         public string AccountName { get; set; }
         public string Note { get; set; }
+        public string Received { get; set; }
     }
     #endregion
 }

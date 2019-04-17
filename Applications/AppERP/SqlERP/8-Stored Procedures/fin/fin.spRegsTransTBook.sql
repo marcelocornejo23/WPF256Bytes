@@ -22,10 +22,10 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [fin].[TransTBook]
-				Set Note=z.Note
+				Set Note=z.Note,Received=z.Received
 				From [fin].[TransTBook] y,
 				OpenXml (@iDoc,@XmlPath,2) 
-				With (TBankID int,Note varchar(250)) z
+				With (TBankID int,Note varchar(250),Received varchar(250)) z
 				Where y.TBankID=z.TBankID
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -55,7 +55,7 @@ Begin
 	Begin Try
 		Select a.TBankID,a.BankID,BankName=isnull(b.Name,''),
 			a.TTypeID,TTypeName=isnull(c.Name,''),
-			a.BankDate,a.Amount,a.Note
+			a.BankDate,a.Amount,a.Note,a.Received
 			From [fin].[TransTBook] a
 			Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 			Left Outer Join [fin].[TransfTypes] c On a.TTypeID=c.TTypeID

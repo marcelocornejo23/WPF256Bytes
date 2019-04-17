@@ -370,9 +370,10 @@ namespace AppERP
                         ValStr3 = oEntity.BankDate.ToString("dd/MM/yy"),
                         ValStr4 = oEntity.Amount.ToString("#,###,###,###.00;;#"),
                         ValStr5 = oEntity.Note.ToString(),
-                        ValStr6 = oEntity.Currency.ToString(),
-                        ValStr7 = oEntity.AccountID.ToString(),
-                        ValStr8 = oEntity.AccountName.ToString(),
+                        ValStr6 = oEntity.Received.ToString(),
+                        ValStr7 = oEntity.Currency.ToString(),
+                        ValStr8 = oEntity.AccountID.ToString(),
+                        ValStr9 = oEntity.AccountName.ToString(),
                         ValInt0 = oEntity.BankID,
                         ValInt1 = oEntity.TTypeID,
                         ValDec1 = oEntity.Amount,
@@ -401,9 +402,10 @@ namespace AppERP
             obj.TTypeID = oEntity.ValInt1;
             obj.TTypeName = oEntity.ValStr2;
             obj.Note = oEntity.ValStr5;
-            obj.Currency = oEntity.ValStr6;
-            obj.AccountID = oEntity.ValStr7;
-            obj.AccountName = oEntity.ValStr8;
+            obj.Received = oEntity.ValStr6;
+            obj.Currency = oEntity.ValStr7;
+            obj.AccountID = oEntity.ValStr8;
+            obj.AccountName = oEntity.ValStr9;
             obj.BankDate = oEntity.ValDte1;
             obj.Amount = oEntity.ValDec1;
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));

@@ -15,7 +15,7 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.Currency,a.BankDate,
-			a.TTypeID,a.TTypeName,a.Amount,a.DocI,a.Note
+			a.TTypeID,a.TTypeName,a.Amount,a.DocI,a.Note,a.Received
 			From [fin].[vTransTBook] a
 			Where a.BankDate>=@DateIni and a.BankDate<dateadd(dd,1,@DateEnd)
 				and a.DocIDO=0

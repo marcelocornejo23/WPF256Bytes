@@ -35,7 +35,7 @@
             Style="{DynamicResource ButtonStyle}"/>
 
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="2"
-            Width="830" Height="400" Margin="10,0,10,0"
+            Width="950" Height="400" Margin="10,0,10,0"
             cntDescription="TRANSFERENCIAS RECIBIDAS"
             cntIsRequired="True" 
             CanUserAddRows="False" CanUserDeleteRows="False"
@@ -62,11 +62,19 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridTextColumn Header="OBSERVACIONES" Width="300"
+                <DataGridTextColumn Header="OBSERVACIONES" Width="120"
                     EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                     <DataGridTextColumn.Binding>
                         <Binding Path="Note" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                        </Binding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>                
+                <DataGridTextColumn Header="RECIBIDO DE" Width="300"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                    <DataGridTextColumn.Binding>
+                        <Binding Path="Received" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                         </Binding>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
