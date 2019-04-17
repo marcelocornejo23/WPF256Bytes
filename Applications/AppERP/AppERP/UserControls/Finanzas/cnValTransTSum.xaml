@@ -36,12 +36,31 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridTextColumn Header="OBS" Width="99" 
+                <cc:dgTemplateColumn Header="OBSERVACIONS" Width="99">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Note}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" >
+                                <TextBox.Text>
+                                    <Binding Path="Note" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                    </Binding>
+                                </TextBox.Text>
+                            </cc:dgTextBox>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <!--<DataGridTextColumn Header="OBSERVACIONES" Binding="{Binding Note, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="99"/>-->
+                <!--<DataGridTextColumn Header="OBS" Width="99" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                     <DataGridTextColumn.Binding>
                         <Binding Path="Note" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
                     </DataGridTextColumn.Binding>
-                </DataGridTextColumn>
+                </DataGridTextColumn>-->
                 <cc:dgDatePickerColumn Header="FEC.RES" Width="55">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
