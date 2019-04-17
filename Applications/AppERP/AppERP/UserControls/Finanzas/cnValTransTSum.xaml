@@ -23,7 +23,7 @@
             CanUserAddRows="True" CanUserDeleteRows="False"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="TIPO" Width="175" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="TIPO" Width="130" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding TTypeName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -36,7 +36,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="OBSERVACIONS" Width="99">
+                <cc:dgTemplateColumn Header="OBSERVACIONES" Width="144">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Note}" 
@@ -47,8 +47,7 @@
                         <DataTemplate>
                             <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" >
                                 <TextBox.Text>
-                                    <Binding Path="Note" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                                    </Binding>
+                                    <Binding Path="Note" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
                                 </TextBox.Text>
                             </cc:dgTextBox>
                         </DataTemplate>

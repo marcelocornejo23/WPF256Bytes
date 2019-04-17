@@ -383,6 +383,7 @@ namespace EdlERP.Finanzas
         private string _ttypename;
         private string _accountid;
         private string _accountname;
+        private string _note;
 
         #region Properties
         public int TBankID
@@ -460,6 +461,11 @@ namespace EdlERP.Finanzas
             get { return _accountname; }
             set { _accountname = value; RaisePropertyChanged("AccountName"); }
         }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
         #endregion
 
         #region IDataErrorInfo
@@ -468,8 +474,12 @@ namespace EdlERP.Finanzas
             string ErrorMsg = "";
             switch (ColumnName)
             {
+                case "BankDate":
+                    if (Amount > 0 & BankDate <= DateTime.ParseExact("20010101", "yyyyMMdd", null))
+                        ErrorMsg = "DEBE INGRESAR LA FECHA DE LA TRANSFERENCIA";
+                    break;
                 case "Amount":
-                    if (Amount <= 0)
+                    if (Amount <= 0 & BankDate > DateTime.ParseExact("20010101", "yyyyMMdd", null))
                         ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
                     break;
             }
@@ -1106,19 +1116,19 @@ namespace EdlERP.Finanzas
         }
         public decimal AmountSRF
         {
-            get { return AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum() - BankBSumm.Select(x => x.AmountCre).Sum(); }
+            get { return AmountSIB + BankBSumm.Select(x => x.AmountCre).Sum() - BankBSumm.Select(x => x.AmountDeb).Sum(); }
             set
             {
-                _amountsrf = AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum() - BankBSumm.Select(x => x.AmountCre).Sum(); ;
+                _amountsrf = AmountSIB + BankBSumm.Select(x => x.AmountCre).Sum() - BankBSumm.Select(x => x.AmountDeb).Sum(); ;
                 RaisePropertyChanged("AmountSRF");
             }
         }
         public decimal AmountSRC
         {
-            get { return AmountSRB - (AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum() - BankBSumm.Select(x => x.AmountCre).Sum()); }
+            get { return AmountSRB - (AmountSIB + BankBSumm.Select(x => x.AmountCre).Sum() - BankBSumm.Select(x => x.AmountDeb).Sum()); }
             set
             {
-                _amountsrc = AmountSRB - (AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum() - BankBSumm.Select(x => x.AmountCre).Sum()); ;
+                _amountsrc = AmountSRB - (AmountSIB + BankBSumm.Select(x => x.AmountCre).Sum() - BankBSumm.Select(x => x.AmountDeb).Sum()); ;
                 RaisePropertyChanged("AmountSRF");
             }
         }
@@ -1175,7 +1185,7 @@ namespace EdlERP.Finanzas
                 BankBSumm.Add(new dgBankBSumm()
                 {
                     TBankID = obj.TBankID,
-                    BankID = obj.BankID,
+                    BankID = BankID,
                     BankDate = obj.BankDate,
                     Descrip = obj.CheckNum + " " + obj.BankName,
                     AmountCre = obj.Amount,
@@ -1189,7 +1199,7 @@ namespace EdlERP.Finanzas
                 BankBSumm.Add(new dgBankBSumm()
                 {
                     TBankID = obj.TBankID,
-                    BankID = obj.BankID,
+                    BankID = BankID,
                     BankDate = obj.BankDate,
                     Descrip = obj.CheckNum + " " + obj.BankName,
                     AmountCre = 0,
@@ -1198,6 +1208,24 @@ namespace EdlERP.Finanzas
                     TypeName = "CHD"
                 });
             }
+        }
+        #endregion
+
+        #region SetTranT
+        public void SetTranT(dgTranTSumm obj)
+        {
+            BankBRemove(obj.TBankID);
+            BankBSumm.Add(new dgBankBSumm()
+            {
+                TBankID = obj.TBankID,
+                BankID = BankID,
+                BankDate = obj.BankDate,
+                Descrip = obj.TTypeName.Trim()+" "+obj.Note.Trim(),
+                AmountCre = obj.Amount,
+                AmountDeb = 0,
+                TypeID = 3,
+                TypeName = "TRT"
+            });
         }
         #endregion
 
@@ -1213,7 +1241,7 @@ namespace EdlERP.Finanzas
         #region SetTotal
         public void SetTotal()
         {
-            Amount = AmountSIB + BankBSumm.Select(x => x.AmountDeb).Sum() - BankBSumm.Select(x => x.AmountCre).Sum();
+            Amount = AmountSIB + BankBSumm.Select(x => x.AmountCre).Sum() - BankBSumm.Select(x => x.AmountDeb).Sum();
             UpdEntry();
         }
         #endregion

@@ -252,6 +252,7 @@
     <None Include="8-Stored Procedures\zzz\fin.spBankExpRel.sql" />
     <None Include="8-Stored Procedures\zzz\fin.vBankStatements.sql" />
     <None Include="4-Triggers Foreing Key\fin\fin.trBankStatements.sql" />
+    <None Include="4-Triggers Foreing Key\fin\fin.trBankBook.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
