@@ -239,18 +239,8 @@
     <None Include="8-Stored Procedures\pur\pur.spRepInvoices.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRepInvoices.sql" />
     <None Include="2-Tables\fin\fin.tbCheckFBook.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.spDocACheckPBook.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.spDocACheckTBook.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.spDocABankBook.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.spDocACashBook.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.spDocABankExpen.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.spDocATransFBook.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.spDocATransPBook.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.spDocATransTBook.sql" />
     <None Include="2-Tables\fin\fin.tbBankBookTypes.sql" />
     <None Include="8-Stored Procedures\fin\fin.spRegsTransTBook.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.spBankExpRel.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.vBankStatements.sql" />
     <None Include="4-Triggers Foreing Key\fin\fin.trBankStatements.sql" />
     <None Include="4-Triggers Foreing Key\fin\fin.trBankBook.sql" />
     <None Include="4-Triggers Foreing Key\fin\fin.trTransTBook.sql" />
@@ -557,7 +547,6 @@
     <None Include="8-Stored Procedures\acc\acc.spRepEntries.sql" />
     <None Include="4-Triggers Foreing Key\sal\sal.trPayments.sql" />
     <None Include="6-Views\pur\pur.vPayments.sql" />
-    <None Include="8-Stored Procedures\zzz\fin.spBankStatements.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\sal\sal.tbCustomerGroups.sql" />
@@ -687,12 +676,45 @@
     <None Include="8-Stored Procedures\fin\fin.spRepTransTBook.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\zzz\fin.spBankAccounts.sql" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="8-Stored Procedures\yyy\acc.spTaxesBank.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\yyy\acc.tbTaxesBank.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\fin\fin.vBankStatements.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\fin\fin.spBankAccounts.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\fin\fin.spBankExpRel.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\fin\fin.spBankStatements.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\fin\fin.spDocABankBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\fin\fin.spDocABankExpen.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\fin\fin.spDocACashBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\fin\fin.spDocACheckPBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\fin\fin.spDocACheckTBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\fin\fin.spDocATransFBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\fin\fin.spDocATransPBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\fin\fin.spDocATransTBook.sql" />
   </ItemGroup>
 </Project>
