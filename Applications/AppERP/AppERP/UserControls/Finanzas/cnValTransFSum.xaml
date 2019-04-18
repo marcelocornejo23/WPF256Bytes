@@ -19,6 +19,8 @@
             cntDescription="TRANSFERENCIAS RECIBIDAS CUENTAS PROPIAS"
             Width="465" Height="100" cntIsRequired="False"
             CanUserAddRows="False" CanUserDeleteRows="False"  
+            DataGridCellValue="DtgDetail_DataGridCellValue"
+            MouseDoubleClick="DtgDetail_MouseDoubleClick"                        
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding TTypeName}" 

@@ -1242,6 +1242,41 @@ namespace EdlERP.Finanzas
         }
         #endregion
 
+        #region SetCashs
+        public void SetCashs(dgCashsSumm obj)
+        {
+            BankBRemove(obj.TBankID, obj.Item);
+            if (obj.Acre)
+            {
+                BankBSumm.Add(new dgBankBSumm()
+                {
+                    TBankID = obj.TBankID,
+                    BankID = BankID,
+                    BankDate = obj.BankDate,
+                    Descrip = obj.CashName,
+                    Amount = obj.Amount,
+                    IsDebit = false,
+                    TypeID = 5,
+                    TypeName = "EFD"
+                });
+            }
+            if (obj.Rech)
+            {
+                BankBSumm.Add(new dgBankBSumm()
+                {
+                    TBankID = obj.TBankID,
+                    BankID = BankID,
+                    BankDate = obj.BankDate,
+                    Descrip = obj.CashName,
+                    Amount = obj.Amount,
+                    IsDebit = true,
+                    TypeID = 5,
+                    TypeName = "EFD"
+                });
+            }
+        }
+        #endregion
+
         #region SetChecT
         public void SetChecT(dgChecTSumm obj)
         {
@@ -1307,6 +1342,76 @@ namespace EdlERP.Finanzas
                     IsDebit = false,
                     TypeID = 2,
                     TypeName = "CHE"
+                });
+            }
+        }
+        #endregion
+
+        #region SetTranP
+        public void SetTranP(dgTranPSumm obj)
+        {
+            BankBRemove(obj.TBankID, obj.Item);
+            if (obj.Acre)
+            {
+                BankBSumm.Add(new dgBankBSumm()
+                {
+                    TBankID = obj.TBankID,
+                    BankID = BankID,
+                    BankDate = obj.BankDate,
+                    Descrip = obj.TTypeName,
+                    Amount = obj.Amount,
+                    IsDebit = true,
+                    TypeID = 4,
+                    TypeName = "TRE"
+                });
+            }
+            if (obj.Rech)
+            {
+                BankBSumm.Add(new dgBankBSumm()
+                {
+                    TBankID = obj.TBankID,
+                    BankID = BankID,
+                    BankDate = obj.BankDate,
+                    Descrip = obj.TTypeName,
+                    Amount = obj.Amount,
+                    IsDebit = false,
+                    TypeID = 4,
+                    TypeName = "TRE"
+                });
+            }
+        }
+        #endregion
+
+        #region SetTranF
+        public void SetTranF(dgTranFSumm obj)
+        {
+            BankBRemove(obj.TBankID, obj.Item);
+            if (obj.Acre)
+            {
+                BankBSumm.Add(new dgBankBSumm()
+                {
+                    TBankID = obj.TBankID,
+                    BankID = BankID,
+                    BankDate = obj.BankDate,
+                    Descrip = obj.TTypeName,
+                    Amount = obj.Amount,
+                    IsDebit = false,
+                    TypeID = 9,
+                    TypeName = "TPR"
+                });
+            }
+            if (obj.Rech)
+            {
+                BankBSumm.Add(new dgBankBSumm()
+                {
+                    TBankID = obj.TBankID,
+                    BankID = BankID,
+                    BankDate = obj.BankDate,
+                    Descrip = obj.TTypeName,
+                    Amount = obj.Amount,
+                    IsDebit = true,
+                    TypeID = 9,
+                    TypeName = "TPR"
                 });
             }
         }
