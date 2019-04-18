@@ -43,6 +43,7 @@ namespace AppERP
         }
         #endregion
 
+        #region dtgDetail
         private void DtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             EdlERP.Finanzas.cmDocBankStatements objDoc = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
@@ -77,10 +78,6 @@ namespace AppERP
                 objDoc.SetChecT(obj);
             }
         }
-
-        private void DtgDetail_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
-        }
+        #endregion
     }
 }

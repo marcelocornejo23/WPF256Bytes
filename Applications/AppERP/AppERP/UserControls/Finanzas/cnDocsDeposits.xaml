@@ -117,7 +117,7 @@
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccButton  Grid.Row="0" x:Name="btnSearch"  
                     Content="BUSCAR" ToolTip="Buscar"         
-                    Width="60" Margin="185,0,0,5"
+                    Width="60" Margin="185,0,0,5" IsEnabled="False"
                     Click="btnSearch_Click" Height="20"
                     Style="{DynamicResource ButtonStyle}"/>                
                 <cc:ccLblDatePicker Grid.Row="1" x:Name="DateIni" 

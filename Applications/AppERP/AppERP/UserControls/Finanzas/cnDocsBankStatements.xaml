@@ -143,7 +143,7 @@
                         </Grid.RowDefinitions>
                         <cc:ccButton Grid.Row="1" x:Name="btnSearch"  
                             Content="BUSCAR" ToolTip="Buscar"         
-                            Width="90" Margin="20,0,15,0" 
+                            Width="90" Margin="20,0,15,0" IsEnabled="False"
                             Click="btnSearch_Click" Height="20"
                             Style="{DynamicResource ButtonStyle}"/>
                         <cc:ccLblTextBox Grid.Row="3" x:Name="AmountSRC" 

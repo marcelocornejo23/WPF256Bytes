@@ -1251,7 +1251,6 @@ namespace EdlERP.Finanzas
                 BankBSumm.Add(new dgBankBSumm()
                 {
                     TBankID = obj.TBankID,
-                    Item = obj.Item,
                     BankID = BankID,
                     BankDate = obj.BankDate,
                     Descrip = obj.CheckNum + " " + obj.BankName,
@@ -1266,7 +1265,6 @@ namespace EdlERP.Finanzas
                 BankBSumm.Add(new dgBankBSumm()
                 {
                     TBankID = obj.TBankID,
-                    Item = obj.Item,
                     BankID = BankID,
                     BankDate = obj.BankDate,
                     Descrip = obj.CheckNum + " " + obj.BankName,
@@ -1274,6 +1272,41 @@ namespace EdlERP.Finanzas
                     IsDebit = true,
                     TypeID = 1,
                     TypeName = "CHD"
+                });
+            }
+        }
+        #endregion
+
+        #region SetChecP
+        public void SetChecP(dgChecPSumm obj)
+        {
+            BankBRemove(obj.TBankID, obj.Item);
+            if (obj.Acre)
+            {
+                BankBSumm.Add(new dgBankBSumm()
+                {
+                    TBankID = obj.TBankID,
+                    BankID = BankID,
+                    BankDate = obj.BankDate,
+                    Descrip = obj.CheckNum + " " + obj.BankName,
+                    Amount = obj.Amount,
+                    IsDebit = true,
+                    TypeID = 2,
+                    TypeName = "CHE"
+                });
+            }
+            if (obj.Rech)
+            {
+                BankBSumm.Add(new dgBankBSumm()
+                {
+                    TBankID = obj.TBankID,
+                    BankID = BankID,
+                    BankDate = obj.BankDate,
+                    Descrip = obj.CheckNum + " " + obj.BankName,
+                    Amount = obj.Amount,
+                    IsDebit = false,
+                    TypeID = 2,
+                    TypeName = "CHE"
                 });
             }
         }

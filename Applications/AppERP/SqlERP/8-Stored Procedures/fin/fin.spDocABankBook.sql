@@ -41,7 +41,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select @RetVal=sum(case when IsDebit=1 then Amount else Amount*-1 end)
+		Select @RetVal=sum(case when IsDebit=0 then Amount else Amount*-1 end)
 			From [fin].[BankBook] 
 			Where BankID=@BankID and DocID<>@DocID	
 				and BankDate<dateadd(dd,1,@Date)

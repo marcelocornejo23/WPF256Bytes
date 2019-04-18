@@ -87,6 +87,7 @@ namespace AppERP
                     obj.AccDeuID = oBankAccount.AccountID;
                     obj.AccDeuName = oBankAccount.AccountName;
                     obj.Idc = (bool)oBankAccount.Idc;
+                    btnSearch.IsEnabled = true;
                 }
             }
         }

@@ -21,7 +21,6 @@
             CanUserAddRows="False" CanUserDeleteRows="False"  
             DataGridCellValue="DtgDetail_DataGridCellValue"
             MouseDoubleClick="DtgDetail_MouseDoubleClick" 
-            MouseDown="DtgDetail_MouseDown" 
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding BankName}" 
