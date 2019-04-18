@@ -1245,12 +1245,13 @@ namespace EdlERP.Finanzas
         #region SetChecT
         public void SetChecT(dgChecTSumm obj)
         {
-            BankBRemove(obj.TBankID);
+            BankBRemove(obj.TBankID, obj.Item);
             if (obj.Acre)
             {
                 BankBSumm.Add(new dgBankBSumm()
                 {
                     TBankID = obj.TBankID,
+                    Item = obj.Item,
                     BankID = BankID,
                     BankDate = obj.BankDate,
                     Descrip = obj.CheckNum + " " + obj.BankName,
@@ -1265,6 +1266,7 @@ namespace EdlERP.Finanzas
                 BankBSumm.Add(new dgBankBSumm()
                 {
                     TBankID = obj.TBankID,
+                    Item = obj.Item,
                     BankID = BankID,
                     BankDate = obj.BankDate,
                     Descrip = obj.CheckNum + " " + obj.BankName,
@@ -1281,10 +1283,15 @@ namespace EdlERP.Finanzas
         public void SetTranT(dgTranTSumm obj)
         {
             obj.BankID = BankID;
-            BankBRemove(obj.TBankID);
+            if(String.IsNullOrEmpty(obj.Note))
+            {
+                obj.Note = "";
+            }
+            BankBRemove(obj.TBankID, obj.Item);
             BankBSumm.Add(new dgBankBSumm()
             {
                 TBankID = obj.TBankID,
+                Item = obj.Item,
                 BankID = BankID,
                 BankDate = obj.BankDate,
                 Descrip = obj.TTypeName.Trim()+" "+obj.Note.Trim(),
@@ -1297,9 +1304,9 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region BankBRemove
-        private void BankBRemove(int TBankID)
+        private void BankBRemove(int TBankID, int Item)
         {
-            var toRemove = BankBSumm.Where(x => x.TBankID == TBankID).ToList();
+            var toRemove = BankBSumm.Where(x => x.TBankID == TBankID & x.Item==Item).ToList();
             foreach (var item in toRemove)
                 BankBSumm.Remove(item);
         }

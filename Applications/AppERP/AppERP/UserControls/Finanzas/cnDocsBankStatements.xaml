@@ -20,15 +20,9 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="BankName" 
-            Key="Banco:" cntTabOrder="2" Visibility="Collapsed" 
+            Key="Banco:" cntTabOrder="8" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBlock Grid.Row="0" x:Name="Amount" 
-            valBinding="True" valWidth="90" Visibility="Collapsed"
-            Key="Importe:" cntIsGridQuery="true" 
-            txtTextAlignment="Right"
-            txtStringFormatDisabled="0.00;;#" cntTabOrder="11"
-            Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
 
         <Grid Grid.Row="1" Margin="10,0,10,0">
             <Grid.ColumnDefinitions>
@@ -129,7 +123,7 @@
                         </Grid.RowDefinitions>
                         <cc:ccLblTextBox Grid.Row="0" x:Name="AmountSRB" 
                             Key="Saldo Resumen:" lblWidth="80" valBinding="True" 
-                            cntMargin="0,0,0,0"
+                            cntMargin="0,0,0,0" cntTabOrder="9"
                             cntIsGridQuery="true" cntIsRequired="True"           
                             Style="{DynamicResource wpfAmount2DecStyle}"/>
                         <cc:ccLblTextBox Grid.Row="1" x:Name="AmountSIB" 
@@ -168,8 +162,8 @@
                             valBinding="True" cntIsRequired="True" 
                             Style="{DynamicResource wpfDateStyle}"/>
                         <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
-                            Key="Número:" 
-                            cntTabOrder="4" valBinding="True" 
+                            Key="Número:" valBinding="True" 
+                            cntTabOrder="2" cntIsGridQuery="true" 
                             cntMargin="108,0,0,0" lblWidth="50" 
                             Style="{DynamicResource genDocIDStyle}"/>
                         <cc:ccPopupExpander Grid.Row="1"
