@@ -17,14 +17,17 @@ Begin
 	Begin Try
 		Select TTypeID=0,TTypeName='SIN',Descrip='SALDO ANTERIOR',
 			BankDate=dateadd(dd,-1,@DateIni),a.BankID,a.BankName,
-			AmountDeb=sum(a.AmountDeb),AmountCre=sum(a.AmountCre)
+			AmountDeb=sum(case when a.IsDebit=1 then a.Amount else 0 end),
+			AmountCre=sum(case when a.IsDebit=0 then a.Amount else 0 end)
 			From [fin].[vBankBook] a
 			Where a.BankDate<@DateIni
 				and (a.BankID=@BankID or @BankID=0)
 			Group By a.BankID,a.BankName
 		Union
 		Select a.TypeID,a.TypeName,a.Descrip,
-			a.BankDate,a.BankID,a.BankName,a.AmountDeb,a.AmountCre
+			a.BankDate,a.BankID,a.BankName,
+			AmountDeb=case when a.IsDebit=1 then a.Amount else 0 end,
+			AmountCre=case when a.IsDebit=0 then a.Amount else 0 end
 			From [fin].[vBankBook] a
 			Where a.BankDate>=@DateIni and a.BankDate<dateadd(dd,1,@DateEnd)
 				and (a.BankID=@BankID or @BankID=0)

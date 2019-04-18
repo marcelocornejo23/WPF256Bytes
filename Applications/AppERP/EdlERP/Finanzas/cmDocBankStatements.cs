@@ -12,9 +12,9 @@ namespace EdlERP.Finanzas
         private int _tbankid;
         private int _bankid;
         private int _typeid;
+        private bool _isdebit;
         private DateTime _bankdate;
-        private decimal _amountdeb;
-        private decimal _amountcre;
+        private decimal _amount;
         private string _bankname;
         private string _typename;
         private string _accountid;
@@ -22,35 +22,43 @@ namespace EdlERP.Finanzas
         private string _descrip;
 
         #region Properties
-        public int TBankID
-        {
-            get { return _tbankid; }
-            set { _tbankid = value; RaisePropertyChanged("TBankID"); }
-        }
         public int BankID
         {
             get { return _bankid; }
             set { _bankid = value; RaisePropertyChanged("BankID"); }
         }
-        public int TypeID
+
+        public decimal Amount
         {
-            get { return _typeid; }
-            set { _typeid = value; RaisePropertyChanged("TypeID"); }
+            get { return _amount; }
+            set
+            {
+                _amount = value;
+                RaisePropertyChanged("Amount");
+                RaisePropertyChanged("AmountDeb");
+                RaisePropertyChanged("AmountCre");
+            }
         }
-        public DateTime BankDate
-        {
-            get { return _bankdate; }
-            set { _bankdate = value; RaisePropertyChanged("BankDate"); }
-        }
+
         public decimal AmountDeb
         {
-            get { return _amountdeb; }
-            set { _amountdeb = value; RaisePropertyChanged("AmountDeb"); }
+            get
+            {
+                decimal RetVal = 0;
+                if (IsDebit)
+                    RetVal = Amount;
+                return RetVal;
+            }
         }
         public decimal AmountCre
         {
-            get { return _amountcre; }
-            set { _amountcre = value; RaisePropertyChanged("AmountCre"); }
+            get
+            {
+                decimal RetVal = 0;
+                if (!IsDebit)
+                    RetVal = Amount;
+                return RetVal;
+            }
         }
         public string BankName
         {
@@ -76,6 +84,58 @@ namespace EdlERP.Finanzas
         {
             get { return _descrip; }
             set { _descrip = value; RaisePropertyChanged("Descrip"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public int TypeID
+        {
+            get { return _typeid; }
+            set
+            {
+                _typeid = value;
+                RaisePropertyChanged("TypeID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int TBankID
+        {
+            get { return _tbankid; }
+            set
+            {
+                _tbankid = value;
+                RaisePropertyChanged("TBankID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public bool IsDebit
+        {
+            get { return _isdebit; }
+            set
+            {
+                _isdebit = value;
+                RaisePropertyChanged("IsDebit");
+                RaisePropertyChanged("UniqueID");
+                RaisePropertyChanged("AmountDeb");
+                RaisePropertyChanged("AmountCre");
+            }
+        }
+        public DateTime BankDate
+        {
+            get { return _bankdate; }
+            set
+            {
+                _bankdate = value;
+                RaisePropertyChanged("BankDate");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return TypeID.ToString()+"*"+TBankID.ToString()+"*"+IsDebit.ToString()+"*"+BankDate.ToString();
+            }
         }
         #endregion
     }
@@ -1188,8 +1248,8 @@ namespace EdlERP.Finanzas
                     BankID = BankID,
                     BankDate = obj.BankDate,
                     Descrip = obj.CheckNum + " " + obj.BankName,
-                    AmountCre = obj.Amount,
-                    AmountDeb = 0,
+                    Amount = obj.Amount,
+                    IsDebit = false,
                     TypeID = 1,
                     TypeName = "CHD"
                 });
@@ -1202,8 +1262,8 @@ namespace EdlERP.Finanzas
                     BankID = BankID,
                     BankDate = obj.BankDate,
                     Descrip = obj.CheckNum + " " + obj.BankName,
-                    AmountCre = 0,
-                    AmountDeb = obj.Amount,
+                    Amount = obj.Amount,
+                    IsDebit = true,
                     TypeID = 1,
                     TypeName = "CHD"
                 });
@@ -1221,8 +1281,8 @@ namespace EdlERP.Finanzas
                 BankID = BankID,
                 BankDate = obj.BankDate,
                 Descrip = obj.TTypeName.Trim()+" "+obj.Note.Trim(),
-                AmountCre = obj.Amount,
-                AmountDeb = 0,
+                IsDebit = false,
+                Amount = obj.Amount,
                 TypeID = 3,
                 TypeName = "TRT"
             });

@@ -106,8 +106,7 @@ namespace BrlERP.Finanzas
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["TypeID"]);
                     oEntity.BankName = dr["TypeName"].ToString().Trim();
                     oEntity.Descrip = dr["Descrip"].ToString().Trim();
-                    oEntity.AmountDeb = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeb"]);
-                    oEntity.AmountCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountCre"]);
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntities.Add(oEntity);

@@ -16,6 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
+            cntDescription="TRANSFERENCIAS RECIBIDAS DE TERCEROS"
             Width="465" Height="100" cntIsRequired="False"
             DataGridCellValue="DtgDetail_DataGridCellValue"
             DataGridBeginEdit="DtgDetail_DataGridBeginEdit"
