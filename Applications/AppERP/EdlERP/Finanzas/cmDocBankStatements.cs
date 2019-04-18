@@ -1039,6 +1039,7 @@ namespace EdlERP.Finanzas
         private decimal _amountsib;
         private decimal _amountsrf;
         private decimal _amountsrc;
+        private bool? _closed;
         #endregion
 
         #region Properties
@@ -1076,6 +1077,11 @@ namespace EdlERP.Finanzas
         {
             get { return _amountsib; }
             set { _amountsib = value; RaisePropertyChanged("AmountSIB"); }
+        }
+        public bool? Closed
+        {
+            get { return _closed; }
+            set { _closed = value; RaisePropertyChanged("Closed"); }
         }
         #endregion
 
@@ -1274,6 +1280,7 @@ namespace EdlERP.Finanzas
         #region SetTranT
         public void SetTranT(dgTranTSumm obj)
         {
+            obj.BankID = BankID;
             BankBRemove(obj.TBankID);
             BankBSumm.Add(new dgBankBSumm()
             {
@@ -1313,13 +1320,22 @@ namespace EdlERP.Finanzas
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
                 SubDiaID = 2;
-                //EntDate = DocDate;
-                //EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
-                //if (DocTyp != "" & Amount != 0)
-                //{
-                //    SetEntry(DocTyp, Amount, 0, null, ValEntry());
-                //}
+                EntDate = DocDate;
+                EntDesc = DocTyp + "X" + Edl256.Helper.StrZero(DocID, 12) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
+                if (DocTyp != "" & Amount != 0)
+                {
+                    SetEntry(DocTyp, Amount, 0, null, ValEntry());
+                }
             }
+        }
+        #endregion
+
+        #region ValEntry
+        public List<enTaxBook> ValEntry()
+        {
+            List<enTaxBook> oValBook = new List<enTaxBook>();
+
+            return oValBook;
         }
         #endregion
     }

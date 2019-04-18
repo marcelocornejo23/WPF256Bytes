@@ -30,7 +30,7 @@
 
         <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
             Content="BUSCAR" ToolTip="Buscar"         
-            Width="70" Margin="765,0,10,0" 
+            Width="70" Margin="885,0,10,0" 
             Click="btnBegin_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
 

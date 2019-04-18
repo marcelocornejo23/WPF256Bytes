@@ -21,7 +21,7 @@ namespace DalERP.Finanzas
 
         #region AddData
         public string AddData(string XmlPath, string XmlEntity,
-            string XmlPathTranP, string XmlPathEntry, string UserLog)
+            string XmlPathBankB, string XmlPathTranP, string XmlPathEntry, string UserLog)
         {
             string RetVal = "";
             int Flag = -1;
@@ -33,6 +33,7 @@ namespace DalERP.Finanzas
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
+                oCmd.Parameters.Add("@XmlPathBankB", SqlDbType.VarChar).Value = XmlPathBankB;
                 oCmd.Parameters.Add("@XmlPathTranT", SqlDbType.VarChar).Value = XmlPathTranP;
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
@@ -71,7 +72,7 @@ namespace DalERP.Finanzas
 
         #region UpdData
         public int UpdData(string XmlPath, string XmlEntity,
-            string XmlPathTranP, string XmlPathEntry, string UserLog)
+            string XmlPathBankB, string XmlPathTranP, string XmlPathEntry, string UserLog)
         {
             int Flag = -1;
             try
@@ -82,6 +83,7 @@ namespace DalERP.Finanzas
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
+                oCmd.Parameters.Add("@XmlPathBankB", SqlDbType.VarChar).Value = XmlPathBankB;
                 oCmd.Parameters.Add("@XmlPathTranT", SqlDbType.VarChar).Value = XmlPathTranP;
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

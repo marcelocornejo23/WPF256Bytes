@@ -98,7 +98,8 @@ As
 	Union
 	Select a.DocID,a.TBankID,a.BankDate,a.BankID,a.Amount,a.IsDebit,
 		BankName=isnull(b.BankName,''),AccountID='',AccountName='',
-		a.TypeID,TypeName=z.ShortName,Descrip=b.TTypeName
+		a.TypeID,TypeName=z.ShortName,
+		Descrip=rtrim(b.TTypeName)+' '+rtrim(b.Note)
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vTransTBook] b On a.TBankID=b.TBankID
 		Left Outer Join [fin].[BankBookTypes] z On a.TypeID=z.TypeID

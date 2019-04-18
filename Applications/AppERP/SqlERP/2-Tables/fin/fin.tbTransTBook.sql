@@ -24,7 +24,7 @@ CREATE TABLE [fin].[TransTBook](
 	[TTypeID] [fin].[TTypeID] NOT NULL,
 	[BankDate] [date] NULL,
 	[Amount] [money] NOT NULL,
-	[DocDate] [date] NOT NULL,
+	[DocDate] [date] NULL,
 	[DocI] [gen].[DocAccount] NOT NULL,
 	[DocIDI] [gen].[DocID] NOT NULL,
 	[DocO] [gen].[DocAccount] NOT NULL Default(''),

@@ -19,7 +19,7 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 GO
 
 CREATE TABLE [fin].[BankStatements](
-	[DocID] [gen].[DocID] NOT NULL,
+	[DocID] [gen].[DocID] IDENTITY(1,1) NOT NULL,
 	[DocTyp] [gen].[Doc] NOT NULL default('CB'),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[BankID] [fin].[BankID] NOT NULL,

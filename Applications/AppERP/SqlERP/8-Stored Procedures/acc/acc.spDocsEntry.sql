@@ -99,6 +99,13 @@ Begin
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
 					' '+substring(Note,1,84)
 					From [fin].[PaymentsVarI] Where DocID=@DocID
+			If @DocTyp='CB'
+				Select @SubDiaID=2,@EntDate=DocDate,
+					@EntDesc=@DocTyp+'X'+
+						Right('000000000000'+Convert(varchar(12),DocID),12)+
+					' ('+Right('00000'+Convert(varchar(5),BankID),5)+
+					') '+BankName
+					From [fin].[vBankStatements] Where DocID=@DocID
 
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc

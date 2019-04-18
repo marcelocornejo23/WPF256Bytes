@@ -28,7 +28,7 @@
                     Header="FECHA" Width="55" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridCheckBoxColumn Binding="{Binding Acre}" 
-                    Header="ACR" Width="30" IsReadOnly="False"/>
+                    Header="DEB" Width="30" IsReadOnly="False"/>
                 <DataGridCheckBoxColumn Binding="{Binding Rech}" 
                     Header="REC" Width="30" />
                 <cc:dgDatePickerColumn Header="FEC.RES" Width="55">

@@ -16,6 +16,50 @@ namespace BrlERP.Finanzas
             _oDal = new DalERP.Finanzas.daBankStatements();
         }
 
+        #region GetData
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        {
+            try
+            {
+                DataTable dt = _oDal.GetData(Condition, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Finanzas.cmDocBankStatements oEntity = new EdlERP.Finanzas.cmDocBankStatements();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.CurrencyID = Bdl256.fnHelper.ConvertToInt32(dr["CurrencyID"]);
+                    oEntity.AmountSRB = Bdl256.fnHelper.ConvertToDecimal(dr["AmountSRB"]);
+                    oEntity.AmountSIB = Bdl256.fnHelper.ConvertToDecimal(dr["AmountSIB"]);
+                    oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.StdID = dr["StdID"].ToString().Trim();
+                    oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);
+                    oEntity.StdWFlowID = Bdl256.fnHelper.ConvertToInt32(dr["StdWFlowID"]);
+                    oEntity.StdNote = dr["StdNote"].ToString().Trim();
+                    oEntity.Detour = dr["Detour"].ToString().Trim();
+                    oEntity.DetourID = Bdl256.fnHelper.ConvertToInt32(dr["DetourID"]);
+                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
+                    oEntity.ComplaintID = Bdl256.fnHelper.ConvertToInt32(dr["ComplaintID"]);
+                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
+                    oEntity.TicketID = Bdl256.fnHelper.ConvertToInt32(dr["TicketID"]);
+                    oEntity.Closed = Bdl256.fnHelper.ConvertToBool(dr["Closed"]);
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities.Count;
+        }
+        #endregion
+
         #region AddData
         public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
@@ -27,10 +71,11 @@ namespace BrlERP.Finanzas
                 obj.Entity = null;
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
+                string XmlPathBankB = XmlPath + "/BankBSumm/dgBankBSumm";
                 string XmlPathTranT = XmlPath + "/TranTSumm/dgTranTSumm";
                 string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
                 RetVal = oDal.AddData(XmlPath, XmlEntity,
-                    XmlPathTranT, XmlPathEntry, UserLog);
+                    XmlPathBankB, XmlPathTranT, XmlPathEntry, UserLog);
             }
             catch (Exception ex)
             {
@@ -51,10 +96,11 @@ namespace BrlERP.Finanzas
                 obj.Entity = null;
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
+                string XmlPathBankB = XmlPath + "/BankBSumm/dgBankBSumm";
                 string XmlPathTranT = XmlPath + "/TranTSumm/dgTranTSumm";
                 string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
                 Flag = oDal.UpdData(XmlPath, XmlEntity,
-                    XmlPathTranT, XmlPathEntry, UserLog);
+                    XmlPathBankB, XmlPathTranT, XmlPathEntry, UserLog);
             }
             catch (Exception ex)
             {
@@ -92,7 +138,7 @@ namespace BrlERP.Finanzas
             DalERP.Finanzas.daBankStatements oDal = new DalERP.Finanzas.daBankStatements();
             try
             {
-                string Type = "BankB";
+                string Type = "BankBk";
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgBankBSumm> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgBankBSumm>();
                 DataTable dt = oDal.GetDataByDocID(Type, DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -721,6 +767,7 @@ namespace BrlERP.Finanzas
                     oEntity.Idc = Bdl256.fnHelper.ConvertToBool(dr["Idc"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountDebCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDebCre"]);
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.BankDate));

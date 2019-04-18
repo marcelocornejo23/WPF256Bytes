@@ -395,20 +395,23 @@ namespace AppERP
         #region ValueChanged
         public override void ValueChanged()
         {
-            EdlERP.Finanzas.dgTranTBook obj = (EdlERP.Finanzas.dgTranTBook)dgParent.Items[dgParent.SelectedIndex];
-            obj.TBankID = (int)oEntity.IdInt;
-            obj.BankID = oEntity.ValInt0;
-            obj.BankName = oEntity.ValStr1;
-            obj.TTypeID = oEntity.ValInt1;
-            obj.TTypeName = oEntity.ValStr2;
-            obj.Note = oEntity.ValStr5;
-            obj.Received = oEntity.ValStr6;
-            obj.Currency = oEntity.ValStr7;
-            obj.AccountID = oEntity.ValStr8;
-            obj.AccountName = oEntity.ValStr9;
-            obj.BankDate = oEntity.ValDte1;
-            obj.Amount = oEntity.ValDec1;
-            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+            if (dgParent.SelectedIndex >= 0)
+            {
+                EdlERP.Finanzas.dgTranTBook obj = (EdlERP.Finanzas.dgTranTBook)dgParent.Items[dgParent.SelectedIndex];
+                obj.TBankID = (int)oEntity.IdInt;
+                obj.BankID = oEntity.ValInt0;
+                obj.BankName = oEntity.ValStr1;
+                obj.TTypeID = oEntity.ValInt1;
+                obj.TTypeName = oEntity.ValStr2;
+                obj.Note = oEntity.ValStr5;
+                obj.Received = oEntity.ValStr6;
+                obj.Currency = oEntity.ValStr7;
+                obj.AccountID = oEntity.ValStr8;
+                obj.AccountName = oEntity.ValStr9;
+                obj.BankDate = oEntity.ValDte1;
+                obj.Amount = oEntity.ValDec1;
+                RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+            }
         }
         #endregion
     }

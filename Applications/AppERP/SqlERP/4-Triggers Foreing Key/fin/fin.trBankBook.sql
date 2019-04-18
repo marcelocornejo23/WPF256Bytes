@@ -160,7 +160,7 @@ Begin
 			From [fin].[CheckPBook] x, Deleted d
 			Where d.TypeID=2 and x.TBankID=d.TBankID
 		Delete [fin].[TransTBook] Where TBankID In 
-			(Select TBankID From Deleted Where TypeID=3)
+			(Select TBankID From Deleted Where TypeID=3 and DocIDO=0)
 		Update [fin].[TransPBook]
 			Set BankDate=[fin].[ufnGetBankDate](x.TBankID,d.TypeID,d.DocID)
 			From [fin].[TransPBook] x, Deleted d

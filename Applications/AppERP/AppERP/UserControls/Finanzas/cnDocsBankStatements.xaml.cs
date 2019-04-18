@@ -50,10 +50,9 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.DocDate = DateTime.ParseExact("20191231", "yyyyMMdd", null);
-                //DateTime.Now;
+                def.DocDate = DateTime.Now;
             }
-            def.DocTyp = "BS";
+            def.DocTyp = "CB";
             def.IvaTasa = _Parameters.IvaTasa;
             def.IdcTasa = _Parameters.IdcTasa;
             def.BExpCdpID = _Parameters.BExpCdpID;
@@ -68,6 +67,7 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Update)
             {
                 EntityID.SetCtrEnabled(false);
+                btnSearch.IsEnabled = true;
             }
         }
         #endregion

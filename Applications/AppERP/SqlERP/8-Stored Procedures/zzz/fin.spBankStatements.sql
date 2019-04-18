@@ -48,24 +48,27 @@ Begin
 			Select Top 1 @DocTyp=DocTyp 
 				From OpenXml (@iDoc,@XmlPath,2) With (DocTyp char(2))
 			Insert Into [fin].[BankStatements]
-				(DocID,DocDate,AmountSRB,AmountSIB,BankID,Note,CreUser)
-				Select @DocID,DocDate,AmountSRB,AmountSIB,BankID,Note,@UserLog
+				(DocDate,AmountSRB,AmountSIB,BankID,Note,CreUser)
+				Select DocDate,AmountSRB,AmountSIB,BankID,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,DocDate smalldatetime,
-						AmountSRB money,AmountSIB money,BankID int,Note varchar(250))					
+						AmountSRB money,AmountSIB money,BankID int,Note varchar(250))
+			Set @DocID=(Select Scope_Identity())						
 			Set @RetVal=Convert(char(12),@DocID)
 			Set @DocI=@DocTyp+'X'+Right('000000000000'+Convert(varchar(12),@DocID),12)
 			Insert Into [fin].[TransTBook]
-				(DocIDI,DocI,BankID,TTypeID,BankDate,Amount)
-				Select @DocID,@DocI,BankID,TTypeID,BankDate,Amount
+				(DocIDI,DocI,BankID,TTypeID,BankDate,Amount,Note)
+				Select @DocID,@DocI,BankID,TTypeID,BankDate,Amount,Note
 					From OpenXml (@iDoc,@XmlPathTranT,2)
-					With (BankID int,TTypeID int,BankDate date,Amount money)
+					With (BankID int,TTypeID int,BankDate date,
+						Amount money,Note varchar(250))
 			Insert Into [fin].[BankBook]
 				(DocID,TypeID,TBankID,IsDebit,BankDate,BankID,Amount)
 				Select @DocID,TypeID,TBankID,IsDebit,BankDate,BankID,Amount
 					From OpenXml (@iDoc,@XmlPathBankB,2) 
 					With (TypeID int,TBankID int,IsDebit bit,BankDate date,
 						BankID int,Amount money)
+					Where TypeID<>3
 			Exec sp_xml_removedocument @iDoc
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 		Commit Transaction
@@ -124,16 +127,18 @@ Begin
 				On a.TBankID=b.TBankID
 				Where b.TBankID Is Null
 			Update [fin].[TransTBook]
-				Set BankDate=z.BankDate,Amount=z.Amount
+				Set BankDate=z.BankDate,Amount=z.Amount,Note=z.Note
 				From [fin].[TransTBook] y,
 				OpenXml (@iDoc,@XmlPathTranT,2)
-					With (TBankID int,BankID int,TTypeID int,BankDate date,Amount money) z
+					With (TBankID int,BankID int,TTypeID int,BankDate date,
+						Amount money,Note varchar(250)) z
 				Where y.TBankID=z.TBankID
 			Insert Into [fin].[TransTBook]
-				(DocIDI,DocI,BankID,TTypeID,BankDate,Amount)
-				Select @DocID,@DocI,BankID,TTypeID,BankDate,Amount
+				(DocIDI,DocI,BankID,TTypeID,BankDate,Amount,Note)
+				Select @DocID,@DocI,BankID,TTypeID,BankDate,Amount,Note
 					From OpenXml (@iDoc,@XmlPathTranT,2)
-					With (TBankID int,BankID int,TTypeID int,BankDate date,Amount money)
+					With (TBankID int,BankID int,TTypeID int,BankDate date,
+						Amount money,Note varchar(250)) 
 					Where TBankID=0
 
 			Delete a From [fin].[BankBook] a
@@ -153,7 +158,7 @@ Begin
 					Left Outer Join [fin].[BankBook] z On y.DocID=z.DocID and
 						y.TypeID=z.TypeID and y.TBankID=z.TBankID and
 						y.IsDebit=z.IsDebit and y.BankDate=z.BankDate
-					Where z.DocID is null
+					Where z.DocID is null and y.TypeID<>3
 			Set @Flag=@@Rowcount
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 		Commit Transaction
@@ -218,7 +223,7 @@ Begin
 		Set @Source='[fin].[vDocBankStatements]'
 		Set @Columns='docid,doctyp,docdate,amountsrb,amountsib,
 			bankid,bankname,currencyid,
-			amount,note,detourid,detour,complaintid,complaint,ticketid,ticket,
+			note,detourid,detour,complaintid,complaint,ticketid,ticket,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
