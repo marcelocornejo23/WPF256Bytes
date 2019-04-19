@@ -83,6 +83,19 @@ namespace EdlDRO
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
+        }
         public bool? Cold
         {
             get { return _cold; }
@@ -117,15 +130,6 @@ namespace EdlDRO
         {
             get { return _productid; }
             set { _productid = value; RaisePropertyChanged("ProductID"); }
-        }
-        public string Flag
-        {
-            get
-            {
-                string retval = "";
-                if (_active != true) retval = "D";
-                return retval;
-            }
         }
     }
 }

@@ -48,6 +48,19 @@ namespace EdlDRO
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
+        }
         public string HourIni
         {
             get { return _hourini; }
@@ -87,15 +100,6 @@ namespace EdlDRO
         {
             get { return _hourend; }
             set { _hourend = value; RaisePropertyChanged("HourEnd"); }
-        }
-        public string Flag
-        {
-            get
-            {
-                string retval = "";
-                if (_active != true) retval = "D";
-                return retval;
-            }
         }
     }
 }

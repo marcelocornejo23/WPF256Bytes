@@ -48,11 +48,14 @@ namespace EdlDRO
             get
             {
                 string retval = "";
-                if (_active != true) retval = "D";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
                 return retval;
             }
         }
     }
     #endregion
-
 }

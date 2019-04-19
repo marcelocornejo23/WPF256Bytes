@@ -207,6 +207,19 @@ namespace EdlDRO
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
+        }
         public string Troquel
         {
             get { return _troquel; }
@@ -531,15 +544,6 @@ namespace EdlDRO
         {
             get { return _tasaimpint; }
             set { _tasaimpint = value; RaisePropertyChanged("TasaImpInt"); }
-        }
-        public string Flag
-        {
-            get
-            {
-                string retval = "";
-                if (_active != true) retval = "D";
-                return retval;
-            }
         }
     }
     #endregion

@@ -45,6 +45,19 @@ namespace EdlDRO.AlfaBeta
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
+        }
         public int ITypeID
         {
             get { return _itypeid; }
@@ -54,16 +67,6 @@ namespace EdlDRO.AlfaBeta
         {
             get { return _anexoid; }
             set { _anexoid = value; RaisePropertyChanged("AnexoID"); }
-        }
-
-        public string Flag
-        {
-            get
-            {
-                string retval = "";
-                if (_active != true) retval = "D";
-                return retval;
-            }
         }
     }
     #endregion

@@ -97,6 +97,19 @@ namespace EdlDRO
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
+        }
         public DateTime VtoDate
         {
             get { return _vtodate; }
@@ -152,16 +165,6 @@ namespace EdlDRO
         {
             get { return _gtin; }
             set { _gtin = value; RaisePropertyChanged("Gtin"); }
-        }
-
-        public string Flag 
-        {
-            get
-            {
-                string retval = "";
-                if (_active != true) retval = "D";
-                return retval;
-            }
         }
     }
     #endregion

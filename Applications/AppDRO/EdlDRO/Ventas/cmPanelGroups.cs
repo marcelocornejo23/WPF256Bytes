@@ -41,19 +41,23 @@ namespace EdlDRO.Ventas
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
-        public int OrdNum
-        {
-            get { return _ordnum; }
-            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
-        }
         public string Flag
         {
             get
             {
                 string retval = "";
-                if (_active != true) retval = "D";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
                 return retval;
             }
+        }
+        public int OrdNum
+        {
+            get { return _ordnum; }
+            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
         }
     }
 }

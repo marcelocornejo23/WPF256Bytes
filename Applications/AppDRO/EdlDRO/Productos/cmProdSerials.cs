@@ -260,6 +260,19 @@ namespace EdlDRO
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
+        }
         public int StockID
         {
             get { return _stockid; }
@@ -360,15 +373,6 @@ namespace EdlDRO
             set { _gtin = value; RaisePropertyChanged("Gtin"); }
         }
 
-        public string Flag
-        {
-            get
-            {
-                string retval = "";
-                if (_active != true) retval = "D";
-                return retval;
-            }
-        }
         private string _laboratoryname;
         private string _drugname;
         public string LaboratoryName

@@ -50,6 +50,19 @@ namespace EdlDRO
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
+        }
         public int CarrierID
         {
             get { return _carrierid; }
@@ -64,15 +77,6 @@ namespace EdlDRO
         {
             get { return _pickuptime; }
             set { _pickuptime = value; RaisePropertyChanged("PickupTime"); }
-        }
-        public string Flag
-        {
-            get
-            {
-                string retval = "";
-                if (_active != true) retval = "D";
-                return retval;
-            }
         }
     }
     #endregion

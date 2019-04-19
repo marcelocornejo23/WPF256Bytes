@@ -49,6 +49,19 @@ namespace EdlDRO
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
+        }
         public int BAgentTypeID
         {
             get { return _bagenttypeid; }
@@ -64,16 +77,6 @@ namespace EdlDRO
         {
             get { return _note; }
             set { _note = value; RaisePropertyChanged("Note"); }
-        }
-
-        public string Flag
-        {
-            get
-            {
-                string retval = "";
-                if (_active != true) retval = "D";
-                return retval;
-            }
         }
     }
     #endregion
