@@ -47,15 +47,15 @@
         <erp:ccCboBankExpenses Grid.Row="7" x:Name="BExpCdtID" 
             Key="Gasto Chq.Dev Tercero:" lblWidth="200"
             valBinding="true" valWidth="200"         
-            Style="{DynamicResource accAccountStyle}"/>
+            Style="{DynamicResource LbvComboBoxStyle}"/>
         <erp:ccCboBankExpenses Grid.Row="8" x:Name="BExpCdpID" 
             Key="Gasto Chq.Dev Propio:" lblWidth="200"
             valBinding="true" valWidth="200"         
-            Style="{DynamicResource accAccountStyle}"/>
+            Style="{DynamicResource LbvComboBoxStyle}"/>
         <erp:ccCboBankExpenses Grid.Row="9" x:Name="BExpIdcID" 
             Key="Impuesto Deb/Cred:" lblWidth="200"
             valBinding="true" valWidth="200"         
-            Style="{DynamicResource accAccountStyle}"/>
+            Style="{DynamicResource LbvComboBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="10" x:Name="IvaTasa" 
             Key="Tasa Iva:"  
             lblWidth="200" valBinding="True" 

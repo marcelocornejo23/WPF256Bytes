@@ -87,7 +87,7 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
-			a.CheckDate,a.CheckNum,a.Amount,
+			a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own,
 			EntityID=b.CustomerID,EntityName=b.CustomerName,
 			EntityCityName=b.CityName,EntityProvinceID=b.ProvinceID,a.DocI,
 			DocO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
@@ -190,7 +190,7 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
-			a.CheckDate,a.CheckNum,a.Amount
+			a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own
 			From [fin].[vCheckTBook] a
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and a.DocIDO=0
@@ -213,7 +213,7 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
-			a.CheckDate,a.CheckNum,a.Amount,
+			a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own,
 			EntityID=b.CustomerID,EntityName=b.CustomerName,
 			EntityCityName=b.CityName,EntityProvinceID=b.ProvinceID,
 			a.StdID,a.DocI,
@@ -246,7 +246,7 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
-			a.CheckDate,a.CheckNum,a.Amount,
+			a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own,
 			EntityID=b.CustomerID,EntityName=b.CustomerName,
 			EntityCityName=b.CityName,EntityProvinceID=b.ProvinceID,
 			a.StdID,a.DocI,

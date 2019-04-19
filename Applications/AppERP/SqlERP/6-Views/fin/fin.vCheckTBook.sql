@@ -9,8 +9,8 @@ As
 		a.currencyid,d.currency,checktype='T',a.cityID,
 		CityName=isnull(c.Name,''),ProvinceID=isnull(c.ProvinceID,''),
 		City=isnull(c.ProvinceID,'')+' '+isnull(c.Name,''),
-		AccountID=d.AccountID,d.AccountName,
-		a.hsa,a.amount,a.doci,a.docidi,a.doco,a.docido,a.stdid,
+		AccountID=d.AccountID,d.AccountName,a.hsa,a.own,
+		a.amount,a.doci,a.docidi,a.doco,a.docido,a.stdid,
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [fin].[CheckTBook] a
 		Left Outer Join [fin].[Banks] b On a.bankid=b.bankid

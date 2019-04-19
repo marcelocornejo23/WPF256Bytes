@@ -18,8 +18,8 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[vCheckTBook]'
 		Set @Columns='TBankID,bankid,bankname,checknum,checkdate,depodate,
-			bankdate,hsa,docidi,doci,docido,doco,stdid,currency,currencyid,
-			upduser,upddate,creuser,credate' 
+			bankdate,hsa,own,docidi,doci,docido,doco,stdid,
+			currency,currencyid,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -51,12 +51,13 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [fin].[CheckTBook]
 				Set CheckNum=x.CheckNum,CheckDate=x.CheckDate,
-					DepoDate=x.DepoDate,
+					DepoDate=x.DepoDate,Hsa=x.Hsa,Own=x.Own,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [fin].[CheckTBook] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (TBankID int,CheckNum char(8),
-						CheckDate date,DepoDate date) x
+						CheckDate date,DepoDate date,
+						Hsa int,Own bit) x
 				Where a.TBankID=x.TBankID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

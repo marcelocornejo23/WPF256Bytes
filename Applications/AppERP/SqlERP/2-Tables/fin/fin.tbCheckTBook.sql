@@ -28,6 +28,7 @@ CREATE TABLE [fin].[CheckTBook](
 	[DepoDate] [date] NULL,
 	[BankDate] [date] NULL,
 	[Hsa] [tinyint] NOT NULL default(0),
+	[Own] [bit] NOT NULL default(1),
 	[Amount] [money] NOT NULL,
 	[DocI] [gen].[DocAccount] NOT NULL,
 	[DocIDI] [gen].[DocID] NOT NULL,

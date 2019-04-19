@@ -112,6 +112,19 @@ namespace EdlERP
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
+        }
         public bool? AdmDoc
         {
             get { return _admdoc; }
@@ -378,15 +391,6 @@ namespace EdlERP
         {
             get { return _custpayid; }
             set { _custpayid = value; RaisePropertyChanged("CustPayID"); }
-        }
-        public string Flag
-        {
-            get
-            {
-                string retval = "";
-                if (_active != true) retval = "D";
-                return retval;
-            }
         }
     }
     #endregion

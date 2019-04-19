@@ -64,7 +64,7 @@ GO
 
 Create View [fin].[vCheckFBook]
 As
-	Select a.BankID,BankName=isnull(b.Name,''),
+	Select a.BankID,BankName=isnull(b.Name,''),a.Hsa,a.Own,
 		b.CurrencyID,c.Currency,CheckType='F',a.CheckNum,a.CheckDate,a.DepoDate,
 		a.BankDate,a.Amount,a.TBankID,b.CityID,
 		CityName=isnull(d.Name,''),ProvinceID=isnull(d.ProvinceID,''),

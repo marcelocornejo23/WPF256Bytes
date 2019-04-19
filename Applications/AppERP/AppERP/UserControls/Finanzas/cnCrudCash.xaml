@@ -27,9 +27,7 @@
             txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
             Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
         <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" 
-            cntTabOrder="2" 
-            cntMargin="240,0,10,0"
-            valBinding="True"      
+            cntTabOrder="2" cntMargin="240,0,10,0"
             Style="{DynamicResource wpfActiveStyle}"/>        
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
             Key="Nombre:" cntTabOrder="3"

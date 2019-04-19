@@ -32,25 +32,25 @@ Begin
 						Where y.TBankID=z.TBankID
 
 					Update [fin].[CheckTBook]
-						Set BankID=z.BankID,CityID=z.CityID,
+						Set BankID=z.BankID,CityID=z.CityID,Own=z.Own,
 							CurrencyID=z.CurrencyID,CheckNum=z.CheckNum,
 							CheckDate=z.CheckDate,Amount=z.Amount
 						From [fin].[CheckTBook] y,
 						OpenXml (@iDoc,@XmlPath,2) 
 							With (BankID int,CityID int,CurrencyID int,
 								CheckNum char(8),CheckDate date,
-								Amount money,TBankID int) z
+								Amount money,TBankID int,Own bit) z
 						Where y.TBankID=z.TBankID
 
 					Insert Into [fin].[CheckTBook]
-						(BankID,CityID,CurrencyID,CheckNum,
+						(BankID,CityID,CurrencyID,CheckNum,Own,
 							CheckDate,DepoDate,Amount,DocI,DocIDI,CreUser)
-						Select y.BankID,y.CityID,y.CurrencyID,y.CheckNum,
+						Select y.BankID,y.CityID,y.CurrencyID,y.CheckNum,Own,
 							y.CheckDate,y.CheckDate,y.Amount,@DocAccount,@DocID,@UserLog
 							From OpenXml (@iDoc,@XmlPath,2) 
 							With (BankID int,CityID int,CurrencyID int,
 								CheckNum char(8),CheckDate date,
-								Amount money,TBankID int) y
+								Amount money,TBankID int,Own bit) y
 							Where y.TBankID=0
 				End
 			Else
@@ -95,7 +95,7 @@ Begin
 	Begin Try
 		Select a.TBankID,a.BankID,a.CityID,BankName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvinceID=isnull(c.ProvinceID,''),
-			a.CheckNum,a.CheckDate,a.Amount,
+			a.CheckNum,a.CheckDate,a.Amount,a.Hsa,a.Own,
 			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 			a.CurrencyID,Currency=isnull(d.Currency,''),
 			CurrencyName=isnull(d.Name,''),

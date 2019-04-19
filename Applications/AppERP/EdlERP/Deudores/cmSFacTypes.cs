@@ -52,15 +52,28 @@ namespace EdlERP.Deudores
             get { return _active; }
             set { _active = value; RaisePropertyChanged("Active"); }
         }
-        public bool? IsDefault
-        {
-            get { return _isdefault; }
-            set { _isdefault = value; RaisePropertyChanged("IsDefault"); }
-        }
         public bool? Enabled
         {
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
+        }
+        public bool? IsDefault
+        {
+            get { return _isdefault; }
+            set { _isdefault = value; RaisePropertyChanged("IsDefault"); }
         }
         public int InvTypeID
         {

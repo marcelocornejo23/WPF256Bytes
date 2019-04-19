@@ -133,6 +133,10 @@
                 <Setter Property="Background" Value="Gray"/>
                 <Setter Property="Foreground" Value="Gray"/>
             </DataTrigger>
+            <DataTrigger Binding="{Binding Flag}" Value="darkslategray">
+                <Setter Property="Background" Value="DarkSlateGray"/>
+                <Setter Property="Foreground" Value="DarkSlateGray"/>
+            </DataTrigger>            
 
             <!--sin procesar--><!--
             <DataTrigger Binding="{Binding Flag}" Value="S">
@@ -172,10 +176,11 @@
                 <Setter Property="Foreground" Value="White"/>
             </DataTrigger>
             <!--desactivado-->
-            <DataTrigger Binding="{Binding Flag}" Value="D">
+            <!--<DataTrigger Binding="{Binding Flag}" Value="D">
                 <Setter Property="Background" Value="Gray"/>
                 <Setter Property="Foreground" Value="Gray"/>
-            </DataTrigger>
+            </DataTrigger>-->
+          
             <!--normal-->
             <DataTrigger Binding="{Binding Flag}" Value=" ">
                 <Setter Property="Background" Value="White"/>

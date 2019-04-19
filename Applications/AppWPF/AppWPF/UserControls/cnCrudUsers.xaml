@@ -31,9 +31,7 @@
                 txtStringFormatEnabled="###" txtStringFormatDisabled="000;;###"     
                 Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
             <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
-                cntTabOrder="2"
-                cntMargin="130,0,10,0"
-                valBinding="True"      
+                cntTabOrder="2" cntMargin="130,0,10,0"
                 Style="{DynamicResource wpfActiveStyle}"/>
         <cc:ccLblCheckBox Grid.Row="1" x:Name="OpenMenu" 
                 Key="Desplegar Menu:" lblWidth="80"

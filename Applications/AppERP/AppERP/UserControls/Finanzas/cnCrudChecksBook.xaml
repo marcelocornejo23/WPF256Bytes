@@ -24,9 +24,7 @@
                     txtStringFormatEnabled="####" txtStringFormatDisabled="0000;;####"     
                     Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
         <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" 
-                    cntTabOrder="2" 
-                    cntMargin="280,0,10,0"
-                    valBinding="True"      
+                    cntTabOrder="2" cntMargin="280,0,10,0"
                     Style="{DynamicResource wpfActiveStyle}"/>
         <local:ccCboBankCtaCte Grid.Row="1" x:Name="BankID" 
                     Key="Banco:" cntTabOrder="3"
