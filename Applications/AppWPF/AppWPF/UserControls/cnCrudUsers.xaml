@@ -56,7 +56,7 @@
                 Key="Nivel:" cntTabOrder="5"
                 valBinding="true" cntIsRequired="true"
                 cntIsGridQuery="true"                 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
+                Style="{DynamicResource RbvComboBoxStyle}"/>
             <my:ccCboThemes Grid.Row="5" x:Name="ThemeID" 
                 Key="Tema:" cntTabOrder="6"           
                 valBinding="true" cboMaxItemsCollection="50"

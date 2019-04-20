@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <local:ccCboDocCustomers Grid.Row="1" x:Name="CustomerID" 
-            cntTabOrder="1"
+            cntTabOrder="1" 
             valBinding="true" cntIsRequired="true" cntIsGridQuery="true" 
             valWidth="380" cntMargin="0,0,10,0" 
             Style="{DynamicResource genCustomerStyle}"/>

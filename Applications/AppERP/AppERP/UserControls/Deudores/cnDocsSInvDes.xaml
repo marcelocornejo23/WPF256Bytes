@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
-             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
              xmlns:local="clr-namespace:AppERP"          
              mc:Ignorable="d" cntAllowBtnDelete="False"
              cntPrimaryKey="DocID" cntAllowBtnState="True" cntAllowBtnAudit="True" cntAllowBtnReport="True"
@@ -122,9 +122,8 @@
                     cntTabOrder="5" cntMargin="260,0,0,0"
                     valBinding="True" cntIsRequired="True" 
                     Style="{DynamicResource wpfDateStyle}"/>
-
                 <local:ccCboConcepto Grid.Row="2" x:Name="Concepto" 
-                    Key="Concepto:" valBinding="True"
+                    Key="Concepto:" valBinding="True" 
                     HandlerValueChanged="Concepto_ValueChanged"
                     lblWidth="75" valWidth="140" cntIsRequired="True"
                     cboIsEnabledDoubleClickClearText="False"
@@ -144,6 +143,7 @@
                     cntTabOrder="7" valBinding="True" lblWidth="75"
                     valWidth="300" txtHeight="25"            
                     Style="{DynamicResource genNoteStyle}"/>
+
                 <Grid Grid.Row="4">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>

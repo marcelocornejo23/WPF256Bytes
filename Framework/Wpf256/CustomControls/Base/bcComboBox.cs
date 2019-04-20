@@ -226,8 +226,11 @@ namespace Wpf256.CustomControls
                         if (_ucRegs._oEntContext != null)
                         {
                             Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
-                            ctrlName = myBinding.Path.Path;
-                            id = InpcHelper.GetValueProperty(_ucRegs._oEntContext, ctrlName);
+                            if (myBinding != null)
+                            {
+                                ctrlName = myBinding.Path.Path;
+                                id = InpcHelper.GetValueProperty(_ucRegs._oEntContext, ctrlName);
+                            }
                         }
                     }
                 }
@@ -474,21 +477,24 @@ namespace Wpf256.CustomControls
                 Items.Clear();
                 bool IsFound = false;
                 Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
-                string ctrlName = myBinding.Path.Path;
-                string id = InpcHelper.GetValueProperty(_ucParent._oEntContext, ctrlName);
-                int j = FirstItem;
-                foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
+                if (myBinding != null)
                 {
-                    oEntity.IsEnabled = (cnParent._Action == Wpf256.Forms.Action.Insert ||
-                        cnParent._Action == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
-                    if (Items.Count == 0) AddHeader();
-                    Items.Add(oEntity);
-                    if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id)
-                        IsFound = true;
-                    if (!IsFound)
-                        j++;
+                    string ctrlName = myBinding.Path.Path;
+                    string id = InpcHelper.GetValueProperty(_ucParent._oEntContext, ctrlName);
+                    int j = FirstItem;
+                    foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
+                    {
+                        oEntity.IsEnabled = (cnParent._Action == Wpf256.Forms.Action.Insert ||
+                            cnParent._Action == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
+                        if (Items.Count == 0) AddHeader();
+                        Items.Add(oEntity);
+                        if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id)
+                            IsFound = true;
+                        if (!IsFound)
+                            j++;
+                    }
+                    SetSelectedItems(IsFound ? j : -1);
                 }
-                SetSelectedItems(IsFound ? j : -1);
             }
         }
         #endregion
@@ -503,7 +509,7 @@ namespace Wpf256.CustomControls
                 return;
             }
             bool SearchError = false;
-            cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
+            //cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
             Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
             if (!IsReadOnly & myBinding != null)
             {
@@ -1362,8 +1368,8 @@ namespace Wpf256.CustomControls
                                     Items.Add(oEntity);
                                     SetSelectedItems(FirstItem);
                                 }
+                            }
                         }
-                    }
                     }
                     else
                     {
