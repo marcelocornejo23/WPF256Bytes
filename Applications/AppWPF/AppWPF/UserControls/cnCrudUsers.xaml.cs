@@ -30,5 +30,9 @@ namespace AppWPF
             _oBrl = new BrlWPF.brCrudUsers();
             InitializeComponent();
         }
+        public override void Debug()
+        {
+            EdlWPF.cmUser obj = (EdlWPF.cmUser)_oEntContext;
+        }
     }
 }

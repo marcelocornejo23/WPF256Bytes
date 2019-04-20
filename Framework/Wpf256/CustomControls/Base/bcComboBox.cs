@@ -509,7 +509,6 @@ namespace Wpf256.CustomControls
                 return;
             }
             bool SearchError = false;
-            //cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
             Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
             if (!IsReadOnly & myBinding != null)
             {

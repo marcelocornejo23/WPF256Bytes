@@ -61,5 +61,10 @@ namespace AppWPF
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlWPF.rfUser obj = (EdlWPF.rfUser)_oEntContext;
+        }
     }
 }

@@ -5,8 +5,9 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:ui="clr-namespace:Wpf256" 
     xmlns:cc="clr-namespace:Wpf256.CustomControls"  
+                  
     FocusManager.IsFocusScope="True"
-    ui:InputBindingsBehavior.TakesInputBindingPrecedence="True"                  
+                  
     Style="{DynamicResource CrudWindowStyle}"                  
     mc:Ignorable="d" d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildWindow" VerticalAlignment="Top"
@@ -41,3 +42,4 @@
     </Grid>
 </ui:bcChildWindow>
 
+<!--ui:InputBindingsBehavior.TakesInputBindingPrecedence="True"-->                  

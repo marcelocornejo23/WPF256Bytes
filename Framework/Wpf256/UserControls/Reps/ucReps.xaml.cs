@@ -21,7 +21,7 @@ using System.IO;
 
 namespace Wpf256
 {
-    public partial class ucReps : bcChildWindow
+   public partial class ucReps : bcChildWindow
     {
         private CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
         private DataTable oDT;
@@ -402,7 +402,6 @@ namespace Wpf256
                     grdEmailEnabled(obj.Email);
                     break;
             }
-
         }
         private void grdPrinterEnabled(bool Enabled)
         {
