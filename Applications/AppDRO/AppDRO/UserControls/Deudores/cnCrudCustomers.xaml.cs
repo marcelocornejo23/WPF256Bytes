@@ -28,6 +28,7 @@ namespace AppDRO
             EdlDRO.cmCrudCustomer def = new EdlDRO.cmCrudCustomer();
             Wpf256.InpcHelper.ResetProperties(def);
             def.Active = true;
+            def.OwnChecks = true;
             def.InvProd = true;
             _oNewContext = def;
             _oEntContext = new EdlDRO.cmCrudCustomer();

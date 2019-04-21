@@ -191,6 +191,11 @@
                         valWidth="200"
                         cntIsRequired="true"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="4" x:Name="OwnChecks" 
+                        HorizontalAlignment="Left" Key="Cheques Propios:"
+                        cntMargin="332,0,10,0" lblWidth="85"
+                        valBinding="True"      
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="5" x:Name="DaysExp" 
                         cntTabOrder="4" Key="Vto. (Dias):" 
                         valBinding="True" valWidth="30" txtMaxLength="3"
