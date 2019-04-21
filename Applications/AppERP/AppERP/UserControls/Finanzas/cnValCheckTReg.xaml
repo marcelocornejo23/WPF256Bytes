@@ -37,8 +37,11 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding City}" 
-                    Header="PLAZA" Width="74" IsReadOnly="True"
+                    Header="PLAZA" Width="54" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridCheckBoxColumn Binding="{Binding Own}" 
+                    Header="P" Width="20"  
+                    CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}"/>                
                 <cc:dgTemplateColumn Header="NUMERO" Width="60">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
