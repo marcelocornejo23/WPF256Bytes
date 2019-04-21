@@ -89,7 +89,7 @@ namespace BrlERP.Finanzas
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.BankName).ThenBy(x => x.CheckNum));
+                oCollection.AddRange(oEntities.OrderBy(x => x.CheckDate));
             }
             catch (Exception ex)
             {

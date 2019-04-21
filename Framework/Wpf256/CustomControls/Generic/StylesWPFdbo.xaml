@@ -53,7 +53,7 @@
         BasedOn="{StaticResource LblCheckBoxStyle}">
         <Setter Property="Key" Value="Activo:"/>
         <Setter Property="lblWidth" Value="45"/>
-        <Setter Property="cntIsGridQuery" Value="False"/>
+        <Setter Property="cntIsGridQuery" Value="True"/>
         <Setter Property="valBinding" Value="True"/>
         <!--<Setter Property="cntIsReadOnly" Value="True"/>-->
     </Style>  

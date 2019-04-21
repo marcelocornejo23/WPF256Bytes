@@ -538,7 +538,6 @@ namespace Wpf256
                         SetBtnEnabled(cnChild.FormAction);
                         break;
                     case "tbSave":
-                        cnChild.QueryClose();
                         Flag = cnChild.ItemSave(_ItemIndex);
                         if (Flag)
                         {
@@ -572,7 +571,6 @@ namespace Wpf256
                         break;
                     case "tbCancel":
                         cnChild.FormAction = Wpf256.Forms.Action.Init;
-                        cnChild.QueryClose();
                         if (cnChild._IsCnDocs)
                         {
                             cnChild.ItemCancel();

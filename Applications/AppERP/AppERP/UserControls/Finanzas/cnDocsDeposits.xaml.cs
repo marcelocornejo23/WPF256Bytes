@@ -191,6 +191,7 @@ namespace AppERP
                 foreach (Wpf256.CustomControls.bcDataGrid dtg in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(CheckT))
                 {
                     dtg.IsReadOnly = true;
+                    dtg.CanUserDeleteRows = true;
                     dtg.SelectedIndex = 0;
                 }
             }

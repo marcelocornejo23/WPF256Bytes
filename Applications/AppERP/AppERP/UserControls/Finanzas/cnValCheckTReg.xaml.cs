@@ -30,6 +30,7 @@ namespace AppERP
             {
                 EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
                 dtgDetail.ItemsSource = obj.ChecTBook;
+                dtgDetail.CanUserAddRows = obj.DocTyp == "DP" ? false : true;
             }
         }
         #endregion

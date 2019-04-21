@@ -164,7 +164,7 @@ namespace Wpf256.CustomControls
             FirstColumnEditable = -1;
             foreach (DataGridColumn dc in Columns)
             {
-                if (!dc.IsReadOnly & dc.Visibility==Visibility.Visible)
+                if (!dc.IsReadOnly & dc.Visibility == Visibility.Visible)
                 {
                     if (FirstColumnEditable == -1)
                         FirstColumnEditable = dc.DisplayIndex;
@@ -664,52 +664,53 @@ namespace Wpf256.CustomControls
             bool OneRow = Items.Count > 1 & ItemsSource.Cast<Edl256.dgRow>().ToList().Count > 1 ? false : true;
             IsEditing = false;
             string RowHeaderTemplate = "RowHeaderTemplateDefault";
-            if (!IsReadOnly)
+            //if (!IsReadOnly)
+            //{
+            bool IsValid = true;
+            bool IsLocked = false;
+            if (dgRow.Item != CollectionView.NewItemPlaceholder)
             {
-                bool IsValid = true;
-                bool IsLocked = false;
-                if (dgRow.Item != CollectionView.NewItemPlaceholder)
+                Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
+                if (obj != null)
                 {
-                    Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
-                    if (obj != null)
-                    {
-                        IsLocked = obj.IsLocked;
-                        IsValid = obj.IsValid;
-                    }
-                }
-                if (!IsValid)
-                {
-                    RowHeaderTemplate = "RowHeaderTemplateError";
-                }
-                else
-                {
-                    switch (EventName)
-                    {
-                        case "LoadingRow":
-                            if (dgRow.Item == CollectionView.NewItemPlaceholder)
-                            {
-                                if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update))
-                                    RowHeaderTemplate = "RowHeaderTemplateAdd";
-                            }
-                            else
-                                RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                                    CanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateEditBegin";
-                            break;
-                        case "BeginningEdit":
-                            IsEditing = true;
-                            RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" : "RowHeaderTemplateEditBegin";
-                            break;
-                        case "CellEditEnding":
-                            RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                                CanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
-                            break;
-                        case "IsReadOnlyChanged":
-                            RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                                CanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
-                            break;
-                    }
+                    IsLocked = obj.IsLocked;
+                    IsValid = obj.IsValid;
                 }
             }
+            if (!IsValid)
+            {
+                RowHeaderTemplate = "RowHeaderTemplateError";
+            }
+            else
+            {
+                switch (EventName)
+                {
+                    case "LoadingRow":
+                        if (dgRow.Item == CollectionView.NewItemPlaceholder)
+                        {
+                            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update))
+                                RowHeaderTemplate = "RowHeaderTemplateAdd";
+                        }
+                        else
+                            RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
+                                (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & IsCanUserDeleteRows & (!OneRow || !IsReadOnly) ? "RowHeaderTemplateDelete" :
+                                IsReadOnly ? "RowHeaderTemplateDefault" : "RowHeaderTemplateEditBegin";
+                        break;
+                    case "BeginningEdit":
+                        IsEditing = true;
+                        RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" : "RowHeaderTemplateEditBegin";
+                        break;
+                    case "CellEditEnding":
+                        RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
+                            CanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
+                        break;
+                    case "IsReadOnlyChanged":
+                        RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
+                            CanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
+                        break;
+                }
+            }
+            //}
             dgRow.HeaderTemplate = (DataTemplate)this.FindResource(RowHeaderTemplate);
             dgRow.UpdateLayout();
         }
@@ -793,7 +794,7 @@ namespace Wpf256.CustomControls
             if (dep == null)
                 return;
             DataGridCell cell = DataGridHelper.GetSelectedCell(this);
-            if (IsCanUserDeleteRows & dep is DataGridRowHeader)
+            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & IsCanUserDeleteRows & dep is DataGridRowHeader)
             {
                 RowDelete();
             }

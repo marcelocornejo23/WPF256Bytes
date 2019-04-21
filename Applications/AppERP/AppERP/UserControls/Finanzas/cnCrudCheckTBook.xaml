@@ -70,16 +70,16 @@
                     txtStringFormatEnabled="###" txtStringFormatDisabled="000;;###"      
                     valBinding="True"   
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="4" x:Name="Own" 
-            HorizontalAlignment="Left" Key="Propio:"
-            cntMargin="210,0,10,0" lblWidth="60"
-            valBinding="True"      
-            Style="{DynamicResource LblCheckBoxStyle}"/>        
         <cc:ccLblDatePicker Grid.Row="5" x:Name="DepoDate" 
                     Key="Fecha Deposito:" lblWidth="150" 
                     cntTabOrder="9"
                     valBinding="True"            
                     Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="5" x:Name="Own" 
+            HorizontalAlignment="Left" Key="Cheque Propio:"
+            cntMargin="200,0,10,0" lblWidth="85"
+            valBinding="True"      
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblDatePicker Grid.Row="6" x:Name="BankDate" 
                     Key="Fecha Acreditacion:" 
                     cntTabOrder="10" lblWidth="150" 

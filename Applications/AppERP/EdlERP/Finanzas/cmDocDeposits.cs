@@ -35,6 +35,7 @@ namespace EdlERP.Finanzas
         public cmDocDeposits()
         {
             Entity = new EdlERP.cmBankAccount();
+            DocTyp = "DP";
         }
 
         #region SetTotal
