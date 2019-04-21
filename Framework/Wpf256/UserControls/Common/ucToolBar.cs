@@ -689,10 +689,10 @@ namespace Wpf256
         /// <param name="chw"></param>
         public static void SetKeyBindings(bcChildWindow chw)
         {
-            AddKeyBinding(chw, "tbFirst", Key.Up, ModifierKeys.None);
-            AddKeyBinding(chw, "tbPrior", Key.Left, ModifierKeys.None);
-            AddKeyBinding(chw, "tbNext", Key.Right, ModifierKeys.None);
-            AddKeyBinding(chw, "tbLast", Key.Down, ModifierKeys.None);
+            AddKeyBinding(chw, "tbFirst", Key.Up, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbPrior", Key.Left, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbNext", Key.Right, ModifierKeys.Control);
+            AddKeyBinding(chw, "tbLast", Key.Down, ModifierKeys.Control);
             AddKeyBinding(chw, "tbSearch", Key.PageUp, ModifierKeys.None);
             AddKeyBinding(chw, "tbQuery", Key.PageDown, ModifierKeys.None);
             AddKeyBinding(chw, "tbNew", Key.Home, ModifierKeys.Control);

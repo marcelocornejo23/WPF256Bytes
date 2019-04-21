@@ -10,16 +10,16 @@
         <ToolBarTray x:Name="tb" Background="Transparent" IsLocked="True"  Height="26">
             <my:ucToolBar x:Name="tbBase" Background="Transparent" Margin="3,0,3,0">
                 <my:ccBtnToolBar x:Name="tbFirst"
-                    ToolTip="Primer Registro [Flecha Arriba]" IconName="iconArrowFirst"                
+                    ToolTip="Primer Registro [Ctrl+Flecha Arriba]" IconName="iconArrowFirst"                
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbPrior" 
-                    ToolTip="Registro Anterior [Flecha Izquierda]" IconName="iconArrowPrior"                
+                    ToolTip="Registro Anterior [Ctrl+Flecha Izquierda]" IconName="iconArrowPrior"                
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbNext" 
-                    ToolTip="Proximo Registro [Flecha Derecha]" IconName="iconArrowNext"                
+                    ToolTip="Proximo Registro [Ctrl+Flecha Derecha]" IconName="iconArrowNext"                
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbLast"
-                    ToolTip="Ultimo Registro [Flecha Abajo]" IconName="iconArrowLast"                
+                    ToolTip="Ultimo Registro [Ctrl+Flecha Abajo]" IconName="iconArrowLast"                
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <Separator Margin="3,0,3,0"/>
                 <my:ccBtnToolBar x:Name="tbEdit" 
