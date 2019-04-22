@@ -1039,7 +1039,6 @@ namespace EdlERP.Finanzas
         private decimal _amountsib;
         private decimal _amountsrf;
         private decimal _amountsrc;
-        private bool? _closed;
         #endregion
 
         #region Properties
@@ -1077,11 +1076,6 @@ namespace EdlERP.Finanzas
         {
             get { return _amountsib; }
             set { _amountsib = value; RaisePropertyChanged("AmountSIB"); }
-        }
-        public bool? Closed
-        {
-            get { return _closed; }
-            set { _closed = value; RaisePropertyChanged("Closed"); }
         }
         #endregion
 

@@ -1231,6 +1231,17 @@ namespace Wpf256
             return RetVal;
         }
         #endregion
+
+        #region ValidDel
+        public override string ValidDelete()
+        {
+            string RetVal = "";
+            Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
+            if ((bool)obj.Closed) return "Este Comprobante ha sido Cerrado en un Periodo Anterior";
+            RetVal = obj.ValidLocked();
+            return RetVal;
+        }
+        #endregion
     }
 }
 

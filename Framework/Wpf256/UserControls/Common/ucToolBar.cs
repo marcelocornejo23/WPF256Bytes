@@ -439,17 +439,25 @@ namespace Wpf256
                         }
                         break;
                     case "tbDelete":
-                        cnChild.FormAction = Wpf256.Forms.Action.Init;
-                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes("Desea Eliminar este Registro") == MessageBoxResult.Yes)
+                        string ValidDel=cnChild.ValidDelete();
+                        if (ValidDel != "")
                         {
-                            Flag = cnChild.ItemDelete(_ItemIndex);
-                            if (Flag)
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE REGISTRO NO PUEDE ELIMINARSE", ValidDel);
+                        }
+                        else
+                        {
+                            cnChild.FormAction = Wpf256.Forms.Action.Init;
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("Desea Eliminar este Registro") == MessageBoxResult.Yes)
                             {
-                                _ItemCount--;
-                                if (_ItemIndex > _ItemCount - 1)
-                                    _ItemIndex = _ItemCount - 1;
-                                if (_ItemCount > 0)
-                                    Flag = cnChild.ItemShow(_ItemIndex);
+                                Flag = cnChild.ItemDelete(_ItemIndex);
+                                if (Flag)
+                                {
+                                    _ItemCount--;
+                                    if (_ItemIndex > _ItemCount - 1)
+                                        _ItemIndex = _ItemCount - 1;
+                                    if (_ItemCount > 0)
+                                        Flag = cnChild.ItemShow(_ItemIndex);
+                                }
                             }
                         }
                         break;
@@ -495,25 +503,35 @@ namespace Wpf256
                                 Msg = "Desea Activar este Registro";
                                 break;
                         }
-                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
+                        string Valid = "";
+                        if (tbBtnTag == "Annul")
+                            Valid=cnChild.ValidDelete();
+                        if (Valid != "")
                         {
-                            switch (tbBtnTag)
-                            {
-                                case "Annul":
-                                    Flag = cnChild.ItemDeactive(_ItemIndex);
-                                    break;
-                                case "UnAnnul":
-                                    Flag = cnChild.ItemActive(_ItemIndex);
-                                    break;
-                                case "Deactivate":
-                                    Flag = cnChild.ItemDeactive(_ItemIndex);
-                                    break;
-                                case "Activate":
-                                    Flag = cnChild.ItemActive(_ItemIndex);
-                                    break;
-                            }
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE COMPROBANTE NO PUEDE ANULARSE", Valid);
                         }
-                        SetBtnEnabled(cnChild.FormAction);
+                        else
+                        { 
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
+                            {
+                                switch (tbBtnTag)
+                                {
+                                    case "Annul":
+                                        Flag = cnChild.ItemDeactive(_ItemIndex);
+                                        break;
+                                    case "UnAnnul":
+                                        Flag = cnChild.ItemActive(_ItemIndex);
+                                        break;
+                                    case "Deactivate":
+                                        Flag = cnChild.ItemDeactive(_ItemIndex);
+                                        break;
+                                    case "Activate":
+                                        Flag = cnChild.ItemActive(_ItemIndex);
+                                        break;
+                                }
+                            }
+                            SetBtnEnabled(cnChild.FormAction);
+                        }
                         break;
                     case "tbSearch":
                         cnChild.QueryClose();

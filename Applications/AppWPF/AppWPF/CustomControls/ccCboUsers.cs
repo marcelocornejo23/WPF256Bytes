@@ -20,12 +20,12 @@ namespace AppWPF
             try
             {
                 List<EdlWPF.enUser> oEntities = oBrl.GetList();
-                oEntities.OrderByDescending(x => x.Active).OrderBy(x => x.UserName);
-                oEntities.Where(x => x.Active).OrderBy(x => x.UserName);
+                //oEntities.OrderByDescending(x => x.Active).OrderBy(x => x.UserName);
+                var SortedList = oEntities.Where(x => x.Active).OrderBy(x => x.UserName);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlWPF.enUser oEntity in oEntities)
+                    foreach (EdlWPF.enUser oEntity in SortedList)
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {

@@ -55,7 +55,6 @@ namespace EdlERP.Deudores
         private string _cai;
         private DateTime _caiexp;
         private int _copies;
-        private bool? _closed;
         private int _concepto;
         private DateTime _perserini;
         private DateTime _perserend;
@@ -370,11 +369,6 @@ namespace EdlERP.Deudores
         {
             get { return _copies; }
             set { _copies = value; RaisePropertyChanged("Copies"); }
-        }
-        public bool? Closed
-        {
-            get { return _closed; }
-            set { _closed = value; RaisePropertyChanged("Closed"); }
         }
         public int Concepto
         {

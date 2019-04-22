@@ -61,7 +61,6 @@ namespace EdlERP.Acreedores
         private decimal _discfinc;
         private string _cai;
         private DateTime _caiexp;
-        private bool? _closed;
         public int InvTypeID
         {
             get { return _invtypeid; }
@@ -346,11 +345,6 @@ namespace EdlERP.Acreedores
         {
             get { return _caiexp; }
             set { _caiexp = value; RaisePropertyChanged("CaiExp"); }
-        }
-        public bool? Closed
-        {
-            get { return _closed; }
-            set { _closed = value; RaisePropertyChanged("Closed"); }
         }
     }
     #endregion

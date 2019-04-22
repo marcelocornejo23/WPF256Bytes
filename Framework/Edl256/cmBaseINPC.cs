@@ -213,6 +213,7 @@ namespace Edl256
     #region cmDocs
     public class cmDocs : cmBaseINPC
     {
+        #region Fields
         public cmBaseINPC Entity;
         private int _docid;
         private int _docnum;
@@ -234,6 +235,8 @@ namespace Edl256
         private string _ticket;
         private int _stddocid;
         private string _stddoc;
+        private bool? _closed;
+        #endregion
 
         #region Properties
         [Edl256.Help(HelpText = "PrimaryKey")]
@@ -389,6 +392,11 @@ namespace Edl256
         {
             get { return _stdid == "A" ? false : true; }
         }
+        public bool? Closed
+        {
+            get { return _closed; }
+            set { _closed = value; RaisePropertyChanged("Closed"); }
+        }
         #endregion
 
         private string _prntrayname;
@@ -403,6 +411,7 @@ namespace Edl256
             get { return _prndoccopie; }
             set { _prndoccopie = value; RaisePropertyChanged("PrnDocCopie"); }
         }
+        public virtual string ValidLocked() { return ""; }
     }
     #endregion
 

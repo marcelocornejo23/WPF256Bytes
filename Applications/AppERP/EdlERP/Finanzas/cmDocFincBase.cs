@@ -858,7 +858,6 @@ namespace EdlERP.Finanzas
         private DateTime _docdate;
         private decimal _amount;
         private int _copies;
-        private bool? _closed;
         public bool OwnChecks;
         #endregion
 
@@ -905,11 +904,6 @@ namespace EdlERP.Finanzas
         {
             get { return _copies; }
             set { _copies = value; RaisePropertyChanged("Copies"); }
-        }
-        public bool? Closed
-        {
-            get { return _closed; }
-            set { _closed = value; RaisePropertyChanged("Closed"); }
         }
         #endregion
 
@@ -1012,6 +1006,14 @@ namespace EdlERP.Finanzas
             if (TranPBook != null) TranPBook.Clear();
             if (CashsBook != null) CashsBook.Clear();
             if (TaxesBook != null) TaxesBook.Clear();
+        }
+        #endregion
+
+        #region ValidLocked
+        public override string ValidLocked()
+        {
+            string RetVal = "";
+            return RetVal;
         }
         #endregion
 

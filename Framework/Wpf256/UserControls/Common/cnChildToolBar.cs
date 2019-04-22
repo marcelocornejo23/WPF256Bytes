@@ -229,6 +229,7 @@ namespace Wpf256
         public virtual Boolean ItemUndo(int Index) { return false; }
         public virtual Boolean ItemSave(int Index) { return false; }
         public virtual string ValidFormSave() { return ""; }
+        public virtual string ValidDelete() { return ""; }
         public virtual void QueryFormRefresh(int Index) { }
         public virtual void SetView(Forms.Action FormAction) { }
         public virtual void BgDoWork() { }
