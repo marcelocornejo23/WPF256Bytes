@@ -165,7 +165,7 @@
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <erp:dgCboSuppliers Style="{DynamicResource ComboBoxGridStyle}"  
-                                            SelectedValuePath="SuppPayID" cboParentName="CustPayName"
+                                            SelectedValuePath="SuppPayID" cboParentName="SuppPayName"
                                             SelectedValue="{Binding Path=SuppPayID, Mode=TwoWay, 
                                             UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Name"/>
                                     </DataTemplate>

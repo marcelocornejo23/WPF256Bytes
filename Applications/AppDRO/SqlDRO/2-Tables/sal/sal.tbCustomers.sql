@@ -59,6 +59,7 @@ CREATE TABLE [sal].[Customers](
 	[LimCredInv] [money] NOT NULL Default(0),
 	[LimCredVal] [money] NOT NULL Default(0),
 	[LimCredDay] [int] NOT NULL Default(0),
+	[OwnChecks] [bit] NOT NULL default(1),
 	[NoteInv] [gen].[Note] NOT NULL,
 	[CustPayID] [sal].[CustomerID] NOT NULL Default(0),
 	[UpdUser] [dbo].[UpdUser],

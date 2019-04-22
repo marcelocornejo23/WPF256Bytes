@@ -333,7 +333,8 @@
                     <cc:ceDataGrid x:Name="dtgPercepcionesIB" Grid.Row="8" Margin="10,10,10,10" 
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             Width="330" Height="80" cntIsRequired="False"
-                             Style="{DynamicResource DataGridEditErrorStyle}">
+                            cntDescription="Percepciones de Ingresos Brutos"
+                            Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding TaxName}" 
                                 Header="PERCEPCIONES DE INGRESOS BRUTOS" Width="260" IsReadOnly="True"
@@ -424,9 +425,9 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <erp:dgCboSuppliers Style="{DynamicResource ComboBoxGridStyle}"  
-                                            SelectedValuePath="SuppPayID" cboParentName="CustPayName"
-                                            SelectedValue="{Binding Path=SuppPayID, Mode=TwoWay, 
+                                        <erp:dgCboCustomers Style="{DynamicResource ComboBoxGridStyle}"  
+                                            SelectedValuePath="CustPayID" cboParentName="CustPayName"
+                                            SelectedValue="{Binding Path=CustPayID, Mode=TwoWay, 
                                             UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Name"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>

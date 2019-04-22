@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-            Width="465" Height="100" CanUserDeleteRows="True"
+            Width="465" Height="100"
             cntIsRequired="False" cntValidate="True"
             UniqueErrorMsg="LOS CHEQUES NO PUEDEN REPETIRSE"
             cntDescription="CHEQUES RECIBIDOS" CanUserAddRows="False"

@@ -392,7 +392,7 @@ namespace Wpf256.CustomControls
         public string[] RowValue;
         private bool IsEditing;
         private bool IsCanUserAddRows;
-        private bool IsCanUserDeleteRows;
+        public bool IsCanUserDeleteRows;
         public int RowIndex;
 
         #region Properties
@@ -506,7 +506,6 @@ namespace Wpf256.CustomControls
                 MouseDoubleClick += OnMouseDoubleClick;
                 IsEnabledChanged += OnIsEnabledChanged;
                 IsCanUserAddRows = CanUserAddRows;
-                IsCanUserDeleteRows = CanUserDeleteRows;
                 SelectionChanged += OnSelectionChanged;
                 MouseRightButtonDown += OnMouseRightButtonDown;
             }
@@ -563,6 +562,7 @@ namespace Wpf256.CustomControls
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            IsCanUserDeleteRows = CanUserDeleteRows;
             RowValue = new string[Columns.Count];
             SetValidationRules();
         }
@@ -692,9 +692,11 @@ namespace Wpf256.CustomControls
                             }
                         }
                         else
+                        {
                             RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
                                 (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & IsCanUserDeleteRows & (!OneRow || !IsReadOnly) ? "RowHeaderTemplateDelete" :
                                 IsReadOnly ? "RowHeaderTemplateDefault" : "RowHeaderTemplateEditBegin";
+                        }
                         break;
                     case "BeginningEdit":
                         IsEditing = true;
@@ -741,7 +743,7 @@ namespace Wpf256.CustomControls
 
             if (CurrentCell.Column != null)
             {
-                if (CanUserDeleteRows & e.Key == Key.Delete & CurrentCell.Column.DisplayIndex == FirstColumnEditable & !IsEditing)
+                if (IsCanUserDeleteRows & e.Key == Key.Delete & CurrentCell.Column.DisplayIndex == FirstColumnEditable & !IsEditing)
                 {
                     RowDelete();
                 }

@@ -188,10 +188,10 @@ namespace AppERP
                 DateIni.IsEnabled = false;
                 DateEnd.IsEnabled = false;
                 btnSearch.IsEnabled = false;
-                foreach (Wpf256.CustomControls.bcDataGrid dtg in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(CheckT))
+                foreach (Wpf256.CustomControls.ceDataGrid dtg in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(CheckT))
                 {
                     dtg.IsReadOnly = true;
-                    dtg.CanUserDeleteRows = true;
+                    dtg.IsCanUserDeleteRows = true;
                     dtg.SelectedIndex = 0;
                 }
             }
