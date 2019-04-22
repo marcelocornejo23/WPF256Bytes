@@ -16,7 +16,7 @@
 
     <DataTemplate x:Key="RowHeaderTemplateAdd">
         <Border Style="{DynamicResource DataGridBorRowHeaderStyle}" Height="20">
-            <TextBlock  Width="15"
+            <TextBlock  Width="15" Tag="NewRow"
                 ToolTip="Ingrese Un Nuevo Registro">
                 <Path Margin="2,2,2,2"
 				    HorizontalAlignment="Center"

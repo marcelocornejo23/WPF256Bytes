@@ -664,8 +664,6 @@ namespace Wpf256.CustomControls
             bool OneRow = Items.Count > 1 & ItemsSource.Cast<Edl256.dgRow>().ToList().Count > 1 ? false : true;
             IsEditing = false;
             string RowHeaderTemplate = "RowHeaderTemplateDefault";
-            //if (!IsReadOnly)
-            //{
             bool IsValid = true;
             bool IsLocked = false;
             if (dgRow.Item != CollectionView.NewItemPlaceholder)
@@ -712,7 +710,6 @@ namespace Wpf256.CustomControls
                         break;
                 }
             }
-            //}
             dgRow.HeaderTemplate = (DataTemplate)this.FindResource(RowHeaderTemplate);
             dgRow.UpdateLayout();
         }
@@ -816,17 +813,24 @@ namespace Wpf256.CustomControls
                     {
                         if (!obj.IsLocked)
                         {
-                            //ARREGLAR DELETE PRIMER FILA
-                            int toto = Items.Count;
-                            int pepe = ItemsSource.Cast<Edl256.dgRow>().ToList().Count;
-                            DeleteRow = (SelectedIndex < ItemsSource.Cast<Edl256.dgRow>().ToList().Count - 1)? true : false;
-                            //DeleteRow = (SelectedIndex < RowsCount - 1) ? true : false;
-                            //int pipi =row
-                            //if (SelectedIndex == 0 & Items.Count > 1) DeleteRow = true;
-                            //DeleteRow = (SelectedIndex < ItemsSource.Cast<Edl256.dgRow>().ToList().Count - 1) ? true : false;
+                            // en DataTemplate x:Key="RowHeaderTemplateAdd" agrego el Tag="NewRow" que me indica
+                            // que tengo un renglon nuevo por lo tanto puedo borrar el renglon actual
+                            // sin riesgo a quedarme sin renglones en la grilla
+                            bool IsExistNewRow = false;
+                            foreach (FrameworkElement fe in ControlsHelper.FindVisualChildren<FrameworkElement>(this))
+                            {
+                                if(fe.Tag!=null)
+                                {
+                                    if (fe.Tag.ToString() == "NewRow" & fe.IsVisible)
+                                    {
+                                        IsExistNewRow = true;
+                                        break;
+                                    }
+                                }
+                            }
                             //sino se pueden agregar filas entonces no se blanquea la ultima y se trata en el evento ruteado
                             //esto lo utilizo en la grilla de los archivos adjuntos
-                            if (DeleteRow || !CanUserAddRows)
+                            if (IsExistNewRow || !CanUserAddRows)
                             {
                                 RaiseEvent(new RoutedEventArgs(DataGridRowDeleteEvent));
                             }
