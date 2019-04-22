@@ -56,7 +56,7 @@
 				    HorizontalAlignment="Center"
 				    VerticalAlignment="Center"
 				    Data="M17.000013,13.799999L17.000013,29 20.699968,29 20.699968,13.799999z M7.3999692,13.799999L7.3999692,29 11.099984,29 11.099984,13.799999z M2.0000014,11.200001L26.099997,11.200001 26.099997,32 2.0000014,32z M8.0000068,0L20.099993,0 20.099993,3.9000015 28.099999,3.9000015 28.099999,8 0,8 0,3.9000015 8.0000068,3.9000015z"
-				    Fill="{DynamicResource SelectedBackgroundBrush}">
+				    Fill="Black">
                     <Path.LayoutTransform>
                         <ScaleTransform ScaleX="0.3" ScaleY="0.3"/>
                     </Path.LayoutTransform>                
@@ -97,9 +97,25 @@
                 </Path>
             </TextBlock>
         </Border>
-    </DataTemplate>    
-    
+    </DataTemplate>
+
     <DataTemplate x:Key="RowHeaderTemplateDefault">
+        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}" Height="20">
+            <TextBlock  Width="15">
+                <Path Margin="2,2,2,2"
+				    HorizontalAlignment="Center"
+				    VerticalAlignment="Center"
+				    Data="M22.014996,10.204013L23.449993,11.597013 13.512005,21.845022 8.4560118,17.863018 9.6940098,16.292017 13.332006,19.157019z M15.937988,2C8.2529907,2,2,8.2520142,2,15.937988L2,16.062988C2,23.747986,8.2529907,30,15.937988,30L16.062988,30C23.747986,30,30.000977,23.747986,30.000977,16.062988L30.000977,15.937988C30.000977,8.2520142,23.747986,2,16.062988,2z M15.937988,0L16.062988,0C24.851013,0,32,7.1489868,32,15.937988L32,16.062988C32,24.851013,24.851013,32,16.062988,32L15.937988,32C7.1499634,32,0,24.851013,0,16.062988L0,15.937988C0,7.1489868,7.1499634,0,15.937988,0z"
+				    Fill="{DynamicResource SelectedBackgroundBrush}">
+                    <Path.LayoutTransform>
+                        <ScaleTransform ScaleX="0.3" ScaleY="0.3"/>
+                    </Path.LayoutTransform>                
+                </Path>
+            </TextBlock>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="xRowHeaderTemplateDefault">
         <Border Style="{DynamicResource DataGridBorRowHeaderStyle}" Height="20">
             <TextBlock 
                 Margin="0"

@@ -69,6 +69,11 @@
             valWidth="175"
             cntIsRequired="true"
             Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="6" x:Name="OwnChecks" 
+            HorizontalAlignment="Left" Key="Cheques Propios:"
+            cntMargin="300,0,10,0" lblWidth="85"
+            valBinding="True"      
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <local:ccCboAccounts Grid.Row="7" x:Name="AccDeuID" 
             Key="Cuenta Deudora:" 
             cntTabOrder="6"

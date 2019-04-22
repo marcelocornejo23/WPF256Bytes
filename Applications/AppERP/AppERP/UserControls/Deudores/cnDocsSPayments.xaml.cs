@@ -111,6 +111,7 @@ namespace AppERP
                     obj.IvaName = oCustomer.IvaName;
                     obj.PayTypeID = oCustomer.PayTypeID;
                     obj.PayTypeName = oCustomer.PayTypeName;
+                    obj.OwnChecks = (bool)oCustomer.OwnChecks;
                     _CustIvaID = oCustomer.IvaID;
                     if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
                     {

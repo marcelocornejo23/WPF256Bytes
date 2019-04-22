@@ -689,7 +689,9 @@ namespace Wpf256.CustomControls
                         if (dgRow.Item == CollectionView.NewItemPlaceholder)
                         {
                             if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update))
+                            {
                                 RowHeaderTemplate = "RowHeaderTemplateAdd";
+                            }
                         }
                         else
                             RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
@@ -702,11 +704,11 @@ namespace Wpf256.CustomControls
                         break;
                     case "CellEditEnding":
                         RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                            CanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
+                            (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & IsCanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
                         break;
                     case "IsReadOnlyChanged":
                         RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                            CanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
+                            (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & IsCanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
                         break;
                 }
             }
@@ -817,7 +819,11 @@ namespace Wpf256.CustomControls
                             //ARREGLAR DELETE PRIMER FILA
                             int toto = Items.Count;
                             int pepe = ItemsSource.Cast<Edl256.dgRow>().ToList().Count;
-                            DeleteRow = (SelectedIndex < ItemsSource.Cast<Edl256.dgRow>().ToList().Count - 1) ? true : false;
+                            DeleteRow = (SelectedIndex < ItemsSource.Cast<Edl256.dgRow>().ToList().Count - 1)? true : false;
+                            //DeleteRow = (SelectedIndex < RowsCount - 1) ? true : false;
+                            //int pipi =row
+                            //if (SelectedIndex == 0 & Items.Count > 1) DeleteRow = true;
+                            //DeleteRow = (SelectedIndex < ItemsSource.Cast<Edl256.dgRow>().ToList().Count - 1) ? true : false;
                             //sino se pueden agregar filas entonces no se blanquea la ultima y se trata en el evento ruteado
                             //esto lo utilizo en la grilla de los archivos adjuntos
                             if (DeleteRow || !CanUserAddRows)

@@ -20,7 +20,7 @@
             cntIsRequired="False" cntValidate="True"
             UniqueErrorMsg="LOS CHEQUES NO PUEDEN REPETIRSE"
             cntDescription="CHEQUES RECIBIDOS" CanUserAddRows="False"
-            DataGridRowDelete="dtgDetail_DataGridRowDelete"  
+            DataGridRowDelete="dtgDetail_DataGridRowDelete" 
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <cc:dgTemplateColumn Header="BANCO" Width="140" IsReadOnly="False">
@@ -32,6 +32,7 @@
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
                             <erp:dgCboBankCheckT x:Name="cbo" dtgRowReset="True" 
+                                RaiseValueChanged="Cbo_RaiseValueChanged"
                                 Style="{DynamicResource findgBankCheckTStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>

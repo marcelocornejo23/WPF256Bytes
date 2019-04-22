@@ -17,7 +17,7 @@ As
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),
 		a.email,a.phone,a.fax,a.contact,a.schedule,a.note,
-		a.discount1,a.discount2,a.discfinc,
+		a.discount1,a.discount2,a.discfinc,a.ownchecks,
 		a.upduser,a.upddate,a.creuser,a.credate,
 		AccDeuName=isnull(c.Name,''),AccAcrName=isnull(d.Name,''),
 		Vacations=case when VacationsDateIni is not null and VacationsDateEnd is not null

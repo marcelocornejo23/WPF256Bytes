@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -25,6 +26,7 @@ namespace EdlERP.Finanzas
         private string _provinceid;
         private string _accountid;
         private string _accountname;
+        private bool _own;
 
         #region Properties
         public int TBankID
@@ -56,6 +58,11 @@ namespace EdlERP.Finanzas
         {
             get { return _hsa; }
             set { _hsa = value; RaisePropertyChanged("Hsa"); }
+        }
+        public bool Own
+        {
+            get { return _own; }
+            set { _own = value; RaisePropertyChanged("Own"); }
         }
         public string CityName
         {
@@ -852,6 +859,7 @@ namespace EdlERP.Finanzas
         private decimal _amount;
         private int _copies;
         private bool? _closed;
+        public bool OwnChecks;
         #endregion
 
         #region Properties

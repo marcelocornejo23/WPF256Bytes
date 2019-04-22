@@ -51,5 +51,16 @@ namespace AppERP
             obj.ItemsList();
         }
         #endregion
+
+        #region Cbo_RaiseValueChanged
+        private void Cbo_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            if (this.DataContext != null)
+            {
+                EdlERP.Finanzas.cmDocFincBase objDoc = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
+                if (objDoc.ChecTBook.Count > 0) objDoc.ChecTBook[objDoc.ChecTBook.Count - 1].Own = objDoc.OwnChecks;
+            }
+        }
+        #endregion
     }
 }
