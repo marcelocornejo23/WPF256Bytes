@@ -691,12 +691,15 @@ namespace Wpf256
             Boolean Flag = false;
             try
             {
-                if (_oBrl.ActData(_oEntContext, null, false, bcApplication._UserLog) != -1)
+                if (_oBrl.ActData(_oEntContext, false, false, bcApplication._UserLog) != -1)
                 {
+                    Wpf256.InpcHelper.SetProperty(_oEntContext, "Active", false);
                     Wpf256.InpcHelper.SetProperty(_oEntContext, "Enabled", false);
                     // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                     InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                     _ItemEnable = false;
+                    _ItemActive = false;
+                    tbStateRefresh();
                     tbEnableRefresh();
                     Flag = true;
                     ChildWindowRefresh();

@@ -143,7 +143,7 @@
             </DataTrigger>
             <!--anulaciones-->
             <DataTrigger Binding="{Binding Flag}" Value="A">
-                <Setter Property="Background" Value="LightGray" />
+                <Setter Property="Background" Value="DarkSlateGray" />
                 <Setter Property="Foreground" Value="Black"/>
             </DataTrigger>
             <!--cancelados-->

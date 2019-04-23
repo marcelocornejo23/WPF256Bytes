@@ -38,10 +38,6 @@
             Style="{DynamicResource btnDetourStyle}" Content=""
             Click="btn_Click"/>
         <erp:ccCboStdDoc Grid.Row="0" x:Name="StdID" 
-            valBinding="true" cntKeyQuery="E" 
-            Key="Estado:" cntIsReadOnly="True"
-            lblWidth="40" valWidth="100" 
-            cntIsGridQuery="true" cntMargin="20,0,0,0" 
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+            Style="{DynamicResource genStateStyle}"/>       
     </Grid>
 </UserControl>
