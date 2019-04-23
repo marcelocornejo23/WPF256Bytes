@@ -279,57 +279,6 @@
         <Setter Property="txtStringFormatDisabled" Value="000000000;;#########"/>
     </Style>
 
-    <Style x:Key="StdComboBoxStyle" TargetType="{x:Type cc:ccLblComboBox}">
-        <Setter Property="HorizontalAlignment" Value="Left"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type cc:ccLblComboBox}">
-                    <Grid Name="grd" HorizontalAlignment="Left">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Name="col1"/>
-                            <ColumnDefinition Name="col2"/>
-                        </Grid.ColumnDefinitions>
-                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,5,0" Style="{DynamicResource ComboBoxStyle}"
-                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
-                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                        <cc:bcComboBox x:Name="cbo" Grid.Column="1" HorizontalAlignment="Left"
-                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
-                            UpdateSourceTrigger=PropertyChanged}" Tag="CANCELADO"
-                            Style="{DynamicResource ComboBoxBaseStyle}"           
-                            ItemContainerStyle="{DynamicResource ComboBoxItemBaseStyle}"
-                            VerticalAlignment="Top" VerticalContentAlignment="Center">
-                            <!--<ControlTemplate>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="Tag" Value="CANCELADO">
-                                        <Setter Property="Background" Value="DarkBlue" />
-                                        <Setter Property="Foreground" Value="White"/>
-                                    </Trigger>
-                                    <Trigger Property="Tag" Value="">
-                                        <Setter Property="Background" Value="White" />
-                                        <Setter Property="Foreground" Value="Black"/>
-                                    </Trigger>                                    
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>-->
-                        </cc:bcComboBox>
-                    </Grid>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style x:Key="genStateStyle" TargetType="{x:Type cc:ccLblComboBox}" 
-        BasedOn="{StaticResource StdComboBoxStyle}">
-        <Setter Property="Key" Value="Estado:"/>
-        <Setter Property="cntKeyQuery" Value="E"/>        
-        <Setter Property="valBinding" Value="True"/>
-        <Setter Property="lblWidth" Value="40"/>
-        <Setter Property="valWidth" Value="100"/>
-        <Setter Property="cntIsReadOnly" Value="True"/>
-        <Setter Property="cntIsGridQuery" Value="True"/>
-        <Setter Property="cntMargin" Value="20,0,0,0"/>
-        <Setter Property="cboSelectedValuePath" Value="IdStr"/>
-    </Style>
-
     <Style x:Key="genPriorityStyle" TargetType="{x:Type cc:ccLblComboBox}" 
         BasedOn="{StaticResource LbvComboBoxStyle}">
         <Setter Property="Key" Value="Prioridad:"/>
