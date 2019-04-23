@@ -29,6 +29,10 @@
             Key="Localidad:" cntTabOrder="7" Visibility="Collapsed"
             valWidth="120" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
+            Key="Estado:" Visibility="Collapsed" 
+            valWidth="20" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccPopupExpander Grid.Row="0" Margin="10,0,10,0"   
             IsEntity="True" Height="75"               
             BarTitle="    P R O V E E D O R"   

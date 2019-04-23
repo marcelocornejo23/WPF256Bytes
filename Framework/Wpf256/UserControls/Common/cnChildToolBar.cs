@@ -345,13 +345,13 @@ namespace Wpf256
                         else obj.name = ctr.Name;
                         if (AddColumn)
                         {
-                            obj.header = obj.name == "Active" || obj.name == "State" ? ctr.Key.Substring(0,1).ToUpper() :
+                            obj.header = obj.name == "Active" || obj.name == "StdId" ? ctr.Key.Substring(0,1).ToUpper() :
                                 ctr.cntKeyQuery != "" ? ctr.cntKeyQuery.ToUpper() : ctr.Key.Substring(0, ctr.Key.Length - 1).ToUpper();
                             obj.classname = classname;
                             obj.stringformat = ctr.txtStringFormatDisabled;
                             obj.width = ctr.valQueryWidth != 0 ? ctr.valQueryWidth : ctr.valWidth;
                             obj.alignment = ctr.txtTextAlignment;
-                            obj.ordnum = obj.name == "Active" || obj.name == "State" ? 99 : ctr.cntTabOrder;
+                            obj.ordnum = obj.name == "Active" || obj.name == "StdId" ? 99 : ctr.cntTabOrder;
                             _oGrdCollection.Add(obj);
                         }
                     }

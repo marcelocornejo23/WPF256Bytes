@@ -33,6 +33,10 @@
             Key="Localidad:" cntTabOrder="5" Visibility="Collapsed"
             valWidth="120" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
+            Key="Estado:" Visibility="Collapsed" 
+            valWidth="20" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
         <Grid Grid.Row="0" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>

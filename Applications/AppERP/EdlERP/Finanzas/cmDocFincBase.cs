@@ -1013,6 +1013,14 @@ namespace EdlERP.Finanzas
         public override string ValidLocked()
         {
             string RetVal = "";
+            if (ChecTBook.Where(x => x.IsLocked).ToList().Count() > 0)
+                RetVal += "Existen Cheques de Terceros que han sido Procesados en Otros Comprobantes";
+            if (ChecPBook.Where(x => x.IsLocked).ToList().Count() > 0)
+                RetVal += "Existen Cheques Propios que han sido Procesados en Otros Comprobantes" + (RetVal.Length > 0 ? Environment.NewLine : "");
+            if (TranPBook.Where(x => x.IsLocked).ToList().Count() > 0)
+                RetVal += "Existen Transferencias Propias que han sido Procesadas en Otros Comprobantes" + (RetVal.Length > 0 ? Environment.NewLine : "");
+            if (ChecPBook.Where(x => x.IsLocked).ToList().Count() > 0)
+                RetVal += "Existen Transferencias Recibidas que han sido Procesadas en Otros Comprobantes" + (RetVal.Length > 0 ? Environment.NewLine : "");
             return RetVal;
         }
         #endregion

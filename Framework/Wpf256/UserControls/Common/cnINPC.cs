@@ -178,6 +178,7 @@ namespace Wpf256
             if (cntAllowBtnState & _ItemActive != itemActive)
             {
                 _ItemActive = itemActive;
+                tbStateRefresh();
                 windowRefresh = true;
             }
             bool itemEnable = true;
@@ -253,6 +254,15 @@ namespace Wpf256
                             _ItemActive = itemActive;
                             tbStateRefresh();
                             windowRefresh = true;
+                        }
+                        if(_IsCnDocs)
+                        {
+                            bool itemClosed = Wpf256.InpcHelper.GetValuePropertyBool(_oEntContext, "Closed");
+                            if (!_ItemEnable != itemClosed)
+                            {
+                                _ItemEnable = !itemClosed;
+                                windowRefresh = true;
+                            }
                         }
                     }
                     // actualiza el boton tbEnable si cambio el valor de Enabled
@@ -1237,7 +1247,7 @@ namespace Wpf256
         {
             string RetVal = "";
             Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
-            if ((bool)obj.Closed) return "Este Comprobante ha sido Cerrado en un Periodo Anterior";
+            if ((bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
             RetVal = obj.ValidLocked();
             return RetVal;
         }

@@ -7,7 +7,7 @@
     xmlns:cc="clr-namespace:Wpf256.CustomControls" 
     FocusManager.IsFocusScope="True"
     ui:InputBindingsBehavior.TakesInputBindingPrecedence="True"                  
-    Style="{DynamicResource ChildWindowStyle}"                   
+    Style="{DynamicResource DocsWindowStyle}"                   
     mc:Ignorable="d" d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildWindow" VerticalAlignment="Top"
         KeyboardNavigation.TabNavigation="Contained">
