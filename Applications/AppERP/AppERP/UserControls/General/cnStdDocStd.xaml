@@ -64,7 +64,7 @@
                                 Template="{StaticResource ComboBoxTextBox}"
                                 HorizontalAlignment="Stretch" 
                                 VerticalAlignment="Center" 
-                                Margin="0,3,20,3" 
+                                Margin="5,3,20,3" 
                                 Focusable="True" 
                                 SelectionBrush="Transparent"
                                 Background="{DynamicResource ControlBackgroundBrush}"
@@ -129,7 +129,7 @@
                                     <Condition Property="Text" Value="ANULADO"/>
                                 </MultiTrigger.Conditions>
                                 <Setter TargetName="Border_EditableTextBox" Property="Background" Value="DarkSlateGray"/>
-                                <Setter TargetName="PART_EditableTextBox" Property="Foreground" Value="Black"/>
+                                <Setter TargetName="PART_EditableTextBox" Property="Foreground" Value="White"/>
                             </MultiTrigger>
                             <MultiTrigger>
                                 <MultiTrigger.Conditions>
@@ -164,16 +164,16 @@
                                 <Setter TargetName="DropDownBorder" Property="CornerRadius" Value="0"/>
                                 <Setter TargetName="DropDownBorder" Property="Margin" Value="0,2,0,0"/>
                             </Trigger>
-                            <Trigger Property="IsMouseOver" Value="false">
-                                <!--<Setter TargetName="ToggleButton" Property="Visibility" Value="Hidden"/>-->
+                            <!--<Trigger Property="IsMouseOver" Value="false">
+                                --><!--<Setter TargetName="ToggleButton" Property="Visibility" Value="Hidden"/>--><!--
                                 <Setter TargetName="PART_EditableTextBox" Property="Margin" Value="0,0,0,0"/>
                                 <Setter TargetName="Border_EditableTextBox" Property="Margin" Value="0,0,0,0"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="true">
-                                <!--<Setter TargetName="ToggleButton" Property="Visibility" Value="Visible"/>-->
+                                --><!--<Setter TargetName="ToggleButton" Property="Visibility" Value="Visible"/>--><!--
                                 <Setter TargetName="PART_EditableTextBox" Property="Margin" Value="0,0,20,0"/>
                                 <Setter TargetName="Border_EditableTextBox" Property="Margin" Value="0,0,20,0"/>
-                            </Trigger>
+                            </Trigger>-->
                             <Trigger Property="IsEditable"  Value="true">
                                 <Setter Property="IsTabStop" Value="false"/>
                                 <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/>
