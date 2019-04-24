@@ -31,6 +31,7 @@ namespace BrlERP
                     oEntity.CheckDate = (DateTime)dr["CheckDate"];
                     oEntity.DepoDate = (DateTime)dr["DepoDate"];
                     oEntity.BankDate = (DateTime)dr["BankDate"];
+                    oEntity.DocIDB = Convert.ToInt32(dr["DocIDB"].ToString());
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.Hsa = Bdl256.fnHelper.ConvertToInt32(dr["Hsa"]);

@@ -27,6 +27,7 @@ namespace EdlERP
         private string _city;
         private string _currency;
         private bool? _own;
+        private int _docidb;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int TBankID
@@ -128,6 +129,11 @@ namespace EdlERP
         {
             get { return _own; }
             set { _own = value; RaisePropertyChanged("Own"); }
+        }
+        public int DocIDB
+        {
+            get { return _docidb; }
+            set { _docidb = value; RaisePropertyChanged("DocIDB"); }
         }
     }
 }

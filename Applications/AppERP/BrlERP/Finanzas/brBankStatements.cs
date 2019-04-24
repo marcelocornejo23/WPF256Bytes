@@ -768,6 +768,8 @@ namespace BrlERP.Finanzas
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountDebCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDebCre"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.IsLocked = Bdl256.fnHelper.ConvertToBool(dr["IsLocked"]);
+                    oEntity.MsgLocked = dr["MsgLocked"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.BankDate));

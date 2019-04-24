@@ -1477,6 +1477,16 @@ namespace EdlERP.Finanzas
             return oValBook;
         }
         #endregion
+
+        #region ValidLocked
+        public override string ValidLocked()
+        {
+            string RetVal = "";
+            if (TranTSumm.Where(x => x.IsLocked).ToList().Count() > 0)
+                RetVal += "Existen Transferencias Recbidas que han sido Procesadas en Otros Comprobantes";
+            return RetVal;
+        }
+        #endregion
     }
 }
 

@@ -24,6 +24,7 @@ namespace EdlERP
         private string _city;
         private int _cityid;
         private int _currencyid;
+        private int _docidb;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int TBankID
@@ -110,6 +111,11 @@ namespace EdlERP
         {
             get { return _currencyid; }
             set { _currencyid = value; RaisePropertyChanged("CurrencyID"); }
+        }
+        public int DocIDB
+        {
+            get { return _docidb; }
+            set { _docidb = value; RaisePropertyChanged("DocIDB"); }
         }
     }
 }
