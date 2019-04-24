@@ -23,6 +23,7 @@ CREATE TABLE [fin].[TransPBook](
 	[BankID] [fin].[BankID] NOT NULL,
 	[TTypeID] [fin].[TTypeID] NOT NULL,
 	[BankDate] [date] NULL,
+	[DocIDB] [int] NOT NULL Default(0),
 	[Amount] [money] NOT NULL,
 	[Doc] [gen].[DocAccount] NOT NULL,
 	[DocID] [gen].[DocID] NOT NULL,

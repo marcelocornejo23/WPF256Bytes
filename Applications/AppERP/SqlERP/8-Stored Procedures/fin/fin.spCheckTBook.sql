@@ -18,7 +18,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[vCheckTBook]'
 		Set @Columns='TBankID,bankid,bankname,checknum,checkdate,depodate,
-			bankdate,hsa,own,docidi,doci,docido,doco,stdid,
+			bankdate,docidb,hsa,own,docidi,doci,docido,doco,stdid,
 			currency,currencyid,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

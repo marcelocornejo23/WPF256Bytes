@@ -8,7 +8,7 @@ GO
 
 Create Procedure [fin].[uspUpdDocsTransTBook]
 (
-	@DocAccount char(15),@DocID int,
+	@DocAccount char(15),@DocID int,@DocDate date,
 	@XmlPath varchar(100),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
 )
@@ -23,13 +23,14 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [fin].[TransTBook]
-				Set DocO='',DocIDO=0
+				Set DocO='',DocIDO=0,DocDate=null
 				From [fin].[TransTBook]
 				Where DocIDO=@DocID and TBankID not in 
 				(Select TBankID From OpenXml 
 					(@iDoc,@XmlPath,2) With (TBankID int))
 			Update [fin].[TransTBook]
-				Set DocO=@DocAccount,DocIDO=@DocID
+				Set DocO=@DocAccount,DocIDO=@DocID,
+					DocDate=@DocDate
 				From [fin].[TransTBook] y,
 				OpenXml (@iDoc,@XmlPath,2) With (TBankID int) z
 				Where y.TBankID=z.TBankID

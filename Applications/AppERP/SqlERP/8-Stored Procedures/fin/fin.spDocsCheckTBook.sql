@@ -99,8 +99,14 @@ Begin
 			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 			a.CurrencyID,Currency=isnull(d.Currency,''),
 			CurrencyName=isnull(d.Name,''),
-			IsLocked=case when @DocTyp in ('RE','IV') and a.DocIDO<>0 then 1 else 0 end,
-			MsgLocked=case when @DocTyp in ('RE','IV') and a.DocIDO<>0 then a.DocO else '' end
+			IsLocked=case when @DocTyp in ('RE','IV') and a.DocIDO<>0 then 1 
+				when a.DocIDB<>0 then 1 else 0 end,
+			MsgLocked=case when @DocTyp in ('RE','IV') and a.DocIDO<>0 
+				then a.DocO+' '+Convert(nvarchar(MAX), a.UpdDate, 3)
+				when a.DocIDB>0 then 'CBX'+
+				Right('00000000'+Convert(varchar(8),a.DocIDB),8)+' '+
+				Convert(nvarchar(MAX), a.BankDate, 3)
+				else '' end
 			From [fin].[CheckTBook] a
 			Left Outer Join [fin].[Banks] b On a.BankID=b.BankID
 			Left Outer Join [gen].[Cities] c On a.CityID=c.CityID

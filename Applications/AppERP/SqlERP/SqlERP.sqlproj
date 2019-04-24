@@ -244,6 +244,12 @@
     <None Include="4-Triggers Foreing Key\fin\fin.trBankStatements.sql" />
     <None Include="4-Triggers Foreing Key\fin\fin.trBankBook.sql" />
     <None Include="4-Triggers Foreing Key\fin\fin.trTransTBook.sql" />
+    <None Include="0-Data Base\256ERP.ConvertDate.sql" />
+    <None Include="6-Views\fin\fin.vCashBook.sql" />
+    <None Include="6-Views\fin\fin.vTransTBook.sql" />
+    <None Include="6-Views\fin\fin.vTransPBook.sql" />
+    <None Include="6-Views\fin\fin.vTransFBook.sql" />
+    <None Include="6-Views\fin\fin.vCheckFBook.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

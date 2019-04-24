@@ -75,7 +75,7 @@ Begin
 			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
 			Exec sp_xml_removedocument @iDoc
 			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@XmlPathTranT,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@DocDate,@XmlPathTranT,@XmlEntity,@UserLog
 			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
 			Exec [sal].[uspUpdDocsAccRel] @DocAccount,@DocID,@XmlPathAccRel,@XmlEntity,@UserLog
@@ -143,7 +143,7 @@ Begin
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@XmlPathTranT,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@DocDate,@XmlPathTranT,@XmlEntity,@UserLog
 			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
 			Exec [sal].[uspUpdDocsAccRel] @DocAccount,@DocID,@XmlPathAccRel,@XmlEntity,@UserLog

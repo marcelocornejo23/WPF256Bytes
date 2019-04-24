@@ -26,6 +26,7 @@ CREATE TABLE [fin].[CashBook](
 	[Doc] [gen].[DocAccount] NOT NULL,
 	[DocID] [gen].[DocID] NOT NULL,
 	[DocDate] [date] NOT NULL,
+	[DocIDB] [int] NOT NULL Default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_fin.CashBook] PRIMARY KEY CLUSTERED 
 ([TBankID] ASC

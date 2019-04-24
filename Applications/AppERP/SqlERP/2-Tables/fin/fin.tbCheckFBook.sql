@@ -25,6 +25,7 @@ CREATE TABLE [fin].[CheckFBook](
 	[CheckDate] [date] NOT NULL,
 	[DepoDate] [date] NOT NULL,
 	[BankDate] [date] NULL,
+	[DocIDB] [int] NOT NULL Default(0),
 	[Hsa] [tinyint] NOT NULL default(0),
 	[Own] [bit] NOT NULL default(1),
 	[Amount] [money] NOT NULL,

@@ -76,7 +76,7 @@ Begin
 					With (AccountID char(7),Amount money)
 			Exec sp_xml_removedocument @iDoc
 			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@XmlPathTranT,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@DocDate,@XmlPathTranT,@XmlEntity,@UserLog
 			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 		Commit Transaction
@@ -145,7 +145,7 @@ Begin
 					With (AccountID char(7),Amount money)
 			Exec sp_xml_removedocument @iDoc
 			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@XmlPathTranT,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@DocDate,@XmlPathTranT,@XmlEntity,@UserLog
 			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 		Commit Transaction

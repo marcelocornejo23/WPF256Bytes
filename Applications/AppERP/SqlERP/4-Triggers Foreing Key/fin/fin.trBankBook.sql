@@ -1,4 +1,8 @@
 ﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[fin].[ufnGetDocIDB]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION [fin].[ufnGetDocIDB]
+IF EXISTS (SELECT * FROM sysobjects WHERE id = 
 	object_id(N'[fin].[ufnGetBankDate]') 
     AND xtype IN (N'FN', N'IF', N'TF'))
     DROP FUNCTION [fin].[ufnGetBankDate]
@@ -6,6 +10,23 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
 	object_id(N'[fin].[ufnGetCheckStd]') 
     AND xtype IN (N'FN', N'IF', N'TF'))
     DROP FUNCTION [fin].[ufnGetCheckStd]
+GO
+
+Create Function [fin].[ufnGetDocIDB]
+(
+	@TBankID int,@TypeID tinyint,@DocID int
+)
+Returns Int
+As
+Begin
+	Declare @RetVal Int
+	Set @RetVal=(Select Top 1 DocID From [fin].[BankBook]	
+		Where TBankID=@TBankID and TypeID=@TypeID	
+			and DocID<>@DocID
+		Order By BankDate Desc)
+	If @RetVal Is Null Set @RetVal=0
+	Return @RetVal
+End
 GO
 
 Create Function [fin].[ufnGetBankDate]
@@ -59,33 +80,33 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Update [fin].[CheckTBook]
-			Set BankDate=i.BankDate,
+			Set BankDate=i.BankDate,DocIDB=i.DocID,
 				StdID=case when i.IsDebit=1 then 'R' else ' ' end
 			From [fin].[CheckTBook] x, Inserted i
 			Where i.TypeID=1 and x.TBankID=i.TBankID
 		Update [fin].[CheckPBook]
-			Set BankDate=i.BankDate,
+			Set BankDate=i.BankDate,DocIDB=i.DocID,
 				StdID=case when i.IsDebit=0 then 'R' else ' ' end
 			From [fin].[CheckPBook] x, Inserted i
 			Where i.TypeID=2 and x.TBankID=i.TBankID
 		Update [fin].[TransPBook]
-			Set BankDate=i.BankDate
+			Set BankDate=i.BankDate,DocIDB=i.DocID
 			From [fin].[TransPBook] x, Inserted i
 			Where i.TypeID=4 and x.TBankID=i.TBankID
 		Update [fin].[CashBook]
-			Set BankDate=i.BankDate
+			Set BankDate=i.BankDate,DocIDB=i.DocID
 			From [fin].[CashBook] x, Inserted i
 			Where i.TypeID=5 and x.TBankID=i.TBankID
 		Update [fin].[CheckFBook]
-			Set BankDate=i.BankDate
+			Set BankDate=i.BankDate,DocIDB=i.DocID
 			From [fin].[CheckFBook] x, Inserted i
 			Where i.TypeID=8 and x.TBankID=i.TBankID
 		Update [fin].[TransTBook]
 			Set BankDate=i.BankDate
 			From [fin].[TransTBook] x, Inserted i
-			Where i.TypeID=9 and x.TBankID=i.TBankID
+			Where i.TypeID=3 and x.TBankID=i.TBankID
 		Update [fin].[TransFBook]
-			Set BankDate=i.BankDate
+			Set BankDate=i.BankDate,DocIDB=i.DocID
 			From [fin].[TransFBook] x, Inserted i
 			Where i.TypeID=9 and x.TBankID=i.TBankID
 	End Try
@@ -105,25 +126,25 @@ Begin
 		If Update(BankDate)
 			Begin
 				Update [fin].[CheckTBook]
-					Set BankDate=i.BankDate,
+					Set BankDate=i.BankDate,DocIDB=i.DocID,
 						StdID=case when i.IsDebit=1 then 'R' else ' ' end
 					From [fin].[CheckTBook] x, Inserted i
 					Where i.TypeID=1 and x.TBankID=i.TBankID
 				Update [fin].[CheckPBook]
-					Set BankDate=i.BankDate,
+					Set BankDate=i.BankDate,DocIDB=i.DocID,
 						StdID=case when i.IsDebit=0 then 'R' else ' ' end
 					From [fin].[CheckPBook] x, Inserted i
 					Where i.TypeID=2 and x.TBankID=i.TBankID
 				Update [fin].[TransPBook]
-					Set BankDate=i.BankDate
+					Set BankDate=i.BankDate,DocIDB=i.DocID
 					From [fin].[TransPBook] x, Inserted i
 					Where i.TypeID=4 and x.TBankID=i.TBankID
 				Update [fin].[CashBook]
-					Set BankDate=i.BankDate
+					Set BankDate=i.BankDate,DocIDB=i.DocID
 					From [fin].[CashBook] x, Inserted i
 					Where i.TypeID=5 and x.TBankID=i.TBankID
 				Update [fin].[CheckFBook]
-					Set BankDate=i.BankDate
+					Set BankDate=i.BankDate,DocIDB=i.DocID
 					From [fin].[CheckFBook] x, Inserted i
 					Where i.TypeID=8 and x.TBankID=i.TBankID
 				Update [fin].[TransTBook]
@@ -131,7 +152,7 @@ Begin
 					From [fin].[TransTBook] x, Inserted i
 					Where i.TypeID=9 and x.TBankID=i.TBankID
 				Update [fin].[TransFBook]
-					Set BankDate=i.BankDate
+					Set BankDate=i.BankDate,DocIDB=i.DocID
 					From [fin].[TransFBook] x, Inserted i
 					Where i.TypeID=9 and x.TBankID=i.TBankID
 			End
@@ -151,30 +172,36 @@ Begin
 	Begin Try
 		Update [fin].[CheckTBook]
 			Set BankDate=[fin].[ufnGetBankDate](x.TBankID,d.TypeID,d.DocID),
+				DocIDB=[fin].[ufnGetDocIDB](x.TBankID,d.TypeID,d.DocID),
 				StdID=[fin].[ufnGetCheckStd](x.TBankID,d.TypeID,d.DocID)
 			From [fin].[CheckTBook] x, Deleted d
 			Where d.TypeID=1 and x.TBankID=d.TBankID
 		Update [fin].[CheckPBook]
 			Set BankDate=[fin].[ufnGetBankDate](x.TBankID,d.TypeID,d.DocID),
+				DocIDB=[fin].[ufnGetDocIDB](x.TBankID,d.TypeID,d.DocID),
 				StdID=[fin].[ufnGetCheckStd](x.TBankID,d.TypeID,d.DocID)
 			From [fin].[CheckPBook] x, Deleted d
 			Where d.TypeID=2 and x.TBankID=d.TBankID
 		Delete [fin].[TransTBook] Where TBankID In 
 			(Select TBankID From Deleted Where TypeID=3 and DocIDO=0)
 		Update [fin].[TransPBook]
-			Set BankDate=[fin].[ufnGetBankDate](x.TBankID,d.TypeID,d.DocID)
+			Set BankDate=[fin].[ufnGetBankDate](x.TBankID,d.TypeID,d.DocID),
+				DocIDB=[fin].[ufnGetDocIDB](x.TBankID,d.TypeID,d.DocID)
 			From [fin].[TransPBook] x, Deleted d
 			Where d.TypeID=4 and x.TBankID=d.TBankID
 		Update [fin].[CashBook]
-			Set BankDate=[fin].[ufnGetBankDate](x.TBankID,d.TypeID,d.DocID)
+			Set BankDate=[fin].[ufnGetBankDate](x.TBankID,d.TypeID,d.DocID),
+				DocIDB=[fin].[ufnGetDocIDB](x.TBankID,d.TypeID,d.DocID)
 			From [fin].[CashBook] x, Deleted d
 			Where d.TypeID=5 and x.TBankID=d.TBankID
 		Update [fin].[CheckFBook]
-			Set BankDate=[fin].[ufnGetBankDate](x.TBankID,d.TypeID,d.DocID)
+			Set BankDate=[fin].[ufnGetBankDate](x.TBankID,d.TypeID,d.DocID),
+				DocIDB=[fin].[ufnGetDocIDB](x.TBankID,d.TypeID,d.DocID)
 			From [fin].[CheckFBook] x, Deleted d
 			Where d.TypeID=8 and x.TBankID=d.TBankID
 		Update [fin].[TransFBook]
-			Set BankDate=[fin].[ufnGetBankDate](x.TBankID,d.TypeID,d.DocID)
+			Set BankDate=[fin].[ufnGetBankDate](x.TBankID,d.TypeID,d.DocID),
+				DocIDB=[fin].[ufnGetDocIDB](x.TBankID,d.TypeID,d.DocID)
 			From [fin].[TransFBook] x, Deleted d
 			Where d.TypeID=9 and x.TBankID=d.TBankID
 	End Try

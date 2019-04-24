@@ -5,7 +5,7 @@ GO
 Create View [fin].[vCheckTBook]
 As
 	Select a.TBankID,a.bankid,bankname=isnull(b.name,''),
-		a.checknum,a.checkdate,a.depodate,a.bankdate,
+		a.checknum,a.checkdate,a.depodate,a.bankdate,a.docidb,
 		a.currencyid,d.currency,checktype='T',a.cityID,
 		CityName=isnull(c.Name,''),ProvinceID=isnull(c.ProvinceID,''),
 		City=isnull(c.ProvinceID,'')+' '+isnull(c.Name,''),

@@ -9,7 +9,7 @@ As
 		b.currencyid,b.currency,checktype='P',
 		b.cityID,b.cityname,b.provinceid,b.bankaccount,
 		AccountID=b.AccPDebID,AccountName=isnull(c.name,''),
-		a.hsa,a.amount,a.doc,a.docid,a.stdid,
+		a.hsa,a.amount,a.doc,a.docid,a.stdid,a.docidb,
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [fin].[CheckPBook] a
 		Left Outer Join [fin].[vBankAccounts] b On a.bankid=b.bankid

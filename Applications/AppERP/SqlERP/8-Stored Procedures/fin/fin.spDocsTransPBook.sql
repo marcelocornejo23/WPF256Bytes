@@ -72,9 +72,10 @@ Begin
 			AccountID=isnull(b.AccPDebID,''),AccountName=isnull(e.Name,''),
 			b.CurrencyID,Currency=isnull(d.Currency,''),
 			CurrencyName=isnull(d.Name,''),
-			IsLocked=case when a.BankDate is null then 0 else 1 end,
-			MsgLocked=case when a.BankDate is null then '' else 
-				Convert(varchar(10),a.BankDate,103) end
+			IsLocked=case when a.DocIDB=0 then 0 else 1 end,
+			MsgLocked=case when a.DocIDB=0 then '' else 'CBX'+
+				Right('00000000'+Convert(varchar(8),a.DocIDB),8)+' '+
+				Convert(nvarchar(MAX), a.BankDate, 3) end
 			From [fin].[TransPBook] a
 			Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 			Left Outer Join [fin].[TransfTypes] c On a.TTypeID=c.TTypeID
