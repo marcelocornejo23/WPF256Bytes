@@ -26,6 +26,11 @@ namespace AppERP
             _oBrl = new BrlERP.brCrudCheckPBook();
             InitializeComponent();
         }
+
+        public override void Debug()
+        {
+            EdlERP.cmCheckPBook obj = (EdlERP.cmCheckPBook)_oEntContext;
+        }
     }
 }
 

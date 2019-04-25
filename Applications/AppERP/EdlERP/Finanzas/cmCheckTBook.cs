@@ -24,7 +24,11 @@ namespace EdlERP
         private string _stdid;
         private string _checktype;
         private string _bankname;
+        private string _cityname;
         private string _city;
+        private string _provinceid;
+        private string _provincename;
+        private string _citypostalcode;
         private string _currency;
         private bool? _own;
         private int _docidb;
@@ -120,10 +124,30 @@ namespace EdlERP
             get { return _bankname; }
             set { _bankname = value; RaisePropertyChanged("BankName"); }
         }
+        public string CityName
+        {
+            get { return _cityname; }
+            set { _cityname = value; RaisePropertyChanged("CityName"); }
+        }
+        public string CityPostalCode
+        {
+            get { return _citypostalcode; }
+            set { _citypostalcode = value; RaisePropertyChanged("CityPostalCode"); }
+        }
         public string City
         {
             get { return _city; }
             set { _city = value; RaisePropertyChanged("City"); }
+        }
+        public string ProvinceID
+        {
+            get { return _provinceid; }
+            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+        }
+        public string ProvinceName
+        {
+            get { return _provincename; }
+            set { _provincename = value; RaisePropertyChanged("ProvinceName"); }
         }
         public bool? Own
         {

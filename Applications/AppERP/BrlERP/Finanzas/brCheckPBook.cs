@@ -37,6 +37,10 @@ namespace BrlERP
                     oEntity.Hsa = Bdl256.fnHelper.ConvertToInt32(dr["Hsa"]);
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"].ToString());
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.CityPostalCode = dr["CityPostalCode"].ToString().Trim();
                     oEntity.CurrencyID = Bdl256.fnHelper.ConvertToInt32(dr["CurrencyID"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);

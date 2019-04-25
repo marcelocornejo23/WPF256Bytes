@@ -19,7 +19,8 @@ Begin
 		Set @Source='[fin].[vCheckTBook]'
 		Set @Columns='TBankID,bankid,bankname,checknum,checkdate,depodate,
 			amount,bankdate,docidb,hsa,own,docidi,doci,docido,doco,stdid,
-			cityid,city,own,currency,currencyid,upduser,upddate,creuser,credate' 
+			cityid,city,cityname,provinceid,provincename,citypostalcode,
+			own,currency,currencyid,upduser,upddate,creuser,credate'
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
