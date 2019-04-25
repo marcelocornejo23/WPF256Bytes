@@ -13,8 +13,6 @@ namespace EdlERP
         private int _subdiaid;
         private string _entdesc;
         private DateTime _entdate;
-        private bool _closed;
-
         public int EntryID
         {
             get { return _entryid; }
@@ -34,11 +32,6 @@ namespace EdlERP
         {
             get { return _entdate; }
             set { _entdate = value; RaisePropertyChanged("EntDate"); }
-        }
-        public bool Closed
-        {
-            get { return _closed; }
-            set { _closed = value; RaisePropertyChanged("Closed"); }
         }
     }
     #endregion

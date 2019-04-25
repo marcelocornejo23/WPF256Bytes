@@ -444,22 +444,22 @@ namespace Wpf256
                     }
                     else
                     {
-                        for (int i = 0; i < ctrl.Items.Count; i++)
+                        for (int i = 0; i < obj.Count; i++)
                         {
-                            DataGridRow row = DataGridHelper.GetRow(ctrl, i);
-                            if (row != null && Validation.GetHasError(row))
+                            if (!String.IsNullOrEmpty(obj[i].Error))
                             {
-                                ValidError = ctrl.UniqueErrorMsg;
+                                ValidError = obj[i].Error;
                                 break;
                             }
                         }
-                        if (!String.IsNullOrEmpty(ValidError))
+                        if (String.IsNullOrEmpty(ValidError))
                         {
-                            for (int i = 0; i < obj.Count; i++)
+                            for (int i = 0; i < ctrl.Items.Count; i++)
                             {
-                                if (!String.IsNullOrEmpty(obj[i].Error))
+                                DataGridRow row = DataGridHelper.GetRow(ctrl, i);
+                                if (row != null && Validation.GetHasError(row))
                                 {
-                                    ValidError = obj[i].Error;
+                                    ValidError = ctrl.UniqueErrorMsg;
                                     break;
                                 }
                             }

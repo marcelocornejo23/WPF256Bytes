@@ -21,6 +21,8 @@
             UniqueErrorMsg="LOS CHEQUES NO PUEDEN REPETIRSE"
             cntDescription="CHEQUES RECIBIDOS" CanUserAddRows="False"
             DataGridRowDelete="dtgDetail_DataGridRowDelete" 
+            DataGridCellValue="DtgDetail_DataGridCellValue"
+            DataGridCellValid="DtgDetail_DataGridCellValid"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <cc:dgTemplateColumn Header="BANCO" Width="140" IsReadOnly="False">

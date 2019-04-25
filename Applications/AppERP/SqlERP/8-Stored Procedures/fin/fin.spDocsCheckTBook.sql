@@ -4,6 +4,9 @@
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspGetDocsCheckTBook]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [fin].[uspGetDocsCheckTBook]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetCheckTBook]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetCheckTBook]
 GO
 
 Create Procedure [fin].[uspUpdDocsCheckTBook]
@@ -125,4 +128,43 @@ Begin
 End
 Return @Flag
 GO
+
+Create Procedure [fin].[uspGetCheckTBook] 
+(
+	@BankID int,@CityID int,
+	@CheckNum char(8),@CurrencyID int,
+	@UserLog varchar(20)
+)	
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.TBankID,a.BankID,a.CityID,BankName=isnull(b.Name,''),
+			CityName=isnull(c.Name,''),ProvinceID=isnull(c.ProvinceID,''),
+			a.CheckNum,a.CheckDate,a.Amount,a.Hsa,a.Own,
+			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
+			a.CurrencyID,Currency=isnull(d.Currency,''),
+			CurrencyName=isnull(d.Name,''),MsgInvalid=a.DocI
+			From [fin].[CheckTBook] a
+			Left Outer Join [fin].[Banks] b On a.BankID=b.BankID
+			Left Outer Join [gen].[Cities] c On a.CityID=c.CityID
+			Left Outer Join [fin].[Currencies] d On a.CurrencyID=d.CurrencyID
+			Left Outer Join [acc].[Accounts] e On d.AccountID=e.AccountID
+			Where a.BankID=@BankID and a.CityID=@CityID
+				and a.CheckNum=@CheckNum
+				and a.CurrencyID=@CurrencyID
+				and a.StdID=''
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 

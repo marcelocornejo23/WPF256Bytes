@@ -187,5 +187,76 @@ namespace BrlERP.Finanzas
             }
         }
         #endregion
+
+        #region GetChecT
+        public EdlERP.Finanzas.dgChecTBook GetChecT(int BankID, int CityID, string CheckNum, int CurrencyID, string UserLog)
+        {
+            EdlERP.Finanzas.dgChecTBook oEntity = new EdlERP.Finanzas.dgChecTBook();
+            DalERP.Finanzas.daFincBase oDal = new DalERP.Finanzas.daFincBase();
+            try
+            {
+                Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook>();
+                DataTable dt = oDal.GetChecT(BankID, CityID, CheckNum, CurrencyID, UserLog);
+                if(dt.Rows.Count>0)
+                {
+                    DataRow dr = dt.Rows[0];
+                    oEntity.TBankID = Bdl256.fnHelper.ConvertToInt32(dr["TBankID"]);
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
+                    oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.MsgInvalid = dr["MsgInvalid"].ToString().Trim();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntity;
+        }
+        #endregion
+
+        #region GetChecP
+        public EdlERP.Finanzas.dgChecPBook GetChecP(int BankID, string CheckNum, string UserLog)
+        {
+            EdlERP.Finanzas.dgChecPBook oEntity = new EdlERP.Finanzas.dgChecPBook();
+            DalERP.Finanzas.daFincBase oDal = new DalERP.Finanzas.daFincBase();
+            try
+            {
+                Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecPBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecPBook>();
+                DataTable dt = oDal.GetChecP(BankID, CheckNum, UserLog);
+                if (dt.Rows.Count > 0)
+                {
+                    DataRow dr = dt.Rows[0];
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.TBankID = Bdl256.fnHelper.ConvertToInt32(dr["TBankID"]);
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
+                    oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.MsgInvalid = dr["MsgInvalid"].ToString().Trim();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntity;
+        }
+        #endregion
     }
 }

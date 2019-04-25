@@ -22,6 +22,7 @@ namespace AppERP
             InitializeComponent();
             Loaded += OnLoaded;
         }
+
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
@@ -47,6 +48,68 @@ namespace AppERP
             EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
             obj.ChecPBook.RemoveAt(dtgDetail.SelectedIndex);
             obj.ItemsList();
+        }
+        #endregion
+
+        #region dtgDetail_DataGridCellValue
+        private void DtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            if (this.DataContext != null)
+            {
+                EdlERP.Finanzas.cmDocFincBase objDoc = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
+                if (objDoc.ChecPBook.Count > 0 & dtgDetail.SelectedIndex > -1)
+                {
+                    dtgDetail.ValidErrorMsg = "";
+                    if (!objDoc.ChecPBook[dtgDetail.SelectedIndex].IsLocked &&
+                        objDoc.ChecPBook[dtgDetail.SelectedIndex].TBankID == 0 &&
+                        objDoc.ChecPBook[dtgDetail.SelectedIndex].BankID != 0 &&
+                        !String.IsNullOrEmpty(objDoc.ChecPBook[dtgDetail.SelectedIndex].CheckNum))
+                    {
+                        objDoc.ChecPBook[dtgDetail.SelectedIndex].IsInvalid = false;
+                        objDoc.ChecPBook[dtgDetail.SelectedIndex].MsgInvalid = "";
+                        BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
+                        EdlERP.Finanzas.dgChecPBook oChe = oBiz.GetChecP(objDoc.ChecPBook[dtgDetail.SelectedIndex].BankID,
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].CheckNum,
+                            Wpf256.bcApplication._UserLog);
+                        if (!String.IsNullOrEmpty(oChe.CheckNum))
+                        {
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].IsInvalid = true;
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                            //dtgDetail.ValidErrorMsg = "ESTE CHEQUE YA FUE REGISTRADO EN EL COMPROBANTE " + oChe.MsgInvalid;
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region dtgDetail_DataGridCellValid
+        private void DtgDetail_DataGridCellValid(object sender, RoutedEventArgs e)
+        {
+            if (this.DataContext != null)
+            {
+                EdlERP.Finanzas.cmDocFincBase objDoc = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
+                if (dtgDetail.SelectedIndex <= objDoc.ChecPBook.Count - 1)
+                {
+                    if (!objDoc.ChecPBook[dtgDetail.SelectedIndex].IsLocked &&
+                        objDoc.ChecPBook[dtgDetail.SelectedIndex].TBankID == 0 &&
+                        objDoc.ChecPBook[dtgDetail.SelectedIndex].BankID != 0 &&
+                        !String.IsNullOrEmpty(objDoc.ChecPBook[dtgDetail.SelectedIndex].CheckNum))
+                    {
+                        objDoc.ChecPBook[dtgDetail.SelectedIndex].IsInvalid = false;
+                        objDoc.ChecPBook[dtgDetail.SelectedIndex].MsgInvalid = "";
+                        BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
+                        EdlERP.Finanzas.dgChecPBook oChe = oBiz.GetChecP(objDoc.ChecPBook[dtgDetail.SelectedIndex].BankID,
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].CheckNum,
+                            Wpf256.bcApplication._UserLog);
+                        if (!String.IsNullOrEmpty(oChe.CheckNum))
+                        {
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].IsInvalid = true;
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                        }
+                    }
+                }
+            }
         }
         #endregion
     }

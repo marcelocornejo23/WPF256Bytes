@@ -201,6 +201,10 @@ namespace EdlERP.Finanzas
                     if (Amount <= 0)
                         ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
                     break;
+                case "IsInvalid":
+                    if (IsInvalid)
+                        ErrorMsg = "ESTE CHEQUE YA FUE REGISTRADO EN EL COMPROBANTE " + MsgInvalid;
+                    break;
             }
             return ErrorMsg;
         }
@@ -381,6 +385,10 @@ namespace EdlERP.Finanzas
                 case "Amount":
                     if (Amount <= 0)
                         ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
+                    break;
+                case "IsInvalid":
+                    if (IsInvalid)
+                        ErrorMsg = "ESTE CHEQUE YA FUE REGISTRADO EN EL COMPROBANTE " + MsgInvalid;
                     break;
             }
             return ErrorMsg;

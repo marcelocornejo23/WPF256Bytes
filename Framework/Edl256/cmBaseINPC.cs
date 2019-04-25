@@ -767,6 +767,21 @@ namespace Edl256
             get { return _msglocked; }
             set { _msglocked = value; RaisePropertyChanged("MsgLocked"); }
         }
+
+        private bool _isinvalid;
+        public bool IsInvalid
+        {
+            get { return _isinvalid; }
+            set { _isinvalid = value; RaisePropertyChanged("IsInvalid"); }
+        }
+
+        private string _msginvalid;
+        public string MsgInvalid
+        {
+            get { return _msginvalid; }
+            set { _msginvalid = value; RaisePropertyChanged("MsgInvalid"); }
+        }
+
         private bool _validate;
         public bool Validate
         {
