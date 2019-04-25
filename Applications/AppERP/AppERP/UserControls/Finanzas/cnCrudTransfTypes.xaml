@@ -16,6 +16,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="TTypeID" 
                     cntTabOrder="1"
@@ -42,5 +43,12 @@
                     valBinding="true" 
                     valWidth="200"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblSpinner Grid.Row="3" x:Name="OrdNum" 
+            Key="Orden:" cntTabOrder="5" 
+            valBinding="true" 
+            valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
+            cntIsRequired="true"                         
+            Style="{DynamicResource LbvSpinnerStyle}"/>        
     </Grid>
 </ui:cnCRUD>

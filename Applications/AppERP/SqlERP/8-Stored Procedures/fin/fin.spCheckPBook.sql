@@ -18,8 +18,8 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[vCheckPBook]'
 		Set @Columns='TBankID,bankid,bankname,checknum,checkdate,depodate,
-			bankdate,docidb,hsa,docid,doc,stdid,currency,currencyid,cityid,
-			upduser,upddate,creuser,credate' 
+			amount,bankdate,docidb,hsa,docid,doc,stdid,currency,currencyid,
+			cityid,cityname,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

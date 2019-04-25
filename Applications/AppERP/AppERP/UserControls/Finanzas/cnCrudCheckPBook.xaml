@@ -21,14 +21,16 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CheckNum" 
-                    Key="Nº de Cheque:" cntTabOrder="1"
-                    valWidth="55" 
+                    Key="Nº de Cheque:" cntTabOrder="3"
+                    valWidth="60" cntIsGridQuery="True"
                     cntIsRequired="true" txtMaxLength="8"    
-                    valBinding="True"      
-                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    valBinding="True" cntKeyQuery="Cheque"  
+                    Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblDatePicker Grid.Row="0" x:Name="CheckDate" 
                     Key="Fecha:" cntMargin="185,0,10,0"
                     cntTabOrder="2"
@@ -81,17 +83,15 @@
                     Style="{DynamicResource wpfDateStyle}"/>
         <cc:ccLblTextBox Grid.Row="7" x:Name="TBankID" 
                     cntTabOrder="11"
-                    valWidth="55" txtMaxLength="8"
+                    valWidth="60" txtMaxLength="8"
                     txtStringFormatEnabled="########" 
                     txtStringFormatDisabled="00000000;;########"     
                     Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
-        <cc:ccLblTextBox Grid.Row="7" x:Name="StdID" lblWidth="110"
-                    Key="Estado:" cntTabOrder="12"
-                    cntIsGridQuery="true"     
-                    valWidth="15" 
-                    cntIsRequired="true" txtMaxLength="1"    
-                    valBinding="True"      
-                    cntMargin="175,0,10,0"     
-                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="8" x:Name="DocIDB" 
+                    cntTabOrder="11" Key="Conciliacion:"
+                    valWidth="60" txtMaxLength="8"
+                    txtStringFormatEnabled="########" 
+                    txtStringFormatDisabled="00000000;;########"     
+                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
     </Grid>
 </ui:cnCRUD>

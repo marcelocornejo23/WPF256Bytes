@@ -28,9 +28,9 @@ namespace BrlERP
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.Amount = Convert.ToDecimal(dr["Amount"].ToString());
-                    oEntity.CheckDate = (DateTime)dr["CheckDate"];
-                    oEntity.DepoDate = (DateTime)dr["DepoDate"];
-                    oEntity.BankDate = (DateTime)dr["BankDate"];
+                    oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
+                    oEntity.DepoDate = Bdl256.fnHelper.ConvertToDateTime(dr["DepoDate"]);
+                    oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
                     oEntity.DocIDB = Convert.ToInt32(dr["DocIDB"].ToString());
                     oEntity.DocIDI = Convert.ToInt32(dr["DocIDI"].ToString());
                     oEntity.DocI = dr["DocI"].ToString().Trim();
@@ -39,7 +39,10 @@ namespace BrlERP
                     oEntity.Hsa = Convert.ToInt32(dr["Hsa"].ToString());
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
+                    oEntity.City = dr["City"].ToString().Trim();
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.CurrencyID = Convert.ToInt32(dr["CurrencyID"].ToString());
+                    oEntity.Own = Bdl256.fnHelper.ConvertToBoolean(dr["Own"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

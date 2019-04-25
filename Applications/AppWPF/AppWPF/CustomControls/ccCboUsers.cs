@@ -25,6 +25,7 @@ namespace AppWPF
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
+                    val.MaxItemsCollection = 1000;
                     foreach (EdlWPF.enUser oEntity in SortedList)
                     {
                         val._oItems.Add(new Edl256.edComboBox()

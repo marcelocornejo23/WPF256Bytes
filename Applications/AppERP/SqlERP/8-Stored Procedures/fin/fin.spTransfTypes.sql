@@ -21,7 +21,7 @@ GO
 Create Procedure [fin].[uspGetTransfTypes]
 As
 Begin
-	Select TTypeID,Name
+	Select TTypeID,Name,OrdNum
 		From [fin].[TransfTypes]
 End	
 GO
@@ -43,10 +43,10 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [fin].[TransfTypes]
-				(Name,BExpID,Idc,CreUser)
-				Select Name,BExpID,Idc,@UserLog
+				(Name,BExpID,Idc,OrdNum,CreUser)
+				Select Name,BExpID,Idc,OrdNum,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),BExpID int,Idc bit)
+					With (Name char(30),BExpID int,Idc bit,OrdNum int)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -79,12 +79,13 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [fin].[TransfTypes]
-				Set Name=x.Name,BExpID=x.BExpID,Idc=x.Idc,
+				Set Name=x.Name,BExpID=x.BExpID,
+					Idc=x.Idc,OrdNum=x.OrdNum,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [fin].[TransfTypes] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (TTypeID int,Name char(30),
-						BExpID int,Idc bit) x
+						BExpID int,Idc bit,OrdNum int) x
 				Where a.TTypeID=x.TTypeID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -145,7 +146,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[TransfTypes]'
-		Set @Columns='TTypeID,name,bexpid,idc,
+		Set @Columns='TTypeID,name,bexpid,idc,ordnum,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

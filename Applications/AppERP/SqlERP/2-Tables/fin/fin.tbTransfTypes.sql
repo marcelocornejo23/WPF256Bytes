@@ -8,6 +8,7 @@ CREATE TABLE [fin].[TransfTypes](
 	[Name] [char](30) NOT NULL,
 	[BExpID] [fin].[BExpID] NOT NULL,
 	[Idc] [bit] NOT NULL,
+	[OrdNum] [int] NOT NULL default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

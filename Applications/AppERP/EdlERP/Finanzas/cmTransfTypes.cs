@@ -9,6 +9,7 @@ namespace EdlERP
     {
         public int TTypeID { get; set; }
         public string Name { get; set; }
+        public int OrdNum { get; set; }
     }
 
     public class cmTransfType : Edl256.cmCRUD
@@ -17,6 +18,7 @@ namespace EdlERP
         private string _name;
         private int _bexpid;
         private bool? _idc;
+        private int _ordnum;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int TTypeID
@@ -38,6 +40,11 @@ namespace EdlERP
         {
             get { return _idc; }
             set { _idc = value; RaisePropertyChanged("Idc"); }
+        }
+        public int OrdNum
+        {
+            get { return _ordnum; }
+            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
         }
     }
 }

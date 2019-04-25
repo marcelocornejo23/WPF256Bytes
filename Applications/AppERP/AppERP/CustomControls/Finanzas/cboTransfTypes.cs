@@ -93,7 +93,7 @@ namespace AppERP
             try
             {
                 List<EdlERP.enTransfType> oEntities = oBrl.GetList();
-                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                var SortedList = oEntities.OrderBy(x => x.OrdNum).ThenBy(x=>x.Name).ToList();
                 foreach (EdlERP.enTransfType oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()

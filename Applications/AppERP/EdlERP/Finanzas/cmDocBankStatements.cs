@@ -542,6 +542,10 @@ namespace EdlERP.Finanzas
                     if (Amount <= 0 & BankDate > DateTime.ParseExact("20010101", "yyyyMMdd", null))
                         ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
                     break;
+                case "Note":
+                    if (String.IsNullOrEmpty(Note))
+                        ErrorMsg = "DEBE SELECCIONAR EL TIPO DE TRANSFERENCIA";
+                    break;
             }
             return ErrorMsg;
         }
@@ -1419,19 +1423,22 @@ namespace EdlERP.Finanzas
             {
                 obj.Note = "";
             }
-            BankBRemove(obj.TBankID, obj.Item);
-            BankBSumm.Add(new dgBankBSumm()
+            if (obj.IsValid)
             {
-                TBankID = obj.TBankID,
-                Item = obj.Item,
-                BankID = BankID,
-                BankDate = obj.BankDate,
-                Descrip = obj.TTypeName.Trim()+" "+obj.Note.Trim(),
-                IsDebit = false,
-                Amount = obj.Amount,
-                TypeID = 3,
-                TypeName = "TRT"
-            });
+                BankBRemove(obj.TBankID, obj.Item);
+                BankBSumm.Add(new dgBankBSumm()
+                {
+                    TBankID = obj.TBankID,
+                    Item = obj.Item,
+                    BankID = BankID,
+                    BankDate = obj.BankDate,
+                    Descrip = obj.TTypeName.Trim() + " " + obj.Note.Trim(),
+                    IsDebit = false,
+                    Amount = obj.Amount,
+                    TypeID = 3,
+                    TypeName = "TRT"
+                });
+            }
         }
         #endregion
 

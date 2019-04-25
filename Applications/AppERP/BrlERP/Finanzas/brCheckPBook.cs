@@ -28,9 +28,9 @@ namespace BrlERP
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.Amount = Convert.ToDecimal(dr["Amount"].ToString());
-                    oEntity.CheckDate = (DateTime)dr["CheckDate"];
-                    oEntity.DepoDate = (DateTime)dr["DepoDate"];
-                    oEntity.BankDate = (DateTime)dr["BankDate"];
+                    oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
+                    oEntity.DepoDate = Bdl256.fnHelper.ConvertToDateTime(dr["DepoDate"]);
+                    oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
                     oEntity.DocIDB = Convert.ToInt32(dr["DocIDB"].ToString());
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.Doc = dr["Doc"].ToString().Trim();
