@@ -75,7 +75,7 @@ namespace AppERP
         public override void SetValueDisplayPath()
         {
             SelectedValuePath = "IdStr";
-            DisplayMemberPath = "ValStr1";
+            DisplayMemberPath = "Name";
         }
         #endregion
 
