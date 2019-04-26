@@ -19,21 +19,23 @@ namespace AppERP
             BrlERP.brAccounts oBrl = new BrlERP.brAccounts();
             try
             {
-                List<EdlERP.enAccount> oEntities = oBrl.GetList();
-                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlERP.enAccount oEntity in oEntities.OrderBy(x => x.AccountID))
+                    if (val.SearchText != null)
                     {
-                        val._oItems.Add(new Edl256.edComboBox()
+                        List<EdlERP.enAccount> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        foreach (EdlERP.enAccount oEntity in oEntities.OrderBy(x => x.Name))
                         {
-                            IdStr = oEntity.AccountID.ToString(),
-                            Name = oEntity.Name.ToString(),
-                            Active = oEntity.Active,
-                            ValStr0 = oEntity.AccountID.ToString(),
-                            ValStr1 = oEntity.Name.ToString(),
-                        });
+                            val._oItems.Add(new Edl256.edComboBox()
+                            {
+                                IdStr = oEntity.AccountID.ToString(),
+                                Name = oEntity.Name.ToString(),
+                                Active = oEntity.Active,
+                                ValStr0 = oEntity.AccountID.ToString(),
+                                ValStr1 = oEntity.Name.ToString(),
+                            });
+                        }
                     }
                 }
             }
@@ -67,7 +69,7 @@ namespace AppERP
         #endregion
     }
 
-    public class dgCboAccounts : Wpf256.CustomControls.dgComboBox
+    public class dgCboAccounts : Wpf256.CustomControls.dgComboMul
     {
         #region GetList
         public override void GetList()
@@ -75,7 +77,7 @@ namespace AppERP
             BrlERP.brAccounts oBrl = new BrlERP.brAccounts();
             try
             {
-                List<EdlERP.enAccount> oEntities = oBrl.GetList();
+                List<EdlERP.enAccount> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlERP.enAccount oEntity in SortedList)
                 {
@@ -97,6 +99,68 @@ namespace AppERP
             {
                 oBrl = null;
             }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlERP.Finanzas.dgExpenses obj = (EdlERP.Finanzas.dgExpenses)dgParent.Items[dgParent.SelectedIndex];
+            obj.AccountID = oEntity.ValStr0;
+            obj.AccountName = oEntity.ValStr1;
+        }
+        #endregion
+    }
+
+    public class xxdgCboAccounts : Wpf256.CustomControls.dgComboBox
+    {
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgCboAccounts));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList()
+        {
+            BrlERP.brAccounts oBrl = new BrlERP.brAccounts();
+            try
+            {
+                List<EdlERP.enAccount> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                foreach (EdlERP.enAccount oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdStr = oEntity.AccountID.ToString(),
+                        Name = oEntity.Name.ToString(),
+                        Active = oEntity.Active,
+                        ValStr0 = oEntity.AccountID.ToString(),
+                        ValStr1 = oEntity.Name.ToString(),
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlERP.enAccount obj = (EdlERP.enAccount)dgParent.Items[dgParent.SelectedIndex];
+            obj.Name = oEntity.Name;
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
     }

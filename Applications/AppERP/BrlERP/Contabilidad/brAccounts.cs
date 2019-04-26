@@ -10,13 +10,13 @@ namespace BrlERP
     public class brAccounts
     {
         #region GetList
-        public List<EdlERP.enAccount> GetList()
+        public List<EdlERP.enAccount> GetList(string SearchText, bool SearchByID, string UserLog)
         {
             List<EdlERP.enAccount> oEntities = new List<EdlERP.enAccount>();
             try
             {
                 DalERP.daAccounts oDal = new DalERP.daAccounts();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enAccount oEntity = new EdlERP.enAccount();

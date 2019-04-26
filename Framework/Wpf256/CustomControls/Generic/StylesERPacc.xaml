@@ -76,5 +76,20 @@
         <Setter Property="col1Width" Value="200"/>
         <Setter Property="cboSelectedValuePath" Value="IdStr"/>
     </Style>
-  
+
+    <Style x:Key="accdgAccountsStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="cboMinLengthToSearch" Value="1"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
+        <Setter Property="cboIsEnterSearch" Value="True"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=AccountID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="DisplayMemberPath" Value="Name"/>
+        <Setter Property="cboParentName" Value=""/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="descripcion"/>
+        <Setter Property="col0Width" Value="60"/>
+        <Setter Property="col1Width" Value="200"/>
+    </Style>
+
 </ResourceDictionary>

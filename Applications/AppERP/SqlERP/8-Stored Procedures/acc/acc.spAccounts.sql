@@ -19,12 +19,32 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [acc].[uspGetAccounts]
+	(
+		@SearchText varchar(100),@SearchByID bit,
+		@UserLog varchar(20)
+	)
 As
 Begin
-	Select AccountID,Name,Active=case when Entries=0 then 0 else Active end
-		From [acc].[Accounts]
-		Where Enabled=1
-End	
+	Begin Try
+		Set @SearchByID=IsNumeric(@SearchText)
+		If @SearchByID=0
+			Select AccountID,Name,Active=case when Entries=0 then 0 else Active end
+				From [acc].[Accounts]
+				Where (@SearchText='' 
+					OR Substring(Name,1,len(@SearchText))=@SearchText)
+					and Enabled=1
+		Else
+			Select AccountID,Name,Active=case when Entries=0 then 0 else Active end
+				From [acc].[Accounts]
+				Where AccountID=@SearchText
+					and Enabled=1
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
 GO
 
 Create Procedure [acc].[uspAddCrudAccounts]
