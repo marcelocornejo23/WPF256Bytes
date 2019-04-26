@@ -134,12 +134,13 @@
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid x:Name="dtgExpenses" Grid.Row="1"
                     Width="420" Height="360" cntMsgRequired="NO HA INGRESADO DATOS EN LA GRILLA DE DETALLE DE IMPUTACION"
+                    DataGridRowDelete="DtgExpenses_DataGridRowDelete"
                     DataGridCellValue="dtgExpenses_DataGridCellValue"  
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding AccountID}" 
-                        Header="CODIGO" Width="60" 
-                        CellStyle="{DynamicResource DataGridAlignToCenterTotalDisabledCellStyle}"/>
+                            Header="CODIGO" Width="60" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="250">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
@@ -149,11 +150,8 @@
                             </DataGridTemplateColumn.CellTemplate>
                             <DataGridTemplateColumn.CellEditingTemplate>
                                 <DataTemplate>
-                                    <erp:dgCboAccounts Style="{DynamicResource ComboBoxGridStyle}"  
-                                IsReadOnly="True" cboParentName="AccountName"
-                                SelectedValuePath="IdStr" DisplayMemberPath="Name"
-                                SelectedValue="{Binding Path=AccountID, Mode=TwoWay, 
-                                    UpdateSourceTrigger=PropertyChanged}"/>
+                                    <erp:dgCboAccounts x:Name="cbo" dtgRowReset="True"
+                                        Style="{DynamicResource accdgAccountsStyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellEditingTemplate>
                         </cc:dgTemplateColumn>

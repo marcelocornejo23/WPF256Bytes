@@ -443,7 +443,7 @@ namespace EdlERP.Finanzas
         private string _ttypename;
         private string _accountid;
         private string _accountname;
-        private string _note;
+        private string _note="";
 
         #region Properties
         public int TBankID
@@ -541,10 +541,6 @@ namespace EdlERP.Finanzas
                 case "Amount":
                     if (Amount <= 0 & BankDate > DateTime.ParseExact("20010101", "yyyyMMdd", null))
                         ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
-                    break;
-                case "Note":
-                    if (String.IsNullOrEmpty(Note))
-                        ErrorMsg = "DEBE SELECCIONAR EL TIPO DE TRANSFERENCIA";
                     break;
             }
             return ErrorMsg;

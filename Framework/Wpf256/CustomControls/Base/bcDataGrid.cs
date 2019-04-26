@@ -392,7 +392,7 @@ namespace Wpf256.CustomControls
         public string[] RowValue;
         private bool IsEditing;
         private bool IsCanUserAddRows;
-        public bool IsCanUserDeleteRows;
+        //public bool IsCanUserDeleteRows;
         public int RowIndex;
 
         #region Properties
@@ -562,7 +562,7 @@ namespace Wpf256.CustomControls
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            IsCanUserDeleteRows = CanUserDeleteRows;
+            //IsCanUserDeleteRows = CanUserDeleteRows;
             RowValue = new string[Columns.Count];
             SetValidationRules();
         }
@@ -694,7 +694,7 @@ namespace Wpf256.CustomControls
                         else
                         {
                             RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                                (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & IsCanUserDeleteRows & (!OneRow || !IsReadOnly) ? "RowHeaderTemplateDelete" :
+                                (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & CanUserDeleteRows & (!OneRow || !IsReadOnly) ? "RowHeaderTemplateDelete" :
                                 IsReadOnly ? "RowHeaderTemplateDefault" : "RowHeaderTemplateEditBegin";
                         }
                         break;
@@ -704,11 +704,11 @@ namespace Wpf256.CustomControls
                         break;
                     case "CellEditEnding":
                         RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                            (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & IsCanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
+                            (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & CanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
                         break;
                     case "IsReadOnlyChanged":
                         RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                            (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & IsCanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
+                            (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & CanUserDeleteRows & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
                         break;
                 }
             }
@@ -743,7 +743,7 @@ namespace Wpf256.CustomControls
 
             if (CurrentCell.Column != null)
             {
-                if (IsCanUserDeleteRows & e.Key == Key.Delete & CurrentCell.Column.DisplayIndex == FirstColumnEditable & !IsEditing)
+                if (CanUserDeleteRows & e.Key == Key.Delete & CurrentCell.Column.DisplayIndex == FirstColumnEditable & !IsEditing)
                 {
                     RowDelete();
                 }
@@ -795,7 +795,7 @@ namespace Wpf256.CustomControls
             if (dep == null)
                 return;
             DataGridCell cell = DataGridHelper.GetSelectedCell(this);
-            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & IsCanUserDeleteRows & dep is DataGridRowHeader)
+            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & CanUserDeleteRows & dep is DataGridRowHeader)
             {
                 RowDelete();
             }
