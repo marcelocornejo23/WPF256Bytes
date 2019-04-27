@@ -60,11 +60,12 @@ namespace Wpf256
                 if (System.Deployment.Application.ApplicationDeployment.IsNetworkDeployed)
                 {
                     AppVersion = ApplicationDeployment.CurrentDeployment.CurrentVersion.ToString();
-                    AppVersion = " (Version: " + AppVersion.Substring(4) + " " + BaseHelper.DateToDDMMYYHHMM(lastModified) + ")";
+                    AppVersion = AppVersion.Substring(4) + " " + BaseHelper.DateToDDMMYYHHMM(lastModified);
                 }
             }
             catch { }
-            Title = System.Configuration.ConfigurationManager.AppSettings["appname"] + " " + AppVersion;
+            Title = System.Configuration.ConfigurationManager.AppSettings["appname"] +
+                (String.IsNullOrEmpty(AppVersion) ? "" : " (Version:" + AppVersion.Replace("1.1.1.", "") + ")");
             Tag = System.Configuration.ConfigurationManager.AppSettings["companyname"];
             GetThemeByUser(bcApplication.GetEnviromentUser());
         }
@@ -337,7 +338,7 @@ namespace Wpf256
                     string ExeName = Application.ResourceAssembly.GetName().Name;
                     string TargePath = "";
                     if (Environment.UserDomainName.ToUpper() == System.Configuration.ConfigurationManager.AppSettings["testdomain"]
-                                        || Environment.UserDomainName.ToUpper() == "PCMARSHALL"||
+                                        || Environment.UserDomainName.ToUpper() == "PCMARSHALL" ||
                             String.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["AppPathUpdate"]))
                         TargePath = System.AppDomain.CurrentDomain.BaseDirectory + @"\" + ExeName + ".exe";
                     else

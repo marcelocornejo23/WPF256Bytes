@@ -146,33 +146,6 @@ namespace Wpf256.CustomControls
             }
             catch { }
             #endregion
-
-            #region ReportViewer
-            try
-            {
-                CrystalDecisions.CrystalReports.Engine.ReportClass cr = new CrystalDecisions.CrystalReports.Engine.ReportClass();
-                cr.SetDataSource(new DataSet());
-                SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer rv = new SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer();
-                rv.ViewerCore.ReportSource = cr;
-                rv = null;
-                cr = null;
-            }
-            catch { }
-            #endregion
-
-            #region PDFPrinter
-            string printerName = "PDFCreator";
-            string query = string.Format("SELECT * from Win32_Printer WHERE Name LIKE '%{0}'", printerName);
-            using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
-            using (ManagementObjectCollection coll = searcher.Get())
-            {
-                foreach (ManagementObject printer in coll)
-                {
-                    bcApplication._PDFPrinterInstalled = printerName;
-                    break;
-                }
-            }
-            #endregion
         }
 
         #region MenuUsers_DoWork
@@ -266,6 +239,34 @@ namespace Wpf256.CustomControls
                     }
                 }
             });
+
+            #region ReportViewer
+            try
+            {
+                CrystalDecisions.CrystalReports.Engine.ReportClass cr = new CrystalDecisions.CrystalReports.Engine.ReportClass();
+                cr.SetDataSource(new DataSet());
+                SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer rv = new SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer();
+                rv.ViewerCore.ReportSource = cr;
+                rv = null;
+                cr = null;
+            }
+            catch { }
+            #endregion
+
+
+            #region PDFPrinter
+            string printerName = "PDFCreator";
+            string query = string.Format("SELECT * from Win32_Printer WHERE Name LIKE '%{0}'", printerName);
+            using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
+            using (ManagementObjectCollection coll = searcher.Get())
+            {
+                foreach (ManagementObject printer in coll)
+                {
+                    bcApplication._PDFPrinterInstalled = printerName;
+                    break;
+                }
+            }
+            #endregion
         }
         #endregion
 
