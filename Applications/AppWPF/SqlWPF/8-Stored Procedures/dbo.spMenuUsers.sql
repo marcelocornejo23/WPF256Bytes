@@ -81,17 +81,28 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [dbo].[MenuUsers]
-				Where Right('00'+Convert(varchar(2),UserGroupID),2)+Right('0000'+Convert(varchar(4),UserID),4) in 
-				(Select Right('00'+Convert(varchar(2),UserGroupID),2)+Right('0000'+Convert(varchar(4),UserID),4)
+			Delete a From [dbo].[MenuUsers] a
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
+					With (UserGroupID int,UserID int) b
+					On a.UserGroupID=b.UserGroupID
+						and a.UserID=b.UserID
+				Where b.UserID is null
+			Update [dbo].[MenuUsers]
+				Set OrdNum=z.OrderUs,IsOpen=z.IsOpen
+				From [dbo].[MenuUsers] y,
+				(Select UserGroupID,UserID,MenuID,OrderUs,IsOpen
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (UserGroupID int,UserID int))
+					With (UserGroupID int,UserID int,MenuID int,OrderUs int,IsOpen bit)) z
+				Where y.UserGroupID=z.UserGroupID and
+					y.UserID=z.UserID and y.MenuID=z.MenuID
 			Insert Into [dbo].[MenuUsers]
 				(UserGroupID,UserID,MenuID,OrdNum,IsOpen)
-				Select UserGroupID,UserID,MenuID,OrderUs,IsOpen
+				Select a.UserGroupID,a.UserID,a.MenuID,a.OrderUs,a.IsOpen
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (UserGroupID int,UserID int,MenuID int,OrderUs int,IsOpen bit)
-					Where OrderUs<>0
+					With (UserGroupID int,UserID int,MenuID int,OrderUs int,IsOpen bit) a
+					Left Outer Join [dbo].[MenuUsers] b On a.UserGroupID=b.UserGroupID
+						and a.UserID=b.UserID and a.MenuID=b.MenuID
+					Where OrderUs<>0 and b.MenuID Is Null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -107,3 +118,4 @@ Begin
 End
 Return @Flag
 GO
+
