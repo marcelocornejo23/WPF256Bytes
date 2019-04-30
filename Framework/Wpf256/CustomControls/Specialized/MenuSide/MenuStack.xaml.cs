@@ -29,6 +29,7 @@ namespace Wpf256.CustomControls
         private List<Edl256.edMenu> oEntities;
 
         System.ComponentModel.BackgroundWorker MenuBuild = new System.ComponentModel.BackgroundWorker();
+        System.ComponentModel.BackgroundWorker SetupApp = new System.ComponentModel.BackgroundWorker();
         /// <summary>
         /// EVENTOS EN BACKGROUND
         /// CORREIGIR PARA QUE EL EVENTO LOAD NO DEMORE LA APARICION DE MENUTOP
@@ -38,6 +39,7 @@ namespace Wpf256.CustomControls
             Loaded += OnLoaded;
             InitializeComponent();
             MenuBuild.DoWork += new System.ComponentModel.DoWorkEventHandler(MenuBuild_DoWork);
+            SetupApp.DoWork += new System.ComponentModel.DoWorkEventHandler(SetupApp_DoWork);
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)
@@ -127,52 +129,7 @@ namespace Wpf256.CustomControls
             bcApplication._Cascade = false;
             #endregion
 
-            #region KeyBindings
-            try
-            {
-                Wpf256.bcApplication._oKeyBindings.Clear();
-                List<Edl256.enKeyBinding> oKeyBindings = oBrl.GetKeyBindings(bcApplication._UserLog);
-                Wpf256.bcApplication._oKeyBindings.AddRange(oKeyBindings.Where(x => x.WriteText != "").ToList());
-            }
-            catch { }
-            #endregion
-
-            #region FileTypesMenu
-            try
-            {
-                Wpf256.bcApplication._oFileTypesMe.Clear();
-                List<Edl256.edFileTypeMe> oFileTypesMe = oBrl.GetFileTypesMenu(bcApplication._UserLog);
-                Wpf256.bcApplication._oFileTypesMe.AddRange(oFileTypesMe);
-            }
-            catch { }
-            #endregion
-
-            #region ReportViewer
-            try
-            {
-                CrystalDecisions.CrystalReports.Engine.ReportClass cr = new CrystalDecisions.CrystalReports.Engine.ReportClass();
-                cr.SetDataSource(new DataSet());
-                SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer rv = new SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer();
-                rv.ViewerCore.ReportSource = cr;
-                rv = null;
-                cr = null;
-            }
-            catch { }
-            #endregion
-
-            #region PDFPrinter
-            string printerName = "PDFCreator";
-            string query = string.Format("SELECT * from Win32_Printer WHERE Name LIKE '%{0}'", printerName);
-            using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
-            using (ManagementObjectCollection coll = searcher.Get())
-            {
-                foreach (ManagementObject printer in coll)
-                {
-                    bcApplication._PDFPrinterInstalled = printerName;
-                    break;
-                }
-            }
-            #endregion
+            SetupApp.RunWorkerAsync();
         }
 
         #region MenuUsers_DoWork
@@ -266,33 +223,60 @@ namespace Wpf256.CustomControls
                     }
                 }
             });
+        }
+        #endregion
 
-            //#region ReportViewer
-            //try
-            //{
-            //    CrystalDecisions.CrystalReports.Engine.ReportClass cr = new CrystalDecisions.CrystalReports.Engine.ReportClass();
-            //    cr.SetDataSource(new DataSet());
-            //    SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer rv = new SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer();
-            //    rv.ViewerCore.ReportSource = cr;
-            //    rv = null;
-            //    cr = null;
-            //}
-            //catch { }
-            //#endregion
+        #region SetupApp_DoWork
+        private void SetupApp_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e)
+        {
+            Brl256.brMenu oBrl = new Brl256.brMenu();
 
-            //#region PDFPrinter
-            //string printerName = "PDFCreator";
-            //string query = string.Format("SELECT * from Win32_Printer WHERE Name LIKE '%{0}'", printerName);
-            //using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
-            //using (ManagementObjectCollection coll = searcher.Get())
-            //{
-            //    foreach (ManagementObject printer in coll)
-            //    {
-            //        bcApplication._PDFPrinterInstalled = printerName;
-            //        break;
-            //    }
-            //}
-            //#endregion
+            #region KeyBindings
+            try
+            {
+                Wpf256.bcApplication._oKeyBindings.Clear();
+                List<Edl256.enKeyBinding> oKeyBindings = oBrl.GetKeyBindings(bcApplication._UserLog);
+                Wpf256.bcApplication._oKeyBindings.AddRange(oKeyBindings.Where(x => x.WriteText != "").ToList());
+            }
+            catch { }
+            #endregion
+
+            #region FileTypesMenu
+            try
+            {
+                Wpf256.bcApplication._oFileTypesMe.Clear();
+                List<Edl256.edFileTypeMe> oFileTypesMe = oBrl.GetFileTypesMenu(bcApplication._UserLog);
+                Wpf256.bcApplication._oFileTypesMe.AddRange(oFileTypesMe);
+            }
+            catch { }
+            #endregion
+
+            #region ReportViewer
+            try
+            {
+                CrystalDecisions.CrystalReports.Engine.ReportClass cr = new CrystalDecisions.CrystalReports.Engine.ReportClass();
+                cr.SetDataSource(new DataSet());
+                SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer rv = new SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer();
+                rv.ViewerCore.ReportSource = cr;
+                rv = null;
+                cr = null;
+            }
+            catch { }
+            #endregion
+
+            #region PDFPrinter
+            string printerName = "PDFCreator";
+            string query = string.Format("SELECT * from Win32_Printer WHERE Name LIKE '%{0}'", printerName);
+            using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
+            using (ManagementObjectCollection coll = searcher.Get())
+            {
+                foreach (ManagementObject printer in coll)
+                {
+                    bcApplication._PDFPrinterInstalled = printerName;
+                    break;
+                }
+            }
+            #endregion
         }
         #endregion
 
