@@ -32,7 +32,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>142</ApplicationRevision>
+    <ApplicationRevision>148</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -350,10 +350,10 @@
     <Compile Include="UserControls\Trazabilidad\cnRegsTransacErr.xaml.cs">
       <DependentUpon>cnRegsTransacErr.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsSisClipper.xaml.cs">
+    <Compile Include="UserControls\Clipper\cnRegsSisClipper.xaml.cs">
       <DependentUpon>cnRegsSisClipper.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsNCFactDupl.xaml.cs">
+    <Compile Include="UserControls\Clipper\cnRegsNCFactDupl.xaml.cs">
       <DependentUpon>cnRegsNCFactDupl.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Compras\cnCrudPDevOrderTypes.xaml.cs">
@@ -404,7 +404,7 @@
     <Compile Include="UserControls\Deudores\cnRegsAccountsManagers.xaml.cs">
       <DependentUpon>cnRegsAccountsManagers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsNCFactAnul.xaml.cs">
+    <Compile Include="UserControls\Clipper\cnRegsNCFactAnul.xaml.cs">
       <DependentUpon>cnRegsNCFactAnul.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Deudores\cnRegsSalesManagers.xaml.cs">
@@ -818,11 +818,11 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnRegsSisClipper.xaml">
+    <Page Include="UserControls\Clipper\cnRegsSisClipper.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnRegsNCFactDupl.xaml">
+    <Page Include="UserControls\Clipper\cnRegsNCFactDupl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -890,7 +890,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnRegsNCFactAnul.xaml">
+    <Page Include="UserControls\Clipper\cnRegsNCFactAnul.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

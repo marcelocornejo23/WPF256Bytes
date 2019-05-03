@@ -222,6 +222,7 @@
     <None Include="8-Stored Procedures\snt\snt.spRegTransacErr.sql" />
     <None Include="5-Indexes\snt.inTransacInf.sql" />
     <None Include="2-Tables\snt\snt.tbTransacErr.sql" />
+    <None Include="z-Deploy\99-Correcion NC por Anulacion.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

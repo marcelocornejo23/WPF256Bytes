@@ -25,6 +25,12 @@ Begin
 				Right('00000000'+Convert(varchar(8),DocNum),8),
 				docid,docdate,expdate,CustPayID,amount	
 				From Inserted Where StdID<>'A'	
+		Update [sal].[Invoices]
+			Set StdDocID=z.DocID,StdId='C',
+				UpdUser=z.CreUser,UpdDate=z.CreDate
+			From [sal].[Invoices] y,
+			(Select DocID,StdDocID,CreUser,CreDate From Inserted Where StdDocID>0) z
+			Where y.DocID=z.StdDocID
 		Update [sal].[WorkOrders]
 			Set UpdDate=z.UpdDate,UpdUser=z.UpdUser,
 				PrnDate=case when y.PrepType=2 then z.UpdDate else y.PrnDate end,
