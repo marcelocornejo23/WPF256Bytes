@@ -81,12 +81,21 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @UserGroupID int,@UserID int
+			Select Top 1 @UserGroupID=UserGroupID,@UserID=UserID
+				From OpenXml (@idoc,@XmlPath,2)
+				With (UserGroupID int,UserID int)
 			Delete a From [dbo].[MenuUsers] a
 				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
-					With (UserGroupID int,UserID int) b
+					With (UserGroupID int,UserID int,
+						MenuID int,OrderUs int) b
 					On a.UserGroupID=b.UserGroupID
 						and a.UserID=b.UserID
-				Where b.UserID is null
+						and a.MenuID=b.MenuID
+				Where a.UserGroupID=@UserGroupID and
+					a.UserID=@UserID and
+					(b.MenuID is null or b.OrderUs=0)
+					
 			Update [dbo].[MenuUsers]
 				Set OrdNum=z.OrderUs,IsOpen=z.IsOpen
 				From [dbo].[MenuUsers] y,
