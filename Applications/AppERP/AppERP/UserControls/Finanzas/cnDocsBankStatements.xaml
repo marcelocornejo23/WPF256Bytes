@@ -164,11 +164,12 @@
                             cntTabOrder="1" cntIsGridQuery="true" 
                             valBinding="True" cntIsRequired="True" 
                             Style="{DynamicResource wpfDateStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
-                            Key="Número:" valBinding="True" 
-                            cntTabOrder="2" cntIsGridQuery="true" 
-                            cntMargin="108,0,0,0" lblWidth="50" 
-                            Style="{DynamicResource genDocIDStyle}"/>
+                        <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
+                            valBinding="True" cntIsReadOnly="True"
+                            Key="Número:" lblWidth="50" 
+                            cntMargin="108,0,0,0" 
+                            cntIsGridQuery="true" cntTabOrder="2"
+                            Style="{DynamicResource genDocNumStyle}"/>
                         <cc:ccPopupExpander Grid.Row="1"
                             CntMain="AppERP.cnStdDocStd,AppERP"  
                             CntMain2="AppERP.cnStdDocSum,AppERP"     

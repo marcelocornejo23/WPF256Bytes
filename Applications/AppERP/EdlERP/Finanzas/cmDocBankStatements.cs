@@ -1030,6 +1030,8 @@ namespace EdlERP.Finanzas
     public class cmDocBankStatements : EdlERP.cmDocEntry
     {
         #region Fields
+        private string _doclet;
+        private int _docpto;
         private int _bankid;
         private string _bankname;
         private int _currencyid;
@@ -1042,6 +1044,29 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region Properties
+        public string DocLet
+        {
+            get { return _doclet; }
+            set { _doclet = value; RaisePropertyChanged("DocLet"); }
+        }
+        public int DocPto
+        {
+            get { return _docpto; }
+            set { _docpto = value; RaisePropertyChanged("DocPto"); }
+        }
+
+        public string DocFull
+        {
+            get
+            {
+                string RetVal = "";
+                if (!String.IsNullOrEmpty(DocTyp) & !String.IsNullOrEmpty(_doclet))
+                {
+                    RetVal = DocTyp + _doclet + Edl256.Helper.StrZero(_docpto, 4) + Edl256.Helper.StrZero(DocNum, 8);
+                }
+                return RetVal;
+            }
+        }
         public int BankID
         {
             get { return _bankid; }
@@ -1463,7 +1488,7 @@ namespace EdlERP.Finanzas
             {
                 SubDiaID = 2;
                 EntDate = DocDate;
-                EntDesc = DocTyp + "X" + Edl256.Helper.StrZero(DocID, 12) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
+                EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
                 if (DocTyp != "" & Amount != 0)
                 {
                     SetEntry(DocTyp, Amount, 0, null, ValEntry());

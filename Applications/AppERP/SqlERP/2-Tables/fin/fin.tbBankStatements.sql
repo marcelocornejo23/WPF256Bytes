@@ -19,8 +19,11 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 GO
 
 CREATE TABLE [fin].[BankStatements](
-	[DocID] [gen].[DocID] IDENTITY(1,1) NOT NULL,
+	[DocID] [gen].[DocID] NOT NULL,
 	[DocTyp] [gen].[Doc] NOT NULL default('CB'),
+	[DocLet] [gen].[DocLet] NOT NULL default('X'),
+	[DocPto] [gen].[DocPto] NOT NULL,
+	[DocNum] [gen].[DocNum] NOT NULL,
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[BankID] [fin].[BankID] NOT NULL,
 	[AmountSRB] [gen].[Amount] NOT NULL,
@@ -38,6 +41,10 @@ CREATE TABLE [fin].[BankStatements](
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_fin.BankStatements] PRIMARY KEY CLUSTERED 
 	([DocID] ASC)
+	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
+ CONSTRAINT [UQ_fin.BankStatementDocLet] UNIQUE NONCLUSTERED 
+	([DocLet] ASC, [DocPto] ASC, [DocNum] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_fin.BankStatements] UNIQUE NONCLUSTERED 

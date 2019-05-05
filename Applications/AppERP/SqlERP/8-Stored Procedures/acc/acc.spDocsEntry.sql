@@ -101,8 +101,9 @@ Begin
 					From [fin].[PaymentsVarI] Where DocID=@DocID
 			If @DocTyp='CB'
 				Select @SubDiaID=2,@EntDate=DocDate,
-					@EntDesc=@DocTyp+'X'+
-						Right('000000000000'+Convert(varchar(12),DocID),12)+
+					@EntDesc=@DocTyp+DocLet+
+						Right('0000'+Convert(varchar(4),DocPto),4)+
+						Right('00000000'+Convert(varchar(8),DocNum),8)+
 					' ('+Right('00000'+Convert(varchar(5),BankID),5)+
 					') '+BankName
 					From [fin].[vBankStatements] Where DocID=@DocID

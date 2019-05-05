@@ -12,8 +12,9 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.TBankID,a.BankID,a.BankDate,b.BankName,a.TypeID,b.TTypeName,
-			b.BExpID,b.Idc,b.AccountID,b.AccountName,b.Amount,b.Note,
+		Select a.TBankID,a.BankID,a.BankDate,b.BankName,a.TypeID,
+			b.TTypeID,b.TTypeName,b.BExpID,b.Idc,
+			b.AccountID,b.AccountName,b.Amount,b.Note,
 			AmountDebCre=sum(case when a.IsDebit=0 then a.Amount else a.Amount*-1 end),
 			IsLocked=case when b.DocIDO=0 then 0 else 1 end,
 			MsgLocked=case when b.DocIDO=0 then '' else b.DocO+' '+
@@ -21,7 +22,8 @@ Begin
 			From [fin].[BankBook] a
 			Left Outer Join [fin].[vTransTBook] b On a.TBankID=b.TBankID
 			Where a.DocID=@DocID and a.TypeID=3
-			Group By a.TBankID,a.BankID,a.BankDate,b.BankName,a.TypeID,b.TTypeName,
+			Group By a.TBankID,a.BankID,a.BankDate,b.BankName,a.TypeID,
+				b.TTypeID,b.TTypeName,
 				b.BExpID,b.Idc,b.AccountID,b.AccountName,b.Amount,b.Note,
 				b.DocIDO,b.DocO,b.DocDate
 		Set @Flag=@@Rowcount
@@ -35,4 +37,3 @@ Begin
 End
 Return @Flag
 GO
-

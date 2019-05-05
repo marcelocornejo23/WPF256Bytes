@@ -6,7 +6,8 @@ GO
 
 Create View [fin].[vBankStatements]
 As
-	Select a.docid,a.doctyp,a.docdate,a.AmountSRB,a.AmountSIB,
+	Select a.docid,a.doctyp,a.doclet,a.docpto,a.docnum,
+		a.docdate,a.AmountSRB,a.AmountSIB,
 		a.BankID,BankName=isnull(b.Name,''),b.CurrencyID,
 		b.BankAccount,b.BTypeName,
 		a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,a.note,

@@ -28,6 +28,25 @@ Create Trigger [fin].[fuBankStatements] On [fin].[BankStatements] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		If Update(DocLet) OR Update(DocTyp) OR Update(DocPto) OR Update(DocNum) OR Update(BankID)		
+			OR Update(DocDate)
+			Begin
+				Update [gen].[Documents]
+					Set Doc=i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+						Right('00000000'+Convert(varchar(8),i.DocNum),8),
+						YDocDate=substring(convert(char(4),datepart(year,i.DocDate)),3,2)
+					From [gen].[Documents] a, Inserted i
+					Where a.DocID=i.DocID
+				Update [acc].[Entries]
+					Set EntDesc=i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+						Right('00000000'+Convert(varchar(8),i.DocNum),8)+
+						' ('+Right('00000'+Convert(varchar(5),BankID),5)+') '+i.BankName,
+						EntDate=i.DocDate
+					From [acc].[Entries] a,(Select y.DocID,y.DocTyp,y.DocLet,y.DocPto,y.DocNum,
+						y.DocDate,y.BankID,BankName=isnull(z.Name,'') From Inserted y
+						Left Outer Join [fin].[BankAccounts] z On y.BankID=z.BankID) i
+					Where a.DocID=i.DocID																
+			End
 		If Update(BankID) OR Update(DocDate)
 			Begin
 				Update [acc].[Entries]

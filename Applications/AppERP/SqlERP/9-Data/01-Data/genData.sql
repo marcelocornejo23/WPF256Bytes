@@ -167,6 +167,8 @@ Insert Into gen.DocNums
 Insert Into gen.DocNums
 	(DocTyp,DocLet,DocPto,DocNum,Active) values ('TC','X',1,1,1)
 Insert Into gen.DocNums
+	(DocTyp,DocLet,DocPto,DocNum,Active) values ('CB','X',1,1,1)
+Insert Into gen.DocNums
 	(DocTyp,DocLet,Doc,DocPto,DocNum,Active) values ('FV','A','FC',3,1,1)
 Insert Into gen.DocNums
 	(DocTyp,DocLet,Doc,DocPto,DocNum,Active) values ('FV','B','FC',3,2,1)

@@ -45,11 +45,14 @@ namespace AppERP
         public override void GetParameters()
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1RERE");
+            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1CBCB");
             EdlERP.Finanzas.cmDocBankStatements def = new EdlERP.Finanzas.cmDocBankStatements();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
+                def.DocLet = _Parameters.DocNums[0].DocLet;
+                def.DocPto = _Parameters.DocNums[0].DocPto;
+                def.DocNum = _Parameters.DocNums[0].DocNum;
                 def.DocDate = DateTime.Now;
             }
             def.DocTyp = "CB";

@@ -21,7 +21,7 @@ GO
 Create Procedure [fin].[uspGetBankStatements]
 As
 Begin
-	Select docid,doctyp,docdate,amountsrb,amountsib
+	Select docid,doctyp,doclet,docpto,docnum,docdate,amountsrb,amountsib
 		bankid,bankname,currencyid,note,stdid,detour,complaint,ticket
 		From [fin].[vDocBankStatements]
 End	
@@ -44,18 +44,30 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Declare @DocID int,@DocTyp char(2),@DocI char(15)
-			Select Top 1 @DocTyp=DocTyp 
-				From OpenXml (@iDoc,@XmlPath,2) With (DocTyp char(2))
+			Declare @DocID int,@DocLet char(1),@DocTyp char(2),@DocDate date,
+				@DocPto int,@DocNum int,@EntityID int=0,@DocI char(15)
+			Select Top 1 @DocLet=DocLet,@DocTyp=DocTyp,@DocPto=DocPto,
+				@DocNum=DocNum,@DocDate=DocDate
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (DocLet char(1),DocTyp char(2),DocPto int,DocNum int,DocDate date)
+			Set @DocNum=(Select Top 1 DocNum From [gen].[DocNums] 
+				Where DocTyp=@DocTyp and Active=1 and DocLet=@DocLet and DocPto=@DocPto)
+			Update [gen].[DocNums] Set DocNum=DocNum+1
+				From [gen].[DocNums] 
+				Where DocTyp=@DocTyp and Active=1 
+					and DocLet=@DocLet and DocPto=@DocPto
+			Set @DocI=@DocTyp+@DocLet+
+				Right('0000'+Convert(varchar(4),@DocPto),4)+
+				Right('00000000'+Convert(varchar(8),@DocNum),8)
+			Exec [gen].[uspAddDocuments] @DocLet,@DocTyp,@DocPto,@DocNum,@EntityID,@DocID output
+			
 			Insert Into [fin].[BankStatements]
-				(DocDate,AmountSRB,AmountSIB,BankID,Note,CreUser)
-				Select DocDate,AmountSRB,AmountSIB,BankID,Note,@UserLog
+				(DocID,DocPto,DocNum,DocDate,AmountSRB,AmountSIB,BankID,Note,CreUser)
+				Select @DocID,DocPto,DocNum,DocDate,AmountSRB,AmountSIB,BankID,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,DocDate smalldatetime,
+					With (DocID int,DocPto int,DocNum int,DocDate smalldatetime,
 						AmountSRB money,AmountSIB money,BankID int,Note varchar(250))
-			Set @DocID=(Select Scope_Identity())						
-			Set @RetVal=Convert(char(12),@DocID)
-			Set @DocI=@DocTyp+'X'+Right('000000000000'+Convert(varchar(12),@DocID),12)
+
 			Insert Into [fin].[TransTBook]
 				(DocIDI,DocI,BankID,TTypeID,BankDate,Amount,Note)
 				Select @DocID,@DocI,BankID,TTypeID,BankDate,Amount,Note
@@ -104,28 +116,29 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Declare @DocID int,@DocTyp char(2),@DocI char(15)
-			Select Top 1 @DocID=DocID,@DocTyp=DocTyp
+			Declare @DocID int,@DocLet char(1),@DocTyp char(2),@DocDate date,
+				@DocPto int,@DocNum int,@EntityID int=0,@DocI char(15)
+			Select Top 1 @DocID=DocID,@DocLet=DocLet,@DocTyp=DocTyp,
+				@DocPto=DocPto,@DocNum=DocNum,@DocDate=DocDate,@DocID=DocID
 				From OpenXml (@iDoc,@XmlPath,2) 
-				With (DocID int,DocTyp char(2))
+				With (DocID int,DocLet char(1),DocTyp char(2),DocPto int,DocNum int,DocDate date)
+			Set @DocI=@DocTyp+@DocLet+
+				Right('0000'+Convert(varchar(4),@DocPto),4)+
+				Right('00000000'+Convert(varchar(8),@DocNum),8)
+
 			Update [fin].[BankStatements]
-				Set DocDate=x.DocDate,BankID=x.BankID,
-					AmountSRB=x.AmountSRB,AmountSIB=x.AmountSIB,
+				Set DocPto=x.DocPto,DocNum=x.DocNum,DocDate=x.DocDate,
+					BankID=x.BankID,AmountSRB=x.AmountSRB,AmountSIB=x.AmountSIB,
 					StdID=x.StdID,Closed=x.Closed,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [fin].[BankStatements] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,DocDate smalldatetime,
+					With (DocID int,DocLet char(1),DocTyp char(2),DocPto int,
+						DocNum int,DocDate smalldatetime,
 						AmountSRB money,AmountSIB money,BankID int,Note varchar(250),
 						StdID char(1),Closed bit)  x
 				Where a.DocID=x.DocID	
 
-			Set @DocI=@DocTyp+'X'+Right('000000000000'+Convert(varchar(12),@DocID),12)
-			Delete a From [fin].[TransTBook] a
-			Left Outer Join OpenXml (@idoc,@XmlPathTranT,2)
-				With (TBankID int,BankID int,TTypeID int,BankDate date,Amount money) b
-				On a.TBankID=b.TBankID
-				Where b.TBankID Is Null
 			Update [fin].[TransTBook]
 				Set BankDate=z.BankDate,Amount=z.Amount,Note=z.Note
 				From [fin].[TransTBook] y,
@@ -141,13 +154,14 @@ Begin
 						Amount money,Note varchar(250)) 
 					Where TBankID=0
 
-			Delete a From [fin].[BankBook] a
-			Left Outer Join OpenXml (@iDoc,@XmlPathBankB,2) 
-				With (DocID int,TypeID int,TBankID int,IsDebit bit,BankDate date) b 
-					On a.DocID=b.DocID and a.TypeID=b.TypeID and 
-						a.TBankID=b.TBankID and a.IsDebit=b.IsDebit and
-						a.BankDate=b.BankDate
-				Where b.DocID Is Null
+			Delete From [fin].[BankBook]
+				Where (DocID=@DocID and TypeID<>3) Or
+					(DocID=@DocID and TypeID=3 and TBankID In (
+					Select y.TBankID
+						From [fin].[TransTBook] y
+						Left Outer Join OpenXml (@idoc,@XmlPathTranT,2) 
+							With (TBankID int) z On y.TBankID=z.TBankID
+						Where y.DocIDI=@DocID and DocIDO=0 and z.TBankID Is Null))
 
 			Insert Into [fin].[BankBook]
 				(DocID,TypeID,TBankID,IsDebit,BankDate,BankID,Amount)
@@ -221,9 +235,9 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[vDocBankStatements]'
-		Set @Columns='docid,doctyp,docdate,amountsrb,amountsib,
-			bankid,bankname,currencyid,
-			note,detourid,detour,complaintid,complaint,ticketid,ticket,
+		Set @Columns='docid,doctyp,doclet,docpto,docnum,docdate,amountsrb,amountsib,
+			bankid,bankname,currencyid,note,
+			detourid,detour,complaintid,complaint,ticketid,ticket,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

@@ -21,7 +21,7 @@
             DataGridCellValue="DtgDetail_DataGridCellValue"
             DataGridBeginEdit="DtgDetail_DataGridBeginEdit"
             DataGridColumEdit="DtgDetail_DataGridColumEdit"
-            CanUserAddRows="True" CanUserDeleteRows="False"  
+            CanUserAddRows="True" CanUserDeleteRows="True"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <cc:dgTemplateColumn Header="TIPO" Width="130" IsReadOnly="False">
@@ -54,13 +54,6 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <!--<DataGridTextColumn Header="OBSERVACIONES" Binding="{Binding Note, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="99"/>-->
-                <!--<DataGridTextColumn Header="OBS" Width="99" 
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
-                    <DataGridTextColumn.Binding>
-                        <Binding Path="Note" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
-                    </DataGridTextColumn.Binding>
-                </DataGridTextColumn>-->
                 <cc:dgDatePickerColumn Header="FEC.RES" Width="55">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

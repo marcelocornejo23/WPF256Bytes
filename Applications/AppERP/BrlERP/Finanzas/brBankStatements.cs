@@ -27,6 +27,9 @@ namespace BrlERP.Finanzas
                     EdlERP.Finanzas.cmDocBankStatements oEntity = new EdlERP.Finanzas.cmDocBankStatements();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();
@@ -149,7 +152,7 @@ namespace BrlERP.Finanzas
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
-                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["TypeID"]);
+                    oEntity.TypeID = Bdl256.fnHelper.ConvertToInt32(dr["TypeID"]);
                     oEntity.TypeName = dr["TypeName"].ToString().Trim();
                     oEntity.Descrip = dr["Descrip"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
@@ -759,6 +762,7 @@ namespace BrlERP.Finanzas
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.TypeID = Bdl256.fnHelper.ConvertToInt32(dr["TypeID"]);
+                    oEntity.TTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TTypeID"]);
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
                     oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
