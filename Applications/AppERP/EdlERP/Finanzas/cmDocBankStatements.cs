@@ -1041,9 +1041,27 @@ namespace EdlERP.Finanzas
         private decimal _amountsib;
         private decimal _amountsrf;
         private decimal _amountsrc;
+        private string _accpdebid;
+        private string _accpcreid;
+        private string _accptraid;
         #endregion
 
         #region Properties
+        public string AccPDebID
+        {
+            get { return _accpdebid; }
+            set { _accpdebid = value; RaisePropertyChanged("AccPDebID"); }
+        }
+        public string AccPCreID
+        {
+            get { return _accpcreid; }
+            set { _accpcreid = value; RaisePropertyChanged("AccPCreID"); }
+        }
+        public string AccPTraID
+        {
+            get { return _accptraid; }
+            set { _accptraid = value; RaisePropertyChanged("AccPTraID"); }
+        }
         public string DocLet
         {
             get { return _doclet; }
@@ -1464,7 +1482,7 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region BankBRemove
-        private void BankBRemove(int TBankID, int Item)
+        public void BankBRemove(int TBankID, int Item)
         {
             var toRemove = BankBSumm.Where(x => x.TBankID == TBankID & x.Item==Item).ToList();
             foreach (var item in toRemove)
@@ -1491,7 +1509,7 @@ namespace EdlERP.Finanzas
                 EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
                 if (DocTyp != "" & Amount != 0)
                 {
-                    SetEntry(DocTyp, Amount, 0, null, ValEntry());
+                    SetEntry(DocTyp, 0, 0, null, ValEntry());
                 }
             }
         }
@@ -1501,8 +1519,82 @@ namespace EdlERP.Finanzas
         public List<enTaxBook> ValEntry()
         {
             List<enTaxBook> oValBook = new List<enTaxBook>();
-
+            foreach (dgBankBSumm item in BankBSumm)
+            {
+                switch(item.TypeID)
+                {
+                    case 1:
+                    case 5:
+                    case 8:
+                    case 9:
+                        if (item.AmountCre > 0)
+                            AccEntry(AccDeuID, AccDeuName, "", "", item.AmountCre, oValBook);
+                        else
+                            AccEntry("", "", "", "", item.AmountDeb, oValBook);
+                        break;
+                    case 2:
+                    case 4:
+                        if (item.AmountCre > 0)
+                            AccEntry("", "", "", "", item.AmountCre, oValBook);
+                        else
+                            AccEntry("", "", "", "", item.AmountDeb, oValBook);
+                        break;
+                    case 3:
+                        AccEntry("", "", "", "", item.AmountCre, oValBook);
+                        break;
+                    case 6:
+                        if (item.AmountDeb > 0)
+                            AccEntry("", "", "", "", item.AmountDeb, oValBook);
+                        break;
+                    case 7:
+                        if (item.AmountDeb > 0)
+                            AccEntry("", "", "", "", item.AmountDeb, oValBook);
+                        break;
+                }
+            }
             return oValBook;
+        }
+        private void AccEntry(string AccDebID, string AccDebName, string AccCreID, string AccCreName, decimal Amount, List<enTaxBook> oValBook)
+        {
+            int index = -1;
+            for (int i = 0; i < oValBook.Count; i++)
+            {
+                if (oValBook[i].AccountID == AccDebID)
+                {
+                    index = i;
+                    break;
+                }
+            }
+            if(index==-1)
+            {
+                oValBook.Add(new enTaxBook() {
+                    AccountID=AccDebID,
+                    AccountName=AccDebName,
+                    IsDebit=true
+                });
+                index = oValBook.Count - 1;
+            }
+            oValBook[index].AmountTax += Amount;
+            index = -1;
+            for (int i = 0; i < oValBook.Count; i++)
+            {
+                if (oValBook[i].AccountID == AccCreID)
+                {
+                    index = i;
+                    break;
+                }
+            }
+            if (index == -1)
+            {
+                oValBook.Add(new enTaxBook()
+                {
+                    AccountID = AccCreID,
+                    AccountName = AccCreName,
+                    IsDebit = false
+                });
+                index = oValBook.Count - 1;
+            }
+            oValBook[index].AmountTax += Amount;
         }
         #endregion
 

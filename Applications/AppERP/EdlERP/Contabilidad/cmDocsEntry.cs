@@ -125,6 +125,7 @@ namespace EdlERP
         public string AccountName { get; set; }
         public decimal Coeficiente { get; set; }
         public bool IsModified { get; set; }
+        public bool IsDebit { get; set; }
     }
     #endregion
 
@@ -255,19 +256,28 @@ namespace EdlERP
 
                 if (oValBook != null)
                 {
-                    isdebit = (Doc == "RE" || Doc == "IV") ? true : false;
-                    List<enTaxBook> oValue = oValBook.GroupBy(x => new { x.AccountID, x.AccountName })
-                        .Select(y => new enTaxBook
-                        {
-                            AccountID = y.First().AccountID,
-                            AccountName = y.First().AccountName,
-                            AmountTax = y.Sum(z => z.AmountTax)
-                        }).ToList();
-                    if (oValue != null)
+                    if (Doc == "CB")
                     {
-                        oEntriesDetail.AddRange(oValue.Where(x => x.AmountTax > 0).Select(x => new EdlERP.enEntriesDetail
-                        { AccountID = x.AccountID, AccountName = x.AccountName, IsDebit = isdebit, AlternationIndex = isdebit ? 1 : 0, Amount = x.AmountTax }
+                        oEntriesDetail.AddRange(oValBook.Where(x => x.AmountTax > 0).Select(x => new EdlERP.enEntriesDetail
+                        { AccountID = x.AccountID, AccountName = x.AccountName, IsDebit = x.IsDebit, AlternationIndex = x.IsDebit ? 1 : 0, Amount = x.AmountTax }
                         ).ToList());
+                    }
+                    else
+                    {
+                        isdebit = (Doc == "RE" || Doc == "IV") ? true : false;
+                        List<enTaxBook> oValue = oValBook.GroupBy(x => new { x.AccountID, x.AccountName })
+                            .Select(y => new enTaxBook
+                            {
+                                AccountID = y.First().AccountID,
+                                AccountName = y.First().AccountName,
+                                AmountTax = y.Sum(z => z.AmountTax)
+                            }).ToList();
+                        if (oValue != null)
+                        {
+                            oEntriesDetail.AddRange(oValue.Where(x => x.AmountTax > 0).Select(x => new EdlERP.enEntriesDetail
+                            { AccountID = x.AccountID, AccountName = x.AccountName, IsDebit = isdebit, AlternationIndex = isdebit ? 1 : 0, Amount = x.AmountTax }
+                            ).ToList());
+                        }
                     }
                 }
                 EntriesDetail.AddRange(oEntriesDetail.OrderByDescending(x => x.IsDebit));

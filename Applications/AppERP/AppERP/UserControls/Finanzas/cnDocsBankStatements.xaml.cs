@@ -89,6 +89,9 @@ namespace AppERP
                     obj.CurrencyID = oBankAccount.CurrencyID;
                     obj.AccDeuID = oBankAccount.AccountID;
                     obj.AccDeuName = oBankAccount.AccountName;
+                    obj.AccPCreID = oBankAccount.AccPCreID;
+                    obj.AccPDebID = oBankAccount.AccPDebID;
+                    obj.AccPTraID = oBankAccount.AccPTraID;
                     obj.Idc = (bool)oBankAccount.Idc;
                     btnSearch.IsEnabled = true;
                 }

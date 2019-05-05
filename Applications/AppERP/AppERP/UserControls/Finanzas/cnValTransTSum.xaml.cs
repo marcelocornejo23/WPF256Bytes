@@ -42,21 +42,28 @@ namespace AppERP
         }
         #endregion
 
+        #region dtgDetail_RowDelete
+        private void dtgDetail_DataGridRowDelete(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
+            obj.BankBRemove(obj.TranTSumm[dtgDetail.SelectedIndex].TBankID, obj.TranTSumm[dtgDetail.SelectedIndex].Item);
+            obj.TranTSumm.RemoveAt(dtgDetail.SelectedIndex);
+            obj.ItemsList();
+        }
+        #endregion
+
+        #region dtgDetail_CellValue
         private void DtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             EdlERP.Finanzas.cmDocBankStatements objDoc = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
             EdlERP.Finanzas.dgTranTSumm obj = (EdlERP.Finanzas.dgTranTSumm)dtgDetail.Items[dtgDetail.SelectedIndex];
             objDoc.SetTranT(obj);
         }
+        #endregion
 
+        #region dtgDetail_BeginEdit
         private void DtgDetail_DataGridBeginEdit(object sender, RoutedEventArgs e)
         {
-            //EdlERP.Finanzas.cmDocBankStatements objDoc = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
-            //EdlERP.Finanzas.dgTranTSumm obj = (EdlERP.Finanzas.dgTranTSumm)dtgDetail.Items[dtgDetail.SelectedIndex];
-            //if (String.IsNullOrEmpty(obj.BankName))
-            //{
-            //    obj.BankName = "a"+objDoc.BankName;
-            //}
             EdlERP.Finanzas.cmDocBankStatements objDoc = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
             EdlERP.Finanzas.dgTranTSumm obj = (EdlERP.Finanzas.dgTranTSumm)dtgDetail.Items[dtgDetail.SelectedIndex];
             obj.Item = obj.TBankID == 0 ? dtgDetail.SelectedIndex: 0;
@@ -65,15 +72,6 @@ namespace AppERP
                 obj.BankDate = objDoc.DocDate;
             }
         }
-
-        private void DtgDetail_DataGridColumEdit(object sender, RoutedEventArgs e)
-        {
-            //EdlERP.Finanzas.cmDocBankStatements objDoc = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
-            //EdlERP.Finanzas.dgTranTSumm obj = (EdlERP.Finanzas.dgTranTSumm)dtgDetail.Items[dtgDetail.SelectedIndex];
-            //if (obj.TTypeID!=0 & obj.BankDate == DateTime.ParseExact("20010101", "yyyyMMdd", null))
-            //{
-            //    obj.BankDate = objDoc.DocDate;
-            //}
-        }
+        #endregion
     }
 }

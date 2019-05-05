@@ -64,6 +64,12 @@ namespace Wpf256
                     Type cnt = Type.GetType(CntChild);
                     if (stc.Children.Count == 0 & cnt != null)
                     {
+                        Forms.Action FormAction = Forms.Action.Init;
+                        foreach (Wpf256.CustomControls.bcPopupExpander pp in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcPopupExpander>(popupStackPanel))
+                        {
+                            Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(pp);
+                            FormAction = ucParent.FormAction;
+                        }
                         UserControl uc = (UserControl)Activator.CreateInstance(cnt);
                         // en estos casos se usa un solo usercontrol para mostrar tanto
                         // si el control esta expandido o contraido, ej checktbook
@@ -83,6 +89,7 @@ namespace Wpf256
                                     stt.Children.Add(uc);
                                 else
                                     stc.Children.Add(uc);
+                                SetCtrEnabled(FormAction, FormAction == Forms.Action.Update || FormAction == Forms.Action.Insert? true : false);
                             }
                             else
                             {
