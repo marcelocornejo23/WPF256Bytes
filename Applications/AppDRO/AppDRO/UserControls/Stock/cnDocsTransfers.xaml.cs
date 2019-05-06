@@ -166,6 +166,17 @@ namespace AppDRO
             cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
         }
         #endregion
+
+        #region AfterAddItem
+        public override void AfterAddItem()
+        {
+            EdlDRO.cmDocTransfers obj = (EdlDRO.cmDocTransfers)_oEntContext;
+            if (_AddRetVal.Length >= 12)
+            {
+                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+            }
+        }
+        #endregion
     }
 }
 

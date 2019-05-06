@@ -22,16 +22,16 @@ namespace AppDRO
         public cnDocsSDevOrders()
         {
             _IsCnDocs = true;
-            EdlDRO.cmDocAdjustmentNeg def = new EdlDRO.cmDocAdjustmentNeg();
+            EdlDRO.Ventas.cmDocDevOrder def = new EdlDRO.Ventas.cmDocDevOrder();
             Wpf256.InpcHelper.ResetProperties(def);
 
             _oDefContext = def;
-            _oEntContext = new EdlDRO.cmDocAdjustmentNeg();
+            _oEntContext = new EdlDRO.Ventas.cmDocDevOrder();
             _oBrl = new BrlDRO.brDocsAdjustmentsNeg();
             InitializeComponent();
-            EdlDRO.cmDocAdjustmentNeg obj = (EdlDRO.cmDocAdjustmentNeg)_oEntContext;
+            EdlDRO.Ventas.cmDocDevOrder obj = (EdlDRO.Ventas.cmDocDevOrder)_oEntContext;
             dtgDetail.ItemsSource = obj.Detail;
-            dtgDViewP.ItemsSource = obj.Pgroup;
+            //dtgDViewP.ItemsSource = obj.Pgroup;
             dtgDViewL.ItemsSource = obj.Detail;
             //dtgDViewR.ItemsSource = obj.Series;
         }
@@ -41,7 +41,7 @@ namespace AppDRO
         {
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                EdlDRO.cmDocAdjustmentNeg def = new EdlDRO.cmDocAdjustmentNeg();
+                EdlDRO.Ventas.cmDocDevOrder def = new EdlDRO.Ventas.cmDocDevOrder();
                 Wpf256.InpcHelper.ResetProperties(def);
                 def.StockID = 1;
                 def.WareHID = 11;
@@ -54,13 +54,13 @@ namespace AppDRO
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlDRO.cmDocAdjustmentNeg obj = (EdlDRO.cmDocAdjustmentNeg)_oEntContext;
+            EdlDRO.Ventas.cmDocDevOrder obj = (EdlDRO.Ventas.cmDocDevOrder)_oEntContext;
             if (obj.DocID != 0)
             {
                 BrlDRO.brDocsAdjustmentsNeg oBrl = new BrlDRO.brDocsAdjustmentsNeg();
                 try
                 {
-                    oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
+                    //oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
                     BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
                     //sBrl.GetSeries(obj.Series, obj.Doc, obj.DocID, Wpf256.bcApplication._UserLog);
                 }
@@ -103,7 +103,7 @@ namespace AppDRO
         #region dtgDetail_DataGridRowDelete
         private void dtgDetail_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmDocAdjustmentNeg objDoc = (EdlDRO.cmDocAdjustmentNeg)_oEntContext;
+            EdlDRO.Ventas.cmDocDevOrder objDoc = (EdlDRO.Ventas.cmDocDevOrder)_oEntContext;
             objDoc.Detail.RemoveAt(dtgDetail.SelectedIndex);
             objDoc.ItemsList();
         }
@@ -141,6 +141,17 @@ namespace AppDRO
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
+            }
+        }
+        #endregion
+
+        #region AfterAddItem
+        public override void AfterAddItem()
+        {
+            EdlDRO.Ventas.cmDocDevOrder obj = (EdlDRO.Ventas.cmDocDevOrder)_oEntContext;
+            if (_AddRetVal.Length >= 12)
+            {
+                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
         }
         #endregion

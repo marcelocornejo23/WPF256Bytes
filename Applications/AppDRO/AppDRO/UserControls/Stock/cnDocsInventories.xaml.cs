@@ -100,6 +100,17 @@ namespace AppDRO
             objDoc.ItemsList();
         }
         #endregion
+
+        #region AfterAddItem
+        public override void AfterAddItem()
+        {
+            EdlDRO.cmDocInventories obj = (EdlDRO.cmDocInventories)_oEntContext;
+            if (_AddRetVal.Length >= 12)
+            {
+                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+            }
+        }
+        #endregion
     }
 }
 

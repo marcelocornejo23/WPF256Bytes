@@ -141,6 +141,16 @@ namespace AppDRO
         }
         #endregion
 
+        #region AfterAddItem
+        public override void AfterAddItem()
+        {
+            EdlDRO.Ventas.cmDocTender obj = (EdlDRO.Ventas.cmDocTender)_oEntContext;
+            if (_AddRetVal.Length >= 12)
+            {
+                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+            }
+        }
+        #endregion
 
         #region dtgViewL_DataGridCellValue
         private void dtgViewL_DataGridCellValue(object sender, RoutedEventArgs e)

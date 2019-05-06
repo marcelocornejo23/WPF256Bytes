@@ -138,6 +138,7 @@
     <Compile Include="Ventas\cmDevOrderTypes.cs" />
     <Compile Include="Ventas\cmDocSal.cs" />
     <Compile Include="Ventas\cmPanelGroups.cs" />
+    <Compile Include="Ventas\cmSDevOrders.cs" />
     <Compile Include="Ventas\cmSDispatchNotes.cs" />
     <Compile Include="Ventas\cmSDocInvoices.cs" />
     <Compile Include="Deudores\cmSDocInvProds.cs" />

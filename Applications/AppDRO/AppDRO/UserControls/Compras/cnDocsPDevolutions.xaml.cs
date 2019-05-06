@@ -77,6 +77,17 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region AfterAddItem
+        public override void AfterAddItem()
+        {
+            EdlDRO.Compras.cmDocDevolution obj = (EdlDRO.Compras.cmDocDevolution)_oEntContext;
+            if (_AddRetVal.Length >= 12)
+            {
+                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+            }
+        }
+        #endregion
     }
 }
 
