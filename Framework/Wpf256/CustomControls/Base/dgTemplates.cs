@@ -37,6 +37,23 @@ namespace Wpf256.CustomControls
     }
     #endregion
 
+    #region dgTemplateCheckBox
+    public class dgTemplateCheckBox : DataGridTemplateColumn
+    {
+        protected override object PrepareCellForEdit(FrameworkElement editingElement, RoutedEventArgs editingEventArgs)
+        {
+            var contentPresenter = editingElement as ContentPresenter;
+            foreach (CheckBox chk in ControlsHelper.FindVisualChildren<CheckBox>(editingElement))
+            {
+                chk.Focus();
+                chk.IsChecked = !chk.IsChecked;
+                break;
+            }
+            return null;
+        }
+    }
+    #endregion
+
     #region dgTextBox
     public class dgTextBox : TextBox
     {

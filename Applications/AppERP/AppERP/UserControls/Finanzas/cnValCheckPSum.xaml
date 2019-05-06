@@ -34,22 +34,34 @@
                 <DataGridTextColumn Binding="{Binding CheckDate, StringFormat=\{0:dd/MM/yy\}}" 
                     Header="FECHA" Width="55" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTemplateColumn Header="DEB" Width="30">
+                <cc:dgTemplateCheckBox Header="DEB" Width="30">
                     <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding Acre}" 
+                                HorizontalAlignment="Center" IsHitTestVisible="False"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
                             <CheckBox IsChecked="{Binding Acre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                                 HorizontalAlignment="Center" Checked="dtgDetail_CheckBox" Unchecked="dtgDetail_CheckBox"/>
                         </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn Header="REC" Width="30">
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateCheckBox>
+                <cc:dgTemplateCheckBox Header="REC" Width="30">
                     <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding Rech}" 
+                                HorizontalAlignment="Center" IsHitTestVisible="False"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
                             <CheckBox IsChecked="{Binding Rech, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                                 HorizontalAlignment="Center" Checked="dtgDetail_CheckBox" Unchecked="dtgDetail_CheckBox"/>
                         </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateCheckBox>
                 <cc:dgDatePickerColumn Header="FEC.RES" Width="55">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
