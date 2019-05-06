@@ -47,38 +47,13 @@ namespace AppERP
         }
         #endregion
 
-        #region dtgDetail
-        private void DtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
+        #region dtgCheckBox
+        private void dtgDetail_CheckBox(object sender, RoutedEventArgs e)
         {
-            EdlERP.Finanzas.cmDocBankStatements objDoc = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
-            EdlERP.Finanzas.dgChecPSumm obj = (EdlERP.Finanzas.dgChecPSumm)dtgDetail.Items[dtgDetail.SelectedIndex];
-            objDoc.SetChecP(obj);
-        }
-
-        private void DtgDetail_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            if (dtgDetail.SelectedIndex != -1)
             {
-                dep = VisualTreeHelper.GetParent(dep);
-            }
-            if (dep == null)
-                return;
-            EdlERP.Finanzas.cmDocBankStatements objDoc = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
-            EdlERP.Finanzas.dgChecPSumm obj = (EdlERP.Finanzas.dgChecPSumm)dtgDetail.Items[dtgDetail.SelectedIndex];
-            if (dep is DataGridCell)
-            {
-                DataGridCell cell = dep as DataGridCell;
-                int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
-                switch (IndexCol)
-                {
-                    case 3:
-                        obj.Acre = !obj.Acre;
-                        break;
-                    case 4:
-                        obj.Rech = !obj.Rech;
-                        break;
-                }
+                EdlERP.Finanzas.cmDocBankStatements objDoc = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
+                EdlERP.Finanzas.dgChecPSumm obj = (EdlERP.Finanzas.dgChecPSumm)dtgDetail.Items[dtgDetail.SelectedIndex];
                 objDoc.SetChecP(obj);
             }
         }

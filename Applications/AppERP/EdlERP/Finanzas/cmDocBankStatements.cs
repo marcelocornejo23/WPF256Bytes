@@ -1041,27 +1041,9 @@ namespace EdlERP.Finanzas
         private decimal _amountsib;
         private decimal _amountsrf;
         private decimal _amountsrc;
-        private string _accpdebid;
-        private string _accpcreid;
-        private string _accptraid;
         #endregion
 
         #region Properties
-        public string AccPDebID
-        {
-            get { return _accpdebid; }
-            set { _accpdebid = value; RaisePropertyChanged("AccPDebID"); }
-        }
-        public string AccPCreID
-        {
-            get { return _accpcreid; }
-            set { _accpcreid = value; RaisePropertyChanged("AccPCreID"); }
-        }
-        public string AccPTraID
-        {
-            get { return _accptraid; }
-            set { _accptraid = value; RaisePropertyChanged("AccPTraID"); }
-        }
         public string DocLet
         {
             get { return _doclet; }
@@ -1130,8 +1112,11 @@ namespace EdlERP.Finanzas
         public string AccIbaID = "";
         public string AccCheName = "";
         public string AccIbaName = "";
+        public string AccPCreID = "";
         public string AccPCreName = "";
+        public string AccPDebID = "";
         public string AccPDebName = "";
+        public string AccPTraID = "";
         public string AccPTraName = "";
         public decimal IvaTasa = 0;
         public decimal IdcTasa = 0;

@@ -249,6 +249,8 @@ namespace BrlERP.Finanzas
                     oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountDebCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDebCre"]);
+                    oEntity.Acre = oEntity.AmountDebCre >= 0 ? true : false;
+                    oEntity.Rech = oEntity.AmountDebCre <= 0 ? true : false;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.BankDate));
@@ -346,6 +348,8 @@ namespace BrlERP.Finanzas
                     oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountDebCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDebCre"]);
+                    oEntity.Acre = oEntity.AmountDebCre >= 0 ? true : false;
+                    oEntity.Rech = oEntity.AmountDebCre <= 0 ? true : false;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.BankDate));
@@ -452,6 +456,8 @@ namespace BrlERP.Finanzas
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
                     oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.Acre = oEntity.AmountDebCre >= 0 ? true : false;
+                    oEntity.Rech = oEntity.AmountDebCre <= 0 ? true : false;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.BankDate));
@@ -626,6 +632,8 @@ namespace BrlERP.Finanzas
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountDebCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDebCre"]);
+                    oEntity.Acre = oEntity.AmountDebCre >= 0 ? true : false;
+                    oEntity.Rech = oEntity.AmountDebCre <= 0 ? true : false;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.BankDate));
@@ -734,6 +742,8 @@ namespace BrlERP.Finanzas
                     oEntity.Idc = Bdl256.fnHelper.ConvertToBool(dr["Idc"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountDebCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDebCre"]);
+                    oEntity.Acre = oEntity.AmountDebCre >= 0 ? true : false;
+                    oEntity.Rech = oEntity.AmountDebCre <= 0 ? true : false;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.BankDate));

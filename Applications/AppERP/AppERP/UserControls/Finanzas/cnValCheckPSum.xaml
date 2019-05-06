@@ -19,8 +19,6 @@
             cntDescription="CHEQUES PROPIOS DEBITADOS"
             Width="465" Height="100" cntIsRequired="False"
             CanUserAddRows="False" CanUserDeleteRows="False"  
-            DataGridCellValue="DtgDetail_DataGridCellValue"
-            MouseDoubleClick="DtgDetail_MouseDoubleClick"                        
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding BankName}" 
@@ -36,10 +34,22 @@
                 <DataGridTextColumn Binding="{Binding CheckDate, StringFormat=\{0:dd/MM/yy\}}" 
                     Header="FECHA" Width="55" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding Acre}" 
-                    Header="DEB" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding Rech}" 
-                    Header="REC" Width="30" />
+                <DataGridTemplateColumn Header="DEB" Width="30">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding Acre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                HorizontalAlignment="Center" Checked="dtgDetail_CheckBox" Unchecked="dtgDetail_CheckBox"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="REC" Width="30">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding Rech, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                HorizontalAlignment="Center" Checked="dtgDetail_CheckBox" Unchecked="dtgDetail_CheckBox"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
                 <cc:dgDatePickerColumn Header="FEC.RES" Width="55">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

@@ -152,7 +152,7 @@ Begin
 
 			Insert Into [fin].[BankBook]
 				(DocID,TypeID,TBankID,IsDebit,BankDate,BankID,Amount)
-				Select y.DocID,y.TypeID,y.TBankID,y.IsDebit,y.BankDate,y.BankID,y.Amount
+				Select @DocID,y.TypeID,y.TBankID,y.IsDebit,y.BankDate,y.BankID,y.Amount
 					From OpenXml (@iDoc,@XmlPathBankB,2) 
 					With (DocID int,TypeID int,TBankID int,IsDebit bit,
 						BankDate date,BankID int,Amount money) y
