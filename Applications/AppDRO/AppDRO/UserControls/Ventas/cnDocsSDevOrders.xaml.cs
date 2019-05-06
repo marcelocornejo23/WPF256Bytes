@@ -44,8 +44,8 @@ namespace AppDRO
                 EdlDRO.Ventas.cmDocDevOrder def = new EdlDRO.Ventas.cmDocDevOrder();
                 Wpf256.InpcHelper.ResetProperties(def);
                 def.StockID = 1;
-                def.WareHID = 11;
-                def.DocDate = DateTime.Now;
+                //def.WareHID = 11;
+                //def.DocDate = DateTime.Now;
                 _oNewContext = def;
             }
         }
