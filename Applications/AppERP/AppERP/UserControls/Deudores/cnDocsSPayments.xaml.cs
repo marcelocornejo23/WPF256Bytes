@@ -93,33 +93,30 @@ namespace AppERP
         {
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update || FormAction == Wpf256.Forms.Action.Query)
+            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
+            if (oCustomer.Name != null)
             {
-                btnSearch.IsEnabled = true;
-                if (oCustomer.Name != null)
+                obj.AccDeuID = oCustomer.AccDeuID;
+                obj.AccDeuName = oCustomer.AccDeuName;
+                obj.AccAcrID = oCustomer.AccAcrID;
+                obj.AccAcrName = oCustomer.AccAcrName;
+                obj.Cuit = oCustomer.Cuit;
+                obj.IvaID = oCustomer.IvaID;
+                obj.Address = oCustomer.Address;
+                obj.CityName = oCustomer.CityName;
+                obj.PostalCode = oCustomer.PostalCode;
+                obj.ProvinceName = oCustomer.ProvinceName;
+                obj.IvaName = oCustomer.IvaName;
+                obj.PayTypeID = oCustomer.PayTypeID;
+                obj.PayTypeName = oCustomer.PayTypeName;
+                obj.OwnChecks = (bool)oCustomer.OwnChecks;
+                _CustIvaID = oCustomer.IvaID;
+                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
                 {
-                    obj.AccDeuID = oCustomer.AccDeuID;
-                    obj.AccDeuName = oCustomer.AccDeuName;
-                    obj.AccAcrID = oCustomer.AccAcrID;
-                    obj.AccAcrName = oCustomer.AccAcrName;
-                    obj.Cuit = oCustomer.Cuit;
-                    obj.IvaID = oCustomer.IvaID;
-                    obj.Address = oCustomer.Address;
-                    obj.CityName = oCustomer.CityName;
-                    obj.PostalCode = oCustomer.PostalCode;
-                    obj.ProvinceName = oCustomer.ProvinceName;
-                    obj.IvaName = oCustomer.IvaName;
-                    obj.PayTypeID = oCustomer.PayTypeID;
-                    obj.PayTypeName = oCustomer.PayTypeName;
-                    obj.OwnChecks = (bool)oCustomer.OwnChecks;
-                    _CustIvaID = oCustomer.IvaID;
-                    if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-                    {
-                        obj.CustomerID = oCustomer.CustomerID;
-                        obj.CustomerName = oCustomer.Name;
-                        BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
-                        oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
-                    }
+                    obj.CustomerID = oCustomer.CustomerID;
+                    obj.CustomerName = oCustomer.Name;
+                    BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
+                    oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
                 }
             }
             CustPayID.UpdList(obj.CustomerID, true, true);

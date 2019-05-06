@@ -136,6 +136,13 @@ namespace AppERP
             }
             else
             {
+                if (oSupplier.Name != null)
+                {
+                    obj.AccDeuID = oSupplier.AccDeuID;
+                    obj.AccDeuName = oSupplier.AccDeuName;
+                    obj.AccAcrID = oSupplier.AccAcrID;
+                    obj.AccAcrName = oSupplier.AccAcrName;
+                }
                 FacTypeID.UpdList(obj.SupplierID, true, false);
             }
         }

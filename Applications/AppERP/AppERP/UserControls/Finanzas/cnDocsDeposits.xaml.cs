@@ -91,19 +91,16 @@ namespace AppERP
         {
             EdlERP.cmBankAccount oBankAccount = (EdlERP.cmBankAccount)oEntity;
             EdlERP.Finanzas.cmDocDeposits obj = (EdlERP.Finanzas.cmDocDeposits)_oEntContext;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update || FormAction == Wpf256.Forms.Action.Query)
+            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
+            if (oBankAccount.Name != null)
             {
-                if (oBankAccount.Name != null)
+                obj.AccDeuID = oBankAccount.AccountID;
+                obj.AccDeuName = oBankAccount.AccountName;
+                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
                 {
-                    obj.AccDeuID = oBankAccount.AccountID;
-                    obj.AccDeuName = oBankAccount.AccountName;
-                    btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
-                    if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-                    {
-                        obj.BankID = oBankAccount.BankID;
-                        obj.BankName = oBankAccount.Name;
-                        obj.CurrencyID = oBankAccount.CurrencyID;
-                    }
+                    obj.BankID = oBankAccount.BankID;
+                    obj.BankName = oBankAccount.Name;
+                    obj.CurrencyID = oBankAccount.CurrencyID;
                 }
             }
         }

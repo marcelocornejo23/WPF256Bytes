@@ -93,29 +93,26 @@ namespace AppERP
         {
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update || FormAction == Wpf256.Forms.Action.Query)
+            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
+            if (oSupplier.Name != null)
             {
-                btnSearch.IsEnabled = true;
-                if (oSupplier.Name != null)
+                obj.AccDeuID = oSupplier.AccDeuID;
+                obj.AccDeuName = oSupplier.AccDeuName;
+                obj.AccAcrID = oSupplier.AccAcrID;
+                obj.AccAcrName = oSupplier.AccAcrName;
+                obj.Cuit = oSupplier.Cuit;
+                obj.IvaID = oSupplier.IvaID;
+                obj.Address = oSupplier.Address;
+                obj.CityName = oSupplier.CityName;
+                obj.PostalCode = oSupplier.PostalCode;
+                obj.ProvinceName = oSupplier.ProvinceName;
+                obj.IvaName = oSupplier.IvaName;
+                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
                 {
-                    obj.AccDeuID = oSupplier.AccDeuID;
-                    obj.AccDeuName = oSupplier.AccDeuName;
-                    obj.AccAcrID = oSupplier.AccAcrID;
-                    obj.AccAcrName = oSupplier.AccAcrName;
-                    obj.Cuit = oSupplier.Cuit;
-                    obj.IvaID = oSupplier.IvaID;
-                    obj.Address = oSupplier.Address;
-                    obj.CityName = oSupplier.CityName;
-                    obj.PostalCode = oSupplier.PostalCode;
-                    obj.ProvinceName = oSupplier.ProvinceName;
-                    obj.IvaName = oSupplier.IvaName;
-                    if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-                    {
-                        obj.SupplierID = oSupplier.SupplierID;
-                        obj.SupplierName = oSupplier.Name;
-                        BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
-                        oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
-                    }
+                    obj.SupplierID = oSupplier.SupplierID;
+                    obj.SupplierName = oSupplier.Name;
+                    BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
+                    oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
                 }
             }
             SuppPayID.UpdList(obj.SupplierID, true, true);

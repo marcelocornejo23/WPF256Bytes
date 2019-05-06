@@ -83,14 +83,14 @@ namespace AppERP
         {
             EdlERP.cmCash oCash = (EdlERP.cmCash)oEntity;
             EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            if (oCash.Name != null)
             {
-                if (oCash.Name != null)
+                obj.AccDeuID = oCash.AccountID;
+                obj.AccDeuName = oCash.AccountName;
+                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
                 {
                     obj.CashID = oCash.CashID;
                     obj.CashName = oCash.Name;
-                    obj.AccDeuID = oCash.AccountID;
-                    obj.AccDeuName = oCash.AccountName;
                 }
             }
         }
