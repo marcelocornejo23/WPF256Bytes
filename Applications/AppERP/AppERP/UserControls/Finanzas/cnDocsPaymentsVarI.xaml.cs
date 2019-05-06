@@ -154,6 +154,18 @@ namespace AppERP
         }
         #endregion
 
+        #region AfterAddItem
+        public override void AfterAddItem()
+        {
+            EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
+            if (_AddRetVal.Length >= 20)
+            {
+                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                obj.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
+            }
+        }
+        #endregion
+
         #region dtgExpenses_DataGridCellValue
         private void dtgExpenses_DataGridCellValue(object sender, RoutedEventArgs e)
         {

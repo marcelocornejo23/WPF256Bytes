@@ -28,8 +28,12 @@ namespace AppERP
         {
             if (this.DataContext != null)
             {
-                EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
-                dtgDetail.ItemsSource = obj.ChecPBook;
+                try
+                {
+                    EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
+                    dtgDetail.ItemsSource = obj.ChecPBook;
+                }
+                catch { }
             }
         }
         #endregion

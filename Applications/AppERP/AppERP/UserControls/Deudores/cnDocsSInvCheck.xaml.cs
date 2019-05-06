@@ -460,6 +460,18 @@ namespace AppERP
             return RetVal;
         }
         #endregion
+
+        #region AfterAddItem
+        public override void AfterAddItem()
+        {
+            EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
+            if (_AddRetVal.Length >= 20)
+            {
+                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                obj.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
+            }
+        }
+        #endregion
         public override void Debug()
         {
             EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;

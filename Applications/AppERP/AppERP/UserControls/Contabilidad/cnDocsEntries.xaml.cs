@@ -41,7 +41,7 @@ namespace AppERP
         public override void AfterAddItem()
         {
             EdlERP.cmDocEntries obj = (EdlERP.cmDocEntries)_oEntContext;
-            obj.EntryID = Convert.ToInt32(_AddRetVal.Substring(0, 8));
+            obj.EntryID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
         }
 
         #region ItemDetails

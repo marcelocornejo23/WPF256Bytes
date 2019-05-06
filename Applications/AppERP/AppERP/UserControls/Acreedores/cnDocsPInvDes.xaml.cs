@@ -227,6 +227,17 @@ namespace AppERP
             }
         }
         #endregion
+
+        #region AfterAddItem
+        public override void AfterAddItem()
+        {
+            EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
+            if (_AddRetVal.Length >= 12)
+            {
+                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+            }
+        }
+        #endregion
     }
 }
 

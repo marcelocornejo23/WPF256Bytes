@@ -1130,6 +1130,9 @@ namespace EdlERP.Finanzas
         public string AccIbaID = "";
         public string AccCheName = "";
         public string AccIbaName = "";
+        public string AccPCreName = "";
+        public string AccPDebName = "";
+        public string AccPTraName = "";
         public decimal IvaTasa = 0;
         public decimal IdcTasa = 0;
         public cmDocBankStatements()
@@ -1268,6 +1271,7 @@ namespace EdlERP.Finanzas
         #region ResetList
         public override void ResetList()
         {
+            BaseResetList();
             if (BankBSumm != null) BankBSumm.Clear();
             if (ChecTSumm != null) ChecTSumm.Clear();
             if (ChecPSumm != null) ChecPSumm.Clear();
@@ -1528,31 +1532,85 @@ namespace EdlERP.Finanzas
                     case 8:
                     case 9:
                         if (item.AmountCre > 0)
-                            AccEntry(AccDeuID, AccDeuName, "", "", item.AmountCre, oValBook);
+                            AccEntry(AccDeuID, AccDeuName, AccPCreID, AccPCreName, item.AmountCre, oValBook);
                         else
-                            AccEntry("", "", "", "", item.AmountDeb, oValBook);
+                            AccEntry(AccCheID, AccCheName, AccDeuID, AccDeuName, item.AmountDeb, oValBook);
                         break;
                     case 2:
                     case 4:
                         if (item.AmountCre > 0)
-                            AccEntry("", "", "", "", item.AmountCre, oValBook);
+                            AccEntry(AccDeuID, AccDeuName, AccPDebID, AccPDebName, item.AmountCre, oValBook);
                         else
-                            AccEntry("", "", "", "", item.AmountDeb, oValBook);
+                            AccEntry(AccPDebID, AccPDebName, AccDeuID, AccDeuName, item.AmountDeb, oValBook);
                         break;
                     case 3:
-                        AccEntry("", "", "", "", item.AmountCre, oValBook);
+                        AccEntry(AccDeuID, AccDeuName, AccPTraID, AccPTraName, item.AmountCre, oValBook);
                         break;
                     case 6:
                         if (item.AmountDeb > 0)
-                            AccEntry("", "", "", "", item.AmountDeb, oValBook);
+                            AccEntry(item.AccountID, item.AccountName, AccDeuID, AccDeuName, item.AmountDeb, oValBook);
                         break;
                     case 7:
                         if (item.AmountDeb > 0)
-                            AccEntry("", "", "", "", item.AmountDeb, oValBook);
+                            AccEntry(AccIbaID, AccIbaName, AccDeuID, AccDeuName, item.AmountDeb, oValBook);
                         break;
                 }
             }
             return oValBook;
+            //            Select C_BANKBOOK
+            //Scan
+            //    Do Case
+
+            //        Case(typeid = 1 Or typeid = 5 Or typeid = 8 Or typeid = 9) And amountcre> 0
+
+            //            Thisform.SetAccount(lcAccBankID, lcAccBankNa, lcAccPCreID, lcAccPCreNa, amountcre)
+
+
+            //        Case(typeid = 1 Or typeid = 5 Or typeid = 8 Or typeid = 9) And amountdeb> 0
+
+            //            Thisform.SetAccount(lcAccCheRID, lcAccCheRNa, lcAccBankID, lcAccBankNa, amountdeb)
+
+
+            //        Case(typeid = 2 Or typeid = 4) And amountcre> 0
+
+            //            Thisform.SetAccount(lcAccBankID, lcAccBankNa, lcAccPDebID, lcAccPDebNa, amountcre)
+
+
+            //        Case(typeid = 2 Or typeid = 4) And amountdeb> 0
+
+            //            Thisform.SetAccount(lcAccPDebID, lcAccPDebNa, lcAccBankID, lcAccBankNa, amountdeb)
+
+
+            //        Case typeid = 3
+
+            //            Thisform.SetAccount(lcAccBankID, lcAccBankNa, lcAccPTraID, lcAccPTraNa, amountcre)
+
+
+
+            //        Case typeid = 6 And amountdeb> 0
+
+            //            Thisform.SetAccount(AccountID, accname, lcAccBankID, lcAccBankNa, amountdeb)
+
+
+            //        Case typeid = 7 And amountdeb> 0
+
+            //            Thisform.SetAccount(lcAccIvaBID, lcAccIvaBNa, lcAccBankID, lcAccBankNa, amountdeb)
+
+            //    Endcase
+            //Endscan
+            //Select C_ENTRIES
+            //Scan
+            //    Do Case
+            //        Case debe > haber And haber> 0
+
+            //            Replace debe With debe-haber,haber With 0
+
+            //        Case haber> debe And debe> 0
+
+            //            Replace haber With haber-debe,debe With 0
+
+            //    Endcase
+            //Endscan
         }
         private void AccEntry(string AccDebID, string AccDebName, string AccCreID, string AccCreName, decimal Amount, List<enTaxBook> oValBook)
         {

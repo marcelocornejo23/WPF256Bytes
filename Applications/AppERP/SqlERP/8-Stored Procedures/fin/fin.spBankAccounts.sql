@@ -291,8 +291,9 @@ Begin
 		Set @Columns='BankID,name,active,enabled,cityid,cityname,
 			citypostalcode,provinceid,provincename,bankaccount,
 			aliascbu,cbu,currencyid,currencyname,currency,
-			btypeid,btypename,accountid,accountname,accpdebid,accpcreid,accptraid,
-			hsa,idc,upduser,upddate,creuser,credate' 
+			btypeid,btypename,accountid,accountname,
+			accpdebid,accpdebname,accpcreid,accpcrename,
+			accptraid,accptraname,hsa,idc,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

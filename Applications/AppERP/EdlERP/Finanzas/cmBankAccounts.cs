@@ -17,8 +17,11 @@ namespace EdlERP
         public string AccountID { get; set; }
         public string AccountName { get; set; }
         public string AccPDebID { get; set; }
+        public string AccPDebName { get; set; }
         public string AccPCreID { get; set; }
+        public string AccPCreName { get; set; }
         public string AccPTraID { get; set; }
+        public string AccPTraName { get; set; }
         public int CurrencyID { get; set; }
         public string CurrencyName { get; set; }
         public string Currency { get; set; }
@@ -48,8 +51,11 @@ namespace EdlERP
         private string _accountid;
         private string _accountname;
         private string _accpdebid;
+        private string _accpdebname;
         private string _accpcreid;
+        private string _accpcrename;
         private string _accptraid;
+        private string _accptraname;
         private string _currencyname;
         private string _currency;
         private string _provinceid;
@@ -152,15 +158,30 @@ namespace EdlERP
             get { return _accpdebid; }
             set { _accpdebid = value; RaisePropertyChanged("AccPDebID"); }
         }
+        public string AccPDebName
+        {
+            get { return _accpdebname; }
+            set { _accpdebname = value; RaisePropertyChanged("AccPDebName"); }
+        }
         public string AccPCreID
         {
             get { return _accpcreid; }
             set { _accpcreid = value; RaisePropertyChanged("AccPCreID"); }
         }
+        public string AccPCreName
+        {
+            get { return _accpcrename; }
+            set { _accpcrename = value; RaisePropertyChanged("AccPCreName"); }
+        }
         public string AccPTraID
         {
             get { return _accptraid; }
             set { _accptraid = value; RaisePropertyChanged("AccPTraID"); }
+        }
+        public string AccPTraName
+        {
+            get { return _accptraname; }
+            set { _accptraname = value; RaisePropertyChanged("AccPTraName"); }
         }
         public string CurrencyName
         {

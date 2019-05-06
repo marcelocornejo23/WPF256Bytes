@@ -60,6 +60,7 @@ Begin
 				Right('0000'+Convert(varchar(4),@DocPto),4)+
 				Right('00000000'+Convert(varchar(8),@DocNum),8)
 			Exec [gen].[uspAddDocuments] @DocLet,@DocTyp,@DocPto,@DocNum,@EntityID,@DocID output
+			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
 			
 			Insert Into [fin].[BankStatements]
 				(DocID,DocPto,DocNum,DocDate,AmountSRB,AmountSIB,BankID,Note,CreUser)
@@ -139,21 +140,7 @@ Begin
 						StdID char(1),Closed bit)  x
 				Where a.DocID=x.DocID	
 
-			Update [fin].[TransTBook]
-				Set BankDate=z.BankDate,Amount=z.Amount,Note=z.Note
-				From [fin].[TransTBook] y,
-				OpenXml (@iDoc,@XmlPathTranT,2)
-					With (TBankID int,BankID int,TTypeID int,BankDate date,
-						Amount money,Note varchar(250)) z
-				Where y.TBankID=z.TBankID
-			Insert Into [fin].[TransTBook]
-				(DocIDI,DocI,BankID,TTypeID,BankDate,Amount,Note)
-				Select @DocID,@DocI,BankID,TTypeID,BankDate,Amount,Note
-					From OpenXml (@iDoc,@XmlPathTranT,2)
-					With (TBankID int,BankID int,TTypeID int,BankDate date,
-						Amount money,Note varchar(250)) 
-					Where TBankID=0
-
+			-- debe hacerse aqui antes del insert de transtbook
 			Delete From [fin].[BankBook]
 				Where (DocID=@DocID and TypeID<>3) Or
 					(DocID=@DocID and TypeID=3 and TBankID In (
@@ -161,7 +148,7 @@ Begin
 						From [fin].[TransTBook] y
 						Left Outer Join OpenXml (@idoc,@XmlPathTranT,2) 
 							With (TBankID int) z On y.TBankID=z.TBankID
-						Where y.DocIDI=@DocID and DocIDO=0 and z.TBankID Is Null))
+						Where y.DocIDI=@DocID and y.DocIDO=0 and z.TBankID Is Null))
 
 			Insert Into [fin].[BankBook]
 				(DocID,TypeID,TBankID,IsDebit,BankDate,BankID,Amount)
@@ -173,6 +160,25 @@ Begin
 						y.TypeID=z.TypeID and y.TBankID=z.TBankID and
 						y.IsDebit=z.IsDebit and y.BankDate=z.BankDate
 					Where z.DocID is null and y.TypeID<>3
+
+			Update [fin].[TransTBook]
+				Set BankDate=z.BankDate,Amount=z.Amount,Note=z.Note
+				From [fin].[TransTBook] y,
+				OpenXml (@iDoc,@XmlPathTranT,2)
+					With (TBankID int,BankID int,TTypeID int,BankDate date,
+						Amount money,Note varchar(250)) z
+				Where y.TBankID=z.TBankID
+			-- este insert debe hacerse despues del delete bankbook
+			-- si se hiciese antes, delete bankbook borraria las nuevas
+			-- transacciones debido a que inicialment tbankid=0
+			Insert Into [fin].[TransTBook]
+				(DocIDI,DocI,BankID,TTypeID,BankDate,Amount,Note)
+				Select @DocID,@DocI,BankID,TTypeID,BankDate,Amount,Note
+					From OpenXml (@iDoc,@XmlPathTranT,2)
+					With (TBankID int,BankID int,TTypeID int,BankDate date,
+						Amount money,Note varchar(250)) 
+					Where TBankID=0
+
 			Set @Flag=@@Rowcount
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 		Commit Transaction
@@ -287,4 +293,3 @@ Begin
 End
 Return @Flag
 GO
-

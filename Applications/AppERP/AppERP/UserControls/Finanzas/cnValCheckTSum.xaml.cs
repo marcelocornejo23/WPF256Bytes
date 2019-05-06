@@ -29,8 +29,12 @@ namespace AppERP
         {
             if (this.DataContext != null)
             {
-                EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
-                dtgDetail.ItemsSource = obj.ChecTSumm;
+                try
+                {
+                    EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
+                    dtgDetail.ItemsSource = obj.ChecTSumm;
+                }
+                catch { }
             }
         }
         #endregion

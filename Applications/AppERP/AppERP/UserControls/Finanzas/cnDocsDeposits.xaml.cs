@@ -91,16 +91,19 @@ namespace AppERP
         {
             EdlERP.cmBankAccount oBankAccount = (EdlERP.cmBankAccount)oEntity;
             EdlERP.Finanzas.cmDocDeposits obj = (EdlERP.Finanzas.cmDocDeposits)_oEntContext;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update || FormAction == Wpf256.Forms.Action.Query)
             {
                 if (oBankAccount.Name != null)
                 {
-                    obj.BankID = oBankAccount.BankID;
-                    obj.BankName = oBankAccount.Name;
-                    obj.CurrencyID = oBankAccount.CurrencyID;
                     obj.AccDeuID = oBankAccount.AccountID;
                     obj.AccDeuName = oBankAccount.AccountName;
-                    btnSearch.IsEnabled = true;
+                    btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
+                    if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+                    {
+                        obj.BankID = oBankAccount.BankID;
+                        obj.BankName = oBankAccount.Name;
+                        obj.CurrencyID = oBankAccount.CurrencyID;
+                    }
                 }
             }
         }
@@ -172,6 +175,18 @@ namespace AppERP
                 RetVal = ex.Message;
             }
             return RetVal;
+        }
+        #endregion
+
+        #region AfterAddItem
+        public override void AfterAddItem()
+        {
+            EdlERP.Finanzas.cmDocDeposits obj = (EdlERP.Finanzas.cmDocDeposits)_oEntContext;
+            if (_AddRetVal.Length >= 20)
+            {
+                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                obj.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
+            }
         }
         #endregion
 

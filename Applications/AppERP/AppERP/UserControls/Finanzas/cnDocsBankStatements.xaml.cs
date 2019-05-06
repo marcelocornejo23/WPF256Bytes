@@ -80,20 +80,23 @@ namespace AppERP
         {
             EdlERP.cmBankAccount oBankAccount = (EdlERP.cmBankAccount)oEntity;
             EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            if (oBankAccount.Name != null)
             {
-                if (oBankAccount.Name != null)
+                obj.AccDeuID = oBankAccount.AccountID;
+                obj.AccDeuName = oBankAccount.AccountName;
+                obj.AccPCreID = oBankAccount.AccPCreID;
+                obj.AccPCreName = oBankAccount.AccPCreName;
+                obj.AccPDebID = oBankAccount.AccPDebID;
+                obj.AccPDebName = oBankAccount.AccPDebName;
+                obj.AccPTraID = oBankAccount.AccPTraID;
+                obj.AccPTraName = oBankAccount.AccPTraName;
+                obj.Idc = (bool)oBankAccount.Idc;
+                btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
+                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
                 {
                     obj.BankID = oBankAccount.BankID;
                     obj.BankName = oBankAccount.Name;
                     obj.CurrencyID = oBankAccount.CurrencyID;
-                    obj.AccDeuID = oBankAccount.AccountID;
-                    obj.AccDeuName = oBankAccount.AccountName;
-                    obj.AccPCreID = oBankAccount.AccPCreID;
-                    obj.AccPDebID = oBankAccount.AccPDebID;
-                    obj.AccPTraID = oBankAccount.AccPTraID;
-                    obj.Idc = (bool)oBankAccount.Idc;
-                    btnSearch.IsEnabled = true;
                 }
             }
         }
@@ -170,6 +173,18 @@ namespace AppERP
                 RetVal = ex.Message;
             }
             return RetVal;
+        }
+        #endregion
+
+        #region AfterAddItem
+        public override void AfterAddItem()
+        {
+            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+            if (_AddRetVal.Length >= 20)
+            {
+                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                obj.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
+            }
         }
         #endregion
 

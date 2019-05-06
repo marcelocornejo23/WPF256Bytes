@@ -46,6 +46,18 @@ namespace AppERP
             }
         }
         #endregion
+
+        #region AfterAddItem
+        public override void AfterAddItem()
+        {
+            EdlERP.Acreedores.cmAdjustmentsAcc obj = (EdlERP.Acreedores.cmAdjustmentsAcc)_oEntContext;
+            if (_AddRetVal.Length >= 20)
+            {
+                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                obj.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
+            }
+        }
+        #endregion
     }
 }
 
