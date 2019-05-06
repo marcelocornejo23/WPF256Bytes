@@ -100,17 +100,17 @@ namespace AppERP
                 obj.AccDeuName = oSupplier.AccDeuName;
                 obj.AccAcrID = oSupplier.AccAcrID;
                 obj.AccAcrName = oSupplier.AccAcrName;
-                obj.Cuit = oSupplier.Cuit;
-                obj.IvaID = oSupplier.IvaID;
-                obj.Address = oSupplier.Address;
-                obj.CityName = oSupplier.CityName;
-                obj.PostalCode = oSupplier.PostalCode;
-                obj.ProvinceName = oSupplier.ProvinceName;
-                obj.IvaName = oSupplier.IvaName;
                 if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
                 {
                     obj.SupplierID = oSupplier.SupplierID;
                     obj.SupplierName = oSupplier.Name;
+                    obj.Cuit = oSupplier.Cuit;
+                    obj.IvaID = oSupplier.IvaID;
+                    obj.Address = oSupplier.Address;
+                    obj.CityName = oSupplier.CityName;
+                    obj.PostalCode = oSupplier.PostalCode;
+                    obj.ProvinceName = oSupplier.ProvinceName;
+                    obj.IvaName = oSupplier.IvaName;
                     BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
                     oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
                 }

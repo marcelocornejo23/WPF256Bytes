@@ -70,7 +70,7 @@ namespace EdlERP
         private int _limcredday;
         private string _noteinv;
         private int _custpayid;
-        private bool? _ownchecks;
+        public bool? OwnChecks;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int CustomerID
@@ -392,11 +392,6 @@ namespace EdlERP
         {
             get { return _custpayid; }
             set { _custpayid = value; RaisePropertyChanged("CustPayID"); }
-        }
-        public bool? OwnChecks
-        {
-            get { return _ownchecks; }
-            set { _ownchecks = value; RaisePropertyChanged("OwnChecks"); }
         }
     }
     #endregion

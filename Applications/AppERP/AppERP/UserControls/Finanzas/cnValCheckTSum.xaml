@@ -34,22 +34,22 @@
                 <DataGridTextColumn Binding="{Binding DepoDate, StringFormat=\{0:dd/MM/yy\}}" 
                     Header="FECHA" Width="55" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTemplateColumn Header="ACR" Width="30">
+                <cc:dgTemplateColumn Header="ACR" Width="30" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <CheckBox IsChecked="{Binding Acre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                                 HorizontalAlignment="Center" Checked="dtgDetail_CheckBox" Unchecked="dtgDetail_CheckBox"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTemplateColumn Header="REC" Width="30">
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="REC" Width="30">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <CheckBox IsChecked="{Binding Rech, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                                 HorizontalAlignment="Center" Checked="dtgDetail_CheckBox" Unchecked="dtgDetail_CheckBox"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>                
+                </cc:dgTemplateColumn>
                 <cc:dgDatePickerColumn Header="FEC.RES" Width="55">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

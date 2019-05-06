@@ -100,21 +100,21 @@ namespace AppERP
                 obj.AccDeuName = oCustomer.AccDeuName;
                 obj.AccAcrID = oCustomer.AccAcrID;
                 obj.AccAcrName = oCustomer.AccAcrName;
-                obj.Cuit = oCustomer.Cuit;
-                obj.IvaID = oCustomer.IvaID;
-                obj.Address = oCustomer.Address;
-                obj.CityName = oCustomer.CityName;
-                obj.PostalCode = oCustomer.PostalCode;
-                obj.ProvinceName = oCustomer.ProvinceName;
-                obj.IvaName = oCustomer.IvaName;
-                obj.PayTypeID = oCustomer.PayTypeID;
-                obj.PayTypeName = oCustomer.PayTypeName;
                 obj.OwnChecks = (bool)oCustomer.OwnChecks;
                 _CustIvaID = oCustomer.IvaID;
                 if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
                 {
                     obj.CustomerID = oCustomer.CustomerID;
                     obj.CustomerName = oCustomer.Name;
+                    obj.Cuit = oCustomer.Cuit;
+                    obj.IvaID = oCustomer.IvaID;
+                    obj.Address = oCustomer.Address;
+                    obj.CityName = oCustomer.CityName;
+                    obj.PostalCode = oCustomer.PostalCode;
+                    obj.ProvinceName = oCustomer.ProvinceName;
+                    obj.IvaName = oCustomer.IvaName;
+                    obj.PayTypeID = oCustomer.PayTypeID;
+                    obj.PayTypeName = oCustomer.PayTypeName;
                     BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
                     oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
                 }
@@ -476,7 +476,7 @@ namespace AppERP
                 {
                     if (objNC.Taxes[i].TaxTypeID == 3)
                     {
-                        decimal tasa= oPerIBCust.Where(x => x.TaxID == objNC.Taxes[i].TaxID).Select(x => x.Tasa).Single();
+                        decimal tasa = oPerIBCust.Where(x => x.TaxID == objNC.Taxes[i].TaxID).Select(x => x.Tasa).Single();
                         objNC.Taxes[i].Tasa = tasa;
                     }
                 }
@@ -559,7 +559,7 @@ namespace AppERP
                 obj.SetNCFinc();
                 if (String.IsNullOrEmpty(RetVal))
                 {
-                   _wsAfipFElect = false;
+                    _wsAfipFElect = false;
                     if (_wsAfipFElect)
                     {
                         try

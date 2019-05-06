@@ -30,6 +30,7 @@
         <Setter Property="Background" Value="{DynamicResource GridColumnTotalBackground}"/>
         <Setter Property="Foreground" Value="{DynamicResource GridColumnTotalForeground}"/>
     </Style>
+
     
     <Style x:Key="dgTemplateTextBlockStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
