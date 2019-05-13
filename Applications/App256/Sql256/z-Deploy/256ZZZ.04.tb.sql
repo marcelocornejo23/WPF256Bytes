@@ -29,6 +29,7 @@ CREATE TABLE [dbo].[Users](
 	[EMail] [varchar](50) NOT NULL default (''),
 	[Resolution] [varchar](15) NOT NULL default(''),
 	[FormZoom] [int] NOT NULL default(100),
+	[OpenMenu] [bit] NOT NULL default (1),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
