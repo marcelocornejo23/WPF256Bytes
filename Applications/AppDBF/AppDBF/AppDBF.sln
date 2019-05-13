@@ -1,0 +1,90 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.421
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppDBF", "AppDBF\AppDBF.csproj", "{7D995A71-6572-4B2C-BC9C-DCC52CEF06AE}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlDBF", "..\SqlDBF\SqlDBF.sqlproj", "{51F7316B-1FE1-41BD-B76D-8F33556CF11F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wpf256", "..\..\..\Framework\Wpf256\Wpf256.csproj", "{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bdl256", "..\..\..\Framework\Bdl256\Bdl256.csproj", "{C7219317-B07A-405C-9D6F-459C9958E447}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Brl256", "..\..\..\Framework\Brl256\Brl256.csproj", "{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Edl256", "..\..\..\Framework\Edl256\Edl256.csproj", "{D74108FA-8678-41B5-AFDF-AA5F037B97B2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dal256", "..\..\..\Framework\Dal256\Dal256.csproj", "{91CBA0C3-59C6-4929-B785-3A6B98317EBD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7D995A71-6572-4B2C-BC9C-DCC52CEF06AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D995A71-6572-4B2C-BC9C-DCC52CEF06AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D995A71-6572-4B2C-BC9C-DCC52CEF06AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D995A71-6572-4B2C-BC9C-DCC52CEF06AE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{51F7316B-1FE1-41BD-B76D-8F33556CF11F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51F7316B-1FE1-41BD-B76D-8F33556CF11F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51F7316B-1FE1-41BD-B76D-8F33556CF11F}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{51F7316B-1FE1-41BD-B76D-8F33556CF11F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51F7316B-1FE1-41BD-B76D-8F33556CF11F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{51F7316B-1FE1-41BD-B76D-8F33556CF11F}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C7219317-B07A-405C-9D6F-459C9958E447}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C7219317-B07A-405C-9D6F-459C9958E447}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C7219317-B07A-405C-9D6F-459C9958E447}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C7219317-B07A-405C-9D6F-459C9958E447}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF3E80D6-7431-4248-9AC6-1E4D29D64F9C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D74108FA-8678-41B5-AFDF-AA5F037B97B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2AF9A41E-8DC6-4FA2-B5F3-9C520D8D7793}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 8
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = AppDBF\\AppDBF.csproj
+		SccProjectName1 = AppDBF
+		SccLocalPath1 = AppDBF
+		SccProjectUniqueName2 = ..\\SqlDBF\\SqlDBF.sqlproj
+		SccProjectName2 = ../SqlDBF
+		SccLocalPath2 = ..\\SqlDBF
+		SccProjectUniqueName3 = ..\\..\\..\\Framework\\Wpf256\\Wpf256.csproj
+		SccProjectName3 = ../../../Framework/Wpf256
+		SccLocalPath3 = ..\\..\\..\\Framework\\Wpf256
+		SccProjectUniqueName4 = ..\\..\\..\\Framework\\Bdl256\\Bdl256.csproj
+		SccProjectName4 = ../../../Framework/Bdl256
+		SccLocalPath4 = ..\\..\\..\\Framework\\Bdl256
+		SccProjectUniqueName5 = ..\\..\\..\\Framework\\Brl256\\Brl256.csproj
+		SccProjectName5 = ../../../Framework/Brl256
+		SccLocalPath5 = ..\\..\\..\\Framework\\Brl256
+		SccProjectUniqueName6 = ..\\..\\..\\Framework\\Edl256\\Edl256.csproj
+		SccProjectName6 = ../../../Framework/Edl256
+		SccLocalPath6 = ..\\..\\..\\Framework\\Edl256
+		SccProjectUniqueName7 = ..\\..\\..\\Framework\\Dal256\\Dal256.csproj
+		SccProjectName7 = ../../../Framework/Dal256
+		SccLocalPath7 = ..\\..\\..\\Framework\\Dal256
+	EndGlobalSection
+EndGlobal
