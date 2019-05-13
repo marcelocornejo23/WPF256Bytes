@@ -73,6 +73,18 @@
     <None Include="1-Deploy\256DBF.04.tr.sql" />
     <None Include="1-Deploy\256DBF.05.sp.sql" />
     <None Include="1-Deploy\256DBF.06-tt.sql" />
+    <None Include="3-DBF-Tables\01-tbGeneral.sql" />
+    <None Include="3-DBF-Tables\02-tbAlfaBeta.sql" />
+    <None Include="3-DBF-Tables\03-tbClientes.sql" />
+    <None Include="3-DBF-Tables\04-tbProveedores.sql" />
+    <None Include="3-DBF-Tables\05-tbVendedores.sql" />
+    <None Include="3-DBF-Tables\06-tbProductos.sql" />
+    <None Include="3-DBF-Tables\07-tbStock.sql" />
+    <None Include="3-DBF-Tables\08-tbCompras.sql" />
+    <None Include="3-DBF-Tables\09-tbVentas.sql" />
+    <None Include="3-DBF-Tables\12-tbVarios.sql" />
+    <None Include="3-DBF-Tables\10-tbContabilidad.sql" />
+    <None Include="3-DBF-Tables\11-tbFinanzas.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.02.db.sql" />
