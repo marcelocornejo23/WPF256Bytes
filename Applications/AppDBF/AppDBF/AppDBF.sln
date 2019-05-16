@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Edl256", "..\..\..\Framewor
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dal256", "..\..\..\Framework\Dal256\Dal256.csproj", "{91CBA0C3-59C6-4929-B785-3A6B98317EBD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalDBF", "DalDBF\DalDBF.csproj", "{13042762-3843-4BD9-898F-6B079762B3B4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -53,6 +55,10 @@ Global
 		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{91CBA0C3-59C6-4929-B785-3A6B98317EBD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13042762-3843-4BD9-898F-6B079762B3B4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13042762-3843-4BD9-898F-6B079762B3B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13042762-3843-4BD9-898F-6B079762B3B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13042762-3843-4BD9-898F-6B079762B3B4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -61,7 +67,7 @@ Global
 		SolutionGuid = {2AF9A41E-8DC6-4FA2-B5F3-9C520D8D7793}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 8
+		SccNumberOfProjects = 9
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -86,5 +92,8 @@ Global
 		SccProjectUniqueName7 = ..\\..\\..\\Framework\\Dal256\\Dal256.csproj
 		SccProjectName7 = ../../../Framework/Dal256
 		SccLocalPath7 = ..\\..\\..\\Framework\\Dal256
+		SccProjectUniqueName8 = DalDBF\\DalDBF.csproj
+		SccProjectName8 = DalDBF
+		SccLocalPath8 = DalDBF
 	EndGlobalSection
 EndGlobal
