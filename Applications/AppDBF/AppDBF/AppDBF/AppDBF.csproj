@@ -126,6 +126,10 @@
       <Project>{26f2a65f-48fb-4e4d-b7b1-3eb8764bf6b9}</Project>
       <Name>Wpf256</Name>
     </ProjectReference>
+    <ProjectReference Include="..\DalDBF\DalDBF.csproj">
+      <Project>{13042762-3843-4bd9-898f-6b079762b3b4}</Project>
+      <Name>DalDBF</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Resource Include="256Bytes.ico" />

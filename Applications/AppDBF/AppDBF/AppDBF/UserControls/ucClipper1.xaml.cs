@@ -31,5 +31,11 @@ namespace AppDBF
 
         }
         #endregion
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            Daldbf.ClipperSQL oDal = new Daldbf.ClipperSQL();
+            oDal.UpdData("C:\\BOSCHCLIP\\DBF\\", "ACFBOS", "[dbf].[uspUpdalfACF]");
+        }
     }
 }

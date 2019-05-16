@@ -31,7 +31,6 @@ namespace Daldbf
                         DataSet ds = new DataSet();
                         ds.Tables.Add(dt);
                         string Xml = ds.GetXml();
-                        int a = 1;
                     }
                     catch (Exception ex)
                     {
