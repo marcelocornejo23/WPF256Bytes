@@ -48,5 +48,11 @@
     <Compile Include="ClipperSql.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\Framework\Bdl256\Bdl256.csproj">
+      <Project>{c7219317-b07a-405c-9d6f-459c9958e447}</Project>
+      <Name>Bdl256</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -18,7 +18,7 @@ namespace AppDBF
 {
     public partial class ucClipper1 : Wpf256.bcChildWindow
     {
-
+        private string DbfPath = "C:\\BOSCHCLIP\\DBF\\";
         public ucClipper1()
         {
             InitializeComponent();
@@ -32,10 +32,27 @@ namespace AppDBF
         }
         #endregion
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void BtnACF_Click(object sender, RoutedEventArgs e)
         {
-            Daldbf.ClipperSQL oDal = new Daldbf.ClipperSQL();
-            oDal.UpdData("C:\\BOSCHCLIP\\DBF\\", "ACFBOS", "[dbf].[uspUpdalfACF]");
+            ClipperToSql("ACFBOS", "[dbf].[uspUpdalfAcfBOS]");
+        }
+        private void BtnCTP_Click(object sender, RoutedEventArgs e)
+        {
+            ClipperToSql("CTPBOS", "[dbf].[uspUpdproCtpBOS]");
+        }
+
+        private void ClipperToSql(string DbfName, string SpName)
+        {
+            try
+            {
+                DalDBF.ClipperSQL oDal = new DalDBF.ClipperSQL();
+                int Rows = oDal.UpdData(DbfPath, DbfName, SpName, Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.TaskDialog.Show("ACTUALIZACION CLIPPER A SQL", "SE OBTUVIERON " + Rows.ToString().Trim() + " REGISTROS DESDE " + DbfName);
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(ex);
+            }
         }
     }
 }

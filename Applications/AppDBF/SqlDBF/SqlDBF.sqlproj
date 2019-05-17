@@ -64,6 +64,7 @@
     <Folder Include="2-Deploy-Data" />
     <Folder Include="1-Deploy" />
     <Folder Include="3-DBF-Tables" />
+    <Folder Include="4-DBF-Sp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.01.db.sql" />
@@ -85,6 +86,8 @@
     <None Include="3-DBF-Tables\12-tbVarios.sql" />
     <None Include="3-DBF-Tables\10-tbContabilidad.sql" />
     <None Include="3-DBF-Tables\11-tbFinanzas.sql" />
+    <None Include="4-DBF-Sp\sp.UpdalfACF.sql" />
+    <None Include="4-DBF-Sp\spUpdproCTP.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.02.db.sql" />
