@@ -35,6 +35,8 @@ namespace AppDBF
         private void BtnACF_Click(object sender, RoutedEventArgs e)
         {
             ClipperToSql("ACFBOS", "[dbf].[uspUpdalfAcfBOS]");
+            ClipperToSql("LABBOS", "[dbf].[uspUpdalfLABBOS]");
+            ClipperToSql("MONBOS", "[dbf].[uspUpdalfMONBOS]");
         }
         private void BtnCTP_Click(object sender, RoutedEventArgs e)
         {

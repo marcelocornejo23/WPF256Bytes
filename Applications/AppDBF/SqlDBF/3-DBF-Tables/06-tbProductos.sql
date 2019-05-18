@@ -10,17 +10,17 @@ DE2                              Numeric(6,2),
 DBA                              Numeric(6,2))
 GO
 
-IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'prdAmfBOS' AND TABLE_SCHEMA = 'dbf')
-    DROP TABLE  [dbf].[prdAmfBOS]
-GO
-Create Table [dbf].[prdAmfBOS](
-NRO                              Integer, 
-FEC                              DateTime, 
-SUB                              Integer, 
-CON                              Char(30), 
-[NOT]                              Text)
-GO
+--IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+--	WHERE TABLE_NAME = 'prdAmfBOS' AND TABLE_SCHEMA = 'dbf')
+--    DROP TABLE  [dbf].[prdAmfBOS]
+--GO
+--Create Table [dbf].[prdAmfBOS](
+--NRO                              Integer, 
+--FEC                              DateTime, 
+--SUB                              Integer, 
+--CON                              Char(30), 
+--[NOT]                              Text)
+--GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'prdAneBOS' AND TABLE_SCHEMA = 'dbf')

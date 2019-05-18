@@ -87,9 +87,14 @@
     <None Include="3-DBF-Tables\10-tbContabilidad.sql" />
     <None Include="3-DBF-Tables\11-tbFinanzas.sql" />
     <None Include="4-DBF-Sp\sp.UpdAlfaBeta.sql" />
-    <None Include="4-DBF-Sp\spUpdProveedores.sql" />
+    <None Include="4-DBF-Sp\sp.UpdProveedores.sql" />
     <None Include="4-DBF-Sp\sp.UpdVentas.sql" />
     <None Include="4-DBF-Sp\sp.UpdClientes.sql" />
+    <None Include="4-DBF-Sp\sp.UpdGeneral.sql" />
+    <None Include="4-DBF-Sp\sp.UpdVendedores.sql" />
+    <None Include="4-DBF-Sp\sp.UpdProductos.sql" />
+    <None Include="3-DBF-Tables\00-tbActualizacion.sql" />
+    <None Include="4-DBF-Sp\sp.UpdActualizacion.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.02.db.sql" />
