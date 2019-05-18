@@ -7,18 +7,18 @@ COD                              Integer,
 NOM                              Char(32))
 GO
 
-IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'alfAlfBet' AND TABLE_SCHEMA = 'dbf')
-    DROP TABLE  [dbf].[alfAlfBet]
-GO
-Create Table [dbf].[alfAlfBet](
-COD                              Integer, 
-LAB                              Integer, 
-DES                              Char(20), 
-PRS                              Char(24), 
-FEC                              DateTime, 
-PRE                              Numeric(10,2))
-GO
+--IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+--	WHERE TABLE_NAME = 'alfAlfBet' AND TABLE_SCHEMA = 'dbf')
+--    DROP TABLE  [dbf].[alfAlfBet]
+--GO
+--Create Table [dbf].[alfAlfBet](
+--COD                              Integer, 
+--LAB                              Integer, 
+--DES                              Char(20), 
+--PRS                              Char(24), 
+--FEC                              DateTime, 
+--PRE                              Numeric(10,2))
+--GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'alfLabBOS' AND TABLE_SCHEMA = 'dbf')

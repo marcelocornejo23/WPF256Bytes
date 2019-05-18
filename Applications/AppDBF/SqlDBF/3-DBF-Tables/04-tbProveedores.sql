@@ -56,16 +56,16 @@ IMV                              Numeric(14,2),
 PCC                              Numeric(6,2))
 GO
 
-IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'proPagBOS' AND TABLE_SCHEMA = 'dbf')
-    DROP TABLE  [dbf].[proPagBOS]
-GO
-Create Table [dbf].[proPagBOS](
-NRO                              Integer, 
-COM                              Char(2), 
-CON                              Char(30), 
-FEC                              DateTime)
-GO
+--IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+--	WHERE TABLE_NAME = 'proPagBOS' AND TABLE_SCHEMA = 'dbf')
+--    DROP TABLE  [dbf].[proPagBOS]
+--GO
+--Create Table [dbf].[proPagBOS](
+--NRO                              Integer, 
+--COM                              Char(2), 
+--CON                              Char(30), 
+--FEC                              DateTime)
+--GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'proProBOS' AND TABLE_SCHEMA = 'dbf')

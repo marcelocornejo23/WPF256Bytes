@@ -68,14 +68,14 @@ CXP                              Char(1),
 LPO                              Integer)
 GO
 
-IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'cliCobBOS' AND TABLE_SCHEMA = 'dbf')
-    DROP TABLE  [dbf].[cliCobBOS]
-GO
-Create Table [dbf].[cliCobBOS](
-NRO                              Integer, 
-COM                              Char(2))
-GO
+--IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+--	WHERE TABLE_NAME = 'cliCobBOS' AND TABLE_SCHEMA = 'dbf')
+--    DROP TABLE  [dbf].[cliCobBOS]
+--GO
+--Create Table [dbf].[cliCobBOS](
+--NRO                              Integer, 
+--COM                              Char(2))
+--GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'cliCtcBOS' AND TABLE_SCHEMA = 'dbf')
