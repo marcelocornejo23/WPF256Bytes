@@ -86,15 +86,16 @@
     <None Include="3-DBF-Tables\tb.Varios.sql" />
     <None Include="3-DBF-Tables\tb.Contabilidad.sql" />
     <None Include="3-DBF-Tables\tb.Finanzas.sql" />
-    <None Include="4-DBF-Sp\sp.UpdAlfaBeta.sql" />
-    <None Include="4-DBF-Sp\sp.UpdProveedores.sql" />
-    <None Include="4-DBF-Sp\sp.UpdVentas.sql" />
-    <None Include="4-DBF-Sp\sp.UpdClientes.sql" />
-    <None Include="4-DBF-Sp\sp.UpdGeneral.sql" />
-    <None Include="4-DBF-Sp\sp.UpdVendedores.sql" />
-    <None Include="4-DBF-Sp\sp.UpdProductos.sql" />
+    <None Include="4-DBF-Sp\sp.AlfaBeta.sql" />
+    <None Include="4-DBF-Sp\sp.Proveedores.sql" />
+    <None Include="4-DBF-Sp\sp.Ventas.sql" />
+    <None Include="4-DBF-Sp\sp.Clientes.sql" />
+    <None Include="4-DBF-Sp\sp.General.sql" />
+    <None Include="4-DBF-Sp\sp.Vendedores.sql" />
+    <None Include="4-DBF-Sp\sp.Productos.sql" />
     <None Include="3-DBF-Tables\tb.Actualizacion.sql" />
-    <None Include="4-DBF-Sp\sp.UpdActualizacion.sql" />
+    <None Include="4-DBF-Sp\sp.Actualizacion.sql" />
+    <None Include="4-DBF-Sp\sp.Compras.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.02.db.sql" />
