@@ -21,6 +21,7 @@ Begin
 	Declare @iDoc int,@XmlDoc varchar(max)	
 	Begin Try
 		Begin Transaction
+			Declare @IniDate datetime=getdate()
 			Delete From [dbf].[venAsvBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
@@ -32,6 +33,7 @@ Begin
 						CCR char(2),SCR int,NCR int,FCR datetime,RBO int,FRC datetime,FRD datetime)
 			Set @Rows=@@ROWCOUNT
 			Exec sp_xml_removedocument @iDoc
+			Exec [dbf].[uspUpdActualizacion] 'ASVBOS',@IniDate,@Rows,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -58,6 +60,7 @@ Begin
 	Declare @iDoc int,@XmlDoc varchar(max)	
 	Begin Try
 		Begin Transaction
+			Declare @IniDate datetime=getdate()
 			Delete From [dbf].[venCtvBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
@@ -70,6 +73,7 @@ Begin
 						ASI int,MAL char(1),OPE int,FOP datetime,HOR char(5))
 			Set @Rows=@@ROWCOUNT
 			Exec sp_xml_removedocument @iDoc
+			Exec [dbf].[uspUpdActualizacion] 'CTVBOS',@IniDate,@Rows,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -96,6 +100,7 @@ Begin
 	Declare @iDoc int,@XmlDoc varchar(max)	
 	Begin Try
 		Begin Transaction
+			Declare @IniDate datetime=getdate()
 			Delete From [dbf].[venVenBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
@@ -108,6 +113,7 @@ Begin
 						OB3 char(30),OB4 char(30),OB5 char(30),OB6 char(30),OB7 char(30))
 			Set @Rows=@@ROWCOUNT
 			Exec sp_xml_removedocument @iDoc
+			Exec [dbf].[uspUpdActualizacion] 'VENBOS',@IniDate,@Rows,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch

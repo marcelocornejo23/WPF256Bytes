@@ -24,6 +24,7 @@ Begin
 	Declare @iDoc int,@XmlDoc varchar(max)	
 	Begin Try
 		Begin Transaction
+			Declare @IniDate datetime=getdate()
 			Delete From [dbf].[proAspBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
@@ -35,6 +36,7 @@ Begin
 						CCR char(2),SCR int,NCR int,FCR datetime,RBO int,FRC datetime,FRD datetime)
 			Set @Rows=@@ROWCOUNT
 			Exec sp_xml_removedocument @iDoc
+			Exec [dbf].[uspUpdActualizacion] 'ASPBOS',@IniDate,@Rows,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -61,6 +63,7 @@ Begin
 	Declare @iDoc int,@XmlDoc varchar(max)	
 	Begin Try
 		Begin Transaction
+			Declare @IniDate datetime=getdate()
 			Delete From [dbf].[proCtpBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
@@ -78,6 +81,7 @@ Begin
 						HOR char(5),IMV money,PCC money)
 			Set @Rows=@@ROWCOUNT
 			Exec sp_xml_removedocument @iDoc
+			Exec [dbf].[uspUpdActualizacion] 'CTPBOS',@IniDate,@Rows,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -104,6 +108,7 @@ Begin
 	Declare @iDoc int,@XmlDoc varchar(max)	
 	Begin Try
 		Begin Transaction
+			Declare @IniDate datetime=getdate()
 			Delete From [dbf].[proProBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
@@ -119,6 +124,7 @@ Begin
 						RET int,IGA int,CIT int,NPR int,PRV char(2))
 			Set @Rows=@@ROWCOUNT
 			Exec sp_xml_removedocument @iDoc
+			Exec [dbf].[uspUpdActualizacion] 'PROBOS',@IniDate,@Rows,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -145,6 +151,7 @@ Begin
 	Declare @iDoc int,@XmlDoc varchar(max)	
 	Begin Try
 		Begin Transaction
+			Declare @IniDate datetime=getdate()
 			Delete From [dbf].[proRupBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
@@ -155,6 +162,7 @@ Begin
 					With (COD int,NOM char(30))
 			Set @Rows=@@ROWCOUNT
 			Exec sp_xml_removedocument @iDoc
+			Exec [dbf].[uspUpdActualizacion] 'RUPBOS',@IniDate,@Rows,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
