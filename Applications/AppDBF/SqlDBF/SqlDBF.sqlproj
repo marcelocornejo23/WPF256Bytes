@@ -74,18 +74,18 @@
     <None Include="1-Deploy\256DBF.04.tr.sql" />
     <None Include="1-Deploy\256DBF.05.sp.sql" />
     <None Include="1-Deploy\256DBF.06-tt.sql" />
-    <None Include="3-DBF-Tables\01-tbGeneral.sql" />
-    <None Include="3-DBF-Tables\02-tbAlfaBeta.sql" />
-    <None Include="3-DBF-Tables\03-tbClientes.sql" />
-    <None Include="3-DBF-Tables\04-tbProveedores.sql" />
-    <None Include="3-DBF-Tables\05-tbVendedores.sql" />
-    <None Include="3-DBF-Tables\06-tbProductos.sql" />
-    <None Include="3-DBF-Tables\07-tbStock.sql" />
-    <None Include="3-DBF-Tables\08-tbCompras.sql" />
-    <None Include="3-DBF-Tables\09-tbVentas.sql" />
-    <None Include="3-DBF-Tables\12-tbVarios.sql" />
-    <None Include="3-DBF-Tables\10-tbContabilidad.sql" />
-    <None Include="3-DBF-Tables\11-tbFinanzas.sql" />
+    <None Include="3-DBF-Tables\tb.General.sql" />
+    <None Include="3-DBF-Tables\tb.AlfaBeta.sql" />
+    <None Include="3-DBF-Tables\tb.Clientes.sql" />
+    <None Include="3-DBF-Tables\tb.Proveedores.sql" />
+    <None Include="3-DBF-Tables\tb.Vendedores.sql" />
+    <None Include="3-DBF-Tables\tb.Productos.sql" />
+    <None Include="3-DBF-Tables\tb.Stock.sql" />
+    <None Include="3-DBF-Tables\tb.Compras.sql" />
+    <None Include="3-DBF-Tables\tb.Ventas.sql" />
+    <None Include="3-DBF-Tables\tb.Varios.sql" />
+    <None Include="3-DBF-Tables\tb.Contabilidad.sql" />
+    <None Include="3-DBF-Tables\tb.Finanzas.sql" />
     <None Include="4-DBF-Sp\sp.UpdAlfaBeta.sql" />
     <None Include="4-DBF-Sp\sp.UpdProveedores.sql" />
     <None Include="4-DBF-Sp\sp.UpdVentas.sql" />
@@ -93,7 +93,7 @@
     <None Include="4-DBF-Sp\sp.UpdGeneral.sql" />
     <None Include="4-DBF-Sp\sp.UpdVendedores.sql" />
     <None Include="4-DBF-Sp\sp.UpdProductos.sql" />
-    <None Include="3-DBF-Tables\00-tbActualizacion.sql" />
+    <None Include="3-DBF-Tables\tb.Actualizacion.sql" />
     <None Include="4-DBF-Sp\sp.UpdActualizacion.sql" />
   </ItemGroup>
   <ItemGroup>
