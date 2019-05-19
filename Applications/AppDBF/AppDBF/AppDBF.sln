@@ -19,6 +19,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dal256", "..\..\..\Framewor
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalDBF", "DalDBF\DalDBF.csproj", "{13042762-3843-4BD9-898F-6B079762B3B4}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SrvDBF", "..\SrvDBF\SrvDBF.csproj", "{EB43EE67-E320-4B46-BC76-BE7A42FD10A3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EdlSRV", "..\..\AppSRV\EdlSRV\EdlSRV.csproj", "{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BrlSRV", "..\..\AppSRV\BrlSRV\BrlSRV.csproj", "{956CE6C7-D748-420F-BFBC-2B414FDA8956}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -59,6 +65,18 @@ Global
 		{13042762-3843-4BD9-898F-6B079762B3B4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{13042762-3843-4BD9-898F-6B079762B3B4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{13042762-3843-4BD9-898F-6B079762B3B4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EB43EE67-E320-4B46-BC76-BE7A42FD10A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB43EE67-E320-4B46-BC76-BE7A42FD10A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB43EE67-E320-4B46-BC76-BE7A42FD10A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB43EE67-E320-4B46-BC76-BE7A42FD10A3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}.Release|Any CPU.Build.0 = Release|Any CPU
+		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -67,7 +85,7 @@ Global
 		SolutionGuid = {2AF9A41E-8DC6-4FA2-B5F3-9C520D8D7793}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 9
+		SccNumberOfProjects = 12
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -95,5 +113,14 @@ Global
 		SccProjectUniqueName8 = DalDBF\\DalDBF.csproj
 		SccProjectName8 = DalDBF
 		SccLocalPath8 = DalDBF
+		SccProjectUniqueName9 = ..\\SrvDBF\\SrvDBF.csproj
+		SccProjectName9 = ../SrvDBF
+		SccLocalPath9 = ..\\SrvDBF
+		SccProjectUniqueName10 = ..\\..\\AppSRV\\EdlSRV\\EdlSRV.csproj
+		SccProjectName10 = ../../AppSRV/EdlSRV
+		SccLocalPath10 = ..\\..\\AppSRV\\EdlSRV
+		SccProjectUniqueName11 = ..\\..\\AppSRV\\BrlSRV\\BrlSRV.csproj
+		SccProjectName11 = ../../AppSRV/BrlSRV
+		SccLocalPath11 = ..\\..\\AppSRV\\BrlSRV
 	EndGlobalSection
 EndGlobal

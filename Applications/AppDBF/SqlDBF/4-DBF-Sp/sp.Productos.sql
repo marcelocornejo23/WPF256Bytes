@@ -1,45 +1,45 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproAlpBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproAlpBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdAlpBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdAlpBOS]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproAneBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproAneBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdAneBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdAneBOS]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproCprBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproCprBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdCprBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdCprBOS]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproGruBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproGruBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdGruBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdGruBOS]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproLanBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproLanBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdLanBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdLanBOS]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproLhhBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproLhhBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdLhhBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdLhhBOS]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproLhoBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproLhoBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdLhoBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdLhoBOS]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproLisBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproLisBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdLisBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdLisBOS]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproLpgBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproLpgBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdLpgBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdLpgBOS]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproLpoBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproLpoBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdLpoBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdLpoBOS]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproPpcBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproPpcBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdPpcBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdPpcBOS]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproStoBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproStoBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdStoBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdStoBOS]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdproTipBOS]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdproTipBOS]
+	OBJECT_ID(N'[dbf].[uspUpdprdTipBOS]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbf].[uspUpdprdTipBOS]
 GO
 
-Create Procedure [dbf].[uspUpdproAlpBOS]
+Create Procedure [dbf].[uspUpdprdAlpBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -52,10 +52,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proAlpBOS]
+			Delete From [dbf].[prdAlpBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proAlpBOS]
+			Insert Into [dbf].[prdAlpBOS]
 				(LIS,ART,DE1,DE2,DBA)
 				Select LIS,ART,DE1,DE2,DBA
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -77,7 +77,7 @@ End
 Return @Rows
 GO
 
-Create Procedure [dbf].[uspUpdproAneBOS]
+Create Procedure [dbf].[uspUpdprdAneBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -90,10 +90,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proAneBOS]
+			Delete From [dbf].[prdAneBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proAneBOS]
+			Insert Into [dbf].[prdAneBOS]
 				(ART,DE1,DE2,AUM,LIS)
 				Select ART,DE1,DE2,AUM,LIS
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -115,7 +115,7 @@ End
 Return @Rows
 GO
 
-Create Procedure [dbf].[uspUpdproCprBOS]
+Create Procedure [dbf].[uspUpdprdCprBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -128,10 +128,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proCprBOS]
+			Delete From [dbf].[prdCprBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proCprBOS]
+			Insert Into [dbf].[prdCprBOS]
 				(COD,ART,FEC,COS,COA,NRO)
 				Select COD,ART,FEC,COS,COA,NRO
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -153,7 +153,7 @@ End
 Return @Rows
 GO
 
-Create Procedure [dbf].[uspUpdproGruBOS]
+Create Procedure [dbf].[uspUpdprdGruBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -166,10 +166,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proGruBOS]
+			Delete From [dbf].[prdGruBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proGruBOS]
+			Insert Into [dbf].[prdGruBOS]
 				(COD,NOM)
 				Select COD,NOM
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -191,7 +191,7 @@ End
 Return @Rows
 GO
 
-Create Procedure [dbf].[uspUpdproLanBOS]
+Create Procedure [dbf].[uspUpdprdLanBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -204,10 +204,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proLanBOS]
+			Delete From [dbf].[prdLanBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proLabBOS]
+			Insert Into [dbf].[prdLabBOS]
 				(COD,NOM,NLA,NMO)
 				Select COD,NOM,NLA,NMO
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -229,7 +229,7 @@ End
 Return @Rows
 GO
 
-Create Procedure [dbf].[uspUpdproLhhBOS]
+Create Procedure [dbf].[uspUpdprdLhhBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -242,10 +242,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proLhhBOS]
+			Delete From [dbf].[prdLhhBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proLhhBOS]
+			Insert Into [dbf].[prdLhhBOS]
 				(COD,NOM,LAB,NLA,MON,NMO)
 				Select COD,NOM,LAB,NLA,MON,NMO
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -267,7 +267,7 @@ End
 Return @Rows
 GO
 
-Create Procedure [dbf].[uspUpdproLhoBOS]
+Create Procedure [dbf].[uspUpdprdLhoBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -280,10 +280,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proLhoBOS]
+			Delete From [dbf].[prdLhoBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proLhoBOS]
+			Insert Into [dbf].[prdLhoBOS]
 				(COD,ART,DE1,DE2)
 				Select COD,ART,DE1,DE2
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -305,7 +305,7 @@ End
 Return @Rows
 GO
 
-Create Procedure [dbf].[uspUpdproLisBOS]
+Create Procedure [dbf].[uspUpdprdLisBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -318,10 +318,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proLisBOS]
+			Delete From [dbf].[prdLisBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proLisBOS]
+			Insert Into [dbf].[prdLisBOS]
 				(COD,NOM,LAB,NLA,MON,NMO)
 				Select COD,NOM,LAB,NLA,MON,NMO
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -343,7 +343,7 @@ End
 Return @Rows
 GO
 
-Create Procedure [dbf].[uspUpdproLpgBOS]
+Create Procedure [dbf].[uspUpdprdLpgBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -356,10 +356,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proLpBOS]
+			Delete From [dbf].[prdLpBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proLpgBOS]
+			Insert Into [dbf].[prdLpgBOS]
 				(COD,NOM,DE1,DE2,DE3,DE4)
 				Select COD,NOM,DE1,DE2,DE3,DE4
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -381,7 +381,7 @@ End
 Return @Rows
 GO
 
-Create Procedure [dbf].[uspUpdproLpoBOS]
+Create Procedure [dbf].[uspUpdprdLpoBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -394,10 +394,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proLpoBOS]
+			Delete From [dbf].[prdLpoBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proLpoBOS]
+			Insert Into [dbf].[prdLpoBOS]
 				(COD,ART,DE1,DE2)
 				Select COD,ART,DE1,DE2
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -419,7 +419,7 @@ End
 Return @Rows
 GO
 
-Create Procedure [dbf].[uspUpdproPpcBOS]
+Create Procedure [dbf].[uspUpdprdPpcBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -432,10 +432,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proPpcBOS]
+			Delete From [dbf].[prdPpcBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proPpcBOS]
+			Insert Into [dbf].[prdPpcBOS]
 				(ART,LAB,CAN,PEC,NOM)
 				Select ART,LAB,CAN,PEC,NOM
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -457,7 +457,7 @@ End
 Return @Rows
 GO
 
-Create Procedure [dbf].[uspUpdproStoBOS]
+Create Procedure [dbf].[uspUpdprdStoBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -470,10 +470,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proStoBOS]
+			Delete From [dbf].[prdStoBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proStoBOS]
+			Insert Into [dbf].[prdStoBOS]
 				(COD,NOM,IVA,PRE,FEC,PAN,FAN,COS,COA,CPR,DE1,DE2,FI1,FI2,STO,COM,VEN,
 					REV,DEV,RES,REC,DEC,FAL,DEP,PRO,FPE,CPE,VPE,TIP,LAB,MON,ACF,TRO,CER,
 					PSC,EST,VLI,VTO,BAJ,FST,COC,UTI,GRU,LIS,PCO,CVL,UTR,BAR,UNT,HEL,TAM,
@@ -511,7 +511,7 @@ End
 Return @Rows
 GO
 
-Create Procedure [dbf].[uspUpdproTipBOS]
+Create Procedure [dbf].[uspUpdprdTipBOS]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -524,10 +524,10 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[proTipBOS]
+			Delete From [dbf].[prdTipBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[proTipBOS]
+			Insert Into [dbf].[prdTipBOS]
 				(COD,NOM)
 				Select COD,NOM
 					From OpenXml (@iDoc,@XmlPath,2) 

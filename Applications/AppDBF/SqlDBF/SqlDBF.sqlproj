@@ -65,6 +65,7 @@
     <Folder Include="1-Deploy" />
     <Folder Include="3-DBF-Tables" />
     <Folder Include="4-DBF-Sp" />
+    <Folder Include="9-Data" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.01.db.sql" />
@@ -96,6 +97,11 @@
     <None Include="3-DBF-Tables\tb.Actualizacion.sql" />
     <None Include="4-DBF-Sp\sp.Actualizacion.sql" />
     <None Include="4-DBF-Sp\sp.Compras.sql" />
+    <None Include="4-DBF-Sp\sp.Contabilidad.sql" />
+    <None Include="4-DBF-Sp\sp.Finanzas.sql" />
+    <None Include="4-DBF-Sp\sp.Stock.sql" />
+    <None Include="4-DBF-Sp\sp.Varios.sql" />
+    <None Include="9-Data\dt.Data.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.02.db.sql" />
