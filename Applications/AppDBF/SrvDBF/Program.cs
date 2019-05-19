@@ -39,7 +39,7 @@ namespace SrvDBF
                 oSrv.GetServiceParams(Service, _UserLog);
                 #endregion
 
-                Errors+=ClipperToSql("ACFBOS", "[dbf].[uspUpdalfACFBOS]");
+                Errors += ClipperToSql("ACFBOS", "[dbf].[uspUpdalfACFBOS]");
                 Errors += ClipperToSql("LABBOS", "[dbf].[uspUpdalfLABBOS]");
                 Errors += ClipperToSql("MONBOS", "[dbf].[uspUpdalfMONBOS]");
 
@@ -119,7 +119,7 @@ namespace SrvDBF
                 Errors += ClipperToSql("VTABOS", "[dbf].[uspUpdvtaVTABOS]");
 
                 #region Notificar Log Sin Novedades
-                SrvLog.Msg = String.IsNullOrEmpty(Errors) ? Result: "PROCESO EJECUTADO CON ERRORES"+Environment.NewLine+Environment.NewLine+Errors;
+                SrvLog.Msg = String.IsNullOrEmpty(Errors) ? Result : "PROCESO EJECUTADO CON ERRORES" + Environment.NewLine + Environment.NewLine + Errors;
                 SrvLog.Response = "";
                 SrvLog.ProcOk = String.IsNullOrEmpty(Errors) ? true : false;
                 oSrv.UpdServiceLog(Program.Service, SrvLog, Program._UserLog);
@@ -156,7 +156,7 @@ namespace SrvDBF
             }
             catch (Exception ex)
             {
-               RetVal = SpName + " " + ex.Message + Environment.NewLine;
+                RetVal = SpName + " " + ex.Message + Environment.NewLine;
             }
             return RetVal;
         }
