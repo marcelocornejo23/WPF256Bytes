@@ -32,10 +32,6 @@ namespace DalDBF
                         dbConn.Close();
                         DataSet ds = new DataSet();
                         ds.Tables.Add(dt);
-
-                        //ds.WriteXml(@"C:\SQL\Golfers.xml",XmlWriteMode.WriteSchema);
-                        //string XmlCollection = System.IO.File.ReadAllText(@"C:\SQL\Golfers.xml");
-
                         string XmlCollection = ds.GetXml();
                         string XmlPath = "NewDataSet/Table1";
                         RetVal = SqlData(SpName, XmlPath, XmlCollection, UserLog);

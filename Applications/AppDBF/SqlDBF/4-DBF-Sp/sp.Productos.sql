@@ -207,7 +207,7 @@ Begin
 			Delete From [dbf].[prdLanBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
-			Insert Into [dbf].[prdLabBOS]
+			Insert Into [dbf].[prdLanBOS]
 				(COD,NOM,NLA,NMO)
 				Select COD,NOM,NLA,NMO
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -356,7 +356,7 @@ Begin
 	Begin Try
 		Begin Transaction
 			Declare @IniDate datetime=getdate()
-			Delete From [dbf].[prdLpBOS]
+			Delete From [dbf].[prdLpgBOS]
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
 			Insert Into [dbf].[prdLpgBOS]
@@ -474,26 +474,27 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output, @XmlCollection, 
 				'<Root xmlns:updg="urn:schemas-microsoft-com:xml-updategram"></Root>'
 			Insert Into [dbf].[prdStoBOS]
-				(COD,NOM,IVA,PRE,FEC,PAN,FAN,COS,COA,CPR,DE1,DE2,FI1,FI2,STO,COM,VEN,
-					REV,DEV,RES,REC,DEC,FAL,DEP,PRO,FPE,CPE,VPE,TIP,LAB,MON,ACF,TRO,CER,
-					PSC,EST,VLI,VTO,BAJ,FST,COC,UTI,GRU,LIS,PCO,CVL,UTR,BAR,UNT,HEL,TAM,
-					DES,PRS,DL1,DL2,UTL,FLI,UNI,LYV,DAT,OFE,LOF,LHO,DHO,DPP,XCA,INV,LPO)
-				Select COD,NOM,IVA,PRE,FEC,PAN,FAN,COS,COA,CPR,DE1,DE2,FI1,FI2,STO,COM,VEN,
-					REV,DEV,RES,REC,DEC,FAL,DEP,PRO,FPE,CPE,VPE,TIP,LAB,MON,ACF,TRO,CER,
-					PSC,EST,VLI,VTO,BAJ,FST,COC,UTI,GRU,LIS,PCO,CVL,UTR,BAR,UNT,HEL,TAM,
-					DES,PRS,DL1,DL2,UTL,FLI,UNI,LYV,DAT,OFE,LOF,LHO,DHO,DPP,XCA,INV,LPO
+				(COD,NOM,IVA,PRE,PAN,COS,COA,CPR,DE1,DE2,FI1,FI2,STO,COM,VEN,
+					REV,DEV,RES,REC,DEC,FAL,DEP,PRO,CPE,VPE,TIP,LAB,MON,ACF,TRO,CER,
+					PSC,EST,VLI,VTO,BAJ,COC,UTI,GRU,LIS,PCO,CVL,UTR,BAR,UNT,HEL,TAM,
+					DES,PRS,DL1,DL2,UTL,UNI,LYV,DAT,OFE,LOF,LHO,DHO,DPP,XCA,INV,LPO)
+				Select COD,NOM,IVA,PRE,PAN,COS,COA,CPR,DE1,DE2,FI1,FI2,STO,COM,VEN,
+					REV,DEV,RES,REC,DEC,FAL,DEP,PRO,CPE,VPE,TIP,LAB,MON,ACF,TRO,CER,
+					PSC,EST,VLI,VTO,BAJ,COC,UTI,GRU,LIS,PCO,CVL,UTR,BAR,UNT,HEL,TAM,
+					DES,PRS,DL1,DL2,UTL,UNI,LYV,DAT,OFE,LOF,LHO,DHO,DPP,XCA,INV,LPO
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (COD int,NOM char(30),IVA int,PRE money,FEC datetime,PAN money,
-						FAN datetime,COS money,COA money,CPR money,DE1 money,DE2 money,
+					With (COD int,NOM char(30),IVA int,PRE money,PAN money,
+						COS money,COA money,CPR money,DE1 money,DE2 money,
 						FI1 money,FI2 money,STO int,COM int,VEN int,REV int,DEV int,
-						RES int,REC int,DEC int,FAL int,DEP int,PRO int,FPE datetime,
+						RES int,REC int,DEC int,FAL int,DEP int,PRO int,
 						CPE int,VPE int,TIP int,LAB int,MON int,ACF int,TRO int,CER int,
-						PSC char(1),EST int,VLI int,VTO int,BAJ int,FST datetime,COC money,
+						PSC char(1),EST int,VLI int,VTO int,BAJ int,COC money,
 						UTI money,GRU int,LIS char(1),PCO char(1),CVL money,UTR money,
 						BAR char(13),UNT int,HEL char(1),TAM char(1),DES char(30),
-						PRS char(11),DL1 money,DL2 money,UTL money,FLI datetime,UNI int,
+						PRS char(11),DL1 money,DL2 money,UTL money,UNI int,
 						LYV char(1),DAT char(45),OFE int,LOF char(1),LHO char(1),
 						DHO money,DPP int,XCA char(1),INV int,LPO char(1))
+						--FEC datetime,FAN datetime,FPE datetime,FST datetime,FLI datetime)
 			Set @Rows=@@ROWCOUNT
 			Exec sp_xml_removedocument @iDoc
 			Exec [dbf].[uspUpdActualizacion] 'STOBOS',@IniDate,@Rows,@UserLog

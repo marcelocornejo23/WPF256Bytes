@@ -47,7 +47,7 @@ Begin
 				(COD,NOM)
 				Select COD,NOM
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (COD int,NOM char(30))
+					With (COD char(3),NOM char(30))
 			Set @Rows=@@ROWCOUNT
 			Exec sp_xml_removedocument @iDoc
 			Exec [dbf].[uspUpdActualizacion] 'BANBOS',@IniDate,@Rows,@UserLog
