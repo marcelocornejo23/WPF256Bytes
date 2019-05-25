@@ -66,6 +66,7 @@
     <Folder Include="3-DBF-Tables" />
     <Folder Include="4-DBF-Sp" />
     <Folder Include="9-Data" />
+    <Folder Include="5-Triggers" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.01.db.sql" />
@@ -102,6 +103,8 @@
     <None Include="4-DBF-Sp\sp.Stock.sql" />
     <None Include="4-DBF-Sp\sp.Varios.sql" />
     <None Include="9-Data\dt.Data.sql" />
+    <None Include="5-Triggers\tr.Clientes.sql" />
+    <None Include="5-Triggers\tr.Proveedores.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.02.db.sql" />
