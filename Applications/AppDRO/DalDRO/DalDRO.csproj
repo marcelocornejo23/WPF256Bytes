@@ -71,6 +71,7 @@
     <Compile Include="Deudores\daSInvDocs.cs" />
     <Compile Include="Deudores\daSInvPPrn.cs" />
     <Compile Include="Deudores\daSLogAgents.cs" />
+    <Compile Include="Deudores\daSRepAccounts.cs" />
     <Compile Include="General\daParameters.cs" />
     <Compile Include="Logistica\daBoxes.cs" />
     <Compile Include="Logistica\daBoxTypes.cs" />

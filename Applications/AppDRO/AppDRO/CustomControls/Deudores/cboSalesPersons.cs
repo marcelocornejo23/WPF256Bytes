@@ -23,12 +23,12 @@ namespace AppDRO
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlDRO.enSalesPerson oEntity in oEntities.OrderBy(x => x.UserName))
+                    foreach (EdlDRO.enSalesPerson oEntity in oEntities.OrderBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.UserID,
-                            Name = oEntity.UserName.ToString(),
+                            IdInt = oEntity.SPersonID,
+                            Name = oEntity.Name.ToString(),
                         });
                     }
                 }

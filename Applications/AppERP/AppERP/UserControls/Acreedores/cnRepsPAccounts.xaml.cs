@@ -26,8 +26,8 @@ namespace AppERP
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Acreedores.rfAccount();
-            ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES PENDIENTE FECHA DE VTO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES PENDIENTE FECHA DE EMISION" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES PENDIENTE FECHA DE VTO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES PENDIENTE HISTORICO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES BALANCE GENERAL" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES RESUMEN GENERAL" });
@@ -76,7 +76,7 @@ namespace AppERP
                 BrlERP.Acreedores.brRepAccounts oBiz = new BrlERP.Acreedores.brRepAccounts();
                 switch (obj.Report)
                 {
-                    case 0:
+                    case 1:
                         #region AccountExp
                         List<EdlERP.Acreedores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(0, obj.SupplierID,
                             obj.SuppGroupID, obj.SuppTypeID, obj.ProvinceID,
@@ -123,7 +123,7 @@ namespace AppERP
                         FormRep.BuildReport(new Reports.Acreedores.rpPAccountExp(), dt0, oCF);
                         break;
                     #endregion
-                    case 1:
+                    case 0:
                     case 2:
                         #region AccountPen
                         List<EdlERP.Acreedores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(1, obj.SupplierID,

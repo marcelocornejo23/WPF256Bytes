@@ -32,7 +32,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>153</ApplicationRevision>
+    <ApplicationRevision>155</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -320,6 +320,12 @@
     <Compile Include="UserControls\AlfaBeta\cnCrudUnitTypes.xaml.cs">
       <DependentUpon>cnCrudUnitTypes.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Vendedores\cnCrudSalesPersons.xaml.cs">
+      <DependentUpon>cnCrudSalesPersons.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRepsSAccounts.xaml.cs">
+      <DependentUpon>cnRepsSAccounts.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Trazabilidad\cnEntProdSerialDet.xaml.cs">
       <DependentUpon>cnEntProdSerialDet.xaml</DependentUpon>
     </Compile>
@@ -409,9 +415,6 @@
     </Compile>
     <Compile Include="UserControls\Deudores\cnRegsSalesManagers.xaml.cs">
       <DependentUpon>cnRegsSalesManagers.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsSalesPersons.xaml.cs">
-      <DependentUpon>cnRegsSalesPersons.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Deudores\cnRepsCustomers.xaml.cs">
       <DependentUpon>cnRepsCustomers.xaml</DependentUpon>
@@ -778,6 +781,14 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="UserControls\Vendedores\cnCrudSalesPersons.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRepsSAccounts.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="UserControls\Trazabilidad\cnEntProdSerialDet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -895,10 +906,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Deudores\cnRegsSalesManagers.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="UserControls\Deudores\cnRegsSalesPersons.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1492,6 +1499,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="CustomControls\Calidad\" />
+    <Folder Include="Docs\Migracion\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">

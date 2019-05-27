@@ -7,13 +7,16 @@ using System.Threading.Tasks;
 
 namespace DalDRO
 {
-    public class daSalesPersons : Bdl256.bdRegs
+    public class daSalesPersons : Bdl256.bdINPC
     {
         public daSalesPersons()
         {
             spGetList = "[sal].[uspGetSalesPersons]";
-            spGetData = "[sal].[uspGetRegsSalesPersons]";
-            spUpdData = "[sal].[uspUpdRegsSalesPersons]";
+            spGetData = "[sal].[uspGetCrudSalesPersons]";
+            spAddData = "[sal].[uspAddCrudSalesPersons]";
+            spUpdData = "[sal].[uspUpdCrudSalesPersons]";
+            spDelData = "[sal].[uspDelCrudSalesPersons]";
+            spActData = "[sal].[uspActCrudSalesPersons]";
         }
     }
 }

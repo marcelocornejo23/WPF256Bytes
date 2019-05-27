@@ -39,6 +39,7 @@ CREATE TABLE [sal].[Invoices](
 	[CustomerID] [sal].[CustomerID] NOT NULL,
 	[CustPayID] [sal].[CustomerID] NOT NULL,	
 	[PayTypeID] [acc].[PayTypeID] NOT NULL,
+	[SPersonID] [sal].[SPersonID] NOT NULL,
 	[WorkID] [gen].[WorkID] NOT NULL Default(0),
 	[StockID] [sto].[StockID] NOT NULL Default(0),
 	[EventTypeID] [snt].[EventTypeID] NOT NULL Default(0),

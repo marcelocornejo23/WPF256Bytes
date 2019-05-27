@@ -104,6 +104,12 @@ namespace EdlDRO.Ventas
     public class cmDocInvoice : EdlERP.Deudores.cmInvoice
     {
         private int IvaTaxID = 1;   // Iva Debito Fiscal
+        private int _spersonid;
+        public int SPersonID
+        {
+            get { return _spersonid; }
+            set { _spersonid = value; RaisePropertyChanged("SPersonID"); }
+        }
 
         #region Detail
         public Edl256.FullObservableCollection<dgInvoicesDetail> Detail = new Edl256.FullObservableCollection<dgInvoicesDetail>();

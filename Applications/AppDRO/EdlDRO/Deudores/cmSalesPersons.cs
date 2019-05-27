@@ -6,63 +6,51 @@ namespace EdlDRO
 {
     public class enSalesPerson
     {
-        public int UserID { get; set; }
-        public string UserName { get; set; }
+        public int SPersonID { get; set; }
+        public string Name { get; set; }
         public bool Active { get; set; }
     }
 
-    public class dgSalesPerson : Edl256.dgRow
+    public class cmSalesPerson : Edl256.cmCRUD
     {
-        private int _userid;
-        private string _username;
+        private int _spersonid;
+        private string _name;
         private bool? _active;
+        private bool? _enabled;
 
-        #region Properties
-        public string UserName
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int SPersonID
         {
-            get { return _username; }
-            set { _username = value; RaisePropertyChanged("UserName"); }
+            get { return _spersonid; }
+            set { _spersonid = value; RaisePropertyChanged("SPersonID"); }
+        }
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; RaisePropertyChanged("Name"); }
         }
         public bool? Active
         {
             get { return _active; }
             set { _active = value; RaisePropertyChanged("Active"); }
         }
-        #endregion
-
-        #region Validation Unique
-        public int UserID
+        public bool? Enabled
         {
-            get { return _userid; }
-            set
-            {
-                _userid = value;
-                RaisePropertyChanged("UserID");
-                RaisePropertyChanged("UniqueID");
-            }
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
-        public override string UniqueID
+        public string Flag
         {
             get
             {
-                return UserID.ToString();
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
             }
         }
-        #endregion
-
-        #region IDataErrorInfo
-        public override string CheckColumns(string ColumnName)
-        {
-            string ErrorMsg = "";
-            switch (ColumnName)
-            {
-                case "UserID":
-                    if (UserID == 0)
-                        ErrorMsg = "DEBE SELECCIONAR EL REPRESENTANTE COMERCIAL";
-                    break;
-            }
-            return ErrorMsg;
-        }
-        #endregion
     }
 }
