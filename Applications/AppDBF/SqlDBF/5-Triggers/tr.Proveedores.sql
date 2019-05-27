@@ -44,6 +44,8 @@ Begin
 					a.Com+case when c.iva=0 then 'B' else 'C' end+
 					Right('0000'+Convert(varchar(4),a.Suc),4)+
 					Right('00000000'+Convert(varchar(8),a.Nro),8)
+					and substring(CONVERT(char(4),datepart(yyyy,a.Fec)),3,2)=d.YDocDate
+					and a.cod=d.EntityID
 				Where ((a.imp>a.pag+a.pan and a.fec<'20180101') or a.fec>='20180101') 
 					and a.com<>'OP'
 					and b.DocID Is Null and d.DocID Is Not Null
@@ -55,6 +57,7 @@ Begin
 				From Inserted a
 				Left Outer Join [256DRO].[pur].[Invoices] b On a.Com=b.Doc
 					and a.Suc=b.DocPto and a.Nro=b.DocNum
+					and a.fec=b.DocDate and a.cod=b.SupplierID
 				Where a.com<>'OP' and b.DocID Is Not Null) z
 			Where y.DocID=z.DocID
 
