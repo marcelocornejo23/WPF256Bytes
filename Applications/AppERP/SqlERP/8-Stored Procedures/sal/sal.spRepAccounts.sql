@@ -260,7 +260,7 @@ Return
 			ProvinceName=isnull(c.ProvinceName,''),b.CustTypeID,
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
 			AmountSal=sum(case when substring(a.Doc,1,2) in ('FC','ND') 
-				then a.AmountDoc else a.AmountDoc*-1 end)
+				then a.AmountDoc-a.AmountPay-a.AmountPan else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end)
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -281,7 +281,7 @@ Return
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),b.CustTypeID,
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			AmountSal=sum(a.AmountDoc*-1)
+			AmountSal=sum((a.AmountDoc-a.AmountPay-a.AmountPan)*-1)
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -315,7 +315,7 @@ Begin
 			From [sal].[ufnRepAccountsSum](@CustomerID,@CustGroupID,@CustTypeID,@ProvinceID,@DateEnd)
 			Group By CustomerID,CustomerName,CityName,ProvinceID,ProvinceName,
 				SubAccount,CustTypeID,CustTypeName
-			Having sum(AmountSal)>0
+			Having sum(AmountSal)<>0
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

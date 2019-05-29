@@ -14,10 +14,10 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [pur].[Accounts]
-			(doc,docid,invtypeid,docdate,expdate,supplierid,amountdoc)
+			(doc,docid,docdate,expdate,supplierid,amountdoc)
 			Select Doc+DocLet+Right('0000'+Convert(varchar(4),DocPto),4)+
 				Right('00000000'+Convert(varchar(8),DocNum),8),
-				docid,invtypeid,docdate,docdate,supplierid,amount	
+				docid,docdate,docdate,supplierid,amount	
 				From Inserted
 	End Try
 	Begin Catch
@@ -80,10 +80,10 @@ Begin
 					From [pur].[AccRel] a, Inserted i
 					Where a.DocIDC=i.DocID														
 			End
-		If Update(InvTypeID) or Update(SupplierID)
+		If Update(SupplierID)
 			Begin
 				Update [pur].[Accounts]
-					Set InvTypeID=i.InvTypeID,SupplierID=i.SupplierID
+					Set SupplierID=i.SupplierID
 					From [pur].[Accounts] a, Inserted i
 					Where a.DocID=i.DocID	
 			End
