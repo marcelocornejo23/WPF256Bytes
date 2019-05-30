@@ -52,9 +52,42 @@ Begin
 			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
 			Left Outer Join [sal].[SalesPersons] w On x.SPersonID=w.SPersonID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
-				and substring(a.Doc,1,2)<>'RE'
+				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)<>'X'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=x.SPersonID)
+				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+		Union
+		Select a.Doc,Note='',a.DocDate,a.ExpDate,
+			ExpDays=datediff(day,a.ExpDate,GetDate()),
+			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
+				then a.AmountDoc else a.AmountDoc*-1 end,
+			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
+				then a.AmountPay+a.AmountPan 
+				else (a.AmountPay+a.AmountPan)*-1 end,
+			AmountDeu=case when substring(a.Doc,1,2) in ('FC','ND') 
+				then a.AmountDoc-a.AmountPay-a.AmountPan 
+				else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end,
+			a.CustomerID,CustomerName=isnull(b.Name,''),
+			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			ProvinceName=isnull(c.ProvinceName,''),
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			SPersonID=b.SPersonID,SPersonName=isnull(w.Name,'')
+			From [sal].[Accounts] a
+			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
+			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
+				and x.CustomerID=y.CustPayID
+			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
+			Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
+			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)='X'
+				and a.AmountDoc<>a.AmountPay+a.AmountPan
+				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 		Union
@@ -81,6 +114,7 @@ Begin
 				and substring(a.Doc,1,2)='RE'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 	End Try
@@ -128,9 +162,42 @@ Begin
 			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
 			Left Outer Join [sal].[SalesPersons] w On x.SPersonID=w.SPersonID
 			Where a.ExpDate>=@DateIni and a.ExpDate<dateadd(dd,1,@DateEnd)
-				and substring(a.Doc,1,2)<>'RE'
+				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)<>'X'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=x.SPersonID)
+				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+		Union
+		Select a.Doc,Note='',a.DocDate,a.ExpDate,
+			ExpDays=datediff(day,a.ExpDate,GetDate()),
+			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
+				then a.AmountDoc else a.AmountDoc*-1 end,
+			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
+				then a.AmountPay+a.AmountPan 
+				else (a.AmountPay+a.AmountPan)*-1 end,
+			AmountDeu=case when substring(a.Doc,1,2) in ('FC','ND') 
+				then a.AmountDoc-a.AmountPay-a.AmountPan 
+				else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end,
+			a.CustomerID,CustomerName=isnull(b.Name,''),
+			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			ProvinceName=isnull(c.ProvinceName,''),
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			SPersonID=b.SPersonID,SPersonName=isnull(w.Name,'')
+			From [sal].[Accounts] a
+			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
+			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
+				and x.CustomerID=y.CustPayID
+			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
+			Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
+			Where a.ExpDate>=@DateIni and a.ExpDate<dateadd(dd,1,@DateEnd)
+				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)='X'
+				and a.AmountDoc<>a.AmountPay+a.AmountPan
+				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 		Union
@@ -157,6 +224,7 @@ Begin
 				and substring(a.Doc,1,2)='RE'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 	End Try
@@ -199,6 +267,7 @@ Begin
 			Left Outer Join [sal].[SalesPersons] w On x.SPersonID=w.SPersonID
 			Where a.DocDate<@DateIni
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=x.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 			Group By a.CustomerID,b.Name,c.Name,
@@ -225,8 +294,33 @@ Begin
 			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
 			Left Outer Join [sal].[SalesPersons] w On x.SPersonID=w.SPersonID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
-				and substring(a.Doc,1,2)<>'RE'
+				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)<>'X'
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=x.SPersonID)
+				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+		Union
+		Select a.Doc,Note='',a.DocDate,a.ExpDate,
+			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else 0 end,
+			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then 0 else a.AmountDoc end,
+			a.CustomerID,CustomerName=isnull(b.Name,''),
+			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			ProvinceName=isnull(c.ProvinceName,''),
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			SPersonID=b.SPersonID,SPersonName=isnull(w.Name,'')
+			From [sal].[Accounts] a
+			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
+			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
+				and x.CustomerID=y.CustPayID
+			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
+			Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
+			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)='X'
+				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 		Union
@@ -249,6 +343,7 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='RE'
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 	End Try
@@ -274,9 +369,9 @@ Return
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),b.CustTypeID,
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			SPersonID=x.SPersonID,SPersonName=isnull(w.Name,''),
+			SPersonID=x.SPersonID,SPersonName=isnull(w.name,''),
 			AmountSal=sum(case when substring(a.Doc,1,2) in ('FC','ND') 
-				then a.AmountDoc else a.AmountDoc*-1 end)
+				then a.AmountDoc-a.AmountPay-a.AmountPan else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end)
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -286,9 +381,10 @@ Return
 				and x.CustomerID=y.CustPayID
 			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
 			Left Outer Join [sal].[SalesPersons] w On x.SPersonID=w.SPersonID
-			Where substring(a.Doc,1,2)<>'RE'
+			Where substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)<>'X'
 				and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=x.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 			Group By a.CustomerID,b.Name,c.Name,b.CustTypeID,
@@ -299,8 +395,34 @@ Return
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),b.CustTypeID,
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			SPersonID=b.SPersonID,SPersonName=isnull(w.Name,''),
-			AmountSal=sum(a.AmountDoc*-1)
+			SPersonID=b.SPersonID,SPersonName=isnull(w.name,''),
+			AmountSal=sum(case when substring(a.Doc,1,2) in ('FC','ND') 
+				then a.AmountDoc-a.AmountPay-a.AmountPan else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end)
+			From [sal].[Accounts] a
+			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
+			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
+				and x.CustomerID=y.CustPayID
+			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
+			Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
+			Where substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)='X'
+				and a.DocDate<dateadd(dd,1,@DateEnd)
+				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
+				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+			Group By a.CustomerID,b.Name,c.Name,b.CustTypeID,
+				c.ProvinceName,c.ProvinceID,d.Name,z.Name,
+				b.SPersonID,w.Name
+		Union
+		Select a.CustomerID,CustomerName=isnull(b.Name,''),
+			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			ProvinceName=isnull(c.ProvinceName,''),b.CustTypeID,
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			SPersonID=0,SPersonName='',
+			AmountSal=sum((a.AmountDoc-a.AmountPay-a.AmountPan)*-1)
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -313,6 +435,7 @@ Return
 			Where substring(a.Doc,1,2)='RE'
 				and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 			Group By a.CustomerID,b.Name,c.Name,b.CustTypeID,
@@ -336,7 +459,7 @@ Begin
 			From [sal].[ufnRepAccountsSum](@CustomerID,@SPersonID,@CustGroupID,@CustTypeID,@ProvinceID,@DateEnd)
 			Group By CustomerID,CustomerName,CityName,ProvinceID,ProvinceName,
 				SubAccount,CustTypeID,CustTypeName,SPersonID,SPersonName
-			Having sum(AmountSal)>0
+			Having sum(AmountSal)<>0
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

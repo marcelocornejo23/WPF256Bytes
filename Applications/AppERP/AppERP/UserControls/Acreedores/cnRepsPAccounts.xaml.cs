@@ -40,6 +40,8 @@ namespace AppERP
         public override void SelReport(Wpf256.ucReps FormRep)
         {
             EdlERP.Acreedores.rfAccount obj = (EdlERP.Acreedores.rfAccount)_oEntContext;
+            obj.DateIni = DateTime.ParseExact("20010101", "yyyyMMdd", null);
+            obj.DateEnd = DateTime.Now;
             bool GroupIsEnabled = obj.Report == 4 ? true : false;
             bool OrderIsEnabled = obj.Report == 4 ? false : true;
             DateIni.IsEnabled = obj.Report == 4 ? false : true;
