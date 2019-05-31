@@ -100,7 +100,7 @@ namespace AppDRO
                         foreach (EdlDRO.Deudores.rpAccountPen item in SortedList0)
                         {
                             string grupo = "";
-                            switch (obj.Groups)
+                            switch (obj.Orders)
                             {
                                 case 1:
                                     grupo = item.SPersonName;
@@ -154,7 +154,7 @@ namespace AppDRO
                         foreach (EdlDRO.Deudores.rpAccountPen item in SortedList1)
                         {
                             string grupo = "";
-                            switch (obj.Groups)
+                            switch (obj.Orders)
                             {
                                 case 1:
                                     grupo = item.SPersonName;
@@ -209,7 +209,7 @@ namespace AppDRO
                         foreach (EdlDRO.Deudores.rpAccountBal item in SortedList3)
                         {
                             string grupo = "";
-                            switch (obj.Groups)
+                            switch (obj.Orders)
                             {
                                 case 1:
                                     grupo = item.SPersonName;
@@ -254,7 +254,7 @@ namespace AppDRO
                         var SortedList4 = oCol4.Select(x => new EdlERP.Estadisticas.rpSummary
                         {
                             ParentID = "",
-                            ParentName = "",
+                            ParentName = obj.Orders == 0 ? "" : (obj.Orders == 1 ? x.SPersonName : (obj.Orders == 2 ? x.CustTypeName : x.ProvinceName)),
                             EntityID = Wpf256.BaseHelper.StrZero(x.CustomerID, 5),
                             EntityName = x.CustomerName,
                             EntityDet = "",

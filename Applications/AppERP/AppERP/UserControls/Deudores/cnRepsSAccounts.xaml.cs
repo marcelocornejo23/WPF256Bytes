@@ -97,7 +97,7 @@ namespace AppERP
                         foreach (EdlERP.Deudores.rpAccountPen item in SortedList0)
                         {
                             string grupo = "";
-                            switch (obj.Groups)
+                            switch (obj.Orders)
                             {
                                 case 1:
                                     grupo = item.CustTypeName;
@@ -145,7 +145,7 @@ namespace AppERP
                         foreach (EdlERP.Deudores.rpAccountPen item in SortedList1)
                         {
                             string grupo = "";
-                            switch (obj.Groups)
+                            switch (obj.Orders)
                             {
                                 case 1:
                                     grupo = item.CustTypeName;
@@ -194,7 +194,7 @@ namespace AppERP
                         foreach (EdlERP.Deudores.rpAccountBal item in SortedList3)
                         {
                             string grupo = "";
-                            switch (obj.Groups)
+                            switch (obj.Orders)
                             {
                                 case 1:
                                     grupo = item.CustTypeName;
@@ -236,7 +236,7 @@ namespace AppERP
                         var SortedList4 = oCol4.Select(x => new EdlERP.Estadisticas.rpSummary
                         {
                             ParentID = "",
-                            ParentName = "",
+                            ParentName = obj.Orders == 0 ? "" : (obj.Orders == 2 ? x.CustTypeName : x.ProvinceName),
                             EntityID = Wpf256.BaseHelper.StrZero(x.CustomerID, 5),
                             EntityName = x.CustomerName,
                             EntityDet = "",
