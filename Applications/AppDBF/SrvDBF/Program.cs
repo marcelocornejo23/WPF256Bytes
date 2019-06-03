@@ -49,7 +49,7 @@ namespace SrvDBF
 
                 //Errors += ClipperToSql("ASCBOS", "[dbf].[uspUpdcliASCBOS]");
                 Errors += ClipperToSql("CLIBOS", "[dbf].[uspUpdcliCLIBOS]");
-                //Errors += ClipperToSql("RUBBOS", "[dbf].[uspUpdcliRUBBOS]");
+                Errors += ClipperToSql("RUBBOS", "[dbf].[uspUpdcliRUBBOS]");
                 //Errors += ClipperToSql("ZONBOS", "[dbf].[uspUpdcliZONBOS]");
                 //Errors += ClipperToSql("CTCBOS", "[dbf].[uspUpdcliCTCBOS]");
 
@@ -123,7 +123,7 @@ namespace SrvDBF
                 //Errors += ClipperToSql("PREBOS", "[dbf].[uspUpdvtaPREBOS]");
 
                 //Errors += ClipperToSql("REVBOS", "[dbf].[uspUpdvtaREVBOS]");
-u
+
 
                 #region Notificar Log Sin Novedades
                 SrvLog.Msg = String.IsNullOrEmpty(Errors) ? Result : "PROCESO EJECUTADO CON ERRORES" + Environment.NewLine + Environment.NewLine + Errors;
