@@ -17,7 +17,8 @@ Begin
 				Left Outer Join [256DRO].[pur].[Invoices] b On a.Com=b.Doc
 					and a.Suc=b.DocPto and a.Nro=b.DocNum
 				Left Outer Join [dbf].[proProBOS] c On a.cod=c.cod
-				Where ((a.imp>a.pag+a.pan and a.fec<'20180101') or a.fec>='20180101') 
+				Where ((a.imp>isnull(a.pag,0)+isnull(a.pan,0) 
+					and a.fec<'20180101') or a.fec>='20180101') 
 					and a.com<>'OP'
 					and b.DocID Is Null
 		Insert Into [256DRO].[pur].[Invoices]
@@ -46,7 +47,8 @@ Begin
 					Right('00000000'+Convert(varchar(8),a.Nro),8)
 					and substring(CONVERT(char(4),datepart(yyyy,a.Fec)),3,2)=d.YDocDate
 					and a.cod=d.EntityID
-				Where ((a.imp>a.pag+a.pan and a.fec<'20180101') or a.fec>='20180101') 
+				Where ((a.imp>isnull(a.pag,0)+isnull(a.pan,0) 
+					and a.fec<'20180101') or a.fec>='20180101') 
 					and a.com<>'OP'
 					and b.DocID Is Null and d.DocID Is Not Null
 
@@ -65,17 +67,57 @@ Begin
 		Insert Into [256DRO].[pur].[Suppliers]
 			(SupplierID,Name,TaxName,Active,Enabled,AdmDoc,SuppTypeID,PayTypeID,
 				Cuit,IvaID,GciaTypeID,IngBTypeID,IngBInsc,AccDeuID,AccAcrID,
-				CityID,PostalCode,Email,CreUser,CreDate)
-			Select a.CustomerID,c.Nom,c.Nom,Active=1,Enabled=1,AmdDoc=0,
+				CityID,PostalCode,Email,BankID,BankAccount,CBU,CreUser,CreDate)
+			Select a.SupplierID,c.Nom,c.Nom,Active=1,Enabled=1,AmdDoc=0,
 				SuppTypeID=0,PayTypeID=0,Cuit='',IvaID=0,GciaTypeID=0,
 				IngBTypeID=0,IngBInsc='',AccDeuID='',AccAcrID='',
-				CityID=0,PostalCode='',Email='','CLIPPER',getdate()
-				From [256DRO].[sal].[Invoices] a
-				Left Outer Join [256DRO].[sal].[Customers] b On a.CustomerID=b.CustomerID
-				Left Outer Join [dbf].[cliCliBos] c On a.CustomerID=c.Cod
-				Where b.CustomerID Is Null and c.Nom Is Not Null
-				Group By a.CustomerID,c.Nom
+				CityID=0,PostalCode='',Email='',BankID=0,
+				BankAccount='',CBU='','CLIPPER',getdate()
+				From [256DRO].[pur].[Invoices] a
+				Left Outer Join [256DRO].[pur].[Suppliers] b On a.SupplierID=b.SupplierID
+				Left Outer Join [dbf].[cliCliBos] c On a.SupplierID=c.Cod
+				Where b.SupplierID Is Null and c.Nom Is Not Null
+				Group By a.SupplierID,c.Nom
 		Set Identity_Insert [256DRO].[pur].[Suppliers] Off
+
+		Insert Into [256DRO].[gen].[Documents]
+			(Doc,YDocDate,EntityID)
+			Select 'ACX'+Right('0000'+Convert(varchar(4),a.Suc),4)+
+				Right('00000000'+Convert(varchar(8),a.Nro),8),
+				substring(CONVERT(char(4),datepart(yyyy,a.Fec)),3,2),0
+				From Inserted a
+				Left Outer Join [256DRO].[pur].[AdjustmentsAcc] b On 
+					a.Suc=b.DocPto and a.Nro=b.DocNum
+				Where a.imp>isnull(a.pag,0)+isnull(a.pan,0) 
+					and a.com='OP'
+					and b.DocID Is Null
+		Insert Into [256DRO].[pur].[AdjustmentsAcc]
+			(DocID,InvTypeID,DocLet,Doc,DocPto,DocNum,
+				SupplierID,DocDate,Amount,Note,CreUser)
+			Select c.DocID,InvTypeID=99,
+				DocLet='X',Doc='NC',DocPto=a.suc,DocNum=a.nro,
+				SupplierID=a.cod,DocDate=a.fec,Amount=a.imp,
+				Note='ORDEN DE PAGO CON SALDO PENDIENTE',CreUser='CLIPPER'
+				From Inserted a
+				Left Outer Join [256DRO].[pur].[AdjustmentsAcc] b On 
+					a.Suc=b.DocPto and a.Nro=b.DocNum
+				Left Outer Join [256DRO].[gen].[Documents] c On c.Doc=
+					'ACX'+Right('0000'+Convert(varchar(4),a.Suc),4)+
+					Right('00000000'+Convert(varchar(8),a.Nro),8)
+				Where a.imp>isnull(a.pag,0)+isnull(a.pan,0) 
+					and a.com='OP'
+					and b.DocID Is Null and c.DocID Is Not Null
+		Update [256DRO].[pur].[Accounts]
+			Set AmountPan=z.AmountPan,AmountPay=0
+			From [256DRO].[pur].[Accounts] y,
+			(Select b.DocID,AmountPan=isnull(a.Pag,0)+isnull(a.Pan,0)
+				From Inserted a
+				Left Outer Join [256DRO].[pur].[AdjustmentsAcc] b On 
+					a.Suc=b.DocPto and a.Nro=b.DocNum
+				Where a.imp>isnull(a.pag,0)+isnull(a.pan,0) 
+					and a.com='OP' 
+					and b.DocID Is Not Null) z
+			Where y.DocID=z.DocID
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

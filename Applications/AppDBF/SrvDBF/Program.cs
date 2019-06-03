@@ -48,7 +48,7 @@ namespace SrvDBF
                 //Errors += ClipperToSql("CTVBOS", "[dbf].[uspUpdvenCTVBOS]");
 
                 //Errors += ClipperToSql("ASCBOS", "[dbf].[uspUpdcliASCBOS]");
-                //Errors += ClipperToSql("CLIBOS", "[dbf].[uspUpdcliCLIBOS]");
+                Errors += ClipperToSql("CLIBOS", "[dbf].[uspUpdcliCLIBOS]");
                 //Errors += ClipperToSql("RUBBOS", "[dbf].[uspUpdcliRUBBOS]");
                 //Errors += ClipperToSql("ZONBOS", "[dbf].[uspUpdcliZONBOS]");
                 //Errors += ClipperToSql("CTCBOS", "[dbf].[uspUpdcliCTCBOS]");
@@ -56,7 +56,7 @@ namespace SrvDBF
                 //Errors += ClipperToSql("ASPBOS", "[dbf].[uspUpdproASPBOS]");
                 Errors += ClipperToSql("PROBOS", "[dbf].[uspUpdproPROBOS]");
                 //Errors += ClipperToSql("RUPBOS", "[dbf].[uspUpdproRUPBOS]");
-                Errors += ClipperToSql("CTPBOS", "[dbf].[uspUpdproCTPBOS]");
+                //Errors += ClipperToSql("CTPBOS", "[dbf].[uspUpdproCTPBOS]");
 
                 //Errors += ClipperToSql("COMBOS", "[dbf].[uspUpdcomCOMBOS]");
                 //Errors += ClipperToSql("DECBOS", "[dbf].[uspUpdcomDECBOS]");
@@ -71,7 +71,7 @@ namespace SrvDBF
                 //Errors += ClipperToSql("CFLBOS", "[dbf].[uspUpdconCFLBOS]");
                 //Errors += ClipperToSql("ESRBOS", "[dbf].[uspUpdconESRBOS]");
                 //Errors += ClipperToSql("PCOBOS", "[dbf].[uspUpdconPCOBOS]");
-                //Errors += ClipperToSql("PLABOS", "[dbf].[uspUpdconPLABOS]");
+                Errors += ClipperToSql("PLABOS", "[dbf].[uspUpdconPLABOS]");
                 //Errors += ClipperToSql("PRGBOS", "[dbf].[uspUpdconPRGBOS]");
                 //Errors += ClipperToSql("RETBOS", "[dbf].[uspUpdconRETBOS]");
 
@@ -123,7 +123,7 @@ namespace SrvDBF
                 //Errors += ClipperToSql("PREBOS", "[dbf].[uspUpdvtaPREBOS]");
 
                 //Errors += ClipperToSql("REVBOS", "[dbf].[uspUpdvtaREVBOS]");
-                //Errors += ClipperToSql("VTABOS", "[dbf].[uspUpdvtaVTABOS]");
+u
 
                 #region Notificar Log Sin Novedades
                 SrvLog.Msg = String.IsNullOrEmpty(Errors) ? Result : "PROCESO EJECUTADO CON ERRORES" + Environment.NewLine + Environment.NewLine + Errors;
