@@ -14,6 +14,7 @@ As
 		daysfin=case when a.docdate is not null and a.findate is not null 
 			then datediff(dd,a.docdate,a.findate) else 0 end,
 		a.customerid,a.custpayid,a.paytypeid,
+		a.spersonid,a.persale,a.perpaid,
 		CustomerName=isnull(b.Name,''),
 		ProvinceID=isnull(c.ProvinceID,''),
 		CityName=isnull(c.name,''),a.Printed,
@@ -21,7 +22,7 @@ As
 		a.amountpiva,a.amountpibr,a.amountpmun,a.amountiint,
 		a.amountotri,a.amountifac,a.discount1,a.discount2,a.discfinc,
 		a.cai,a.caiexp,a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,
-		a.note,a.noteheader,a.notefooter,a.copies,
+		a.stddocid,a.note,a.noteheader,a.notefooter,a.copies,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed,
 		GLN=case when substring(b.Gln,1,3)='111' then '' else b.GLN end,
 		b.cuit,ivaname=isnull(d.Name,''),paytypename=isnull(e.Name,''),
@@ -44,9 +45,14 @@ As
 	Select a.*,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
 		Complaint=isnull(y.ComplaintID,''),ComplaintID=isnull(y.ComplaintID,0),
-		Ticket=isnull(z.Ticket,''),TicketID=isnull(z.TicketID,0)
+		Ticket=isnull(z.Ticket,''),TicketID=isnull(z.TicketID,0),
+		StdDoc=case when w.DocID is null then '' else w.Doc+w.DocLet+
+			Right('0000'+Convert(varchar(4),w.DocPto),4)+
+			Right('00000000'+Convert(varchar(8),w.DocNum),8)+' '+ 
+			Convert(varchar,w.DocDate,105)end
 		From [sal].[vInvoices] a
 		Left Outer Join [qms].[vDetourDocs] x On a.DocTyp=x.DocTyp and a.DocID=x.DocID
 		Left Outer Join [qms].[vComplaintDocs] y On a.DocTyp=y.DocTyp and a.DocID=y.DocID
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
+		Left Outer Join [sal].[Invoices] w On a.StdDocID=w.DocID
 GO
