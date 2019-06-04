@@ -252,6 +252,7 @@
     <None Include="6-Views\fin\fin.vCheckFBook.sql" />
     <None Include="3-Check Constraints\fin.ckCheckTBook.sql" />
     <None Include="3-Check Constraints\fin.ckCheckPBook.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spRepAccounts.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
