@@ -30,34 +30,28 @@ namespace AppERP
             InitializeComponent();
         }
 
-
+        #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
             try
             {
                 Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
-                BrlERP.brCustomers oBiz = new BrlERP.brCustomers();
-                //List<EdlERP.cmCustomer> oCol = oBiz.RepData(obj.Report, obj.CustomerGroupID, obj.CustomerLevelID,
-                //    Wpf256.bcApplication._UserLog);
-                //var SortedList = oCol.OrderBy(x => x.CustomerGroupName).ThenBy(x => x.CustomerName);
-                //Reports.dsRepUtilidades.dtCustomersDataTable dt = new Reports.dsRepUtilidades.dtCustomersDataTable();
-                //foreach (EdlERP.cmCustomer oEnt in SortedList)
-                //{
-                //    dt.AdddtCustomersRow(Wpf256.BaseHelper.StrZero(oEnt.CustomerID, 3),
-                //        oEnt.CustomerName,
-                //        Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
-                //        oEnt.Resolution,
-                //        oEnt.FormZoom,
-                //        oEnt.CustomerGroupName,
-                //        oEnt.CustomerLevelName);
-                //}
-                //oCF.Clear();
-                //FormRep.BuildReport(new Reports.rfEntrys(), dt, oCF);
+                BrlERP.brRepAccounts oBiz = new BrlERP.brRepAccounts();
+                List<EdlERP.enAccount> oCol = oBiz.RepData(Wpf256.bcApplication._UserLog);
+                var SortedList = oCol.OrderBy(x => x.AccountID);
+                Reports.Contabilidad.dsRepContabilidad.dtAccountsDataTable dt = new Reports.Contabilidad.dsRepContabilidad.dtAccountsDataTable();
+                foreach (EdlERP.enAccount oEnt in SortedList)
+                {
+                    dt.AdddtAccountsRow(oEnt.AccountID, Wpf256.BaseHelper.AccountFormat(oEnt.AccountID, oEnt.Name, oEnt.Entries));
+                }
+                oCF.Clear();
+                FormRep.BuildReport(new Reports.Contabilidad.rpAccounts(), dt, oCF);
             }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
+        #endregion
     }
 }

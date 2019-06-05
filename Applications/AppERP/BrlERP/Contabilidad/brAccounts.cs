@@ -71,4 +71,32 @@ namespace BrlERP
         }
         #endregion
     }
+
+    public class brRepAccounts
+    {
+        #region RepData
+        public List<EdlERP.enAccount> RepData(string UserLog)
+        {
+            List<EdlERP.enAccount> oCollection = new List<EdlERP.enAccount>();
+            try
+            {
+                DalERP.daRepAccounts oDal = new DalERP.daRepAccounts();
+                DataTable dt = oDal.RepData(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enAccount oEntity = new EdlERP.enAccount();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Entries = Bdl256.fnHelper.ConvertToBool(dr["Entries"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+    }
 }

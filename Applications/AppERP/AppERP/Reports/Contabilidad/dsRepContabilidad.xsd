@@ -306,6 +306,26 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
+        <xs:element name="dtAccounts" msprop:Generator_TableClassName="dtAccountsDataTable" msprop:Generator_TableVarName="tabledtAccounts" msprop:Generator_RowChangedName="dtAccountsRowChanged" msprop:Generator_TablePropName="dtAccounts" msprop:Generator_RowDeletingName="dtAccountsRowDeleting" msprop:Generator_RowChangingName="dtAccountsRowChanging" msprop:Generator_RowEvHandlerName="dtAccountsRowChangeEventHandler" msprop:Generator_RowDeletedName="dtAccountsRowDeleted" msprop:Generator_RowClassName="dtAccountsRow" msprop:Generator_UserTableName="dtAccounts" msprop:Generator_RowEvArgName="dtAccountsRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CuentaCodigo" msprop:Generator_ColumnVarNameInTable="columnCuentaCodigo" msprop:Generator_ColumnPropNameInRow="CuentaCodigo" msprop:Generator_ColumnPropNameInTable="CuentaCodigoColumn" msprop:Generator_UserColumnName="CuentaCodigo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="7" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CuentaNombre" msprop:Generator_ColumnVarNameInTable="columnCuentaNombre" msprop:Generator_ColumnPropNameInRow="CuentaNombre" msprop:Generator_ColumnPropNameInTable="CuentaNombreColumn" msprop:Generator_UserColumnName="CuentaNombre" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
       </xs:choice>
     </xs:complexType>
   </xs:element>

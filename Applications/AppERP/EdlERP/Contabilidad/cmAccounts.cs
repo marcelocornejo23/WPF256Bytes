@@ -10,6 +10,7 @@ namespace EdlERP
         public string AccountID { get; set; }
         public string Name { get; set; }
         public bool Active { get; set; }
+        public bool Entries { get; set; }
     }
 
     public class cmAccount : Edl256.cmCRUD

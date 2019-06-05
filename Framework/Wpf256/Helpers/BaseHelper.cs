@@ -42,6 +42,26 @@ namespace Wpf256
             }
             return RetVal;
         }
+
+        public static string AccountFormat(string AccountID, string AccountName, bool Entries)
+        {
+            string RetVal = AccountName;
+            int zeros = 0;
+            for (int i = 0; i < AccountID.Length; i++)
+            {
+                if ((Convert.ToChar(AccountID[i])) == '0')
+                    zeros++;
+            }
+            zeros = 6 - zeros;
+            if (zeros < 6)
+            {
+                for (int i = 0; i < zeros; i++)
+                {
+                    RetVal = " │ " + RetVal;
+                }
+            }
+            return RetVal.TrimEnd()+(Entries?"":".");
+        }
         public static string FindNameFromResource(object resourceItem)
         {
 
