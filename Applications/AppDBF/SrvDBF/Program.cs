@@ -197,7 +197,7 @@ namespace SrvDBF
             string RetVal = "";
             try
             {
-                string DbfPath = System.Configuration.ConfigurationManager.AppSettings.Get("DbfPath");
+                string DbfPath = GetDBFPath();
                 DalDBF.ClipperSQL oDal = new DalDBF.ClipperSQL();
                 int Rows = oDal.UpdData(DbfPath, DbfName, SpName, "SRV");
                 oDal = null;
@@ -209,5 +209,16 @@ namespace SrvDBF
             return RetVal;
         }
         #endregion
+
+        public static string GetDBFPath()
+        {
+            string sqlconstr = "";
+            if (Environment.UserDomainName.ToUpper() == System.Configuration.ConfigurationManager.AppSettings["testdomain"]
+                                || Environment.UserDomainName.ToUpper() == "PCMARSHALL")
+                sqlconstr = System.Configuration.ConfigurationManager.AppSettings["DBFtesting"];
+            else
+                sqlconstr = System.Configuration.ConfigurationManager.AppSettings["DBFPath"];
+            return sqlconstr;
+        }
     }
 }
