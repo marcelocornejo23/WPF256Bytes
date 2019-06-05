@@ -1,5 +1,5 @@
 ﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[dbf].[ficliCtcBos]'))
+	WHERE object_id = OBJECT_ID(N'[dbf].[ficliCliBos]'))
 	Drop Trigger [dbf].[ficliCliBos]
 GO
 
@@ -7,7 +7,15 @@ Create Trigger [dbf].[ficliCliBos] On [dbf].[cliCliBOS] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		-- ACTIVOS
+		--LOCALIDADES
+		Update [256DRO].[sal].[Customers] Set CityID=14565 From [256DRO].[sal].[Customers] Where CustomerID=2658 and CityID=0
+		Update [256DRO].[sal].[Customers] Set CityID=14550 From [256DRO].[sal].[Customers] Where CustomerID In (2673,2699,2742) and CityID=0
+		Update [256DRO].[sal].[Customers] Set CityID=00791 From [256DRO].[sal].[Customers] Where CustomerID=2740 and CityID=0
+		Update [256DRO].[sal].[Customers] Set CityID=02767 From [256DRO].[sal].[Customers] Where CustomerID=3029 and CityID=0
+		Update [256DRO].[sal].[Customers] Set CityID=03466 From [256DRO].[sal].[Customers] Where CustomerID=3042 and CityID=0
+		Update [256DRO].[sal].[Customers] Set CityID=11468 From [256DRO].[sal].[Customers] Where CustomerID In (3050,7000) and CityID=0
+		Update [256DRO].[sal].[Customers] Set CityID=11579 From [256DRO].[sal].[Customers] Where CustomerID=7001 and CityID=0
+		--ACTIVOS
 		Update [256DRO].[sal].[Customers]
 			Set Enabled=1,Active=1
 			From [256DRO].[sal].[Customers] 
@@ -18,7 +26,7 @@ Begin
 			Set Enabled=0
 			From [256DRO].[sal].[Customers] 
 			Where Active=0
-		-- RUBROS
+		--RUBROS
 		Update [256DRO].[sal].[Customers]
 			Set CustTypeID=z.CustTypeID
 			From [256DRO].[sal].[Customers] y,
@@ -63,6 +71,16 @@ Begin
 				Where a.CustTypeID in (1,25,26,32,34,35,40,41)
 					and b.TaxID is null
 		--RETENCIONES INGRESOS BRUTOS
+		Insert Into [256DRO].[acc].[TaxesCust]
+			(CustomerID,TaxID,Active)
+			Select a.CustomerID,b.TaxID,1
+				From [256DRO].[sal].[vCustomers] a
+				Left Outer Join [256DRO].[acc].[Taxes] b On 
+					a.ProvinceID=b.ProvinceID and
+					b.TaxGroupID=3 and b.TaxTypeID=10
+				Left Outer Join [256DRO].[acc].[TaxesCust] c On 
+					a.CustomerID=c.CustomerID and b.TaxID=c.TaxID
+				Where b.TaxID Is Not Null and c.TaxID Is Null
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

@@ -108,6 +108,8 @@
     <None Include="5-Triggers\tr.Clientes.sql" />
     <None Include="5-Triggers\tr.ClientesRUB.sql" />
     <None Include="5-Triggers\tr.Contabilidad.sql" />
+    <None Include="5-Triggers\tr.ProveedoresRUP.sql" />
+    <None Include="5-Triggers\tr.Proveedores.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.02.db.sql" />

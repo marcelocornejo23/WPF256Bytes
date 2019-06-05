@@ -39,90 +39,9 @@ namespace SrvDBF
                 oSrv.GetServiceParams(Service, _UserLog);
                 #endregion
 
-                //Errors += ClipperToSql("ACFBOS", "[dbf].[uspUpdalfACFBOS]");
-                //Errors += ClipperToSql("LABBOS", "[dbf].[uspUpdalfLABBOS]");
-                //Errors += ClipperToSql("MONBOS", "[dbf].[uspUpdalfMONBOS]");
-
-                //Errors += ClipperToSql("VENBOS", "[dbf].[uspUpdvenVENBOS]");
-                //Errors += ClipperToSql("ASVBOS", "[dbf].[uspUpdvenASVBOS]");
-                //Errors += ClipperToSql("CTVBOS", "[dbf].[uspUpdvenCTVBOS]");
-
-                //Errors += ClipperToSql("ASCBOS", "[dbf].[uspUpdcliASCBOS]");
-                Errors += ClipperToSql("CLIBOS", "[dbf].[uspUpdcliCLIBOS]");
-                Errors += ClipperToSql("RUBBOS", "[dbf].[uspUpdcliRUBBOS]");
-                //Errors += ClipperToSql("ZONBOS", "[dbf].[uspUpdcliZONBOS]");
-                //Errors += ClipperToSql("CTCBOS", "[dbf].[uspUpdcliCTCBOS]");
-
-                //Errors += ClipperToSql("ASPBOS", "[dbf].[uspUpdproASPBOS]");
-                Errors += ClipperToSql("PROBOS", "[dbf].[uspUpdproPROBOS]");
-                //Errors += ClipperToSql("RUPBOS", "[dbf].[uspUpdproRUPBOS]");
-                //Errors += ClipperToSql("CTPBOS", "[dbf].[uspUpdproCTPBOS]");
-
-                //Errors += ClipperToSql("COMBOS", "[dbf].[uspUpdcomCOMBOS]");
-                //Errors += ClipperToSql("DECBOS", "[dbf].[uspUpdcomDECBOS]");
-                //Errors += ClipperToSql("FACBOS", "[dbf].[uspUpdcomFACBOS]");
-                //Errors += ClipperToSql("PECBOS", "[dbf].[uspUpdcomPECBOS]");
-                //Errors += ClipperToSql("RECBOS", "[dbf].[uspUpdcomRECBOS]");
-
-                //Errors += ClipperToSql("ASIBOS", "[dbf].[uspUpdconASIBOS]");
-
-                //Errors += ClipperToSql("CASBOS", "[dbf].[uspUpdconCASBOS]");
-
-                //Errors += ClipperToSql("CFLBOS", "[dbf].[uspUpdconCFLBOS]");
-                //Errors += ClipperToSql("ESRBOS", "[dbf].[uspUpdconESRBOS]");
-                //Errors += ClipperToSql("PCOBOS", "[dbf].[uspUpdconPCOBOS]");
-                Errors += ClipperToSql("PLABOS", "[dbf].[uspUpdconPLABOS]");
-                //Errors += ClipperToSql("PRGBOS", "[dbf].[uspUpdconPRGBOS]");
-                //Errors += ClipperToSql("RETBOS", "[dbf].[uspUpdconRETBOS]");
-
-                //Errors += ClipperToSql("BANBOS", "[dbf].[uspUpdfinBANBOS]");
-                //Errors += ClipperToSql("BAPBOS", "[dbf].[uspUpdfinBAPBOS]");
-                //Errors += ClipperToSql("CHEBOS", "[dbf].[uspUpdfinCHEBOS]");
-                //Errors += ClipperToSql("CHRBOS", "[dbf].[uspUpdfinCHRBOS]");
-                //Errors += ClipperToSql("DEPBOS", "[dbf].[uspUpdfinDEPBOS]");
-                //Errors += ClipperToSql("GASBOS", "[dbf].[uspUpdfinGASBOS]");
-                //Errors += ClipperToSql("INGBOS", "[dbf].[uspUpdfinINGBOS]");
-                //Errors += ClipperToSql("LIBBOS", "[dbf].[uspUpdfinLIBBOS]");
-                //Errors += ClipperToSql("LIEBOS", "[dbf].[uspUpdfinLIEBOS]");
-
-                //Errors += ClipperToSql("CLABOS", "[dbf].[uspUpdgenCLABOS]");
-                //Errors += ClipperToSql("PRVBOS", "[dbf].[uspUpdgenPRVBOS]");
-
-                //Errors += ClipperToSql("ALPBOS", "[dbf].[uspUpdprdALPBOS]");
-                //Errors += ClipperToSql("ANEBOS", "[dbf].[uspUpdprdANEBOS]");
-                //Errors += ClipperToSql("CPRBOS", "[dbf].[uspUpdprdCPRBOS]");
-                //Errors += ClipperToSql("GRUBOS", "[dbf].[uspUpdprdGRUBOS]");
-                //Errors += ClipperToSql("LANBOS", "[dbf].[uspUpdprdLANBOS]");
-                //Errors += ClipperToSql("LHHBOS", "[dbf].[uspUpdprdLHHBOS]");
-                //Errors += ClipperToSql("LHOBOS", "[dbf].[uspUpdprdLHOBOS]");
-                //Errors += ClipperToSql("LISBOS", "[dbf].[uspUpdprdLISBOS]");
-                //Errors += ClipperToSql("LPGBOS", "[dbf].[uspUpdprdLPGBOS]");
-                //Errors += ClipperToSql("LPOBOS", "[dbf].[uspUpdprdLPOBOS]");
-                //Errors += ClipperToSql("PPCBOS", "[dbf].[uspUpdprdPPCBOS]");
-
-                //Errors += ClipperToSql("STOBOS", "[dbf].[uspUpdprdSTOBOS]");
-
-                //Errors += ClipperToSql("TIPBOS", "[dbf].[uspUpdprdTIPBOS]");
-
-                //Errors += ClipperToSql("LOTBOS", "[dbf].[uspUpdstoLOTBOS]");
-                //Errors += ClipperToSql("MSTBOS", "[dbf].[uspUpdstoMSTBOS]");
-
-                //Errors += ClipperToSql("MALBOS", "[dbf].[uspUpdvarMALBOS]");
-
-                //Errors += ClipperToSql("ALIBOS", "[dbf].[uspUpdvtaALIBOS]");
-                //Errors += ClipperToSql("CREBOS", "[dbf].[uspUpdvtaCREBOS]");
-                //Errors += ClipperToSql("DEVBOS", "[dbf].[uspUpdvtaDEVBOS]");
-
-                //Errors += ClipperToSql("LICBOS", "[dbf].[uspUpdvtaLICBOS]");
-                //Errors += ClipperToSql("MATBOS", "[dbf].[uspUpdvtaMATBOS]");
-                //Errors += ClipperToSql("NOTBOS", "[dbf].[uspUpdvtaNOTBOS]");
-                //Errors += ClipperToSql("NVEBOS", "[dbf].[uspUpdvtaNVEBOS]");
-                //Errors += ClipperToSql("PEVBOS", "[dbf].[uspUpdvtaPEVBOS]");
-                //Errors += ClipperToSql("FAVBOS", "[dbf].[uspUpdvtaFAVBOS]");
-
-                //Errors += ClipperToSql("PREBOS", "[dbf].[uspUpdvtaPREBOS]");
-
-                //Errors += ClipperToSql("REVBOS", "[dbf].[uspUpdvtaREVBOS]");
+                Errors += Process3();
+                Errors += Process2();
+                Errors += Process1();
 
 
                 #region Notificar Log Sin Novedades
@@ -151,6 +70,127 @@ namespace SrvDBF
             }
         }
 
+        private static string Process1()
+        {
+            string Errors = "";
+            try
+            {
+                //Errors += ClipperToSql("CASBOS", "[dbf].[uspUpdconCASBOS]");
+                //Errors += ClipperToSql("MATBOS", "[dbf].[uspUpdvtaMATBOS]");
+                //Errors += ClipperToSql("PREBOS", "[dbf].[uspUpdvtaPREBOS]");
+
+                Errors += ClipperToSql("ACFBOS", "[dbf].[uspUpdalfACFBOS]");
+                Errors += ClipperToSql("LABBOS", "[dbf].[uspUpdalfLABBOS]");
+                Errors += ClipperToSql("MONBOS", "[dbf].[uspUpdalfMONBOS]");
+
+                Errors += ClipperToSql("VENBOS", "[dbf].[uspUpdvenVENBOS]");
+                Errors += ClipperToSql("ASVBOS", "[dbf].[uspUpdvenASVBOS]");
+                Errors += ClipperToSql("CTVBOS", "[dbf].[uspUpdvenCTVBOS]");
+
+                Errors += ClipperToSql("ASCBOS", "[dbf].[uspUpdcliASCBOS]");
+                Errors += ClipperToSql("CLIBOS", "[dbf].[uspUpdcliCLIBOS]");
+                Errors += ClipperToSql("RUBBOS", "[dbf].[uspUpdcliRUBBOS]");
+                Errors += ClipperToSql("ZONBOS", "[dbf].[uspUpdcliZONBOS]");
+                Errors += ClipperToSql("CTCBOS", "[dbf].[uspUpdcliCTCBOS]");
+
+                Errors += ClipperToSql("ASPBOS", "[dbf].[uspUpdproASPBOS]");
+                Errors += ClipperToSql("PROBOS", "[dbf].[uspUpdproPROBOS]");
+                Errors += ClipperToSql("RUPBOS", "[dbf].[uspUpdproRUPBOS]");
+                Errors += ClipperToSql("CTPBOS", "[dbf].[uspUpdproCTPBOS]");
+
+                Errors += ClipperToSql("COMBOS", "[dbf].[uspUpdcomCOMBOS]");
+                Errors += ClipperToSql("DECBOS", "[dbf].[uspUpdcomDECBOS]");
+                Errors += ClipperToSql("FACBOS", "[dbf].[uspUpdcomFACBOS]");
+                Errors += ClipperToSql("PECBOS", "[dbf].[uspUpdcomPECBOS]");
+                Errors += ClipperToSql("RECBOS", "[dbf].[uspUpdcomRECBOS]");
+
+                Errors += ClipperToSql("ASIBOS", "[dbf].[uspUpdconASIBOS]");
+
+                Errors += ClipperToSql("CFLBOS", "[dbf].[uspUpdconCFLBOS]");
+                Errors += ClipperToSql("ESRBOS", "[dbf].[uspUpdconESRBOS]");
+                Errors += ClipperToSql("PCOBOS", "[dbf].[uspUpdconPCOBOS]");
+                Errors += ClipperToSql("PLABOS", "[dbf].[uspUpdconPLABOS]");
+                Errors += ClipperToSql("PRGBOS", "[dbf].[uspUpdconPRGBOS]");
+                Errors += ClipperToSql("RETBOS", "[dbf].[uspUpdconRETBOS]");
+
+                Errors += ClipperToSql("BANBOS", "[dbf].[uspUpdfinBANBOS]");
+                Errors += ClipperToSql("BAPBOS", "[dbf].[uspUpdfinBAPBOS]");
+                Errors += ClipperToSql("CHEBOS", "[dbf].[uspUpdfinCHEBOS]");
+                Errors += ClipperToSql("CHRBOS", "[dbf].[uspUpdfinCHRBOS]");
+                Errors += ClipperToSql("DEPBOS", "[dbf].[uspUpdfinDEPBOS]");
+                Errors += ClipperToSql("GASBOS", "[dbf].[uspUpdfinGASBOS]");
+                Errors += ClipperToSql("INGBOS", "[dbf].[uspUpdfinINGBOS]");
+                Errors += ClipperToSql("LIBBOS", "[dbf].[uspUpdfinLIBBOS]");
+                Errors += ClipperToSql("LIEBOS", "[dbf].[uspUpdfinLIEBOS]");
+
+                Errors += ClipperToSql("CLABOS", "[dbf].[uspUpdgenCLABOS]");
+                Errors += ClipperToSql("PRVBOS", "[dbf].[uspUpdgenPRVBOS]");
+
+                Errors += ClipperToSql("ALPBOS", "[dbf].[uspUpdprdALPBOS]");
+                Errors += ClipperToSql("ANEBOS", "[dbf].[uspUpdprdANEBOS]");
+                Errors += ClipperToSql("CPRBOS", "[dbf].[uspUpdprdCPRBOS]");
+                Errors += ClipperToSql("GRUBOS", "[dbf].[uspUpdprdGRUBOS]");
+                Errors += ClipperToSql("LANBOS", "[dbf].[uspUpdprdLANBOS]");
+                Errors += ClipperToSql("LHHBOS", "[dbf].[uspUpdprdLHHBOS]");
+                Errors += ClipperToSql("LHOBOS", "[dbf].[uspUpdprdLHOBOS]");
+                Errors += ClipperToSql("LISBOS", "[dbf].[uspUpdprdLISBOS]");
+                Errors += ClipperToSql("LPGBOS", "[dbf].[uspUpdprdLPGBOS]");
+                Errors += ClipperToSql("LPOBOS", "[dbf].[uspUpdprdLPOBOS]");
+                Errors += ClipperToSql("PPCBOS", "[dbf].[uspUpdprdPPCBOS]");
+
+                Errors += ClipperToSql("STOBOS", "[dbf].[uspUpdprdSTOBOS]");
+
+                Errors += ClipperToSql("TIPBOS", "[dbf].[uspUpdprdTIPBOS]");
+
+                Errors += ClipperToSql("LOTBOS", "[dbf].[uspUpdstoLOTBOS]");
+                Errors += ClipperToSql("MSTBOS", "[dbf].[uspUpdstoMSTBOS]");
+
+                Errors += ClipperToSql("MALBOS", "[dbf].[uspUpdvarMALBOS]");
+
+                Errors += ClipperToSql("ALIBOS", "[dbf].[uspUpdvtaALIBOS]");
+                Errors += ClipperToSql("CREBOS", "[dbf].[uspUpdvtaCREBOS]");
+                Errors += ClipperToSql("DEVBOS", "[dbf].[uspUpdvtaDEVBOS]");
+                Errors += ClipperToSql("LICBOS", "[dbf].[uspUpdvtaLICBOS]");
+                Errors += ClipperToSql("NOTBOS", "[dbf].[uspUpdvtaNOTBOS]");
+                Errors += ClipperToSql("NVEBOS", "[dbf].[uspUpdvtaNVEBOS]");
+                Errors += ClipperToSql("PEVBOS", "[dbf].[uspUpdvtaPEVBOS]");
+                Errors += ClipperToSql("REVBOS", "[dbf].[uspUpdvtaREVBOS]");
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Errors;
+        }
+
+        private static string Process2()
+        {
+            string Errors = "";
+            try
+            {
+                Errors += ClipperToSql("FAVBOS", "[dbf].[uspUpdvtaFAVBOS]");
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Errors;
+        }
+
+        private static string Process3()
+        {
+            string Errors = "";
+            try
+            {
+                Errors += ClipperToSql("FAVBOS", "[dbf].[uspUpdvtaVTABOS]");
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Errors;
+        }
+
         #region ClipperToSql
         private static string ClipperToSql(string DbfName, string SpName)
         {
@@ -160,6 +200,7 @@ namespace SrvDBF
                 string DbfPath = System.Configuration.ConfigurationManager.AppSettings.Get("DbfPath");
                 DalDBF.ClipperSQL oDal = new DalDBF.ClipperSQL();
                 int Rows = oDal.UpdData(DbfPath, DbfName, SpName, "SRV");
+                oDal = null;
             }
             catch (Exception ex)
             {
