@@ -22,7 +22,7 @@ Begin
 				CustomerID,CustPayID,PayTypeID,Concepto,DocDate,ExpDate,FinDate,
 				Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 				AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
-				Discount1,Discount2,DiscFinc,Cai,CaiExp,Note,Copies,CreUser)
+				Discount1,Discount2,DiscFinc,Cai,CaiExp,Note,Printed,Copies,CreUser)
 			Select c.DocID,InvTypeID=99,
 				FacTypeID=case when a.mot='R' then 2 when a.mot='L' then 3 
 					else 1 end,
@@ -35,7 +35,7 @@ Begin
 				AmountIva=0,IvaTasas=0,AmountPIva=0,AmountPIBr=a.pib,
 				AmountPMun=0,AmountIInt=0,AmountOtri=0,AmountIFac=0,
 				Discount1=0,Discount2=0,DiscFinc=a.pfi,Cai='',CaiExp=null,
-				Note='',Copies=0,CreUser='CLIPPER'
+				Note='',Printed=0,Copies=0,CreUser='CLIPPER'
 				From Inserted a
 				Left Outer Join [256DRO].[sal].[Invoices] b On a.Com=b.Doc
 					and a.Suc=b.DocPto and a.Nro=b.DocNum
