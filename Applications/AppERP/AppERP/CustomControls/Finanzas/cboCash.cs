@@ -170,4 +170,56 @@ namespace AppERP
         }
         #endregion
     }
+
+    public class dgCboCash : Wpf256.CustomControls.dgComboBox
+    {
+        #region GetList
+        public override void GetList()
+        {
+            BrlERP.brCashDoc oBrl = new BrlERP.brCashDoc();
+            try
+            {
+                List<EdlERP.Finanzas.dgCashsBook> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.CashName).ToList();
+                foreach (EdlERP.Finanzas.dgCashsBook oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.CashID,
+                        Name = oEntity.CashName,
+                        ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.CashID, 3),
+                        ValStr1 = oEntity.CashName,
+                        ValStr2 = oEntity.ShortName.ToString().Trim().Length > 0 ? oEntity.ShortName.ToString() : oEntity.CashName.ToString(),
+                        ValStr3 = oEntity.Currency,
+                        ValStr4 = oEntity.CurrencyName,
+                        ValStr5 = oEntity.AccountID,
+                        ValStr6 = oEntity.AccountName
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlERP.Finanzas.dgCashsBook obj = (EdlERP.Finanzas.dgCashsBook)dgParent.Items[dgParent.SelectedIndex];
+            obj.CashID = (int)oEntity.IdInt;
+            obj.CashName = oEntity.ValStr1;
+            obj.ShortName = oEntity.ValStr2;
+            obj.Currency = oEntity.ValStr3;
+            obj.CurrencyName = oEntity.ValStr4;
+            obj.AccountID = oEntity.ValStr5;
+            obj.AccountName = oEntity.ValStr6;
+        }
+        #endregion
+    }
 }

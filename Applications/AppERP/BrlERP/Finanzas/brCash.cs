@@ -65,6 +65,38 @@ namespace BrlERP
         #endregion
     }
 
+    public class brCashDoc
+    {
+        #region GetList
+        public List<EdlERP.Finanzas.dgCashsBook> GetList(string SearchText, string UserLog)
+        {
+            List<EdlERP.Finanzas.dgCashsBook> oEntities = new List<EdlERP.Finanzas.dgCashsBook>();
+            try
+            {
+                DalERP.daCashDoc oDal = new DalERP.daCashDoc();
+                DataTable dt = oDal.GetList(SearchText, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Finanzas.dgCashsBook oEntity = new EdlERP.Finanzas.dgCashsBook();
+                    oEntity.CashID = Bdl256.fnHelper.ConvertToInt32(dr["CashID"]);
+                    oEntity.CashName = dr["Name"].ToString().Trim();
+                    oEntity.ShortName = dr["ShortName"].ToString().Trim();
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
     public class brCrudCash : Brl256.brINPC
     {
         public brCrudCash()
