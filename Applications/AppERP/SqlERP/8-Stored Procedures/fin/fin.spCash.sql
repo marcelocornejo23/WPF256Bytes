@@ -146,7 +146,6 @@ End
 Return @Flag
 GO
 
-
 Create Procedure [fin].[uspUpdDocsCash]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),

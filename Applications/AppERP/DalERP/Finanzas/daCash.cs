@@ -202,17 +202,16 @@ namespace DalERP
     public class daCashDoc
     {
         #region GetList
-        public DataTable GetList(string SearchText, string UserLog)
+        public DataTable GetList(string DocTyp, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[fin].[uspGetCash]", oCon);
+                SqlCommand oCmd = new SqlCommand("[fin].[uspGetCashDoc]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@SearchText", SqlDbType.VarChar).Value = SearchText;
-                oCmd.Parameters.Add("@SearchByID", SqlDbType.Bit).Value = false;
+                oCmd.Parameters.Add("@DocTyp", SqlDbType.VarChar).Value = DocTyp;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

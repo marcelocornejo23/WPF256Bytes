@@ -454,7 +454,7 @@
         <Setter Property="cboMinLengthToSearch" Value="0"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="False"/>
-        <Setter Property="SelectedValue" Value="{Binding Path=TTypeID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=CashID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="cboParentName" Value=""/>
     </Style>
 </ResourceDictionary>

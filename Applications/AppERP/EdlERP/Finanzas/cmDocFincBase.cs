@@ -649,6 +649,7 @@ namespace EdlERP.Finanzas
     #region dgCashsBook
     public class dgCashsBook : Edl256.dgDocDetail
     {
+        public string DocTyp;
         public int OrdNum;
 
         private int _tbankid;

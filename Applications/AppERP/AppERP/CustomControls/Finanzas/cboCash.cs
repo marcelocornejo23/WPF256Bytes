@@ -179,17 +179,19 @@ namespace AppERP
             BrlERP.brCashDoc oBrl = new BrlERP.brCashDoc();
             try
             {
-                List<EdlERP.Finanzas.dgCashsBook> oEntities = oBrl.GetList(SearchText, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.CashName).ToList();
+                EdlERP.Finanzas.dgCashsBook obj = (EdlERP.Finanzas.dgCashsBook)this.DataContext;
+                string DocTyp = obj.DocTyp;
+                List<EdlERP.Finanzas.dgCashsBook> oEntities = oBrl.GetList(DocTyp, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.OrdNum).ThenBy(x => x.CashName).ToList();
                 foreach (EdlERP.Finanzas.dgCashsBook oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {
                         IdInt = oEntity.CashID,
-                        Name = oEntity.CashName,
+                        Name = oEntity.ShortName,
                         ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.CashID, 3),
                         ValStr1 = oEntity.CashName,
-                        ValStr2 = oEntity.ShortName.ToString().Trim().Length > 0 ? oEntity.ShortName.ToString() : oEntity.CashName.ToString(),
+                        ValStr2 = oEntity.ShortName,
                         ValStr3 = oEntity.Currency,
                         ValStr4 = oEntity.CurrencyName,
                         ValStr5 = oEntity.AccountID,

@@ -4,7 +4,8 @@ GO
 
 Create View [fin].[vCash]
 As
-	Select a.CashID,a.Name,a.ShortName,a.Active,a.Enabled,
+	Select a.CashID,a.Name,a.Active,a.Enabled,
+		ShortName=substring(case when a.ShortName='' then a.Name else a.ShortName end,1,20),
 		a.accountid,AccountName=isnull(c.Name,''),
 		a.currencyid,currencyname=isnull(b.name,''),
 		currency=isnull(b.currency,''),

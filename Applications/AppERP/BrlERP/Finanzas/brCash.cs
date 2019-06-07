@@ -68,13 +68,13 @@ namespace BrlERP
     public class brCashDoc
     {
         #region GetList
-        public List<EdlERP.Finanzas.dgCashsBook> GetList(string SearchText, string UserLog)
+        public List<EdlERP.Finanzas.dgCashsBook> GetList(string DocTyp, string UserLog)
         {
             List<EdlERP.Finanzas.dgCashsBook> oEntities = new List<EdlERP.Finanzas.dgCashsBook>();
             try
             {
                 DalERP.daCashDoc oDal = new DalERP.daCashDoc();
-                DataTable dt = oDal.GetList(SearchText, UserLog);
+                DataTable dt = oDal.GetList(DocTyp, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Finanzas.dgCashsBook oEntity = new EdlERP.Finanzas.dgCashsBook();
@@ -85,6 +85,7 @@ namespace BrlERP
                     oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntity.OrdNum = oEntity.CashID == 0 ? 1 : 0;
                     oEntities.Add(oEntity);
                 }
             }
