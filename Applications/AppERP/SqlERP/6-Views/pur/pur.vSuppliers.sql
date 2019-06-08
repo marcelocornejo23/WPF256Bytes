@@ -5,7 +5,8 @@ GO
 Create View [pur].[vSuppliers]
 As
 	Select a.supplierid,a.name,a.active,a.enabled,a.supptypeid,a.paytypeid,
-		a.admdoc,a.taxname,a.cuit,a.ivaid,a.gciatypeid,a.gciainsc,
+		a.admdoc,a.taxname,a.cuit,a.ivaid,
+		a.gciatypeid,a.gciainsc,a.gciainscid,a.gciacomm,
 		a.ingbtypeid,a.ingbinsc,a.accdeuid,a.accacrid,
 		cai,caiexp,bankid,bankaccount,cbu,
 		a.addressstreet,a.addressnumber,a.addressfloor,

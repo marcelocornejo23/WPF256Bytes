@@ -1,4 +1,7 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspGetGciasInscTypes]') AND type in (N'P', N'PC'))
+	DROP Procedure [acc].[uspGetGciasInscTypes]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[acc].[uspGetInscGciasTypes]') AND type in (N'P', N'PC'))
 	DROP Procedure [acc].[uspGetInscGciasTypes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -16,6 +19,14 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[acc].[uspGetCrudInscGciasTypes]') AND type in (N'P', N'PC'))
 	DROP Procedure [acc].[uspGetCrudInscGciasTypes]
+GO
+
+Create Procedure [acc].[uspGetGciasInscTypes]
+As
+Begin
+	Select GciaInscID,Name
+		From [acc].[GciasInscTypes]
+End	
 GO
 
 

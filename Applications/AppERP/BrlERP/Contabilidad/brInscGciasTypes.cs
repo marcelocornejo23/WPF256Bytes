@@ -34,6 +34,32 @@ namespace BrlERP
         #endregion
     }
 
+    public class brGciasInscTypes
+    {
+        #region GetList
+        public List<EdlERP.enGciasInscType> GetList()
+        {
+            List<EdlERP.enGciasInscType> oEntities = new List<EdlERP.enGciasInscType>();
+            try
+            {
+                DalERP.daGciasInscTypes oDal = new DalERP.daGciasInscTypes();
+                DataTable dt = oDal.GetList();
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enGciasInscType oEntity = new EdlERP.enGciasInscType();
+                    oEntity.GciaInscID = Bdl256.fnHelper.ConvertToInt32(dr["GciaInscID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
     public class brCrudInscGciasTypes : Brl256.brINPC
     {
         public brCrudInscGciasTypes()

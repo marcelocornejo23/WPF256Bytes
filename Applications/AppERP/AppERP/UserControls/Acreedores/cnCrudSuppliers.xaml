@@ -296,7 +296,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>                        
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="TaxName" 
                         Key="Razon Social:" 
@@ -335,24 +336,36 @@
                         cntTabOrder="7"
                         valBinding="true" 
                         Style="{DynamicResource accGciaTypeStyle}"/>
-                    <erp:ccCboAccounts Grid.Row="5" x:Name="AccDeuID" 
+
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="GciaComm" 
+                        Key="Gcia. Comision:"    
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
+
+                    <erp:ccCboGciasInscTypes Grid.Row="5" x:Name="GciaInscID" 
+                        cntMargin="195,0,10,0" Key="Insc:"
+                        cntTabOrder="7"
+                        valBinding="true" 
+                        Style="{DynamicResource accGciaTypeStyle}"/>                    
+                    
+                    
+                    <erp:ccCboAccounts Grid.Row="6" x:Name="AccDeuID" 
                         Key="Cuenta Deudora:" 
                         cntTabOrder="11"
                         valBinding="true" 
                         val1Width="200"         
                         cntIsRequired="true"
                         Style="{DynamicResource accAccountStyle}"/>
-                    <erp:ccCboAccounts Grid.Row="6" x:Name="AccAcrID" 
+                    <erp:ccCboAccounts Grid.Row="7" x:Name="AccAcrID" 
                         Key="Cuenta Acreedora:" 
                         cntTabOrder="12"
                         valBinding="true" 
                         valWidth="200"         
                         cntIsRequired="true"
                         Style="{DynamicResource accAccountStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="7" x:Name="Cai" 
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="Cai" 
                         cntTabOrder="8" valBinding="True"     
                         Style="{DynamicResource accCaiStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="7" x:Name="CaiExp" 
+                    <cc:ccLblDatePicker Grid.Row="8" x:Name="CaiExp" 
                         cntMargin="200,0,10,0"
                         lblWidth="30"
                         Key="Vto:" 
@@ -360,7 +373,7 @@
                         valBinding="True"         
                         Style="{DynamicResource wpfDateStyle}"/>
 
-                    <cc:ceDataGrid x:Name="dtgTaxes" Grid.Row="8" Margin="10,10,10,10" 
+                    <cc:ceDataGrid x:Name="dtgTaxes" Grid.Row="9" Margin="10,10,10,10" 
                             Width="330" Height="80" cntIsRequired="False"
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE IMPUESTOS"  
                             DataGridRowDelete="dtgTaxes_DataGridRowDelete"                                    
@@ -387,7 +400,7 @@
                         </DataGrid.Columns>                        
                     </cc:ceDataGrid>
 
-                    <cc:ceDataGrid x:Name="dtgRetencionesIB" Grid.Row="9" Margin="10,10,10,10"
+                    <cc:ceDataGrid x:Name="dtgRetencionesIB" Grid.Row="10" Margin="10,10,10,10"
                             CanUserAddRows="False" CanUserDeleteRows="False"                                   
                             Width="330" Height="80" cntIsRequired="False"
                             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -424,7 +437,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
 
-                    <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="10" Margin="10,10,10,10" 
+                    <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="11" Margin="10,10,10,10" 
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             Width="330" Height="80" cntIsRequired="False"
                             Style="{DynamicResource DataGridEditErrorStyle}">

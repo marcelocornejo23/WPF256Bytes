@@ -34,6 +34,8 @@ namespace EdlERP
         private string _ivaname;
         private string _gciainsc;
         private int _gciatypeid;
+        private int _gciainscid;
+        private decimal _gciacomm;
         private string _ingbinsc;
         private int _ingbtypeid;
         private string _accdeuid;
@@ -154,6 +156,16 @@ namespace EdlERP
         {
             get { return _gciainsc; }
             set { _gciainsc = value; RaisePropertyChanged("GciaInsc"); }
+        }
+        public int GciaInscID
+        {
+            get { return _gciainscid; }
+            set { _gciainscid = value; RaisePropertyChanged("GciaInscID"); }
+        }
+        public decimal GciaComm
+        {
+            get { return _gciacomm; }
+            set { _gciacomm = value; RaisePropertyChanged("GciaComm"); }
         }
         public int IngBTypeID
         {

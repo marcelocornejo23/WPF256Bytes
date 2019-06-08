@@ -253,6 +253,7 @@
     <None Include="3-Check Constraints\fin.ckCheckTBook.sql" />
     <None Include="3-Check Constraints\fin.ckCheckPBook.sql" />
     <None Include="8-Stored Procedures\acc\acc.spRepAccounts.sql" />
+    <None Include="2-Tables\acc\acc.tbGciasInscTypes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

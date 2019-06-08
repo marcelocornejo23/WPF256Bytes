@@ -89,8 +89,8 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[Suppliers]
 				(Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
-					PayTypeID,DaysExp,DaysFin,GciaTypeID,GciaInsc,IngBTypeID,
-					IngBInsc,AccDeuID,AccAcrID,
+					PayTypeID,DaysExp,DaysFin,GciaTypeID,GciaInsc,
+					GciaInscID,GciaComm,IngBTypeID,IngBInsc,AccDeuID,AccAcrID,
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
@@ -98,7 +98,7 @@ Begin
 					VacationsDateIni,VacationsDateEnd,CreUser)
 				Select Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
 					PayTypeID,DaysExp,DaysFin,GciaTypeID,GciaInsc,
-					IngBTypeID,IngBInsc,AccDeuID,AccAcrID,
+					GciaInscID,GciaComm,IngBTypeID,IngBInsc,AccDeuID,AccAcrID,
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
@@ -108,6 +108,7 @@ Begin
 					With (Name varchar(50),Active bit,AdmDoc bit,SuppTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
 						PayTypeID tinyint,GciaTypeID tinyint,GciaInsc char(10),
+						GciaInscID tinyint,GciaComm smallmoney,
 						IngBTypeID tinyint,IngBInsc char(10),DaysExp int,
 						AccDeuID char(7),AccAcrID char(7),DaysFin int,
 						Cai char(14),CaiExp smalldatetime,BankID int,
@@ -169,7 +170,8 @@ Begin
 					SuppTypeID=x.SuppTypeID,TaxName=x.TaxName,
 					Cuit=x.Cuit,IvaID=x.IvaID,DaysExp=x.DaysExp,
 					PayTypeID=x.PayTypeID,GciaTypeID=x.GciaTypeID,
-					GciaInsc=x.GciaInsc,IngBTypeID=x.IngBTypeID,
+					GciaInsc=x.GciaInsc,GciaInscID=x.GciaInscID,
+					GciaComm=x.GciaComm,IngBTypeID=x.IngBTypeID,
 					IngBInsc=x.IngBInsc,AccDeuID=x.AccDeuID,
 					AccAcrID=x.AccAcrID,DiscFinc=x.DiscFinc,
 					Cai=x.Cai,CaiExp=x.CaiExp,BankID=x.BankID,
@@ -189,7 +191,8 @@ Begin
 					With (SupplierID int,Name varchar(50),Active bit,AdmDoc bit,
 						SuppTypeID tinyint,TaxName varchar(50),Cuit char(11),
 						IvaID tinyint,PayTypeID tinyint,GciaTypeID tinyint,
-						GciaInsc char(10),IngBTypeID tinyint,IngBInsc char(10),
+						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
+						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),DaysExp int,
 						Cai char(14),CaiExp smalldatetime,BankID int,
 						BankAccount char(16),CBU char(22),DaysFin int,
@@ -249,7 +252,8 @@ Begin
 					SuppTypeID=x.SuppTypeID,SuppPayID=x.SuppPayID,
 					Cuit=x.Cuit,IvaID=x.IvaID,DaysExp=x.DaysExp,
 					PayTypeID=x.PayTypeID,GciaTypeID=x.GciaTypeID,
-					GciaInsc=x.GciaInsc,IngBTypeID=x.IngBTypeID,
+					GciaInsc=x.GciaInsc,GciaInscID=x.GciaInscID,
+					GciaComm=x.GciaComm,IngBTypeID=x.IngBTypeID,
 					IngBInsc=x.IngBInsc,AccDeuID=isnull(x.AccDeuID,''),
 					AccAcrID=isnull(x.AccAcrID,''),DiscFinc=x.DiscFinc,
 					AddressStreet=x.AddressStreet,DaysFin=x.DaysFin,
@@ -266,7 +270,8 @@ Begin
 						SuppGroupID tinyint,SuppTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),SuppPayID int,
 						IvaID tinyint,PayTypeID tinyint,GciaTypeID tinyint,
-						GciaInsc char(10),IngBTypeID tinyint,IngBInsc char(10),
+						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
+						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),DaysExp int,
 						Cai char(14),CaiExp smalldatetime,BankID int,
 						BankAccount char(16),CBU char(22),DaysFin int,
@@ -376,7 +381,8 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(800),@Sql varchar(1000)
 		Set @Source='[pur].[vSuppliers]'
 		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,cuit,ivaid,
-			paytypeid,daysexp,daysfin,gciatypeid,gciainsc,ingbtypeid,ingbinsc,accdeuid,
+			paytypeid,daysexp,daysfin,gciatypeid,gciainsc,gciainscid,gciacomm,
+			ingbtypeid,ingbinsc,accdeuid,
 			accacrid,cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provinceid,provincename,
@@ -425,7 +431,8 @@ Begin
 			ProvinceID=isnull(d.ProvinceID,''),ProvinceName=isnull(d.ProvinceName,'SIN ASIGNAR'),
 			a.IvaID,IvaName=isnull(e.Name,'SIN ASIGNAR'),a.Cuit,
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,'SIN ASIGNAR'),
-			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,'SIN ASIGNAR')
+			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,'SIN ASIGNAR'),
+			a.GciaInscID,GciaInscName=isnull(h.Name,''),a.GciaComm
 			From [pur].[Suppliers] a
 			Left Outer Join [pur].[SupplierTypes] b On a.SuppTypeID=b.SuppTypeID
 			Left Outer Join [acc].[PaymentTypes] c On a.PayTypeID=c.PayTypeID
@@ -433,6 +440,7 @@ Begin
 			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
 			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
 			Left Outer Join [acc].[InscGciasTypes] g On a.GciaTypeID=g.GciaTypeID
+			Left Outer Join [acc].[GciasInscTypes] h On a.GciaInscID=h.GciaInscID
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1

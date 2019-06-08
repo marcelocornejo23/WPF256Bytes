@@ -11,6 +11,12 @@ namespace EdlERP
         public string Name { get; set; }
     }
 
+    public class enGciasInscType
+    {
+        public int GciaInscID { get; set; }
+        public string Name { get; set; }
+    }
+
     public class cmInscGciasType : Edl256.cmCRUD
     {
         private int _gciatypeid;

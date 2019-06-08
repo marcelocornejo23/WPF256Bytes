@@ -23,6 +23,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="1" x:Name="SupplierID" 
             cntTabOrder="1" cntMargin="50,0,0,0"
@@ -112,6 +113,15 @@
         <local:ccCboInscGciasTypes Grid.Row="11" x:Name="GciaTypeID" 
             cntMargin="195,0,10,0"
             cntTabOrder="14"
+            valBinding="true" 
+            valWidth="175"
+            Style="{DynamicResource accGciaTypeStyle}"/>
+        <cc:ccLblTextBox Grid.Row="12" x:Name="GciaComm" 
+            Key="Gcia. Comision:"    
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <local:ccCboGciasInscTypes Grid.Row="12" x:Name="GciaInscID" 
+            cntMargin="195,0,10,0" Key="Insc:"
+            cntTabOrder="16"
             valBinding="true" 
             valWidth="175"
             Style="{DynamicResource accGciaTypeStyle}"/>

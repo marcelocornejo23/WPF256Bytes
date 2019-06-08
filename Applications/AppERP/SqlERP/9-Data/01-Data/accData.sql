@@ -48,6 +48,15 @@ Insert Into [acc].[InscGciasTypes]
 Set Identity_Insert [acc].[InscGciasTypes] Off
 GO
 
+Delete From [acc].[GciasInscTypes]
+Set Identity_Insert [acc].[GciasInscTypes] On
+Insert Into [acc].[GciasInscTypes]
+	(GciaInscID,Name) Values (1,'INSCRIPTO')
+Insert Into [acc].[GciasInscTypes]
+	(GciaInscID,Name) Values (2,'NO INSCRIPTO')
+Set Identity_Insert [acc].[GciasInscTypes] Off
+GO
+
 Delete From [acc].[Iva]
 Set Identity_Insert [acc].[Iva] On
 Insert Into [acc].[Iva]
