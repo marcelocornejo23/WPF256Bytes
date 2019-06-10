@@ -72,13 +72,13 @@ namespace BrlERP.Acreedores
 
         #region GetParGanancias
         public void GetParGanancias(List<EdlERP.enParGanancias> oCollection, 
-            int EntityID, int DocID, string UserLog)
+            int EntityID, int DocID, DateTime DocDate, string UserLog)
         {
             List<EdlERP.enParGanancias> oEntities = new List<EdlERP.enParGanancias>();
             try
             {
                 DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
-                DataTable dt = oDal.GetParGanancias(EntityID, DocID, UserLog);
+                DataTable dt = oDal.GetParGanancias(EntityID, DocID, Bdl256.fnHelper.DateToYYYYMMDD(DocDate), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enParGanancias oEntity = new EdlERP.enParGanancias();
@@ -106,13 +106,13 @@ namespace BrlERP.Acreedores
 
         #region GetTaxes
         public void GetTaxes(Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook> oCollection,
-            int EntityID, int DocID, DateTime DocDate, string UserLog)
+            int EntityID, int DocID, string UserLog)
         {
             Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook>();
             try
             {
                 DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
-                DataTable dt = oDal.GetTaxes(EntityID, DocID, Bdl256.fnHelper.DateToYYYYMMDD(DocDate), UserLog);
+                DataTable dt = oDal.GetTaxes(EntityID, DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     if (Bdl256.fnHelper.ConvertToBool(dr["Active"]))
@@ -131,6 +131,99 @@ namespace BrlERP.Acreedores
                     }
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.ShortName));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetRetGanancias
+        public void GetRetGanancias(EdlERP.cmRetGanancias oEntity,
+            int DocID, string UserLog)
+        {
+            try
+            {
+                DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
+                DataTable dt = oDal.GetRetGanancias(DocID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.PayPto = Bdl256.fnHelper.ConvertToInt32(dr["PayPto"]);
+                    oEntity.PayNum = Bdl256.fnHelper.ConvertToInt32(dr["PayNum"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.AddressStreet = dr["AddressStreet"].ToString().Trim();
+                    oEntity.Cuit = dr["CityName"].ToString().Trim();
+                    oEntity.IvaName = dr["IvaName"].ToString().Trim();
+                    oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
+                    oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
+                    oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
+                    oEntity.GciaInscID = Bdl256.fnHelper.ConvertToInt32(dr["GciaInscID"]);
+                    oEntity.GciaInscName = dr["GciaInscName"].ToString().Trim();
+                    oEntity.MinimoNoImponible = Bdl256.fnHelper.ConvertToDecimal(dr["MinimoNoImponible"]);
+                    oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
+                    oEntity.GciaComm = Bdl256.fnHelper.ConvertToDecimal(dr["GciaComm"]);
+                    oEntity.EscalaMinimo = Bdl256.fnHelper.ConvertToDecimal(dr["EscalaMinimo"]);
+                    oEntity.EscalaMaximo = Bdl256.fnHelper.ConvertToDecimal(dr["EscalaMaximo"]);
+                    oEntity.EscalaMontoFijo = Bdl256.fnHelper.ConvertToDecimal(dr["EscalaMontoFijo"]);
+                    oEntity.AmountPayM = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPayM"]);
+                    oEntity.AmountRetM = Bdl256.fnHelper.ConvertToDecimal(dr["AmountRetM"]);
+                    oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
+                    oEntity.AmountRet = Bdl256.fnHelper.ConvertToDecimal(dr["AmountRet"]);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetRetIngBrutos
+        public void GetRetIngBrutos(List<EdlERP.cmRetIngBrutos> oCollection, 
+            int DocID, string UserLog)
+        {
+            List<EdlERP.cmRetIngBrutos> oEntities = new List<EdlERP.cmRetIngBrutos>();
+            try
+            {
+                DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
+                DataTable dt = oDal.GetRetIngBrutos(DocID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.cmRetIngBrutos oEntity = new EdlERP.cmRetIngBrutos();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.RetProvinceID = dr["RetProvinceID"].ToString().Trim();
+                    oEntity.RetProvinceName = dr["RetProvinceName].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.PayPto = Bdl256.fnHelper.ConvertToInt32(dr["PayPto"]);
+                    oEntity.PayNum = Bdl256.fnHelper.ConvertToInt32(dr["PayNum"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.AddressStreet = dr["AddressStreet"].ToString().Trim();
+                    oEntity.Cuit = dr["CityName"].ToString().Trim();
+                    oEntity.IvaName = dr["IvaName"].ToString().Trim();
+                    oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
+                    oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
+                    oEntity.IngBTypeName = dr["IngBTypeName"].ToString().Trim();
+                    oEntity.Minimo = Bdl256.fnHelper.ConvertToDecimal(dr["Minimo"]);
+                    oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
+                    oEntity.Coeficiente = Bdl256.fnHelper.ConvertToDecimal(dr["Coeficiente"]);
+                    oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
+                    oEntity.AmountRet = Bdl256.fnHelper.ConvertToDecimal(dr["AmountRet"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.DocNum));
             }
             catch (Exception ex)
             {
@@ -240,10 +333,14 @@ namespace BrlERP.Acreedores
                 string XmlPathCashs = XmlPath + "/CashsBook/dgCashsBook";
                 string XmlPathAccRel = XmlPath + "/AccRel/enAccRel";
                 string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
+                string XmlPathRetGanancias = XmlPath + "/RetGanancias/cmRetGanancias";
+                string XmlPathRetIngBrutos = XmlPath + "/RetIngBrutos/cmRetIngBrutos";
                 RetVal = oDal.AddData(XmlPath, XmlEntity,
                     XmlPathChecP, XmlPathTranP, XmlPathChecT,
                     XmlPathTaxes, XmlPathCashs,
-                    XmlPathAccRel, XmlPathEntry, UserLog);
+                    XmlPathAccRel, XmlPathEntry,
+                    XmlPathRetGanancias, XmlPathRetIngBrutos,
+                    UserLog);
             }
             catch (Exception ex)
             {
@@ -271,10 +368,14 @@ namespace BrlERP.Acreedores
                 string XmlPathCashs = XmlPath + "/CashsBook/dgCashsBook";
                 string XmlPathAccRel = XmlPath + "/AccRel/enAccRel";
                 string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
+                string XmlPathRetGanancias = XmlPath + "/RetGanancias/cmRetGanancias";
+                string XmlPathRetIngBrutos = XmlPath + "/RetIngBrutos/cmRetIngBrutos";
                 Flag = oDal.UpdData(XmlPath, XmlEntity,
                     XmlPathChecP, XmlPathTranP, XmlPathChecT,
                     XmlPathTaxes, XmlPathCashs,
-                    XmlPathAccRel, XmlPathEntry, UserLog);
+                    XmlPathAccRel, XmlPathEntry,
+                    XmlPathRetGanancias, XmlPathRetIngBrutos,
+                    UserLog);
             }
             catch (Exception ex)
             {

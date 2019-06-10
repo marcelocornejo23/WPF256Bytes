@@ -99,6 +99,12 @@ namespace EdlERP.Acreedores
         }
         #endregion
 
+        #region SetRetGanancias
+        #endregion
+
+        #region SetRetIngBrutos
+        #endregion
+
         #region ResetList
         public override void ResetList()
         {

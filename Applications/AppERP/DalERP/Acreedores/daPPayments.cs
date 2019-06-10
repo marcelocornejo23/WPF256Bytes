@@ -21,7 +21,7 @@ namespace DalERP.Acreedores
         }
 
         #region GetParGanancias
-        public DataTable GetParGanancias(int EntityID, int DocID, string UserLog)
+        public DataTable GetParGanancias(int EntityID, int DocID, string DocDate, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -32,6 +32,7 @@ namespace DalERP.Acreedores
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
                 oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
+                oCmd.Parameters.Add("DocDate", SqlDbType.Char, 8).Value = DocDate;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -60,7 +61,7 @@ namespace DalERP.Acreedores
         #endregion
 
         #region GetTaxes
-        public DataTable GetTaxes(int EntityID, int DocID, string DocDate, string UserLog)
+        public DataTable GetTaxes(int EntityID, int DocID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -71,7 +72,6 @@ namespace DalERP.Acreedores
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
                 oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
-                oCmd.Parameters.Add("DocDate", SqlDbType.Char,8).Value = DocDate;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -259,7 +259,9 @@ namespace DalERP.Acreedores
         public string AddData(string XmlPath, string XmlEntity,
             string XmlPathChecP, string XmlPathTranP, string XmlPathChecT,
             string XmlPathTaxes, string XmlPathCashs,
-            string XmlPathAccRel, string XmlPathEntry, string UserLog)
+            string XmlPathAccRel, string XmlPathEntry, 
+            string XmlPathRetGanancias, string XmlPathRetIngBrutos,
+            string UserLog)
         {
             string RetVal = "";
             int Flag = -1;
@@ -278,6 +280,8 @@ namespace DalERP.Acreedores
                 oCmd.Parameters.Add("@XmlPathCashs", SqlDbType.VarChar).Value = XmlPathCashs;
                 oCmd.Parameters.Add("@XmlPathAccRel", SqlDbType.VarChar).Value = XmlPathAccRel;
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
+                oCmd.Parameters.Add("@XmlPathRetGanancias", SqlDbType.VarChar).Value = XmlPathRetGanancias;
+                oCmd.Parameters.Add("@XmlPathRetIngBrutos", SqlDbType.VarChar).Value = XmlPathRetIngBrutos;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
                 parRetVal.Direction = ParameterDirection.Output;
@@ -316,7 +320,9 @@ namespace DalERP.Acreedores
         public int UpdData(string XmlPath, string XmlEntity,
             string XmlPathChecP, string XmlPathTranP, string XmlPathChecT,
             string XmlPathTaxes, string XmlPathCashs,
-            string XmlPathAccRel, string XmlPathEntry, string UserLog)
+            string XmlPathAccRel, string XmlPathEntry,
+            string XmlPathRetGanancias, string XmlPathRetIngBrutos,
+            string UserLog)
         {
             int Flag = -1;
             try
@@ -334,6 +340,8 @@ namespace DalERP.Acreedores
                 oCmd.Parameters.Add("@XmlPathCashs", SqlDbType.VarChar).Value = XmlPathCashs;
                 oCmd.Parameters.Add("@XmlPathAccRel", SqlDbType.VarChar).Value = XmlPathAccRel;
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
+                oCmd.Parameters.Add("@XmlPathRetGanancias", SqlDbType.VarChar).Value = XmlPathRetGanancias;
+                oCmd.Parameters.Add("@XmlPathRetIngBrutos", SqlDbType.VarChar).Value = XmlPathRetIngBrutos;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

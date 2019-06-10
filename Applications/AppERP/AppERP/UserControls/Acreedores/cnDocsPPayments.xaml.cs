@@ -140,6 +140,14 @@ namespace AppERP
                     oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetAccountsDoc(obj.Invoices, obj.DocID, Wpf256.bcApplication._UserLog);
+                    if(obj.EnabledRetGanancias)
+                    {
+                        oBrl.GetRetGanancias(obj.RetGanancias, obj.DocID, Wpf256.bcApplication._UserLog);
+                    }
+                    if (obj.EnabledRetIngBrutos)
+                    {
+                        oBrl.GetRetIngBrutos(obj.RetIngBrutos, obj.DocID, Wpf256.bcApplication._UserLog);
+                    }
                     obj.SetTotal();
                 }
                 catch (Exception exCmd)

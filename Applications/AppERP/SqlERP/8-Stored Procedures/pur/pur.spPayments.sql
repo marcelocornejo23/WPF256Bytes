@@ -35,6 +35,7 @@ Create Procedure [pur].[uspAddDocsPayments]
 		@XmlPathChecT varchar(100),@XmlPathTaxes varchar(100),
 		@XmlPathCashs varchar(100),
 		@XmlPathAccRel varchar(100),@XmlPathEntry varchar(100),
+		@XmlPathRetGanancias varchar(100),@XmlPathRetIngBrutos varchar(100),
 		@UserLog varchar(20),@RetVal Varchar(100) output
 )
 As
@@ -82,6 +83,8 @@ Begin
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
 			Exec [pur].[uspUpdDocsAccRel] @DocAccount,@DocID,@XmlPathAccRel,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @Doc,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdRetGanancias] @DocID,@XmlPathRetGanancias,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdRetIngBrutos] @DocID,@XmlPathRetIngBrutos,@XmlEntity,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -106,6 +109,7 @@ Create Procedure [pur].[uspUpdDocsPayments]
 		@XmlPathChecT varchar(100),@XmlPathTaxes varchar(100),
 		@XmlPathCashs varchar(100),
 		@XmlPathAccRel varchar(100),@XmlPathEntry varchar(100),
+		@XmlPathRetGanancias varchar(100),@XmlPathRetIngBrutos varchar(100),
 		@UserLog varchar(20)
 )
 As
@@ -150,6 +154,8 @@ Begin
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
 			Exec [pur].[uspUpdDocsAccRel] @DocAccount,@DocID,@XmlPathAccRel,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdRetGanancias] @DocID,@XmlPathRetGanancias,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdRetIngBrutos] @DocID,@XmlPathRetIngBrutos,@XmlEntity,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch

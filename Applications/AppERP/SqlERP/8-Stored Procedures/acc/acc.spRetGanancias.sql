@@ -95,8 +95,9 @@ GO
 
 Create Procedure [acc].[uspUpdRetGanancias]
 (
-	@XmlPath varchar(100),@XmlCollection nvarchar(max),
-	@DocID int,@UserLog varchar(20)
+	@DocID int,@XmlPath varchar(100),
+	@XmlCollection nvarchar(max),
+	@UserLog varchar(20)
 )
 As
 Begin
