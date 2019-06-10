@@ -470,6 +470,9 @@
     <Compile Include="UserControls\Contabilidad\cnRegsEntries.xaml.cs">
       <DependentUpon>cnRegsEntries.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Contabilidad\cnRegsParGanancias.xaml.cs">
+      <DependentUpon>cnRegsParGanancias.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Deudores\cnDocsSPayDisc.xaml.cs">
       <DependentUpon>cnDocsSPayDisc.xaml</DependentUpon>
     </Compile>
@@ -867,6 +870,10 @@
     <Page Include="UserControls\Contabilidad\cnRegsEntries.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Contabilidad\cnRegsParGanancias.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Deudores\cnDocsSPayDisc.xaml">
       <Generator>MSBuild:Compile</Generator>

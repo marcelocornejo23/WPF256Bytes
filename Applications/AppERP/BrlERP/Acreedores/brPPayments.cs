@@ -70,15 +70,49 @@ namespace BrlERP.Acreedores
         }
         #endregion
 
+        #region GetParGanancias
+        public void GetParGanancias(List<EdlERP.enParGanancias> oCollection, 
+            int EntityID, int DocID, string UserLog)
+        {
+            List<EdlERP.enParGanancias> oEntities = new List<EdlERP.enParGanancias>();
+            try
+            {
+                DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
+                DataTable dt = oDal.GetParGanancias(EntityID, DocID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enParGanancias oEntity = new EdlERP.enParGanancias();
+                    oEntity.RetGciaID = Bdl256.fnHelper.ConvertToInt32(dr["RetGciaID"]);
+                    oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
+                    oEntity.GciaInscID = Bdl256.fnHelper.ConvertToInt32(dr["GciaInscID"]);
+                    oEntity.MinimoNoImponible = Bdl256.fnHelper.ConvertToDecimal(dr["MinimoNoImponible"]);
+                    oEntity.MinimoRetencion = Bdl256.fnHelper.ConvertToDecimal(dr["MinimoRetencion"]);
+                    oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
+                    oEntity.EscalaMinimo = Bdl256.fnHelper.ConvertToDecimal(dr["EscalaMinimo"]);
+                    oEntity.EscalaMaximo = Bdl256.fnHelper.ConvertToDecimal(dr["EscalaMaximo"]);
+                    oEntity.EscalaMontoFijo = Bdl256.fnHelper.ConvertToDecimal(dr["EscalaMontoFijo"]);
+                    oEntity.AmountPayM = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPayM"]);
+                    oEntity.AmountRetM = Bdl256.fnHelper.ConvertToDecimal(dr["AmountRetM"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.RetGciaID));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
         #region GetTaxes
         public void GetTaxes(Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook> oCollection,
-            int EntityID, int DocID, string UserLog)
+            int EntityID, int DocID, DateTime DocDate, string UserLog)
         {
             Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook>();
             try
             {
-                DalERP.Deudores.daPayments oDal = new DalERP.Deudores.daPayments();
-                DataTable dt = oDal.GetTaxes(EntityID, DocID, UserLog);
+                DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
+                DataTable dt = oDal.GetTaxes(EntityID, DocID, Bdl256.fnHelper.DateToYYYYMMDD(DocDate), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     if (Bdl256.fnHelper.ConvertToBool(dr["Active"]))

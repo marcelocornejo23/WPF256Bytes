@@ -65,6 +65,7 @@
     <Compile Include="Contabilidad\daInscGciasTypes.cs" />
     <Compile Include="Contabilidad\daIva.cs" />
     <Compile Include="Contabilidad\daIvaTasas.cs" />
+    <Compile Include="Contabilidad\daParGanancias.cs" />
     <Compile Include="Contabilidad\daParIngBrutos.cs" />
     <Compile Include="Contabilidad\daRegEntries.cs" />
     <Compile Include="Contabilidad\daRepEntries.cs" />

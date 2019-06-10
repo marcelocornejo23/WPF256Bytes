@@ -8,7 +8,7 @@ GO
 
 Create Procedure [acc].[uspGetRegsParGanancias] 
 	(
-		@UserLog varchar(20)
+		@Condition varchar(200),@UserLog varchar(20)
 	)
 As
 Begin

@@ -12,6 +12,11 @@ namespace EdlERP.Acreedores
         private int _supplierid;
         private string _suppliername;
         private int _supppayid;
+        private int _gciatypeid;
+        private int _gciainscid;
+        private decimal _gciacomm;
+        private bool _enabledretganancias;
+        private bool _enabledretingbrutos;
         #endregion
 
         #region Properties
@@ -30,7 +35,36 @@ namespace EdlERP.Acreedores
             get { return _supppayid; }
             set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
         }
+        public int GciaTypeID
+        {
+            get { return _gciatypeid; }
+            set { _gciatypeid = value; RaisePropertyChanged("GciaTypeID"); }
+        }
+        public int GciaInscID
+        {
+            get { return _gciainscid; }
+            set { _gciainscid = value; RaisePropertyChanged("GciaInscID"); }
+        }
+        public decimal GciaComm
+        {
+            get { return _gciacomm; }
+            set { _gciacomm = value; RaisePropertyChanged("GciaComm"); }
+        }
+        public bool EnabledRetGanancias
+        {
+            get { return _enabledretganancias; }
+            set { _enabledretganancias = value; RaisePropertyChanged("EnabledRetGanancias"); }
+        }
+        public bool EnabledRetIngBrutos
+        {
+            get { return _enabledretingbrutos; }
+            set { _enabledretingbrutos = value; RaisePropertyChanged("EnabledRetIngBrutos"); }
+        }
         #endregion
+
+        public List<enParGanancias> ParGanancias = new List<enParGanancias>();
+        public cmRetGanancias RetGanancias = new cmRetGanancias();
+        public List<cmRetIngBrutos> RetIngBrutos = new List<cmRetIngBrutos>();
         public cmDocPayments()
         {
             Entity = new EdlERP.cmSupplier();
@@ -62,6 +96,18 @@ namespace EdlERP.Acreedores
                     SetEntry(DocTyp, Amount, 0, null, ValEntry());
                 }
             }
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            BaseResetList();
+            FincResetList();
+            if (Invoices != null) Invoices.Clear();
+            if (AccRel != null) AccRel.Clear();
+            if (ParGanancias != null) ParGanancias.Clear();
+            if (RetIngBrutos != null) RetIngBrutos.Clear();
         }
         #endregion
     }

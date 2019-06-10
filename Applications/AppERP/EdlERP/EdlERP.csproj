@@ -53,6 +53,7 @@
     <Compile Include="Acreedores\cmSupplierGroups.cs" />
     <Compile Include="Comprobantes\enComprobante.cs" />
     <Compile Include="Comprobantes\enDocPrinted.cs" />
+    <Compile Include="Contabilidad\cmParGanancias.cs" />
     <Compile Include="Contabilidad\cmRegEntry.cs" />
     <Compile Include="Deudores\cmSDocPayments.cs" />
     <Compile Include="Deudores\cmSubAccounts.cs" />

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace EdlERP
 {
+    #region dgParIngBrutos
     public class dgParIngBrutos : Edl256.dgRow
     {
         #region Validation Unique
@@ -51,4 +52,92 @@ namespace EdlERP
         public decimal TasaAdel { get; set; }
         public decimal CoefAdel { get; set; }
     }
+    #endregion
+
+    #region cmRetIngBrutos
+    public class cmRetIngBrutos : Edl256.cmBaseINPC
+    {
+        private int _docpto;
+        private int _docnum;
+        private int _paypto;
+        private int _paynum;
+        public int DocPto
+        {
+            get { return _docpto; }
+            set
+            {
+                _docpto = value;
+                RaisePropertyChanged("DocPto");
+                RaisePropertyChanged("DocAccount");
+            }
+        }
+        public int DocNum
+        {
+            get { return _docnum; }
+            set
+            {
+                _docnum = value;
+                RaisePropertyChanged("DocNum");
+                RaisePropertyChanged("DocAccount");
+            }
+        }
+
+        public string DocAccount
+        {
+            get
+            {
+                return Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8);
+            }
+        }
+
+        public int PayPto
+        {
+            get { return _paypto; }
+            set
+            {
+                _paypto = value;
+                RaisePropertyChanged("PayPto");
+                RaisePropertyChanged("PayAccount");
+            }
+        }
+        public int PayNum
+        {
+            get { return _paynum; }
+            set
+            {
+                _paynum = value;
+                RaisePropertyChanged("PayNum");
+                RaisePropertyChanged("PayAccount");
+            }
+        }
+
+        public string PayAccount
+        {
+            get
+            {
+                return Edl256.Helper.StrZero(PayPto, 4) + Edl256.Helper.StrZero(PayNum, 8);
+            }
+        }
+
+        public int DocID { get; set; }
+        public DateTime DocDate { get; set; }
+        public string RetProvinceID { get; set; }
+        public string RetProvinceName { get; set; }
+        public int SupplierID { get; set; }
+        public string SupplierName { get; set; }
+        public string AddressStreet { get; set; }
+        public string CityName { get; set; }
+        public string ProvinceID { get; set; }
+        public string Cuit { get; set; }
+        public string IvaName { get; set; }
+        public string IngBInsc { get; set; }
+        public int IngBTypeID { get; set; }
+        public string IngBTypeName { get; set; }
+        public decimal Tasa { get; set; }
+        public decimal Coeficiente { get; set; }
+        public decimal Minimo { get; set; }
+        public decimal AmountPay { get; set; }
+        public decimal AmountRet { get; set; }
+    }
+    #endregion
 }

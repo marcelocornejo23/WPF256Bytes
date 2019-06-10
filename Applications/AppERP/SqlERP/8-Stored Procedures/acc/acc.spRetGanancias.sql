@@ -10,13 +10,51 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [acc].[uspGetParGanancias] 
+	(
+		@EntityID int,@DocID int, 
+		@DocDate char(8),@UserLog varchar(20)
+	)
 As
 Begin
-	Select RetGciaID,GciaTypeID,GciaInscID,
-		MinimoNoImponible,MinimoRetencion,Tasa,EscalaMinimo,EscalaMaximo,EscalaMontoFijo
-		From [acc].[ParGanancias]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @DateFirstCurrMonth date,@DateFirstNextMonth date,
+			@AmountPayM money,@AmountRetM money,@TaxID int
+		Set @DateFirstCurrMonth=DATEADD(MONTH, DATEDIFF(MONTH, 0,@DocDate), 0)
+		Set @DateFirstNextMonth=dateadd(mm,1,@DateFirstCurrMonth)
+		Select Top 1 @TaxID=TaxID From [acc].[Taxes] 
+			Where TaxGroupID=4 and Name='RETENCION DE GANANCIAS'
+
+		Select @AmountPayM=isnull(sum(z.AmountPayM)-sum(z.AmountTaxM),0),
+			@AmountRetM=isnull(sum(z.AmountRetM),0)
+			From 
+				(Select AmountPayM=a.Amount,AmountTaxM=sum(b.AmountTax),
+					AmountRetM=sum(c.AmountTax)
+					From [pur].[Payments] a
+					Left Outer Join [acc].[TaxBook] b On a.DocID=b.DocID 
+					Left Outer Join [acc].[TaxBook] c On a.DocID=c.DocID and c.TaxID=@TaxID
+					Where a.SupplierID=@EntityID
+						and a.DocDate>=@DateFirstCurrMonth
+						and a.DocDate<@DateFirstNextMonth
+					Group By a.Amount) z
+
+		Select RetGciaID,GciaTypeID,GciaInscID,
+			MinimoNoImponible,MinimoRetencion,Tasa,EscalaMinimo,EscalaMaximo,EscalaMontoFijo,
+			AmountPayM=@AmountPayM,AmountRetM=@AmountRetM
+			From [acc].[ParGanancias]
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End
+Return @Flag
 GO
+
 
 Create Procedure [acc].[uspGetRetGanancias] 
 	(

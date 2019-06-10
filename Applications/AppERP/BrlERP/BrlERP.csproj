@@ -62,6 +62,7 @@
     <Compile Include="Acreedores\brSupplierGroups.cs" />
     <Compile Include="Acreedores\brSuppliers.cs" />
     <Compile Include="Acreedores\brSupplierTypes.cs" />
+    <Compile Include="Contabilidad\brParGanancias.cs" />
     <Compile Include="Contabilidad\brRegEntries.cs" />
     <Compile Include="Contabilidad\brRepEntries.cs" />
     <Compile Include="Contabilidad\brRepIva.cs" />

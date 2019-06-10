@@ -16,7 +16,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocPto,a.DocNum,a.DocID,a.Tasa,a.Coeficiente,
-			a.IngBTypeID,IngBTypeName=b.Name,
+			a.Minimo,a.IngBTypeID,IngBTypeName=b.Name,
+			RetProvinceID=a.ProvinceID,RetProvinceName=h.Name,
 			a.AmountPay,a.AmountRet,
 			d.DocDate,PayPto=d.DocPto,PayNum=d.DocNum,d.SupplierID,
 			SupplierName=e.Name,e.AddressStreet,e.Cuit,e.IngBInsc,
@@ -28,6 +29,7 @@ Begin
 			Left Outer Join [pur].[Suppliers] e On d.SupplierID=e.SupplierID
 			Left Outer Join [gen].[Cities] f On e.CityID=f.CityID
 			Left Outer Join [acc].[Iva] g On e.IvaID=g.IvaID
+			Left Outer Join [gen].[Provinces] h On a.ProvinceID=h.ProvinceID
 			Where a.DocID=@DocID
 		Set @Flag=@@Rowcount
 	End Try

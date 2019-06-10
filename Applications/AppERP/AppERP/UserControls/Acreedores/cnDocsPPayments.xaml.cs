@@ -40,6 +40,8 @@ namespace AppERP
             InitializeComponent();
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
             dtgInvoices.ItemsSource = obj.Invoices;
+            obj.EnabledRetGanancias = System.Configuration.ConfigurationManager.AppSettings["RetGanancias"] == "true";
+            obj.EnabledRetIngBrutos = System.Configuration.ConfigurationManager.AppSettings["RetIngBrutos"] == "true";
         }
 
         #region GetParameters
@@ -61,9 +63,9 @@ namespace AppERP
             def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
+            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Update)
             {
-                EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
                 obj.DateIni = new DateTime(2001, 01, 01);
                 obj.DateEnd = DateTime.Now;
                 EntityID.SetCtrEnabled(false);
@@ -112,7 +114,11 @@ namespace AppERP
                     obj.ProvinceName = oSupplier.ProvinceName;
                     obj.IvaName = oSupplier.IvaName;
                     BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
-                    oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                    if (obj.RetGanancias)
+                    {
+                        oBrl.GetParGanancias(obj.ParGanancias, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
+                    }
                 }
             }
             SuppPayID.UpdList(obj.SupplierID, true, true);
