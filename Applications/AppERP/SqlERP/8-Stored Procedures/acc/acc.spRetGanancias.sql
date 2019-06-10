@@ -1,0 +1,130 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspGetParGanancias]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspGetParGanancias]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspGetRetGanancias]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspGetRetGanancias]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspUpdRetGanancias]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspUpdRetGanancias]
+GO
+
+Create Procedure [acc].[uspGetParGanancias] 
+As
+Begin
+	Select RetGciaID,GciaTypeID,GciaInscID,
+		MinimoNoImponible,MinimoRetencion,Tasa,EscalaMinimo,EscalaMaximo,EscalaMontoFijo
+		From [acc].[ParGanancias]
+End
+GO
+
+Create Procedure [acc].[uspGetRetGanancias] 
+	(
+		@DocID int,@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocPto,a.DocNum,a.DocID,a.GciaComm,a.Tasa,
+			a.GciaTypeID,GciaTypeName=b.Name,a.GciaInscID,GciaInscName=c.Name,
+			a.MinimoNoImponible,a.EscalaMinimo,a.EscalaMaximo,
+			a.EscalaMontoFijo,a.AmountPayM,a.AmountPay,a.AmountRetM,a.AmountRet,
+			d.DocDate,PayPto=d.DocPto,PayNum=d.DocNum,d.SupplierID,
+			SupplierName=e.Name,e.AddressStreet,e.Cuit,e.GciaInsc,
+			CityName=isnull(f.Name,''),ProvinceID=isnull(f.ProvinceID,''),
+			IvaName=isnull(g.Name,'')
+			From [acc].[RetGanancias] a
+			Left Outer Join [acc].[InscGciasTypes] b On a.GciaTypeID=b.GciaTypeID
+			Left Outer Join [acc].[GciasInscTypes] c On a.GciaInscID=c.GciaInscID
+			Left Outer Join [pur].[Payments] d On a.DocID=d.DocID
+			Left Outer Join [pur].[Suppliers] e On d.SupplierID=e.SupplierID
+			Left Outer Join [gen].[Cities] f On e.CityID=f.CityID
+			Left Outer Join [acc].[Iva] g On e.IvaID=g.IvaID
+			Where a.DocID=@DocID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [acc].[uspUpdRetGanancias]
+(
+	@XmlPath varchar(100),@XmlCollection nvarchar(max),
+	@DocID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @DocTyp char(2)='RG',@DocLet char(1)='X',
+				@DocPto int,@DocNum int
+			Select Top 1 @DocPto=DocPto,@DocNum=DocNum
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (DocPto int,DocNum int)
+			If @DocNum=0
+				Begin
+					Set @DocNum=(Select Top 1 DocNum From [gen].[DocNums] 
+						Where DocTyp=@DocTyp and Active=1 and DocLet=@DocLet and DocPto=@DocPto)
+					Update [gen].[DocNums] Set DocNum=DocNum+1
+						From [gen].[DocNums] 
+						Where DocTyp=@DocTyp and Active=1 
+							and DocLet=@DocLet and DocPto=@DocPto
+					Insert Into [acc].[RetGanancias]
+						(DocID,DocPto,DocNum,GciaTypeID,GciaInscID,GciaComm,Tasa,
+							MinimoNoImponible,EscalaMinimo,EscalaMaximo,EscalaMontoFijo,
+							AmountPayM,AmountPay,AmountRetM,AmountRet,UpdUser)
+						Select @DocID,DocPto,@DocNum,GciaTypeID,GciaInscID,GciaComm,Tasa,
+							MinimoNoImponible,EscalaMinimo,EscalaMaximo,EscalaMontoFijo,
+							AmountPayM,AmountPay,AmountRetM,AmountRet,@UserLog
+							From OpenXml (@iDoc,@XmlPath,2) 
+								With (DocPto int,GciaTypeID int,GciaInscID int,GciaComm smallmoney,
+								MinimoNoImponible money,MinimoRetencion money,Tasa smallmoney,
+								EscalaMinimo money,EscalaMaximo money,EscalaMontoFijo money,
+								AmountPayM money,AmountPay money,AmountRetM money,AmountRet money)
+				End
+			Else
+				Update [acc].[RetGanancias]
+					Set GciaTypeID=z.GciaTypeID,GciaInscID=z.GciaInscID,
+						GciaComm=z.GciaComm,Tasa=z.Tasa,MinimoNoImponible=z.MinimoNoImponible,
+						EscalaMinimo=z.EscalaMinimo,EscalaMaximo=z.EscalaMaximo,
+						EscalaMontoFijo=z.EscalaMontoFijo,AmountPayM=z.AmountPayM,
+						AmountPay=z.AmountPay,AmountRetM=z.AmountRetM,AmountRet=z.AmountRet,
+						UpdUser=@UserLog,UpdDate=getdate()
+					From [acc].[RetGanancias] y,
+					OpenXml (@iDoc,@XmlPath,2) 
+						With (DocPto int,GciaTypeID int,GciaInscID int,GciaComm smallmoney,
+						MinimoNoImponible money,MinimoRetencion money,Tasa smallmoney,
+						EscalaMinimo money,EscalaMaximo money,EscalaMontoFijo money,
+						AmountPayM money,AmountPay money,AmountRetM money,AmountRet money) z
+					Where y.DocPto=z.DocPto and y.DocNum=@DocNum
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+

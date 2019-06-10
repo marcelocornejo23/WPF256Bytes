@@ -1,0 +1,110 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspGetRetIngBrutos]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspGetRetIngBrutos]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspUpdRetIngBrutos]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspUpdRetIngBrutos]
+GO
+
+Create Procedure [acc].[uspGetRetIngBrutos] 
+	(
+		@DocID int,@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocPto,a.DocNum,a.DocID,a.Tasa,a.Coeficiente,
+			a.IngBTypeID,IngBTypeName=b.Name,
+			a.AmountPay,a.AmountRet,
+			d.DocDate,PayPto=d.DocPto,PayNum=d.DocNum,d.SupplierID,
+			SupplierName=e.Name,e.AddressStreet,e.Cuit,e.IngBInsc,
+			CityName=isnull(f.Name,''),ProvinceID=isnull(f.ProvinceID,''),
+			IvaName=isnull(g.Name,'')
+			From [acc].[RetIngBrutos] a
+			Left Outer Join [acc].[IngBrutosTypes] b On a.IngBTypeID=b.IngBTypeID
+			Left Outer Join [pur].[Payments] d On a.DocID=d.DocID
+			Left Outer Join [pur].[Suppliers] e On d.SupplierID=e.SupplierID
+			Left Outer Join [gen].[Cities] f On e.CityID=f.CityID
+			Left Outer Join [acc].[Iva] g On e.IvaID=g.IvaID
+			Where a.DocID=@DocID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [acc].[uspUpdRetIngBrutos]
+(
+	@XmlPath varchar(100),@XmlCollection nvarchar(max),
+	@DocID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @DocTyp char(2)='RI',@DocLet char(1)='X',
+				@DocPto int,@DocNum int
+			Select Top 1 @DocPto=DocPto,@DocNum=DocNum
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (DocPto int,DocNum int)
+			If @DocNum=0
+				Begin
+					Set @DocNum=(Select Top 1 DocNum From [gen].[DocNums] 
+						Where DocTyp=@DocTyp and Active=1 and DocLet=@DocLet and DocPto=@DocPto)
+					Update [gen].[DocNums] Set DocNum=DocNum+
+						(Select count(DocPto) From OpenXml (@iDoc,@XmlPath,2) With (DocPto int))
+						From [gen].[DocNums] 
+						Where DocTyp=@DocTyp and Active=1 
+							and DocLet=@DocLet and DocPto=@DocPto
+					Insert Into [acc].[RetIngBrutos]
+						(DocID,DocPto,DocNum,IngBTypeID,Tasa,Coeficiente,
+							Minimo,AmountPay,AmountRet,ProvinceID,UpdUser)
+						Select @DocID,DocPto,@DocNum+Item-1,IngBTypeID,Tasa,Coeficiente,
+							Minimo,AmountPay,AmountRet,ProvinceID,@UserLog
+							From OpenXml (@iDoc,@XmlPath,2) 
+								With (DocPto int,IngBTypeID int,ProvinceID char(2),
+								Tasa smallmoney,Coeficiente smallmoney,item int,
+								Minimo money,AmountPay money,AmountRet money)
+				End
+			Else
+				Update [acc].[RetIngBrutos]
+					Set IngBTypeID=z.IngBTypeID,Tasa=z.Tasa,Coeficiente=z.Coeficiente,
+						Minimo=z.Minimo,AmountPay=z.AmountPay,AmountRet=z.AmountRet,
+						UpdUser=@UserLog,UpdDate=getdate()
+					From [acc].[RetIngBrutos] y,
+					OpenXml (@iDoc,@XmlPath,2) 
+						With (DocPto int,DocNum int,IngBTypeID int,ProvinceID char(2),
+							Tasa smallmoney,Coeficiente smallmoney,
+							Minimo money,AmountPay money,AmountRet money) z
+					Where y.DocPto=z.DocPto and y.DocNum=z.DocNum
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+

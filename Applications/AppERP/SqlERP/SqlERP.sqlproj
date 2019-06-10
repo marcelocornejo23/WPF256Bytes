@@ -254,6 +254,12 @@
     <None Include="3-Check Constraints\fin.ckCheckPBook.sql" />
     <None Include="8-Stored Procedures\acc\acc.spRepAccounts.sql" />
     <None Include="2-Tables\acc\acc.tbGciasInscTypes.sql" />
+    <None Include="2-Tables\acc\acc.tbParGanancias.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spParGanancias.sql" />
+    <None Include="2-Tables\acc\acc.tbRetGanancias.sql" />
+    <None Include="2-Tables\acc\acc.tbRetIngBrutos.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spRetGanancias.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spRetIngBrutos.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

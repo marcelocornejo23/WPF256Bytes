@@ -1445,6 +1445,7 @@
     <None Include="Docs\Afip-Libros de Iva\Tablas del Sistema\TABLAIDIOMASV.025082010.xls" />
     <None Include="Docs\ERPTareas.docx" />
     <None Include="Docs\ERPErrores.docx" />
+    <None Include="Docs\Retenciones.docx" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
