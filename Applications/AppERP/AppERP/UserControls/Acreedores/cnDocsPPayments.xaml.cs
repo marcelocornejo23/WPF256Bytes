@@ -40,8 +40,6 @@ namespace AppERP
             InitializeComponent();
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
             dtgInvoices.ItemsSource = obj.Invoices;
-            obj.EnabledRetGanancias = System.Configuration.ConfigurationManager.AppSettings["RetGanancias"] == "true";
-            obj.EnabledRetIngBrutos = System.Configuration.ConfigurationManager.AppSettings["RetIngBrutos"] == "true";
         }
 
         #region GetParameters
@@ -64,6 +62,8 @@ namespace AppERP
             _oDefContext = def;
             _oNewContext = def;
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+            obj.EnabledRetGanancias = System.Configuration.ConfigurationManager.AppSettings["RetGanancias"] == "true";
+            obj.EnabledRetIngBrutos = System.Configuration.ConfigurationManager.AppSettings["RetIngBrutos"] == "true";
             if (FormAction == Wpf256.Forms.Action.Update)
             {
                 obj.DateIni = new DateTime(2001, 01, 01);
@@ -114,10 +114,15 @@ namespace AppERP
                     obj.ProvinceName = oSupplier.ProvinceName;
                     obj.IvaName = oSupplier.IvaName;
                     BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
-                    oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, obj.DocDate, Wpf256.bcApplication._UserLog);
-                    if (obj.RetGanancias)
+                    oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
+                    //REVISAR NO PASA SI ES UPDATE
+                    if (obj.EnabledRetGanancias)
                     {
-                        oBrl.GetParGanancias(obj.ParGanancias, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetParGanancias(obj.ParGanancias, obj.SupplierID, obj.DocID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                    }
+                    if (obj.EnabledRetIngBrutos)
+                    {
+                        oBrl.GetParIngBrutos(obj.ParIngBrutos, obj.SupplierID, Wpf256.bcApplication._UserLog);
                     }
                 }
             }

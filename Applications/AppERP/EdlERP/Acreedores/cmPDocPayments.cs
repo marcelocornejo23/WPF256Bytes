@@ -8,6 +8,9 @@ namespace EdlERP.Acreedores
 {
     public class cmDocPayments : EdlERP.Finanzas.cmDocFincBInv
     {
+        public bool EnabledRetGanancias;
+        public bool EnabledRetIngBrutos;
+
         #region Fields
         private int _supplierid;
         private string _suppliername;
@@ -15,8 +18,8 @@ namespace EdlERP.Acreedores
         private int _gciatypeid;
         private int _gciainscid;
         private decimal _gciacomm;
-        private bool _enabledretganancias;
-        private bool _enabledretingbrutos;
+        private decimal _amountretgcia;
+        private decimal _amountretib;
         #endregion
 
         #region Properties
@@ -50,19 +53,20 @@ namespace EdlERP.Acreedores
             get { return _gciacomm; }
             set { _gciacomm = value; RaisePropertyChanged("GciaComm"); }
         }
-        public bool EnabledRetGanancias
+        public decimal AmountRetGcia
         {
-            get { return _enabledretganancias; }
-            set { _enabledretganancias = value; RaisePropertyChanged("EnabledRetGanancias"); }
+            get { return _amountretgcia; }
+            set { _amountretgcia = value; RaisePropertyChanged("AmountRetGcia"); }
         }
-        public bool EnabledRetIngBrutos
+        public decimal AmountRetIb
         {
-            get { return _enabledretingbrutos; }
-            set { _enabledretingbrutos = value; RaisePropertyChanged("EnabledRetIngBrutos"); }
+            get { return _amountretib; }
+            set { _amountretib = value; RaisePropertyChanged("AmountRetIb"); }
         }
         #endregion
 
         public List<enParGanancias> ParGanancias = new List<enParGanancias>();
+        public List<enParIngBrutos> ParIngBrutos = new List<enParIngBrutos>();
         public cmRetGanancias RetGanancias = new cmRetGanancias();
         public List<cmRetIngBrutos> RetIngBrutos = new List<cmRetIngBrutos>();
         public cmDocPayments()
@@ -87,6 +91,8 @@ namespace EdlERP.Acreedores
         {
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
+                SetRetGanancias();
+                SetRetIngBrutos();
                 // Subdiario Financiero
                 SubDiaID = 2;
                 EntDate = DocDate;
@@ -100,9 +106,17 @@ namespace EdlERP.Acreedores
         #endregion
 
         #region SetRetGanancias
+        private void SetRetGanancias()
+        {
+
+        }
         #endregion
 
         #region SetRetIngBrutos
+        private void SetRetIngBrutos()
+        {
+
+        }
         #endregion
 
         #region ResetList

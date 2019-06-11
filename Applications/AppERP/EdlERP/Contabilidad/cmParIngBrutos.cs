@@ -6,6 +6,15 @@ using System.Threading.Tasks;
 
 namespace EdlERP
 {
+    #region enParIngBrutos
+    public class enParIngBrutos
+    {
+        public int TaxID { get; set; }
+        public decimal Tasa { get; set; }
+        public decimal Coeficiente { get; set; }
+     }
+    #endregion
+
     #region dgParIngBrutos
     public class dgParIngBrutos : Edl256.dgRow
     {

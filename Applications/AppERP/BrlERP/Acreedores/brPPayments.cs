@@ -104,6 +104,32 @@ namespace BrlERP.Acreedores
         }
         #endregion
 
+        #region GetParIngBrutos
+        public void GetParIngBrutos(List<EdlERP.enParIngBrutos> oCollection,
+            int EntityID, string UserLog)
+        {
+            List<EdlERP.enParIngBrutos> oEntities = new List<EdlERP.enParIngBrutos>();
+            try
+            {
+                DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
+                DataTable dt = oDal.GetParIngBrutos(EntityID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enParIngBrutos oEntity = new EdlERP.enParIngBrutos();
+                    oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
+                    oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
+                    oEntity.Coeficiente = Bdl256.fnHelper.ConvertToDecimal(dr["Coeficiente"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.TaxID));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
         #region GetTaxes
         public void GetTaxes(Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook> oCollection,
             int EntityID, int DocID, string UserLog)
@@ -200,7 +226,7 @@ namespace BrlERP.Acreedores
                     EdlERP.cmRetIngBrutos oEntity = new EdlERP.cmRetIngBrutos();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.RetProvinceID = dr["RetProvinceID"].ToString().Trim();
-                    oEntity.RetProvinceName = dr["RetProvinceName].ToString().Trim();
+                    oEntity.RetProvinceName = dr["RetProvinceName"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.PayPto = Bdl256.fnHelper.ConvertToInt32(dr["PayPto"]);
