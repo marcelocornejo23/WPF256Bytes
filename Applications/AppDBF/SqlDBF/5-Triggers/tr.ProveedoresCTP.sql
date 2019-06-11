@@ -75,7 +75,7 @@ Begin
 				BankAccount='',CBU='','CLIPPER',getdate()
 				From [256DRO].[pur].[Invoices] a
 				Left Outer Join [256DRO].[pur].[Suppliers] b On a.SupplierID=b.SupplierID
-				Left Outer Join [dbf].[cliCliBos] c On a.SupplierID=c.Cod
+				Left Outer Join [dbf].[proProBos] c On a.SupplierID=c.Cod
 				Where b.SupplierID Is Null and c.Nom Is Not Null
 				Group By a.SupplierID,c.Nom
 		Set Identity_Insert [256DRO].[pur].[Suppliers] Off
