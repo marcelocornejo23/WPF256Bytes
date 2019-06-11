@@ -18,25 +18,14 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.TaxID,TaxName=b.Name,a.Active,b.ShortName,
-			b.AccountID,AccountName=isnull(c.Name,''),
-			Coeficiente=isnull(d.Coeficiente,0),Tasa=isnull(d.Tasa,0),
-			AmountGrav=isnull(d.AmountGrav,0),Amount=isnull(d.AmountTax,0)
-			From [acc].[TaxesSupp] a
-			Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
-			Left Outer Join [acc].[Accounts] c On b.AccountID=c.AccountID
-			Left Outer Join [acc].[TaxBook] d On d.DocID=@DocID and a.TaxID=d.TaxID
-			Where a.SupplierID=@EntityID
-		Union
-		Select a.TaxID,TaxName=b.Name,Active=1,b.ShortName,
-			b.AccountID,AccountName=isnull(c.Name,''),
-			Coeficiente=a.Coeficiente,Tasa=a.Tasa,
-			AmountGrav=a.AmountGrav,Amount=a.AmountTax
-			From [acc].[TaxBook] a
-			Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
-			Left Outer Join [acc].[Accounts] c On b.AccountID=c.AccountID
-			Where a.DocID=@DocID and a.TaxID Not In
-				(Select TaxID From [acc].[TaxesSupp] Where SupplierID=@EntityID)
+		Select a.TaxID,TaxName=a.Name,Active=1,a.ShortName,
+			a.AccountID,AccountName=isnull(b.Name,''),
+			Coeficiente=isnull(c.Coeficiente,0),Tasa=isnull(c.Tasa,0),
+			AmountGrav=isnull(c.AmountGrav,0),Amount=isnull(c.AmountTax,0)
+			From [acc].[Taxes] a
+			Left Outer Join [acc].[Accounts] b On a.AccountID=b.AccountID
+			Left Outer Join [acc].[TaxBook] c On c.DocID=@DocID and a.TaxID=c.TaxID
+			Where a.TaxGroupID=4 and (a.Active=1 or c.DocID is not null)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
