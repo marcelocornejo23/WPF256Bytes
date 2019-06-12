@@ -298,6 +298,9 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>                        
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="TaxName" 
                         Key="Razon Social:" 
@@ -319,53 +322,78 @@
                         cntIsRequired="true"
                         Style="{DynamicResource accIvaStyle}"/>
                     <cc:ccLblTextBox Grid.Row="3" x:Name="IngBInsc" 
-                        cntTabOrder="4"
-                        valBinding="True"     
+                        cntTabOrder="4" valBinding="True"     
                         Style="{DynamicResource accIngBInscStyle}"/>
                     <erp:ccCboIngBrutosTypes Grid.Row="3" x:Name="IngBTypeID" 
-                        cntMargin="195,0,10,0"
-                        cntTabOrder="5"
-                        valBinding="true" 
+                        cntMargin="195,0,10,0" valBinding="true" 
                         Style="{DynamicResource accIngBTypeStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="4" x:Name="GciaInsc" 
-                        cntTabOrder="6"
-                        valBinding="True"     
+
+                    <cc:ccLblDatePicker Grid.Row="4" x:Name="IngBExcIni" 
+                        Key="Gcia. Exclusion:" lblWidth="100"
+                        valBinding="True"
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblDatePicker Grid.Row="4" x:Name="IngBExcEnd" 
+                        Key="Hasta:" lblWidth="50" cntMargin="175,0,0,0"
+                        cntTabOrder="17" valBinding="True"
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="4" x:Name="IngBExcPer" 
+                        Key="Porcentaje:" cntMargin="290,0,0,0"   
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
+
+
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="GciaInsc" 
+                        cntTabOrder="6" valBinding="True"     
                         Style="{DynamicResource accGciaInscStyle}"/>
-                    <erp:ccCboInscGciasTypes Grid.Row="4" x:Name="GciaTypeID" 
-                        cntMargin="195,0,10,0"
-                        cntTabOrder="7"
-                        valBinding="true" 
+                    <erp:ccCboInscGciasTypes Grid.Row="5" x:Name="GciaTypeID" 
+                        cntMargin="195,0,10,0" valBinding="true" 
                         Style="{DynamicResource accGciaTypeStyle}"/>
 
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="GciaComm" 
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="GciaComm" 
                         Key="Gcia. Comision:"    
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
 
-                    <erp:ccCboGciasInscTypes Grid.Row="5" x:Name="GciaInscID" 
+                    <erp:ccCboGciasInscTypes Grid.Row="6" x:Name="GciaInscID" 
                         cntMargin="195,0,10,0" Key="Insc:"
-                        cntTabOrder="7"
-                        valBinding="true" 
-                        Style="{DynamicResource accGciaTypeStyle}"/>                    
-                    
-                    
-                    <erp:ccCboAccounts Grid.Row="6" x:Name="AccDeuID" 
+                        cntTabOrder="7" valBinding="true" 
+                        Style="{DynamicResource accGciaTypeStyle}"/>
+
+                    <cc:ccLblDatePicker Grid.Row="7" x:Name="GciaExcIni" 
+                        Key="Gcia. Exclusion:" lblWidth="100"
+                        valBinding="True"
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblDatePicker Grid.Row="7" x:Name="GciaExcEnd" 
+                        Key="Hasta:" lblWidth="50" cntMargin="175,0,0,0"
+                        cntTabOrder="17" valBinding="True"
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="7" x:Name="GciaExcPer" 
+                        Key="Porcentaje:" cntMargin="290,0,0,0"   
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>                    
+
+
+                    <erp:ccCboAccounts Grid.Row="9" x:Name="AccDeuID" 
                         Key="Cuenta Deudora:" 
                         cntTabOrder="11"
                         valBinding="true" 
-                        val1Width="200"         
+                        val1Width="205"         
                         cntIsRequired="true"
                         Style="{DynamicResource accAccountStyle}"/>
-                    <erp:ccCboAccounts Grid.Row="7" x:Name="AccAcrID" 
+
+                    <cc:ccLblTextBox Grid.Row="9" x:Name="GciaIvaE" 
+                        Key="Gcia.Iva:" lblWidth="50"
+                        cntMargin="340,0,0,0" 
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
+
+                    <erp:ccCboAccounts Grid.Row="10" x:Name="AccAcrID" 
                         Key="Cuenta Acreedora:" 
                         cntTabOrder="12"
                         valBinding="true" 
-                        valWidth="200"         
+                        valWidth="205"         
                         cntIsRequired="true"
                         Style="{DynamicResource accAccountStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="8" x:Name="Cai" 
+                    <cc:ccLblTextBox Grid.Row="11" x:Name="Cai" 
                         cntTabOrder="8" valBinding="True"     
                         Style="{DynamicResource accCaiStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="8" x:Name="CaiExp" 
+                    <cc:ccLblDatePicker Grid.Row="11" x:Name="CaiExp" 
                         cntMargin="200,0,10,0"
                         lblWidth="30"
                         Key="Vto:" 
@@ -373,7 +401,7 @@
                         valBinding="True"         
                         Style="{DynamicResource wpfDateStyle}"/>
 
-                    <cc:ceDataGrid x:Name="dtgTaxes" Grid.Row="9" Margin="10,10,10,10" 
+                    <cc:ceDataGrid x:Name="dtgTaxes" Grid.Row="12" Margin="10,10,10,10" 
                             Width="330" Height="80" cntIsRequired="False"
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE IMPUESTOS"  
                             DataGridRowDelete="dtgTaxes_DataGridRowDelete"                                    
@@ -400,7 +428,7 @@
                         </DataGrid.Columns>                        
                     </cc:ceDataGrid>
 
-                    <cc:ceDataGrid x:Name="dtgRetencionesIB" Grid.Row="10" Margin="10,10,10,10"
+                    <cc:ceDataGrid x:Name="dtgRetencionesIB" Grid.Row="13" Margin="10,10,10,10"
                             CanUserAddRows="False" CanUserDeleteRows="False"                                   
                             Width="330" Height="80" cntIsRequired="False"
                             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -437,7 +465,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
 
-                    <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="11" Margin="10,10,10,10" 
+                    <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="14" Margin="10,10,10,10" 
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             Width="330" Height="80" cntIsRequired="False"
                             Style="{DynamicResource DataGridEditErrorStyle}">

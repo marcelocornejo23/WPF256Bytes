@@ -89,16 +89,24 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[Suppliers]
 				(Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
-					PayTypeID,DaysExp,DaysFin,GciaTypeID,GciaInsc,
-					GciaInscID,GciaComm,IngBTypeID,IngBInsc,AccDeuID,AccAcrID,
+					PayTypeID,DaysExp,DaysFin,
+					GciaTypeID,GciaInsc,GciaInscID,GciaComm,GciaIvaE,
+					GciaExcIni,GciaExcEnd,GciaExcPer,
+					IngBTypeID,IngBInsc,
+					IngBExcIni,IngBExcEnd,IngBExcPer,
+					AccDeuID,AccAcrID,
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
 					Note,Discount1,Discount2,DiscFinc,NoteInv,SuppPayID,
 					VacationsDateIni,VacationsDateEnd,CreUser)
 				Select Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
-					PayTypeID,DaysExp,DaysFin,GciaTypeID,GciaInsc,
-					GciaInscID,GciaComm,IngBTypeID,IngBInsc,AccDeuID,AccAcrID,
+					PayTypeID,DaysExp,DaysFin,
+					GciaTypeID,GciaInsc,GciaInscID,GciaComm,GciaIvaE,
+					GciaExcIni,GciaExcEnd,GciaExcPer,
+					IngBTypeID,IngBInsc,
+					IngBExcIni,IngBExcEnd,IngBExcPer,
+					AccDeuID,AccAcrID,
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
@@ -108,8 +116,10 @@ Begin
 					With (Name varchar(50),Active bit,AdmDoc bit,SuppTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
 						PayTypeID tinyint,GciaTypeID tinyint,GciaInsc char(10),
-						GciaInscID tinyint,GciaComm smallmoney,
+						GciaInscID tinyint,GciaComm smallmoney,GciaIvaE smallmoney,
+						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
 						IngBTypeID tinyint,IngBInsc char(10),DaysExp int,
+						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
 						AccDeuID char(7),AccAcrID char(7),DaysFin int,
 						Cai char(14),CaiExp smalldatetime,BankID int,
 						BankAccount char(16),CBU char(22),
@@ -171,9 +181,14 @@ Begin
 					Cuit=x.Cuit,IvaID=x.IvaID,DaysExp=x.DaysExp,
 					PayTypeID=x.PayTypeID,GciaTypeID=x.GciaTypeID,
 					GciaInsc=x.GciaInsc,GciaInscID=x.GciaInscID,
-					GciaComm=x.GciaComm,IngBTypeID=x.IngBTypeID,
-					IngBInsc=x.IngBInsc,AccDeuID=x.AccDeuID,
-					AccAcrID=x.AccAcrID,DiscFinc=x.DiscFinc,
+					GciaComm=x.GciaComm,GciaIvaE=x.GciaIvaE,
+					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
+					GciaExcPer=x.GciaExcPer,
+					IngBTypeID=x.IngBTypeID,IngBInsc=x.IngBInsc,
+					IngBExcIni=x.IngBExcIni,IngBExcEnd=x.IngBExcEnd,
+					IngBExcPer=x.IngBExcPer,
+					AccDeuID=x.AccDeuID,AccAcrID=x.AccAcrID,
+					DiscFinc=x.DiscFinc,
 					Cai=x.Cai,CaiExp=x.CaiExp,BankID=x.BankID,
 					BankAccount=x.BankAccount,CBU=x.CBU,
 					AddressStreet=x.AddressStreet,DaysFin=x.DaysFin,
@@ -192,7 +207,10 @@ Begin
 						SuppTypeID tinyint,TaxName varchar(50),Cuit char(11),
 						IvaID tinyint,PayTypeID tinyint,GciaTypeID tinyint,
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
+						GciaIvaE smallmoney,
+						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
 						IngBTypeID tinyint,IngBInsc char(10),
+						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
 						AccDeuID char(7),AccAcrID char(7),DaysExp int,
 						Cai char(14),CaiExp smalldatetime,BankID int,
 						BankAccount char(16),CBU char(22),DaysFin int,
@@ -253,8 +271,13 @@ Begin
 					Cuit=x.Cuit,IvaID=x.IvaID,DaysExp=x.DaysExp,
 					PayTypeID=x.PayTypeID,GciaTypeID=x.GciaTypeID,
 					GciaInsc=x.GciaInsc,GciaInscID=x.GciaInscID,
-					GciaComm=x.GciaComm,IngBTypeID=x.IngBTypeID,
-					IngBInsc=x.IngBInsc,AccDeuID=isnull(x.AccDeuID,''),
+					GciaComm=x.GciaComm,GciaIvaE=x.GciaIvaE,
+					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
+					GciaExcPer=x.GciaExcPer,
+					IngBTypeID=x.IngBTypeID,IngBInsc=x.IngBInsc,
+					IngBExcIni=x.IngBExcIni,IngBExcEnd=x.IngBExcEnd,
+					IngBExcPer=x.IngBExcPer,
+					AccDeuID=isnull(x.AccDeuID,''),
 					AccAcrID=isnull(x.AccAcrID,''),DiscFinc=x.DiscFinc,
 					AddressStreet=x.AddressStreet,DaysFin=x.DaysFin,
 					AddressNumber=x.AddressNumber,Phone=x.Phone,
@@ -271,7 +294,10 @@ Begin
 						TaxName varchar(50),Cuit char(11),SuppPayID int,
 						IvaID tinyint,PayTypeID tinyint,GciaTypeID tinyint,
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
+						GciaIvaE smallmoney,
+						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
 						IngBTypeID tinyint,IngBInsc char(10),
+						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
 						AccDeuID char(7),AccAcrID char(7),DaysExp int,
 						Cai char(14),CaiExp smalldatetime,BankID int,
 						BankAccount char(16),CBU char(22),DaysFin int,
@@ -381,9 +407,10 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(800),@Sql varchar(1000)
 		Set @Source='[pur].[vSuppliers]'
 		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,cuit,ivaid,
-			paytypeid,daysexp,daysfin,gciatypeid,gciainsc,gciainscid,gciacomm,
-			ingbtypeid,ingbinsc,accdeuid,
-			accacrid,cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
+			paytypeid,daysexp,daysfin,gciatypeid,gciainsc,gciainscid,gciacomm,gciaivae,
+			gciaexcini,gciaexcend,gciaexcper,
+			ingbtypeid,ingbinsc,ingbexcini,ingbexcend,ingbexcper,
+			accdeuid,accacrid,cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provinceid,provincename,
 			schedule,note,upduser,upddate,creuser,credate,noteinv,supppayid,
@@ -432,7 +459,9 @@ Begin
 			a.IvaID,IvaName=isnull(e.Name,'SIN ASIGNAR'),a.Cuit,
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,'SIN ASIGNAR'),
 			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,'SIN ASIGNAR'),
-			a.GciaInscID,GciaInscName=isnull(h.Name,''),a.GciaComm
+			a.GciaInscID,GciaInscName=isnull(h.Name,''),a.GciaComm,a.GciaIvaE,
+			a.GciaExcIni,a.GciaExcEnd,a.GciaExcPer,
+			a.IngBExcIni,a.IngBExcEnd,a.IngBExcPer
 			From [pur].[Suppliers] a
 			Left Outer Join [pur].[SupplierTypes] b On a.SuppTypeID=b.SuppTypeID
 			Left Outer Join [acc].[PaymentTypes] c On a.PayTypeID=c.PayTypeID
@@ -462,6 +491,5 @@ Begin
 	End Catch
 End	
 GO
-
 
 

@@ -25,7 +25,10 @@ Begin
 			From [acc].[Taxes] a
 			Left Outer Join [acc].[Accounts] b On a.AccountID=b.AccountID
 			Left Outer Join [acc].[TaxBook] c On c.DocID=@DocID and a.TaxID=c.TaxID
-			Where a.TaxGroupID=4 and (a.Active=1 or c.DocID is not null)
+			Left Outer Join [pur].[Suppliers] d On d.SupplierID=@EntityID
+			Where a.TaxGroupID=4 and ((a.Active=1 and 
+				case when a.TaxTypeID=10 and d.IngBTypeID In (0,6) then 0 else 1 end=1)
+			or c.DocID is not null)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

@@ -36,8 +36,15 @@ namespace EdlERP
         private int _gciatypeid;
         private int _gciainscid;
         private decimal _gciacomm;
+        private decimal _gciaivae;
+        private DateTime _gciaexcini;
+        private DateTime _gciaexcend;
+        private decimal _gciaexcper;
         private string _ingbinsc;
         private int _ingbtypeid;
+        private DateTime _ingbexcini;
+        private DateTime _ingbexcend;
+        private decimal _ingbexcper;
         private string _accdeuid;
         private string _accdeuname;
         private string _accacrid;
@@ -167,6 +174,26 @@ namespace EdlERP
             get { return _gciacomm; }
             set { _gciacomm = value; RaisePropertyChanged("GciaComm"); }
         }
+        public decimal GciaIvaE
+        {
+            get { return _gciaivae; }
+            set { _gciaivae = value; RaisePropertyChanged("GciaIvaE"); }
+        }
+        public DateTime GciaExcIni
+        {
+            get { return _gciaexcini; }
+            set { _gciaexcini = value; RaisePropertyChanged("GciaExcIni"); }
+        }
+        public DateTime GciaExcEnd
+        {
+            get { return _gciaexcend; }
+            set { _gciaexcend = value; RaisePropertyChanged("GciaExcEnd"); }
+        }
+        public decimal GciaExcPer
+        {
+            get { return _gciaexcper; }
+            set { _gciaexcper = value; RaisePropertyChanged("GciaExcPer"); }
+        }
         public int IngBTypeID
         {
             get { return _ingbtypeid; }
@@ -176,6 +203,21 @@ namespace EdlERP
         {
             get { return _ingbinsc; }
             set { _ingbinsc = value; RaisePropertyChanged("IngBInsc"); }
+        }
+        public DateTime IngBExcIni
+        {
+            get { return _ingbexcini; }
+            set { _ingbexcini = value; RaisePropertyChanged("IngBExcIni"); }
+        }
+        public DateTime IngBExcEnd
+        {
+            get { return _ingbexcend; }
+            set { _ingbexcend = value; RaisePropertyChanged("IngBExcEnd"); }
+        }
+        public decimal IngBExcPer
+        {
+            get { return _ingbexcper; }
+            set { _ingbexcper = value; RaisePropertyChanged("IngBExcPer"); }
         }
         public string AccDeuID
         {
