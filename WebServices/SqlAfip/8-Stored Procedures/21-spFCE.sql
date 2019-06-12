@@ -19,7 +19,7 @@ Begin
 			Where Cuit=@Cuit and Active=1) Is Not Null
 			Begin
 				Declare @Minimo money=(Select Top 1 Importe From [afi].[FCECronograma]
-					Where Fecha>=@Fecha)
+					Where Fecha<=@Fecha Order By Fecha Desc)
 				If @Importe>=@Minimo Set @RetVal=1
 			End
 	End Try
