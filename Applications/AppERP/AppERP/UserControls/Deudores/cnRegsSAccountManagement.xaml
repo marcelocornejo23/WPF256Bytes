@@ -10,23 +10,28 @@
              d:DesignHeight="300" d:DesignWidth="300">
     <UserControl.Resources>
         <DataTemplate x:Key="SAccountManagementDetailTemplate">
-            <Grid Background="LightGray" Height="60">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <cc:ccLblTextBlock Grid.Column="0" x:Name="CreData" 
-                    cntMargin="10,5,0,5" 
-                    VerticalAlignment="Top" HorizontalAlignment="Left"
-                    Key="Registro: " lblWidth="55" 
-                    valBinding="True" valWidth="250"
-                    Style="{DynamicResource LbvTextBlockStyle}"/>
-                <cc:ccLblTextBlow Grid.Column="1" x:Name="Note" 
-                    cntMargin="10,5,0,5" txtHeight="50"
-                    VerticalAlignment="Top" HorizontalAlignment="Left"
-                    Key="Observaciones: " lblWidth="85" 
-                    valBinding="True" valWidth="435" 
-                    Style="{DynamicResource LbvTextBlowStyle}"/>
+            <Grid Background="LightGray" HorizontalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccDataGrid x:Name="dtgHistory" Grid.Row="0" HorizontalAlignment="Left"
+                    Width="860" Height="80" Margin="80,0,0,0" 
+                    Style="{DynamicResource DataGridAlternatingTotalStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding CreDate, StringFormat=\{0:dd/MM/yy\}}" 
+                        Header="FECHA" Width="55" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding Note}" 
+                        Header="DESCRIPCION DE GESTION" Width="660" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding CreUser}" 
+                        Header="USUARIO" Width="130" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                        
+                        <DataGridTextColumn Binding="{Binding Flag}" 
+                        Header="E" Width="15" IsReadOnly="True"
+                        CellStyle="{StaticResource DataGridFlagStyle}"/>
+                    </DataGrid.Columns>
+                </cc:ccDataGrid>
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
@@ -96,7 +101,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="880" Height="200" 
+            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="885" Height="200" 
                 MouseDoubleClick="dtgParent_MouseDoubleClick" 
                 MouseRightButtonUp="dtgParent_MouseRightButtonUp"   
                 RowDetailsTemplate="{StaticResource SAccountManagementDetailTemplate}" 
@@ -111,7 +116,7 @@
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Note}" 
                         Header="DESCRIPCION DE GESTION" Width="260" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding AmountDoc, StringFormat={}{0:0.00;;#}}" 
                         Header="IMPORTE" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
@@ -125,7 +130,7 @@
                         Header="PENDIENTE" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Flag}" 
-                        Header="E" Width="10" IsReadOnly="True"
+                        Header="E" Width="15" IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
                     <DataGridCheckBoxColumn Binding="{Binding Selected}" 
                         Header="SEL" Width="30" IsReadOnly="False"/>

@@ -54,6 +54,8 @@ Insert Into [acc].[GciasInscTypes]
 	(GciaInscID,Name) Values (1,'INSCRIPTO')
 Insert Into [acc].[GciasInscTypes]
 	(GciaInscID,Name) Values (2,'NO INSCRIPTO')
+Insert Into [acc].[GciasInscTypes]
+	(GciaInscID,Name) Values (3,'EXENTO')
 Set Identity_Insert [acc].[GciasInscTypes] Off
 GO
 

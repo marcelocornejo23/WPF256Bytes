@@ -141,6 +141,11 @@
                 <Setter Property="Background" Value="DarkGreen"/>
                 <Setter Property="Foreground" Value="White"/>
             </DataTrigger>
+            <!--revision-->
+            <DataTrigger Binding="{Binding Flag}" Value="V">
+                <Setter Property="Background" Value="DarkGreen"/>
+                <Setter Property="Foreground" Value="White"/>
+            </DataTrigger>            
             <!--anulaciones-->
             <DataTrigger Binding="{Binding Flag}" Value="A">
                 <Setter Property="Background" Value="DarkSlateGray" />
@@ -203,6 +208,11 @@
             </DataTrigger>
             <!--retenidas-->
             <DataTrigger Binding="{Binding Flag2}" Value="R">
+                <Setter Property="Background" Value="DarkGreen"/>
+                <Setter Property="Foreground" Value="White"/>
+            </DataTrigger>
+            <!--revision-->
+            <DataTrigger Binding="{Binding Flag}" Value="V">
                 <Setter Property="Background" Value="DarkGreen"/>
                 <Setter Property="Foreground" Value="White"/>
             </DataTrigger>

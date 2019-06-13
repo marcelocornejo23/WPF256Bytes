@@ -94,7 +94,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="880" Height="200" 
+            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="885" Height="200" 
                 MouseDoubleClick="dtgParent_MouseDoubleClick" 
                 MouseRightButtonUp="dtgParent_MouseRightButtonUp"   
                 RowDetailsTemplate="{StaticResource PAccountManagementDetailTemplate}" 
@@ -109,7 +109,7 @@
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Note}" 
                         Header="DESCRIPCION DE GESTION" Width="260" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding AmountDoc, StringFormat={}{0:0.00;;#}}" 
                         Header="IMPORTE" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
@@ -123,7 +123,7 @@
                         Header="PENDIENTE" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Flag}" 
-                        Header="E" Width="10" IsReadOnly="True"
+                        Header="E" Width="15" IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
                     <DataGridCheckBoxColumn Binding="{Binding Selected}" 
                         Header="SEL" Width="30" IsReadOnly="False"/>

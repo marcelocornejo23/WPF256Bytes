@@ -6,44 +6,23 @@ using System.Threading.Tasks;
 
 namespace EdlERP.Deudores
 {
-    #region cmAccountManagementDoc
-    public class cmAccountManagementDoc: EdlERP.Deudores.cmAccount
+    #region enAccountManagementHis
+    public class enAccountManagementHis: Edl256.dgRow
     {
-        private string _creuser;
-        private DateTime _credate;
+        public string CreUser { get; set; }
+        public DateTime CreDate { get; set; }
+        public string Note { get; set; }
+        public string State { get; set; }
+    }
+    #endregion
+
+    #region cmAccountManagementDoc
+    public class cmAccountManagementDoc : EdlERP.Deudores.cmAccount
+    {
+        public List<enAccountManagementHis> History = new List<enAccountManagementHis>();
+
         private string _note;
         private bool _selected;
-        public string CreUser
-        {
-            get { return _creuser; }
-            set
-            {
-                _creuser = value;
-                RaisePropertyChanged("CreUser");
-                RaisePropertyChanged("CreData");
-            }
-        }
-        public DateTime CreDate
-        {
-            get { return _credate; }
-            set
-            {
-                _credate = value;
-                RaisePropertyChanged("CreDate");
-                RaisePropertyChanged("CreData");
-            }
-        }
-        public string CreData
-        {
-            get
-            {
-                string retval = "";
-                if (CreUser != null)
-                    if (CreUser.Length > 0)
-                        retval = CreUser.TrimEnd() + " " + CreDate.ToString("dd/MM/yy hh:mm:ss");
-                return retval;
-            }
-        }
         public string Note
         {
             get { return _note; }

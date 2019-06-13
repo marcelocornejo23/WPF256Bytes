@@ -18,6 +18,7 @@ namespace BrlERP
                 case "AC":
                     oEntities.Add(new EdlERP.enState { State = " ", Name = "PENDIENTE"});
                     oEntities.Add(new EdlERP.enState { State = "V", Name = "REVISION"});
+                    oEntities.Add(new EdlERP.enState { State = "C", Name = "CONVOCATORIA" });
                     oEntities.Add(new EdlERP.enState { State = "Q", Name = "PERDIDA"});
                     break;
                 default:

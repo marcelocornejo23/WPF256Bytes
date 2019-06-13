@@ -374,7 +374,7 @@
                         Key="Cuenta Deudora:" 
                         cntTabOrder="11"
                         valBinding="true" 
-                        val1Width="205"         
+                        valWidth="205"         
                         cntIsRequired="true"
                         Style="{DynamicResource accAccountStyle}"/>
 
@@ -402,7 +402,7 @@
                         Style="{DynamicResource wpfDateStyle}"/>
 
                     <cc:ceDataGrid x:Name="dtgTaxes" Grid.Row="12" Margin="10,10,10,10" 
-                            Width="330" Height="80" cntIsRequired="False"
+                            Width="330" Height="60" cntIsRequired="False"
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE IMPUESTOS"  
                             DataGridRowDelete="dtgTaxes_DataGridRowDelete"                                    
                             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -430,7 +430,7 @@
 
                     <cc:ceDataGrid x:Name="dtgRetencionesIB" Grid.Row="13" Margin="10,10,10,10"
                             CanUserAddRows="False" CanUserDeleteRows="False"                                   
-                            Width="330" Height="80" cntIsRequired="False"
+                            Width="330" Height="60" cntIsRequired="False"
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding TaxName}" 
@@ -467,7 +467,7 @@
 
                     <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="14" Margin="10,10,10,10" 
                             CanUserAddRows="False" CanUserDeleteRows="False"
-                            Width="330" Height="80" cntIsRequired="False"
+                            Width="330" Height="60" cntIsRequired="False"
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding AdmDocName}" 

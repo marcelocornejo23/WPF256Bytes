@@ -199,5 +199,23 @@ namespace AppERP
             }
         }
         #endregion
+
+        #region dtgParent_RowDetailsVisibilityChanged
+        private void dtgParent_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            EdlERP.Deudores.cmAccountManagement obj = (EdlERP.Deudores.cmAccountManagement)_oEntContext;
+            obj.EntryDetail.Clear();
+            int DocID = obj.Docs[dtgParent.SelectedIndex].DocID;
+            var Query = obj.EntriesDetail.Where(x => x.DocID == DocID).OrderByDescending(x => x.IsDebit).ThenByDescending(x => x.Amount).ToList();
+            foreach (EdlERP.dgRegEntriesDetail item in Query)
+            {
+                obj.EntryDetail.Add(item);
+            }
+            foreach (DataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+            {
+                dtg.ItemsSource = Query;
+            }
+        }
+        #endregion
     }
 }
