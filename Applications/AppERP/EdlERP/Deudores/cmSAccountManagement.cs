@@ -12,7 +12,16 @@ namespace EdlERP.Deudores
         public string CreUser { get; set; }
         public DateTime CreDate { get; set; }
         public string Note { get; set; }
-        public string State { get; set; }
+        private string _state;
+        public string State
+        {
+            get { return _state; }
+            set { _state = value; RaisePropertyChanged("State"); }
+        }
+        public string Flag
+        {
+            get { return _state; }
+        }
     }
     #endregion
 

@@ -150,40 +150,11 @@ namespace AppERP
         #endregion
 
         #region dtgParent_MouseClick
-        private void dtgParent_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) && !(dep is DataGridRow))
-            {
-                dep = VisualTreeHelper.GetParent(dep);
-            }
-            if (dep != null && dep is DataGridRow)
-            {
-                DataGridRow row = dep as DataGridRow;
-                if (row.DetailsVisibility == Visibility.Collapsed)
-                {
-                    row.Height = 80;
-                    row.DetailsVisibility = Visibility.Visible;
-                }
-                else
-                {
-                    row.Height = 20;
-                    row.DetailsVisibility = Visibility.Collapsed;
-                }
-            }
-            dtgParent_MouseClick(e, false);
-        }
-
         private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            dtgParent_MouseClick(e, true);
-        }
-
-        private void dtgParent_MouseClick(MouseButtonEventArgs e, bool Enabled)
         {
             EdlERP.Deudores.cmAccountManagement obj = (EdlERP.Deudores.cmAccountManagement)_oEntContext;
             DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            while ((dep != null) & !(dep is DataGridColumnHeader) & !(dep is DataGridRow))
             {
                 dep = VisualTreeHelper.GetParent(dep);
             }
@@ -194,7 +165,24 @@ namespace AppERP
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 if (columnHeader.DisplayIndex == dtgParent.Columns.Count - 1)
                 {
-                    obj.Docs.ToList().ForEach(i => i.Selected = Enabled);
+                    obj.Docs.ToList().ForEach(i => i.Selected = !i.Selected);
+                }
+            }
+            else
+            {
+                if (dep != null && dep is DataGridRow)
+                {
+                    DataGridRow row = dep as DataGridRow;
+                    if (row.DetailsVisibility == Visibility.Collapsed)
+                    {
+                        row.Height = 100;
+                        row.DetailsVisibility = Visibility.Visible;
+                    }
+                    else
+                    {
+                        row.Height = 20;
+                        row.DetailsVisibility = Visibility.Collapsed;
+                    }
                 }
             }
         }
@@ -203,18 +191,12 @@ namespace AppERP
         #region dtgParent_RowDetailsVisibilityChanged
         private void dtgParent_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            //EdlERP.Deudores.cmAccountManagement obj = (EdlERP.Deudores.cmAccountManagement)_oEntContext;
-            //obj.EntryDetail.Clear();
-            //int DocID = obj.Docs[dtgParent.SelectedIndex].DocID;
-            //var Query = obj.EntriesDetail.Where(x => x.DocID == DocID).OrderByDescending(x => x.IsDebit).ThenByDescending(x => x.Amount).ToList();
-            //foreach (EdlERP.dgRegEntriesDetail item in Query)
-            //{
-            //    obj.EntryDetail.Add(item);
-            //}
-            //foreach (DataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
-            //{
-            //    dtg.ItemsSource = Query;
-            //}
+            EdlERP.Deudores.cmAccountManagement obj = (EdlERP.Deudores.cmAccountManagement)_oEntContext;
+            var Query = obj.Docs[dtgParent.SelectedIndex].History.OrderByDescending(x => x.CreDate);
+            foreach (DataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+            {
+                dtg.ItemsSource = Query;
+            }
         }
         #endregion
     }

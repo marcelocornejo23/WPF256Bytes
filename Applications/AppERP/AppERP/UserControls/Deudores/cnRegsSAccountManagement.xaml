@@ -15,14 +15,14 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccDataGrid x:Name="dtgHistory" Grid.Row="0" HorizontalAlignment="Left"
-                    Width="860" Height="80" Margin="80,0,0,0" 
+                    Width="870" Height="80" Margin="0,0,0,0" 
                     Style="{DynamicResource DataGridAlternatingTotalStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding CreDate, StringFormat=\{0:dd/MM/yy\}}" 
                         Header="FECHA" Width="55" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding Note}" 
-                        Header="DESCRIPCION DE GESTION" Width="660" IsReadOnly="True"
+                        Header="DESCRIPCION DE GESTION" Width="665" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding CreUser}" 
                         Header="USUARIO" Width="130" IsReadOnly="True"
@@ -101,11 +101,11 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="885" Height="200" 
+            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="885" Height="300" 
                 MouseDoubleClick="dtgParent_MouseDoubleClick" 
-                MouseRightButtonUp="dtgParent_MouseRightButtonUp"   
                 RowDetailsTemplate="{StaticResource SAccountManagementDetailTemplate}" 
-                RowDetailsVisibilityMode="Collapsed"
+                RowDetailsVisibilityMode="Collapsed" CanUserAddRows="False"
+                RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"                               
                 Style="{DynamicResource DataGridStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
@@ -115,7 +115,7 @@
                         Header="COMPROBANTE" Width="110" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Note}" 
-                        Header="DESCRIPCION DE GESTION" Width="260" IsReadOnly="True"
+                        Header="DESCRIPCION DE GESTION" Width="255" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding AmountDoc, StringFormat={}{0:0.00;;#}}" 
                         Header="IMPORTE" Width="100" IsReadOnly="True"
@@ -129,11 +129,11 @@
                     <DataGridTextColumn Binding="{Binding AmountDeu, StringFormat={}{0:0.00;;#}}" 
                         Header="PENDIENTE" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridCheckBoxColumn Binding="{Binding Selected}" 
+                        Header="SEL" Width="30" IsReadOnly="False"/>
                     <DataGridTextColumn Binding="{Binding Flag}" 
                         Header="E" Width="15" IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
-                    <DataGridCheckBoxColumn Binding="{Binding Selected}" 
-                        Header="SEL" Width="30" IsReadOnly="False"/>
                 </DataGrid.Columns>
             </cc:ccDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumAmountDoc" 

@@ -87,6 +87,9 @@ namespace EdlERP.Deudores
                     case " ":
                         retval = "PENDIENTE";
                         break;
+                    case "C":
+                        retval = "CONVOCATORIA";
+                        break;
                     case "V":
                         retval = "REVISION";
                         break;
