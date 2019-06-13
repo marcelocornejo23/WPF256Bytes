@@ -160,8 +160,8 @@
                         cntIsRequired="true"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblCheckBox Grid.Row="2" x:Name="InvProd" 
-                        Key="Facturacion:" cntTabOrder="3" 
-                        valBinding="True" cntMargin="325,0,0,0"     
+                        Key="Facturacion:" lblWidth="90"
+                        valBinding="True" cntMargin="335,0,0,0"     
                         Style="{DynamicResource LblCheckBoxStyle}"/>
                     <dro:ccCboSalesPersons Grid.Row="3" x:Name="SPersonID" 
                         Key="Representante Comercial:" cntTabOrder="2" 

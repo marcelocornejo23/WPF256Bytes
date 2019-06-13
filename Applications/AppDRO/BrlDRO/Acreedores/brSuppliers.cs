@@ -116,8 +116,16 @@ namespace BrlDRO
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
                     oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
+                    oEntity.GciaComm = Bdl256.fnHelper.ConvertToDecimal(dr["GciaComm"]);
+                    oEntity.GciaIvaE = Bdl256.fnHelper.ConvertToDecimal(dr["GciaIvaE"]);
+                    oEntity.GciaExcIni = Bdl256.fnHelper.ConvertToDateTime(dr["GciaExcIni"]);
+                    oEntity.GciaExcEnd = Bdl256.fnHelper.ConvertToDateTime(dr["GciaExcEnd"]);
+                    oEntity.GciaExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["GciaExcPer"]);
                     oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
+                    oEntity.IngBExcIni = Bdl256.fnHelper.ConvertToDateTime(dr["IngBExcIni"]);
+                    oEntity.IngBExcEnd = Bdl256.fnHelper.ConvertToDateTime(dr["IngBExcEnd"]);
+                    oEntity.IngBExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["IngBExcPer"]);
                     oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
                     oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
@@ -464,8 +472,16 @@ namespace BrlDRO
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
                     oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
+                    oEntity.GciaComm = Bdl256.fnHelper.ConvertToDecimal(dr["GciaComm"]);
+                    oEntity.GciaIvaE = Bdl256.fnHelper.ConvertToDecimal(dr["GciaIvaE"]);
+                    oEntity.GciaExcIni = Bdl256.fnHelper.ConvertToDateTime(dr["GciaExcIni"]);
+                    oEntity.GciaExcEnd = Bdl256.fnHelper.ConvertToDateTime(dr["GciaExcEnd"]);
+                    oEntity.GciaExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["GciaExcPer"]);
                     oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
+                    oEntity.IngBExcIni = Bdl256.fnHelper.ConvertToDateTime(dr["IngBExcIni"]);
+                    oEntity.IngBExcEnd = Bdl256.fnHelper.ConvertToDateTime(dr["IngBExcEnd"]);
+                    oEntity.IngBExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["IngBExcPer"]);
                     oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
                     oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
@@ -517,65 +533,6 @@ namespace BrlDRO
                 throw ex;
             }
             return oEntity;
-        }
-        #endregion
-    }
-    public class brRetencionesIBSupp
-    {
-        #region GetList
-        public List<EdlERP.dgRetencionesIBSupp> GetList(int EntityID, string UserLog)
-        {
-            List<EdlERP.dgRetencionesIBSupp> oEntities = new List<EdlERP.dgRetencionesIBSupp>();
-            try
-            {
-                DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
-                DataTable dt = oDal.GetRetencionesIB(EntityID, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.dgRetencionesIBSupp oEntity = new EdlERP.dgRetencionesIBSupp();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
-                    oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
-                    oEntity.TaxName = dr["TaxName"].ToString().Trim();
-                    oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-    public class brTaxesSupp
-    {
-        #region GetList
-        public List<EdlERP.enTaxes> GetList(int EntityID, string UserLog)
-        {
-            List<EdlERP.enTaxes> oEntities = new List<EdlERP.enTaxes>();
-            try
-            {
-                DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
-                DataTable dt = oDal.GetTaxes(EntityID, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    if (Bdl256.fnHelper.ConvertToBool(dr["Active"]))
-                    {
-                        EdlERP.enTaxes oEntity = new EdlERP.enTaxes();
-                        oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
-                        oEntity.Name = dr["TaxName"].ToString().Trim();
-                        oEntity.ShortName = dr["ShortName"].ToString().Trim();
-                        oEntity.TaxTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TaxTypeID"]);
-                        oEntities.Add(oEntity);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
         }
         #endregion
     }
