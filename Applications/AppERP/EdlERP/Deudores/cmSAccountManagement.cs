@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace EdlERP.Deudores
 {
-    #region enAccountManagementHis
-    public class enAccountManagementHis: Edl256.dgRow
+    #region dgAccountManagementHis
+    public class dgAccountManagementHis: Edl256.dgRow
     {
         public string CreUser { get; set; }
         public DateTime CreDate { get; set; }
@@ -28,7 +28,7 @@ namespace EdlERP.Deudores
     #region cmAccountManagementDoc
     public class cmAccountManagementDoc : EdlERP.Deudores.cmAccount
     {
-        public List<enAccountManagementHis> History = new List<enAccountManagementHis>();
+        public List<dgAccountManagementHis> History = new List<dgAccountManagementHis>();
 
         private string _note;
         private bool _selected;

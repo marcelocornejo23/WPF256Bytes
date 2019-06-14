@@ -9,24 +9,29 @@
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <UserControl.Resources>
-        <DataTemplate x:Key="PAccountManagementDetailTemplate">
-            <Grid Background="LightGray" Height="60">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <cc:ccLblTextBlock Grid.Column="0" x:Name="CreData" 
-                    cntMargin="10,5,0,5" 
-                    VerticalAlignment="Top" HorizontalAlignment="Left"
-                    Key="Registro: " lblWidth="55" 
-                    valBinding="True" valWidth="250"
-                    Style="{DynamicResource LbvTextBlockStyle}"/>
-                <cc:ccLblTextBlow Grid.Column="1" x:Name="Note" 
-                    cntMargin="10,5,0,5" txtHeight="50"
-                    VerticalAlignment="Top" HorizontalAlignment="Left"
-                    Key="Observaciones: " lblWidth="85" 
-                    valBinding="True" valWidth="435" 
-                    Style="{DynamicResource LbvTextBlowStyle}"/>
+        <DataTemplate x:Key="AccountManagementDetailTemplate">
+            <Grid Background="LightGray" HorizontalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccDataGrid x:Name="dtgHistory" Grid.Row="0" HorizontalAlignment="Left"
+                    Width="970" Height="180" Margin="0,0,0,0" 
+                    Style="{DynamicResource DataGridAlternatingTotalStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding CreDate, StringFormat=\{0:dd/MM/yy HH:mm\}}" 
+                        Header="FECHA" Width="85" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding Note}" 
+                        Header="DESCRIPCION DE GESTION" Width="735" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding CreUser}" 
+                        Header="USUARIO" Width="130" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding Flag}" 
+                        Header="E" Width="15" IsReadOnly="True"
+                        CellStyle="{StaticResource DataGridFlagStyle}"/>
+                    </DataGrid.Columns>
+                </cc:ccDataGrid>
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
@@ -50,7 +55,7 @@
                 <my:ccCboSuppliers Grid.Row="0" x:Name="SupplierID" 
                     Key="Proveedor:" cntTabOrder="1" 
                     valBinding="true" cntIsRequired="true"
-                    valWidth="330" lbl1Width="73" cntMargin="-15,0,0,0"
+                    valWidth="330" lbl1Width="73" cntMargin="-30,0,0,0"
                     Style="{DynamicResource genSupplierStyle}"/>
             </Grid>
             <Grid Grid.Column="1">
@@ -59,32 +64,34 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccLblDatePicker Grid.Row="0" x:Name="DateIni" 
-                    Key="Desde:" lblWidth="40" cntMargin="0,0,0,0"
+                    Key="Desde:" lblWidth="40" cntMargin="50,0,0,0"
                     cntTabOrder="2" valBinding="True"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblDatePicker Grid.Row="0" x:Name="DateEnd" 
                     Key="Hasta:" lblWidth="40"
-                    cntTabOrder="3" cntMargin="120,0,0,0"
+                    cntTabOrder="3" cntMargin="170,0,0,0"
                     valBinding="True" 
                     Style="{DynamicResource wpfDateNowStyle}"/>
                 <my:ccCboStates Grid.Row="0" x:Name="StateSearch" 
                     cntTabOrder="4" valBinding="true" 
                     Key="Estado:" lblWidth="50" valWidth="90"        
-                    cntMargin="240,0,0,0" cntDocTyp="AC" 
-                    Style="{DynamicResource RbvComboBoxStyle}"/>
+                    cntMargin="355,0,0,0"  
+                    cntDocTyp="AC" 
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
                     Content="INICIAR" ToolTip="Iniciar"         
-                    Width="70" Margin="425,0,0,0" 
+                    Width="70" Margin="540,0,0,0" 
                     Click="btnBegin_Click" VerticalAlignment="Top"           
                     Style="{DynamicResource ButtonStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
                     cntTabOrder="7" valBinding="True" lblWidth="75"
-                    valWidth="305" txtHeight="40" cntMargin="0,0,0,0"           
+                    valWidth="405" txtHeight="40" cntMargin="15,0,0,0"           
                     Style="{DynamicResource genNoteStyle}"/>
                 <my:ccCboStates Grid.Row="1" x:Name="State" 
-                    cntTabOrder="6" valBinding="true" cntDocTyp="AC" 
+                    cntTabOrder="6" valBinding="true" 
                     Key="Aplicar Estado:" lblTextAlignment="Right"  
-                    cntMargin="405,0,0,0" valWidth="90"       
+                    cntMargin="520,0,0,0" valWidth="90"       
+                    cntDocTyp="AC"
                     Style="{DynamicResource LbhComboBoxStyle}"/>
             </Grid>
         </Grid>
@@ -94,15 +101,21 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="885" Height="200" 
+            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="985" Height="300" 
                 MouseDoubleClick="dtgParent_MouseDoubleClick" 
-                MouseRightButtonUp="dtgParent_MouseRightButtonUp"   
-                RowDetailsTemplate="{StaticResource PAccountManagementDetailTemplate}" 
-                RowDetailsVisibilityMode="Collapsed"
+                RowDetailsTemplate="{StaticResource AccountManagementDetailTemplate}" 
+                RowDetailsVisibilityMode="Collapsed" CanUserAddRows="False"
+                RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"                               
                 Style="{DynamicResource DataGridStyle}">
                 <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
+                        Header="FECVTO" Width="55" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding ExpDays, StringFormat={}{0:0;;#}}" 
+                        Header="DIAS" Width="40" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FECHA" Width="55" IsReadOnly="True"
+                        Header="FECFAC" Width="55" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Doc}" 
                         Header="COMPROBANTE" Width="110" IsReadOnly="True"
@@ -122,27 +135,27 @@
                     <DataGridTextColumn Binding="{Binding AmountDeu, StringFormat={}{0:0.00;;#}}" 
                         Header="PENDIENTE" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridCheckBoxColumn Binding="{Binding Selected}" 
+                        Header="SEL" Width="30" IsReadOnly="False"/>
                     <DataGridTextColumn Binding="{Binding Flag}" 
                         Header="E" Width="15" IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
-                    <DataGridCheckBoxColumn Binding="{Binding Selected}" 
-                        Header="SEL" Width="30" IsReadOnly="False"/>
                 </DataGrid.Columns>
             </cc:ccDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumAmountDoc" 
-                valWidth="100" cntMargin="425,0,0,0" valBinding="True"
+                valWidth="100" cntMargin="522,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumAmountPay" 
-                valWidth="100" cntMargin="525,0,0,0" valBinding="True"
+                valWidth="100" cntMargin="622,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumAmountPan" 
-                valWidth="100" cntMargin="625,0,0,0" valBinding="True"
+                valWidth="100" cntMargin="722,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumAmountDeu" 
-                valWidth="100" cntMargin="725,0,0,0" valBinding="True"
+                valWidth="100" cntMargin="822,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
         </Grid>

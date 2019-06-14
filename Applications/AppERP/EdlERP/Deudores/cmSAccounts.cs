@@ -13,6 +13,8 @@ namespace EdlERP.Deudores
         private string _doc;
         private int _customerid;
         private DateTime _docdate;
+        private DateTime _expdate;
+        private int _expdays;
         private decimal _amountdoc;
         private decimal _amountpay;
         private decimal _amountpan;
@@ -31,6 +33,16 @@ namespace EdlERP.Deudores
         {
             get { return _docdate; }
             set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public DateTime ExpDate
+        {
+            get { return _expdate; }
+            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+        }
+        public int ExpDays
+        {
+            get { return _expdays; }
+            set { _expdays = value; RaisePropertyChanged("ExpDays"); }
         }
         public int CustomerID
         {
@@ -90,7 +102,10 @@ namespace EdlERP.Deudores
                     case "C":
                         retval = "CONVOCATORIA";
                         break;
-                    case "V":
+                    case "G":
+                        retval = "GESTION";
+                        break;
+                    case "R":
                         retval = "REVISION";
                         break;
                     case "Q":

@@ -19,21 +19,34 @@ namespace BrlERP.Acreedores
                 DalERP.Acreedores.daAccountManagement oDal = new DalERP.Acreedores.daAccountManagement();
                 DataTable dt = oDal.GetData(obj.SupplierID, obj.StateSearch,
                     Bdl256.fnHelper.DateToYYYYMMDD(obj.DateIni), Bdl256.fnHelper.DateToYYYYMMDD(obj.DateEnd));
+                int DocID = 0;
+                EdlERP.Acreedores.cmAccountManagementDoc oEntity = new EdlERP.Acreedores.cmAccountManagementDoc();
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Acreedores.cmAccountManagementDoc oEntity = new EdlERP.Acreedores.cmAccountManagementDoc();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
-                    oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
-                    oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
-                    oEntity.State = dr["State"].ToString().Trim();
-                    oEntity.Note = dr["Note"].ToString().Trim();
-                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
-                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
-                    oEntities.Add(oEntity);
+                    if (DocID != Bdl256.fnHelper.ConvertToInt32(dr["DocID"]))
+                    {
+                        if (DocID != 0) oEntities.Add(oEntity);
+                        DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                        oEntity = new EdlERP.Acreedores.cmAccountManagementDoc();
+                        oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                        oEntity.Doc = dr["Doc"].ToString().Trim();
+                        oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                        oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                        oEntity.ExpDays = Bdl256.fnHelper.ConvertToInt32(dr["ExpDays"]);
+                        oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
+                        oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
+                        oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
+                        oEntity.State = dr["State"].ToString().Trim();
+                        oEntity.Note = dr["Note"].ToString().Trim();
+                    }
+                    EdlERP.Acreedores.dgAccountManagementHis oHistory = new EdlERP.Acreedores.dgAccountManagementHis();
+                    oHistory.CreUser = dr["CreUser"].ToString().Trim();
+                    oHistory.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oHistory.State = dr["State"].ToString().Trim();
+                    oHistory.Note = dr["Note"].ToString().Trim();
+                    oEntity.History.Add(oHistory);
                 }
+                if (DocID != 0) oEntities.Add(oEntity);
                 oCollection.AddRange(oEntities.OrderBy(x => x.DocDate).ThenBy(x => x.Doc));
                 oEntities = null;
             }

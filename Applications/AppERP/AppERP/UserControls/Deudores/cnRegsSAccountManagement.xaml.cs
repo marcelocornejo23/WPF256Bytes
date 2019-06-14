@@ -108,23 +108,6 @@ namespace AppERP
             EdlERP.Deudores.cmAccountManagement obj = (EdlERP.Deudores.cmAccountManagement)_oEntContext;
             if (obj.State == null || obj.Note == null)
                 RetVal = "DEBE SELECCIONAR EL ESTADO QUE DESEA APLICAR E INCLUIR EN OBSERVACIONES UN COMENTARIO SOBRE ESTE REGISTRO";
-            else
-            {
-                if (obj.StateSearch == obj.State)
-                    RetVal = "EL ESTADO A APLICAR DEBE SER DIFERENTE AL ESTADO SELECCIONADO PARA LA BUSQUEDA DE LOS COMPROBANTES";
-                else
-                {
-                    RetVal = "NO SE HA INGRESADO NINGUN RENGLON VALIDO EN LA GRILLA";
-                    for (int i = 0; i < obj.Docs.Count; i++)
-                    {
-                        if (obj.Docs[i].DocID != 0)
-                        {
-                            RetVal = "";
-                            break;
-                        }
-                    }
-                }
-            }
             return RetVal;
         }
         #endregion
@@ -175,7 +158,7 @@ namespace AppERP
                     DataGridRow row = dep as DataGridRow;
                     if (row.DetailsVisibility == Visibility.Collapsed)
                     {
-                        row.Height = 100;
+                        row.Height = 200;
                         row.DetailsVisibility = Visibility.Visible;
                     }
                     else

@@ -13,16 +13,19 @@ Create Procedure [pur].[uspGetRegsAccountManagement]
 	)
 As
 Begin
-	Select a.DocID,a.Doc,a.DocDate,a.AmountDoc,a.AmountPay,a.AmountPan,a.State,
-		CreUser=(Select Top 1 CreUser  From [pur].[AccountManagement] 
-			Where DocID=a.DocID	Order By CreDate Desc),
-		CreDate=(Select Top 1 CreDate  From [pur].[AccountManagement] 
-			Where DocID=a.DocID	Order By CreDate Desc),
-		Note=(Select Top 1 Note  From [pur].[AccountManagement] 
-			Where DocID=a.DocID	Order By CreDate Desc)
+	Select a.DocID,a.Doc,a.DocDate,a.ExpDate,
+		ExpDays=datediff(day,a.ExpDate,GetDate()),
+		a.AmountDoc,a.AmountPay,a.AmountPan,
+		State=case when c.State is null then a.State else c.State end,
+		Note=isnull(c.Note,''),CreUser=isnull(c.CreUser,''),c.CreDate
 		From [pur].[Accounts] a
-		Where a.SupplierID=@SupplierID and a.State=@State
+		Left Outer Join [pur].[AccountManagementDocs] b On a.DocID=b.DocID
+		Left Outer Join [pur].[AccountManagement] c On b.ManageID=c.ManageID
+		Where a.SupplierID=@SupplierID 
+			and (a.State=@State Or @State='')
 			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+			and a.AmountDoc>a.AmountPay+a.AmountPan
+		Order By a.DocDate,a.Doc,c.CreDate Desc
 End
 GO
 

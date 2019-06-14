@@ -13,6 +13,8 @@ namespace EdlERP.Acreedores
         private string _doc;
         private int _supplierid;
         private DateTime _docdate;
+        private DateTime _expdate;
+        private int _expdays;
         private decimal _amountdoc;
         private decimal _amountpay;
         private decimal _amountpan;
@@ -31,6 +33,16 @@ namespace EdlERP.Acreedores
         {
             get { return _docdate; }
             set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public DateTime ExpDate
+        {
+            get { return _expdate; }
+            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+        }
+        public int ExpDays
+        {
+            get { return _expdays; }
+            set { _expdays = value; RaisePropertyChanged("ExpDays"); }
         }
         public int SupplierID
         {

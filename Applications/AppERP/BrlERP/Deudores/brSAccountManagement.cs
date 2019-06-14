@@ -31,13 +31,15 @@ namespace BrlERP.Deudores
                         oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                         oEntity.Doc = dr["Doc"].ToString().Trim();
                         oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                        oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                        oEntity.ExpDays = Bdl256.fnHelper.ConvertToInt32(dr["ExpDays"]);
                         oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                         oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                         oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
                         oEntity.State = dr["State"].ToString().Trim();
                         oEntity.Note = dr["Note"].ToString().Trim();
                     }
-                    EdlERP.Deudores.enAccountManagementHis oHistory = new EdlERP.Deudores.enAccountManagementHis();
+                    EdlERP.Deudores.dgAccountManagementHis oHistory = new EdlERP.Deudores.dgAccountManagementHis();
                     oHistory.CreUser = dr["CreUser"].ToString().Trim();
                     oHistory.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oHistory.State = dr["State"].ToString().Trim();
