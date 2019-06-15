@@ -27,7 +27,7 @@ Create Procedure [pur].[uspRepAccountsPen]
 As
 Begin
 	Begin Try
-		Select a.Doc,Note='',a.DocDate,a.ExpDate,
+		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			ExpDays=datediff(day,a.ExpDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
@@ -56,7 +56,7 @@ Begin
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 		Union
-		Select a.Doc,Note='',a.DocDate,a.ExpDate,
+		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			ExpDays=0,
 			AmountDoc=a.AmountDoc*-1,
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
@@ -99,7 +99,7 @@ Create Procedure [pur].[uspRepAccountsExp]
 As
 Begin
 	Begin Try
-		Select a.Doc,Note='',a.DocDate,a.ExpDate,
+		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			ExpDays=datediff(day,a.ExpDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
@@ -128,7 +128,7 @@ Begin
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 		Union
-		Select a.Doc,Note='',a.DocDate,a.ExpDate,
+		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			ExpDays=0,
 			AmountDoc=a.AmountDoc*-1,
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
@@ -196,7 +196,7 @@ Begin
 			Having sum(case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end)>0
 		Union
-		Select a.Doc,Note='',a.DocDate,a.ExpDate,
+		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else 0 end,
 			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then 0 else a.AmountDoc end,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
@@ -217,7 +217,7 @@ Begin
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 		Union
-		Select a.Doc,Note='',a.DocDate,a.ExpDate,
+		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			AmountDeb=0,AmountHab=a.AmountDoc,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
