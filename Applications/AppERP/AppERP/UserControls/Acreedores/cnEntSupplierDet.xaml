@@ -23,7 +23,10 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="1" x:Name="SupplierID" 
             cntTabOrder="1" cntMargin="50,0,0,0"
@@ -106,25 +109,52 @@
             valBinding="true" 
             valWidth="175"
             Style="{DynamicResource accIngBTypeStyle}"/>
-        <cc:ccLblTextBox Grid.Row="11" x:Name="GciaInsc" 
+        <cc:ccLblDatePicker Grid.Row="11" x:Name="IngBExcIni" 
+            Key="Gcia. Exclusion:" lblWidth="100"
+            valBinding="True"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="11" x:Name="IngBExcEnd" 
+            Key="Hasta:" lblWidth="50" cntMargin="175,0,0,0"
+            cntTabOrder="17" valBinding="True"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblTextBox Grid.Row="11" x:Name="IngBExcPer" 
+            Key="Porcentaje:" cntMargin="265,0,0,0"   
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="12" x:Name="GciaInsc" 
             cntTabOrder="13"
             valBinding="True"     
             Style="{DynamicResource accGciaInscStyle}"/>
-        <local:ccCboInscGciasTypes Grid.Row="11" x:Name="GciaTypeID" 
+        <local:ccCboInscGciasTypes Grid.Row="12" x:Name="GciaTypeID" 
             cntMargin="195,0,10,0"
             cntTabOrder="14"
             valBinding="true" 
             valWidth="175"
             Style="{DynamicResource accGciaTypeStyle}"/>
-        <cc:ccLblTextBox Grid.Row="12" x:Name="GciaComm" 
+        <cc:ccLblTextBox Grid.Row="13" x:Name="GciaComm" 
             Key="Gcia. Comision:"    
             Style="{DynamicResource wpfDisc2DecStyle}"/>
-        <local:ccCboGciasInscTypes Grid.Row="12" x:Name="GciaInscID" 
+        <local:ccCboGciasInscTypes Grid.Row="13" x:Name="GciaInscID" 
             cntMargin="195,0,10,0" Key="Insc:"
             cntTabOrder="16"
             valBinding="true" 
             valWidth="175"
             Style="{DynamicResource accGciaTypeStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="14" x:Name="GciaExcIni" 
+            Key="Gcia. Exclusion:" lblWidth="100"
+            valBinding="True"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="14" x:Name="GciaExcEnd" 
+            Key="Hasta:" lblWidth="50" cntMargin="175,0,0,0"
+            cntTabOrder="17" valBinding="True"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblTextBox Grid.Row="14" x:Name="GciaExcPer" 
+            Key="Porcentaje:" cntMargin="265,0,0,0"   
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="15" x:Name="GciaIvaE" 
+            Key="Gcia. Tasa Iva:" 
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
     </Grid>
 </ui:ucDocDet>
 
