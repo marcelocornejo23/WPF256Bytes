@@ -182,5 +182,13 @@ namespace AppERP
             }
         }
         #endregion
+
+        #region dtgParent_SelectionChanged
+        private void dtgParent_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            EdlERP.Deudores.cmAccountManagement obj = (EdlERP.Deudores.cmAccountManagement)_oEntContext;
+            obj.State = obj.Docs[dtgParent.SelectedIndex].State;
+        }
+        #endregion
     }
 }

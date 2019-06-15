@@ -126,13 +126,13 @@
                 <Setter Property="Foreground" Value="DarkSlateGray"/>
             </DataTrigger>
 
-            <!--quebranto-->
-            <DataTrigger Binding="{Binding Flag}" Value="Q">
-                <Setter Property="Background" Value="OrangeRed" />
+            <!--perdida-->
+            <DataTrigger Binding="{Binding Flag}" Value="P">
+                <Setter Property="Background" Value="Red" />
                 <Setter Property="Foreground" Value="White"/>
             </DataTrigger>
             <!--proceso-->
-            <DataTrigger Binding="{Binding Flag}" Value="P">
+            <DataTrigger Binding="{Binding Flag}" Value="O">
                 <Setter Property="Background" Value="Yellow"/>
                 <Setter Property="Foreground" Value="White"/>
             </DataTrigger>

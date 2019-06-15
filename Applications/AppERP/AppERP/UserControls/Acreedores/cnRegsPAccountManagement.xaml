@@ -79,8 +79,8 @@
                     cntDocTyp="AC" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
-                    Content="INICIAR" ToolTip="Iniciar"         
-                    Width="70" Margin="540,0,0,0" 
+                    Content="BUSCAR" ToolTip="Buscar"         
+                    Width="90" Margin="520,0,0,0" 
                     Click="btnBegin_Click" VerticalAlignment="Top"           
                     Style="{DynamicResource ButtonStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
@@ -103,6 +103,7 @@
             </Grid.RowDefinitions>
             <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="985" Height="300" 
                 MouseDoubleClick="dtgParent_MouseDoubleClick" 
+                SelectionChanged="dtgParent_SelectionChanged"
                 RowDetailsTemplate="{StaticResource AccountManagementDetailTemplate}" 
                 RowDetailsVisibilityMode="Collapsed" CanUserAddRows="False"
                 RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"                               
