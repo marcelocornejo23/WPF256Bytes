@@ -95,6 +95,7 @@ namespace AppERP
         {
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+            obj.Entity = oSupplier;
             btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
             if (oSupplier.Name != null)
             {
@@ -106,13 +107,6 @@ namespace AppERP
                 {
                     obj.SupplierID = oSupplier.SupplierID;
                     obj.SupplierName = oSupplier.Name;
-                    obj.Cuit = oSupplier.Cuit;
-                    obj.IvaID = oSupplier.IvaID;
-                    obj.Address = oSupplier.Address;
-                    obj.CityName = oSupplier.CityName;
-                    obj.PostalCode = oSupplier.PostalCode;
-                    obj.ProvinceName = oSupplier.ProvinceName;
-                    obj.IvaName = oSupplier.IvaName;
                     BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
                     oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
                     //REVISAR NO PASA SI ES UPDATE

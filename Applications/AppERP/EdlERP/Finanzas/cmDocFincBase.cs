@@ -1406,83 +1406,10 @@ namespace EdlERP.Finanzas
     #region cmDocFincBInv
     public class cmDocFincBInv : cmDocFincBase
     {
-        #region Fields
-        private decimal _amountvar;
-        private decimal _amountdif;
-        private DateTime _dateini;
-        private DateTime _dateend;
-        private string _cuit;
-        private int _ivaid;
-        private string _ivaname;
-        private string _provinceid;
-        private string _cityname;
-        private string _address;
-        private string _postalcode;
-        private string _provincename;
-        #endregion
-
-        #region Properties
-        public decimal AmountVar
-        {
-            get { return _amountvar; }
-            set { _amountvar = value; RaisePropertyChanged("AmountVar"); }
-        }
-        public decimal AmountDif
-        {
-            get { return _amountdif; }
-            set { _amountdif = value; RaisePropertyChanged("AmountDif"); }
-        }
-        public DateTime DateIni
-        {
-            get { return _dateini; }
-            set { _dateini = value; RaisePropertyChanged("DateIni"); }
-        }
-        public DateTime DateEnd
-        {
-            get { return _dateend; }
-            set { _dateend = value; RaisePropertyChanged("DateEnd"); }
-        }
-        public string Cuit
-        {
-            get { return _cuit; }
-            set { _cuit = value; RaisePropertyChanged("Cuit"); }
-        }
-        public int IvaID
-        {
-            get { return _ivaid; }
-            set { _ivaid = value; RaisePropertyChanged("IvaID"); }
-        }
-        public string IvaName
-        {
-            get { return _ivaname; }
-            set { _ivaname = value; RaisePropertyChanged("IvaName"); }
-        }
-        public string ProvinceID
-        {
-            get { return _provinceid; }
-            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
-        }
-        public string CityName
-        {
-            get { return _cityname; }
-            set { _cityname = value; RaisePropertyChanged("CityName"); }
-        }
-        public string Address
-        {
-            get { return _address; }
-            set { _address = value; RaisePropertyChanged("Address"); }
-        }
-        public string PostalCode
-        {
-            get { return _postalcode; }
-            set { _postalcode = value; RaisePropertyChanged("PostalCode"); }
-        }
-        public string ProvinceName
-        {
-            get { return _provincename; }
-            set { _provincename = value; RaisePropertyChanged("ProvinceName"); }
-        }
-        #endregion
+        public DateTime DateIni;
+        public DateTime DateEnd;
+        public decimal AmountVar;
+        public decimal AmountDif;
 
         #region Detail
         public Edl256.FullObservableCollection<dgInvoices> Invoices = new Edl256.FullObservableCollection<dgInvoices>();

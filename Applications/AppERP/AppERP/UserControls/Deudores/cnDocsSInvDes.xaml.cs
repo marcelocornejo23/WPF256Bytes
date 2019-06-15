@@ -86,6 +86,7 @@ namespace AppERP
         {
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+            obj.Entity = oCustomer;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 //lo debe hacer solo en edicion o consulta y despues edicion

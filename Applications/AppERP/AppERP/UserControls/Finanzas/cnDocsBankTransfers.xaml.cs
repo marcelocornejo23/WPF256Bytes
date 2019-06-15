@@ -83,6 +83,7 @@ namespace AppERP
         {
             EdlERP.cmBankAccount oBankAccount = (EdlERP.cmBankAccount)oEntity;
             EdlERP.Finanzas.cmDocBankTransfer obj = (EdlERP.Finanzas.cmDocBankTransfer)_oEntContext;
+            obj.Entity = oBankAccount;
             if (oBankAccount.Name != null)
             {
                 obj.AccDeuID = oBankAccount.AccountID;

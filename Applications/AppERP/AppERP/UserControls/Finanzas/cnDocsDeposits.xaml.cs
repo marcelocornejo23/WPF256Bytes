@@ -91,6 +91,7 @@ namespace AppERP
         {
             EdlERP.cmBankAccount oBankAccount = (EdlERP.cmBankAccount)oEntity;
             EdlERP.Finanzas.cmDocDeposits obj = (EdlERP.Finanzas.cmDocDeposits)_oEntContext;
+            obj.Entity = oBankAccount;
             btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
             if (oBankAccount.Name != null)
             {

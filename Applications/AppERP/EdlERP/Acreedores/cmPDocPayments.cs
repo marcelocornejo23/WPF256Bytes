@@ -10,16 +10,13 @@ namespace EdlERP.Acreedores
     {
         public bool EnabledRetGanancias;
         public bool EnabledRetIngBrutos;
+        public decimal AmountRetGcia;
+        public decimal AmountRetIngB;
 
         #region Fields
         private int _supplierid;
         private string _suppliername;
         private int _supppayid;
-        private int _gciatypeid;
-        private int _gciainscid;
-        private decimal _gciacomm;
-        private decimal _amountretgcia;
-        private decimal _amountretib;
         #endregion
 
         #region Properties
@@ -37,31 +34,6 @@ namespace EdlERP.Acreedores
         {
             get { return _supppayid; }
             set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
-        }
-        public int GciaTypeID
-        {
-            get { return _gciatypeid; }
-            set { _gciatypeid = value; RaisePropertyChanged("GciaTypeID"); }
-        }
-        public int GciaInscID
-        {
-            get { return _gciainscid; }
-            set { _gciainscid = value; RaisePropertyChanged("GciaInscID"); }
-        }
-        public decimal GciaComm
-        {
-            get { return _gciacomm; }
-            set { _gciacomm = value; RaisePropertyChanged("GciaComm"); }
-        }
-        public decimal AmountRetGcia
-        {
-            get { return _amountretgcia; }
-            set { _amountretgcia = value; RaisePropertyChanged("AmountRetGcia"); }
-        }
-        public decimal AmountRetIb
-        {
-            get { return _amountretib; }
-            set { _amountretib = value; RaisePropertyChanged("AmountRetIb"); }
         }
         #endregion
 
@@ -108,14 +80,68 @@ namespace EdlERP.Acreedores
         #region SetRetGanancias
         private void SetRetGanancias()
         {
-
+            EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)Entity;
+            AmountRetGcia = 0;
+            if (oSupplier.GciaInscID != 3)
+            {
+                DateTime ExcIni = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcIni);
+                DateTime ExcEnd = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcEnd);
+                decimal ExcPer = DocDate >= ExcIni & DocDate <= ExcEnd ? oSupplier.GciaExcPer : 0;
+                if (ExcPer != 100)
+                {
+                    decimal AmountPayInv = 0;
+                    if (oSupplier.GciaComm > 0) Math.Round(AmountPayInv * oSupplier.GciaComm / 100, 2);
+                    if (AmountPayInv > 0)
+                    {
+                        enParGanancias ParGcias = new enParGanancias();
+                        foreach (enParGanancias item in ParGanancias.Where(x => x.GciaTypeID == oSupplier.GciaTypeID & x.GciaInscID == oSupplier.GciaInscID))
+                        {
+                            if (oSupplier.GciaTypeID < 3)
+                            {
+                                ParGcias = item;
+                                break;
+                            }
+                            else
+                            {
+                                if (AmountPayInv - item.MinimoNoImponible >= item.EscalaMinimo & AmountPayInv - item.MinimoNoImponible <= item.EscalaMaximo)
+                                {
+                                    ParGcias = item;
+                                    break;
+                                }
+                            }
+                        }
+                        if (AmountPayInv >= ParGcias.MinimoNoImponible)
+                        {
+                            AmountRetGcia = Math.Round((ParGcias.AmountPayM + AmountPayInv - ParGcias.MinimoNoImponible -
+                                ParGcias.EscalaMinimo) * ParGcias.Tasa / 100, 2) - ParGcias.AmountRetM - ParGcias.EscalaMontoFijo;
+                            if (ExcPer > 0) Math.Round(AmountRetGcia * ExcPer / 100, 2);
+                            if (AmountRetGcia < 0 || AmountRetGcia < ParGcias.MinimoRetencion) AmountRetGcia = 0;
+                        }
+                    }
+                }
+            }
         }
         #endregion
 
         #region SetRetIngBrutos
         private void SetRetIngBrutos()
         {
+            EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)Entity;
+            AmountRetIngB = 0;
+            if (oSupplier.IngBTypeID != 3 & oSupplier.IngBTypeID != 6)
+            {
+                DateTime ExcIni = Edl256.Helper.ConvertToDateTime(oSupplier.IngBExcIni);
+                DateTime ExcEnd = Edl256.Helper.ConvertToDateTime(oSupplier.IngBExcEnd);
+                decimal ExcPer = DocDate >= ExcIni & DocDate <= ExcEnd ? oSupplier.IngBExcPer : 0;
+                if (ExcPer != 100)
+                {
+                    decimal AmountPayInv = 0;
+                    if (AmountPayInv > 0)
+                    {
 
+                    }
+                }
+            }
         }
         #endregion
 

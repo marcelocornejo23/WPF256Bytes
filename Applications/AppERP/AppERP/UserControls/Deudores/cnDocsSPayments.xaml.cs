@@ -93,6 +93,7 @@ namespace AppERP
         {
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            obj.Entity = oCustomer;
             btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
             if (oCustomer.Name != null)
             {
@@ -106,13 +107,13 @@ namespace AppERP
                 {
                     obj.CustomerID = oCustomer.CustomerID;
                     obj.CustomerName = oCustomer.Name;
-                    obj.Cuit = oCustomer.Cuit;
-                    obj.IvaID = oCustomer.IvaID;
-                    obj.Address = oCustomer.Address;
-                    obj.CityName = oCustomer.CityName;
-                    obj.PostalCode = oCustomer.PostalCode;
-                    obj.ProvinceName = oCustomer.ProvinceName;
-                    obj.IvaName = oCustomer.IvaName;
+                    //obj.Cuit = oCustomer.Cuit;
+                    //obj.IvaID = oCustomer.IvaID;
+                    //obj.Address = oCustomer.Address;
+                    //obj.CityName = oCustomer.CityName;
+                    //obj.PostalCode = oCustomer.PostalCode;
+                    //obj.ProvinceName = oCustomer.ProvinceName;
+                    //obj.IvaName = oCustomer.IvaName;
                     obj.PayTypeID = oCustomer.PayTypeID;
                     obj.PayTypeName = oCustomer.PayTypeName;
                     BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
@@ -550,9 +551,10 @@ namespace AppERP
         private string NCSetFinc()
         {
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            EdlERP.cmCustomer oEntity = (EdlERP.cmCustomer)obj.Entity;
             EdlERP.Deudores.cmDocInvDes objNC = obj.NCFinc;
             objNC.CustomerID = obj.CustomerID;
-            objNC.IvaID = obj.IvaID;
+            objNC.IvaID = oEntity.IvaID;
             string RetVal = NCGetParameters(objNC);
             if (String.IsNullOrEmpty(RetVal))
             {

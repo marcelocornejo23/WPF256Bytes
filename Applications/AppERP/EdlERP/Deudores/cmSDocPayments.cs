@@ -209,6 +209,7 @@ namespace EdlERP.Deudores
         #region SetNCFinc
         public void SetNCFinc()
         {
+            EdlERP.cmCustomer oEntity = (EdlERP.cmCustomer)Entity;
             NCFinc.AccAcrID = AccAcrID;
             NCFinc.AccAcrName = AccAcrName;
             NCFinc.AccDeuID = AccDeuID;
@@ -216,17 +217,17 @@ namespace EdlERP.Deudores
             NCFinc.CustomerID = CustomerID;
             NCFinc.CustomerName = CustomerName;
             NCFinc.CustPayID = CustPayID;
-            NCFinc.Cuit = Cuit;
-            NCFinc.IvaID = IvaID;
-            NCFinc.IvaName = IvaName;
+            NCFinc.Cuit = oEntity.Cuit;
+            NCFinc.IvaID = oEntity.IvaID;
+            NCFinc.IvaName = oEntity.IvaName;
             NCFinc.PayTypeID = PayTypeID;
             NCFinc.PayTypeName = PayTypeName;
-            NCFinc.Address = Address;
-            NCFinc.CityName = CityName;
-            NCFinc.PostalCode = PostalCode;
-            NCFinc.ProvinceID = ProvinceID;
-            NCFinc.ProvinceName = ProvinceName;
-            NCFinc.ProvinceID = ProvinceID;
+            NCFinc.Address = oEntity.Address;
+            NCFinc.CityName = oEntity.CityName;
+            NCFinc.PostalCode = oEntity.PostalCode;
+            NCFinc.ProvinceID = oEntity.ProvinceID;
+            NCFinc.ProvinceName = oEntity.ProvinceName;
+            NCFinc.ProvinceID = oEntity.ProvinceID;
             NCFinc.Gln = "";
             NCFinc.Note = "";
             NCFinc.NoteFooter = "";

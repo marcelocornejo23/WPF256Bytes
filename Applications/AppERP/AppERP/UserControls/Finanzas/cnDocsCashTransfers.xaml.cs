@@ -83,6 +83,7 @@ namespace AppERP
         {
             EdlERP.cmCash oCash = (EdlERP.cmCash)oEntity;
             EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
+            obj.Entity = oCash;
             if (oCash.Name != null)
             {
                 obj.AccDeuID = oCash.AccountID;
