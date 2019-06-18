@@ -118,7 +118,7 @@
             cntTabOrder="17" valBinding="True"
             Style="{DynamicResource wpfDateStyle}"/>
         <cc:ccLblTextBox Grid.Row="11" x:Name="IngBExcPer" 
-            Key="Porcentaje:" cntMargin="265,0,0,0"   
+            Key="Porcentaje:" cntMargin="260,0,0,0"   
             Style="{DynamicResource wpfDisc2DecStyle}"/>
 
         <cc:ccLblTextBox Grid.Row="12" x:Name="GciaInsc" 
@@ -149,12 +149,15 @@
             cntTabOrder="17" valBinding="True"
             Style="{DynamicResource wpfDateStyle}"/>
         <cc:ccLblTextBox Grid.Row="14" x:Name="GciaExcPer" 
-            Key="Porcentaje:" cntMargin="265,0,0,0"   
+            Key="Porcentaje:" cntMargin="260,0,0,0"   
             Style="{DynamicResource wpfDisc2DecStyle}"/>
 
         <cc:ccLblTextBox Grid.Row="15" x:Name="GciaIvaE" 
             Key="Gcia. Tasa Iva:" 
             Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="15" x:Name="GciaIvaM" 
+            Key="Gcia.Med.Tasa Iva:" cntMargin="260,0,0,0"
+            Style="{DynamicResource wpfDisc2DecStyle}"/>        
     </Grid>
 </ui:ucDocDet>
 

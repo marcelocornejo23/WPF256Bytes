@@ -300,6 +300,8 @@ namespace BrlERP.Acreedores
                         oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                         oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                         oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
+                        oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
+                        oEntity.AmountIvc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountIvc"]);
                         oEntities.Add(oEntity);
                     }
                 }

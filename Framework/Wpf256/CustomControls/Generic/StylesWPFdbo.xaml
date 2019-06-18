@@ -107,7 +107,7 @@
 
     <Style x:Key="wpfDisc2DecStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
-        <Setter Property="valWidth" Value="35"/>
+        <Setter Property="valWidth" Value="40"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
         <Setter Property="txtStringFormatDisabled" Value="0.00;;#"/>
         <Setter Property="txtStringFormatEnabled" Value="0.00;;#"/>

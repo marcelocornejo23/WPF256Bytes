@@ -142,6 +142,7 @@ namespace BrlERP
                     oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
                     oEntity.GciaComm = Bdl256.fnHelper.ConvertToDecimal(dr["GciaComm"]);
                     oEntity.GciaIvaE = Bdl256.fnHelper.ConvertToDecimal(dr["GciaIvaE"]);
+                    oEntity.GciaIvaM = Bdl256.fnHelper.ConvertToDecimal(dr["GciaIvaM"]);
                     oEntity.GciaExcIni = Bdl256.fnHelper.ConvertToDateTime(dr["GciaExcIni"]);
                     oEntity.GciaExcEnd = Bdl256.fnHelper.ConvertToDateTime(dr["GciaExcEnd"]);
                     oEntity.GciaExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["GciaExcPer"]);
@@ -428,6 +429,7 @@ namespace BrlERP
                     oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
                     oEntity.GciaComm = Bdl256.fnHelper.ConvertToDecimal(dr["GciaComm"]);
                     oEntity.GciaIvaE = Bdl256.fnHelper.ConvertToDecimal(dr["GciaIvaE"]);
+                    oEntity.GciaIvaM = Bdl256.fnHelper.ConvertToDecimal(dr["GciaIvaM"]);
                     oEntity.GciaExcIni = Bdl256.fnHelper.ConvertToDateTime(dr["GciaExcIni"]);
                     oEntity.GciaExcEnd = Bdl256.fnHelper.ConvertToDateTime(dr["GciaExcEnd"]);
                     oEntity.GciaExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["GciaExcPer"]);

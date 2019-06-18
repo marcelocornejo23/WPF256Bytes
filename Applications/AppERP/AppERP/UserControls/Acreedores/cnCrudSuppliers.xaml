@@ -193,12 +193,12 @@
                     <cc:ccLblTextBox Grid.Row="5" x:Name="Discount1" 
                         Key="Descuentos Generales:" lblWidth="115"    
                         cntTabOrder="3"
-                        valBinding="True" cntMargin="150,0,0,0"     
+                        valBinding="True" cntMargin="145,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="5" x:Name="Discount2" 
                         Key=" + "  lblWidth="20"   
                         cntTabOrder="3"
-                        valBinding="True" cntMargin="320,0,0,0"     
+                        valBinding="True" cntMargin="310,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="DaysFin" 
                         cntTabOrder="4" Key="Bonificacion (Dias):" 
@@ -208,7 +208,7 @@
                     <cc:ccLblTextBox Grid.Row="6" x:Name="DiscFinc" 
                         Key="Descuento Financiero:" lblWidth="115"    
                         cntTabOrder="3"
-                        valBinding="True" cntMargin="150,0,0,0"     
+                        valBinding="True" cntMargin="145,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>                    
                     <erp:ccCboBanks Grid.Row="7" x:Name="BankID" 
                         cntTabOrder="14"
@@ -337,7 +337,7 @@
                         cntTabOrder="17" valBinding="True"
                         Style="{DynamicResource wpfDateStyle}"/>
                     <cc:ccLblTextBox Grid.Row="4" x:Name="IngBExcPer" 
-                        Key="Porcentaje:" cntMargin="290,0,0,0"   
+                        Key="Porcentaje:" cntMargin="285,0,0,0"   
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
 
 
@@ -366,7 +366,7 @@
                         cntTabOrder="17" valBinding="True"
                         Style="{DynamicResource wpfDateStyle}"/>
                     <cc:ccLblTextBox Grid.Row="7" x:Name="GciaExcPer" 
-                        Key="Porcentaje:" cntMargin="290,0,0,0"   
+                        Key="Porcentaje:" cntMargin="285,0,0,0"   
                         Style="{DynamicResource wpfDisc2DecStyle}"/>                    
 
 
@@ -380,7 +380,7 @@
 
                     <cc:ccLblTextBox Grid.Row="9" x:Name="GciaIvaE" 
                         Key="Gcia.Iva:" lblWidth="50"
-                        cntMargin="340,0,0,0" 
+                        cntMargin="335,0,0,0" 
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
 
                     <erp:ccCboAccounts Grid.Row="10" x:Name="AccAcrID" 
@@ -390,6 +390,12 @@
                         valWidth="205"         
                         cntIsRequired="true"
                         Style="{DynamicResource accAccountStyle}"/>
+
+                    <cc:ccLblTextBox Grid.Row="10" x:Name="GciaIvaM" 
+                        Key="Gcia.Med.Iva:" lblWidth="75"
+                        cntMargin="310,0,0,0" 
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
+
                     <cc:ccLblTextBox Grid.Row="11" x:Name="Cai" 
                         cntTabOrder="8" valBinding="True"     
                         Style="{DynamicResource accCaiStyle}"/>

@@ -174,7 +174,7 @@
                         <cc:ccLblTextBox Grid.Row="1" x:Name="DaysFin" 
                             cntTabOrder="4" Key="Vto.:" lblWidth="30"
                             valBinding="True" valWidth="30" txtMaxLength="3"
-                            txtStringFormatEnabled="###" cntMargin="135,0,0,0"
+                            txtStringFormatEnabled="###" cntMargin="140,0,0,0"
                             txtStringFormatDisabled="###;;###"  
                             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     </Grid>

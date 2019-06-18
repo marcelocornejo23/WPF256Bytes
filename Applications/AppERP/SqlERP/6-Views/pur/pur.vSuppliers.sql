@@ -7,7 +7,7 @@ As
 	Select a.supplierid,a.name,a.active,a.enabled,a.supptypeid,a.paytypeid,
 		a.admdoc,a.taxname,a.cuit,a.ivaid,
 		a.gciatypeid,a.gciainsc,a.gciainscid,a.gciacomm,
-		a.gciaivae,a.gciaexcini,a.gciaexcend,a.gciaexcper,
+		a.gciaivae,a.gciaivam,a.gciaexcini,a.gciaexcend,a.gciaexcper,
 		a.ingbtypeid,a.ingbinsc,a.ingbexcini,a.ingbexcend,a.ingbexcper,
 		a.accdeuid,a.accacrid,cai,caiexp,bankid,bankaccount,cbu,
 		a.addressstreet,a.addressnumber,a.addressfloor,

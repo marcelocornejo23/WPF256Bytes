@@ -36,6 +36,7 @@ CREATE TABLE [pur].[Suppliers](
 	[GciaInsc] [acc].[GciaInsc] NOT NULL,
 	[GciaComm] [acc].[GciaComm] NOT NULL,
 	[GciaIvaE] [smallmoney] NOT NULL Default(0),
+	[GciaIvaM] [smallmoney] NOT NULL Default(0),
 	[GciaExcIni] [date] NULL,
 	[GciaExcEnd] [date] NULL,
 	[GciaExcPer] [smallmoney] NOT NULL Default(0),

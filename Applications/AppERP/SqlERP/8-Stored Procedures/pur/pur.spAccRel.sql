@@ -18,6 +18,9 @@ Begin
 			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
 			DiscFinc=isnull(b.DiscFinc,0),
+			--AmountTax=b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri,
+			--AmountIvc=case when c.GciaTypeID<>1 then 0 else 
+			--	(a.AmountDoc-(b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri)*b.GciaIvaC
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
 		From [pur].[Accounts] a
 		Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID

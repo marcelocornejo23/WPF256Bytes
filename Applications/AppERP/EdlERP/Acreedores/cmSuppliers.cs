@@ -37,6 +37,7 @@ namespace EdlERP
         private int _gciainscid;
         private decimal _gciacomm;
         private decimal _gciaivae;
+        private decimal _gciaivam;
         private DateTime _gciaexcini;
         private DateTime _gciaexcend;
         private decimal _gciaexcper;
@@ -178,6 +179,11 @@ namespace EdlERP
         {
             get { return _gciaivae; }
             set { _gciaivae = value; RaisePropertyChanged("GciaIvaE"); }
+        }
+        public decimal GciaIvaM
+        {
+            get { return _gciaivam; }
+            set { _gciaivam = value; RaisePropertyChanged("GciaIvaM"); }
         }
         public DateTime GciaExcIni
         {
