@@ -6,7 +6,7 @@ Create View [pur].[vSuppliers]
 As
 	Select a.supplierid,a.name,a.active,a.enabled,a.supptypeid,a.paytypeid,
 		a.admdoc,a.taxname,a.cuit,a.ivaid,IvaName=isnull(e.Name,''),
-		a.gciatypeid,a.gciainsc,a.gciainscid,a.gciacomm,
+		a.gciatypeid,a.gciainsc,a.gciainscid,a.gciacomm,a.gciaivam,
 		a.gciaivae,a.gciaexcini,a.gciaexcend,a.gciaexcper,
 		a.ingbtypeid,a.ingbinsc,a.ingbexcini,a.ingbexcend,a.ingbexcper,
 		a.accdeuid,a.accacrid,
