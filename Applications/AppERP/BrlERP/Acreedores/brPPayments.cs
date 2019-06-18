@@ -169,15 +169,17 @@ namespace BrlERP.Acreedores
         #endregion
 
         #region GetRetGanancias
-        public void GetRetGanancias(EdlERP.cmRetGanancias oEntity,
+        public void GetRetGanancias(List<EdlERP.cmRetGanancias> oCollection, 
             int DocID, string UserLog)
         {
+            List<EdlERP.cmRetGanancias> oEntities = new List<EdlERP.cmRetGanancias>();
             try
             {
                 DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
                 DataTable dt = oDal.GetRetGanancias(DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
+                    EdlERP.cmRetGanancias oEntity = new EdlERP.cmRetGanancias();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
@@ -207,6 +209,7 @@ namespace BrlERP.Acreedores
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                     oEntity.AmountRet = Bdl256.fnHelper.ConvertToDecimal(dr["AmountRet"]);
                 }
+                oCollection.AddRange(oEntities.OrderBy(x => x.DocNum));
             }
             catch (Exception ex)
             {
