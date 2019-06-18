@@ -18,7 +18,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.TaxID,TaxName=a.Name,Active=1,a.ShortName,
+		Select a.TaxID,TaxName=a.Name,Active=1,a.ShortName,a.TaxTypeID,
 			a.AccountID,AccountName=isnull(b.Name,''),
 			Coeficiente=isnull(c.Coeficiente,0),Tasa=isnull(c.Tasa,0),
 			AmountGrav=isnull(c.AmountGrav,0),Amount=isnull(c.AmountTax,0)

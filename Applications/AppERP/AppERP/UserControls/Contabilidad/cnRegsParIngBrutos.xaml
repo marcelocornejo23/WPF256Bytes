@@ -25,7 +25,7 @@
                 <cc:dgTemplateColumn Header="CUENTA VENTAS" Width="240">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding AccountName}" 
+                            <TextBlock Text="{Binding AccVtaName}" 
                                 Style="{DynamicResource dgTemplateTextBlockStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>

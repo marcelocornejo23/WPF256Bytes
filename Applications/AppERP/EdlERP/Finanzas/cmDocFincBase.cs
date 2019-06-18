@@ -747,6 +747,7 @@ namespace EdlERP.Finanzas
     {
         private int _tbankid;
         private int _taxid;
+        private int _taxtypeid;
         private decimal _coeficiente;
         private decimal _tasa;
         private decimal _amountgrav;
@@ -762,6 +763,11 @@ namespace EdlERP.Finanzas
         {
             get { return _tbankid; }
             set { _tbankid = value; RaisePropertyChanged("TBankID"); }
+        }
+        public int TaxTypeID
+        {
+            get { return _taxtypeid; }
+            set { _taxtypeid = value; RaisePropertyChanged("TaxTypeID"); }
         }
         public string TaxName
         {
@@ -1203,6 +1209,7 @@ namespace EdlERP.Finanzas
         private DateTime _docdate;
         private DateTime _findate;
         private decimal _discfinc;
+        private decimal _amountivc;
         private decimal _amounttax;
         private decimal _amountdoc;
         private decimal _amountpay;
@@ -1257,6 +1264,11 @@ namespace EdlERP.Finanzas
             {
                 return Math.Round(AmountDoc * DiscFinc / 100, 2);
             }
+        }
+        public decimal AmountIvc
+        {
+            get { return _amountivc; }
+            set { _amountivc = value; RaisePropertyChanged("AmountIvc"); }
         }
         public decimal AmountTax
         {

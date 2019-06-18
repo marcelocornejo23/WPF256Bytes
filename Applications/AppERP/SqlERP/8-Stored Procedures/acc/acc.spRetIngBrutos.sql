@@ -17,7 +17,7 @@ Begin
 	Begin Try
 		Select a.DocPto,a.DocNum,a.DocID,a.Tasa,a.Coeficiente,
 			a.Minimo,a.IngBTypeID,IngBTypeName=b.Name,
-			RetProvinceID=a.ProvinceID,RetProvinceName=h.Name,
+			RetProvinceID=h.ProvinceID,RetProvinceName=i.Name,
 			a.AmountPay,a.AmountRet,
 			d.DocDate,PayPto=d.DocPto,PayNum=d.DocNum,d.SupplierID,
 			SupplierName=e.Name,e.AddressStreet,e.Cuit,e.IngBInsc,
@@ -29,7 +29,8 @@ Begin
 			Left Outer Join [pur].[Suppliers] e On d.SupplierID=e.SupplierID
 			Left Outer Join [gen].[Cities] f On e.CityID=f.CityID
 			Left Outer Join [acc].[Iva] g On e.IvaID=g.IvaID
-			Left Outer Join [gen].[Provinces] h On a.ProvinceID=h.ProvinceID
+			Left Outer Join [acc].[ParIngBrutos] h On a.TaxID=h.TaxRetID
+			Left Outer Join [gen].[Provinces] i On h.ProvinceID=i.ProvinceID
 			Where a.DocID=@DocID
 		Set @Flag=@@Rowcount
 	End Try
@@ -75,11 +76,11 @@ Begin
 							and DocLet=@DocLet and DocPto=@DocPto
 					Insert Into [acc].[RetIngBrutos]
 						(DocID,DocPto,DocNum,IngBTypeID,Tasa,Coeficiente,
-							Minimo,AmountPay,AmountRet,ProvinceID,UpdUser)
+							Minimo,AmountPay,AmountRet,TaxID,UpdUser)
 						Select @DocID,DocPto,@DocNum+Item-1,IngBTypeID,Tasa,Coeficiente,
-							Minimo,AmountPay,AmountRet,ProvinceID,@UserLog
+							Minimo,AmountPay,AmountRet,TaxID,@UserLog
 							From OpenXml (@iDoc,@XmlPath,2) 
-								With (DocPto int,IngBTypeID int,ProvinceID char(2),
+								With (DocPto int,IngBTypeID int,TaxID int,
 								Tasa smallmoney,Coeficiente smallmoney,item int,
 								Minimo money,AmountPay money,AmountRet money)
 				End
@@ -90,7 +91,7 @@ Begin
 						UpdUser=@UserLog,UpdDate=getdate()
 					From [acc].[RetIngBrutos] y,
 					OpenXml (@iDoc,@XmlPath,2) 
-						With (DocPto int,DocNum int,IngBTypeID int,ProvinceID char(2),
+						With (DocPto int,DocNum int,IngBTypeID int,
 							Tasa smallmoney,Coeficiente smallmoney,
 							Minimo money,AmountPay money,AmountRet money) z
 					Where y.DocPto=z.DocPto and y.DocNum=z.DocNum

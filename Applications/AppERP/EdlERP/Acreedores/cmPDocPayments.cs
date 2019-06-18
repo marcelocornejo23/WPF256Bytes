@@ -12,6 +12,8 @@ namespace EdlERP.Acreedores
         public bool EnabledRetIngBrutos;
         public decimal AmountRetGcia;
         public decimal AmountRetIngB;
+        private int TaxTypeGciaID = 9;
+        private int TaxTypeIngBID = 10;
 
         #region Fields
         private int _supplierid;
@@ -39,7 +41,7 @@ namespace EdlERP.Acreedores
 
         public List<enParGanancias> ParGanancias = new List<enParGanancias>();
         public List<enParIngBrutos> ParIngBrutos = new List<enParIngBrutos>();
-        public cmRetGanancias RetGanancias = new cmRetGanancias();
+        public List<cmRetGanancias> RetGanancias = new List<cmRetGanancias>();
         public List<cmRetIngBrutos> RetIngBrutos = new List<cmRetIngBrutos>();
         public cmDocPayments()
         {
@@ -80,6 +82,7 @@ namespace EdlERP.Acreedores
         #region SetRetGanancias
         private void SetRetGanancias()
         {
+            RetGanancias.Clear();
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)Entity;
             AmountRetGcia = 0;
             if (oSupplier.GciaInscID != 3)
@@ -116,6 +119,30 @@ namespace EdlERP.Acreedores
                                 ParGcias.EscalaMinimo) * ParGcias.Tasa / 100, 2) - ParGcias.AmountRetM - ParGcias.EscalaMontoFijo;
                             if (ExcPer > 0) Math.Round(AmountRetGcia * ExcPer / 100, 2);
                             if (AmountRetGcia < 0 || AmountRetGcia < ParGcias.MinimoRetencion) AmountRetGcia = 0;
+
+                            decimal AmountGrav = AmountRetGcia == 0 ? 0 : Math.Round(AmountRetGcia * 100 / ParGcias.Tasa, 2);
+                            TaxesBook.Where(x => x.TaxTypeID == TaxTypeGciaID)
+                                .Update(x => x.AmountGrav = AmountGrav)
+                                .Update(x => x.Tasa = ParGcias.Tasa)
+                                .Update(x => x.Amount = AmountRetGcia);
+                            if (AmountRetGcia > 0)
+                            {
+                                RetGanancias.Add(new cmRetGanancias()
+                                {
+                                    GciaTypeID = ParGcias.GciaTypeID,
+                                    GciaInscID = ParGcias.GciaInscID,
+                                    GciaComm = oSupplier.GciaComm,
+                                    Tasa = ParGcias.Tasa,
+                                    MinimoNoImponible = ParGcias.MinimoNoImponible,
+                                    EscalaMinimo = ParGcias.EscalaMinimo,
+                                    EscalaMaximo = ParGcias.EscalaMaximo,
+                                    EscalaMontoFijo = ParGcias.EscalaMontoFijo,
+                                    AmountPayM = ParGcias.AmountPayM,
+                                    AmountRetM = ParGcias.AmountRetM,
+                                    AmountPay = AmountPayInv,
+                                    AmountRet = AmountRetGcia
+                                });
+                            }
                         }
                     }
                 }
@@ -126,6 +153,7 @@ namespace EdlERP.Acreedores
         #region SetRetIngBrutos
         private void SetRetIngBrutos()
         {
+            RetIngBrutos.Clear();
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)Entity;
             AmountRetIngB = 0;
             if (oSupplier.IngBTypeID != 3 & oSupplier.IngBTypeID != 6)
@@ -138,7 +166,35 @@ namespace EdlERP.Acreedores
                     decimal AmountPayInv = 0;
                     if (AmountPayInv > 0)
                     {
-
+                        foreach (EdlERP.Finanzas.dgTaxesBook item in TaxesBook)
+                        {
+                            if (item.TaxTypeID == TaxTypeIngBID & item.Tasa > 0)
+                            {
+                                int TaxID = item.TaxID;
+                                decimal AmountGrav = AmountPayInv;
+                                decimal AmountTax = 0;
+                                decimal AmountMin = ParIngBrutos.Where(x => x.TaxID == TaxID).Select(x => x.IMin1Ret).First();
+                                if (AmountGrav >= AmountMin)
+                                {
+                                    AmountTax = Math.Round(AmountGrav * item.Tasa / 100, 2);
+                                }
+                                item.AmountGrav = AmountGrav;
+                                item.Amount = AmountTax;
+                                if (AmountTax > 0)
+                                {
+                                    RetIngBrutos.Add(new cmRetIngBrutos()
+                                    {
+                                        IngBTypeID = oSupplier.IngBTypeID,
+                                        TaxID = item.TaxID,
+                                        Tasa = item.Tasa,
+                                        Coeficiente = item.Coeficiente,
+                                        Minimo = AmountMin,
+                                        AmountPay = AmountGrav,
+                                        AmountRet = AmountTax
+                                    });
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -153,6 +209,8 @@ namespace EdlERP.Acreedores
             if (Invoices != null) Invoices.Clear();
             if (AccRel != null) AccRel.Clear();
             if (ParGanancias != null) ParGanancias.Clear();
+            if (RetGanancias != null) RetGanancias.Clear();
+            if (ParIngBrutos != null) ParIngBrutos.Clear();
             if (RetIngBrutos != null) RetIngBrutos.Clear();
         }
         #endregion

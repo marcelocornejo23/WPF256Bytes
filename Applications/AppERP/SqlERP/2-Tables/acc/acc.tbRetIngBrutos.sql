@@ -25,7 +25,7 @@ CREATE TABLE [acc].[RetIngBrutos](
 	[DocNum] [gen].[DocNum] NOT NULL,
 	[DocID] [gen].[DocID] NOT NULL,
 	[IngBTypeID] [acc].[IngBTypeID] NOT NULL,
-	[ProvinceID] [gen].[ProvinceID] NOT NULL,
+	[TaxID] [acc].[TaxID] NOT NULL,
 	[Minimo] [money] NOT NULL,
 	[Tasa] [smallmoney] NOT NULL,
 	[Coeficiente] [smallmoney] NOT NULL,

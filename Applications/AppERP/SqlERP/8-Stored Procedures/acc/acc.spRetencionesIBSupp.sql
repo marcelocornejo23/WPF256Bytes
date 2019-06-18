@@ -16,10 +16,12 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.TaxID,TaxName=a.Name,SupplierID=isnull(b.SupplierID,0),
-			Tasa=isnull(b.Tasa,0),Coeficiente=isnull(b.Coeficiente,0)
+			Tasa=isnull(b.Tasa,0),Coeficiente=isnull(b.Coeficiente,0),
+			IMin1Ret=isnull(c.IMin1Ret,0),IMin2Ret=isnull(c.IMin2Ret,0)
 			From [acc].[Taxes] a
 			Left Outer Join [acc].[RetencionesIBSupp] b On a.TaxID=b.TaxID
 				and b.SupplierID=@EntityID
+			Left Outer Join [acc].[ParIngBrutos] c On a.TaxID=c.TaxRetID
 			Where a.TaxGroupID=4 and a.TaxTypeID=10 and a.Active=1
 		Set @Flag=@@Rowcount
 	End Try

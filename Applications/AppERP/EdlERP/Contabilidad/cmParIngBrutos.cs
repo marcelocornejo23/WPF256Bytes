@@ -12,7 +12,9 @@ namespace EdlERP
         public int TaxID { get; set; }
         public decimal Tasa { get; set; }
         public decimal Coeficiente { get; set; }
-     }
+        public decimal IMin1Ret { get; set; }
+        public decimal IMin2Ret { get; set; }
+    }
     #endregion
 
     #region dgParIngBrutos
@@ -139,6 +141,7 @@ namespace EdlERP
         public string ProvinceID { get; set; }
         public string Cuit { get; set; }
         public string IvaName { get; set; }
+        public int TaxID { get; set; }
         public string IngBInsc { get; set; }
         public int IngBTypeID { get; set; }
         public string IngBTypeName { get; set; }

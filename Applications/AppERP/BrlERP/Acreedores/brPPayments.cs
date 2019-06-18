@@ -119,6 +119,8 @@ namespace BrlERP.Acreedores
                     oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
                     oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
                     oEntity.Coeficiente = Bdl256.fnHelper.ConvertToDecimal(dr["Coeficiente"]);
+                    oEntity.IMin1Ret = Bdl256.fnHelper.ConvertToDecimal(dr["IMin1Ret"]);
+                    oEntity.IMin2Ret = Bdl256.fnHelper.ConvertToDecimal(dr["IMin2Ret"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.TaxID));
@@ -145,6 +147,7 @@ namespace BrlERP.Acreedores
                     {
                         EdlERP.Finanzas.dgTaxesBook oEntity = new EdlERP.Finanzas.dgTaxesBook();
                         oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
+                        oEntity.TaxTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TaxTypeID"]);
                         oEntity.TaxName = dr["TaxName"].ToString().Trim();
                         oEntity.ShortName = dr["ShortName"].ToString().Trim().ToUpper();
                         oEntity.AccountID = dr["AccountID"].ToString().Trim();

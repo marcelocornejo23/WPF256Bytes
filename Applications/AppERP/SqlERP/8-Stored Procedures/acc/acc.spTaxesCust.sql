@@ -18,7 +18,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.TaxID,TaxName=b.Name,a.Active,b.ShortName,
+		Select a.TaxID,TaxName=b.Name,a.Active,b.ShortName,b.TaxTypeID,
 			b.AccountID,AccountName=isnull(c.Name,''),
 			Coeficiente=isnull(d.Coeficiente,0),Tasa=isnull(d.Tasa,0),
 			AmountGrav=isnull(d.AmountGrav,0),Amount=isnull(d.AmountTax,0)
@@ -28,7 +28,7 @@ Begin
 			Left Outer Join [acc].[TaxBook] d On d.DocID=@DocID and a.TaxID=d.TaxID
 			Where a.CustomerID=@EntityID
 		Union
-		Select a.TaxID,TaxName=b.Name,Active=1,b.ShortName,
+		Select a.TaxID,TaxName=b.Name,Active=1,b.ShortName,b.TaxTypeID,
 			b.AccountID,AccountName=isnull(c.Name,''),
 			Coeficiente=a.Coeficiente,Tasa=a.Tasa,
 			AmountGrav=a.AmountGrav,Amount=a.AmountTax

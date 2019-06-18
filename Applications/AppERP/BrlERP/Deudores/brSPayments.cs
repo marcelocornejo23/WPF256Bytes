@@ -85,6 +85,7 @@ namespace BrlERP.Deudores
                     {
                         EdlERP.Finanzas.dgTaxesBook oEntity = new EdlERP.Finanzas.dgTaxesBook();
                         oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
+                        oEntity.TaxTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TaxTypeID"]);
                         oEntity.TaxName = dr["TaxName"].ToString().Trim();
                         oEntity.ShortName = dr["ShortName"].ToString().Trim().ToUpper();
                         oEntity.AccountID = dr["AccountID"].ToString().Trim();
