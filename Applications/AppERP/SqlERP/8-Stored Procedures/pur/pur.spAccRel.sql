@@ -19,10 +19,10 @@ Begin
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountTax=isnull(b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri+
-				case when b.AmountIva>0 then b.AmountIva when b.AmountIvaF>0 then b.AmountIvaF else
-					round((b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri)*b.GciaIvaE/100,2) end,0),
-			AmountIvc=isnull(case when b.AmountIva+b.AmountIvaF>0 then 0 else
-					round((b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri)*b.GciaIvaM/100,2) end,0),
+				case when b.AmountIva>0 then b.AmountIva when b.AmountIFac>0 then b.AmountIFac else
+					round(((a.AmountDoc-b.AmountPIbr-b.AmountPMun-b.AmountPIva-b.AmountIInt-b.AmountOTri)/(1+(c.GciaIvaE/100)))*c.GciaIvaE/100,2) end,0),
+			AmountIvc=isnull(case when b.AmountIva+b.AmountIFac>0 then 0 else
+					round(((a.AmountDoc-b.AmountPIbr-b.AmountPMun-b.AmountPIva-b.AmountIInt-b.AmountOTri)/(1+(c.GciaIvaM/100)))*c.GciaIvaM/100,2) end,0),
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
 		From [pur].[Accounts] a
 		Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
@@ -37,10 +37,10 @@ Begin
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountTax=isnull((b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri+
-				case when b.AmountIva>0 then b.AmountIva when b.AmountIvaF>0 then b.AmountIvaF else
-					round((b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri)*b.GciaIvaE/100,2) end)*-1,0),
-			AmountIvc=isnull((case when b.AmountIva+b.AmountIvaF>0 then 0 else
-					round((b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri)*b.GciaIvaM/100,2) end)*-1,0),
+				case when b.AmountIva>0 then b.AmountIva when b.AmountIFac>0 then b.AmountIFac else
+					round(((a.AmountDoc-b.AmountPIbr-b.AmountPMun-b.AmountPIva-b.AmountIInt-b.AmountOTri)/(1+(c.GciaIvaE/100)))*c.GciaIvaE/100,2) end)*-1,0),
+			AmountIvc=isnull((case when b.AmountIva+b.AmountIFac>0 then 0 else
+					round(((a.AmountDoc-b.AmountPIbr-b.AmountPMun-b.AmountPIva-b.AmountIInt-b.AmountOTri)/(1+(c.GciaIvaM/100)))*c.GciaIvaM/100,2) end)*-1,0),
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [pur].[Accounts] a
 		Left Outer Join [pur].[Invoices] b On b.Doc='NC' and a.DocID=b.DocID
@@ -90,6 +90,11 @@ Begin
 	Begin Try
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			AmountTax=isnull(b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri+
+				case when b.AmountIva>0 then b.AmountIva when b.AmountIFac>0 then b.AmountIFac else
+					round(((a.AmountDoc-b.AmountPIbr-b.AmountPMun-b.AmountPIva-b.AmountIInt-b.AmountOTri)/(1+(c.GciaIvaE/100)))*c.GciaIvaE/100,2) end,0),
+			AmountIvc=isnull(case when b.AmountIva+b.AmountIFac>0 then 0 else
+					round(((a.AmountDoc-b.AmountPIbr-b.AmountPMun-b.AmountPIva-b.AmountIInt-b.AmountOTri)/(1+(c.GciaIvaM/100)))*c.GciaIvaM/100,2) end,0),
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay-sum(z.Amount),
 			AmountPan=a.AmountPan,AmountPag=sum(z.Amount)
 		From [pur].[AccRel] z
@@ -98,10 +103,17 @@ Begin
 		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
 		Where z.DocID=@DocID
 		Group By z.DocIDD,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,b.SupplierID,c.Name,
-			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan
+			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan,
+			b.AmountPIbr,b.AmountPMun,b.AmountPIva,b.AmountIInt,b.AmountOTri,
+			b.AmountIva,b.AmountIFac,c.GciaIvaE,c.GciaIvaM
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			AmountTax=isnull((b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri+
+				case when b.AmountIva>0 then b.AmountIva when b.AmountIFac>0 then b.AmountIFac else
+					round(((a.AmountDoc-b.AmountPIbr-b.AmountPMun-b.AmountPIva-b.AmountIInt-b.AmountOTri)/(1+(c.GciaIvaE/100)))*c.GciaIvaE/100,2) end)*-1,0),
+			AmountIvc=isnull((case when b.AmountIva+b.AmountIFac>0 then 0 else
+					round(((a.AmountDoc-b.AmountPIbr-b.AmountPMun-b.AmountPIva-b.AmountIInt-b.AmountOTri)/(1+(c.GciaIvaM/100)))*c.GciaIvaM/100,2) end)*-1,0),
 			AmountDoc=a.AmountDoc*-1,AmountPay=(a.AmountPay-sum(z.Amount))*-1,
 			AmountPan=a.AmountPan*-1,AmountPag=sum(z.Amount*-1)
 		From [pur].[AccRel] z
@@ -110,10 +122,13 @@ Begin
 		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
 		Where z.DocID=@DocID and substring(z.DocC,1,2)='NC'
 		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,b.SupplierID,c.Name,
-			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan
+			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan,
+			b.AmountPIbr,b.AmountPMun,b.AmountPIva,b.AmountIInt,b.AmountOTri,
+			b.AmountIva,b.AmountIFac,c.GciaIvaE,c.GciaIvaM
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			AmountTax=0,AmountIvc=0,
 			AmountDoc=a.AmountDoc*-1,AmountPay=(a.AmountPay-sum(z.Amount))*-1,
 			AmountPan=a.AmountPan*-1,AmountPag=sum(z.Amount*-1)
 		From [pur].[AccRel] z

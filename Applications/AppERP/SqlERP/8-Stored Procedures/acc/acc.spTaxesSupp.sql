@@ -20,12 +20,15 @@ Begin
 	Begin Try
 		Select a.TaxID,TaxName=a.Name,Active=1,a.ShortName,a.TaxTypeID,
 			a.AccountID,AccountName=isnull(b.Name,''),
-			Coeficiente=isnull(c.Coeficiente,0),Tasa=isnull(c.Tasa,0),
+			Coeficiente=isnull(case when c.Coeficiente is not null then c.Coeficiente else e.Coeficiente end,0),
+			Tasa=isnull(case when c.Tasa is not null then c.Tasa else e.Tasa end,0),
 			AmountGrav=isnull(c.AmountGrav,0),Amount=isnull(c.AmountTax,0)
 			From [acc].[Taxes] a
 			Left Outer Join [acc].[Accounts] b On a.AccountID=b.AccountID
 			Left Outer Join [acc].[TaxBook] c On c.DocID=@DocID and a.TaxID=c.TaxID
 			Left Outer Join [pur].[Suppliers] d On d.SupplierID=@EntityID
+			Left Outer Join [acc].[RetencionesIBSupp] e On a.TaxID=e.TaxID
+				and e.SupplierID=@EntityID
 			Where a.TaxGroupID=4 and ((a.Active=1 and 
 				case when a.TaxTypeID=10 and d.IngBTypeID In (0,6) then 0 else 1 end=1)
 			or c.DocID is not null)

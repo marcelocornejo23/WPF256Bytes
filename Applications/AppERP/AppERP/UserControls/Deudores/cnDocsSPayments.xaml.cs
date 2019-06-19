@@ -61,7 +61,7 @@ namespace AppERP
             def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
-            if (FormAction == Wpf256.Forms.Action.Update)
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
                 obj.DateIni = new DateTime(2001, 01, 01);

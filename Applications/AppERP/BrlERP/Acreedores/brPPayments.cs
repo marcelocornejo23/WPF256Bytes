@@ -338,6 +338,8 @@ namespace BrlERP.Acreedores
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                     oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
                     oEntity.AmountPag = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPag"]);
+                    oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
+                    oEntity.AmountIvc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountIvc"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.ExpDate).ThenBy(x => x.Doc));

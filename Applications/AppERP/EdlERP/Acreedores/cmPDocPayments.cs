@@ -56,6 +56,11 @@ namespace EdlERP.Acreedores
             AmountDif = Amount - Invoices.Sum(x => x.AmountPag);
             UpdEntry();
             SetAccRel();
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                SetRetGanancias();
+                SetRetIngBrutos();
+            }
         }
         #endregion
 
@@ -65,8 +70,6 @@ namespace EdlERP.Acreedores
         {
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
-                SetRetGanancias();
-                SetRetIngBrutos();
                 // Subdiario Financiero
                 SubDiaID = 2;
                 EntDate = DocDate;
@@ -85,6 +88,8 @@ namespace EdlERP.Acreedores
             RetGanancias.Clear();
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)Entity;
             AmountRetGcia = 0;
+            decimal AmountGrav = 0;
+            decimal Tasa = 0;
             if (oSupplier.GciaInscID != 3)
             {
                 DateTime ExcIni = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcIni);
@@ -93,6 +98,15 @@ namespace EdlERP.Acreedores
                 if (ExcPer != 100)
                 {
                     decimal AmountPayInv = 0;
+                    foreach (EdlERP.Finanzas.dgInvoices item in Invoices)
+                    {
+                        if (item.AmountPag != 0 & item.Doc.Substring(2, 1) != "X")
+                        {
+                            decimal PerPag = item.AmountPag * 100 / item.AmountDoc;
+                            decimal AmountTax = (item.AmountTax + item.AmountIvc) * PerPag / 100;
+                            AmountPayInv += item.AmountPag - AmountTax;
+                        }
+                    }
                     if (oSupplier.GciaComm > 0) Math.Round(AmountPayInv * oSupplier.GciaComm / 100, 2);
                     if (AmountPayInv > 0)
                     {
@@ -113,6 +127,7 @@ namespace EdlERP.Acreedores
                                 }
                             }
                         }
+                        Tasa = ParGcias.Tasa;
                         if (AmountPayInv >= ParGcias.MinimoNoImponible)
                         {
                             AmountRetGcia = Math.Round((ParGcias.AmountPayM + AmountPayInv - ParGcias.MinimoNoImponible -
@@ -120,11 +135,7 @@ namespace EdlERP.Acreedores
                             if (ExcPer > 0) Math.Round(AmountRetGcia * ExcPer / 100, 2);
                             if (AmountRetGcia < 0 || AmountRetGcia < ParGcias.MinimoRetencion) AmountRetGcia = 0;
 
-                            decimal AmountGrav = AmountRetGcia == 0 ? 0 : Math.Round(AmountRetGcia * 100 / ParGcias.Tasa, 2);
-                            TaxesBook.Where(x => x.TaxTypeID == TaxTypeGciaID)
-                                .Update(x => x.AmountGrav = AmountGrav)
-                                .Update(x => x.Tasa = ParGcias.Tasa)
-                                .Update(x => x.Amount = AmountRetGcia);
+                            AmountGrav = AmountRetGcia == 0 ? 0 : Math.Round(AmountRetGcia * 100 / ParGcias.Tasa, 2);
                             if (AmountRetGcia > 0)
                             {
                                 RetGanancias.Add(new cmRetGanancias()
@@ -145,6 +156,10 @@ namespace EdlERP.Acreedores
                             }
                         }
                     }
+                    TaxesBook.Where(x => x.TaxTypeID == TaxTypeGciaID)
+                        .Update(x => x.AmountGrav = AmountGrav)
+                        .Update(x => x.Tasa = Tasa)
+                        .Update(x => x.Amount = AmountRetGcia);
                 }
             }
         }
@@ -164,6 +179,23 @@ namespace EdlERP.Acreedores
                 if (ExcPer != 100)
                 {
                     decimal AmountPayInv = 0;
+                    foreach (EdlERP.Finanzas.dgInvoices item in Invoices)
+                    {
+                        if (item.AmountPag != 0 & item.Doc.Substring(2, 1) != "X")
+                        {
+                            decimal PerPag = item.AmountPag * 100 / item.AmountDoc;
+                            decimal AmountTax = item.AmountTax * PerPag / 100;
+                            AmountPayInv += item.AmountPag - AmountTax;
+                        }
+                    }
+                    foreach (EdlERP.Finanzas.dgTaxesBook item in TaxesBook)
+                    {
+                        if (item.TaxTypeID == TaxTypeIngBID)
+                        {
+                            item.AmountGrav = 0;
+                            item.Amount = 0;
+                        }
+                    }
                     if (AmountPayInv > 0)
                     {
                         foreach (EdlERP.Finanzas.dgTaxesBook item in TaxesBook)
