@@ -208,7 +208,7 @@ namespace EdlERP.Acreedores
                                 decimal AmountMin = ParIngBrutos.Where(x => x.TaxID == TaxID).Select(x => x.IMin1Ret).First();
                                 if (AmountGrav >= AmountMin)
                                 {
-                                    AmountTax = Math.Round(AmountGrav * item.Tasa / 100, 2);
+                                    AmountTax = Math.Round((AmountGrav-AmountMin) * item.Tasa / 100, 2);
                                 }
                                 item.AmountGrav = AmountGrav;
                                 item.Amount = AmountTax;

@@ -115,9 +115,11 @@ namespace BrlDRO
                     oEntity.IvaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaID"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
+                    oEntity.GciaInscID = Bdl256.fnHelper.ConvertToInt32(dr["GciaInscID"]);
                     oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
                     oEntity.GciaComm = Bdl256.fnHelper.ConvertToDecimal(dr["GciaComm"]);
                     oEntity.GciaIvaE = Bdl256.fnHelper.ConvertToDecimal(dr["GciaIvaE"]);
+                    oEntity.GciaIvaM = Bdl256.fnHelper.ConvertToDecimal(dr["GciaIvaM"]);
                     oEntity.GciaExcIni = Bdl256.fnHelper.ConvertToDateTime(dr["GciaExcIni"]);
                     oEntity.GciaExcEnd = Bdl256.fnHelper.ConvertToDateTime(dr["GciaExcEnd"]);
                     oEntity.GciaExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["GciaExcPer"]);
@@ -471,9 +473,11 @@ namespace BrlDRO
                     oEntity.IvaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaID"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
+                    oEntity.GciaInscID = Bdl256.fnHelper.ConvertToInt32(dr["GciaInscID"]);
                     oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
                     oEntity.GciaComm = Bdl256.fnHelper.ConvertToDecimal(dr["GciaComm"]);
                     oEntity.GciaIvaE = Bdl256.fnHelper.ConvertToDecimal(dr["GciaIvaE"]);
+                    oEntity.GciaIvaM = Bdl256.fnHelper.ConvertToDecimal(dr["GciaIvaM"]);
                     oEntity.GciaExcIni = Bdl256.fnHelper.ConvertToDateTime(dr["GciaExcIni"]);
                     oEntity.GciaExcEnd = Bdl256.fnHelper.ConvertToDateTime(dr["GciaExcEnd"]);
                     oEntity.GciaExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["GciaExcPer"]);

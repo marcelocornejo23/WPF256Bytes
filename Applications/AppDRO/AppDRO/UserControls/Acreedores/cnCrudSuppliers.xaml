@@ -235,7 +235,8 @@
                         cntTabOrder="17" valBinding="True"
                         Style="{DynamicResource wpfDateStyle}"/>
                     <cc:ccLblTextBox Grid.Row="4" x:Name="IngBExcPer" 
-                        Key="Porcentaje:" cntMargin="285,0,0,0"   
+                        Key="Porcentaje:" valBinding="true"
+                        cntMargin="285,0,0,0"   
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
 
 
@@ -247,7 +248,7 @@
                         Style="{DynamicResource accGciaTypeStyle}"/>
 
                     <cc:ccLblTextBox Grid.Row="6" x:Name="GciaComm" 
-                        Key="Gcia. Comision:"    
+                        Key="Gcia. Comision:" valBinding="true"   
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
 
                     <erp:ccCboGciasInscTypes Grid.Row="6" x:Name="GciaInscID" 
@@ -264,7 +265,8 @@
                         cntTabOrder="17" valBinding="True"
                         Style="{DynamicResource wpfDateStyle}"/>
                     <cc:ccLblTextBox Grid.Row="7" x:Name="GciaExcPer" 
-                        Key="Porcentaje:" cntMargin="285,0,0,0"   
+                        Key="Porcentaje:" valBinding="true"
+                        cntMargin="285,0,0,0"   
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
 
 
@@ -278,7 +280,7 @@
 
                     <cc:ccLblTextBox Grid.Row="9" x:Name="GciaIvaE" 
                         Key="Gcia.Iva:" lblWidth="50"
-                        cntMargin="335,0,0,0" 
+                        cntMargin="335,0,0,0" valBinding="true"
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
 
                     <erp:ccCboAccounts Grid.Row="10" x:Name="AccAcrID" 
@@ -291,7 +293,7 @@
 
                     <cc:ccLblTextBox Grid.Row="10" x:Name="GciaIvaM" 
                         Key="Gcia.Med.Iva:" lblWidth="75"
-                        cntMargin="310,0,0,0" 
+                        cntMargin="310,0,0,0" valBinding="true"
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
 
 
