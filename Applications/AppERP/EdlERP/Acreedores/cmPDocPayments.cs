@@ -60,6 +60,9 @@ namespace EdlERP.Acreedores
             {
                 SetRetGanancias();
                 SetRetIngBrutos();
+                AmountVar = CashsBook.Where(x => x.CashID == 0).Sum(x => x.Amount);
+                Amount = SumChecTTot + SumChecPTot + SumTranPTot + SumTaxesTot + SumCashsTot;
+                AmountDif = Amount - Invoices.Sum(x => x.AmountPag);
             }
         }
         #endregion

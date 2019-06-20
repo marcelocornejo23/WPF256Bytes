@@ -354,12 +354,13 @@ namespace BrlERP.Acreedores
         #region AddData
         public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
+            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)oEntity;
+            EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)obj.Entity;
+            obj.Entity = null;
             DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
             string RetVal = "";
             try
             {
-                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
-                obj.Entity = null;
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathChecP = XmlPath + "/ChecPBook/dgChecPBook";
@@ -382,6 +383,11 @@ namespace BrlERP.Acreedores
             {
                 throw ex;
             }
+            finally
+            {
+                obj.Entity = oSupplier;
+                oDal = null;
+            }
             return RetVal;
         }
         #endregion
@@ -389,12 +395,13 @@ namespace BrlERP.Acreedores
         #region UpdData
         public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
+            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)oEntity;
+            EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)obj.Entity;
+            obj.Entity = null;
             DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
             int Flag = -1;
             try
             {
-                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
-                obj.Entity = null;
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathChecP = XmlPath + "/ChecPBook/dgChecPBook";
@@ -419,6 +426,7 @@ namespace BrlERP.Acreedores
             }
             finally
             {
+                obj.Entity = oSupplier;
                 oDal = null;
             }
             return Flag;

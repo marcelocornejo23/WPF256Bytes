@@ -1421,7 +1421,13 @@ namespace EdlERP.Finanzas
         public DateTime DateIni;
         public DateTime DateEnd;
         public decimal AmountVar;
-        public decimal AmountDif;
+
+        private decimal _amountdif;
+        public decimal AmountDif
+        {
+            get { return _amountdif; }
+            set { _amountdif = value; RaisePropertyChanged("AmountDif"); }
+        }
 
         #region Detail
         public Edl256.FullObservableCollection<dgInvoices> Invoices = new Edl256.FullObservableCollection<dgInvoices>();
