@@ -120,6 +120,11 @@ namespace AppDRO
             dtgDetail.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Visible : Visibility.Hidden;
             stkViewL.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
             dtgDViewL.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
+
+            //stkViewP.Visibility = Visibility.Hidden;
+            //dtgDetail.Visibility = Visibility.Hidden;
+            //stkViewL.Visibility = Visibility.Visible;
+            //dtgDViewL.Visibility = Visibility.Visible;
         }
         #endregion
 
@@ -142,6 +147,11 @@ namespace AppDRO
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
+        }
     }
 }
 

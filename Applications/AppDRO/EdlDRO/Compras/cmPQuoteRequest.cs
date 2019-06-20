@@ -271,6 +271,10 @@ namespace EdlDRO.Compras
                 return Amount;
             }
         }
+        public int SumQtyCot
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyCot).Sum(); }
+        }
         public int SumQtyFal
         {
             get { return Detail.Where(x => x.ProductID!=0).Select(x => x.QtyOrd - x.QtyCot).Sum(); }
