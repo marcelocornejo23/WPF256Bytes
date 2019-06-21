@@ -53,6 +53,14 @@ Begin
 			(Select docid From Deleted)	
 		Delete From [acc].[Entries] Where DocID In 
 			(Select docid From Deleted)
+		Update [acc].[RetGanancias]
+			Set StdID='A'
+			From [acc].[RetGanancias]
+			Where DocID In (Select docid From Deleted)	
+		Update [acc].[RetIngBrutos]
+			Set StdID='A'
+			From [acc].[RetIngBrutos]
+			Where DocID In (Select docid From Deleted)	
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -152,6 +160,20 @@ Begin
 					Update [acc].[Entries]
 						Set StdID='A'
 						From [acc].[Entries]
+						Where DocID in 
+						(Select i.docid From Inserted i
+							Left Outer Join Deleted d On i.DocID=d.DocID
+							Where i.StdID='A' and d.StdID<>'A')
+					Update [acc].[RetGanancias]
+						Set StdID='A'
+						From [acc].[RetGanancias]
+						Where DocID in 
+						(Select i.docid From Inserted i
+							Left Outer Join Deleted d On i.DocID=d.DocID
+							Where i.StdID='A' and d.StdID<>'A')
+					Update [acc].[RetIngBrutos]
+						Set StdID='A'
+						From [acc].[RetIngBrutos]
 						Where DocID in 
 						(Select i.docid From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID

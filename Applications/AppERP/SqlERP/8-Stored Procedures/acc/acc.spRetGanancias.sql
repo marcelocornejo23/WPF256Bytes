@@ -26,11 +26,12 @@ Begin
 
 		Select @AmountRetM=isnull(sum(b.AmountRet),0)
 			From [pur].[Payments] a
-			Left Outer Join [acc].[RetGanancias] b On a.DocID=b.DocID
+			Left Outer Join [acc].[RetGanancias] b On a.DocID=b.DocID and b.StdID<>'A'
 			Where a.SupplierID=@EntityID
 				and a.DocDate>=@DateFirstCurrMonth
 				and a.DocDate<@DateFirstNextMonth
 				and a.DocID<>@DocID
+				and a.StdID<>'A'
 
 		Select @AmountPayM=sum(isnull(c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri-
 			case when c.AmountIva>0 then c.AmountIva when c.AmountIFac>0 then c.AmountIFac else

@@ -60,17 +60,33 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+
+			Update [acc].[RetIngBrutos]
+				Set IngBTypeID=z.IngBTypeID,Tasa=z.Tasa,Coeficiente=z.Coeficiente,
+					Minimo=z.Minimo,AmountPay=z.AmountPay,AmountRet=z.AmountRet,
+					UpdUser=@UserLog,UpdDate=getdate()
+				From [acc].[RetIngBrutos] y,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (DocPto int,DocNum int,IngBTypeID int,
+						Tasa smallmoney,Coeficiente smallmoney,
+						Minimo money,AmountPay money,AmountRet money) z
+				Where y.DocPto=z.DocPto and y.DocNum=z.DocNum
+					and z.DocNum>0
+
 			Declare @DocTyp char(2)='RI',@DocLet char(1)='X',
 				@DocPto int,@DocNum int
 			Select Top 1 @DocPto=DocPto,@DocNum=DocNum
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocPto int,DocNum int)
+				Where DocNum=0
 			If @DocNum=0
 				Begin
 					Set @DocNum=(Select Top 1 DocNum From [gen].[DocNums] 
 						Where DocTyp=@DocTyp and Active=1 and DocLet=@DocLet and DocPto=@DocPto)
 					Update [gen].[DocNums] Set DocNum=DocNum+
-						(Select count(DocPto) From OpenXml (@iDoc,@XmlPath,2) With (DocPto int))
+						(Select count(DocPto) 
+							From OpenXml (@iDoc,@XmlPath,2) 
+							With (DocPto int,DocNum int) Where DocNum=0)
 						From [gen].[DocNums] 
 						Where DocTyp=@DocTyp and Active=1 
 							and DocLet=@DocLet and DocPto=@DocPto
@@ -80,21 +96,11 @@ Begin
 						Select @DocID,DocPto,@DocNum+Item-1,IngBTypeID,Tasa,Coeficiente,
 							Minimo,AmountPay,AmountRet,TaxID,@UserLog
 							From OpenXml (@iDoc,@XmlPath,2) 
-								With (DocPto int,IngBTypeID int,TaxID int,
+								With (DocPto int,DocNum int,IngBTypeID int,TaxID int,
 								Tasa smallmoney,Coeficiente smallmoney,Item int,
 								Minimo money,AmountPay money,AmountRet money)
+							Where DocNum=0
 				End
-			Else
-				Update [acc].[RetIngBrutos]
-					Set IngBTypeID=z.IngBTypeID,Tasa=z.Tasa,Coeficiente=z.Coeficiente,
-						Minimo=z.Minimo,AmountPay=z.AmountPay,AmountRet=z.AmountRet,
-						UpdUser=@UserLog,UpdDate=getdate()
-					From [acc].[RetIngBrutos] y,
-					OpenXml (@iDoc,@XmlPath,2) 
-						With (DocPto int,DocNum int,IngBTypeID int,
-							Tasa smallmoney,Coeficiente smallmoney,
-							Minimo money,AmountPay money,AmountRet money) z
-					Where y.DocPto=z.DocPto and y.DocNum=z.DocNum
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -110,5 +116,3 @@ Begin
 End
 Return @Flag
 GO
-
-
