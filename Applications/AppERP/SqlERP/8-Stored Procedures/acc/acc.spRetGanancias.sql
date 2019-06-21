@@ -89,7 +89,7 @@ Begin
 			Left Outer Join [pur].[Suppliers] e On d.SupplierID=e.SupplierID
 			Left Outer Join [gen].[Cities] f On e.CityID=f.CityID
 			Left Outer Join [acc].[Iva] g On e.IvaID=g.IvaID
-			Where a.DocID=@DocID
+			Where a.DocID=@DocID and a.StdID<>'A'
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -118,6 +118,19 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+
+			Update [acc].[RetGanacias]
+				Set StdID='A'
+				From [acc].[RetGanancias] y,
+				(Select a.DocID,a.DocPto,a.DocNum
+					From [acc].[RetGanancias] a
+					Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
+					With (DocPto int,DocNum int) b
+					On a.DocPto=b.DocPto and a.DocNum=b.DocNum
+					Where a.DocID=@DocID and b.DocNum is null) z
+				Where y.DocID=z.DocID
+					and y.DocPto=z.DocPto and y.DocNum=z.DocNum
+
 			Declare @DocTyp char(2)='RG',@DocLet char(1)='X',
 				@DocPto int,@DocNum int
 			Select Top 1 @DocPto=DocPto,@DocNum=DocNum

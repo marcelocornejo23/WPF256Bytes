@@ -232,6 +232,7 @@ namespace BrlERP.Acreedores
                 {
                     EdlERP.cmRetIngBrutos oEntity = new EdlERP.cmRetIngBrutos();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
                     oEntity.RetProvinceID = dr["RetProvinceID"].ToString().Trim();
                     oEntity.RetProvinceName = dr["RetProvinceName"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);

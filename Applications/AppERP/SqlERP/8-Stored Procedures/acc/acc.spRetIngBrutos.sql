@@ -15,7 +15,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocPto,a.DocNum,a.DocID,a.Tasa,a.Coeficiente,
+		Select a.TaxID,a.DocPto,a.DocNum,a.DocID,a.Tasa,a.Coeficiente,
 			a.Minimo,a.IngBTypeID,IngBTypeName=b.Name,
 			RetProvinceID=h.ProvinceID,RetProvinceName=i.Name,
 			a.AmountPay,a.AmountRet,
@@ -31,7 +31,7 @@ Begin
 			Left Outer Join [acc].[Iva] g On e.IvaID=g.IvaID
 			Left Outer Join [acc].[ParIngBrutos] h On a.TaxID=h.TaxRetID
 			Left Outer Join [gen].[Provinces] i On h.ProvinceID=i.ProvinceID
-			Where a.DocID=@DocID
+			Where a.DocID=@DocID and a.StdID<>'A'
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -60,6 +60,18 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+
+			Update [acc].[RetIngBrutos]
+				Set StdID='A'
+				From [acc].[RetIngBrutos] y,
+				(Select a.DocID,a.DocPto,a.DocNum
+					From [acc].[RetIngBrutos] a
+					Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
+					With (DocPto int,DocNum int) b
+					On a.DocPto=b.DocPto and a.DocNum=b.DocNum
+					Where a.DocID=@DocID and b.DocNum is null) z
+				Where y.DocID=z.DocID
+					and y.DocPto=z.DocPto and y.DocNum=z.DocNum
 
 			Update [acc].[RetIngBrutos]
 				Set IngBTypeID=z.IngBTypeID,Tasa=z.Tasa,Coeficiente=z.Coeficiente,
