@@ -81,9 +81,6 @@ namespace EdlERP.Deudores
         #endregion
 
         #region Properties
-        public int CustomerID;
-        public string CustomerName;
-        public int CustPayID;
         public string Cuit;
         public int IvaID;
         public string IvaName;
@@ -91,6 +88,21 @@ namespace EdlERP.Deudores
         public string CityName;
         public string PostalCode;
         public string ProvinceName;
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
+        }
+        public string CustomerName
+        {
+            get { return _customername; }
+            set { _customername = value; RaisePropertyChanged("CustomerName"); }
+        }
+        public int CustPayID
+        {
+            get { return _custpayid; }
+            set { _custpayid = value; RaisePropertyChanged("CustPayID"); }
+        }
         public DateTime PrvDate
         {
             get { return _prvdate; }

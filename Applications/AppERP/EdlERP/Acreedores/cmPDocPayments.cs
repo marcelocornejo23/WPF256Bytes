@@ -17,9 +17,6 @@ namespace EdlERP.Acreedores
         public decimal AmountRetIngB;
         private int TaxTypeGciaID = 9;
         private int TaxTypeIngBID = 10;
-        public int SupplierID;
-        public string SupplierName;
-        public int SuppPayID;
         public string Cuit;
         public int IvaID;
         public string IvaName;
@@ -29,10 +26,35 @@ namespace EdlERP.Acreedores
         public string ProvinceName;
         #endregion
 
+        #region Fields
+        private int _supplierid;
+        private string _suppliername;
+        private int _supppayid;
+        #endregion
+
+        #region Properties
+        public int SupplierID
+        {
+            get { return _supplierid; }
+            set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
+        }
+        public string SupplierName
+        {
+            get { return _suppliername; }
+            set { _suppliername = value; RaisePropertyChanged("SupplierName"); }
+        }
+        public int SuppPayID
+        {
+            get { return _supppayid; }
+            set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
+        }
+        #endregion
+
         public List<enParGanancias> ParGanancias = new List<enParGanancias>();
         public List<enParIngBrutos> ParIngBrutos = new List<enParIngBrutos>();
         public List<cmRetGanancias> RetGanancias = new List<cmRetGanancias>();
         public List<cmRetIngBrutos> RetIngBrutos = new List<cmRetIngBrutos>();
+        public List<enRetDocNum> RetDocNums = new List<enRetDocNum>();
         public cmDocPayments()
         {
             Entity = new EdlERP.cmSupplier();
@@ -129,11 +151,21 @@ namespace EdlERP.Acreedores
                             if (AmountRetGcia < 0 || AmountRetGcia < ParGcias.MinimoRetencion) AmountRetGcia = 0;
 
                             AmountGrav = AmountRetGcia == 0 ? 0 : Math.Round(AmountRetGcia * 100 / ParGcias.Tasa, 2);
+                            int DocNumRetGcia = 0;
+                            foreach (enRetDocNum iret in RetDocNums)
+                            {
+                                if (iret.TaxID==0)
+                                {
+                                    DocNumRetGcia = iret.DocNum;
+                                    break;
+                                }
+                            }
                             if (AmountRetGcia > 0)
                             {
                                 RetGanancias.Add(new cmRetGanancias()
                                 {
                                     DocPto = DocPtoRetGcia,
+                                    DocNum = DocNumRetGcia,
                                     GciaTypeID = ParGcias.GciaTypeID,
                                     GciaInscID = ParGcias.GciaInscID,
                                     GciaComm = oSupplier.GciaComm,
@@ -203,17 +235,27 @@ namespace EdlERP.Acreedores
                                 decimal AmountMin = ParIngBrutos.Where(x => x.TaxID == TaxID).Select(x => x.IMin1Ret).First();
                                 if (AmountGrav >= AmountMin)
                                 {
-                                    AmountTax = Math.Round((AmountGrav-AmountMin) * item.Tasa / 100, 2);
+                                    AmountTax = Math.Round((AmountGrav - AmountMin) * item.Tasa / 100, 2);
                                 }
                                 item.AmountGrav = AmountGrav - AmountMin;
                                 item.Amount = AmountTax;
+                                int DocNumRetIngB = 0;
+                                foreach (enRetDocNum iret in RetDocNums)
+                                {
+                                    if(item.TaxID==iret.TaxID)
+                                    {
+                                        DocNumRetIngB = iret.DocNum;
+                                        break;
+                                    }
+                                }
                                 if (AmountTax > 0)
                                 {
                                     RetIngBIndex += 1;
                                     RetIngBrutos.Add(new cmRetIngBrutos()
                                     {
-                                        DocPto=DocPtoRetIngB,
-                                        Item=RetIngBIndex,
+                                        DocPto = DocPtoRetIngB,
+                                        DocNum = DocNumRetIngB,
+                                        Item = RetIngBIndex,
                                         IngBTypeID = oSupplier.IngBTypeID,
                                         TaxID = item.TaxID,
                                         Tasa = item.Tasa,
@@ -242,6 +284,7 @@ namespace EdlERP.Acreedores
             if (RetGanancias != null) RetGanancias.Clear();
             if (ParIngBrutos != null) ParIngBrutos.Clear();
             if (RetIngBrutos != null) RetIngBrutos.Clear();
+            if (RetDocNums != null) RetDocNums.Clear();
         }
         #endregion
     }

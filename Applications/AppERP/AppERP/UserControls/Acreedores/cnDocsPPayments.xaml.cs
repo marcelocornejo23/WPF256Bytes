@@ -109,8 +109,6 @@ namespace AppERP
                 obj.AccDeuName = oSupplier.AccDeuName;
                 obj.AccAcrID = oSupplier.AccAcrID;
                 obj.AccAcrName = oSupplier.AccAcrName;
-                obj.SupplierID = oSupplier.SupplierID;
-                obj.SupplierName = oSupplier.Name;
                 if (FormAction == Wpf256.Forms.Action.Insert)
                 {
                     ParEntity(oSupplier);
@@ -124,6 +122,7 @@ namespace AppERP
         private void ParEntity(EdlERP.cmSupplier oEntity)
         {
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+            obj.SupplierID = oEntity.SupplierID;
             obj.SupplierName = oEntity.Name;
             obj.Cuit = oEntity.Cuit;
             obj.IvaID = oEntity.IvaID;
@@ -132,15 +131,17 @@ namespace AppERP
             obj.PostalCode = oEntity.PostalCode;
             obj.ProvinceName = oEntity.ProvinceName;
             obj.IvaName = oEntity.IvaName;
-            BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
-            oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
-            if (obj.EnabledRetGanancias)
+            if (FormAction == Wpf256.Forms.Action.Update)
             {
-                oBrl.GetParGanancias(obj.ParGanancias, obj.SupplierID, obj.DocID, obj.DocDate, Wpf256.bcApplication._UserLog);
-            }
-            if (obj.EnabledRetIngBrutos)
-            {
-                oBrl.GetParIngBrutos(obj.ParIngBrutos, obj.SupplierID, Wpf256.bcApplication._UserLog);
+                BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
+                if (obj.EnabledRetGanancias)
+                {
+                    oBrl.GetParGanancias(obj.ParGanancias, obj.SupplierID, obj.DocID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                }
+                if (obj.EnabledRetIngBrutos)
+                {
+                    oBrl.GetParIngBrutos(obj.ParIngBrutos, obj.SupplierID, Wpf256.bcApplication._UserLog);
+                }
             }
         }
         #endregion
@@ -163,10 +164,18 @@ namespace AppERP
                     if (obj.EnabledRetGanancias)
                     {
                         oBrl.GetRetGanancias(obj.RetGanancias, obj.DocID, Wpf256.bcApplication._UserLog);
+                        foreach (EdlERP.cmRetGanancias item in obj.RetGanancias)
+                        {
+                            obj.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID=0, DocNum=item.DocNum});
+                        }
                     }
                     if (obj.EnabledRetIngBrutos)
                     {
                         oBrl.GetRetIngBrutos(obj.RetIngBrutos, obj.DocID, Wpf256.bcApplication._UserLog);
+                        foreach (EdlERP.cmRetIngBrutos item in obj.RetIngBrutos)
+                        {
+                            obj.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID = item.TaxID, DocNum = item.DocNum });
+                        }
                     }
                     obj.SetTotal();
                 }
@@ -278,6 +287,18 @@ namespace AppERP
             BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
             try
             {
+                if (FormAction == Wpf256.Forms.Action.Insert)
+                {
+                    oBrl.GetTaxes(obj.TaxesBook, obj.SuppPayID, obj.DocID, Wpf256.bcApplication._UserLog);
+                }
+                if (obj.EnabledRetGanancias)
+                {
+                    oBrl.GetParGanancias(obj.ParGanancias, obj.SuppPayID, obj.DocID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                }
+                if (obj.EnabledRetIngBrutos)
+                {
+                    oBrl.GetParIngBrutos(obj.ParIngBrutos, obj.SuppPayID, Wpf256.bcApplication._UserLog);
+                }
                 oBrl.GetAccountsPen(obj.Invoices, obj.SuppPayID, obj.DocID,
                     obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                 if (obj.Invoices.Count == 0)

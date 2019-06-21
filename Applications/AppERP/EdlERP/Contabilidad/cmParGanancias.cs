@@ -20,7 +20,7 @@ namespace EdlERP
         public decimal EscalaMontoFijo { get; set; }
         public decimal AmountPayM { get; set; }
         public decimal AmountRetM { get; set; }
-   }
+    }
     #endregion
 
     #region dgParGanancias
@@ -61,7 +61,7 @@ namespace EdlERP
     #endregion
 
     #region cmRetGanancias
-    public class cmRetGanancias: Edl256.cmBaseINPC
+    public class cmRetGanancias : Edl256.cmBaseINPC
     {
         private int _docpto;
         private int _docnum;
@@ -149,6 +149,14 @@ namespace EdlERP
         public decimal AmountRetM { get; set; }
         public decimal AmountPay { get; set; }
         public decimal AmountRet { get; set; }
+    }
+    #endregion
+
+    #region enRetDocNum
+    public class enRetDocNum
+    {
+        public int TaxID { get; set; }
+        public int DocNum { get; set; }
     }
     #endregion
 }
