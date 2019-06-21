@@ -81,7 +81,7 @@ Begin
 							Minimo,AmountPay,AmountRet,TaxID,@UserLog
 							From OpenXml (@iDoc,@XmlPath,2) 
 								With (DocPto int,IngBTypeID int,TaxID int,
-								Tasa smallmoney,Coeficiente smallmoney,item int,
+								Tasa smallmoney,Coeficiente smallmoney,Item int,
 								Minimo money,AmountPay money,AmountRet money)
 				End
 			Else

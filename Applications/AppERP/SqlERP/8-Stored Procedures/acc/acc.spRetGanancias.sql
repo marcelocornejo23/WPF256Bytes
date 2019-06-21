@@ -20,24 +20,32 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @DateFirstCurrMonth date,@DateFirstNextMonth date,
-			@AmountPayM money,@AmountRetM money,@TaxID int
+			@AmountPayM money,@AmountRetM money
 		Set @DateFirstCurrMonth=DATEADD(MONTH, DATEDIFF(MONTH, 0,@DocDate), 0)
 		Set @DateFirstNextMonth=dateadd(mm,1,@DateFirstCurrMonth)
-		Select Top 1 @TaxID=TaxID From [acc].[Taxes] 
-			Where TaxGroupID=4 and Name='RETENCION DE GANANCIAS'
 
-		Select @AmountPayM=isnull(sum(z.AmountPayM)-sum(z.AmountTaxM),0),
-			@AmountRetM=isnull(sum(z.AmountRetM),0)
-			From 
-				(Select AmountPayM=a.Amount,AmountTaxM=sum(b.AmountTax),
-					AmountRetM=sum(c.AmountTax)
-					From [pur].[Payments] a
-					Left Outer Join [acc].[TaxBook] b On a.DocID=b.DocID 
-					Left Outer Join [acc].[TaxBook] c On a.DocID=c.DocID and c.TaxID=@TaxID
-					Where a.SupplierID=@EntityID
-						and a.DocDate>=@DateFirstCurrMonth
-						and a.DocDate<@DateFirstNextMonth
-					Group By a.Amount) z
+		Select @AmountRetM=isnull(sum(b.AmountRet),0)
+			From [pur].[Payments] a
+			Left Outer Join [acc].[RetGanancias] b On a.DocID=b.DocID
+			Where a.SupplierID=@EntityID
+				and a.DocDate>=@DateFirstCurrMonth
+				and a.DocDate<@DateFirstNextMonth
+				and a.DocID<>@DocID
+
+		Select @AmountPayM=sum(isnull(c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri-
+			case when c.AmountIva>0 then c.AmountIva when c.AmountIFac>0 then c.AmountIFac else
+				round(((c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri)/(1+(d.GciaIvaE/100)))*d.GciaIvaE/100,2) end-
+			case when c.AmountIva+c.AmountIFac>0 then 0 else
+				round(((c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri)/(1+(d.GciaIvaM/100)))*d.GciaIvaM/100,2) end,0)*
+				(b.Amount*100/c.Amount)/100)
+			From [pur].[Payments] a
+			Left Outer Join [pur].[AccRel] b On a.DocID=b.DocID 
+			Left Outer Join [pur].[Invoices] c On b.DocIDD=c.DocID
+			Left Outer Join [pur].[Suppliers] d On a.SupplierID=d.SupplierID
+			Where a.SupplierID=@EntityID
+				and a.DocDate>=@DateFirstCurrMonth
+				and a.DocDate<@DateFirstNextMonth
+				and a.DocID<>@DocID
 
 		Select RetGciaID,GciaTypeID,GciaInscID,
 			MinimoNoImponible,MinimoRetencion,Tasa,EscalaMinimo,EscalaMaximo,EscalaMontoFijo,

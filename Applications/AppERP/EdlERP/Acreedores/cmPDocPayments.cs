@@ -10,6 +10,8 @@ namespace EdlERP.Acreedores
     {
         public bool EnabledRetGanancias;
         public bool EnabledRetIngBrutos;
+        public int DocPtoRetGcia;
+        public int DocPtoRetIngB;
         public decimal AmountRetGcia;
         public decimal AmountRetIngB;
         private int TaxTypeGciaID = 9;
@@ -143,6 +145,7 @@ namespace EdlERP.Acreedores
                             {
                                 RetGanancias.Add(new cmRetGanancias()
                                 {
+                                    DocPto = DocPtoRetGcia,
                                     GciaTypeID = ParGcias.GciaTypeID,
                                     GciaInscID = ParGcias.GciaInscID,
                                     GciaComm = oSupplier.GciaComm,
@@ -201,6 +204,7 @@ namespace EdlERP.Acreedores
                     }
                     if (AmountPayInv > 0)
                     {
+                        int RetIngBIndex = 0;
                         foreach (EdlERP.Finanzas.dgTaxesBook item in TaxesBook)
                         {
                             if (item.TaxTypeID == TaxTypeIngBID & item.Tasa > 0)
@@ -213,12 +217,15 @@ namespace EdlERP.Acreedores
                                 {
                                     AmountTax = Math.Round((AmountGrav-AmountMin) * item.Tasa / 100, 2);
                                 }
-                                item.AmountGrav = AmountGrav;
+                                item.AmountGrav = AmountGrav - AmountMin;
                                 item.Amount = AmountTax;
                                 if (AmountTax > 0)
                                 {
+                                    RetIngBIndex += 1;
                                     RetIngBrutos.Add(new cmRetIngBrutos()
                                     {
+                                        DocPto=DocPtoRetIngB,
+                                        Item=RetIngBIndex,
                                         IngBTypeID = oSupplier.IngBTypeID,
                                         TaxID = item.TaxID,
                                         Tasa = item.Tasa,

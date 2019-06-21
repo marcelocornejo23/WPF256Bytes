@@ -246,7 +246,7 @@ namespace BrlERP.Acreedores
                     oEntity.Cuit = dr["CityName"].ToString().Trim();
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
-                    oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
+                    oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.IngBTypeName = dr["IngBTypeName"].ToString().Trim();
                     oEntity.Minimo = Bdl256.fnHelper.ConvertToDecimal(dr["Minimo"]);
                     oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);

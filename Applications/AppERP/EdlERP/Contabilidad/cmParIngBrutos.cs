@@ -131,6 +131,7 @@ namespace EdlERP
         }
 
         public int DocID { get; set; }
+        public int Item { get; set; }
         public DateTime DocDate { get; set; }
         public string RetProvinceID { get; set; }
         public string RetProvinceName { get; set; }
