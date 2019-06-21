@@ -97,12 +97,9 @@ namespace AppERP
             {
                 obj.AccDeuID = oBankAccount.AccountID;
                 obj.AccDeuName = oBankAccount.AccountName;
-                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-                {
-                    obj.BankID = oBankAccount.BankID;
-                    obj.BankName = oBankAccount.Name;
-                    obj.CurrencyID = oBankAccount.CurrencyID;
-                }
+                obj.BankID = oBankAccount.BankID;
+                obj.BankName = oBankAccount.Name;
+                obj.CurrencyID = oBankAccount.CurrencyID;
             }
         }
         #endregion

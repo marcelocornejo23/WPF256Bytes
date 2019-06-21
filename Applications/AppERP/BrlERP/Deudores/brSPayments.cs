@@ -198,12 +198,13 @@ namespace BrlERP.Deudores
         #region AddData
         public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
+            EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)oEntity;
+            EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)obj.Entity;
+            obj.Entity = null;
             DalERP.Deudores.daPayments oDal = new DalERP.Deudores.daPayments();
             string RetVal = "";
             try
             {
-                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
-                obj.Entity = null;
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathChecT = XmlPath + "/ChecTBook/dgChecTBook";
@@ -221,6 +222,11 @@ namespace BrlERP.Deudores
             {
                 throw ex;
             }
+            finally
+            {
+                obj.Entity = oCustomer;
+                oDal = null;
+            }
             return RetVal;
         }
         #endregion
@@ -228,12 +234,13 @@ namespace BrlERP.Deudores
         #region UpdData
         public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
+            EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)oEntity;
+            EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)obj.Entity;
+            obj.Entity = null;
             DalERP.Deudores.daPayments oDal = new DalERP.Deudores.daPayments();
             int Flag = -1;
             try
             {
-                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
-                obj.Entity = null;
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathChecT = XmlPath + "/ChecTBook/dgChecTBook";
@@ -253,6 +260,7 @@ namespace BrlERP.Deudores
             }
             finally
             {
+                obj.Entity = oCustomer;
                 oDal = null;
             }
             return Flag;

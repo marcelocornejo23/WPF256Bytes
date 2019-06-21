@@ -8,22 +8,9 @@ namespace EdlERP.Finanzas
 {
     public class cmDocBankTransfer : EdlERP.Finanzas.cmDocFincBInv
     {
-        #region Fields
-        private int _bankid;
-        private string _bankname;
-        #endregion
-
         #region Properties
-        public int BankID
-        {
-            get { return _bankid; }
-            set { _bankid = value; RaisePropertyChanged("BankID"); }
-        }
-        public string BankName
-        {
-            get { return _bankname; }
-            set { _bankname = value; RaisePropertyChanged("BankName"); }
-        }
+        public int BankID;
+        public string BankName;
         #endregion
 
         public cmDocBankTransfer()

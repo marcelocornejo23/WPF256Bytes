@@ -73,6 +73,10 @@ namespace AppERP
                 EntityID.SetCtrEnabled(false);
                 btnSearch.IsEnabled = true;
             }
+            if (FormAction == Wpf256.Forms.Action.Update)
+            {
+                ParEntity((EdlERP.cmSupplier)obj.Entity);
+            }
         }
         public override void SetParameters()
         {
@@ -105,24 +109,39 @@ namespace AppERP
                 obj.AccDeuName = oSupplier.AccDeuName;
                 obj.AccAcrID = oSupplier.AccAcrID;
                 obj.AccAcrName = oSupplier.AccAcrName;
-                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+                obj.SupplierID = oSupplier.SupplierID;
+                obj.SupplierName = oSupplier.Name;
+                if (FormAction == Wpf256.Forms.Action.Insert)
                 {
-                    obj.SupplierID = oSupplier.SupplierID;
-                    obj.SupplierName = oSupplier.Name;
-                    BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
-                    oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
-                    //REVISAR NO PASA SI ES UPDATE
-                    if (obj.EnabledRetGanancias)
-                    {
-                        oBrl.GetParGanancias(obj.ParGanancias, obj.SupplierID, obj.DocID, obj.DocDate, Wpf256.bcApplication._UserLog);
-                    }
-                    if (obj.EnabledRetIngBrutos)
-                    {
-                        oBrl.GetParIngBrutos(obj.ParIngBrutos, obj.SupplierID, Wpf256.bcApplication._UserLog);
-                    }
+                    ParEntity(oSupplier);
                 }
             }
             SuppPayID.UpdList(obj.SupplierID, true, true);
+        }
+        #endregion
+
+        #region ParEntity
+        private void ParEntity(EdlERP.cmSupplier oEntity)
+        {
+            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+            obj.SupplierName = oEntity.Name;
+            obj.Cuit = oEntity.Cuit;
+            obj.IvaID = oEntity.IvaID;
+            obj.Address = oEntity.Address;
+            obj.CityName = oEntity.CityName;
+            obj.PostalCode = oEntity.PostalCode;
+            obj.ProvinceName = oEntity.ProvinceName;
+            obj.IvaName = oEntity.IvaName;
+            BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
+            oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
+            if (obj.EnabledRetGanancias)
+            {
+                oBrl.GetParGanancias(obj.ParGanancias, obj.SupplierID, obj.DocID, obj.DocDate, Wpf256.bcApplication._UserLog);
+            }
+            if (obj.EnabledRetIngBrutos)
+            {
+                oBrl.GetParIngBrutos(obj.ParIngBrutos, obj.SupplierID, Wpf256.bcApplication._UserLog);
+            }
         }
         #endregion
 
@@ -141,7 +160,7 @@ namespace AppERP
                     oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetAccountsDoc(obj.Invoices, obj.DocID, Wpf256.bcApplication._UserLog);
-                    if(obj.EnabledRetGanancias)
+                    if (obj.EnabledRetGanancias)
                     {
                         oBrl.GetRetGanancias(obj.RetGanancias, obj.DocID, Wpf256.bcApplication._UserLog);
                     }
@@ -217,7 +236,7 @@ namespace AppERP
                             }
                             else
                             {
-                                if (obj.Amount> obj.SumAmountPag)
+                                if (obj.Amount > obj.SumAmountPag)
                                 {
                                     string saldo = obj.AmountDif.ToString("0.00").Trim();
                                     if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",

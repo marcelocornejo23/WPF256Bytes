@@ -61,13 +61,17 @@ namespace AppERP
             def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
+            EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
                 obj.DateIni = new DateTime(2001, 01, 01);
                 obj.DateEnd = DateTime.Now;
                 EntityID.SetCtrEnabled(false);
                 btnSearch.IsEnabled = true;
+            }
+            if (FormAction == Wpf256.Forms.Action.Update)
+            {
+                ParEntity((EdlERP.cmCustomer)obj.Entity);
             }
         }
         public override void SetParameters()
@@ -103,24 +107,32 @@ namespace AppERP
                 obj.AccAcrName = oCustomer.AccAcrName;
                 obj.OwnChecks = (bool)oCustomer.OwnChecks;
                 _CustIvaID = oCustomer.IvaID;
-                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+                if (FormAction == Wpf256.Forms.Action.Insert)
                 {
-                    obj.CustomerID = oCustomer.CustomerID;
-                    obj.CustomerName = oCustomer.Name;
-                    //obj.Cuit = oCustomer.Cuit;
-                    //obj.IvaID = oCustomer.IvaID;
-                    //obj.Address = oCustomer.Address;
-                    //obj.CityName = oCustomer.CityName;
-                    //obj.PostalCode = oCustomer.PostalCode;
-                    //obj.ProvinceName = oCustomer.ProvinceName;
-                    //obj.IvaName = oCustomer.IvaName;
-                    obj.PayTypeID = oCustomer.PayTypeID;
-                    obj.PayTypeName = oCustomer.PayTypeName;
-                    BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
-                    oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
+                    ParEntity(oCustomer);
                 }
             }
             CustPayID.UpdList(obj.CustomerID, true, true);
+        }
+        #endregion
+
+        #region ParEntity
+        private void ParEntity(EdlERP.cmCustomer oEntity)
+        {
+            EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+            obj.CustomerID = oEntity.CustomerID;
+            obj.CustomerName = oEntity.Name;
+            obj.Cuit = oEntity.Cuit;
+            obj.IvaID = oEntity.IvaID;
+            obj.Address = oEntity.Address;
+            obj.CityName = oEntity.CityName;
+            obj.PostalCode = oEntity.PostalCode;
+            obj.ProvinceName = oEntity.ProvinceName;
+            obj.IvaName = oEntity.IvaName;
+            obj.PayTypeID = oEntity.PayTypeID;
+            obj.PayTypeName = oEntity.PayTypeName;
+            BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
+            oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
         }
         #endregion
 

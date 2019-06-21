@@ -8,22 +8,9 @@ namespace EdlERP.Finanzas
 {
     public class cmDocCashTransfer : EdlERP.Finanzas.cmDocFincBInv
     {
-        #region Fields
-        private int _cashid;
-        private string _cashname;
-        #endregion
-
         #region Properties
-        public int CashID
-        {
-            get { return _cashid; }
-            set { _cashid = value; RaisePropertyChanged("CashID"); }
-        }
-        public string CashName
-        {
-            get { return _cashname; }
-            set { _cashname = value; RaisePropertyChanged("CashName"); }
-        }
+        public int CashID;
+        public string CashName;
         #endregion
 
         public cmDocCashTransfer()

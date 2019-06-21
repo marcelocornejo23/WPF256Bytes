@@ -88,11 +88,8 @@ namespace AppERP
             {
                 obj.AccDeuID = oCash.AccountID;
                 obj.AccDeuName = oCash.AccountName;
-                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-                {
-                    obj.CashID = oCash.CashID;
-                    obj.CashName = oCash.Name;
-                }
+                obj.CashID = oCash.CashID;
+                obj.CashName = oCash.Name;
             }
         }
         #endregion

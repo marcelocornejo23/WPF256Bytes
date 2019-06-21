@@ -1032,9 +1032,6 @@ namespace EdlERP.Finanzas
         #region Fields
         private string _doclet;
         private int _docpto;
-        private int _bankid;
-        private string _bankname;
-        private int _currencyid;
         private DateTime _docdate;
         private decimal _amount;
         private decimal _amountsrb;
@@ -1067,21 +1064,6 @@ namespace EdlERP.Finanzas
                 return RetVal;
             }
         }
-        public int BankID
-        {
-            get { return _bankid; }
-            set { _bankid = value; RaisePropertyChanged("BankID"); }
-        }
-        public string BankName
-        {
-            get { return _bankname; }
-            set { _bankname = value; RaisePropertyChanged("BankName"); }
-        }
-        public int CurrencyID
-        {
-            get { return _currencyid; }
-            set { _currencyid = value; RaisePropertyChanged("CurrencyID"); }
-        }
         public DateTime DocDate
         {
             get { return _docdate; }
@@ -1104,6 +1086,9 @@ namespace EdlERP.Finanzas
         }
         #endregion
 
+        public int BankID;
+        public string BankName;
+        public int CurrencyID;
         public bool Idc = false;
         public int BExpCdtID = 0;
         public int BExpCdpID = 0;

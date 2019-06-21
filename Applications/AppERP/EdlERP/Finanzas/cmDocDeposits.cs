@@ -8,28 +8,10 @@ namespace EdlERP.Finanzas
 {
     public class cmDocDeposits : EdlERP.Finanzas.cmDocFincBInv
     {
-        #region Fields
-        private int _bankid;
-        private string _bankname;
-        private int _currencyid;
-        #endregion
-
         #region Properties
-        public int BankID
-        {
-            get { return _bankid; }
-            set { _bankid = value; RaisePropertyChanged("BankID"); }
-        }
-        public string BankName
-        {
-            get { return _bankname; }
-            set { _bankname = value; RaisePropertyChanged("BankName"); }
-        }
-        public int CurrencyID
-        {
-            get { return _currencyid; }
-            set { _currencyid = value; RaisePropertyChanged("CurrencyID"); }
-        }
+        public int BankID;
+        public string BankName;
+        public int CurrencyID;
         #endregion
 
         public cmDocDeposits()

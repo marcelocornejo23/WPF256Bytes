@@ -8,6 +8,7 @@ namespace EdlERP.Acreedores
 {
     public class cmDocPayments : EdlERP.Finanzas.cmDocFincBInv
     {
+        #region Properties
         public bool EnabledRetGanancias;
         public bool EnabledRetIngBrutos;
         public int DocPtoRetGcia;
@@ -16,29 +17,16 @@ namespace EdlERP.Acreedores
         public decimal AmountRetIngB;
         private int TaxTypeGciaID = 9;
         private int TaxTypeIngBID = 10;
-
-        #region Fields
-        private int _supplierid;
-        private string _suppliername;
-        private int _supppayid;
-        #endregion
-
-        #region Properties
-        public int SupplierID
-        {
-            get { return _supplierid; }
-            set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
-        }
-        public string SupplierName
-        {
-            get { return _suppliername; }
-            set { _suppliername = value; RaisePropertyChanged("SupplierName"); }
-        }
-        public int SuppPayID
-        {
-            get { return _supppayid; }
-            set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
-        }
+        public int SupplierID;
+        public string SupplierName;
+        public int SuppPayID;
+        public string Cuit;
+        public int IvaID;
+        public string IvaName;
+        public string Address;
+        public string CityName;
+        public string PostalCode;
+        public string ProvinceName;
         #endregion
 
         public List<enParGanancias> ParGanancias = new List<enParGanancias>();

@@ -78,6 +78,11 @@ namespace AppERP
             }
             _oDefContext = def;
             _oNewContext = def;
+            EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+            if (FormAction == Wpf256.Forms.Action.Update)
+            {
+                ParEntity((EdlERP.cmCustomer)obj.Entity);
+            }
         }
         #endregion
 
@@ -87,56 +92,63 @@ namespace AppERP
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
             obj.Entity = oCustomer;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                //lo debe hacer solo en edicion o consulta y despues edicion
-                if (oCustomer.Name != null)
-                {
-                    obj.CustomerID = oCustomer.CustomerID;
-                    obj.CustomerName = oCustomer.Name;
-                    obj.CustPayID = oCustomer.CustomerID;
-                    obj.AccDeuID = oCustomer.AccDeuID;
-                    obj.AccDeuName = oCustomer.AccDeuName;
-                    obj.AccAcrID = oCustomer.AccAcrID;
-                    obj.AccAcrName = oCustomer.AccAcrName;
-                    obj.Note = oCustomer.NoteInv;
-                    obj.Discount1 = oCustomer.Discount1;
-                    obj.Discount2 = oCustomer.Discount2;
-                    obj.DiscFinc = oCustomer.DiscFinc;
-                    obj.PayTypeID = oCustomer.PayTypeID;
-                    obj.DaysExp = oCustomer.DaysExp;
-                    obj.DaysFin = oCustomer.DaysFin;
-                    obj.ExpDate = obj.DocDate.AddDays(oCustomer.DaysExp);
-                    obj.FinDate = obj.DocDate.AddDays(oCustomer.DaysFin == 0 ? oCustomer.DaysExp : oCustomer.DaysFin);
-                    obj.Cuit = oCustomer.Cuit;
-                    obj.IvaID = oCustomer.IvaID;
-                    obj.Address = oCustomer.Address;
-                    obj.CityName = oCustomer.CityName;
-                    obj.PostalCode = oCustomer.PostalCode;
-                    obj.ProvinceName = oCustomer.ProvinceName;
-                    obj.IvaName = oCustomer.IvaName;
-                    obj.PayTypeName = oCustomer.PayTypeName;
-                    _CustIvaID = oCustomer.IvaID;
-                    GetDocNum(obj,oCustomer.IvaID);
-                }
-                else
-                {
-                    obj.InvTypeID = 0;
-                    obj.FacTypeID = 0;
-                    obj.PayTypeID = 0;
-                }
-                FacTypeID.UpdList(obj.CustomerID, true, true);
-                BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
-                List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, Wpf256.bcApplication._UserLog);
-                for (int i = 0; i < _Taxes.Count; i++)
-                {
-                    if (_Taxes[i].TaxTypeID == 3)
-                        _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
-                }
+                ParEntity(oCustomer);
             }
             else
             {
                 FacTypeID.UpdList(obj.CustomerID, true, false);
+            }
+        }
+        #endregion
+
+        #region ParEntity
+        private void ParEntity(EdlERP.cmCustomer oEntity)
+        {
+            EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+            if (oEntity.Name != null)
+            {
+                obj.CustomerID = oEntity.CustomerID;
+                obj.CustomerName = oEntity.Name;
+                obj.CustPayID = oEntity.CustomerID;
+                obj.AccDeuID = oEntity.AccDeuID;
+                obj.AccDeuName = oEntity.AccDeuName;
+                obj.AccAcrID = oEntity.AccAcrID;
+                obj.AccAcrName = oEntity.AccAcrName;
+                obj.Note = oEntity.NoteInv;
+                obj.Discount1 = oEntity.Discount1;
+                obj.Discount2 = oEntity.Discount2;
+                obj.DiscFinc = oEntity.DiscFinc;
+                obj.PayTypeID = oEntity.PayTypeID;
+                obj.DaysExp = oEntity.DaysExp;
+                obj.DaysFin = oEntity.DaysFin;
+                obj.ExpDate = obj.DocDate.AddDays(oEntity.DaysExp);
+                obj.FinDate = obj.DocDate.AddDays(oEntity.DaysFin == 0 ? oEntity.DaysExp : oEntity.DaysFin);
+                obj.Cuit = oEntity.Cuit;
+                obj.IvaID = oEntity.IvaID;
+                obj.Address = oEntity.Address;
+                obj.CityName = oEntity.CityName;
+                obj.PostalCode = oEntity.PostalCode;
+                obj.ProvinceName = oEntity.ProvinceName;
+                obj.IvaName = oEntity.IvaName;
+                obj.PayTypeName = oEntity.PayTypeName;
+                _CustIvaID = oEntity.IvaID;
+                GetDocNum(obj, oEntity.IvaID);
+            }
+            else
+            {
+                obj.InvTypeID = 0;
+                obj.FacTypeID = 0;
+                obj.PayTypeID = 0;
+            }
+            FacTypeID.UpdList(obj.CustomerID, true, true);
+            BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
+            List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, Wpf256.bcApplication._UserLog);
+            for (int i = 0; i < _Taxes.Count; i++)
+            {
+                if (_Taxes[i].TaxTypeID == 3)
+                    _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
             }
         }
         #endregion
