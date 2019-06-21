@@ -187,7 +187,10 @@ namespace AppERP
         private void dtgParent_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             EdlERP.Acreedores.cmAccountManagement obj = (EdlERP.Acreedores.cmAccountManagement)_oEntContext;
-            obj.State = obj.Docs[dtgParent.SelectedIndex].State;
+            if (dtgParent.SelectedIndex > -1)
+            {
+                obj.State = obj.Docs[dtgParent.SelectedIndex].State;
+            }
         }
         #endregion
     }
