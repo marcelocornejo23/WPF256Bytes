@@ -83,6 +83,7 @@
     <Compile Include="Contabilidad\brTaxGroups.cs" />
     <Compile Include="Contabilidad\brTaxTypes.cs" />
     <Compile Include="Deudores\brCustomerGroups.cs" />
+    <Compile Include="Deudores\brDocRecibo.cs" />
     <Compile Include="Deudores\brSAccountManagement.cs" />
     <Compile Include="Deudores\brSAdmDocTypes.cs" />
     <Compile Include="Deudores\brCustomers.cs" />

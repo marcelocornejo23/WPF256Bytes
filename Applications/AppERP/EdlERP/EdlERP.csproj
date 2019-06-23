@@ -96,6 +96,7 @@
     <Compile Include="Deudores\cmSDocInvDes.cs" />
     <Compile Include="Deudores\cmSInvoices.cs" />
     <Compile Include="Deudores\cmSPayments.cs" />
+    <Compile Include="Deudores\enDocRecibo.cs" />
     <Compile Include="Estadisticas\cmSttReports.cs" />
     <Compile Include="Finanzas\cmBankAccounts.cs" />
     <Compile Include="Finanzas\cmBankAccountTypes.cs" />

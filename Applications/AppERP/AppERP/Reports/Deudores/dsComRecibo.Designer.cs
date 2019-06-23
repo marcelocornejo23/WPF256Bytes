@@ -414,8 +414,6 @@ namespace AppERP.Reports.Deudores {
             
             private global::System.Data.DataColumn columnEmpresaLogoDetalle;
             
-            private global::System.Data.DataColumn columnComprobanteConcepto;
-            
             private global::System.Data.DataColumn columnComprobanteCopia;
             
             private global::System.Data.DataColumn columnComprobanteLetra;
@@ -624,14 +622,6 @@ namespace AppERP.Reports.Deudores {
             public global::System.Data.DataColumn EmpresaLogoDetalleColumn {
                 get {
                     return this.columnEmpresaLogoDetalle;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn ComprobanteConceptoColumn {
-                get {
-                    return this.columnComprobanteConcepto;
                 }
             }
             
@@ -920,7 +910,6 @@ namespace AppERP.Reports.Deudores {
                         string EmpresaFechaInicioActividades, 
                         byte[] EmpresaLogoCabecera, 
                         byte[] EmpresaLogoDetalle, 
-                        int ComprobanteConcepto, 
                         int ComprobanteCopia, 
                         string ComprobanteLetra, 
                         int ComprobanteCodigo, 
@@ -948,7 +937,7 @@ namespace AppERP.Reports.Deudores {
                         decimal TotalRetIngBrutos, 
                         decimal TotalOtrosValores, 
                         decimal TotalPagado, 
-                        string TotalCancelado, 
+                        decimal TotalCancelado, 
                         bool Anulado) {
                 dtComprobanteRow rowdtComprobanteRow = ((dtComprobanteRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
@@ -967,7 +956,6 @@ namespace AppERP.Reports.Deudores {
                         EmpresaFechaInicioActividades,
                         EmpresaLogoCabecera,
                         EmpresaLogoDetalle,
-                        ComprobanteConcepto,
                         ComprobanteCopia,
                         ComprobanteLetra,
                         ComprobanteCodigo,
@@ -1034,7 +1022,6 @@ namespace AppERP.Reports.Deudores {
                 this.columnEmpresaFechaInicioActividades = base.Columns["EmpresaFechaInicioActividades"];
                 this.columnEmpresaLogoCabecera = base.Columns["EmpresaLogoCabecera"];
                 this.columnEmpresaLogoDetalle = base.Columns["EmpresaLogoDetalle"];
-                this.columnComprobanteConcepto = base.Columns["ComprobanteConcepto"];
                 this.columnComprobanteCopia = base.Columns["ComprobanteCopia"];
                 this.columnComprobanteLetra = base.Columns["ComprobanteLetra"];
                 this.columnComprobanteCodigo = base.Columns["ComprobanteCodigo"];
@@ -1099,8 +1086,6 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnEmpresaLogoCabecera);
                 this.columnEmpresaLogoDetalle = new global::System.Data.DataColumn("EmpresaLogoDetalle", typeof(byte[]), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEmpresaLogoDetalle);
-                this.columnComprobanteConcepto = new global::System.Data.DataColumn("ComprobanteConcepto", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnComprobanteConcepto);
                 this.columnComprobanteCopia = new global::System.Data.DataColumn("ComprobanteCopia", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteCopia);
                 this.columnComprobanteLetra = new global::System.Data.DataColumn("ComprobanteLetra", typeof(string), null, global::System.Data.MappingType.Element);
@@ -1155,7 +1140,7 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnTotalOtrosValores);
                 this.columnTotalPagado = new global::System.Data.DataColumn("TotalPagado", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTotalPagado);
-                this.columnTotalCancelado = new global::System.Data.DataColumn("TotalCancelado", typeof(string), null, global::System.Data.MappingType.Element);
+                this.columnTotalCancelado = new global::System.Data.DataColumn("TotalCancelado", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTotalCancelado);
                 this.columnAnulado = new global::System.Data.DataColumn("Anulado", typeof(bool), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnAnulado);
@@ -1294,7 +1279,7 @@ namespace AppERP.Reports.Deudores {
             
             private global::System.Data.DataColumn columnTipo;
             
-            private global::System.Data.DataColumn columnBanco;
+            private global::System.Data.DataColumn columnDescripcion;
             
             private global::System.Data.DataColumn columnNumero;
             
@@ -1345,9 +1330,9 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn BancoColumn {
+            public global::System.Data.DataColumn DescripcionColumn {
                 get {
-                    return this.columnBanco;
+                    return this.columnDescripcion;
                 }
             }
             
@@ -1412,11 +1397,11 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtValoresRow AdddtValoresRow(string Tipo, string Banco, string Numero, System.DateTime Fecha, decimal Importe) {
+            public dtValoresRow AdddtValoresRow(string Tipo, string Descripcion, string Numero, System.DateTime Fecha, decimal Importe) {
                 dtValoresRow rowdtValoresRow = ((dtValoresRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Tipo,
-                        Banco,
+                        Descripcion,
                         Numero,
                         Fecha,
                         Importe};
@@ -1443,7 +1428,7 @@ namespace AppERP.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
                 this.columnTipo = base.Columns["Tipo"];
-                this.columnBanco = base.Columns["Banco"];
+                this.columnDescripcion = base.Columns["Descripcion"];
                 this.columnNumero = base.Columns["Numero"];
                 this.columnFecha = base.Columns["Fecha"];
                 this.columnImporte = base.Columns["Importe"];
@@ -1454,8 +1439,8 @@ namespace AppERP.Reports.Deudores {
             private void InitClass() {
                 this.columnTipo = new global::System.Data.DataColumn("Tipo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTipo);
-                this.columnBanco = new global::System.Data.DataColumn("Banco", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnBanco);
+                this.columnDescripcion = new global::System.Data.DataColumn("Descripcion", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDescripcion);
                 this.columnNumero = new global::System.Data.DataColumn("Numero", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnNumero);
                 this.columnFecha = new global::System.Data.DataColumn("Fecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
@@ -1463,7 +1448,7 @@ namespace AppERP.Reports.Deudores {
                 this.columnImporte = new global::System.Data.DataColumn("Importe", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporte);
                 this.columnTipo.MaxLength = 6;
-                this.columnBanco.MaxLength = 50;
+                this.columnDescripcion.MaxLength = 50;
                 this.columnNumero.MaxLength = 8;
             }
             
@@ -2406,22 +2391,6 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int ComprobanteConcepto {
-                get {
-                    try {
-                        return ((int)(this[this.tabledtComprobante.ComprobanteConceptoColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteConcepto\' in table \'dtComprobante\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtComprobante.ComprobanteConceptoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public int ComprobanteCopia {
                 get {
                     try {
@@ -2855,10 +2824,10 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string TotalCancelado {
+            public decimal TotalCancelado {
                 get {
                     try {
-                        return ((string)(this[this.tabledtComprobante.TotalCanceladoColumn]));
+                        return ((decimal)(this[this.tabledtComprobante.TotalCanceladoColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'TotalCancelado\' in table \'dtComprobante\' is DBNull.", e);
@@ -3063,18 +3032,6 @@ namespace AppERP.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEmpresaLogoDetalleNull() {
                 this[this.tabledtComprobante.EmpresaLogoDetalleColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsComprobanteConceptoNull() {
-                return this.IsNull(this.tabledtComprobante.ComprobanteConceptoColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetComprobanteConceptoNull() {
-                this[this.tabledtComprobante.ComprobanteConceptoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3458,17 +3415,17 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string Banco {
+            public string Descripcion {
                 get {
                     try {
-                        return ((string)(this[this.tabledtValores.BancoColumn]));
+                        return ((string)(this[this.tabledtValores.DescripcionColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Banco\' in table \'dtValores\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'Descripcion\' in table \'dtValores\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtValores.BancoColumn] = value;
+                    this[this.tabledtValores.DescripcionColumn] = value;
                 }
             }
             
@@ -3534,14 +3491,14 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsBancoNull() {
-                return this.IsNull(this.tabledtValores.BancoColumn);
+            public bool IsDescripcionNull() {
+                return this.IsNull(this.tabledtValores.DescripcionColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetBancoNull() {
-                this[this.tabledtValores.BancoColumn] = global::System.Convert.DBNull;
+            public void SetDescripcionNull() {
+                this[this.tabledtValores.DescripcionColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

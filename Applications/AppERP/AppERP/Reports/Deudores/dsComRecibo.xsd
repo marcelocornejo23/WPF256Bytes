@@ -30,7 +30,6 @@
               <xs:element name="EmpresaFechaInicioActividades" msprop:Generator_ColumnVarNameInTable="columnEmpresaFechaInicioActividades" msprop:Generator_ColumnPropNameInRow="EmpresaFechaInicioActividades" msprop:Generator_ColumnPropNameInTable="EmpresaFechaInicioActividadesColumn" msprop:Generator_UserColumnName="EmpresaFechaInicioActividades" type="xs:string" minOccurs="0" />
               <xs:element name="EmpresaLogoCabecera" msprop:Generator_ColumnVarNameInTable="columnEmpresaLogoCabecera" msprop:Generator_ColumnPropNameInRow="EmpresaLogoCabecera" msprop:Generator_ColumnPropNameInTable="EmpresaLogoCabeceraColumn" msprop:Generator_UserColumnName="EmpresaLogoCabecera" type="xs:base64Binary" minOccurs="0" />
               <xs:element name="EmpresaLogoDetalle" msprop:Generator_ColumnVarNameInTable="columnEmpresaLogoDetalle" msprop:Generator_ColumnPropNameInRow="EmpresaLogoDetalle" msprop:Generator_ColumnPropNameInTable="EmpresaLogoDetalleColumn" msprop:Generator_UserColumnName="EmpresaLogoDetalle" type="xs:base64Binary" minOccurs="0" />
-              <xs:element name="ComprobanteConcepto" msprop:Generator_ColumnVarNameInTable="columnComprobanteConcepto" msprop:Generator_ColumnPropNameInRow="ComprobanteConcepto" msprop:Generator_ColumnPropNameInTable="ComprobanteConceptoColumn" msprop:Generator_UserColumnName="ComprobanteConcepto" type="xs:int" minOccurs="0" />
               <xs:element name="ComprobanteCopia" msprop:Generator_ColumnVarNameInTable="columnComprobanteCopia" msprop:Generator_ColumnPropNameInRow="ComprobanteCopia" msprop:Generator_ColumnPropNameInTable="ComprobanteCopiaColumn" msprop:Generator_UserColumnName="ComprobanteCopia" type="xs:int" minOccurs="0" />
               <xs:element name="ComprobanteLetra" msprop:Generator_ColumnVarNameInTable="columnComprobanteLetra" msprop:Generator_ColumnPropNameInRow="ComprobanteLetra" msprop:Generator_ColumnPropNameInTable="ComprobanteLetraColumn" msprop:Generator_UserColumnName="ComprobanteLetra" type="xs:string" minOccurs="0" />
               <xs:element name="ComprobanteCodigo" msprop:Generator_ColumnVarNameInTable="columnComprobanteCodigo" msprop:Generator_ColumnPropNameInRow="ComprobanteCodigo" msprop:Generator_ColumnPropNameInTable="ComprobanteCodigoColumn" msprop:Generator_UserColumnName="ComprobanteCodigo" type="xs:int" minOccurs="0" />
@@ -58,7 +57,7 @@
               <xs:element name="TotalRetIngBrutos" msprop:Generator_ColumnVarNameInTable="columnTotalRetIngBrutos" msprop:Generator_ColumnPropNameInRow="TotalRetIngBrutos" msprop:Generator_ColumnPropNameInTable="TotalRetIngBrutosColumn" msprop:Generator_UserColumnName="TotalRetIngBrutos" type="xs:decimal" minOccurs="0" />
               <xs:element name="TotalOtrosValores" msprop:Generator_ColumnVarNameInTable="columnTotalOtrosValores" msprop:Generator_ColumnPropNameInRow="TotalOtrosValores" msprop:Generator_ColumnPropNameInTable="TotalOtrosValoresColumn" msprop:Generator_UserColumnName="TotalOtrosValores" type="xs:decimal" minOccurs="0" />
               <xs:element name="TotalPagado" msprop:Generator_ColumnVarNameInTable="columnTotalPagado" msprop:Generator_ColumnPropNameInRow="TotalPagado" msprop:Generator_ColumnPropNameInTable="TotalPagadoColumn" msprop:Generator_UserColumnName="TotalPagado" type="xs:decimal" minOccurs="0" />
-              <xs:element name="TotalCancelado" msprop:Generator_ColumnVarNameInTable="columnTotalCancelado" msprop:Generator_ColumnPropNameInRow="TotalCancelado" msprop:Generator_ColumnPropNameInTable="TotalCanceladoColumn" msprop:Generator_UserColumnName="TotalCancelado" type="xs:string" minOccurs="0" />
+              <xs:element name="TotalCancelado" msprop:Generator_ColumnVarNameInTable="columnTotalCancelado" msprop:Generator_ColumnPropNameInRow="TotalCancelado" msprop:Generator_ColumnPropNameInTable="TotalCanceladoColumn" msprop:Generator_UserColumnName="TotalCancelado" type="xs:decimal" minOccurs="0" />
               <xs:element name="Anulado" msprop:Generator_ColumnVarNameInTable="columnAnulado" msprop:Generator_ColumnPropNameInRow="Anulado" msprop:Generator_ColumnPropNameInTable="AnuladoColumn" msprop:Generator_UserColumnName="Anulado" type="xs:boolean" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
@@ -73,7 +72,7 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="Banco" msprop:Generator_ColumnVarNameInTable="columnBanco" msprop:Generator_ColumnPropNameInRow="Banco" msprop:Generator_ColumnPropNameInTable="BancoColumn" msprop:Generator_UserColumnName="Banco" minOccurs="0">
+              <xs:element name="Descripcion" msprop:Generator_ColumnVarNameInTable="columnDescripcion" msprop:Generator_ColumnPropNameInRow="Descripcion" msprop:Generator_ColumnPropNameInTable="DescripcionColumn" msprop:Generator_UserColumnName="Descripcion" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="50" />

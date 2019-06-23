@@ -335,7 +335,7 @@ namespace EdlERP.Deudores
     }
     #endregion
 
-    #region enFactura
+    #region enDocFactura
     public class enDocFactura: enFacturaCabecera
     {
         public List<enFacturaDetalle> Detalle = new List<enFacturaDetalle>();

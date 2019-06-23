@@ -874,6 +874,8 @@ namespace EdlERP.Finanzas
         private decimal _amount;
         private int _copies;
         public bool OwnChecks;
+        private string _noteheader;
+        private string _notefooter;
         #endregion
 
         #region Properties
@@ -919,6 +921,16 @@ namespace EdlERP.Finanzas
         {
             get { return _copies; }
             set { _copies = value; RaisePropertyChanged("Copies"); }
+        }
+        public string NoteHeader
+        {
+            get { return _noteheader; }
+            set { _noteheader = value; RaisePropertyChanged("NoteHeader"); }
+        }
+        public string NoteFooter
+        {
+            get { return _notefooter; }
+            set { _notefooter = value; RaisePropertyChanged("NoteFooter"); }
         }
         #endregion
 
@@ -1418,6 +1430,7 @@ namespace EdlERP.Finanzas
     #region cmDocFincBInv
     public class cmDocFincBInv : cmDocFincBase
     {
+        #region Properties
         public decimal AmountVar;
 
         private DateTime _dateini;
@@ -1439,6 +1452,7 @@ namespace EdlERP.Finanzas
             get { return _amountdif; }
             set { _amountdif = value; RaisePropertyChanged("AmountDif"); }
         }
+        #endregion
 
         #region Detail
         public Edl256.FullObservableCollection<dgInvoices> Invoices = new Edl256.FullObservableCollection<dgInvoices>();

@@ -176,7 +176,103 @@ namespace AppERP
         {
             try
             {
+                string dsSort = "ComprobanteNumero ASC";
+                Reports.Deudores.dsComRecibo.dtFacturasDataTable dtFacturas = new Reports.Deudores.dsComRecibo.dtFacturasDataTable();
+                Reports.Deudores.dsComRecibo.dtValoresDataTable dtValores = new Reports.Deudores.dsComRecibo.dtValoresDataTable();
+                Reports.Deudores.dsComRecibo.dtOtrosValoresDataTable dtOtrosValores = new Reports.Deudores.dsComRecibo.dtOtrosValoresDataTable();
+                Reports.Deudores.dsComRecibo.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComRecibo.dtComprobanteDataTable();
 
+                List<EdlERP.Deudores.cmDocPayments> objDocs = new List<EdlERP.Deudores.cmDocPayments>();
+                EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+                objDocs.Add(obj);
+                BrlERP.Deudores.brDocRecibo oBiz = new BrlERP.Deudores.brDocRecibo();
+                List<EdlERP.Deudores.enDocRecibo> Comprobantes = oBiz.GetComprobantes(objDocs);
+
+                #region DataTables
+                foreach (EdlERP.Deudores.enDocRecibo item in Comprobantes)
+                {
+                    dtParent.AdddtComprobanteRow(
+                        item.DocID,
+                        item.EmpresaRazonSocial,
+                        item.EmpresaNombreFantasia,
+                        item.EmpresaDomicilio,
+                        item.EmpresaLocalidad,
+                        item.EmpresaProvincia,
+                        item.EmpresaCodigoPostal,
+                        item.EmpresaCondicionIva,
+                        item.EmpresaCUIT,
+                        item.EmpresaGLN,
+                        item.EmpresaCondicionIngresosBrutos,
+                        item.EmpresaInscripcionIngresosBrutos,
+                        item.EmpresaFechaInicioActividades,
+                        item.EmpresaLogoCabecera,
+                        item.EmpresaLogoDetalle,
+                        item.ComprobanteCopia,
+                        item.ComprobanteLetra,
+                        item.ComprobanteCodigo,
+                        item.Comprobante,
+                        item.ComprobantePuntoVenta,
+                        item.ComprobanteNumero,
+                        item.ComprobanteCodigoBarras,
+                        item.ProvisorioNumero,
+                        item.ProvisorioFecha,
+                        item.FechaEmision,
+                        item.EntidadCodigo,
+                        item.EntidadCondicionIva,
+                        item.EntidadCuit,
+                        item.EntidadRazonSocial,
+                        item.EntidadDomicilio,
+                        item.EntidadLocalidad,
+                        item.EntidadProvincia,
+                        item.EntidadCodigoPostal,
+                        item.ObservacionesCabecera,
+                        item.ObservacionesPie,
+                        item.TotalValores,
+                        item.TotalAjuste,
+                        item.TotalEfectivo,
+                        item.TotalRetGanancias,
+                        item.TotalRetIngBrutos,
+                        item.TotalOtrosValores,
+                        item.TotalPagado,
+                        item.TotalCancelado,
+                        item.Anulado);
+                    foreach (EdlERP.Deudores.enReciboFacturas fac in item.Facturas)
+                    {
+                        dtFacturas.AdddtFacturasRow(
+                            fac.Item,
+                            fac.Comprobante,
+                            fac.Fecha,
+                            fac.Importe);
+                    }
+                    foreach (EdlERP.Deudores.enReciboValores val in item.Valores)
+                    {
+                        dtValores.AdddtValoresRow(
+                            val.Tipo,
+                            val.Descripcion,
+                            val.Numero,
+                            val.Fecha,
+                            val.Importe);
+                    }
+                    foreach (EdlERP.Deudores.enReciboOtrosValores val in item.OtrosValores)
+                    {
+                        dtOtrosValores.AdddtOtrosValoresRow(
+                            val.Descripcion,
+                            val.Importe);
+                    }
+                }
+                #endregion
+
+                DataSet dsSource = new DataSet();
+                dsSource.Tables.Add(dtParent);
+                dsSource.Tables.Add(dtFacturas);
+                dsSource.Tables.Add(dtValores);
+                dsSource.Tables.Add(dtOtrosValores);
+
+                string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRecibo"];
+                Type type = Type.GetType(Reporte);
+                ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
+                FormRep.BuildReport(Report, obj.DocNum, dsSource,
+                    dsSort, obj.PrnDocCopie.ToString(), true);
             }
             catch (Exception exCmd)
             {
