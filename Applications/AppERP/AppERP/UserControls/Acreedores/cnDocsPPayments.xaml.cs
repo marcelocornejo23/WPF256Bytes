@@ -66,6 +66,8 @@ namespace AppERP
             obj.EnabledRetIngBrutos = System.Configuration.ConfigurationManager.AppSettings["RetIngBrutos"] == "true";
             obj.DocPtoRetGcia = 1;
             obj.DocPtoRetIngB = 1;
+            obj.DateIni = new DateTime(2001, 01, 01);
+            obj.DateEnd = new DateTime(2001, 01, 01);
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 obj.DateIni = new DateTime(2001, 01, 01);

@@ -1418,10 +1418,21 @@ namespace EdlERP.Finanzas
     #region cmDocFincBInv
     public class cmDocFincBInv : cmDocFincBase
     {
-        public DateTime DateIni;
-        public DateTime DateEnd;
         public decimal AmountVar;
 
+        private DateTime _dateini;
+        private DateTime _dateend;
+
+        public DateTime DateIni
+        {
+            get { return _dateini; }
+            set { _dateini = value; RaisePropertyChanged("DateIni"); }
+        }
+        public DateTime DateEnd
+        {
+            get { return _dateend; }
+            set { _dateend = value; RaisePropertyChanged("DateEnd"); }
+        }
         private decimal _amountdif;
         public decimal AmountDif
         {

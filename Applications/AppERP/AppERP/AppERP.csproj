@@ -201,8 +201,22 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Deudores\dsComRecibo.cs">
+      <DependentUpon>dsComRecibo.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Deudores\dsComRecibo.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsComRecibo.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Reports\Deudores\dsRepDeudores.cs">
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Deudores\rpRecibo.cs">
+      <DependentUpon>rpRecibo.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Reports\Deudores\rpSAccountBal.cs">
       <DependentUpon>rpSAccountBal.rpt</DependentUpon>
@@ -1322,6 +1336,10 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSubDiarioR.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Deudores\rpRecibo.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpRecibo.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\Deudores\rpSAccountBal.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSAccountBal.cs</LastGenOutput>
@@ -1501,6 +1519,17 @@
     </None>
     <None Include="Reports\Deudores\dsComFactura.xss">
       <DependentUpon>dsComFactura.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Deudores\dsComRecibo.xsc">
+      <DependentUpon>dsComRecibo.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Deudores\dsComRecibo.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsComRecibo.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Deudores\dsComRecibo.xss">
+      <DependentUpon>dsComRecibo.xsd</DependentUpon>
     </None>
     <None Include="Reports\Deudores\dsRepDeudores.xsc">
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
