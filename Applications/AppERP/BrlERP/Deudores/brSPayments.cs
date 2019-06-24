@@ -30,10 +30,12 @@ namespace BrlERP.Deudores
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.PrvNum = Bdl256.fnHelper.ConvertToInt32(dr["PrvNum"]);
+                    oEntity.PrvDate = Bdl256.fnHelper.ConvertToDateTime(dr["PrvDate"]);
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
-                    //oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
-                    //oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.CustPayID = Bdl256.fnHelper.ConvertToInt32(dr["CustPayID"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountVar = Bdl256.fnHelper.ConvertToDecimal(dr["AmountVar"]);
@@ -54,11 +56,11 @@ namespace BrlERP.Deudores
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
-                    //oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    //oEntity.IvaName = dr["IvaName"].ToString().Trim();
-                    //oEntity.Address = dr["Address"].ToString().Trim();
-                    //oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
-                    //oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.IvaName = dr["IvaName"].ToString().Trim();
+                    oEntity.Address = dr["Address"].ToString().Trim();
+                    oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

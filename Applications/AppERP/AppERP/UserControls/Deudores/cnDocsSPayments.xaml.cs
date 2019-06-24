@@ -179,6 +179,7 @@ namespace AppERP
                 string dsSort = "ComprobanteNumero ASC";
                 Reports.Deudores.dsComRecibo.dtFacturasDataTable dtFacturas = new Reports.Deudores.dsComRecibo.dtFacturasDataTable();
                 Reports.Deudores.dsComRecibo.dtValoresDataTable dtValores = new Reports.Deudores.dsComRecibo.dtValoresDataTable();
+                Reports.Deudores.dsComRecibo.dtRetIngBrutosDataTable dtRetIngBrutos = new Reports.Deudores.dsComRecibo.dtRetIngBrutosDataTable();
                 Reports.Deudores.dsComRecibo.dtOtrosValoresDataTable dtOtrosValores = new Reports.Deudores.dsComRecibo.dtOtrosValoresDataTable();
                 Reports.Deudores.dsComRecibo.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComRecibo.dtComprobanteDataTable();
 
@@ -239,6 +240,7 @@ namespace AppERP
                     foreach (EdlERP.Deudores.enReciboFacturas fac in item.Facturas)
                     {
                         dtFacturas.AdddtFacturasRow(
+                            fac.DocID,
                             fac.Item,
                             fac.Comprobante,
                             fac.Fecha,
@@ -247,15 +249,24 @@ namespace AppERP
                     foreach (EdlERP.Deudores.enReciboValores val in item.Valores)
                     {
                         dtValores.AdddtValoresRow(
+                            val.DocID,
                             val.Tipo,
                             val.Descripcion,
                             val.Numero,
                             val.Fecha,
                             val.Importe);
                     }
+                    foreach (EdlERP.Deudores.enReciboRetIngBrutos val in item.RetIngBrutos)
+                    {
+                        dtRetIngBrutos.AdddtRetIngBrutosRow(
+                            val.DocID,
+                            val.Descripcion,
+                            val.Importe);
+                    }
                     foreach (EdlERP.Deudores.enReciboOtrosValores val in item.OtrosValores)
                     {
                         dtOtrosValores.AdddtOtrosValoresRow(
+                            val.DocID,
                             val.Descripcion,
                             val.Importe);
                     }
@@ -266,6 +277,7 @@ namespace AppERP
                 dsSource.Tables.Add(dtParent);
                 dsSource.Tables.Add(dtFacturas);
                 dsSource.Tables.Add(dtValores);
+                dsSource.Tables.Add(dtRetIngBrutos);
                 dsSource.Tables.Add(dtOtrosValores);
 
                 string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRecibo"];

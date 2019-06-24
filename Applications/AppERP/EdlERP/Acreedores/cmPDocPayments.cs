@@ -15,15 +15,6 @@ namespace EdlERP.Acreedores
         public int DocPtoRetIngB;
         public decimal AmountRetGcia;
         public decimal AmountRetIngB;
-        private int TaxTypeGciaID = 9;
-        private int TaxTypeIngBID = 10;
-        public string Cuit;
-        public int IvaID;
-        public string IvaName;
-        public string Address;
-        public string CityName;
-        public string PostalCode;
-        public string ProvinceName;
         #endregion
 
         #region Fields

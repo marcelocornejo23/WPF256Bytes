@@ -65,7 +65,15 @@ namespace EdlERP.Deudores
     public class enReciboOtrosValores
     {
         public int DocID { get; set; }
-        public int TaxID { get; set; }
+        public string Descripcion { get; set; }
+        public decimal Importe { get; set; }
+    }
+    #endregion
+
+    #region enReciboRetIngBrutos
+    public class enReciboRetIngBrutos
+    {
+        public int DocID { get; set; }
         public string Descripcion { get; set; }
         public decimal Importe { get; set; }
     }
@@ -139,6 +147,7 @@ namespace EdlERP.Deudores
     {
         public List<enReciboFacturas> Facturas = new List<enReciboFacturas>();
         public List<enReciboValores> Valores = new List<enReciboValores>();
+        public List<enReciboRetIngBrutos> RetIngBrutos = new List<enReciboRetIngBrutos>();
         public List<enReciboOtrosValores> OtrosValores = new List<enReciboOtrosValores>();
     }
     #endregion
@@ -149,6 +158,7 @@ namespace EdlERP.Deudores
         public List<enReciboCabecera> Cabecera = new List<enReciboCabecera>();
         public List<enReciboFacturas> Facturas = new List<enReciboFacturas>();
         public List<enReciboValores> Valores = new List<enReciboValores>();
+        public List<enReciboRetIngBrutos> RetIngBrutos = new List<enReciboRetIngBrutos>();
         public List<enReciboOtrosValores> OtrosValores = new List<enReciboOtrosValores>();
     }
     #endregion

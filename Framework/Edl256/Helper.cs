@@ -295,6 +295,13 @@ namespace Edl256
             catch { }
             return Result;
         }
+        public static string DateToDD_MM_YY(DateTime Date)
+        {
+            string retval = "";
+            if (Date != null && Date.Year > 2001)
+                retval = StrZero(Date.Day, 2) + "/" + StrZero(Date.Month, 2) + "/" + StrZero(Date.Year, 4).Substring(2, 2);
+            return retval;
+        }
         #endregion
 
         #region Calculate

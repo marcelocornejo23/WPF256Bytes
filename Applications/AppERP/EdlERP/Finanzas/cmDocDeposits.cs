@@ -6,12 +6,25 @@ using System.Threading.Tasks;
 
 namespace EdlERP.Finanzas
 {
-    public class cmDocDeposits : EdlERP.Finanzas.cmDocFincBInv
+    public class cmDocDeposits : EdlERP.Finanzas.cmDocFincBase
     {
         #region Properties
         public int BankID;
         public string BankName;
         public int CurrencyID;
+        private DateTime _dateini;
+        private DateTime _dateend;
+
+        public DateTime DateIni
+        {
+            get { return _dateini; }
+            set { _dateini = value; RaisePropertyChanged("DateIni"); }
+        }
+        public DateTime DateEnd
+        {
+            get { return _dateend; }
+            set { _dateend = value; RaisePropertyChanged("DateEnd"); }
+        }
         #endregion
 
         public cmDocDeposits()

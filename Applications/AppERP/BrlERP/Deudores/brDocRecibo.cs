@@ -16,6 +16,11 @@ namespace BrlERP.Deudores
             {
                 foreach (EdlERP.Deudores.cmDocPayments item in Payments)
                 {
+                    if(item.PrvNum>0)
+                    {
+                        item.NoteHeader = "RECIBO PROVISORIO Nº: " + Edl256.Helper.StrZero(item.PrvNum, 8) + " " + Edl256.Helper.DateToDD_MM_YY(item.PrvDate);
+                    }
+
                     #region Header
                     EdlERP.Deudores.enDocRecibo Comprobante = new EdlERP.Deudores.enDocRecibo()
                     {
@@ -24,8 +29,8 @@ namespace BrlERP.Deudores
                         ComprobanteLetra = item.DocLet,
                         ComprobantePuntoVenta = item.DocPto,
                         ComprobanteNumero = item.DocNum,
-                        ProvisorioNumero=item.PrvNum,
-                        ProvisorioFecha=item.PrvDate,
+                        ProvisorioNumero = item.PrvNum,
+                        ProvisorioFecha = item.PrvDate,
                         FechaEmision = item.DocDate,
                         EntidadCodigo = item.CustomerID,
                         EntidadRazonSocial = item.CustomerName,
@@ -52,8 +57,8 @@ namespace BrlERP.Deudores
                             DocID = item.DocID,
                             Item = factura.Item,
                             Comprobante = factura.Doc,
-                            Fecha=factura.DocDate,
-                            Importe=factura.AmountPay
+                            Fecha = factura.DocDate,
+                            Importe = factura.AmountPag
                         };
                         Comprobante.Facturas.Add(fac);
                     }
@@ -69,14 +74,115 @@ namespace BrlERP.Deudores
                         {
                             DocID = item.DocID,
                             Item = items,
-                            TBankID=valor.TBankID,
-                            BankName=valor.BankName,
-                            City=valor.City,
-                            Numero=valor.CheckNum,
+                            Tipo = "CHEQ",
+                            TBankID = valor.TBankID,
+                            BankName = valor.BankName,
+                            City = valor.City,
+                            Numero = valor.CheckNum,
                             Fecha = valor.CheckDate,
                             Importe = valor.Amount
                         };
                         Comprobante.Valores.Add(val);
+                    }
+                    foreach (EdlERP.Finanzas.dgChecPBook valor in item.ChecPBook)
+                    {
+                        items += 1;
+                        Comprobante.TotalValores += valor.Amount;
+                        EdlERP.Deudores.enReciboValores val = new EdlERP.Deudores.enReciboValores()
+                        {
+                            DocID = item.DocID,
+                            Item = items,
+                            Tipo = "CHEQ",
+                            TBankID = valor.TBankID,
+                            BankName = valor.BankName,
+                            City = valor.City,
+                            Numero = valor.CheckNum,
+                            Fecha = valor.CheckDate,
+                            Importe = valor.Amount
+                        };
+                        Comprobante.Valores.Add(val);
+                    }
+                    foreach (EdlERP.Finanzas.dgTranTBook valor in item.TranTBook)
+                    {
+                        items += 1;
+                        Comprobante.TotalValores += valor.Amount;
+                        EdlERP.Deudores.enReciboValores val = new EdlERP.Deudores.enReciboValores()
+                        {
+                            DocID = item.DocID,
+                            Item = items,
+                            Tipo = "TRAN",
+                            TBankID = valor.TBankID,
+                            BankName = valor.BankName,
+                            City = "",
+                            Numero = "",
+                            Fecha = valor.BankDate,
+                            Importe = valor.Amount
+                        };
+                        Comprobante.Valores.Add(val);
+                    }
+                    foreach (EdlERP.Finanzas.dgTranPBook valor in item.TranPBook)
+                    {
+                        items += 1;
+                        Comprobante.TotalValores += valor.Amount;
+                        EdlERP.Deudores.enReciboValores val = new EdlERP.Deudores.enReciboValores()
+                        {
+                            DocID = item.DocID,
+                            Item = items,
+                            Tipo = "TRAN",
+                            TBankID = valor.TBankID,
+                            BankName = valor.BankName,
+                            City = "",
+                            Numero = "",
+                            Fecha = valor.BankDate,
+                            Importe = valor.Amount
+                        };
+                        Comprobante.Valores.Add(val);
+                    }
+                    #endregion
+
+                    #region Efectivo, Ajuste
+                    foreach (EdlERP.Finanzas.dgCashsBook valor in item.CashsBook)
+                    {
+                        if(valor.CashID==0)
+                        {
+                            Comprobante.TotalAjuste = valor.Amount;
+                        }
+                        else
+                        {
+                            Comprobante.TotalEfectivo += valor.Amount;
+                        }
+                    }
+                    #endregion
+
+                    #region OtrosValores, RetGanancias, RetIngBrutos
+                    foreach (EdlERP.Finanzas.dgTaxesBook valor in item.TaxesBook)
+                    {
+                        switch(valor.TaxTypeID)
+                        {
+                            case 9:
+                                Comprobante.TotalRetGanancias = valor.Amount;
+                                break;
+                            case 10:
+                                Comprobante.TotalRetIngBrutos += valor.Amount;
+                                EdlERP.Deudores.enReciboRetIngBrutos ret = new EdlERP.Deudores.enReciboRetIngBrutos()
+                                {
+                                    DocID = item.DocID,
+                                    Descripcion = valor.TaxName,
+                                    Importe = valor.Amount
+                                };
+                                Comprobante.RetIngBrutos.Add(ret);
+                                break;
+                            default:
+                                Comprobante.TotalOtrosValores += valor.Amount;
+                                EdlERP.Deudores.enReciboOtrosValores val = new EdlERP.Deudores.enReciboOtrosValores()
+                                {
+                                    DocID = item.DocID,
+                                    Descripcion = valor.TaxName,
+                                    Importe = valor.Amount
+                                };
+                                Comprobante.OtrosValores.Add(val);
+                                break;
+                        }
                     }
                     #endregion
 

@@ -76,18 +76,9 @@ namespace EdlERP.Deudores
         private int _custpayid;
         private DateTime _prvdate;
         private int _prvnum;
-        private int _paytypeid;
-        private string _paytypename;
         #endregion
 
         #region Properties
-        public string Cuit;
-        public int IvaID;
-        public string IvaName;
-        public string Address;
-        public string CityName;
-        public string PostalCode;
-        public string ProvinceName;
         public int CustomerID
         {
             get { return _customerid; }
@@ -113,17 +104,6 @@ namespace EdlERP.Deudores
             get { return _prvnum; }
             set { _prvnum = value; RaisePropertyChanged("PrvNum"); }
         }
-        public int PayTypeID
-        {
-            get { return _paytypeid; }
-            set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
-        }
-        public string PayTypeName
-        {
-            get { return _paytypename; }
-            set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
-        }
-
         public int SCustInvID { get; set; }
         public int SInvTypeID { get; set; }
         #endregion

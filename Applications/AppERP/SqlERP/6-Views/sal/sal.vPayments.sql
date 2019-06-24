@@ -6,18 +6,21 @@ GO
 
 Create View [sal].[vPayments]
 As
-	Select a.docid,a.doctyp,
-		a.doclet,a.docpto,a.docnum,a.docdate,
-		a.Customerid,a.CustPayID,
-		CustomerName=isnull(b.Name,''),
-		ProvinceID=isnull(c.ProvinceID,''),
-		CityName=isnull(c.name,''),
-		a.amount,a.amountvar,
+	Select a.docid,a.doctyp,a.doclet,a.docpto,a.docnum,a.docdate,
+		a.Customerid,a.CustPayID,CustomerName=isnull(b.Name,''),
+		ProvinceID=isnull(c.ProvinceID,''),CityName=isnull(c.name,''),
+		b.cuit,ivaname=isnull(d.Name,''),
+		postalcode=case when b.postalcode<>'' then b.postalcode
+			else c.postalcode end,c.provincename,
+		address=rtrim(b.addressstreet)+' '+rtrim(b.addressnumber)+
+			case when b.addressfloor=0 then '' else +rtrim(b.addressfloor) end,
+		a.amount,a.amountvar,a.prvnum,a.prvdate,
 		a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,a.note,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed
 		From [sal].[Payments] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+		Left Outer Join [acc].[Iva] d On b.IvaID=d.IvaID
 GO
 
 Create View [sal].[vDocPayments]
