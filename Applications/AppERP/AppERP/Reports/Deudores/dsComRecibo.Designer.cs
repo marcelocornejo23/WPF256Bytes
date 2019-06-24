@@ -453,8 +453,6 @@ namespace AppERP.Reports.Deudores {
             
             private global::System.Data.DataColumn columnComprobanteLetra;
             
-            private global::System.Data.DataColumn columnComprobanteCodigo;
-            
             private global::System.Data.DataColumn columnComprobante;
             
             private global::System.Data.DataColumn columnComprobantePuntoVenta;
@@ -673,14 +671,6 @@ namespace AppERP.Reports.Deudores {
             public global::System.Data.DataColumn ComprobanteLetraColumn {
                 get {
                     return this.columnComprobanteLetra;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn ComprobanteCodigoColumn {
-                get {
-                    return this.columnComprobanteCodigo;
                 }
             }
             
@@ -947,7 +937,6 @@ namespace AppERP.Reports.Deudores {
                         byte[] EmpresaLogoDetalle, 
                         int ComprobanteCopia, 
                         string ComprobanteLetra, 
-                        int ComprobanteCodigo, 
                         string Comprobante, 
                         int ComprobantePuntoVenta, 
                         int ComprobanteNumero, 
@@ -993,7 +982,6 @@ namespace AppERP.Reports.Deudores {
                         EmpresaLogoDetalle,
                         ComprobanteCopia,
                         ComprobanteLetra,
-                        ComprobanteCodigo,
                         Comprobante,
                         ComprobantePuntoVenta,
                         ComprobanteNumero,
@@ -1059,7 +1047,6 @@ namespace AppERP.Reports.Deudores {
                 this.columnEmpresaLogoDetalle = base.Columns["EmpresaLogoDetalle"];
                 this.columnComprobanteCopia = base.Columns["ComprobanteCopia"];
                 this.columnComprobanteLetra = base.Columns["ComprobanteLetra"];
-                this.columnComprobanteCodigo = base.Columns["ComprobanteCodigo"];
                 this.columnComprobante = base.Columns["Comprobante"];
                 this.columnComprobantePuntoVenta = base.Columns["ComprobantePuntoVenta"];
                 this.columnComprobanteNumero = base.Columns["ComprobanteNumero"];
@@ -1125,8 +1112,6 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnComprobanteCopia);
                 this.columnComprobanteLetra = new global::System.Data.DataColumn("ComprobanteLetra", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteLetra);
-                this.columnComprobanteCodigo = new global::System.Data.DataColumn("ComprobanteCodigo", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnComprobanteCodigo);
                 this.columnComprobante = new global::System.Data.DataColumn("Comprobante", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobante);
                 this.columnComprobantePuntoVenta = new global::System.Data.DataColumn("ComprobantePuntoVenta", typeof(int), null, global::System.Data.MappingType.Element);
@@ -2776,22 +2761,6 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int ComprobanteCodigo {
-                get {
-                    try {
-                        return ((int)(this[this.tabledtComprobante.ComprobanteCodigoColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteCodigo\' in table \'dtComprobante\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtComprobante.ComprobanteCodigoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string Comprobante {
                 get {
                     try {
@@ -3409,18 +3378,6 @@ namespace AppERP.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetComprobanteLetraNull() {
                 this[this.tabledtComprobante.ComprobanteLetraColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsComprobanteCodigoNull() {
-                return this.IsNull(this.tabledtComprobante.ComprobanteCodigoColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetComprobanteCodigoNull() {
-                this[this.tabledtComprobante.ComprobanteCodigoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

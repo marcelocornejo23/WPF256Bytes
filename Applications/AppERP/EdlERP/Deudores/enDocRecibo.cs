@@ -84,18 +84,7 @@ namespace EdlERP.Deudores
     {
         public int DocID { get; set; }
         public int ComprobanteCopia { get; set; }
-
-        private string _comprobante;
-        public string Comprobante
-        {
-            get { return _comprobante; }
-            set
-            {
-                _comprobante = value;
-                RaisePropertyChanged("Comprobante");
-                RaisePropertyChanged("ComprobanteCodigo");
-            }
-        }
+        public string Comprobante { get; set; }
         public string ComprobanteLetra { get; set; }
         public int ComprobantePuntoVenta { get; set; }
         public int ComprobanteNumero { get; set; }
@@ -122,23 +111,6 @@ namespace EdlERP.Deudores
         public decimal TotalPagado { get; set; }
         public decimal TotalCancelado { get; set; }
         public bool Anulado { get; set; }
-        public int ComprobanteCodigo
-        {
-            get
-            {
-                int RetVal = 0;
-                switch (Comprobante)
-                {
-                    case "RE":
-                        RetVal = 1;
-                        break;
-                    case "OP":
-                        RetVal = 2;
-                        break;
-                }
-                return RetVal;
-            }
-        }
     }
     #endregion
 
