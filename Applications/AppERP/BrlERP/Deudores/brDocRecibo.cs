@@ -49,27 +49,24 @@ namespace BrlERP.Deudores
                     #endregion
 
                     #region Facturas
-                    foreach (EdlERP.Finanzas.dgInvoices factura in item.Invoices)
+                    foreach (EdlERP.Finanzas.dgInvoices factura in item.Invoices.Where(x => x.AmountPag != 0))
                     {
-                        if (factura.AmountPag != 0)
+                        Comprobante.TotalCancelado += factura.Doc == "FC" || factura.Doc == "ND" ? factura.AmountPay : factura.AmountPay * -1;
+                        EdlERP.Deudores.enReciboFacturas fac = new EdlERP.Deudores.enReciboFacturas()
                         {
-                            Comprobante.TotalCancelado += factura.Doc == "FC" || factura.Doc == "ND" ? factura.AmountPay : factura.AmountPay * -1;
-                            EdlERP.Deudores.enReciboFacturas fac = new EdlERP.Deudores.enReciboFacturas()
-                            {
-                                DocID = item.DocID,
-                                Item = factura.Item,
-                                Comprobante = factura.Doc,
-                                Fecha = factura.DocDate,
-                                Importe = factura.AmountPag
-                            };
-                            Comprobante.Facturas.Add(fac);
-                        }
+                            DocID = item.DocID,
+                            Item = factura.Item,
+                            Comprobante = factura.Doc,
+                            Fecha = factura.DocDate,
+                            Importe = factura.AmountPag
+                        };
+                        Comprobante.Facturas.Add(fac);
                     }
                     #endregion
 
                     #region Valores
                     int items = 0;
-                    foreach (EdlERP.Finanzas.dgChecTBook valor in item.ChecTBook)
+                    foreach (EdlERP.Finanzas.dgChecTBook valor in item.ChecTBook.Where(x => x.Amount > 0))
                     {
                         items += 1;
                         Comprobante.TotalValores += valor.Amount;
@@ -87,7 +84,7 @@ namespace BrlERP.Deudores
                         };
                         Comprobante.Valores.Add(val);
                     }
-                    foreach (EdlERP.Finanzas.dgChecPBook valor in item.ChecPBook)
+                    foreach (EdlERP.Finanzas.dgChecPBook valor in item.ChecPBook.Where(x => x.Amount > 0))
                     {
                         items += 1;
                         Comprobante.TotalValores += valor.Amount;
@@ -105,7 +102,7 @@ namespace BrlERP.Deudores
                         };
                         Comprobante.Valores.Add(val);
                     }
-                    foreach (EdlERP.Finanzas.dgTranTBook valor in item.TranTBook)
+                    foreach (EdlERP.Finanzas.dgTranTBook valor in item.TranTBook.Where(x => x.Amount > 0))
                     {
                         items += 1;
                         Comprobante.TotalValores += valor.Amount;
@@ -123,7 +120,7 @@ namespace BrlERP.Deudores
                         };
                         Comprobante.Valores.Add(val);
                     }
-                    foreach (EdlERP.Finanzas.dgTranPBook valor in item.TranPBook)
+                    foreach (EdlERP.Finanzas.dgTranPBook valor in item.TranPBook.Where(x => x.Amount > 0))
                     {
                         items += 1;
                         Comprobante.TotalValores += valor.Amount;
@@ -158,7 +155,7 @@ namespace BrlERP.Deudores
                     #endregion
 
                     #region OtrosValores, RetGanancias, RetIngBrutos
-                    foreach (EdlERP.Finanzas.dgTaxesBook valor in item.TaxesBook)
+                    foreach (EdlERP.Finanzas.dgTaxesBook valor in item.TaxesBook.Where(x => x.Amount > 0))
                     {
                         switch (valor.TaxTypeID)
                         {

@@ -1482,7 +1482,7 @@ namespace AppERP.Reports.Deudores {
                 this.columnImporte = new global::System.Data.DataColumn("Importe", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporte);
                 this.columnTipo.MaxLength = 6;
-                this.columnDescripcion.MaxLength = 50;
+                this.columnDescripcion.MaxLength = 100;
                 this.columnNumero.MaxLength = 8;
             }
             
