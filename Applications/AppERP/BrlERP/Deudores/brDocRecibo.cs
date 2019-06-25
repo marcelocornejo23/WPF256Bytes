@@ -16,7 +16,7 @@ namespace BrlERP.Deudores
             {
                 foreach (EdlERP.Deudores.cmDocPayments item in Payments)
                 {
-                    if(item.PrvNum>0)
+                    if (item.PrvNum > 0)
                     {
                         item.NoteHeader = "RECIBO PROVISORIO Nº: " + Edl256.Helper.StrZero(item.PrvNum, 8) + " " + Edl256.Helper.DateToDD_MM_YY(item.PrvDate);
                     }
@@ -51,16 +51,19 @@ namespace BrlERP.Deudores
                     #region Facturas
                     foreach (EdlERP.Finanzas.dgInvoices factura in item.Invoices)
                     {
-                        Comprobante.TotalCancelado += factura.Doc == "FC" || factura.Doc == "ND" ? factura.AmountPay : factura.AmountPay * -1;
-                        EdlERP.Deudores.enReciboFacturas fac = new EdlERP.Deudores.enReciboFacturas()
+                        if (factura.AmountPag != 0)
                         {
-                            DocID = item.DocID,
-                            Item = factura.Item,
-                            Comprobante = factura.Doc,
-                            Fecha = factura.DocDate,
-                            Importe = factura.AmountPag
-                        };
-                        Comprobante.Facturas.Add(fac);
+                            Comprobante.TotalCancelado += factura.Doc == "FC" || factura.Doc == "ND" ? factura.AmountPay : factura.AmountPay * -1;
+                            EdlERP.Deudores.enReciboFacturas fac = new EdlERP.Deudores.enReciboFacturas()
+                            {
+                                DocID = item.DocID,
+                                Item = factura.Item,
+                                Comprobante = factura.Doc,
+                                Fecha = factura.DocDate,
+                                Importe = factura.AmountPag
+                            };
+                            Comprobante.Facturas.Add(fac);
+                        }
                     }
                     #endregion
 
@@ -143,7 +146,7 @@ namespace BrlERP.Deudores
                     #region Efectivo, Ajuste
                     foreach (EdlERP.Finanzas.dgCashsBook valor in item.CashsBook)
                     {
-                        if(valor.CashID==0)
+                        if (valor.CashID == 0)
                         {
                             Comprobante.TotalAjuste = valor.Amount;
                         }
@@ -157,7 +160,7 @@ namespace BrlERP.Deudores
                     #region OtrosValores, RetGanancias, RetIngBrutos
                     foreach (EdlERP.Finanzas.dgTaxesBook valor in item.TaxesBook)
                     {
-                        switch(valor.TaxTypeID)
+                        switch (valor.TaxTypeID)
                         {
                             case 9:
                                 Comprobante.TotalRetGanancias = valor.Amount;

@@ -44,16 +44,19 @@ namespace BrlERP.Acreedores
                     #region Facturas
                     foreach (EdlERP.Finanzas.dgInvoices factura in item.Invoices)
                     {
-                        Comprobante.TotalCancelado += factura.Doc == "FC" || factura.Doc == "ND" ? factura.AmountPay : factura.AmountPay * -1;
-                        EdlERP.Acreedores.enOPagoFacturas fac = new EdlERP.Acreedores.enOPagoFacturas()
+                        if (factura.AmountPag != 0)
                         {
-                            DocID = item.DocID,
-                            Item = factura.Item,
-                            Comprobante = factura.Doc,
-                            Fecha = factura.DocDate,
-                            Importe = factura.AmountPag
-                        };
-                        Comprobante.Facturas.Add(fac);
+                            Comprobante.TotalCancelado += factura.Doc == "FC" || factura.Doc == "ND" ? factura.AmountPay : factura.AmountPay * -1;
+                            EdlERP.Acreedores.enOPagoFacturas fac = new EdlERP.Acreedores.enOPagoFacturas()
+                            {
+                                DocID = item.DocID,
+                                Item = factura.Item,
+                                Comprobante = factura.Doc,
+                                Fecha = factura.DocDate,
+                                Importe = factura.AmountPag
+                            };
+                            Comprobante.Facturas.Add(fac);
+                        }
                     }
                     #endregion
 
