@@ -554,7 +554,7 @@ namespace AppERP
 
 
         #region NCGetParameters
-        private bool _NCPrintPreview = true;
+        private bool _NCPrintPreview = false;
         private bool _wsAfipFElect = false;
         private int _IvaTasaID = 0;
         private int _CustIvaID = 0;
@@ -680,7 +680,6 @@ namespace AppERP
                 obj.SetNCFinc();
                 if (String.IsNullOrEmpty(RetVal))
                 {
-                    _wsAfipFElect = false;
                     if (_wsAfipFElect)
                     {
                         try
