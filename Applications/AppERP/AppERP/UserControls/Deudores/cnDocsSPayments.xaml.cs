@@ -586,7 +586,7 @@ namespace AppERP
                 objNC.Concepto = 1;
                 objNC.StdID = "";
                 objNC.PrnDocCopie = "ORIGINALDUPLICADO";
-                objNC.PrnTrayName = "PDFCreator"; //\\VSBOSCH02\HP-LJ-4015-01-2-FACTURAS
+                //objNC.PrnTrayName = "PDFCreator"; //\\VSBOSCH02\HP-LJ-4015-01-2-FACTURAS
                 NCGetDocNum(objNC, objNC.IvaID);
                 objNC.IvaTaxID = _NCParameters.IvaTaxIDSal;
                 objNC.Taxes = _NCTaxes;
@@ -674,6 +674,7 @@ namespace AppERP
             EdlERP.Deudores.cmDocInvDes objNC = obj.NCFinc;
             objNC.CustomerID = obj.CustomerID;
             objNC.IvaID = oEntity.IvaID;
+            objNC.PrnTrayName = obj.PrnTrayName;
             string RetVal = NCGetParameters(objNC);
             if (String.IsNullOrEmpty(RetVal))
             {
