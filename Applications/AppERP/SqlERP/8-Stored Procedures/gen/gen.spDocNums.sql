@@ -15,10 +15,9 @@ Create Procedure [gen].[uspGetDocNums]
 )
 As
 Begin
-	Select DocTyp,DocLet,Doc,DocPto,DocNum,Cai,CaiExp
-		From [gen].[DocNums]
-		Where DocTyp=@DocTyp
-			and Active=1
+	Select a.DocTyp,a.DocLet,a.Doc,a.DocPto,a.DocNum,a.Cai,a.CaiExp
+		From [gen].[DocNums] a
+		Where a.DocTyp=@DocTyp and a.Active=1
 End	
 GO
 

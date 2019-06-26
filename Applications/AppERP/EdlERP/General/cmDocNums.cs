@@ -14,7 +14,6 @@ namespace EdlERP
         public string Doc { get; set; }
         public int DocPto { get; set; }
         public int DocNum { get; set; }
-        public int Copies { get; set; }
         public string Cai { get; set; }
         public DateTime CaiExp { get; set; }
     }

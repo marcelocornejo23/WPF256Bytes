@@ -37,6 +37,9 @@ Create Procedure [gen].[uspGetParameters]
 As
 Begin
 	Select a.SRVFileName,a.SRVFilePath,
+		PrintFormName=isnull(z.PrintFormName,'GENERAL'),
+		Copies=isnull(z.Copies,0),CopDif=isnull(z.CopDif,0),
+		PDFPrinter=isnull(z.PDFPrinter,0),
 		a.IvaTasaID,a.IvaTasa,a.AccDeuID,a.AccAcrID,a.wsAfipFElect,
 		IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,
 		a.AccCheID,AccCheName=isnull(d.Name,''),
@@ -47,6 +50,7 @@ Begin
 		Left Outer Join [acc].[Taxes] c On c.Name='IVA CREDITO FISCAL'
 		Left Outer Join [acc].[Taxes] d On a.AccCheID=d.AccountID
 		Left Outer Join [acc].[Taxes] e On a.AccIbaID=e.AccountID
+		Left Outer Join [gen].[AppDocs] z On z.DocTyp=@Condition
 		Where a.ParameterID=1
 End	
 GO

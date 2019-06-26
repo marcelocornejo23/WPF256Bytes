@@ -25,6 +25,9 @@ namespace BrlERP
                     oEntity.DocType = dr["DocType"].ToString().Trim();
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.PrintFormName = dr["PrintFormName"].ToString().Trim();
+                    oEntity.Copies = Bdl256.fnHelper.ConvertToInt32(dr["Copies"]);
+                    oEntity.CopDif = Bdl256.fnHelper.ConvertToInt32(dr["CopDif"]);
+                    oEntity.PDFPrinter = Bdl256.fnHelper.ConvertToBool(dr["PDFPrinter"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -56,6 +59,9 @@ namespace BrlERP
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.DocType = dr["DocType"].ToString().Trim();
                     oEntity.PrintFormName = dr["PrintFormName"].ToString().Trim();
+                    oEntity.Copies = Bdl256.fnHelper.ConvertToInt32(dr["Copies"]);
+                    oEntity.CopDif = Bdl256.fnHelper.ConvertToInt32(dr["CopDif"]);
+                    oEntity.PDFPrinter = Bdl256.fnHelper.ConvertToBool(dr["PDFPrinter"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

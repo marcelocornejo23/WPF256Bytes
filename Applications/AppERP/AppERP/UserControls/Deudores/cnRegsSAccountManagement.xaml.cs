@@ -146,7 +146,7 @@ namespace AppERP
             if (dep is DataGridColumnHeader)
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                if (columnHeader.DisplayIndex == dtgParent.Columns.Count - 1)
+                if (columnHeader.DisplayIndex == dtgParent.Columns.Count - 2)
                 {
                     obj.Docs.ToList().ForEach(i => i.Selected = !i.Selected);
                 }

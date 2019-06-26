@@ -12,6 +12,9 @@ namespace EdlERP
         public string Name { get; set; }
         public string DocType { get; set; }
         public string PrintFormName { get; set; }
+        public int Copies { get; set; }
+        public int CopDif { get; set; }
+        public bool PDFPrinter { get; set; }
     }
     #endregion
 
@@ -22,6 +25,9 @@ namespace EdlERP
         private string _name;
         private string _doctype;
         private string _printformname;
+        private int _copies;
+        private int _copdif;
+        private bool? _pdfprinter;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public string DocTyp
@@ -43,6 +49,21 @@ namespace EdlERP
         {
             get { return _printformname; }
             set { _printformname = value; RaisePropertyChanged("PrintFormName"); }
+        }
+        public int Copies
+        {
+            get { return _copies; }
+            set { _copies = value; RaisePropertyChanged("Copies"); }
+        }
+        public int CopDif
+        {
+            get { return _copdif; }
+            set { _copdif = value; RaisePropertyChanged("CopDif"); }
+        }
+        public bool? PDFPrinter
+        {
+            get { return _pdfprinter; }
+            set { _pdfprinter = value; RaisePropertyChanged("PDFPrinter"); }
         }
     }
     #endregion

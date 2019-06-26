@@ -27,7 +27,7 @@ namespace Wpf256
         public static int _UserLogGroupID = 0;
         public static string _Theme = "";
         public static string _ComputerName = "";
-        public static string _PDFPrinterInstalled = "";
+        public static string _PDFPrinterInstalled = null;
         public static List<Edl256.edPermission> _oPermissions = new List<Edl256.edPermission>();
         public static List<Edl256.enKeyBinding> _oKeyBindings = new List<Edl256.enKeyBinding>();
         public static List<Edl256.edFileTypeMe> _oFileTypesMe = new List<Edl256.edFileTypeMe>();

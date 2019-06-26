@@ -713,7 +713,11 @@ namespace Wpf256.CustomControls
                 }
             }
             dgRow.HeaderTemplate = (DataTemplate)this.FindResource(RowHeaderTemplate);
-            dgRow.UpdateLayout();
+            try
+            {
+                dgRow.UpdateLayout();
+            }
+            catch { }
         }
         #endregion
 

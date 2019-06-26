@@ -19,14 +19,19 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="DocTyp" 
             Key="Comprobante:" cntTabOrder="2"
             valWidth="25" txtCharacterCasing="Upper" 
             cntIsRequired="true" txtMaxLength="2"    
             valBinding="True"  
-            Style="{DynamicResource LbvTextBoxStyle}"/>        
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="0" x:Name="PDFPrinter" 
+            Key="Impresora PDF:" valBinding="True" 
+            cntMargin="235,0,10,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
             Key="Descripcion:" cntTabOrder="3"
             cntIsGridQuery="true"     
@@ -44,7 +49,19 @@
             Key="Formulario:" valBinding="true" 
             cboSelectedValuePath="Name" cboDisplayMemberPath="Name"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ceDataGrid x:Name="dtgStdWFlows" Grid.Row="5" 
+        <cc:ccLblSpinner Grid.Row="5" x:Name="Copies" 
+            Key="Copias:" 
+            valBinding="true" valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
+            cntIsRequired="true"                         
+            Style="{DynamicResource LbvSpinnerStyle}"/>
+        <cc:ccLblSpinner Grid.Row="5" x:Name="CopDif" 
+            Key="Copia Diferida:" cntMargin="156,0,0,0"
+            valBinding="true" valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
+            cntIsRequired="true"                         
+            Style="{DynamicResource LbvSpinnerStyle}"/>
+        <cc:ceDataGrid x:Name="dtgStdWFlows" Grid.Row="6" 
             Margin="10,10,10,10" cntIsRequired="False"
             Width="317" Height="140" 
             UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS ETAPA DE PROCESO"  

@@ -8,6 +8,8 @@ CREATE TABLE [gen].[AppDocs](
 	[Name] [varchar](120) NOT NULL,
 	[DocType] [varchar](20) NOT NULL,
 	[PrintFormName] [varchar](20) NOT NULL DEFAULT('GENERAL'),
+	[Copies] [tinyint] NOT NULL Default(0),
+	[CopDif] [tinyint] NOT NULL Default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

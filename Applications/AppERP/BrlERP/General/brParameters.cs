@@ -23,10 +23,14 @@ namespace BrlERP
             EdlERP.enParameters oEntity = new EdlERP.enParameters();
             try
             {
-                DataTable dt = _oDal.GetParameters(Condition);
+                DataTable dt = _oDal.GetParameters(DocTyp);
                 if (dt.Rows.Count > 0)
                 {
                     DataRow dp = dt.Rows[0];
+                    oEntity.PrintFormName = dp["PrintFormName"].ToString().Trim();
+                    oEntity.PDFPrinter = Bdl256.fnHelper.ConvertToBool(dp["PDFPrinter"]);
+                    oEntity.Copies = Bdl256.fnHelper.ConvertToInt32(dp["Copies"]);
+                    oEntity.CopDif = Bdl256.fnHelper.ConvertToInt32(dp["CopDif"]);
                     oEntity.IvaTasaID = Bdl256.fnHelper.ConvertToInt32(dp["IvaTasaID"]);
                     oEntity.IvaTasa = Bdl256.fnHelper.ConvertToDecimal(dp["IvaTasa"]);
                     oEntity.IvaTaxIDPur = Bdl256.fnHelper.ConvertToInt32(dp["IvaTaxIDPur"]);

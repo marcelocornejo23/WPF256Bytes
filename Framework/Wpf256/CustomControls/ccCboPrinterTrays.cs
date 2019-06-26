@@ -36,7 +36,7 @@ namespace Wpf256.CustomControls
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    if (PrintFormName == "GENERAL" & !String.IsNullOrEmpty(bcApplication._PDFPrinterInstalled))
+                    if (PrintFormName == "GENERAL" && !String.IsNullOrEmpty(PDFPrinter()))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
@@ -70,6 +70,35 @@ namespace Wpf256.CustomControls
             {
                 oBrl = null;
             }
+        }
+        #endregion
+
+        #region PDFPrinter
+        private string PDFPrinter()
+        {
+            string RetVal = "";
+            if (bcApplication._PDFPrinterInstalled == null)
+            {
+                try
+                {
+                    string printerName = "PDFCreator";
+                    string query = string.Format("SELECT * from Win32_Printer WHERE Name LIKE '%{0}'", printerName);
+                    using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
+                    using (ManagementObjectCollection coll = searcher.Get())
+                    {
+                        foreach (ManagementObject printer in coll)
+                        {
+                            bcApplication._PDFPrinterInstalled = printerName;
+                            break;
+                        }
+                    }
+                    if (bcApplication._PDFPrinterInstalled == null)
+                        bcApplication._PDFPrinterInstalled = "";
+                }
+                catch { }
+            }
+            RetVal = bcApplication._PDFPrinterInstalled;
+            return RetVal;
         }
         #endregion
     }
