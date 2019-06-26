@@ -18,7 +18,7 @@ namespace AppDRO
 {
     public partial class cnDocsSDevOrders : Wpf256.cnDocs
     {
-        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
+        private EdlDRO.enParameters _Parameters = new EdlDRO.enParameters();
         public cnDocsSDevOrders()
         {
             _IsCnDocs = true;
@@ -39,10 +39,13 @@ namespace AppDRO
         #region GetParameters
         public override void GetParameters()
         {
+            BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
+            _Parameters = (EdlDRO.enParameters)oBiz.GetParameters("PD");
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.Ventas.cmDocDevOrder def = new EdlDRO.Ventas.cmDocDevOrder();
                 Wpf256.InpcHelper.ResetProperties(def);
+                def.DocTyp="PD;
                 def.StockID = 1;
                 //def.WareHID = 11;
                 //def.DocDate = DateTime.Now;

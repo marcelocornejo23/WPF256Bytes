@@ -18,7 +18,7 @@ namespace AppDRO
 {
     public partial class cnDocsSerOrders : Wpf256.cnDocs
     {
-        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
+        private EdlDRO.enParameters _Parameters = new EdlDRO.enParameters();
         public cnDocsSerOrders()
         {
             _IsCnDocs = true;
@@ -32,6 +32,23 @@ namespace AppDRO
             EdlDRO.cmDocSerOrders obj = (EdlDRO.cmDocSerOrders)_oEntContext;
             dtgDViewS.ItemsSource = obj.Series;
         }
+
+        #region GetParameters
+        public override void GetParameters()
+        {
+            BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
+            _Parameters = (EdlDRO.enParameters)oBiz.GetParameters("OS");
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                EdlDRO.cmDocSerOrders def = new EdlDRO.cmDocSerOrders();
+                Wpf256.InpcHelper.ResetProperties(def);
+                def.DocTyp = "OS";
+                def.StockID = 1;
+                def.DocDate = DateTime.Now;
+                _oNewContext = def;
+            }
+        }
+        #endregion
 
         #region ItemDetail
         public override void ItemDetailShow()

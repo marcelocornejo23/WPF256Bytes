@@ -19,7 +19,7 @@ namespace AppDRO
     public partial class cnDocsInventories : Wpf256.cnDocs
     {
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
-        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
+        private EdlDRO.enParameters _Parameters = new EdlDRO.enParameters();
         public cnDocsInventories()
         {
             _IsCnDocs = true;
@@ -40,10 +40,13 @@ namespace AppDRO
         #region GetParameters
         public override void GetParameters()
         {
+            BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
+            _Parameters = (EdlDRO.enParameters)oBiz.GetParameters("IN");
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.cmDocInventories def = new EdlDRO.cmDocInventories();
                 Wpf256.InpcHelper.ResetProperties(def);
+                def.DocTyp = "IN";
                 def.StockID = 1;
                 def.DocDate = DateTime.Now;
                 _oNewContext = def;

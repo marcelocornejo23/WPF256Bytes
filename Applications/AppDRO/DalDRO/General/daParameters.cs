@@ -11,7 +11,7 @@ namespace DalDRO
     {
         public daParameters()
         {
-            spGetParameters = "[gen].[uspGetParameters]";
+            spGetParameters = "[sto].[uspGetParameters]";
         }
     }
 }

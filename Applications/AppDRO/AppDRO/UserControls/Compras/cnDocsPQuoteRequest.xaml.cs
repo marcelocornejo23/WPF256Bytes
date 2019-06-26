@@ -18,7 +18,7 @@ namespace AppDRO
 {
     public partial class cnDocsPQuouteRequest : Wpf256.cnDocs
     {
-        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
+        private EdlDRO.enParameters _Parameters = new EdlDRO.enParameters();
         public cnDocsPQuouteRequest()
         {
             _IsCnDocs = true;
@@ -36,10 +36,13 @@ namespace AppDRO
         #region GetParameters
         public override void GetParameters()
         {
+            BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
+            _Parameters = (EdlDRO.enParameters)oBiz.GetParameters("PC");
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.Compras.cmDocQuoteRequest def = new EdlDRO.Compras.cmDocQuoteRequest();
                 Wpf256.InpcHelper.ResetProperties(def);
+                def.DocTyp = "PC";
                 def.StockID = 1;
                 def.Priority = 3;
                 def.DocDate = DateTime.Now;

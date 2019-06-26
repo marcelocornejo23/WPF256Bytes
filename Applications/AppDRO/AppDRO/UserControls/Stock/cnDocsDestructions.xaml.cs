@@ -19,7 +19,7 @@ namespace AppDRO
     public partial class cnDocsDestructions : Wpf256.cnDocs
     {
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
-        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
+        private EdlDRO.enParameters _Parameters = new EdlDRO.enParameters();
         public cnDocsDestructions()
         {
             _IsCnDocs = true;
@@ -36,6 +36,23 @@ namespace AppDRO
             dtgDViewL.ItemsSource = obj.Lgroup;
             dtgDViewS.ItemsSource = obj.Series;
         }
+
+        #region GetParameters
+        public override void GetParameters()
+        {
+            BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
+            _Parameters = (EdlDRO.enParameters)oBiz.GetParameters("DE");
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                EdlDRO.cmDocDestruction def = new EdlDRO.cmDocDestruction();
+                Wpf256.InpcHelper.ResetProperties(def);
+                def.DocTyp = "DE";
+                def.StockID = 1;
+                def.DocDate = DateTime.Now;
+                _oNewContext = def;
+            }
+        }
+        #endregion
 
         #region ItemDetail
         public override void ItemDetailShow()
