@@ -399,6 +399,11 @@ namespace Edl256
         }
         #endregion
 
+        #region SetPrinter
+        public string PrintFormName;
+        public bool PDFPrinter;
+        public int Copies;
+        public int CopDif;
         private string _prntrayname;
         private string _prndoccopie;
         public string PrnTrayName
@@ -411,6 +416,8 @@ namespace Edl256
             get { return _prndoccopie; }
             set { _prndoccopie = value; RaisePropertyChanged("PrnDocCopie"); }
         }
+        #endregion
+
         public virtual string ValidLocked() { return ""; }
     }
     #endregion

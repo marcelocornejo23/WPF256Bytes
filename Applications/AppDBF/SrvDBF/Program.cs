@@ -39,9 +39,10 @@ namespace SrvDBF
                 oSrv.GetServiceParams(Service, _UserLog);
                 #endregion
 
-                Errors += Process3();
-                Errors += Process2();
-                Errors += Process1();
+                Errors += Process4();
+                //Errors += Process3();
+                //Errors += Process2();
+                //Errors += Process1();
 
 
                 #region Notificar Log Sin Novedades
@@ -92,11 +93,6 @@ namespace SrvDBF
                 Errors += ClipperToSql("RUBBOS", "[dbf].[uspUpdcliRUBBOS]");
                 Errors += ClipperToSql("ZONBOS", "[dbf].[uspUpdcliZONBOS]");
                 Errors += ClipperToSql("CTCBOS", "[dbf].[uspUpdcliCTCBOS]");
-
-                Errors += ClipperToSql("ASPBOS", "[dbf].[uspUpdproASPBOS]");
-                Errors += ClipperToSql("PROBOS", "[dbf].[uspUpdproPROBOS]");
-                Errors += ClipperToSql("RUPBOS", "[dbf].[uspUpdproRUPBOS]");
-                Errors += ClipperToSql("CTPBOS", "[dbf].[uspUpdproCTPBOS]");
 
                 Errors += ClipperToSql("COMBOS", "[dbf].[uspUpdcomCOMBOS]");
                 Errors += ClipperToSql("DECBOS", "[dbf].[uspUpdcomDECBOS]");
@@ -183,6 +179,23 @@ namespace SrvDBF
             try
             {
                 Errors += ClipperToSql("FAVBOS", "[dbf].[uspUpdvtaVTABOS]");
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Errors;
+        }
+
+        private static string Process4()
+        {
+            string Errors = "";
+            try
+            {
+                Errors += ClipperToSql("ASPBOS", "[dbf].[uspUpdproASPBOS]");
+                Errors += ClipperToSql("PROBOS", "[dbf].[uspUpdproPROBOS]");
+                Errors += ClipperToSql("RUPBOS", "[dbf].[uspUpdproRUPBOS]");
+                Errors += ClipperToSql("CTPBOS", "[dbf].[uspUpdproCTPBOS]");
             }
             catch (Exception ex)
             {
