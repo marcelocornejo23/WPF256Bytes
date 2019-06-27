@@ -119,6 +119,7 @@ namespace AppERP
         #region ParEntity
         private void ParEntity(EdlERP.cmCustomer oEntity)
         {
+
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             obj.CustomerID = oEntity.CustomerID;
             obj.CustomerName = oEntity.Name;
@@ -131,8 +132,11 @@ namespace AppERP
             obj.IvaName = oEntity.IvaName;
             obj.PayTypeID = oEntity.PayTypeID;
             obj.PayTypeName = oEntity.PayTypeName;
-            BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
-            oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
+            if (FormAction != Wpf256.Forms.Action.Update)
+            {
+                BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
+                oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
+            }
         }
         #endregion
 

@@ -2067,7 +2067,7 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnDescripcion);
                 this.columnImporte = new global::System.Data.DataColumn("Importe", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporte);
-                this.columnDescripcion.MaxLength = 30;
+                this.columnDescripcion.MaxLength = 100;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2343,7 +2343,7 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnDescripcion);
                 this.columnImporte = new global::System.Data.DataColumn("Importe", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporte);
-                this.columnDescripcion.MaxLength = 30;
+                this.columnDescripcion.MaxLength = 100;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
