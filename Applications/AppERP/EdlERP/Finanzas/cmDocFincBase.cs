@@ -872,7 +872,7 @@ namespace EdlERP.Finanzas
         private int _docpto;
         private DateTime _docdate;
         private decimal _amount;
-        private int _copies;
+        //private int _copies;
         public bool OwnChecks;
         private string _noteheader;
         private string _notefooter;
@@ -917,11 +917,11 @@ namespace EdlERP.Finanzas
                 UpdEntry();
             }
         }
-        public int Copies
-        {
-            get { return _copies; }
-            set { _copies = value; RaisePropertyChanged("Copies"); }
-        }
+        //public int Copies
+        //{
+        //    get { return _copies; }
+        //    set { _copies = value; RaisePropertyChanged("Copies"); }
+        //}
         public string NoteHeader
         {
             get { return _noteheader; }

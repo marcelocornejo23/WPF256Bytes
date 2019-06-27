@@ -54,7 +54,7 @@ namespace EdlERP.Deudores
         private decimal _discfinc;
         private string _cai;
         private DateTime _caiexp;
-        private int _copies;
+        //private int _copies;
         private int _concepto;
         private DateTime _perserini;
         private DateTime _perserend;
@@ -365,11 +365,11 @@ namespace EdlERP.Deudores
             get { return _caiexp; }
             set { _caiexp = value; RaisePropertyChanged("CaiExp"); }
         }
-        public int Copies
-        {
-            get { return _copies; }
-            set { _copies = value; RaisePropertyChanged("Copies"); }
-        }
+        //public int Copies
+        //{
+        //    get { return _copies; }
+        //    set { _copies = value; RaisePropertyChanged("Copies"); }
+        //}
         public int Concepto
         {
             get { return _concepto; }
