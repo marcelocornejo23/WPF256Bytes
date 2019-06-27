@@ -212,6 +212,12 @@
     <Compile Include="Reports\Deudores\dsRepDeudores.cs">
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Reports\Deudores\rpDeposito.cs">
+      <DependentUpon>rpDeposito.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\Deudores\rpRecibo.cs">
       <DependentUpon>rpRecibo.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -1335,6 +1341,10 @@
     <EmbeddedResource Include="Reports\Contabilidad\rpSubDiarioR.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSubDiarioR.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Deudores\rpDeposito.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpDeposito.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Deudores\rpRecibo.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
