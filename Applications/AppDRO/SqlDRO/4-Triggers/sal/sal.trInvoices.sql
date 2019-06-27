@@ -31,6 +31,21 @@ Begin
 			From [sal].[Invoices] y,
 			(Select DocID,StdDocID,CreUser,CreDate From Inserted Where StdDocID>0) z
 			Where y.DocID=z.StdDocID
+		Insert Into [sal].[AccRel]
+			(DocID,DocIDD,DocD,DocIDC,DocC,Amount,UpdDate)	
+			Select DocID=0,
+				DocIDD=case when a.Doc='NC' then c.DocID else b.DocID end,
+				DocD=case when a.Doc='NC' then c.Doc else b.Doc end,
+				DocIDC=case when a.Doc='NC' then b.DocID else c.DocID end,
+				DocC=case when a.Doc='NC' then b.Doc else c.Doc end,
+				Amount=a.Amount,UpdDate=a.CreDate
+				From Inserted a	
+				Left Outer Join [sal].[Accounts] b On a.DocID=b.DocID
+				Left Outer Join [sal].[Accounts] c On a.StdDocID=c.DocID
+				Where a.StdDocID>0 
+					and b.DocID is not null 
+					and c.DocID is not null
+					and c.AmountPay=0
 		Update [sal].[WorkOrders]
 			Set UpdDate=z.UpdDate,UpdUser=z.UpdUser,
 				PrnDate=case when y.PrepType=2 then z.UpdDate else y.PrnDate end,
@@ -48,6 +63,7 @@ Begin
 	End Catch
 End
 GO
+
 
 Create Trigger [sal].[fdInvoices] On [sal].[Invoices] For Delete As
 Begin
