@@ -212,14 +212,8 @@
     <Compile Include="Reports\Deudores\dsRepDeudores.cs">
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
     </Compile>
-    <Compile Include="Reports\Deudores\rpDeposito.cs">
-      <DependentUpon>rpDeposito.rpt</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <Compile Include="Reports\Deudores\rpRecibo.cs">
-      <DependentUpon>rpRecibo.rpt</DependentUpon>
+    <Compile Include="Reports\Deudores\rpDocRecibo.cs">
+      <DependentUpon>rpDocRecibo.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -307,10 +301,10 @@
       <DependentUpon>rpCustomers.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\Deudores\rpFactura.cs">
+    <Compile Include="Reports\Deudores\rpDocFactura.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>rpFactura.rpt</DependentUpon>
+      <DependentUpon>rpDocFactura.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\Estadisticas\rpSttDHour.cs">
@@ -364,6 +358,18 @@
     </Compile>
     <Compile Include="Reports\Finanzas\rpCheckBook.cs">
       <DependentUpon>rpCheckBook.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Finanzas\rpDocDeposito.cs">
+      <DependentUpon>rpDocDeposito.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Finanzas\rpDocOrdPago.cs">
+      <DependentUpon>rpDocOrdPago.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1342,13 +1348,9 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSubDiarioR.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Deudores\rpDeposito.rpt">
+    <EmbeddedResource Include="Reports\Deudores\rpDocRecibo.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpDeposito.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Deudores\rpRecibo.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpRecibo.cs</LastGenOutput>
+      <LastGenOutput>rpDocRecibo.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Deudores\rpSAccountBal.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
@@ -1390,9 +1392,9 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpCustomers1.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Deudores\rpFactura.rpt">
+    <EmbeddedResource Include="Reports\Deudores\rpDocFactura.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpFactura.cs</LastGenOutput>
+      <LastGenOutput>rpDocFactura.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Estadisticas\rpSttDHour.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
@@ -1437,6 +1439,14 @@
     <EmbeddedResource Include="Reports\Finanzas\rpCheckBook.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpCheckBook.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Finanzas\rpDocDeposito.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpDocDeposito.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Finanzas\rpDocOrdPago.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpDocOrdPago.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Finanzas\rpTransTBook.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

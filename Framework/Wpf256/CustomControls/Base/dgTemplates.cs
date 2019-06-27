@@ -313,6 +313,104 @@ namespace Wpf256.CustomControls
     }
     #endregion
 
+    #region dgTextBoxDecNeg
+    public class dgTextBoxDecNeg : TextBox
+    {
+        public dgTextBoxDecNeg()
+        {
+            //PreviewTextInput += OnPreviewTextInput;
+            //KeyUp += OnKeyUp;
+        }
+
+        #region PreviewTextInput
+        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            bool approvedDecimalPoint = false;
+
+            if (e.Text == ".")
+            {
+                if (!((TextBox)sender).Text.Contains("."))
+                    approvedDecimalPoint = true;
+                ControlsHelper.SendKey(Key.Right);
+            }
+            if (e.Text != "-" && !(char.IsDigit(e.Text, e.Text.Length - 1) || approvedDecimalPoint))
+                e.Handled = true;
+
+
+        }
+        #endregion
+
+        #region OnKeyUp
+        private void OnKeyUp(object sender, KeyEventArgs e)
+        {
+            var uiElement = e.OriginalSource as UIElement;
+            switch (e.Key)
+            {
+                case Key.Left:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Previous));
+                    break;
+                case Key.Right:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+                    break;
+                case Key.Up:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Up));
+                    break;
+                case Key.Down:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Down));
+                    break;
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgTextBoxInteger
+    public class dgTextBoxDecNegative : dgTextBox
+    {
+        public dgTextBoxDecNegative()
+        {
+            PreviewTextInput += OnPreviewTextInput;
+            KeyUp += OnKeyUp;
+        }
+
+        #region PreviewTextInput
+        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = new Regex("[^0-9.-]+").IsMatch(e.Text);
+        }
+        #endregion
+
+        #region OnKeyUp
+        private void OnKeyUp(object sender, KeyEventArgs e)
+        {
+            var uiElement = e.OriginalSource as UIElement;
+            switch (e.Key)
+            {
+                case Key.Left:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Previous));
+                    break;
+                case Key.Right:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+                    break;
+                case Key.Up:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Up));
+                    break;
+                case Key.Down:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Down));
+                    break;
+            }
+        }
+        #endregion
+    }
+    #endregion
 
     #region dgDatePickerColumn
     public class dgDatePickerColumn : DataGridTemplateColumn

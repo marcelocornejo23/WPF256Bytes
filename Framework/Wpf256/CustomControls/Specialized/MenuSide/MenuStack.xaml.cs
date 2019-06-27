@@ -265,18 +265,20 @@ namespace Wpf256.CustomControls
             #endregion
 
             #region PDFPrinter
-            //BORRAR NO HACE FALTA LO HAGO EN CBOPRINTERTRAYS
-            //string printerName = "PDFCreator";
-            //string query = string.Format("SELECT * from Win32_Printer WHERE Name LIKE '%{0}'", printerName);
-            //using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
-            //using (ManagementObjectCollection coll = searcher.Get())
-            //{
-            //    foreach (ManagementObject printer in coll)
-            //    {
-            //        bcApplication._PDFPrinterInstalled = printerName;
-            //        break;
-            //    }
-            //}
+            if (bcApplication._PDFPrinterInstalled == null)
+            {
+                string printerName = "PDFCreator";
+                string query = string.Format("SELECT * from Win32_Printer WHERE Name LIKE '%{0}'", printerName);
+                using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(query))
+                using (ManagementObjectCollection coll = searcher.Get())
+                {
+                    foreach (ManagementObject printer in coll)
+                    {
+                        bcApplication._PDFPrinterInstalled = printerName;
+                        break;
+                    }
+                }
+            }
             #endregion
         }
         #endregion

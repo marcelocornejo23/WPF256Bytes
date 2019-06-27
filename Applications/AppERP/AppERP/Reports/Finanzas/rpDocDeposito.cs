@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AppERP.Reports.Deudores {
+namespace AppERP.Reports.Finanzas {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace AppERP.Reports.Deudores {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpRecibo : ReportClass {
+    public class rpDocDeposito : ReportClass {
         
-        public rpRecibo() {
+        public rpDocDeposito() {
         }
         
         public override string ResourceName {
             get {
-                return "rpRecibo.rpt";
+                return "rpDocDeposito.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppERP.Reports.Deudores {
         
         public override string FullResourceName {
             get {
-                return "AppERP.Reports.Deudores.rpRecibo.rpt";
+                return "AppERP.Reports.Finanzas.rpDocDeposito.rpt";
             }
             set {
                 // Do nothing
@@ -154,9 +154,9 @@ namespace AppERP.Reports.Deudores {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpRecibo : Component, ICachedReport {
+    public class CachedrpDocDeposito : Component, ICachedReport {
         
-        public CachedrpRecibo() {
+        public CachedrpDocDeposito() {
         }
         
         [Browsable(false)]
@@ -193,7 +193,7 @@ namespace AppERP.Reports.Deudores {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpRecibo rpt = new rpRecibo();
+            rpDocDeposito rpt = new rpDocDeposito();
             rpt.Site = this.Site;
             return rpt;
         }

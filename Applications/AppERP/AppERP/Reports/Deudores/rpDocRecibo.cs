@@ -16,14 +16,14 @@ namespace AppERP.Reports.Deudores {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpDeposito : ReportClass {
+    public class rpDocRecibo : ReportClass {
         
-        public rpDeposito() {
+        public rpDocRecibo() {
         }
         
         public override string ResourceName {
             get {
-                return "rpDeposito.rpt";
+                return "rpDocRecibo.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppERP.Reports.Deudores {
         
         public override string FullResourceName {
             get {
-                return "AppERP.Reports.Deudores.rpDeposito.rpt";
+                return "AppERP.Reports.Deudores.rpDocRecibo.rpt";
             }
             set {
                 // Do nothing
@@ -154,9 +154,9 @@ namespace AppERP.Reports.Deudores {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpDeposito : Component, ICachedReport {
+    public class CachedrpDocRecibo : Component, ICachedReport {
         
-        public CachedrpDeposito() {
+        public CachedrpDocRecibo() {
         }
         
         [Browsable(false)]
@@ -193,7 +193,7 @@ namespace AppERP.Reports.Deudores {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpDeposito rpt = new rpDeposito();
+            rpDocRecibo rpt = new rpDocRecibo();
             rpt.Site = this.Site;
             return rpt;
         }
