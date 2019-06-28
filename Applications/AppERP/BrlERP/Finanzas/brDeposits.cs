@@ -32,7 +32,11 @@ namespace BrlERP.Finanzas
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.BankAccount = dr["BankAccount"].ToString().Trim();
                     oEntity.CurrencyID = Bdl256.fnHelper.ConvertToInt32(dr["CurrencyID"]);
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.CBU = dr["CBU"].ToString().Trim();
+                    oEntity.BTypeName = dr["BTypeName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();

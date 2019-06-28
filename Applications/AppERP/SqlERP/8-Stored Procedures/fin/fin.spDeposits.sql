@@ -222,7 +222,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[fin].[vDocDeposits]'
 		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,
-			bankid,bankname,currencyid,
+			bankid,bankname,CurrencyID,BankAccount,BTypeName,CBU,Currency,
 			amount,note,detourid,detour,complaintid,complaint,ticketid,ticket,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition

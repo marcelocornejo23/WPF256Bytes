@@ -9,9 +9,23 @@ namespace EdlERP.Finanzas
     public class cmDocDeposits : EdlERP.Finanzas.cmDocFincBase
     {
         #region Properties
-        public int BankID;
-        public string BankName;
+        private int _bankid;
+        private string _bankname;
+        public int BankID
+        {
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public string BankName
+        {
+            get { return _bankname; }
+            set { _bankname = value; RaisePropertyChanged("BankName"); }
+        }
+        public string BankAccount;
         public int CurrencyID;
+        public string Currency;
+        public string CBU;
+        public string BTypeName;
         private DateTime _dateini;
         private DateTime _dateend;
 
@@ -26,7 +40,6 @@ namespace EdlERP.Finanzas
             set { _dateend = value; RaisePropertyChanged("DateEnd"); }
         }
         #endregion
-
         public cmDocDeposits()
         {
             Entity = new EdlERP.cmBankAccount();

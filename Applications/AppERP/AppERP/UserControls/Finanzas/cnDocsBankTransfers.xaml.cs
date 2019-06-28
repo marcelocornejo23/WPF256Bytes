@@ -88,9 +88,26 @@ namespace AppERP
             {
                 obj.AccDeuID = oBankAccount.AccountID;
                 obj.AccDeuName = oBankAccount.AccountName;
-                obj.BankID = oBankAccount.BankID;
                 obj.BankName = oBankAccount.Name;
+                obj.BankAccount = oBankAccount.BankAccount;
+                obj.BTypeName = oBankAccount.BTypeName;
+                obj.CBU = oBankAccount.CBU;
+                obj.Currency = oBankAccount.Currency;
             }
+        }
+        #endregion
+
+        #region ParEntity
+        private void ParEntity(EdlERP.cmBankAccount oEntity)
+        {
+
+            EdlERP.Finanzas.cmDocBankTransfer obj = (EdlERP.Finanzas.cmDocBankTransfer)_oEntContext;
+            obj.BankID = oEntity.BankID;
+            obj.BankName = oEntity.Name;
+            obj.BankAccount = oEntity.BankAccount;
+            obj.BTypeName = oEntity.BTypeName;
+            obj.CBU = oEntity.CBU;
+            obj.Currency = oEntity.Currency;
         }
         #endregion
 

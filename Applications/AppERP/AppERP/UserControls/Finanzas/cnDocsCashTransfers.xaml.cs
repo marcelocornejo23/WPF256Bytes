@@ -88,9 +88,18 @@ namespace AppERP
             {
                 obj.AccDeuID = oCash.AccountID;
                 obj.AccDeuName = oCash.AccountName;
-                obj.CashID = oCash.CashID;
                 obj.CashName = oCash.Name;
             }
+        }
+        #endregion
+
+        #region ParEntity
+        private void ParEntity(EdlERP.cmCash oEntity)
+        {
+
+            EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
+            obj.CashID = oEntity.CashID;
+            obj.CashName = oEntity.Name;
         }
         #endregion
 

@@ -7,12 +7,13 @@ GO
 Create View [fin].[vBankTransfers]
 As
 	Select a.docid,a.doctyp,
-		a.doclet,a.docpto,a.docnum,a.docdate,
-		a.BankID,BankName=isnull(b.Name,''),a.amount,
+		a.doclet,a.docpto,a.docnum,a.docdate,a.amount,
+		a.BankID,BankName=isnull(b.Name,''),b.CurrencyID,
+		b.BankAccount,b.BTypeName,b.CBU,b.Currency,
 		a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,a.note,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed
 		From [fin].[BankTransfers] a
-		Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
+		Left Outer Join [fin].[vBankAccounts] b On a.BankID=b.BankID
 GO
 
 Create View [fin].[vDocBankTransfers]

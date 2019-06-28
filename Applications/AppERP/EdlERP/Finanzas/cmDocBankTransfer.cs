@@ -9,10 +9,24 @@ namespace EdlERP.Finanzas
     public class cmDocBankTransfer : EdlERP.Finanzas.cmDocFincBInv
     {
         #region Properties
-        public int BankID;
-        public string BankName;
+        private int _bankid;
+        private string _bankname;
+        public int BankID
+        {
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public string BankName
+        {
+            get { return _bankname; }
+            set { _bankname = value; RaisePropertyChanged("BankName"); }
+        }
+        public string BankAccount;
+        public int CurrencyID;
+        public string Currency;
+        public string CBU;
+        public string BTypeName;
         #endregion
-
         public cmDocBankTransfer()
         {
             Entity = new EdlERP.cmBankAccount();

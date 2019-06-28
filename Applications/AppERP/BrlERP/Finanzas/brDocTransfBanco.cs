@@ -27,7 +27,7 @@ namespace BrlERP.Finanzas
                         FechaEmision = item.DocDate,
                         EntidadCodigo = item.BankID,
                         EntidadRazonSocial = item.BankName,
-                        EntidadCondicionIva = "",
+                        EntidadCondicionIva = item.BankAccount,
                         EntidadCuit = "",
                         EntidadDomicilio = "",
                         EntidadLocalidad = "",
