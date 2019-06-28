@@ -120,6 +120,8 @@
     <Compile Include="Finanzas\cmFDocs.cs" />
     <Compile Include="Finanzas\cmTransfTypes.cs" />
     <Compile Include="Finanzas\cmTransTBook.cs" />
+    <Compile Include="Finanzas\enDocDeposito.cs" />
+    <Compile Include="Finanzas\enDocOrdPago.cs" />
     <Compile Include="General\cmAdmDocs.cs" />
     <Compile Include="General\cmAmountGroups.cs" />
     <Compile Include="General\cmAppDocs.cs" />

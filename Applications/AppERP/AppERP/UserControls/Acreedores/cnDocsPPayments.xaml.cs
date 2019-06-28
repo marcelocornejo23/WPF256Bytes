@@ -306,7 +306,7 @@ namespace AppERP
                 dsSource.Tables.Add(dtRetIngBrutos);
                 dsSource.Tables.Add(dtOtrosValores);
 
-                string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteOPago"];
+                string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRecibo"];
                 Type type = Type.GetType(Reporte);
                 ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
                 FormRep.BuildReport(Report, obj.DocNum, dsSource,

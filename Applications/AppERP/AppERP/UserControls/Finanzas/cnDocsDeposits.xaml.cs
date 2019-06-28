@@ -145,7 +145,85 @@ namespace AppERP
         {
             try
             {
+                string dsSort = "ComprobanteNumero ASC";
+                Reports.Deudores.dsComRecibo.dtValoresDataTable dtValores = new Reports.Deudores.dsComRecibo.dtValoresDataTable();
+                Reports.Deudores.dsComRecibo.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComRecibo.dtComprobanteDataTable();
 
+                List<EdlERP.Finanzas.cmDocDeposits> objDocs = new List<EdlERP.Finanzas.cmDocDeposits>();
+                EdlERP.Finanzas.cmDocDeposits obj = (EdlERP.Finanzas.cmDocDeposits)_oEntContext;
+                objDocs.Add(obj);
+                BrlERP.Finanzas.brDocDeposito oBiz = new BrlERP.Finanzas.brDocDeposito();
+                List<EdlERP.Finanzas.enDocDeposito> Comprobantes = oBiz.GetComprobantes(objDocs);
+
+                #region DataTables
+                foreach (EdlERP.Finanzas.enDocDeposito item in Comprobantes)
+                {
+                    dtParent.AdddtComprobanteRow(
+                        item.DocID,
+                        item.EmpresaRazonSocial,
+                        item.EmpresaNombreFantasia,
+                        item.EmpresaDomicilio,
+                        item.EmpresaLocalidad,
+                        item.EmpresaProvincia,
+                        item.EmpresaCodigoPostal,
+                        item.EmpresaCondicionIva,
+                        item.EmpresaCUIT,
+                        item.EmpresaGLN,
+                        item.EmpresaCondicionIngresosBrutos,
+                        item.EmpresaInscripcionIngresosBrutos,
+                        item.EmpresaFechaInicioActividades,
+                        item.EmpresaLogoCabecera,
+                        item.EmpresaLogoDetalle,
+                        item.ComprobanteCopia,
+                        item.ComprobanteLetra,
+                        item.Comprobante,
+                        item.ComprobantePuntoVenta,
+                        item.ComprobanteNumero,
+                        item.ComprobanteCodigoBarras,
+                        item.ProvisorioNumero,
+                        item.ProvisorioFecha,
+                        item.FechaEmision,
+                        item.EntidadCodigo,
+                        item.EntidadCondicionIva,
+                        item.EntidadCuit,
+                        item.EntidadRazonSocial,
+                        item.EntidadDomicilio,
+                        item.EntidadLocalidad,
+                        item.EntidadProvincia,
+                        item.EntidadCodigoPostal,
+                        item.ObservacionesCabecera,
+                        item.ObservacionesPie,
+                        item.TotalValores,
+                        0,
+                        item.TotalEfectivo,
+                        0,
+                        0,
+                        0,
+                        item.TotalDepositado,
+                        0,
+                        item.Anulado);
+                    foreach (EdlERP.Finanzas.enDepositoValores val in item.Valores)
+                    {
+                        dtValores.AdddtValoresRow(
+                            val.DocID,
+                            val.Tipo,
+                            val.Descripcion,
+                            val.Numero,
+                            val.Fecha,
+                            val.Importe);
+                    }
+                }
+                #endregion
+
+                DataSet dsSource = new DataSet();
+                dsSource.Tables.Add(dtParent);
+                dsSource.Tables.Add(dtValores);
+
+                string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteDeposito"];
+                Type type = Type.GetType(Reporte);
+                ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
+                FormRep.BuildReport(Report, obj.DocNum, dsSource,
+                    dsSort, obj.PrnDocCopie.ToString(), true);
             }
             catch (Exception exCmd)
             {

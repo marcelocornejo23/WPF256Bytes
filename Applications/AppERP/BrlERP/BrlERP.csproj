@@ -117,12 +117,16 @@
     <Compile Include="Finanzas\brCheksBook.cs" />
     <Compile Include="Finanzas\brCurrencies.cs" />
     <Compile Include="Finanzas\brDeposits.cs" />
+    <Compile Include="Finanzas\brDocDeposito.cs" />
+    <Compile Include="Finanzas\brDocTransfBanco.cs" />
     <Compile Include="Finanzas\brFincBase.cs" />
+    <Compile Include="Finanzas\brDocOrdPago.cs" />
     <Compile Include="Finanzas\brPaymentsVarE.cs" />
     <Compile Include="Finanzas\brPaymentsVarI.cs" />
     <Compile Include="Finanzas\brBankTransfers.cs" />
     <Compile Include="Finanzas\brCashTransfers.cs" />
     <Compile Include="Finanzas\brRepFDocs.cs" />
+    <Compile Include="Finanzas\brDocTransfCaja.cs" />
     <Compile Include="Finanzas\brTransfTypes.cs" />
     <Compile Include="Finanzas\brTransTBook.cs" />
     <Compile Include="General\brAdmDocs.cs" />
