@@ -77,6 +77,7 @@
     <Compile Include="Deudores\brAccountsManagers.cs" />
     <Compile Include="Deudores\brCustomers.cs" />
     <Compile Include="Deudores\brFactProd.cs" />
+    <Compile Include="Deudores\brRegsREClipper.cs" />
     <Compile Include="Deudores\brRegsNCClipper.cs" />
     <Compile Include="Deudores\brSalesManagers.cs" />
     <Compile Include="Deudores\brSalesPersons.cs" />

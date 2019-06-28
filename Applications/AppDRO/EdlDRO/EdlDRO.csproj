@@ -64,6 +64,7 @@
     <Compile Include="Compras\cmPReceiving.cs" />
     <Compile Include="Deudores\cmAccountsManagers.cs" />
     <Compile Include="Deudores\cdCustomers.cs" />
+    <Compile Include="Deudores\cmRegsREClipper.cs" />
     <Compile Include="Deudores\cmRegsNCClipper.cs" />
     <Compile Include="Deudores\cmSAccounts.cs" />
     <Compile Include="Deudores\cmSalesManagers.cs" />

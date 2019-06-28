@@ -338,6 +338,9 @@
     <Compile Include="UserControls\AlfaBeta\cnCrudUnitTypes.xaml.cs">
       <DependentUpon>cnCrudUnitTypes.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Clipper\cnRegsREClipper.xaml.cs">
+      <DependentUpon>cnRegsREClipper.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Vendedores\cnCrudSalesPersons.xaml.cs">
       <DependentUpon>cnCrudSalesPersons.xaml</DependentUpon>
     </Compile>
@@ -796,6 +799,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\AlfaBeta\cnCrudUnitTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Clipper\cnRegsREClipper.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
