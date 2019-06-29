@@ -137,6 +137,7 @@
     <None Include="Certificates\Test\256bytes.pfx" />
     <None Include="Clipper\CClipper.prg" />
     <None Include="Clipper\CSQLClip.prg" />
+    <None Include="Clipper\PAGOS\CSQLRecx.prg" />
     <None Include="Report\dsComFactura.xsc">
       <DependentUpon>dsComFactura.xsd</DependentUpon>
     </None>
