@@ -1,4 +1,4 @@
-﻿<ui:cnRegs x:Class="AppDRO.cnRegsREClipper"
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsRecClipper"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -30,7 +30,7 @@
                 Style="{DynamicResource wpfDateNowStyle}"/>
             <cc:ccButton  Grid.Column="2" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
-                Width="70" Margin="290,0,0,10"
+                Width="70" Margin="340,0,0,10"
                 Click="btnSearch_Click"            
                 Style="{DynamicResource ButtonStyle}"/>
         </Grid>
@@ -47,13 +47,13 @@
                         Header="FECHA" Width="55" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding PayNum, StringFormat='{}{0:00000000;;#}'}"
-                        Header="RECIBO" Width="75" IsReadOnly="True"  
+                        Header="RECIBO" Width="65" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
                     <DataGridTextColumn Binding="{Binding CustomerID, StringFormat='{}{0:00000;;#}'}"
                         Header="CODIGO" Width="50" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding CustomerName}" 
-                        Header="CLIENTE" Width="237" IsReadOnly="True"
+                        Header="CLIENTE" Width="247" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DocFull}" 
                         Header="COMPROBANTE" Width="110" IsReadOnly="True"

@@ -9,8 +9,8 @@ namespace DalDRO.Deudores
 {
     public class daRegsREClipper
     {
-        #region GetInvoicesPago
-        public DataTable GetInvoicesPago(string DateIni, string DateEnd, string UserLog)
+        #region GetInvoices
+        public DataTable GetInvoices(string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
             try

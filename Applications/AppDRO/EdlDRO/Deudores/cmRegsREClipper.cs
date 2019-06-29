@@ -70,7 +70,7 @@ namespace EdlDRO.Deudores
                 string RetVal = "";
                 if (!String.IsNullOrEmpty(_doc) & !String.IsNullOrEmpty(_doclet))
                 {
-                    RetVal = DocTyp + _doclet + Edl256.Helper.StrZero(_docpto, 4) + Edl256.Helper.StrZero(DocNum, 8);
+                    RetVal = Doc + _doclet + Edl256.Helper.StrZero(_docpto, 4) + Edl256.Helper.StrZero(DocNum, 8);
                 }
                 return RetVal;
             }
@@ -133,7 +133,6 @@ namespace EdlDRO.Deudores
     }
     #endregion
 
-
     #region enSQLREClipper
     public class enSQLREClipper
     {
@@ -146,5 +145,4 @@ namespace EdlDRO.Deudores
         public decimal ImpPag { get; set; }
     }
     #endregion
-
 }

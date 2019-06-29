@@ -17,9 +17,9 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnRegsREClipper : Wpf256.cnRegs
+    public partial class cnRegsRecClipper : Wpf256.cnRegs
     {
-        public cnRegsREClipper()
+        public cnRegsRecClipper()
         {
             _oEntContext = new EdlDRO.Deudores.cmRegsREClipper();
             EdlDRO.Deudores.cmRegsREClipper def = new EdlDRO.Deudores.cmRegsREClipper();
@@ -75,10 +75,10 @@ namespace AppDRO
             {
                 pgbBegin(4);
                 pgbUpdate(2);
-                oBrl.GetInvoices(obj.Invoices, obj.ProcID, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                oBrl.GetInvoices(obj.Invoices, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                 pgbUpdate(3);
                 if (obj.Invoices.Count == 0)
-                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES PENDIENTES DE CREDITO");
+                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES PENDIENTES");
                 else
                 {
                     DateIni.IsEnabled = false;
@@ -119,6 +119,7 @@ namespace AppDRO
                 int Counter = 0;
                 foreach (EdlDRO.Deudores.enDocREClipper item in obj.Invoices)
                 {
+                    string docdate = "{d'" + Bdl256.fnHelper.ConvertToYYYY_MM_DD(item.DocDate) + "'}";
                     oSQLClip.Add(new EdlDRO.Deudores.enSQLREClipper()
                     {
                         Recibo = item.PayNum,
@@ -143,7 +144,7 @@ namespace AppDRO
                 {
                     ProcessStartInfo oDos = new ProcessStartInfo();
                     oDos.UseShellExecute = true;
-                    oDos.FileName = "CSQLCLIP.EXE";
+                    oDos.FileName = "CSQLRECX.EXE";
                     oDos.WorkingDirectory = Path;
                     System.Diagnostics.Process.Start(oDos);
                 }
