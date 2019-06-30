@@ -14,7 +14,7 @@ namespace BrlDRO.Deudores
         public void GetInvoices(Edl256.FullObservableCollection<EdlDRO.Deudores.enDocREClipper> oEntities, 
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
-            //List<EdlDRO.Deudores.enDocREClipper> oClipPend = GetDocClipper(UserLog);
+            List<EdlDRO.Deudores.enSQLREClipper> oClipPend = GetDocClipper(UserLog);
             List<EdlDRO.Deudores.enDocREClipper> oInvoices = new List<EdlDRO.Deudores.enDocREClipper>();
             DalDRO.Deudores.daRegsREClipper oDal = new DalDRO.Deudores.daRegsREClipper();
             try
@@ -34,26 +34,27 @@ namespace BrlDRO.Deudores
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    oInvoices.Add(oEntity);
-                    //bool flag = false;
-                    //foreach (EdlDRO.Deudores.enDocREClipper item in oClipPend.Where(x=>x.DocNum==oEntity.DocNum))
-                    //{
-                    //    if(oEntity.Doc==item.Doc & oEntity.DocLet==item.DocLet &
-                    //        oEntity.DocPto==item.DocPto & oEntity.DocNum==item.DocNum)
-                    //    {
-                    //        if(oEntity.Amount>=item.Amount)
-                    //        {
-                    //            flag = true;
-                    //        }
-                    //        break;
-                    //    }
-                    //}
-                    //if(flag)
-                    //    oInvoices.Add(oEntity);
-                    //else
-                    //{
-                    //    int a = 1;
-                    //}
+                    bool flag = true;
+                    foreach (EdlDRO.Deudores.enSQLREClipper item in oClipPend.Where(x => x.DocNum == oEntity.DocNum))
+                    {
+                        if (oEntity.Doc == item.DocTip & oEntity.CustomerID==item.CodCli &
+                            oEntity.DocPto == item.DocPto & oEntity.DocNum == item.DocNum)
+                        {
+                            decimal amountx=Math.Round(oEntity.Amount, 2);
+                            decimal amountz=Math.Round(item.ImpPag, 2);
+                            if (Math.Round(oEntity.Amount,2) == Math.Round(item.ImpPag,2))
+                            {
+                                flag = false;
+                                break;
+                            }
+                        }
+                    }
+                    if (flag)
+                        oInvoices.Add(oEntity);
+                    else
+                    {
+                        int a = 1;
+                    }
                 }
                 oEntities.Clear();
                 oEntities.AddRange(oInvoices.OrderBy(x => x.PayNum).
@@ -67,19 +68,18 @@ namespace BrlDRO.Deudores
         #endregion
 
         #region GetDocClipper
-        private List<EdlDRO.Deudores.enDocREClipper> GetDocClipper(string UserLog)
+        private List<EdlDRO.Deudores.enSQLREClipper> GetDocClipper(string UserLog)
         {
-            List<EdlDRO.Deudores.enDocREClipper> Invoices = new List<EdlDRO.Deudores.enDocREClipper>();
+            List<EdlDRO.Deudores.enSQLREClipper> Invoices = new List<EdlDRO.Deudores.enSQLREClipper>();
             try
             {
                 BrlERP.brVarParams oPar = new BrlERP.brVarParams();
                 List<EdlERP.cmVarParams> ColVarParams = oPar.GetVarParams("Clipper", UserLog);
                 string Path = ColVarParams.Where(x => x.ParamName == "PathData").First().ParamValue.ToString();
-                string CTC = Path + "CTCBOS";
+                string CTC = Path + "SQLREBOS";
                 string sBase = CTC;
                 string sSelect = "";
-                sSelect = "SELECT a.com,a.suc,a.nro,a.fec,a.cod,a.imp,a.pag,a.pan,a.pgo " +
-                    "FROM " + CTC + " a";
+                sSelect = "SELECT * FROM " + CTC ;
 
                 string sConn = "Driver={Microsoft dBASE Driver (*.dbf)};DriverID=277;Dbq=" +
                     System.IO.Path.GetDirectoryName(sBase);
@@ -94,16 +94,14 @@ namespace BrlDRO.Deudores
                         da.Fill(dt);
                         foreach (DataRow dr in dt.Rows)
                         {
-                            EdlDRO.Deudores.enDocREClipper Invoice = new EdlDRO.Deudores.enDocREClipper();
-                            Invoice.DocLet = "C";
-                            Invoice.Doc = dr["COM"].ToString().Trim();
-                            Invoice.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["SUC"]);
-                            Invoice.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["NRO"]);
-                            Invoice.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["FEC"]);
-                            Invoice.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["COD"]);
-                            Invoice.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["IMP"]) -
-                                Bdl256.fnHelper.ConvertToDecimal(dr["PAG"]) -
-                                Bdl256.fnHelper.ConvertToDecimal(dr["PAN"]);
+                            EdlDRO.Deudores.enSQLREClipper Invoice = new EdlDRO.Deudores.enSQLREClipper();
+                            Invoice.DocTip = dr["DOCTIP"].ToString().Trim();
+                            Invoice.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DOCPTO"]);
+                            Invoice.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DOCNUM"]);
+                            Invoice.DocFec = dr["DOCFEC"].ToString().Trim();
+                            Invoice.CodCli = Bdl256.fnHelper.ConvertToInt32(dr["CODCLI"]);
+                            Invoice.ImpPag = Bdl256.fnHelper.ConvertToDecimal(dr["IMPPAG"]);
+                            Invoice.RetVal = Bdl256.fnHelper.ConvertToInt32(dr["RETVAL"]);
                             Invoices.Add(Invoice);
                         }
                         dbConn.Close();
@@ -142,8 +140,8 @@ namespace BrlDRO.Deudores
                     try
                     {
                         dbConn.Open();
-                        System.Data.Odbc.OdbcCommand oDel = new System.Data.Odbc.OdbcCommand(CMDDelete, dbConn);
-                        oDel.ExecuteNonQuery();
+                        //System.Data.Odbc.OdbcCommand oDel = new System.Data.Odbc.OdbcCommand(CMDDelete, dbConn);
+                        //oDel.ExecuteNonQuery();
                         foreach (EdlDRO.Deudores.enSQLREClipper item in oCollection)
                         {
                             string dbCmd = CMDBase +

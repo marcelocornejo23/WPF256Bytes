@@ -143,6 +143,7 @@ namespace EdlDRO.Deudores
         public int DocNum { get; set; }
         public string DocFec { get; set; }
         public decimal ImpPag { get; set; }
+        public int RetVal { get; set; }
     }
     #endregion
 }
