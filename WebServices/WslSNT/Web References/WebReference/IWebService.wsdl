@@ -98,6 +98,12 @@
           <xs:element minOccurs="0" name="_razon_social_destino" type="xs:string" />
           <xs:element minOccurs="0" name="_razon_social_origen" type="xs:string" />
           <xs:element minOccurs="0" name="_vencimiento" type="xs:string" />
+          <xs:element minOccurs="0" name="_ver2_paciente_apellido" type="xs:string" />
+          <xs:element minOccurs="0" name="_ver2_paciente_documento" type="xs:string" />
+          <xs:element minOccurs="0" name="_ver2_paciente_id_documento" type="xs:string" />
+          <xs:element minOccurs="0" name="_ver2_paciente_id_obra_social" type="xs:string" />
+          <xs:element minOccurs="0" name="_ver2_paciente_nombre" type="xs:string" />
+          <xs:element minOccurs="0" name="_ver2_paciente_numero_afiliado" type="xs:string" />
         </xs:sequence>
       </xs:complexType>
       <xs:complexType name="medicamentosDTO">

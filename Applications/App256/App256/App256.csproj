@@ -229,6 +229,7 @@
     <None Include="Docs\AfipWS\wsAfip2-Produccion.docx" />
     <None Include="Docs\AfipWS\wsAfip3-ConsultaCAE.docx" />
     <None Include="Docs\AfipWS\wsaaHomologacion.pdf" />
+    <None Include="Docs\SntWS\SNT-WS-Especificaciones Tecnicas.pdf" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
