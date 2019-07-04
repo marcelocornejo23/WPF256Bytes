@@ -260,6 +260,7 @@
     <None Include="2-Tables\acc\acc.tbRetIngBrutos.sql" />
     <None Include="8-Stored Procedures\acc\acc.spRetGanancias.sql" />
     <None Include="8-Stored Procedures\acc\acc.spRetIngBrutos.sql" />
+    <None Include="4-Triggers Foreing Key\sal\sal.trInvDesCheck.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

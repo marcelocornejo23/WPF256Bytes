@@ -15,7 +15,9 @@ As
 Begin
 	Select a.DocID,a.Doc,a.DocDate,a.ExpDate,
 		ExpDays=datediff(day,a.ExpDate,GetDate()),
-		a.AmountDoc,a.AmountPay,a.AmountPan,
+		AmountDoc=case when substring(a.Doc,1,2) In ('FC','ND') then a.AmountDoc else a.AmountDoc*-1 end,
+		AmountPay=case when substring(a.Doc,1,2) In ('FC','ND') then a.AmountPay else a.AmountPay*-1 end,
+		AmountPan=case when substring(a.Doc,1,2) In ('FC','ND') then a.AmountPan else a.AmountPan*-1 end,
 		State=case when c.State is null then a.State else c.State end,
 		Note=isnull(c.Note,''),CreUser=isnull(c.CreUser,''),c.CreDate
 		From [sal].[Accounts] a

@@ -661,6 +661,12 @@ namespace EdlERP.Finanzas
         private string _currencyname;
         private string _accountid;
         private string _accountname;
+        private decimal _toto;
+        public decimal Toto
+        {
+            get { return _toto; }
+            set { _toto = value; RaisePropertyChanged("Toto"); }
+        }
 
         #region Properties
         public int TBankID
