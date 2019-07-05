@@ -49,9 +49,9 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int,@DocLet char(1),@Doc char(2),@DocDate date,
-				@DocPto int,@DocNum int,@EntityID int,@DocAccount char(15)
-			Select Top 1 @DocLet=DocLet,@Doc=DocTyp,@DocPto=DocPto,@DocNum=DocNum,
-				@DocDate=DocDate,@EntityID=SupplierID
+				@DocPto int,@DocNum int,@EntityID int=0,@DocAccount char(15)
+			Select Top 1 @DocLet=DocLet,@Doc=DocTyp,@DocPto=DocPto,
+				@DocNum=DocNum,@DocDate=DocDate
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocLet char(1),DocTyp char(2),DocPto int,DocNum int,
 					DocDate date,SupplierID int)

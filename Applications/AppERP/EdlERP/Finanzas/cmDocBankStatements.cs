@@ -1030,6 +1030,8 @@ namespace EdlERP.Finanzas
     public class cmDocBankStatements : EdlERP.cmDocEntry
     {
         #region Fields
+        private int _bankid;
+        private string _bankname;
         private string _doclet;
         private int _docpto;
         private DateTime _docdate;
@@ -1041,6 +1043,16 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region Properties
+        public int BankID
+        {
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public string BankName
+        {
+            get { return _bankname; }
+            set { _bankname = value; RaisePropertyChanged("BankName"); }
+        }
         public string DocLet
         {
             get { return _doclet; }
@@ -1086,8 +1098,7 @@ namespace EdlERP.Finanzas
         }
         #endregion
 
-        public int BankID;
-        public string BankName;
+        #region OtherProperties
         public int CurrencyID;
         public bool Idc = false;
         public int BExpCdtID = 0;
@@ -1105,6 +1116,7 @@ namespace EdlERP.Finanzas
         public string AccPTraName = "";
         public decimal IvaTasa = 0;
         public decimal IdcTasa = 0;
+        #endregion
         public cmDocBankStatements()
         {
             Entity = new EdlERP.cmBankAccount();

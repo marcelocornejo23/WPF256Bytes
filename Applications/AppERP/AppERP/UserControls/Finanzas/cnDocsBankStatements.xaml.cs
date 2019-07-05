@@ -92,11 +92,28 @@ namespace AppERP
                 obj.AccPTraID = oBankAccount.AccPTraID;
                 obj.AccPTraName = oBankAccount.AccPTraName;
                 obj.Idc = (bool)oBankAccount.Idc;
-                btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
-                obj.BankID = oBankAccount.BankID;
-                obj.BankName = oBankAccount.Name;
                 obj.CurrencyID = oBankAccount.CurrencyID;
+                btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
             }
+        }
+        #endregion
+
+        #region ParEntity
+        private void ParEntity(EdlERP.cmBankAccount oEntity)
+        {
+            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+            obj.AccDeuID = oEntity.AccountID;
+            obj.AccDeuName = oEntity.AccountName;
+            obj.AccPCreID = oEntity.AccPCreID;
+            obj.AccPCreName = oEntity.AccPCreName;
+            obj.AccPDebID = oEntity.AccPDebID;
+            obj.AccPDebName = oEntity.AccPDebName;
+            obj.AccPTraID = oEntity.AccPTraID;
+            obj.AccPTraName = oEntity.AccPTraName;
+            obj.Idc = (bool)oEntity.Idc;
+            obj.BankID = oEntity.BankID;
+            obj.BankName = oEntity.Name;
+            obj.CurrencyID = oEntity.CurrencyID;
         }
         #endregion
 

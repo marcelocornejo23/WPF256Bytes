@@ -79,17 +79,17 @@ namespace AppERP
                         List<EdlERP.Acreedores.rpPaymentDet> oCol0 = oBiz.RepPaymentsDet(obj.SupplierID,
                             obj.SuppGroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList0 = oCol0.OrderBy(x => x.DocDate);
+                        var SortedList0 = oCol0.OrderBy(x => x.DocDate).ThenBy(x => x.DocNum);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => x.DocDate);
+                                SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
                                 break;
                             case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
+                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
                                 break;
                             case 3:
-                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
+                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
                                 break;
                         }
                         Reports.Acreedores.dsRepAcreedores.dtPaymentsDetDataTable dt0 = new Reports.Acreedores.dsRepAcreedores.dtPaymentsDetDataTable();
