@@ -5,7 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
-             xmlns:my="clr-namespace:AppERP"          
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP" 
+             xmlns:my="clr-namespace:AppDRO"        
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildProc" 
@@ -27,19 +28,19 @@
             Key="Hasta:" valBinding="True"
             cntMargin="235,0,0,0"
             Style="{DynamicResource wpfDateNowStyle}"/>
-        <my:ccCboCustomers Grid.Row="1" x:Name="CustomerID" 
+        <erp:ccCboCustomers Grid.Row="1" x:Name="CustomerID" 
             valBinding="true" 
             Style="{DynamicResource gerCustomerStyle}"/>
         <my:ccCboSalesPersons Grid.Row="2" x:Name="SPersonID" 
             Key="Vendedor:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboCustomerGroups Grid.Row="3" x:Name="CustGroupID" 
+        <erp:ccCboCustomerGroups Grid.Row="3" x:Name="CustGroupID" 
             Key="Grupo:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboCustomerTypes Grid.Row="4" x:Name="CustTypeID" 
+        <erp:ccCboCustomerTypes Grid.Row="4" x:Name="CustTypeID" 
             Key="Tipo de Cliente:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboProvinces Grid.Row="5" x:Name="ProvinceID" 
+        <erp:ccCboProvinces Grid.Row="5" x:Name="ProvinceID" 
             Key="Provincia:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
     </Grid>

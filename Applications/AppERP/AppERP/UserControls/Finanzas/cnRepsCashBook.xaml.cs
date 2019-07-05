@@ -52,7 +52,7 @@ namespace AppERP
                         #region Balance
                         List<EdlERP.rpCashBookBal> oCol0 = oBiz.RepDataBal(obj.CashID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList0 = oCol0.OrderBy(x => x.CashID).ThenBy(x => x.DocDate);
+                        var SortedList0 = oCol0.OrderBy(x => x.CashID).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate));
                         Reports.Finanzas.dsRepFinanzas.dtAccountsBalDataTable dt0 = new Reports.Finanzas.dsRepFinanzas.dtAccountsBalDataTable();
                         int EntityID = 0;
                         decimal Saldo = 0;

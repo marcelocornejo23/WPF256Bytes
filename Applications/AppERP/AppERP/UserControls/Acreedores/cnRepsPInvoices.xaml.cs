@@ -83,16 +83,16 @@ namespace AppERP
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => x.DocDate);
+                                SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate));
                                 break;
                             case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
+                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate));
                                 break;
                             case 3:
-                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
+                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate));
                                 break;
                             case 4:
-                                SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate);
+                                SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate));
                                 break;
                         }
                         Reports.Acreedores.dsRepAcreedores.dtInvoicesDetDataTable dt0 = new Reports.Acreedores.dsRepAcreedores.dtInvoicesDetDataTable();

@@ -43,7 +43,7 @@ namespace AppERP
                 BrlERP.Finanzas.brRepFDocs oBiz = new BrlERP.Finanzas.brRepFDocs();
                 List<EdlERP.Finanzas.rpDocs> oCol = oBiz.RepData(obj.Report, obj.DateIni, obj.DateEnd,
                     Wpf256.bcApplication._UserLog);
-                var SortedList = oCol.OrderBy(x => x.DocDate).ThenBy(x => x.DocNum);
+                var SortedList = oCol.OrderBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
                 Reports.Finanzas.dsRepFinanzas.dtDocumentsDataTable dt = new Reports.Finanzas.dsRepFinanzas.dtDocumentsDataTable();
                 foreach (EdlERP.Finanzas.rpDocs item in SortedList)
                 {

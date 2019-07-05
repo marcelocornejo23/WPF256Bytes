@@ -57,7 +57,7 @@ namespace AppERP
                         #region IvaDet
                         List<EdlERP.rpIvaDet> oCol0 = oBiz.RepIvaDet(obj.Report,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList0 = oCol0.OrderBy(x => x.Periodo).ThenBy(x => x.RegDate).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
+                        var SortedList0 = oCol0.OrderBy(x => x.Periodo).ThenBy(x => x.RegDate).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
                         Reports.Contabilidad.dsRepContabilidad.dtIvaDetDataTable dt0 = new Reports.Contabilidad.dsRepContabilidad.dtIvaDetDataTable();
                         foreach (EdlERP.rpIvaDet item in SortedList0)
                         {
@@ -133,7 +133,7 @@ namespace AppERP
                         #region IvaIns
                         List<EdlERP.rpIvaDet> oCol7 = oBiz.RepIvaIns(obj.Report,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList7 = oCol7.OrderBy(x => x.Periodo).ThenBy(x => x.RegDate).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
+                        var SortedList7 = oCol7.OrderBy(x => x.Periodo).ThenBy(x => x.RegDate).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
                         Reports.Contabilidad.dsRepContabilidad.dtIvaInsDataTable dt7 = new Reports.Contabilidad.dsRepContabilidad.dtIvaInsDataTable();
                         foreach (EdlERP.rpIvaDet item in SortedList7)
                         {

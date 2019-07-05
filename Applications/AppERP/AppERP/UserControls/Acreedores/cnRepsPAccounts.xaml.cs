@@ -131,14 +131,14 @@ namespace AppERP
                         List<EdlERP.Acreedores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(1, obj.SupplierID,
                             obj.SuppGroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList1 = oCol1.OrderBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                        var SortedList1 = oCol1.OrderBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList1 = oCol1.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                                SortedList1 = oCol1.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                                 break;
                             case 2:
-                                SortedList1 = oCol1.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                                SortedList1 = oCol1.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                                 break;
                         }
                         Reports.Acreedores.dsRepAcreedores.dtAccountsPenDataTable dt1 = new Reports.Acreedores.dsRepAcreedores.dtAccountsPenDataTable();
@@ -178,14 +178,14 @@ namespace AppERP
                         List<EdlERP.Acreedores.rpAccountBal> oCol3 = oBiz.RepAccountsBal(obj.SupplierID,
                             obj.SuppGroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList3 = oCol3.OrderBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                        var SortedList3 = oCol3.OrderBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList3 = oCol3.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                                SortedList3 = oCol3.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                                 break;
                             case 2:
-                                SortedList3 = oCol3.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DocDate).ThenBy(x => x.Doc);
+                                SortedList3 = oCol3.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                                 break;
                         }
                         Reports.Acreedores.dsRepAcreedores.dtAccountsBalDataTable dt3 = new Reports.Acreedores.dsRepAcreedores.dtAccountsBalDataTable();
