@@ -71,6 +71,7 @@
     <Compile Include="Deudores\cmSalesPersons.cs" />
     <Compile Include="Deudores\cdSFacTypes.cs" />
     <Compile Include="Deudores\cmSLogAgent.cs" />
+    <Compile Include="Deudores\cmSPayments.cs" />
     <Compile Include="Deudores\enDocFactura.cs" />
     <Compile Include="General\cmParameters.cs" />
     <Compile Include="General\enDocPrinted.cs" />

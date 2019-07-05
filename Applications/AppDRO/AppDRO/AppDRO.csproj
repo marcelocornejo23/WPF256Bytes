@@ -32,7 +32,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>175</ApplicationRevision>
+    <ApplicationRevision>177</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -340,6 +340,9 @@
     </Compile>
     <Compile Include="UserControls\Clipper\cnRegsRecClipper.xaml.cs">
       <DependentUpon>cnRegsRecClipper.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRepsSPayments.xaml.cs">
+      <DependentUpon>cnRepsSPayments.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Vendedores\cnCrudSalesPersons.xaml.cs">
       <DependentUpon>cnCrudSalesPersons.xaml</DependentUpon>
@@ -803,6 +806,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Clipper\cnRegsRecClipper.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRepsSPayments.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1553,12 +1560,12 @@
   <ItemGroup>
     <PublishFile Include="log4net">
       <Visible>False</Visible>
-      <PublishState>Include</PublishState>
-      <IncludeHash>True</IncludeHash>
       <Group>
       </Group>
       <TargetPath>
       </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
   </ItemGroup>

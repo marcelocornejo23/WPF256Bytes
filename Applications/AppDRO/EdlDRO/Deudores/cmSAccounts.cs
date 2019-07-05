@@ -29,6 +29,7 @@ namespace EdlDRO.Deudores
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }
         public string SubAccount { get; set; }
+        public int SPersonID { get; set; }
         public string SPersonName { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
@@ -65,8 +66,9 @@ namespace EdlDRO.Deudores
     {
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }
-        public int CustTypeID { get; set; }
+        public int SPersonID { get; set; }
         public string SPersonName { get; set; }
+        public int CustTypeID { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvinceID { get; set; }
