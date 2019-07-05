@@ -105,6 +105,10 @@
                 <Setter Property="Background" Value="Red" />
                 <Setter Property="Foreground" Value="Red"/>
             </DataTrigger>
+            <DataTrigger Binding="{Binding Flag2}" Value="blue">
+                <Setter Property="Background" Value="Blue" />
+                <Setter Property="Foreground" Value="Blue"/>
+            </DataTrigger>
             <DataTrigger Binding="{Binding Flag}" Value="yellow">
                 <Setter Property="Background" Value="Yellow" />
                 <Setter Property="Foreground" Value="Yellow"/>
@@ -173,8 +177,88 @@
         </Style.Triggers>
     </Style>
 
-    <Style TargetType="DataGridCell" x:Key="DataGridFlag2Style"
-           BasedOn="{StaticResource DataGridAlignToRightCellStyle}"/>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlag2Style">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Flag2}" Value="lightgray">
+                <Setter Property="Background" Value="LightGray"/>
+                <Setter Property="Foreground" Value="LightGray"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Flag2}" Value="red">
+                <Setter Property="Background" Value="Red" />
+                <Setter Property="Foreground" Value="Red"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Flag2}" Value="blue">
+                <Setter Property="Background" Value="Blue" />
+                <Setter Property="Foreground" Value="Blue"/>
+            </DataTrigger>            
+            <DataTrigger Binding="{Binding Flag2}" Value="yellow">
+                <Setter Property="Background" Value="Yellow" />
+                <Setter Property="Foreground" Value="Yellow"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Flag2}" Value="green">
+                <Setter Property="Background" Value="Green"/>
+                <Setter Property="Foreground" Value="Green"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Flag2}" Value="olive">
+                <Setter Property="Background" Value="Olive"/>
+                <Setter Property="Foreground" Value="Olive"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Flag2}" Value="gray">
+                <Setter Property="Background" Value="Gray"/>
+                <Setter Property="Foreground" Value="Gray"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Flag2}" Value="darkslategray">
+                <Setter Property="Background" Value="DarkSlateGray"/>
+                <Setter Property="Foreground" Value="DarkSlateGray"/>
+            </DataTrigger>
+
+            <!--perdida-->
+            <DataTrigger Binding="{Binding Flag2}" Value="P">
+                <Setter Property="Background" Value="Red" />
+                <Setter Property="Foreground" Value="White"/>
+            </DataTrigger>
+            <!--proceso-->
+            <DataTrigger Binding="{Binding Flag2}" Value="O">
+                <Setter Property="Background" Value="Yellow"/>
+                <Setter Property="Foreground" Value="White"/>
+            </DataTrigger>
+            <!--retenidas-->
+            <DataTrigger Binding="{Binding Flag}" Value="R">
+                <Setter Property="Background" Value="Purple"/>
+                <Setter Property="Foreground" Value="White"/>
+            </DataTrigger>
+            <!--revision-->
+            <DataTrigger Binding="{Binding Flag2}" Value="V">
+                <Setter Property="Background" Value="Maroon"/>
+                <Setter Property="Foreground" Value="White"/>
+            </DataTrigger>
+            <!--gestion-->
+            <DataTrigger Binding="{Binding Flag2}" Value="G">
+                <Setter Property="Background" Value="DarkGreen"/>
+                <Setter Property="Foreground" Value="White"/>
+            </DataTrigger>
+            <!--anulaciones-->
+            <DataTrigger Binding="{Binding Flag2}" Value="A">
+                <Setter Property="Background" Value="DarkSlateGray" />
+                <Setter Property="Foreground" Value="Black"/>
+            </DataTrigger>
+            <!--cancelados-->
+            <DataTrigger Binding="{Binding Flag2}" Value="C">
+                <Setter Property="Background" Value="DarkBlue" />
+                <Setter Property="Foreground" Value="White"/>
+            </DataTrigger>
+            <!--normal-->
+            <DataTrigger Binding="{Binding Flag2}" Value=" ">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="Black" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Flag2}" Value="">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="Black" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
 
     <Style x:Key="DataGridTotalCellStyle" TargetType="{x:Type DataGridCell}">
         <Style.Triggers>

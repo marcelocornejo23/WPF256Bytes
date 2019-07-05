@@ -1249,7 +1249,12 @@ namespace EdlERP.Finanzas
         public string Doc
         {
             get { return _doc; }
-            set { _doc = value; RaisePropertyChanged("Doc"); }
+            set
+            {
+                _doc = value;
+                RaisePropertyChanged("Doc");
+                RaisePropertyChanged("Flag2");
+            }
         }
         public DateTime ExpDate
         {
@@ -1393,6 +1398,26 @@ namespace EdlERP.Finanzas
                 else
                 {
                     RetVal = DiscFinc > 0 ? "gray" : "";
+                }
+                return RetVal;
+            }
+        }
+        public string Flag2
+        {
+            get
+            {
+                string RetVal = "";
+                switch (Doc.Substring(0,2))
+                {
+                    case "RE":
+                        RetVal = "blue";
+                        break;
+                    case "NC":
+                        RetVal = "green";
+                        break;
+                    case "ND":
+                        RetVal = "red";
+                        break;
                 }
                 return RetVal;
             }

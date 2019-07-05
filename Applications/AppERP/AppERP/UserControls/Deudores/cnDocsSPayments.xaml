@@ -224,31 +224,34 @@
                     <DataGridTextColumn Binding="{Binding Doc}" 
                         Header="COMPROBANTE" Width="110" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        <DataGridTextColumn Header="T" Width="8" 
+                            Binding="{Binding Flag2}" IsReadOnly="True"
+                            CellStyle="{StaticResource DataGridFlag2Style}"/>                    
                     <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
                         Header="FECHA" Width="55" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <cc:dgTemplateColumn Header="IMPORTE" Width="100" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="IMPORTE" Width="98" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding AmountDoc, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="PAGADO" Width="100" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="PAGADO" Width="98" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding AmountPar, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="SALDO" Width="100" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="SALDO" Width="98" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding AmountSal, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                        <cc:dgTemplateColumn Header="PAGADO" Width="100">
+                        <cc:dgTemplateColumn Header="PAGADO" Width="98">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding AmountPag, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
@@ -263,9 +266,9 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellEditingTemplate>
                         </cc:dgTemplateColumn>
-                        <DataGridTextColumn Header="E" Width="8" IsReadOnly="True"
-                        Binding="{Binding Flag}" 
-                        CellStyle="{StaticResource DataGridFlagStyle}"/>
+                        <DataGridTextColumn Header="E" Width="8" 
+                            Binding="{Binding Flag}" IsReadOnly="True"
+                            CellStyle="{StaticResource DataGridFlagStyle}"/>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
                 <cc:ccLblTextBlock x:Name="AmountDif" Grid.Row="2"
@@ -275,19 +278,19 @@
                     txtStringFormatDisabled="0.00;;#" valFontSize="12"
                     Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountDoc" 
-                    valWidth="100" cntMargin="221,0,0,0" valBinding="True"
+                    valWidth="98" cntMargin="229,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountPar" 
-                    valWidth="100" cntMargin="321,0,0,0" valBinding="True"
+                    valWidth="98" cntMargin="327,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountSal" 
-                    valWidth="100" cntMargin="421,0,0,0" valBinding="True"
+                    valWidth="98" cntMargin="425,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountPag" 
-                    valWidth="100" cntMargin="521,0,0,0" valBinding="True"
+                    valWidth="98" cntMargin="523,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <Grid Grid.Row="3" Margin="0,10,0,0">
