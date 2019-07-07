@@ -983,7 +983,7 @@ namespace EdlERP.Finanzas
         }
         public void CashsBookRaise()
         {
-            RaisePropertyChanged("xSumCashsTot");
+            RaisePropertyChanged("SumCashsTot");
             SetTotal();
         }
         private void TaxesBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)

@@ -66,7 +66,7 @@ namespace AppERP
                     if (item.CashID == 0)
                     {
                         item.Amount = obj.AmountDif * -1;
-                        //obj.SetTotal();
+                        obj.CashsBookRaise();
                         break;
                     }
                 }
