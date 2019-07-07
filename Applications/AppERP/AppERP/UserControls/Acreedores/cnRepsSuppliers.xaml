@@ -27,9 +27,11 @@
                 Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboSupplierGroups Grid.Row="2" x:Name="SuppGroupID" 
                 Key="Grupo:" valBinding="true" valWidth="250"
+                cboMaxItemsCollection="99"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboSupplierTypes Grid.Row="3" x:Name="SuppTypeID" 
                 Key="Tipo de Proveedor:" valBinding="true" 
+                cboMaxItemsCollection="99"
                 valWidth="250" cboUnClassifiedID="100"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboPaymentTypes Grid.Row="4" x:Name="PayTypeID" 

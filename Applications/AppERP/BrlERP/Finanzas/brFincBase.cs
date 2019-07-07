@@ -66,11 +66,13 @@ namespace BrlERP.Finanzas
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.CurrencyID = Bdl256.fnHelper.ConvertToInt32(dr["CurrencyID"]);
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.IsLocked = Bdl256.fnHelper.ConvertToBool(dr["IsLocked"]);
                     oEntity.MsgLocked = dr["MsgLocked"].ToString().Trim();
+                    oEntity.Own = Bdl256.fnHelper.ConvertToBool(dr["Own"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.BankName).ThenBy(x => x.CheckNum));
@@ -104,6 +106,7 @@ namespace BrlERP.Finanzas
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.CurrencyID = Bdl256.fnHelper.ConvertToInt32(dr["CurrencyID"]);
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);

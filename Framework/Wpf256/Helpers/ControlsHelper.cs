@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 using System.Collections;
 using System.Runtime.InteropServices;
 using System.Windows.Interop;
+using System.Globalization;
 
 namespace Wpf256
 {
@@ -900,5 +901,4 @@ namespace Wpf256
 
     }
     #endregion
-
 }

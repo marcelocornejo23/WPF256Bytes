@@ -116,7 +116,9 @@ namespace Wpf256.CustomControls
                 DisplayMemberPath = cboDisplayMemberPath;
             }
             if (Index != -9)
-                SelectedIndex = Index;
+            {
+                SelectedIndex = Index == -1 & IsEnabled & IsPreLoaded & Items.Count <= MaxItemsCollection ? 0 : Index;
+            }
         }
         #endregion
 

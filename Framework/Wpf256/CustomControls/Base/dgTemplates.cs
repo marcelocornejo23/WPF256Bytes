@@ -318,8 +318,8 @@ namespace Wpf256.CustomControls
     {
         public dgTextBoxDecNeg()
         {
-            //PreviewTextInput += OnPreviewTextInput;
-            //KeyUp += OnKeyUp;
+            PreviewTextInput += OnPreviewTextInput;
+            KeyUp += OnKeyUp;
         }
 
         #region PreviewTextInput

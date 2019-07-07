@@ -53,5 +53,25 @@ namespace AppERP
             obj.CashsBookRaise();
         }
         #endregion
+
+        #region MouseRightButtonDown
+        private void DtgDetail_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            EdlERP.Finanzas.cmDocFincBase objDoc= (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
+            if (objDoc.DocTyp == "RE" || objDoc.DocTyp == "OP")
+            {
+                EdlERP.Finanzas.cmDocFincBInv obj = (EdlERP.Finanzas.cmDocFincBInv)this.DataContext;
+                foreach (EdlERP.Finanzas.dgCashsBook item in obj.CashsBook)
+                {
+                    if (item.CashID == 0)
+                    {
+                        item.Amount = obj.AmountDif * -1;
+                        //obj.SetTotal();
+                        break;
+                    }
+                }
+            }
+        }
+        #endregion
     }
 }

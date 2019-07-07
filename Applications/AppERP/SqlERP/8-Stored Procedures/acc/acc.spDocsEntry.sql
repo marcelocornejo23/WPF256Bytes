@@ -110,15 +110,22 @@ Begin
 
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Insert Into [acc].[Entries]
-				(EntDate,EntDesc,SubDiaID,DocID,CreUser)
-				Values (@EntDate,@EntDesc,@SubDiaID,@DocID,@UserLog)
-			Declare @EntryID int=(Select Scope_Identity())
-			Insert Into [acc].[EntriesDetail]
-				(EntryID,AccountID,IsDebit,Amount)
-				Select @EntryID,AccountID,IsDebit,Amount
-					From OpenXml (@iDoc,@XmlPath,2) 
-					With (AccountID char(7),IsDebit bit,Amount money)
+			Declare @Amount money
+			Select @Amount=sum(Amount)
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (Amount money)
+			If @Amount>0
+				Begin
+					Insert Into [acc].[Entries]
+						(EntDate,EntDesc,SubDiaID,DocID,CreUser)
+						Values (@EntDate,@EntDesc,@SubDiaID,@DocID,@UserLog)
+					Declare @EntryID int=(Select Scope_Identity())
+					Insert Into [acc].[EntriesDetail]
+						(EntryID,AccountID,IsDebit,Amount)
+						Select @EntryID,AccountID,IsDebit,Amount
+							From OpenXml (@iDoc,@XmlPath,2) 
+							With (AccountID char(7),IsDebit bit,Amount money)
+				End
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

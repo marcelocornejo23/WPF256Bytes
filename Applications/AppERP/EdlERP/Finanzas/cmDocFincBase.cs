@@ -220,6 +220,7 @@ namespace EdlERP.Finanzas
         private int _cityid;
         private string _checknum;
         private string _currency;
+        private int _currencyid;
         private DateTime _checkdate;
         private decimal _amount;
         private int _hsa;
@@ -300,6 +301,11 @@ namespace EdlERP.Finanzas
         {
             get { return _accountname; }
             set { _accountname = value; RaisePropertyChanged("AccountName"); }
+        }
+        public int CurrencyID
+        {
+            get { return _currencyid; }
+            set { _currencyid = value; RaisePropertyChanged("CurrencyID"); }
         }
         #endregion
 
@@ -661,12 +667,6 @@ namespace EdlERP.Finanzas
         private string _currencyname;
         private string _accountid;
         private string _accountname;
-        private decimal _toto;
-        public decimal Toto
-        {
-            get { return _toto; }
-            set { _toto = value; RaisePropertyChanged("Toto"); }
-        }
 
         #region Properties
         public int TBankID
@@ -983,7 +983,7 @@ namespace EdlERP.Finanzas
         }
         public void CashsBookRaise()
         {
-            RaisePropertyChanged("SumCashsTot");
+            RaisePropertyChanged("xSumCashsTot");
             SetTotal();
         }
         private void TaxesBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -1015,6 +1015,7 @@ namespace EdlERP.Finanzas
         {
             get { return TranPBook.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.Amount).Sum(); }
         }
+
         public decimal SumCashsTot
         {
             get { return CashsBook.Where(x => !String.IsNullOrWhiteSpace(x.CashName)).Select(x => x.Amount).Sum(); }
