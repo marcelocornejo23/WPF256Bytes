@@ -61,6 +61,7 @@
                 Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboProductTypes Grid.Row="6" x:Name="PTypeID" 
                 Key="Tipo de Producto:" valBinding="true" 
+                cboMaxItemsCollection="99"
                 valWidth="250" cboUnClassifiedID="100"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboConservationTemps Grid.Row="7" x:Name="CTempID" 
@@ -69,6 +70,7 @@
                 Style="{DynamicResource RbvComboBoxStyle}"/>        
         <my:ccCboProductGroups Grid.Row="8" x:Name="ProdGroupID" 
                 Key="Grupo:" valBinding="true" valWidth="250"
+                cboMaxItemsCollection="99"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
 
     </Grid>

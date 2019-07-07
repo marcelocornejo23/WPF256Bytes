@@ -32,13 +32,16 @@
             valBinding="true" 
             Style="{DynamicResource gerCustomerStyle}"/>
         <my:ccCboSalesPersons Grid.Row="2" x:Name="SPersonID" 
-            Key="Vendedor:" valBinding="true" valWidth="250"
+            Key="Vendedor:" cboMaxItemsCollection="99"
+            valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboCustomerGroups Grid.Row="3" x:Name="CustGroupID" 
             Key="Grupo:" valBinding="true" valWidth="250"
+            cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboCustomerTypes Grid.Row="4" x:Name="CustTypeID" 
             Key="Tipo de Cliente:" valBinding="true" valWidth="250"
+            cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboProvinces Grid.Row="5" x:Name="ProvinceID" 
             Key="Provincia:" valBinding="true" valWidth="250"

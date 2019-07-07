@@ -64,6 +64,7 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboCustomerTypes Grid.Row="6" x:Name="CustTypeID" 
             Key="Tipo de Cliente:" valBinding="true" valWidth="250"
+            cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboPaymentTypes Grid.Row="7" x:Name="PayTypeID" 
             Key="Forma de Pago:" valBinding="true" valWidth="250"
@@ -74,11 +75,6 @@
             valWidth="250" cboUnClassifiedID="99"
             cboSelectedValuePath="IdStr"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-
-        <!--<cc:ccLblCheckBox Grid.Row="9" x:Name="ImagePrn"
-            valBinding="True" Key="Impresion de Imagenes del Comprobante"     
-            lblWidth="237" cntMargin="100,0,0,0"
-            Style="{DynamicResource LblCheckBoxStyle}"/>-->
     </Grid>
 </ui:cnReps>
 

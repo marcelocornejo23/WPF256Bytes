@@ -31,6 +31,7 @@ Begin
 			Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 	End Try
@@ -64,6 +65,7 @@ Begin
 			Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 			Group By a.CustomerID,b.Name,
 				b.SPersonID,w.Name,b.CustTypeID,d.Name,
@@ -116,6 +118,7 @@ Begin
 				Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
+					and (@SPersonID=0 or @SPersonID=b.SPersonID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 				Group By a.CustomerID,b.Name,b.SPersonID,w.Name,
