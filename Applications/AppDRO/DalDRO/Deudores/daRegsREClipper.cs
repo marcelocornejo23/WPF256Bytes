@@ -10,7 +10,7 @@ namespace DalDRO.Deudores
     public class daRegsREClipper
     {
         #region GetInvoices
-        public DataTable GetInvoices(string DateIni, string DateEnd, string UserLog)
+        public DataTable GetInvoices(string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -19,8 +19,6 @@ namespace DalDRO.Deudores
                 SqlCommand oCmd = new SqlCommand("[sal].[uspGetInvoicesPago]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
-                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

@@ -26,8 +26,6 @@ namespace AppDRO
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.ProcID = 3;
-            def.DateIni = DateTime.ParseExact("20190625", "yyyyMMdd", null);
-            def.DateEnd = DateTime.Now;
             Loaded += OnLoaded;
             InitializeComponent();
             EdlDRO.Deudores.cmRegsREClipper obj = (EdlDRO.Deudores.cmRegsREClipper)_oEntContext;
@@ -54,8 +52,6 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
-                DateIni.IsEnabled = true;
-                DateEnd.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
             }
@@ -75,14 +71,12 @@ namespace AppDRO
             {
                 pgbBegin(4);
                 pgbUpdate(2);
-                oBrl.GetInvoices(obj.Invoices, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                oBrl.GetInvoices(obj.Invoices, Wpf256.bcApplication._UserLog);
                 pgbUpdate(3);
                 if (obj.Invoices.Count == 0)
                     Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES PENDIENTES");
                 else
                 {
-                    DateIni.IsEnabled = false;
-                    DateEnd.IsEnabled = false;
                     btnSearch.IsEnabled = false;
                     dtgParent.IsEnabled = true;
                     dtgParent.SelectedIndex = 0;
@@ -117,22 +111,22 @@ namespace AppDRO
                 EdlDRO.Deudores.cmRegsREClipper obj = (EdlDRO.Deudores.cmRegsREClipper)_oEntContext;
                 pgbBegin(obj.Invoices.Count);
                 int Counter = 0;
-                foreach (EdlDRO.Deudores.enDocREClipper item in obj.Invoices)
-                {
-                    string docdate = "{d'" + Bdl256.fnHelper.ConvertToYYYY_MM_DD(item.DocDate) + "'}";
-                    oSQLClip.Add(new EdlDRO.Deudores.enSQLREClipper()
-                    {
-                        Recibo = item.PayNum,
-                        CodCli = item.CustomerID,
-                        DocTip = item.Doc,
-                        DocPto = item.DocPto,
-                        DocNum = item.DocNum,
-                        DocFec = docdate,
-                        ImpPag = item.Amount
-                    });
-                    Counter++;
-                    pgbUpdate(Counter);
-                }
+                //foreach (EdlDRO.Deudores.enDocREClipper item in obj.Invoices)
+                //{
+                //    string docdate = "{d'" + Bdl256.fnHelper.ConvertToYYYY_MM_DD(item.DocDate) + "'}";
+                //    oSQLClip.Add(new EdlDRO.Deudores.enSQLREClipper()
+                //    {
+                //        Recibo = item.PayNum,
+                //        CodCli = item.CustomerID,
+                //        DocTip = item.Doc,
+                //        DocPto = item.DocPto,
+                //        DocNum = item.DocNum,
+                //        DocFec = docdate,
+                //        ImpPag = item.Amount
+                //    });
+                //    Counter++;
+                //    pgbUpdate(Counter);
+                //}
                 BrlDRO.Deudores.brRegsREClipper oBrl = new BrlDRO.Deudores.brRegsREClipper();
                 oBrl.UpdDocClipper(oSQLClip, Wpf256.bcApplication._UserLog);
 

@@ -19,18 +19,9 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <cc:ccLblDatePicker Grid.Column="0" x:Name="DateIni" 
-                Key="Desde:" lblWidth="40" cntMargin="0,0,0,0"
-                cntTabOrder="2" valBinding="True"
-                Style="{DynamicResource wpfDateStyle}"/>
-            <cc:ccLblDatePicker Grid.Column="0" x:Name="DateEnd" 
-                Key="Hasta:" lblWidth="40"
-                cntTabOrder="3" cntMargin="120,0,0,0"
-                valBinding="True" 
-                Style="{DynamicResource wpfDateNowStyle}"/>
             <cc:ccButton  Grid.Column="2" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
-                Width="70" Margin="340,0,0,10"
+                Width="70" Margin="695,0,0,10"
                 Click="btnSearch_Click"            
                 Style="{DynamicResource ButtonStyle}"/>
         </Grid>
@@ -39,7 +30,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="650" Height="500" 
+            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="760" Height="500" 
                 IsReadOnly="True"
                 Style="{DynamicResource DataGridStyle}">
                 <DataGrid.Columns>
@@ -55,9 +46,12 @@
                     <DataGridTextColumn Binding="{Binding CustomerName}" 
                         Header="CLIENTE" Width="247" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding DocFull}" 
-                        Header="COMPROBANTE" Width="110" IsReadOnly="True"
+                    <DataGridTextColumn Binding="{Binding DocD}" 
+                        Header="DEBITO" Width="110" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding DocC}" 
+                        Header="CREDITO" Width="110" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
                     <DataGridTextColumn Binding="{Binding Amount, StringFormat={}{0:0.00;;#}}" 
                         Header="IMPORTE" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>

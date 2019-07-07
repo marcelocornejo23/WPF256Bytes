@@ -12,53 +12,30 @@ namespace BrlDRO.Deudores
     {
         #region GetInvoices
         public void GetInvoices(Edl256.FullObservableCollection<EdlDRO.Deudores.enDocREClipper> oEntities, 
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            string UserLog)
         {
-            List<EdlDRO.Deudores.enSQLREClipper> oClipPend = GetDocClipper(UserLog);
             List<EdlDRO.Deudores.enDocREClipper> oInvoices = new List<EdlDRO.Deudores.enDocREClipper>();
             DalDRO.Deudores.daRegsREClipper oDal = new DalDRO.Deudores.daRegsREClipper();
             try
             {
-                DataTable dt = oDal.GetInvoices(Bdl256.fnHelper.DateToMM_DD_YYYY(DateIni),
-                    Bdl256.fnHelper.DateToMM_DD_YYYY(DateEnd), UserLog);
+                DataTable dt = oDal.GetInvoices(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Deudores.enDocREClipper oEntity = new EdlDRO.Deudores.enDocREClipper();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocIDD = Bdl256.fnHelper.ConvertToInt32(dr["DocIDD"]);
+                    oEntity.DocIDC = Bdl256.fnHelper.ConvertToInt32(dr["DocIDC"]);
+                    oEntity.DocD = dr["DocD"].ToString().Trim();
+                    oEntity.DocC = dr["DocC"].ToString().Trim();
                     oEntity.PayNum = Bdl256.fnHelper.ConvertToInt32(dr["PayNum"]);
                     oEntity.PayDate = Bdl256.fnHelper.ConvertToDateTime(dr["PayDate"]);
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
-                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
-                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
-                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    bool flag = true;
-                    foreach (EdlDRO.Deudores.enSQLREClipper item in oClipPend.Where(x => x.DocNum == oEntity.DocNum))
-                    {
-                        if (oEntity.Doc == item.DocTip & oEntity.CustomerID==item.CodCli &
-                            oEntity.DocPto == item.DocPto & oEntity.DocNum == item.DocNum)
-                        {
-                            decimal amountx=Math.Round(oEntity.Amount, 2);
-                            decimal amountz=Math.Round(item.ImpPag, 2);
-                            if (Math.Round(oEntity.Amount,2) == Math.Round(item.ImpPag,2))
-                            {
-                                flag = false;
-                                break;
-                            }
-                        }
-                    }
-                    if (flag)
-                        oInvoices.Add(oEntity);
-                    else
-                    {
-                        int a = 1;
-                    }
+                    oInvoices.Add(oEntity);
                 }
                 oEntities.Clear();
-                oEntities.AddRange(oInvoices.OrderBy(x => x.PayNum).
-                    ThenBy(x=>x.DocDate).ThenBy(x=>x.Doc).ThenBy(x=>x.DocPto).ThenBy(x=>x.DocNum));
+                oEntities.AddRange(oInvoices.OrderBy(x => x.PayNum));
             }
             catch (Exception ex)
             {
