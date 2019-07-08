@@ -68,7 +68,7 @@ namespace AppERP
                 foreach (EdlERP.rpSupplier oEnt in SortedList)
                 {
                     string Grupo = "";
-                    switch (obj.Groups)
+                    switch (obj.Orders)
                     {
                         case 2:
                             Grupo = oEnt.SuppTypeName;

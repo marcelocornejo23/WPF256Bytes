@@ -99,15 +99,15 @@ namespace AppERP
                         foreach (EdlERP.Deudores.rpInvoiceDet item in SortedList0)
                         {
                             string grupo = "";
-                            switch (obj.Groups)
+                            switch (obj.Orders)
                             {
-                                case 1:
+                                case 2:
                                     grupo = item.CustTypeName;
                                     break;
-                                case 2:
+                                case 3:
                                     grupo = item.ProvinceName;
                                     break;
-                                case 3:
+                                case 4:
                                     grupo = item.InvTypeName;
                                     break;
                             }

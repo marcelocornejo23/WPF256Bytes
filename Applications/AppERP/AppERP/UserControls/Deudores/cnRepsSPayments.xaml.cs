@@ -97,7 +97,7 @@ namespace AppERP
                         foreach (EdlERP.Deudores.rpPaymentDet item in SortedList0)
                         {
                             string grupo = "";
-                            switch (obj.Groups)
+                            switch (obj.Orders)
                             {
                                 case 2:
                                     grupo = item.CustTypeName;
