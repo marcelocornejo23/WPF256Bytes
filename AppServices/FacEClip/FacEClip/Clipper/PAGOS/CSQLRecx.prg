@@ -39,7 +39,7 @@ WHILE !EOF()
 			REPLACE PGO WITH PGOM
 			?? pag,pan,pgo
 		ENDIF
-		IF COMC<>'RE'
+		IF COMMC<>'RE'
 			? codm,commc,sucmc,nromc,impm
 			SEEK STR(CODM,4)+COMMC+STR(SUCMC,4)+STR(NROMC,8)
 			IF FOUND()
