@@ -103,11 +103,16 @@ namespace EdlDRO.Deudores
     {
         public int Recibo { get; set; }
         public int CodCli { get; set; }
-        public string DocTip { get; set; }
-        public int DocPto { get; set; }
-        public int DocNum { get; set; }
-        public string DocFec { get; set; }
+        public string DocTipD { get; set; }
+        public int DocPtoD { get; set; }
+        public int DocNumD { get; set; }
+        public string DocTipC { get; set; }
+        public int DocPtoC { get; set; }
+        public int DocNumC { get; set; }
         public decimal ImpPag { get; set; }
+        public int DocID { get; set; }
+        public int DocIDD { get; set; }
+        public int DocIDC { get; set; }
         public int RetVal { get; set; }
     }
     #endregion

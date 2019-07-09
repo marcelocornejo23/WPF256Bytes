@@ -145,6 +145,13 @@ Begin
 					From [sal].[Accounts] a, Inserted i
 					Where a.DocID=i.DocID	
 			End
+		If Update(Amount)
+			Begin
+				Update [sal].[Accounts]
+					Set AmountDoc=i.Amount
+					From [sal].[Accounts] a, Inserted i
+					Where a.DocID=i.DocID	
+			End
 		If Update(StdID) or Update(StdCauseID) or Update(StdNote) or Update(StdWFlowID)
 			Begin
 				Insert Into [gen].[DocStates]

@@ -70,6 +70,8 @@ namespace AppDRO
             try
             {
                 pgbBegin(4);
+                pgbUpdate(1);
+                oBrl.UpdInvoices(Wpf256.bcApplication._UserLog);
                 pgbUpdate(2);
                 oBrl.GetInvoices(obj.Invoices, Wpf256.bcApplication._UserLog);
                 pgbUpdate(3);
@@ -111,22 +113,26 @@ namespace AppDRO
                 EdlDRO.Deudores.cmRegsREClipper obj = (EdlDRO.Deudores.cmRegsREClipper)_oEntContext;
                 pgbBegin(obj.Invoices.Count);
                 int Counter = 0;
-                //foreach (EdlDRO.Deudores.enDocREClipper item in obj.Invoices)
-                //{
-                //    string docdate = "{d'" + Bdl256.fnHelper.ConvertToYYYY_MM_DD(item.DocDate) + "'}";
-                //    oSQLClip.Add(new EdlDRO.Deudores.enSQLREClipper()
-                //    {
-                //        Recibo = item.PayNum,
-                //        CodCli = item.CustomerID,
-                //        DocTip = item.Doc,
-                //        DocPto = item.DocPto,
-                //        DocNum = item.DocNum,
-                //        DocFec = docdate,
-                //        ImpPag = item.Amount
-                //    });
-                //    Counter++;
-                //    pgbUpdate(Counter);
-                //}
+                foreach (EdlDRO.Deudores.enDocREClipper item in obj.Invoices)
+                {
+                    oSQLClip.Add(new EdlDRO.Deudores.enSQLREClipper()
+                    {
+                        Recibo = item.PayNum,
+                        CodCli = item.CustomerID,
+                        DocTipD = item.DocD.Substring(0,2),
+                        DocPtoD = Convert.ToInt32(item.DocD.Substring(3,4)),
+                        DocNumD = Convert.ToInt32(item.DocD.Substring(7, 8)),
+                        DocTipC = item.DocC.Substring(0, 2),
+                        DocPtoC = Convert.ToInt32(item.DocC.Substring(3, 4)),
+                        DocNumC = Convert.ToInt32(item.DocC.Substring(7, 8)),
+                        DocID = item.DocID,
+                        DocIDD=item.DocIDD,
+                        DocIDC=item.DocIDC,
+                        ImpPag = item.Amount
+                    });
+                    Counter++;
+                    pgbUpdate(Counter);
+                }
                 BrlDRO.Deudores.brRegsREClipper oBrl = new BrlDRO.Deudores.brRegsREClipper();
                 oBrl.UpdDocClipper(oSQLClip, Wpf256.bcApplication._UserLog);
 

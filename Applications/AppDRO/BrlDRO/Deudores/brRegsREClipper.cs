@@ -11,7 +11,7 @@ namespace BrlDRO.Deudores
     public class brRegsREClipper
     {
         #region GetInvoices
-        public void GetInvoices(Edl256.FullObservableCollection<EdlDRO.Deudores.enDocREClipper> oEntities, 
+        public void GetInvoices(Edl256.FullObservableCollection<EdlDRO.Deudores.enDocREClipper> oEntities,
             string UserLog)
         {
             List<EdlDRO.Deudores.enDocREClipper> oInvoices = new List<EdlDRO.Deudores.enDocREClipper>();
@@ -44,6 +44,33 @@ namespace BrlDRO.Deudores
         }
         #endregion
 
+        #region UpdInvoices
+        public void UpdInvoices(string UserLog)
+        {
+            List<EdlDRO.Deudores.enSQLREClipper> oCollection = GetDocClipper(UserLog);
+            DalDRO.Deudores.daRegsREClipper oDal = new DalDRO.Deudores.daRegsREClipper();
+            int Flag = -1;
+            try
+            {
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfEnSQLREClipper/enSQLREClipper";
+                Flag = oDal.UpdInvoices(XmlPath, XmlCollection, UserLog);
+                if (Flag != -1)
+                {
+                    DelDocClipper(UserLog);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+        }
+        #endregion
+
         #region GetDocClipper
         private List<EdlDRO.Deudores.enSQLREClipper> GetDocClipper(string UserLog)
         {
@@ -56,7 +83,7 @@ namespace BrlDRO.Deudores
                 string CTC = Path + "SQLREBOS";
                 string sBase = CTC;
                 string sSelect = "";
-                sSelect = "SELECT * FROM " + CTC ;
+                sSelect = "SELECT * FROM " + CTC + " WHERE RETVAL=1";
 
                 string sConn = "Driver={Microsoft dBASE Driver (*.dbf)};DriverID=277;Dbq=" +
                     System.IO.Path.GetDirectoryName(sBase);
@@ -72,13 +99,10 @@ namespace BrlDRO.Deudores
                         foreach (DataRow dr in dt.Rows)
                         {
                             EdlDRO.Deudores.enSQLREClipper Invoice = new EdlDRO.Deudores.enSQLREClipper();
-                            Invoice.DocTip = dr["DOCTIP"].ToString().Trim();
-                            Invoice.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DOCPTO"]);
-                            Invoice.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DOCNUM"]);
-                            Invoice.DocFec = dr["DOCFEC"].ToString().Trim();
-                            Invoice.CodCli = Bdl256.fnHelper.ConvertToInt32(dr["CODCLI"]);
+                            Invoice.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DOCID"]);
+                            Invoice.DocIDD = Bdl256.fnHelper.ConvertToInt32(dr["DOCIDD"]);
+                            Invoice.DocIDC = Bdl256.fnHelper.ConvertToInt32(dr["DOCIDC"]);
                             Invoice.ImpPag = Bdl256.fnHelper.ConvertToDecimal(dr["IMPPAG"]);
-                            Invoice.RetVal = Bdl256.fnHelper.ConvertToInt32(dr["RETVAL"]);
                             Invoices.Add(Invoice);
                         }
                         dbConn.Close();
@@ -108,8 +132,7 @@ namespace BrlDRO.Deudores
                 string Path = ColVarParams.Where(x => x.ParamName == "PathData").First().ParamValue.ToString();
                 string SQLDBF = Path + "SQLREBOS";
                 string sBase = SQLDBF;
-                string CMDDelete = "DELETE FROM " + SQLDBF;
-                string CMDBase = "INSERT INTO " + SQLDBF + " (CODCLI,DOCTIP,DOCPTO,DOCNUM,DOCFEC,IMPPAG,RETVAL) VALUES (";
+                string CMDBase = "INSERT INTO " + SQLDBF + " (RECIBO,CODCLI,DOCTIPD,DOCPTOD,DOCNUMD,DOCTIPC,DOCPTOC,DOCNUMC,IMPPAG,DOCID,DOCIDD,DOCIDC,RETVAL) VALUES (";
                 string sConn = "Driver={Microsoft dBASE Driver (*.dbf)};DriverID=277;Dbq=" +
                     System.IO.Path.GetDirectoryName(sBase);
                 using (System.Data.Odbc.OdbcConnection dbConn = new System.Data.Odbc.OdbcConnection(sConn))
@@ -117,20 +140,61 @@ namespace BrlDRO.Deudores
                     try
                     {
                         dbConn.Open();
-                        //System.Data.Odbc.OdbcCommand oDel = new System.Data.Odbc.OdbcCommand(CMDDelete, dbConn);
-                        //oDel.ExecuteNonQuery();
                         foreach (EdlDRO.Deudores.enSQLREClipper item in oCollection)
                         {
                             string dbCmd = CMDBase +
+                                item.Recibo.ToString() + "," +
                                 item.CodCli.ToString() + "," +
-                                "'"+item.DocTip.ToString() + "'," +
-                                item.DocPto.ToString() + "," +
-                                item.DocNum.ToString() + "," +
-                                item.DocFec.ToString() + "," +
-                                item.ImpPag.ToString().Replace(",",".")+",0)";
+                                "'" + item.DocTipD.ToString() + "'," +
+                                item.DocPtoD.ToString() + "," +
+                                item.DocNumD.ToString() + "," +
+                                "'" + item.DocTipC.ToString() + "'," +
+                                item.DocPtoC.ToString() + "," +
+                                item.DocNumC.ToString() + "," +
+                                item.ImpPag.ToString().Replace(",", ".") + "," +
+                                item.DocID.ToString() + "," +
+                                item.DocIDD.ToString() + "," +
+                                item.DocIDC.ToString() + "," +
+                                "0)";
                             System.Data.Odbc.OdbcCommand oCmd = new System.Data.Odbc.OdbcCommand(dbCmd, dbConn);
                             oCmd.ExecuteNonQuery();
                         }
+                        dbConn.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        throw ex;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region DelDocClipper
+        private void DelDocClipper(string UserLog)
+        {
+            List<EdlDRO.Deudores.enSQLREClipper> Invoices = new List<EdlDRO.Deudores.enSQLREClipper>();
+            try
+            {
+                BrlERP.brVarParams oPar = new BrlERP.brVarParams();
+                List<EdlERP.cmVarParams> ColVarParams = oPar.GetVarParams("Clipper", UserLog);
+                string Path = ColVarParams.Where(x => x.ParamName == "PathData").First().ParamValue.ToString();
+                string SQLDBF = Path + "SQLREBOS";
+                string sBase = SQLDBF;
+                string CMDDelete = "DELETE FROM " + SQLDBF + " WHERE RETVAL=1";
+                string sConn = "Driver={Microsoft dBASE Driver (*.dbf)};DriverID=277;Dbq=" +
+                    System.IO.Path.GetDirectoryName(sBase);
+                using (System.Data.Odbc.OdbcConnection dbConn = new System.Data.Odbc.OdbcConnection(sConn))
+                {
+                    try
+                    {
+                        dbConn.Open();
+                        System.Data.Odbc.OdbcCommand oDel = new System.Data.Odbc.OdbcCommand(CMDDelete, dbConn);
+                        oDel.ExecuteNonQuery();
                         dbConn.Close();
                     }
                     catch (Exception ex)

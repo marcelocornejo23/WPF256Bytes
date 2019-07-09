@@ -2,7 +2,6 @@
 	OBJECT_ID(N'[sal].[uspGetInvoicesDupl]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetInvoicesDupl]
 GO
-
 Create Procedure [sal].[uspGetInvoicesDupl]
 	(
 		@DateIni char(8),@DateEnd char(8),
@@ -63,3 +62,48 @@ Begin
 End
 Return @Flag
 GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspUpdInvoicesPago]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspUpdInvoicesPago]
+GO
+Create Procedure [sal].[uspUpdInvoicesPago]
+(
+	@XmlPath varchar(50),@XmlCollection nvarchar(max),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [sal].[AccRel]
+				Set RetVal=1
+				From [sal].[AccRel] y,
+				(Select DocID,DocIDD,DocIDC
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,DocIDD int,DocIDC int,ImpPag money)) z
+				Where y.DocID=z.DocID 
+					and y.DocIDD=z.DocIDD
+					and y.DocIDC=z.DocIDC
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+

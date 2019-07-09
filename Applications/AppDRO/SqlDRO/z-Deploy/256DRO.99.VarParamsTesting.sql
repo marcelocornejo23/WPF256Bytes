@@ -32,3 +32,16 @@ GO
 
 
 
+Exec [gen].[uspGetVarParams] 'Clipper','mc'
+GO
+
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Update gen.VarParams
+	Set ParamValue=EncryptByPassPhrase(@ClaveEncriptacion,'C:\BOSCHCLIP\DBF\')
+	From gen.VarParams
+	Where ParamName='PathData'
+Update gen.VarParams
+	Set ParamValue=EncryptByPassPhrase(@ClaveEncriptacion,'NO')
+	From gen.VarParams
+	Where ParamName='RunClipper'
+GO
