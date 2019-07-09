@@ -57,17 +57,20 @@ namespace AppERP
         #region MouseRightButtonDown
         private void DtgDetail_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            EdlERP.Finanzas.cmDocFincBase objDoc= (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
-            if (objDoc.DocTyp == "RE" || objDoc.DocTyp == "OP")
+            if (!dtgDetail.IsReadOnly)
             {
-                EdlERP.Finanzas.cmDocFincBInv obj = (EdlERP.Finanzas.cmDocFincBInv)this.DataContext;
-                foreach (EdlERP.Finanzas.dgCashsBook item in obj.CashsBook)
+                EdlERP.Finanzas.cmDocFincBase objDoc = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
+                if (objDoc.DocTyp == "RE" || objDoc.DocTyp == "OP")
                 {
-                    if (item.CashID == 0)
+                    EdlERP.Finanzas.cmDocFincBInv obj = (EdlERP.Finanzas.cmDocFincBInv)this.DataContext;
+                    foreach (EdlERP.Finanzas.dgCashsBook item in obj.CashsBook)
                     {
-                        item.Amount = obj.AmountDif * -1;
-                        obj.CashsBookRaise();
-                        break;
+                        if (item.CashID == 0)
+                        {
+                            item.Amount = obj.AmountDif * -1;
+                            obj.CashsBookRaise();
+                            break;
+                        }
                     }
                 }
             }

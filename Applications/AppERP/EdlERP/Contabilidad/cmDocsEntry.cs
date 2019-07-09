@@ -84,7 +84,7 @@ namespace EdlERP
                         ErrorMsg = "DEBE SELECCIONAR EL TIPO DE CUENTA";
                     break;
                 case "Amount":
-                    if (Amount< 1)
+                    if (Amount < 1)
                         ErrorMsg = "DEBE INGRESAR EL IMPORTE";
                     break;
             }
@@ -206,7 +206,7 @@ namespace EdlERP
 
         #region SetEntry
         public virtual void UpdEntry() { }
-        public void SetEntry(string Doc, decimal AmountDeu, decimal AmountAcr, List<enTaxBook> oTaxBook, List<enTaxBook> oValBook=null)
+        public void SetEntry(string Doc, decimal AmountDeu, decimal AmountAcr, List<enTaxBook> oTaxBook, List<enTaxBook> oValBook = null)
         {
             if (oTaxBook != null || oValBook != null)
             {
@@ -274,8 +274,9 @@ namespace EdlERP
                             }).ToList();
                         if (oValue != null)
                         {
-                            oEntriesDetail.AddRange(oValue.Where(x => x.AmountTax > 0).Select(x => new EdlERP.enEntriesDetail
-                            { AccountID = x.AccountID, AccountName = x.AccountName, IsDebit = isdebit, AlternationIndex = isdebit ? 1 : 0, Amount = x.AmountTax }
+                            oEntriesDetail.AddRange(oValue.Where(x => x.AmountTax != 0).Select(x => new EdlERP.enEntriesDetail
+                            { AccountID = x.AccountID, AccountName = x.AccountName, IsDebit = isdebit,
+                                AlternationIndex = isdebit ? 1 : 0, Amount = x.AmountTax }
                             ).ToList());
                         }
                     }

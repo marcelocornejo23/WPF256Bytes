@@ -169,17 +169,36 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Delete From [pur].[AccRel] Where DocID=@DocID
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete a From [pur].[AccRel] a
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
+					With (DocIDD int,DocIDC int) b
+				On a.DocID=@DocID
+					and a.DocIDD=b.DocIDD 
+					and a.DocIDC=case when b.DocIDC=0 then @DocID else b.DocIDC end
+				Where b.DocIDD Is Null
+			Update [pur].[AccRel]
+				Set Amount=b.Amount,UpdDate=getdate()
+				From [pur].[AccRel] a,
+				(Select DocIDD,DocIDC,Amount
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocIDD int,DocIDC int,Amount money)) b
+				Where a.DocID=@DocID
+					and a.DocIDD=b.DocIDD and a.DocIDC=b.DocIDC
+					and a.Amount<>b.Amount
 			Insert Into [pur].[AccRel]
 				(DocID,DocD,DocIDD,Amount,DocC,DocIDC)
 				Select @DocID,x.DocD,x.DocIDD,x.Amount,
-					case when x.DocIDC=0 then @DocAccount else x.DocC end,
-					case when x.DocIDC=0 then @DocID else x.DocIDC end
+					DocC=case when x.DocIDC=0 then @DocAccount else x.DocC end,
+					DocIDC=case when x.DocIDC=0 then @DocID else x.DocIDC end
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocD char(15),DocIDD int,
 						DocC char(15),DocIDC int,Amount money) x
+					Left Outer Join [pur].[AccRel] y On y.DocID=@DocID
+						and y.DocIDD=x.DocIDD 
+						and y.DocIDC=case when x.DocIDC=0 then @DocID else x.DocIDC end
+					Where y.DocID Is Null
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
@@ -194,5 +213,3 @@ Begin
 End
 Return @Flag
 GO
-
-
