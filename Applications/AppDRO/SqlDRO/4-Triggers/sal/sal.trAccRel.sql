@@ -35,8 +35,9 @@ Begin
 				From Inserted i	
 				Left Outer Join Deleted d On i.DocID=d.DocID
 					and i.DocIDD=d.DocIDD
-					and i.DocIDC=d.DocIDc
+					and i.DocIDC=d.DocIDC
 				Where i.Amount<>d.Amount
+					and d.RetVal=1
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -61,10 +62,13 @@ Begin
 			From [sal].[Accounts] a,(Select DocIDC,SUM(Amount) as AmountPay
 				From Deleted Group By DocIDC) b
 			Where a.DocID=b.DocIDC	
+
+
 		Insert Into [clp].[AccRel]
 			(DocID,DocIDD,DocD,DocIDC,DocC,Amount)
-			Select DocID,DocIDD,DocD,DocIDC,DocC,Amount*-1
-				From Deleted 			
+			Select d.DocID,d.DocIDD,d.DocD,d.DocIDC,d.DocC,d.Amount*-1
+				From Deleted d		
+				Where d.RetVal=1
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
