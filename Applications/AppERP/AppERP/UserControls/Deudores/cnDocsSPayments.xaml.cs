@@ -47,6 +47,8 @@ namespace AppERP
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
             _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1RERE");
+            _PrintFormName = _Parameters.PrintFormName;
+
             EdlERP.Deudores.cmDocPayments def = new EdlERP.Deudores.cmDocPayments();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
