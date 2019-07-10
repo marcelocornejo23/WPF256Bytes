@@ -147,7 +147,6 @@ namespace EdlERP.Deudores
             SetDiscFinc();
             AmountVar = CashsBook.Where(x => x.CashID == 0).Sum(x => x.Amount);
             Amount = SumChecTTot + SumTranTTot + SumTaxesTot + SumCashsTot;
-            decimal toto = Invoices.Sum(x => x.AmountPag);
             AmountDif = (Amount + SumAmountDto) - Invoices.Sum(x => x.AmountPag);
             UpdEntry();
             SetAccRel();

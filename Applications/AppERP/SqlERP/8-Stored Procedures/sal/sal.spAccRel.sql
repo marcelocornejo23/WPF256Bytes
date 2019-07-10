@@ -175,7 +175,8 @@ Begin
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocIDD int,DocIDC int,Amount money)) b
 				Where a.DocID=@DocID
-					and a.DocIDD=b.DocIDD and a.DocIDC=b.DocIDC
+					and a.DocIDD=b.DocIDD 
+					and a.DocIDC=case when b.DocIDC=0 then @DocID else b.DocIDC end
 					and a.Amount<>b.Amount
 			Insert Into [sal].[AccRel]
 				(DocID,DocD,DocIDD,Amount,DocC,DocIDC)
