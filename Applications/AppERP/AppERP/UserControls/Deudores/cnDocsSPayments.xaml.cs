@@ -539,6 +539,7 @@ namespace AppERP
         {
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             obj.InvoicesRaise();
+            obj.SetTotal();
         }
         #endregion
 
