@@ -18,6 +18,7 @@ namespace Wpf256
 {
     public class cnChildToolBar : cnChildForm
     {
+        #region Fields
         public System.ComponentModel.BackgroundWorker BGW = new System.ComponentModel.BackgroundWorker();
         public List<Edl256.cmBaseINPC> _oEntCollection = new List<Edl256.cmBaseINPC>();
         public List<Edl256.edTemplate> _oCtrCollection = new List<Edl256.edTemplate>();
@@ -35,9 +36,14 @@ namespace Wpf256
         public bool _IsCnDocs = false;
         public bool _UpdateTabDetail = false;
         public bool IsFileLoaded = false;
+        public string _PrintFormName = "";
+        public int _PrintCopies = 0;
+        public int _PrintCopDif = 0;
+        public bool _PrintPDFPrinter = false;
         public bool _PrintAfterInsert = false;
         public bool _PrintAfterUpdate = false;
         public bool _PrintPreview = false;
+        #endregion
 
         #region Properties
         public static DependencyProperty cntEvalEnableProperty =

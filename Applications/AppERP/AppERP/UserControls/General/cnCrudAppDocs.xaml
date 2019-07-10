@@ -21,6 +21,9 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="DocTyp" 
             Key="Comprobante:" cntTabOrder="2"
@@ -45,6 +48,10 @@
             cntIsRequired="true" txtMaxLength="15"    
             valBinding="True"      
             Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="2" x:Name="PrintPreview" 
+            Key="Vista Previa:" valBinding="True" 
+            cntMargin="235,0,10,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <wpf:ccCboPrintForms Grid.Row="4" x:Name="PrintFormName" 
             Key="Formulario:" valBinding="true" 
             cboSelectedValuePath="Name" cboDisplayMemberPath="Name"
@@ -61,15 +68,27 @@
             txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
             cntIsRequired="true"                         
             Style="{DynamicResource LbvSpinnerStyle}"/>
-        <cc:ceDataGrid x:Name="dtgStdWFlows" Grid.Row="6" 
+
+        <cc:ccLblCheckBox Grid.Row="6" x:Name="PrintAfterInsert" 
+            Key="Imprimir Despues de Crear un Nuevo Registro:" 
+            valBinding="True" lblWidth="250"
+            cntMargin="85,0,10,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="7" x:Name="PrintAfterEdit" 
+            Key="Imprimir Despues de Editar un Registro:" 
+            valBinding="True" lblWidth="250"
+            cntMargin="85,0,10,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+
+        <cc:ceDataGrid x:Name="dtgStdWFlows" Grid.Row="9" 
             Margin="10,10,10,10" cntIsRequired="False"
-            Width="317" Height="140" 
+            Width="367" Height="140" 
             UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS ETAPA DE PROCESO"  
             DataGridRowDelete="dtgStdWFlows_DataGridRowDelete"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding Name}" 
-                    Header="DESCRIPCION DEL PROCESO" Width="250" IsReadOnly="False"
+                    Header="DESCRIPCION DEL PROCESO" Width="300" IsReadOnly="False"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridCheckBoxColumn Binding="{Binding Active}" IsReadOnly="False"                  
                     Header="ACT" Width="30"/>

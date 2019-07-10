@@ -28,6 +28,9 @@ namespace BrlERP
                     oEntity.Copies = Bdl256.fnHelper.ConvertToInt32(dr["Copies"]);
                     oEntity.CopDif = Bdl256.fnHelper.ConvertToInt32(dr["CopDif"]);
                     oEntity.PDFPrinter = Bdl256.fnHelper.ConvertToBool(dr["PDFPrinter"]);
+                    oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
+                    oEntity.PrintAfterEdit = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterEdit"]);
+                    oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dr["PrintPreview"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -62,6 +65,9 @@ namespace BrlERP
                     oEntity.Copies = Bdl256.fnHelper.ConvertToInt32(dr["Copies"]);
                     oEntity.CopDif = Bdl256.fnHelper.ConvertToInt32(dr["CopDif"]);
                     oEntity.PDFPrinter = Bdl256.fnHelper.ConvertToBool(dr["PDFPrinter"]);
+                    oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
+                    oEntity.PrintAfterEdit = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterEdit"]);
+                    oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dr["PrintPreview"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
