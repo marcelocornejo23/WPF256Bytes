@@ -51,6 +51,15 @@ Begin
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
 		Where a.DocID>0 and a.RetVal=0 
 			and b.CustomerID is not null
+		Union
+		Select a.DocID,a.DocIDD,a.DocIDC,a.DocD,a.DocC,a.Amount,
+			b.CustomerID,CustomerName=isnull(c.Name,''),
+			PayNum=99000000+isnull(b.DocNum,0),PayDate=b.DocDate
+		From [clp].[AccRel] a
+		Left Outer Join [sal].[Payments] b On a.DocID=b.DocID
+		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Where a.DocID>0 and a.RetVal=0 
+			and b.CustomerID is not null
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -87,7 +96,18 @@ Begin
 				From [sal].[AccRel] y,
 				(Select DocID,DocIDD,DocIDC
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,DocIDD int,DocIDC int,ImpPag money)) z
+					With (Recibo int,DocID int,DocIDD int,DocIDC int)
+					Where Recibo<99000000) z
+				Where y.DocID=z.DocID 
+					and y.DocIDD=z.DocIDD
+					and y.DocIDC=z.DocIDC
+			Update [clp].[AccRel]
+				Set RetVal=1
+				From [clp].[AccRel] y,
+				(Select DocID,DocIDD,DocIDC
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (Recibo int,DocID int,DocIDD int,DocIDC int)
+					Where Recibo>=99000000) z
 				Where y.DocID=z.DocID 
 					and y.DocIDD=z.DocIDD
 					and y.DocIDC=z.DocIDC

@@ -226,6 +226,8 @@
     <None Include="8-Stored Procedures\sal\sal.spRepAccounts.sql" />
     <None Include="8-Stored Procedures\sto\sto.spParameters.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRepPayments.sql" />
+    <None Include="z-Deploy\99-Control Saldos.sql" />
+    <None Include="4-Triggers\sal\sal.trAccRel.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

@@ -99,10 +99,10 @@ namespace BrlDRO.Deudores
                         foreach (DataRow dr in dt.Rows)
                         {
                             EdlDRO.Deudores.enSQLREClipper Invoice = new EdlDRO.Deudores.enSQLREClipper();
+                            Invoice.Recibo = Bdl256.fnHelper.ConvertToInt32(dr["Recibo"]);
                             Invoice.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DOCID"]);
                             Invoice.DocIDD = Bdl256.fnHelper.ConvertToInt32(dr["DOCIDD"]);
                             Invoice.DocIDC = Bdl256.fnHelper.ConvertToInt32(dr["DOCIDC"]);
-                            Invoice.ImpPag = Bdl256.fnHelper.ConvertToDecimal(dr["IMPPAG"]);
                             Invoices.Add(Invoice);
                         }
                         dbConn.Close();
