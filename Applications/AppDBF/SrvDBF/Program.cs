@@ -39,7 +39,8 @@ namespace SrvDBF
                 oSrv.GetServiceParams(Service, _UserLog);
                 #endregion
 
-                Errors += Process5();
+                Errors += Process6();
+                //Errors += Process5();
                 //Errors += Process4();
                 //Errors += Process3();
                 //Errors += Process2();
@@ -136,7 +137,6 @@ namespace SrvDBF
                 Errors += ClipperToSql("TIPBOS", "[dbf].[uspUpdprdTIPBOS]");
 
                 Errors += ClipperToSql("LOTBOS", "[dbf].[uspUpdstoLOTBOS]");
-                Errors += ClipperToSql("MSTBOS", "[dbf].[uspUpdstoMSTBOS]");
 
                 Errors += ClipperToSql("MALBOS", "[dbf].[uspUpdvarMALBOS]");
 
@@ -200,6 +200,19 @@ namespace SrvDBF
             return Errors;
         }
         private static string Process5()
+        {
+            string Errors = "";
+            try
+            {
+                Errors += ClipperToSql("MSTBOS", "[dbf].[uspUpdstoMSTBOS]");
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Errors;
+        }
+        private static string Process6()
         {
             string Errors = "";
             try
