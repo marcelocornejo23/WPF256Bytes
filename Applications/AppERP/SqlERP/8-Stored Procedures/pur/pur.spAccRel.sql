@@ -177,7 +177,7 @@ Begin
 				On a.DocID=@DocID
 					and a.DocIDD=b.DocIDD 
 					and a.DocIDC=case when b.DocIDC=0 then @DocID else b.DocIDC end
-				Where b.DocIDD Is Null
+				Where a.DocID=@DocID and b.DocIDD Is Null
 			Update [pur].[AccRel]
 				Set Amount=b.Amount,UpdDate=getdate()
 				From [pur].[AccRel] a,
