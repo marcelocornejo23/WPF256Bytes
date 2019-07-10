@@ -7,15 +7,8 @@ using System.Threading.Tasks;
 namespace EdlERP
 {
     #region enParameters
-    public class enParameters: Edl256.enParameters
+    public class enParameters: Edl256.enDocParams
     {
-        public string PrintFormName { get; set; }
-        public bool PDFPrinter { get; set; }
-        public int Copies { get; set; }
-        public int CopDif { get; set; }
-        public bool PrintAfterInsert { get; set; }
-        public bool PrintAfterEdit { get; set; }
-        public bool PrintPreview { get; set; }
         public int IvaTasaID { get; set; }
         public decimal IvaTasa { get; set; }
 

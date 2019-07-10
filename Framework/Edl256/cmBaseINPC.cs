@@ -135,6 +135,19 @@ namespace Edl256
     }
     #endregion
 
+    #region enDocParams
+    public class enDocParams : Edl256.enParameters
+    {
+        public string PrintFormName { get; set; }
+        public bool PDFPrinter { get; set; }
+        public int Copies { get; set; }
+        public int CopDif { get; set; }
+        public bool PrintAfterInsert { get; set; }
+        public bool PrintAfterEdit { get; set; }
+        public bool PrintPreview { get; set; }
+    }
+    #endregion
+
     #region cmCrud
     public class cmCRUD : cmBaseINPC
     {
