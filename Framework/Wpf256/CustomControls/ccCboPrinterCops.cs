@@ -17,6 +17,7 @@ namespace Wpf256.CustomControls
     public class ccCboPrinterCops : Wpf256.CustomControls.ccLblComboBox
     {
         public int Index = -1;
+
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
