@@ -12,7 +12,7 @@ CREATE TABLE [gen].[AppDocs](
 	[CopDif] [tinyint] NOT NULL Default(0),
 	[PDFPrinter] [bit] NOT NULL Default(0),
 	[PrintAfterInsert] [bit] NOT NULL Default(0),
-	[PrintAfterEdit] [bit] NOT NULL Default(0),
+	[PrintAfterUpdate] [bit] NOT NULL Default(0),
 	[PrintPreview] [bit] NOT NULL Default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],

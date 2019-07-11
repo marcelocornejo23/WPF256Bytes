@@ -29,7 +29,7 @@ As
 Begin
 	Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,
 		a.Copies,a.CopDif,a.PDFPrinter,
-		a.PrintAfterInsert,a.PrintAfterEdit,a.PrintPreview
+		a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview
 		From [gen].[AppDocs] a
 End	
 GO
@@ -53,14 +53,14 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [gen].[AppDocs]
 				(DocTyp,Name,DocType,PrintFormName,Copies,CopDif,PDFPrinter,
-					PrintAfterInsert,PrintAfterEdit,PrintPreview,CreUser)
+					PrintAfterInsert,PrintAfterUpdate,PrintPreview,CreUser)
 				Select DocTyp,Name,DocType,PrintFormName,Copies,CopDif,PDFPrinter,
-					PrintAfterInsert,PrintAfterEdit,PrintPreview,@UserLog
+					PrintAfterInsert,PrintAfterUpdate,PrintPreview,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocTyp char(2),Name varchar(120),
 						DocType varchar(20),Copies int,CopDif int,
 						PrintFormName varchar(20),PDFPrinter bit,
-						PrintAfterInsert bit,PrintAfterEdit bit,PrintPreview bit)
+						PrintAfterInsert bit,PrintAfterUpdate bit,PrintPreview bit)
 			Declare @DocTyp char(2)=(Select Top 1 DocTyp 
 				From OpenXml (@iDoc,@XmlPath,2) With (DocTyp char(2)))
 			Exec sp_xml_removedocument @iDoc
@@ -101,7 +101,7 @@ Begin
 					PrintFormName=x.PrintFormName,
 					PDFPrinter=x.PDFPrinter,
 					PrintAfterInsert=x.PrintAfterInsert,
-					PrintAfterEdit=x.PrintAfterEdit,
+					PrintAfterUpdate=x.PrintAfterUpdate,
 					PrintPreview=x.PrintPreview,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [gen].[AppDocs] a,
@@ -109,7 +109,7 @@ Begin
 					With (DocTyp char(2),Name varchar(120),
 						DocType varchar(20),Copies int,CopDif int,
 						PrintFormName varchar(20),PDFPrinter bit,
-						PrintAfterInsert bit,PrintAfterEdit bit,
+						PrintAfterInsert bit,PrintAfterUpdate bit,
 						PrintPreview bit) x
 				Where a.DocTyp=x.DocTyp	
 			Set @Flag=@@Rowcount
@@ -143,7 +143,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[gen].[AppDocs]'
 		Set @Columns='DocTyp,name,doctype,printformname,copies,copdif,
-			pdfprinter,printafterinsert,printafteredit,printpreview,
+			pdfprinter,printafterinsert,printafterupdate,printpreview,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

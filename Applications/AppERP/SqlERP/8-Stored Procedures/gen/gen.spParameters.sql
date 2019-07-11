@@ -41,7 +41,7 @@ Begin
 		Copies=isnull(z.Copies,0),CopDif=isnull(z.CopDif,0),
 		PDFPrinter=isnull(z.PDFPrinter,0),
 		PrintAfterInsert=isnull(z.PrintAfterInsert,0),
-		PrintAfterEdit=isnull(z.PrintAfterEdit,0),
+		PrintAfterUpdate=isnull(z.PrintAfterUpdate,0),
 		PrintPreview=isnull(z.PrintPreview,0),
 		a.IvaTasaID,a.IvaTasa,a.AccDeuID,a.AccAcrID,a.wsAfipFElect,
 		IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,
