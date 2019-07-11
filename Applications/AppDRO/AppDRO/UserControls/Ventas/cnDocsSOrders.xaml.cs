@@ -18,7 +18,6 @@ namespace AppDRO
 {
     public partial class cnDocsSOrders : Wpf256.cnDocs
     {
-        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
         public cnDocsSOrders()
         {
             _IsCnDocs = true;

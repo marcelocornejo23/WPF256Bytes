@@ -143,7 +143,7 @@ namespace Edl256
         public int Copies { get; set; }
         public int CopDif { get; set; }
         public bool PrintAfterInsert { get; set; }
-        public bool PrintAfterEdit { get; set; }
+        public bool PrintAfterUpdate { get; set; }
         public bool PrintPreview { get; set; }
     }
     #endregion

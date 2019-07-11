@@ -27,7 +27,6 @@ namespace AppDRO
         private int _CustIvaID = 0;
         private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
         private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
-        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
         public cnDocsSInvProds()
         {
             _IsCnDocs = true;
@@ -111,6 +110,7 @@ namespace AppDRO
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
@@ -118,7 +118,7 @@ namespace AppDRO
             }
             if (_IvaTasas.Count > 0)
             {
-                obj.IvaTaxID = _Parameters.IvaTaxIDSal;
+                obj.IvaTaxID = par.IvaTaxIDSal;
                 obj.Taxes = _Taxes;
                 int Item = 0;
                 for (int i = 0; i < obj.Detail.Count; i++)
@@ -150,10 +150,11 @@ namespace AppDRO
         #region ItemDetail
         public override void ItemDetailShow()
         {
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
             if (obj.DocID != 0)
             {
-                obj.IvaTaxID = _Parameters.IvaTaxIDPur;
+                obj.IvaTaxID = par.IvaTaxIDPur;
                 BrlDRO.Ventas.brDocsInvProds oBrl = new BrlDRO.Ventas.brDocsInvProds();
                 try
                 {

@@ -18,7 +18,6 @@ namespace AppDRO
 {
     public partial class cnDocsSerOrders : Wpf256.cnDocs
     {
-        private EdlDRO.enParameters _Parameters = new EdlDRO.enParameters();
         public cnDocsSerOrders()
         {
             _IsCnDocs = true;
@@ -37,7 +36,8 @@ namespace AppDRO
         public override void GetParameters()
         {
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
-            _Parameters = (EdlDRO.enParameters)oBiz.GetParameters("OS");
+            _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("OS");
+            EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.cmDocSerOrders def = new EdlDRO.cmDocSerOrders();

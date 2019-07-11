@@ -22,14 +22,10 @@ namespace AppERP
 {
     public partial class cnDocsBankStatements : Wpf256.cnDocs
     {
-        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
         private int SubDiaID = 2;
         public cnDocsBankStatements()
         {
             _IsCnDocs = true;
-            _PrintAfterInsert = true;
-            _PrintAfterUpdate = false;
-            _PrintPreview = false;
             EdlERP.Finanzas.cmDocBankStatements def = new EdlERP.Finanzas.cmDocBankStatements();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
@@ -45,26 +41,27 @@ namespace AppERP
         public override void GetParameters()
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1CBCB");
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1CBCB");
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             EdlERP.Finanzas.cmDocBankStatements def = new EdlERP.Finanzas.cmDocBankStatements();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.DocLet = _Parameters.DocNums[0].DocLet;
-                def.DocPto = _Parameters.DocNums[0].DocPto;
-                def.DocNum = _Parameters.DocNums[0].DocNum;
+                def.DocLet = par.DocNums[0].DocLet;
+                def.DocPto = par.DocNums[0].DocPto;
+                def.DocNum = par.DocNums[0].DocNum;
                 def.DocDate = DateTime.Now;
             }
             def.DocTyp = "CB";
-            def.IvaTasa = _Parameters.IvaTasa;
-            def.IdcTasa = _Parameters.IdcTasa;
-            def.BExpCdpID = _Parameters.BExpCdpID;
-            def.BExpCdtID = _Parameters.BExpCdtID;
-            def.BExpIdcID = _Parameters.BExpIdcID;
-            def.AccCheID = _Parameters.AccCheID;
-            def.AccCheName = _Parameters.AccCheName;
-            def.AccIbaID = _Parameters.AccIbaID;
-            def.AccIbaName = _Parameters.AccIbaName;
+            def.IvaTasa = par.IvaTasa;
+            def.IdcTasa = par.IdcTasa;
+            def.BExpCdpID = par.BExpCdpID;
+            def.BExpCdtID = par.BExpCdtID;
+            def.BExpIdcID = par.BExpIdcID;
+            def.AccCheID = par.AccCheID;
+            def.AccCheName = par.AccCheName;
+            def.AccIbaID = par.AccIbaID;
+            def.AccIbaName = par.AccIbaName;
             _oDefContext = def;
             _oNewContext = def;
             if (FormAction == Wpf256.Forms.Action.Update)

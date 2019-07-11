@@ -74,7 +74,7 @@
             valBinding="True" lblWidth="250"
             cntMargin="85,0,10,0"
             Style="{DynamicResource LblCheckBoxStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="7" x:Name="PrintAfterEdit" 
+        <cc:ccLblCheckBox Grid.Row="7" x:Name="PrintAfterUpdate" 
             Key="Imprimir Despues de Editar un Registro:" 
             valBinding="True" lblWidth="250"
             cntMargin="85,0,10,0"

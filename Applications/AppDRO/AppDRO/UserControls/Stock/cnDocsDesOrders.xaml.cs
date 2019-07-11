@@ -19,7 +19,6 @@ namespace AppDRO
     public partial class cnDocsDesOrders : Wpf256.cnDocs
     {
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
-        private EdlDRO.enParameters _Parameters = new EdlDRO.enParameters();
         public cnDocsDesOrders()
         {
             _IsCnDocs = true;
@@ -41,7 +40,8 @@ namespace AppDRO
         public override void GetParameters()
         {
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
-            _Parameters = (EdlDRO.enParameters)oBiz.GetParameters("OT");
+            _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("OT");
+            EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.cmDocDesOrders def = new EdlDRO.cmDocDesOrders();

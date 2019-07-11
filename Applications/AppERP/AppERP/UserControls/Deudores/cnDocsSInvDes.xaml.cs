@@ -28,13 +28,9 @@ namespace AppERP
         private int _CustIvaID = 0;
         private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
         private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
-        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
         public cnDocsSInvDes()
         {
             _IsCnDocs = true;
-            _PrintAfterInsert = true;
-            _PrintAfterUpdate = false;
-            _PrintPreview = false;
             EdlERP.Deudores.cmDocInvDes def = new EdlERP.Deudores.cmDocInvDes();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
@@ -59,16 +55,18 @@ namespace AppERP
         public override void GetParameters()
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
-            _wsAfipFElect = _Parameters.wsAfipFElect;
-            _IvaTasaID = bcApplication.IvaID == 1 ? _Parameters.IvaTasaID : 0;
-            _IvaTasas = _Parameters.IvaTasas;
-            _Taxes = _Parameters.Taxes;
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
+            _wsAfipFElect = par.wsAfipFElect;
+            _IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
+            _IvaTasas = par.IvaTasas;
+            _Taxes = par.Taxes;
             EdlERP.Deudores.cmDocInvDes def = new EdlERP.Deudores.cmDocInvDes();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.IvaTaxID = _Parameters.IvaTaxIDSal;
+                def.IvaTaxID = par.IvaTaxIDSal;
                 def.Doc = "FC";
                 def.DocDate = DateTime.Now;
                 def.ExpDate = DateTime.Now;
@@ -178,38 +176,39 @@ namespace AppERP
         #region GetDocNum
         private void GetDocNum(EdlERP.Deudores.cmDocInvDes obj, int IvaID)
         {
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 if (bcApplication.IvaID == 1)
                 {
                     if (IvaID == 1 || IvaID == 2)
                     {
-                        for (int i = 0; i < _Parameters.DocNums.Count; i++)
+                        for (int i = 0; i < par.DocNums.Count; i++)
                         {
-                            if (_Parameters.DocNums[i].DocLet == "A" & _Parameters.DocNums[i].Doc == obj.Doc)
+                            if (par.DocNums[i].DocLet == "A" & par.DocNums[i].Doc == obj.Doc)
                             {
-                                obj.DocLet = _Parameters.DocNums[i].DocLet;
-                                obj.Doc = _Parameters.DocNums[i].Doc;
-                                obj.DocPto = _Parameters.DocNums[i].DocPto;
-                                obj.DocNum = _Parameters.DocNums[i].DocNum;
-                                obj.Cai = _Parameters.DocNums[i].Cai;
-                                obj.CaiExp = _Parameters.DocNums[i].CaiExp;
+                                obj.DocLet = par.DocNums[i].DocLet;
+                                obj.Doc = par.DocNums[i].Doc;
+                                obj.DocPto = par.DocNums[i].DocPto;
+                                obj.DocNum = par.DocNums[i].DocNum;
+                                obj.Cai = par.DocNums[i].Cai;
+                                obj.CaiExp = par.DocNums[i].CaiExp;
                                 break;
                             }
                         }
                     }
                     else
                     {
-                        for (int i = 0; i < _Parameters.DocNums.Count; i++)
+                        for (int i = 0; i < par.DocNums.Count; i++)
                         {
-                            if (_Parameters.DocNums[i].DocLet == "B" & _Parameters.DocNums[i].Doc == obj.Doc)
+                            if (par.DocNums[i].DocLet == "B" & par.DocNums[i].Doc == obj.Doc)
                             {
-                                obj.DocLet = _Parameters.DocNums[i].DocLet;
-                                obj.Doc = _Parameters.DocNums[i].Doc;
-                                obj.DocPto = _Parameters.DocNums[i].DocPto;
-                                obj.DocNum = _Parameters.DocNums[i].DocNum;
-                                obj.Cai = _Parameters.DocNums[i].Cai;
-                                obj.CaiExp = _Parameters.DocNums[i].CaiExp;
+                                obj.DocLet = par.DocNums[i].DocLet;
+                                obj.Doc = par.DocNums[i].Doc;
+                                obj.DocPto = par.DocNums[i].DocPto;
+                                obj.DocNum = par.DocNums[i].DocNum;
+                                obj.Cai = par.DocNums[i].Cai;
+                                obj.CaiExp = par.DocNums[i].CaiExp;
                                 break;
                             }
                         }
@@ -217,16 +216,16 @@ namespace AppERP
                 }
                 else
                 {
-                    for (int i = 0; i < _Parameters.DocNums.Count; i++)
+                    for (int i = 0; i < par.DocNums.Count; i++)
                     {
-                        if (_Parameters.DocNums[i].DocLet == "C" & _Parameters.DocNums[i].Doc == obj.Doc)
+                        if (par.DocNums[i].DocLet == "C" & par.DocNums[i].Doc == obj.Doc)
                         {
-                            obj.DocLet = _Parameters.DocNums[i].DocLet;
-                            obj.Doc = _Parameters.DocNums[i].Doc;
-                            obj.DocPto = _Parameters.DocNums[i].DocPto;
-                            obj.DocNum = _Parameters.DocNums[i].DocNum;
-                            obj.Cai = _Parameters.DocNums[i].Cai;
-                            obj.CaiExp = _Parameters.DocNums[i].CaiExp;
+                            obj.DocLet = par.DocNums[i].DocLet;
+                            obj.Doc = par.DocNums[i].Doc;
+                            obj.DocPto = par.DocNums[i].DocPto;
+                            obj.DocNum = par.DocNums[i].DocNum;
+                            obj.Cai = par.DocNums[i].Cai;
+                            obj.CaiExp = par.DocNums[i].CaiExp;
                             break;
                         }
                     }
@@ -256,6 +255,7 @@ namespace AppERP
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
@@ -263,7 +263,7 @@ namespace AppERP
             }
             if (_IvaTasas.Count > 0)
             {
-                obj.IvaTaxID = _Parameters.IvaTaxIDSal;
+                obj.IvaTaxID = par.IvaTaxIDSal;
                 obj.Taxes = _Taxes;
                 int Item = 0;
                 for (int i = 0; i < obj.Detail.Count; i++)
@@ -295,10 +295,11 @@ namespace AppERP
         #region ItemDetail
         public override void ItemDetailShow()
         {
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
             if (obj.DocID != 0)
             {
-                obj.IvaTaxID = _Parameters.IvaTaxIDPur;
+                obj.IvaTaxID = par.IvaTaxIDPur;
                 BrlERP.Deudores.brDocsInvDes oBrl = new BrlERP.Deudores.brDocsInvDes();
                 try
                 {

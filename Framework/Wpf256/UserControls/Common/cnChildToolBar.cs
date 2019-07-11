@@ -36,13 +36,14 @@ namespace Wpf256
         public bool _IsCnDocs = false;
         public bool _UpdateTabDetail = false;
         public bool IsFileLoaded = false;
-        public string _PrintFormName = "";
-        public int _PrintCopies = 0;
-        public int _PrintCopDif = 0;
-        public bool _PrintPDFPrinter = false;
-        public bool _PrintAfterInsert = false;
-        public bool _PrintAfterUpdate = false;
-        public bool _PrintPreview = false;
+        //public string _PrintFormName = "";
+        //public int _PrintCopies = 0;
+        //public int _PrintCopDif = 0;
+        //public bool _PrintPDFPrinter = false;
+        //public bool _PrintAfterInsert = false;
+        //public bool _PrintAfterUpdate = false;
+        //public bool _PrintPreview = false;
+        public Edl256.enParameters _oParameters;
         #endregion
 
         #region Properties

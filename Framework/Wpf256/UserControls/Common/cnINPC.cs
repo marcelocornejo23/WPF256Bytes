@@ -551,6 +551,7 @@ namespace Wpf256
             {
                 try
                 {
+                    Edl256.enDocParams oPar = (Edl256.enDocParams)_oParameters;
                     if (Index > _oEntCollection.Count - 1)
                     {
                         _AddRetVal = _oBrl.AddData(_oEntContext, bcApplication._UserLog);
@@ -563,9 +564,9 @@ namespace Wpf256
                         InpcHelper.CopyObject(_oEntContext, obj);
                         // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                         _oEntCollection.Add(obj);
-                        if (_PrintAfterInsert)
+                        if (oPar.PrintAfterInsert)
                         {
-                            ItemPrint(_PrintPreview);
+                            ItemPrint(oPar.PrintPreview);
                         }
                     }
                     else
@@ -574,9 +575,9 @@ namespace Wpf256
                         // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                         InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                         AfterUpdItem();
-                        if (_PrintAfterUpdate)
+                        if (oPar.PrintAfterUpdate)
                         {
-                            ItemPrint(_PrintPreview);
+                            ItemPrint(oPar.PrintPreview);
                         }
                     }
                     Flag = true;

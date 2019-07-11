@@ -19,7 +19,6 @@ namespace AppDRO
     public partial class cnDocsAdjustmentsPos : Wpf256.cnDocs
     {
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
-        private EdlDRO.enParameters _Parameters = new EdlDRO.enParameters();
         public cnDocsAdjustmentsPos()
         {
             _IsCnDocs = true;
@@ -41,7 +40,8 @@ namespace AppDRO
         public override void GetParameters()
         {
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
-            _Parameters = (EdlDRO.enParameters)oBiz.GetParameters("AP");
+            _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("AP");
+            EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.cmDocAdjustmentPos def = new EdlDRO.cmDocAdjustmentPos();

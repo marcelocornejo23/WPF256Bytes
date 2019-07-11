@@ -31,7 +31,7 @@ namespace BrlDRO
                     oEntity.Copies = Bdl256.fnHelper.ConvertToInt32(dp["Copies"]);
                     oEntity.CopDif = Bdl256.fnHelper.ConvertToInt32(dp["CopDif"]);
                     oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dp["PrintAfterInsert"]);
-                    oEntity.PrintAfterEdit = Bdl256.fnHelper.ConvertToBool(dp["PrintAfterEdit"]);
+                    oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dp["PrintAfterUpdate"]);
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dp["PrintPreview"]);
                 }
             }

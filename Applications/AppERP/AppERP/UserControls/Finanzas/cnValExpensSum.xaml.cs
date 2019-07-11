@@ -45,27 +45,28 @@ namespace AppERP
         #region dtgDetail_DataGridCellValue
         private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
         {
+            //EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             //EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
             //if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             //{
             //    obj.ItemsList();
             //}
-            //if (_IvaTasas.Count > 0)
+            //if (par.IvaTasas.Count > 0)
             //{
-            //    obj.IvaTaxID = _Parameters.IvaTaxIDSal;
-            //    obj.Taxes = _Taxes;
+            //    obj.IvaTaxID = par.IvaTaxIDSal;
+            //    obj.Taxes = par.Taxes;
             //    int Item = 0;
             //    for (int i = 0; i < obj.Detail.Count; i++)
             //    {
             //        Item++;
             //        obj.Detail[i].Item = Item;
-            //        if (_IvaTasaID != 0)
+            //        if (par.IvaTasaID != 0)
             //        {
             //            if (obj.Detail[i].IvaTasaID == 0)
-            //                obj.Detail[i].IvaTasaID = _IvaTasaID;
-            //            obj.Detail[i].IvaTasa = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Tasa).Single();
-            //            obj.Detail[i].IvaTypeID = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).Single();
-            //            obj.Detail[i].IvaTasaName = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Name).Single();
+            //                obj.Detail[i].IvaTasaID = par.IvaTasaID;
+            //            obj.Detail[i].IvaTasa = par.IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Tasa).Single();
+            //            obj.Detail[i].IvaTypeID = par.IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).Single();
+            //            obj.Detail[i].IvaTasaName = par.IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Name).Single();
             //        }
             //    }
             //}

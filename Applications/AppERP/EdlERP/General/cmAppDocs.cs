@@ -16,7 +16,7 @@ namespace EdlERP
         public int CopDif { get; set; }
         public bool PDFPrinter { get; set; }
         public bool PrintAfterInsert { get; set; }
-        public bool PrintAfterEdit { get; set; }
+        public bool PrintAfterUpdate { get; set; }
         public bool PrintPreview { get; set; }
     }
     #endregion
@@ -32,7 +32,7 @@ namespace EdlERP
         private int _copdif;
         private bool? _pdfprinter;
         private bool? _printafterinsert;
-        private bool? _printafteredit;
+        private bool? _printafterupdate;
         private bool? _printpreview;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
@@ -76,10 +76,10 @@ namespace EdlERP
             get { return _printafterinsert; }
             set { _printafterinsert = value; RaisePropertyChanged("PrintAfterInsert"); }
         }
-        public bool? PrintAfterEdit
+        public bool? PrintAfterUpdate
         {
-            get { return _printafteredit; }
-            set { _printafteredit = value; RaisePropertyChanged("PrintAfterEdit"); }
+            get { return _printafterupdate; }
+            set { _printafterupdate = value; RaisePropertyChanged("PrintAfterUpdate"); }
         }
         public bool? PrintPreview
         {

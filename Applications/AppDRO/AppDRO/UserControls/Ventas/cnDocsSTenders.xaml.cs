@@ -20,7 +20,6 @@ namespace AppDRO
 {
     public partial class cnDocsSTenders : Wpf256.cnDocs
     {
-        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
         private bool UtiPrice = false;
         private bool UniPrice = false;
         public cnDocsSTenders()

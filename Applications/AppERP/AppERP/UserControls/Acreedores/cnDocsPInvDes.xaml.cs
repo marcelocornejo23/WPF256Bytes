@@ -23,7 +23,6 @@ namespace AppERP
         private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
         private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
         private List<EdlERP.enTaxes> _TaxSupp = new List<EdlERP.enTaxes>();
-        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
         public cnDocsPInvDes()
         {
             _IsCnDocs = true;
@@ -47,19 +46,19 @@ namespace AppERP
         public override void GetParameters()
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("2FC");
-            _IvaTasaID = bcApplication.IvaID == 1 ? _Parameters.IvaTasaID : 0;
-            _IvaTasas = _Parameters.IvaTasas;
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("2FC");
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            _IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
+            _IvaTasas = par.IvaTasas;
             _Taxes.Clear();
-            _Taxes.AddRange(_Parameters.Taxes.ToList());
+            _Taxes.AddRange(par.Taxes.ToList());
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlERP.Acreedores.cmDocInvDes def = new EdlERP.Acreedores.cmDocInvDes();
                 Wpf256.InpcHelper.ResetProperties(def);
                 def.DocLet = bcApplication.IvaID == 1 ? "A" : "C";
-                def.IvaTaxID = _Parameters.IvaTaxIDPur;
+                def.IvaTaxID = par.IvaTaxIDPur;
                 def.Doc = "FC";
-                //def.DocDate = DateTime.Now;
                 def.ExpDate = DateTime.Now;
                 def.RegDate = DateTime.Now;
                 def.FinDate = DateTime.Now;
@@ -113,14 +112,15 @@ namespace AppERP
                 _Taxes.Clear();
                 BrlERP.brTaxesSupp oBiz = new BrlERP.brTaxesSupp();
                 _TaxSupp = oBiz.GetList(obj.SupplierID, Wpf256.bcApplication._UserLog);
-                for (int i = 0; i < _Parameters.Taxes.Count; i++)
+                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                for (int i = 0; i < par.Taxes.Count; i++)
                 {
-                    bool flag = _Parameters.Taxes[i].General ? true : false;
+                    bool flag = par.Taxes[i].General ? true : false;
                     if (!flag)
                     {
                         for (int j = 0; j < _TaxSupp.Count; j++)
                         {
-                            if (_Parameters.Taxes[i].TaxID == _TaxSupp[j].TaxID)
+                            if (par.Taxes[i].TaxID == _TaxSupp[j].TaxID)
                             {
                                 flag = true;
                                 break;
@@ -129,7 +129,7 @@ namespace AppERP
                     }
                     if (flag)
                     {
-                        _Taxes.Add(_Parameters.Taxes[i]);
+                        _Taxes.Add(par.Taxes[i]);
                     }
                 }
                 #endregion
@@ -167,6 +167,7 @@ namespace AppERP
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
@@ -174,7 +175,7 @@ namespace AppERP
             }
             if (_IvaTasas.Count > 0)
             {
-                obj.IvaTaxID = _Parameters.IvaTaxIDPur;
+                obj.IvaTaxID = par.IvaTaxIDPur;
                 obj.Taxes = _Taxes;
                 int Item = 0;
                 for (int i = 0; i < obj.Detail.Count; i++)
@@ -206,10 +207,11 @@ namespace AppERP
         #region ItemDetail
         public override void ItemDetailShow()
         {
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
             if (obj.DocID != 0)
             {
-                obj.IvaTaxID = _Parameters.IvaTaxIDPur;
+                obj.IvaTaxID = par.IvaTaxIDPur;
                 BrlERP.Acreedores.brDocsInvDes oBrl = new BrlERP.Acreedores.brDocsInvDes();
                 try
                 {

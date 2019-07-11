@@ -22,14 +22,10 @@ namespace AppERP
 {
     public partial class cnDocsBankTransfers : Wpf256.cnDocs
     {
-        private EdlERP.enParameters _Parameters = new EdlERP.enParameters();
         private int SubDiaID = 2;
         public cnDocsBankTransfers()
         {
             _IsCnDocs = true;
-            _PrintAfterInsert = true;
-            _PrintAfterUpdate = false;
-            _PrintPreview = false;
             EdlERP.Finanzas.cmDocBankTransfer def = new EdlERP.Finanzas.cmDocBankTransfer();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
@@ -44,14 +40,15 @@ namespace AppERP
         public override void GetParameters()
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            _Parameters = (EdlERP.enParameters)oBiz.GetParameters("1TBTB");
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1TBTB");
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             EdlERP.Finanzas.cmDocBankTransfer def = new EdlERP.Finanzas.cmDocBankTransfer();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.DocLet = _Parameters.DocNums[0].DocLet;
-                def.DocPto = _Parameters.DocNums[0].DocPto;
-                def.DocNum = _Parameters.DocNums[0].DocNum;
+                def.DocLet = par.DocNums[0].DocLet;
+                def.DocPto = par.DocNums[0].DocPto;
+                def.DocNum = par.DocNums[0].DocNum;
                 def.DocDate = DateTime.Now;
                 def.DateEnd = DateTime.Now;
             }
