@@ -36,14 +36,8 @@ namespace Wpf256
         public bool _IsCnDocs = false;
         public bool _UpdateTabDetail = false;
         public bool IsFileLoaded = false;
-        //public string _PrintFormName = "";
-        //public int _PrintCopies = 0;
-        //public int _PrintCopDif = 0;
-        //public bool _PrintPDFPrinter = false;
-        //public bool _PrintAfterInsert = false;
-        //public bool _PrintAfterUpdate = false;
-        //public bool _PrintPreview = false;
         public Edl256.enParameters _oParameters;
+        public bool _IsSetPrinter = false;
         #endregion
 
         #region Properties
@@ -225,6 +219,7 @@ namespace Wpf256
         public virtual int ItemQuery() { return 0; }
         public virtual void QueryClose() { }
         public virtual void ItemReport() { }
+        public virtual void SetPrinter() { }
         public virtual void ItemPrint(bool Preview) { }
         public virtual Boolean ItemShow(int Index) { return false; }
         public virtual void ItemDetailClear() { }

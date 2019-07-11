@@ -16,16 +16,18 @@ namespace Wpf256.CustomControls
     #region ccCboPrinterCops
     public class ccCboPrinterCops : Wpf256.CustomControls.ccLblComboBox
     {
+        public int Index = -1;
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            UpdList();
+            UpdList(cboParameter);
         }
         #endregion
 
         #region UpdList
-        public void UpdList()
+        public void UpdList(string cboParameter)
         {
+            int Copies = BaseHelper.ConvertToInt32(cboParameter);
             Brl256.brPrinterTrays oBrl = new Brl256.brPrinterTrays();
             try
             {
@@ -34,10 +36,18 @@ namespace Wpf256.CustomControls
                 {
                     val._oItems.Clear();
                     val._oItems.Add(new Edl256.edComboBox() { Name = "ORIGINAL" });
-                    val._oItems.Add(new Edl256.edComboBox() { Name = "DUPLICADO" });
-                    val._oItems.Add(new Edl256.edComboBox() { Name = "TRIPLICADO" });
-                    val._oItems.Add(new Edl256.edComboBox() { Name = "CUADRUPLICADO" });
-                    val._oItems.Add(new Edl256.edComboBox() { Name = "TODAS LAS COPIAS" });
+                    Index = Copies == 0 ? -1 : 0;
+                    if (Copies >= 2)
+                        val._oItems.Add(new Edl256.edComboBox() { Name = "DUPLICADO" });
+                    if (Copies >= 3)
+                        val._oItems.Add(new Edl256.edComboBox() { Name = "TRIPLICADO" });
+                    if (Copies >= 4)
+                        val._oItems.Add(new Edl256.edComboBox() { Name = "CUADRUPLICADO" });
+                    if (Copies >= 2)
+                    {
+                        val._oItems.Add(new Edl256.edComboBox() { Name = Copies.ToString() + " COPIAS" });
+                        Index = val._oItems.Count - 1;
+                    }
                     val.SelectedValuePath = "Name";
                     val.DisplayMemberPath = "Name";
                     val.UpdList();

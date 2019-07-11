@@ -287,7 +287,7 @@ namespace Wpf256
                             {
                                 cbo.IsEnabled = enabled;
                                 CustomControls.bcComboMul val = cbo.Template.FindName("cbo", cbo) as CustomControls.bcComboMul;
-                                val.SelectedIndex = enabled ? val.FirstItem : -1;
+                                val.SelectedIndex = enabled ? cbo.Index : -1;
                             }
                         }
                         foreach (CustomControls.ccCboPrinterCops cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterCops>(this))
@@ -296,7 +296,7 @@ namespace Wpf256
                             {
                                 cbo.IsEnabled = enabled;
                                 CustomControls.bcComboBox val = cbo.Template.FindName("cbo", cbo) as CustomControls.bcComboBox;
-                                val.SelectedIndex = enabled ? 1 : -1;
+                                val.SelectedIndex = enabled ? cbo.Index : -1;
                             }
                         }
                         break;

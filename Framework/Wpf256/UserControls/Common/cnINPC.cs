@@ -117,6 +117,7 @@ namespace Wpf256
                 ClearFilesAttachments();
                 ItemDetailClear();
                 GetParameters();
+                if (_IsCnDocs & !_IsSetPrinter) SetPrinter();
                 bool windowRefresh = false;
                 bool itemActive = true;
                 if (cntAllowBtnState & _ItemActive != itemActive)
@@ -173,6 +174,7 @@ namespace Wpf256
             ClearFilesAttachments();
             ItemDetailClear();
             GetParameters();
+            if (_IsCnDocs & !_IsSetPrinter) SetPrinter();
             bool windowRefresh = false;
             bool itemActive = true;
             if (cntAllowBtnState & _ItemActive != itemActive)
@@ -944,6 +946,31 @@ namespace Wpf256
         {
             Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
             UpdFilesAttachments(obj.DocID);
+        }
+        #endregion
+
+        #region SetPrinter
+        public override void SetPrinter()
+        {
+            _IsSetPrinter = true;
+            Edl256.enDocParams par = (Edl256.enDocParams)_oParameters;
+            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+            if (chw != null)
+            {
+                foreach (Wpf256.ucTBDocs tb in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.ucTBDocs>(chw))
+                {
+                    foreach (Wpf256.CustomControls.ccCboPrinterTrays ctrl in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.ccCboPrinterTrays>(tb))
+                    {
+                        ctrl.cboParameter = par.PrintFormName;
+                        ctrl.UpdList(par.PrintFormName, par.PDFPrinter ? "YES" : "NO");
+                    }
+                    foreach (Wpf256.CustomControls.ccCboPrinterCops ctrl in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.ccCboPrinterCops>(tb))
+                    {
+                        ctrl.cboParameter = par.Copies.ToString();
+                        ctrl.UpdList(ctrl.cboParameter);
+                    }
+                }
+            }
         }
         #endregion
 

@@ -70,17 +70,6 @@ namespace AppERP
             {
                 ParEntity((EdlERP.cmCustomer)obj.Entity);
             }
-            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-            if (chw != null)
-            {
-                foreach (Wpf256.ucTBDocs tb in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.ucTBDocs>(chw))
-                {
-                    foreach (Wpf256.CustomControls.ccCboPrinterTrays ctrl in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.ccCboPrinterTrays>(tb))
-                    {
-                        ctrl.cboParameter = "VIVA PERON";
-                    }
-                }
-            }
         }
         public override void SetParameters()
         {

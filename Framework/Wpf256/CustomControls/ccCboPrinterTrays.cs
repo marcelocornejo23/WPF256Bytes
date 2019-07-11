@@ -14,6 +14,8 @@ namespace Wpf256.CustomControls
 {
     public class ccCboPrinterTrays : Wpf256.CustomControls.ccLblComboMul
     {
+        public int Index = -1;
+
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
@@ -22,10 +24,13 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region UpdList
-        public void UpdList(string PrintFormName)
+        public void UpdList(string PrintFormName, string PdfPrinter=null)
         {
             if (String.IsNullOrWhiteSpace(PrintFormName))
                 PrintFormName = "GENERAL";
+            if (String.IsNullOrWhiteSpace(PdfPrinter))
+                PdfPrinter = "NO";
+
             cboParameter = PrintFormName;
             Brl256.brPrinterTrays oBrl = new Brl256.brPrinterTrays();
             try
@@ -35,9 +40,11 @@ namespace Wpf256.CustomControls
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
+                    bool IsEnabledPDFPrinter = false;
                     val._oItems.Clear();
                     if (PrintFormName == "GENERAL" && !String.IsNullOrEmpty(PDFPrinter()))
                     {
+                        IsEnabledPDFPrinter = true;
                         val._oItems.Add(new Edl256.edComboBox()
                         {
                             IdInt = 0,
@@ -59,7 +66,21 @@ namespace Wpf256.CustomControls
                     val.SelectedValuePath = "Name";
                     val.DisplayMemberPath = "Name";
                     val.UpdList();
-                    val.SelectedIndex = val._oItems.Count == 0 ? 0 : 1;
+                    if(val._oItems.Count==val.FirstItem)
+                    {
+                        Index = val.FirstItem;
+                    }
+                    else
+                    {
+                        // en caso de existir mas de un impresora, si el formulario indica que debe
+                        // utilizarce la impresora de pdf, elige esta impresora, sino la proxima 
+                        // siguiente de acuerdo a su ubicacion fisica
+                        if (val._oItems.Count >= val.FirstItem+1 & IsEnabledPDFPrinter)
+                        {
+                            Index = PdfPrinter == "YES" ? val.FirstItem : val.FirstItem + 1;
+                        }
+                    }
+                    val.SelectedIndex = Index;
                 }
             }
             catch (Exception exCmd)
