@@ -2,6 +2,7 @@
 	OBJECT_ID(N'[sto].[uspGetParameters]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspGetParameters]
 GO
+
 Create Procedure [sto].[uspGetParameters]
 (
 	@Condition varchar(200)
@@ -10,10 +11,13 @@ As
 Begin
 	Select a.SRVFileName,a.SRVFilePath,a.SntDateIni,
 		PrintFormName=isnull(z.PrintFormName,'GENERAL'),
-		Copies=isnull(z.Copies,0),CopDif=isnull(z.CopDif,0),
+		MaxCopies=isnull(z.MaxCopies,0),
+		DefCopies=isnull(z.DefCopies,0),
+		DifCopies=isnull(z.DifCopies,0),
+		PosCopies=isnull(z.PosCopies,0),
 		PDFPrinter=isnull(z.PDFPrinter,0),
 		PrintAfterInsert=isnull(z.PrintAfterInsert,0),
-		PrintAfterEdit=isnull(z.PrintAfterEdit,0),
+		PrintAfterUpdate=isnull(z.PrintAfterUpdate,0),
 		PrintPreview=isnull(z.PrintPreview,0)
 		From [dbo].[Parameters] a
 		Left Outer Join [gen].[AppDocs] z On z.DocTyp=@Condition
