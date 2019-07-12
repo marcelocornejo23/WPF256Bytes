@@ -382,7 +382,7 @@ Begin
 			postalcode,cityid,cityname,citypostalcode,provinceid,provincename,email,
 			phone,fax,contact,schedule,note,upduser,upddate,creuser,credate,
 			accdeuname,accacrname,discount1,discount2,discfinc,ownchecks,
-			vacations,vacationsdateini,vacationsdateend,noteinv,custpayid,
+			vacations,vacationsdateini,vacationsdateend,noteinv,custpayid,custpayname,
 			limcredctr,limcredinv,limcredval,limcredday,ivaname,paytypename' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

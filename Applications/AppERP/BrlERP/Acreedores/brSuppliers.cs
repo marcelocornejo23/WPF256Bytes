@@ -179,6 +179,7 @@ namespace BrlERP
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.NoteInv = dr["NoteInv"].ToString().Trim();
                     oEntity.SuppPayID = Bdl256.fnHelper.ConvertToInt32(dr["SuppPayID"]);
+                    oEntity.SuppPayName = dr["SuppPayName"].ToString().Trim();
                     oEntity.Discount1 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount1"]);
                     oEntity.Discount2 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount2"]);
                     oEntity.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);

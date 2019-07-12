@@ -587,7 +587,7 @@ namespace AppERP
                 objNC.FacTypeID = 1;
                 objNC.Concepto = 1;
                 objNC.StdID = "";
-                objNC.PrnDocCopie = _NCParameters.MaxCopies.ToString() + "COPIAS";
+                objNC.PrnDocCopie = "COPIAS" + _NCParameters.MaxCopies.ToString();
                 //objNC.PrnTrayName = "PDFCreator"; //\\VSBOSCH02\HP-LJ-4015-01-2-FACTURAS
                 NCGetDocNum(objNC, objNC.IvaID);
                 objNC.IvaTaxID = _NCParameters.IvaTaxIDSal;

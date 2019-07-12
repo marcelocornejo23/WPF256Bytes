@@ -40,8 +40,8 @@
         <Setter Property="lbl2Width" Value="5"/>
         <Setter Property="val2Width" Value="175"/>
         <Setter Property="lbl3Width" Value="5"/>
-    </Style>    
-    
+    </Style>
+
     <Style x:Key="gehCustomerStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource gehEntityStyle}">
         <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL CLIENT O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
@@ -56,7 +56,8 @@
         BasedOn="{StaticResource gecEntityStyle}">
         <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL CLIENTE O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
         <Setter Property="valBinding" Value="True"/>
-        <Setter Property="cboIsPreLoaded" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>        
         <Setter Property="Key" Value="Cuenta Corriente:"/>
         <Setter Property="value0Path" Value="customerid"/>
     </Style>
