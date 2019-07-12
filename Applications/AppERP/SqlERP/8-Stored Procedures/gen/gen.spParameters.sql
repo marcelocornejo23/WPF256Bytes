@@ -38,7 +38,10 @@ As
 Begin
 	Select a.SRVFileName,a.SRVFilePath,
 		PrintFormName=isnull(z.PrintFormName,'GENERAL'),
-		Copies=isnull(z.Copies,0),CopDif=isnull(z.CopDif,0),
+		MaxCopies=isnull(z.MaxCopies,0),
+		DefCopies=isnull(z.DefCopies,0),
+		DifCopies=isnull(z.DifCopies,0),
+		PosCopies=isnull(z.PosCopies,0),
 		PDFPrinter=isnull(z.PDFPrinter,0),
 		PrintAfterInsert=isnull(z.PrintAfterInsert,0),
 		PrintAfterUpdate=isnull(z.PrintAfterUpdate,0),

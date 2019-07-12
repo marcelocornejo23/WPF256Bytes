@@ -68,8 +68,7 @@
                     cntMargin="0,2,0,0" valBinding="True"
                     Style="{DynamicResource wpfPrintToolBarStyle}"/>
                 <cc:ccCboPrinterCops x:Name="PrnDocCopie" cntHeight="18"
-                    lblWidth="0" valWidth="90" 
-                    valBinding="True" txtTextAlignment="Center"
+                    lblWidth="0" valWidth="90" valBinding="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>                
                 <my:ccBtnToolBar x:Name="tbPrinter" Margin="-5,0,0,0"
                     ToolTip="Imprimir Comprobante [Ctrl+I]" IconName="iconPrinter"                

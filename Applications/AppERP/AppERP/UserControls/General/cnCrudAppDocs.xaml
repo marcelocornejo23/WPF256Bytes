@@ -52,29 +52,37 @@
             Key="Vista Previa:" valBinding="True" 
             cntMargin="235,0,10,0"
             Style="{DynamicResource LblCheckBoxStyle}"/>
-        <wpf:ccCboPrintForms Grid.Row="4" x:Name="PrintFormName" 
+        <wpf:ccCboPrintForms Grid.Row="3" x:Name="PrintFormName" 
             Key="Formulario:" valBinding="true" 
             cboSelectedValuePath="Name" cboDisplayMemberPath="Name"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblSpinner Grid.Row="5" x:Name="Copies" 
+        <cc:ccLblSpinner Grid.Row="4" x:Name="MaxCopies" 
             Key="Copias:" 
             valBinding="true" valWidth="25" txtMaxLength="2"
             txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
-            cntIsRequired="true"                         
             Style="{DynamicResource LbvSpinnerStyle}"/>
-        <cc:ccLblSpinner Grid.Row="5" x:Name="CopDif" 
-            Key="Copia Diferida:" cntMargin="156,0,0,0"
+        <cc:ccLblSpinner Grid.Row="4" x:Name="DefCopies" 
+            Key="Copia por Defecto:" cntMargin="157,0,0,0"
+            valBinding="true" valWidth="25" txtMaxLength="2" cntMinValue="-1"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;-0;00"
+            Style="{DynamicResource LbvSpinnerStyle}"/>
+        <cc:ccLblSpinner Grid.Row="6" x:Name="DifCopies" 
+            Key="Copias Diferidas:" 
             valBinding="true" valWidth="25" txtMaxLength="2"
             txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
-            cntIsRequired="true"                         
             Style="{DynamicResource LbvSpinnerStyle}"/>
+        <cc:ccLblSpinner Grid.Row="6" x:Name="PosCopies" 
+            lblWidth="0" cntMargin="157,0,0,0"
+            valBinding="true" valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
+            Style="{DynamicResource LbvSpinnerStyle}"/>        
 
-        <cc:ccLblCheckBox Grid.Row="6" x:Name="PrintAfterInsert" 
+        <cc:ccLblCheckBox Grid.Row="7" x:Name="PrintAfterInsert" 
             Key="Imprimir Despues de Crear un Nuevo Registro:" 
             valBinding="True" lblWidth="250"
             cntMargin="85,0,10,0"
             Style="{DynamicResource LblCheckBoxStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="7" x:Name="PrintAfterUpdate" 
+        <cc:ccLblCheckBox Grid.Row="8" x:Name="PrintAfterUpdate" 
             Key="Imprimir Despues de Editar un Registro:" 
             valBinding="True" lblWidth="250"
             cntMargin="85,0,10,0"

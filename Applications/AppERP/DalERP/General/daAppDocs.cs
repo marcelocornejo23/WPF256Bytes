@@ -148,5 +148,14 @@ namespace DalERP
         }
         #endregion
     }
+
+    public class daRegsAppDocs : Bdl256.bdRegs
+    {
+        public daRegsAppDocs()
+        {
+            spGetData = "[gen].[uspGetRegsAppDocs]";
+            spUpdData = "[gen].[uspUpdRegsAppDocs]";
+        }
+    }
 }
 

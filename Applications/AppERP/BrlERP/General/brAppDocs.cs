@@ -25,8 +25,10 @@ namespace BrlERP
                     oEntity.DocType = dr["DocType"].ToString().Trim();
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.PrintFormName = dr["PrintFormName"].ToString().Trim();
-                    oEntity.Copies = Bdl256.fnHelper.ConvertToInt32(dr["Copies"]);
-                    oEntity.CopDif = Bdl256.fnHelper.ConvertToInt32(dr["CopDif"]);
+                    oEntity.MaxCopies = Bdl256.fnHelper.ConvertToInt32(dr["MaxCopies"]);
+                    oEntity.DefCopies = Bdl256.fnHelper.ConvertToInt32(dr["DefCopies"]);
+                    oEntity.DifCopies = Bdl256.fnHelper.ConvertToInt32(dr["DifCopies"]);
+                    oEntity.PosCopies = Bdl256.fnHelper.ConvertToInt32(dr["PosCopies"]);
                     oEntity.PDFPrinter = Bdl256.fnHelper.ConvertToBool(dr["PDFPrinter"]);
                     oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterUpdate"]);
@@ -62,8 +64,10 @@ namespace BrlERP
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.DocType = dr["DocType"].ToString().Trim();
                     oEntity.PrintFormName = dr["PrintFormName"].ToString().Trim();
-                    oEntity.Copies = Bdl256.fnHelper.ConvertToInt32(dr["Copies"]);
-                    oEntity.CopDif = Bdl256.fnHelper.ConvertToInt32(dr["CopDif"]);
+                    oEntity.MaxCopies = Bdl256.fnHelper.ConvertToInt32(dr["MaxCopies"]);
+                    oEntity.DefCopies = Bdl256.fnHelper.ConvertToInt32(dr["DefCopies"]);
+                    oEntity.DifCopies = Bdl256.fnHelper.ConvertToInt32(dr["DifCopies"]);
+                    oEntity.PosCopies = Bdl256.fnHelper.ConvertToInt32(dr["PosCopies"]);
                     oEntity.PDFPrinter = Bdl256.fnHelper.ConvertToBool(dr["PDFPrinter"]);
                     oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterUpdate"]);
@@ -147,6 +151,75 @@ namespace BrlERP
             finally
             {
                 oDal = null;
+            }
+            return Flag;
+        }
+        #endregion
+    }
+
+    public class brRegsAppDocs
+    {
+        #region GetData
+        public int GetData(Edl256.FullObservableCollection<EdlERP.dgAppDoc> oCollection, string UserLog)
+        {
+            try
+            {
+                Edl256.FullObservableCollection<EdlERP.dgAppDoc> oEntities = new Edl256.FullObservableCollection<EdlERP.dgAppDoc>();
+                DalERP.daRegsAppDocs oDal = new DalERP.daRegsAppDocs();
+                DataTable dt = oDal.GetData("", UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgAppDoc oEntity = new EdlERP.dgAppDoc();
+                    oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.Name = dr["Name"].ToString();
+                    oEntity.DocType = dr["DocType"].ToString().Trim();
+                    oEntity.PrintFormName = dr["PrintFormName"].ToString().Trim();
+                    oEntity.MaxCopies = Bdl256.fnHelper.ConvertToInt32(dr["MaxCopies"]);
+                    oEntity.DefCopies = Bdl256.fnHelper.ConvertToInt32(dr["DefCopies"]);
+                    oEntity.DifCopies = Bdl256.fnHelper.ConvertToInt32(dr["DifCopies"]);
+                    oEntity.PosCopies = Bdl256.fnHelper.ConvertToInt32(dr["PosCopies"]);
+                    oEntity.PDFPrinter = Bdl256.fnHelper.ConvertToBool(dr["PDFPrinter"]);
+                    oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dr["PrintPreview"]);
+                    oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
+                    oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterUpdate"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.DocType).ThenBy(x => x.DocTyp));
+                string doctype = "";
+                int alternationindex = 1;
+                for (int i = 0; i < oCollection.Count; i++)
+                {
+                    if (oCollection[i].DocType != doctype)
+                    {
+                        doctype = oCollection[i].DocType;
+                        alternationindex = alternationindex == 0 ? 1 : 0;
+                    }
+                    oCollection[i].AlternationIndex = alternationindex;
+                }
+                oEntities = null;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection.Count;
+        }
+        #endregion
+
+        #region UpdData
+        public int UpdData(Edl256.FullObservableCollection<EdlERP.dgAppDoc> oCollection, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                DalERP.daRegsAppDocs oDal = new DalERP.daRegsAppDocs();
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfDgAppDoc/dgAppDoc";
+                Flag = oDal.UpdData(XmlPath, XmlCollection, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
             }
             return Flag;
         }

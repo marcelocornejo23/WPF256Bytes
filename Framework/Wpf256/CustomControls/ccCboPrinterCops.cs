@@ -26,9 +26,12 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region UpdList
-        public void UpdList(string cboParameter)
+        public void UpdList(string MaxCopies, string DefCopies = null, string DifCopies = null, string PosCopies = null)
         {
-            int Copies = BaseHelper.ConvertToInt32(cboParameter);
+            int maxCopies = BaseHelper.ConvertToInt32(MaxCopies);
+            int defCopies = BaseHelper.ConvertToInt32(DefCopies);
+            int difCopies = BaseHelper.ConvertToInt32(DifCopies);
+            int posCopies = BaseHelper.ConvertToInt32(PosCopies);
             Brl256.brPrinterTrays oBrl = new Brl256.brPrinterTrays();
             try
             {
@@ -37,17 +40,35 @@ namespace Wpf256.CustomControls
                 {
                     val._oItems.Clear();
                     val._oItems.Add(new Edl256.edComboBox() { Name = "ORIGINAL" });
-                    Index = Copies == 0 ? -1 : 0;
-                    if (Copies >= 2)
+                    Index = maxCopies == 0 ? -1 : 0;
+                    if (maxCopies >= 2)
                         val._oItems.Add(new Edl256.edComboBox() { Name = "DUPLICADO" });
-                    if (Copies >= 3)
+                    if (maxCopies >= 3)
                         val._oItems.Add(new Edl256.edComboBox() { Name = "TRIPLICADO" });
-                    if (Copies >= 4)
+                    if (maxCopies >= 4)
                         val._oItems.Add(new Edl256.edComboBox() { Name = "CUADRUPLICADO" });
-                    if (Copies >= 2)
+                    if (maxCopies >= 5)
+                        val._oItems.Add(new Edl256.edComboBox() { Name = "QUITUPLICADO" });
+                    if (maxCopies >= 6)
+                        val._oItems.Add(new Edl256.edComboBox() { Name = "SEXTUPLICADO" });
+                    if (maxCopies >= 7)
+                        val._oItems.Add(new Edl256.edComboBox() { Name = "SETUPLICADO" });
+                    if (maxCopies >= 2)
                     {
-                        val._oItems.Add(new Edl256.edComboBox() { Name = Copies.ToString() + " COPIAS" });
-                        Index = val._oItems.Count - 1;
+                        string copias = maxCopies.ToString();
+                        if (difCopies > 0 || posCopies > 0)
+                        {
+                            copias = "";
+                            for (int i = 1; i <= maxCopies; i++)
+                            {
+                                if (i != difCopies & i != posCopies)
+                                {
+                                    copias += i.ToString();
+                                }
+                            }
+                        }
+                        val._oItems.Add(new Edl256.edComboBox() { Name = "COPIAS (" + copias + ")" });
+                        Index = defCopies == 0 ? val._oItems.Count - 1 : (defCopies > 0 ? defCopies - 1 : defCopies);
                     }
                     val.SelectedValuePath = "Name";
                     val.DisplayMemberPath = "Name";
@@ -67,3 +88,4 @@ namespace Wpf256.CustomControls
     }
     #endregion
 }
+

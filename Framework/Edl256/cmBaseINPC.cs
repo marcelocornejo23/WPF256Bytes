@@ -140,8 +140,10 @@ namespace Edl256
     {
         public string PrintFormName { get; set; }
         public bool PDFPrinter { get; set; }
-        public int Copies { get; set; }
-        public int CopDif { get; set; }
+        public int MaxCopies { get; set; }
+        public int DefCopies { get; set; }
+        public int DifCopies { get; set; }
+        public int PosCopies { get; set; }
         public bool PrintAfterInsert { get; set; }
         public bool PrintAfterUpdate { get; set; }
         public bool PrintPreview { get; set; }

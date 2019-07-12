@@ -98,4 +98,43 @@ namespace AppWPF
         #endregion
     }
     #endregion
+
+    #region dgCboPrintFormName
+    public class dgCboPrintFormName : Wpf256.CustomControls.dgComboMul
+    {
+        #region GetList
+        public override void GetList()
+        {
+            BrlWPF.brPrintForms oBrl = new BrlWPF.brPrintForms();
+            try
+            {
+                List<EdlWPF.enPrintForm> oEntities = oBrl.GetList();
+                var SortedList = oEntities.OrderBy(x => x.PrintFormID).ToList();
+                foreach (EdlWPF.enPrintForm oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.PrintFormID,
+                        Name = oEntity.Name.ToString(),
+                        ValStr0 = oEntity.Name.ToString(),
+                        ValStr1 = oEntity.PaperSize.ToString(),
+                        ValStr2 = oEntity.PaperType.ToString(),
+                        ValStr3 = oEntity.Orientation.ToString(),
+                        ValStr4 = oEntity.BothSides.ToString(),
+                        ValStr5 = Wpf256.BaseHelper.StrZero(oEntity.PagesPerSheet, 2),
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+    #endregion
 }

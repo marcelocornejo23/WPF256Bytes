@@ -29,8 +29,10 @@ namespace BrlERP
                     DataRow dp = dt.Rows[0];
                     oEntity.PrintFormName = dp["PrintFormName"].ToString().Trim();
                     oEntity.PDFPrinter = Bdl256.fnHelper.ConvertToBool(dp["PDFPrinter"]);
-                    oEntity.Copies = Bdl256.fnHelper.ConvertToInt32(dp["Copies"]);
-                    oEntity.CopDif = Bdl256.fnHelper.ConvertToInt32(dp["CopDif"]);
+                    oEntity.MaxCopies = Bdl256.fnHelper.ConvertToInt32(dp["MaxCopies"]);
+                    oEntity.DefCopies = Bdl256.fnHelper.ConvertToInt32(dp["DefCopies"]);
+                    oEntity.DifCopies = Bdl256.fnHelper.ConvertToInt32(dp["DifCopies"]);
+                    oEntity.PosCopies = Bdl256.fnHelper.ConvertToInt32(dp["PosCopies"]);
                     oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dp["PrintAfterInsert"]);
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dp["PrintAfterUpdate"]);
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dp["PrintPreview"]);

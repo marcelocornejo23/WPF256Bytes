@@ -24,142 +24,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [gen].[uspGetAppDocs]
 GO
 
-Create Procedure [gen].[uspGetAppDocs]
-As
-Begin
-	Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,
-		a.Copies,a.CopDif,a.PDFPrinter,
-		a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview
-		From [gen].[AppDocs] a
-End	
-GO
-
-Create Procedure [gen].[uspAddCrudAppDocs]
-(
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@XmlPathStdWFlows varchar(100),
-		@UserLog varchar(20),
-		@RetVal Varchar(100) output
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @Flag=1
-		Begin Transaction
-			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
-			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Insert Into [gen].[AppDocs]
-				(DocTyp,Name,DocType,PrintFormName,Copies,CopDif,PDFPrinter,
-					PrintAfterInsert,PrintAfterUpdate,PrintPreview,CreUser)
-				Select DocTyp,Name,DocType,PrintFormName,Copies,CopDif,PDFPrinter,
-					PrintAfterInsert,PrintAfterUpdate,PrintPreview,@UserLog
-					From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocTyp char(2),Name varchar(120),
-						DocType varchar(20),Copies int,CopDif int,
-						PrintFormName varchar(20),PDFPrinter bit,
-						PrintAfterInsert bit,PrintAfterUpdate bit,PrintPreview bit)
-			Declare @DocTyp char(2)=(Select Top 1 DocTyp 
-				From OpenXml (@iDoc,@XmlPath,2) With (DocTyp char(2)))
-			Exec sp_xml_removedocument @iDoc
-			Exec [gen].[uspUpdCrudAppDocWFlow] @XmlPathStdWFlows,@XmlEntity,@DocTyp,@UserLog
-		Commit Transaction
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		If @idoc is not null Exec sp_xml_removedocument @idoc
-		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Procedure [gen].[uspUpdCrudAppDocs]
-(
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@XmlPathStdWFlows varchar(100),
-		@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @Flag=1
-		Begin Transaction
-			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Update [gen].[AppDocs]
-				Set Name=x.Name,DocType=x.DocType,
-					Copies=x.Copies,CopDif=x.CopDif,
-					PrintFormName=x.PrintFormName,
-					PDFPrinter=x.PDFPrinter,
-					PrintAfterInsert=x.PrintAfterInsert,
-					PrintAfterUpdate=x.PrintAfterUpdate,
-					PrintPreview=x.PrintPreview,
-					UpdUser=@UserLog,UpdDate=GETDATE()
-				From [gen].[AppDocs] a,
-				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocTyp char(2),Name varchar(120),
-						DocType varchar(20),Copies int,CopDif int,
-						PrintFormName varchar(20),PDFPrinter bit,
-						PrintAfterInsert bit,PrintAfterUpdate bit,
-						PrintPreview bit) x
-				Where a.DocTyp=x.DocTyp	
-			Set @Flag=@@Rowcount
-			Declare @DocTyp char(2)=(Select Top 1 DocTyp 
-				From OpenXml (@iDoc,@XmlPath,2) With (DocTyp char(2)))
-			Exec sp_xml_removedocument @iDoc
-			Exec [gen].[uspUpdCrudAppDocWFlow] @XmlPathStdWFlows,@XmlEntity,@DocTyp,@UserLog
-		Commit Transaction
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		If @idoc is not null Exec sp_xml_removedocument @idoc
-		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Procedure [gen].[uspGetCrudAppDocs] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[gen].[AppDocs]'
-		Set @Columns='DocTyp,name,doctype,printformname,copies,copdif,
-			pdfprinter,printafterinsert,printafterupdate,printpreview,
-			upduser,upddate,creuser,credate' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-
 
 Create Procedure [gen].[uspGetCrudAppDocWFlow] 
 	(
@@ -236,6 +100,145 @@ End
 Return @Flag
 GO
 
+Create Procedure [gen].[uspGetAppDocs]
+As
+Begin
+	Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,a.PDFPrinter,
+		a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
+		a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview
+		From [gen].[AppDocs] a
+End	
+GO
+
+Create Procedure [gen].[uspAddCrudAppDocs]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathStdWFlows varchar(100),
+		@UserLog varchar(20),
+		@RetVal Varchar(100) output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Insert Into [gen].[AppDocs]
+				(DocTyp,Name,DocType,PrintFormName,PDFPrinter,
+					MaxCopies,DefCopies,DifCopies,PosCopies,
+					PrintAfterInsert,PrintAfterUpdate,PrintPreview,CreUser)
+				Select DocTyp,Name,DocType,PrintFormName,PDFPrinter,
+					MaxCopies,DefCopies,DifCopies,PosCopies,
+					PrintAfterInsert,PrintAfterUpdate,PrintPreview,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
+						MaxCopies int,DefCopies int,DifCopies int,PosCopies int,
+						PrintFormName varchar(20),PDFPrinter bit,
+						PrintAfterInsert bit,PrintAfterUpdate bit,PrintPreview bit)
+			Declare @DocTyp char(2)=(Select Top 1 DocTyp 
+				From OpenXml (@iDoc,@XmlPath,2) With (DocTyp char(2)))
+			Exec sp_xml_removedocument @iDoc
+			Exec [gen].[uspUpdCrudAppDocWFlow] @XmlPathStdWFlows,@XmlEntity,@DocTyp,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [gen].[uspUpdCrudAppDocs]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathStdWFlows varchar(100),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [gen].[AppDocs]
+				Set Name=x.Name,DocType=x.DocType,
+					MaxCopies=x.MaxCopies,DefCopies=x.DefCopies,
+					DifCopies=x.DifCopies,PosCopies=x.PosCopies,
+					PrintFormName=x.PrintFormName,
+					PDFPrinter=x.PDFPrinter,
+					PrintAfterInsert=x.PrintAfterInsert,
+					PrintAfterUpdate=x.PrintAfterUpdate,
+					PrintPreview=x.PrintPreview,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [gen].[AppDocs] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
+						PrintFormName varchar(20),PDFPrinter bit,
+						MaxCopies int,DefCopies int,DifCopies int,PosCopies int,
+						PrintAfterInsert bit,PrintAfterUpdate bit,
+						PrintPreview bit) x
+				Where a.DocTyp=x.DocTyp	
+			Set @Flag=@@Rowcount
+			Declare @DocTyp char(2)=(Select Top 1 DocTyp 
+				From OpenXml (@iDoc,@XmlPath,2) With (DocTyp char(2)))
+			Exec sp_xml_removedocument @iDoc
+			Exec [gen].[uspUpdCrudAppDocWFlow] @XmlPathStdWFlows,@XmlEntity,@DocTyp,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [gen].[uspGetCrudAppDocs] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Set @Source='[gen].[AppDocs]'
+		Set @Columns='DocTyp,name,doctype,printformname,pdfprinter,
+			maxcopies,defcopies,difcopies,poscopies,
+			printafterinsert,PrintAfterUpdate,printpreview,
+			upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 Create Procedure [gen].[uspDelCrudAppDocs] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -268,3 +271,100 @@ End
 Return @Flag
 GO
 
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspUpdRegsAppDocs]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspUpdRegsAppDocs]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspGetRegsAppDocs]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspGetRegsAppDocs]
+GO
+
+Create Procedure [gen].[uspGetRegsAppDocs] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,
+			a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
+			a.PDFPrinter,a.PrintPreView,
+			a.PrintAfterInsert,a.PrintAfterUpdate
+			From [gen].[AppDocs] a
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [gen].[uspUpdRegsAppDocs]
+(
+	@XmlPath varchar(50),@XmlCollection nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete From [gen].[AppDocs]	Where DocTyp Not In 
+				(Select DocTyp From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocTyp char(2)))
+			Update [gen].[AppDocs]
+				Set Name=x.Name,DocType=x.DocType,PrintFormName=x.PrintFormName,
+					MaxCopies=x.MaxCopies,DefCopies=x.DefCopies,
+					DifCopies=x.DifCopies,PosCopies=x.PosCopies,
+					PDFPrinter=x.PDFPrinter,PrintPreview=x.PrintPreview,
+					PrintAfterInsert=x.PrintAfterInsert,
+					PrintAfterUpdate=x.PrintAfterUpdate,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [gen].[AppDocs] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
+						PrintFormName varchar(20),MaxCopies int,DefCopies int,
+						DifCopies int,PosCopies int,PDFPrinter bit,
+						PrintPreview bit,PrintAfterInsert bit,PrintAfterUpdate bit) x
+				Where a.DocTyp=x.DocTyp	
+			Insert Into [gen].[AppDocs]
+				(DocTyp,Name,DocType,PrintFormName,MaxCopies,DefCopies,DifCopies,
+					PosCopies,PDFPrinter,PrintPreview,PrintAfterInsert,
+					PrintAfterUpdate,CreUser)
+				Select x.DocTyp,x.Name,x.DocType,x.PrintFormName,x.MaxCopies,x.DefCopies,
+					x.DifCopies,x.PosCopies,x.PDFPrinter,x.PrintPreview,
+					x.PrintAfterInsert,x.PrintAfterUpdate,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
+						PrintFormName varchar(20),MaxCopies int,DefCopies int,
+						DifCopies int,PosCopies int,PDFPrinter bit,
+						PrintPreview bit,PrintAfterInsert bit,PrintAfterUpdate bit) x
+					Left Outer Join [gen].[AppDocs] y On x.DocTyp=y.DocTyp
+					Where y.DocTyp Is Null
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

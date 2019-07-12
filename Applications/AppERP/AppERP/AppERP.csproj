@@ -775,6 +775,9 @@
     <Compile Include="UserControls\General\cnCrudRegions.xaml.cs">
       <DependentUpon>cnCrudRegions.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\General\cnRegsAppDocs.xaml.cs">
+      <DependentUpon>cnRegsAppDocs.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\General\cnRegsDocNums.xaml.cs">
       <DependentUpon>cnRegsDocNums.xaml</DependentUpon>
     </Compile>
@@ -1265,6 +1268,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\General\cnCrudRegions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\General\cnRegsAppDocs.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -257,7 +257,7 @@ namespace Wpf256
                             tbStateRefresh();
                             windowRefresh = true;
                         }
-                        if(_IsCnDocs)
+                        if (_IsCnDocs)
                         {
                             bool itemClosed = Wpf256.InpcHelper.GetValuePropertyBool(_oEntContext, "Closed");
                             if (!_ItemEnable != itemClosed)
@@ -496,7 +496,7 @@ namespace Wpf256
                     {
                         if (InpcHelper.ValidEmptyProperty(_oEntContext, ctrl.Name.ToString()))
                         {
-                            MsgEmpty = MsgEmpty + ctrl.Key.Replace(":", ", ");
+                            MsgEmpty = MsgEmpty + (String.IsNullOrEmpty(ctrl.Key) ? "" : ctrl.Key.Replace(":", ", "));
                         }
                     }
                 }
@@ -966,8 +966,11 @@ namespace Wpf256
                     }
                     foreach (Wpf256.CustomControls.ccCboPrinterCops ctrl in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.ccCboPrinterCops>(tb))
                     {
-                        ctrl.cboParameter = par.Copies.ToString();
-                        ctrl.UpdList(ctrl.cboParameter);
+                        ctrl.cboParameter = par.MaxCopies.ToString();
+                        ctrl.UpdList(ctrl.cboParameter, 
+                            par.DefCopies.ToString(),
+                            par.DifCopies.ToString(),
+                            par.PosCopies.ToString());
                     }
                 }
             }
@@ -1253,20 +1256,32 @@ namespace Wpf256
                 case "TRIPLICADO":
                     RetVal = "3";
                     break;
-                //case "CUADRUPLICADO":
-                //    RetVal = "4";
-                //    break;
-                //case "QUINTUPLICADO":
-                //    RetVal = "5";
-                //    break;
-                //case "SEXTUPLICADO":
-                //    RetVal = "6";
-                //    break;
-                case "ORIGINALDUPLICADO":
-                    RetVal = "12";
+                case "CUADRUPLICADO":
+                    RetVal = "4";
+                    break;
+                case "QUINTUPLICADO":
+                    RetVal = "5";
+                    break;
+                case "SEXTUPLICADO":
+                    RetVal = "6";
+                    break;
+                case "SEPTUPLICADO":
+                    RetVal = "7";
                     break;
                 default:
-                    RetVal = "123";
+                    if (Copies.Contains("COPIAS"))
+                    {
+                        int Cops = BaseHelper.ConvertToInt32(Copies.Replace("COPIAS", "").Trim());
+                        for (int i = 1; i <= Cops; i++)
+                        {
+                            RetVal += i.ToString();
+                        }
+                    }
+                    else
+                    {
+                        RetVal = Copies.Trim();
+                        // si envio Copies="24", imprimiria duplicado y cuadruplicado
+                    }
                     break;
             }
             return RetVal;

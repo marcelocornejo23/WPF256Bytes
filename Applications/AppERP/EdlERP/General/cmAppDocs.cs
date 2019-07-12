@@ -12,8 +12,10 @@ namespace EdlERP
         public string Name { get; set; }
         public string DocType { get; set; }
         public string PrintFormName { get; set; }
-        public int Copies { get; set; }
-        public int CopDif { get; set; }
+        public int MaxCopies { get; set; }
+        public int DefCopies { get; set; }
+        public int DifCopies { get; set; }
+        public int PosCopies { get; set; }
         public bool PDFPrinter { get; set; }
         public bool PrintAfterInsert { get; set; }
         public bool PrintAfterUpdate { get; set; }
@@ -28,8 +30,10 @@ namespace EdlERP
         private string _name;
         private string _doctype;
         private string _printformname;
-        private int _copies;
-        private int _copdif;
+        private int _maxcopies;
+        private int _defcopies;
+        private int _difcopies;
+        private int _poscopies;
         private bool? _pdfprinter;
         private bool? _printafterinsert;
         private bool? _printafterupdate;
@@ -56,15 +60,25 @@ namespace EdlERP
             get { return _printformname; }
             set { _printformname = value; RaisePropertyChanged("PrintFormName"); }
         }
-        public int Copies
+        public int MaxCopies
         {
-            get { return _copies; }
-            set { _copies = value; RaisePropertyChanged("Copies"); }
+            get { return _maxcopies; }
+            set { _maxcopies = value; RaisePropertyChanged("MaxCopies"); }
         }
-        public int CopDif
+        public int DefCopies
         {
-            get { return _copdif; }
-            set { _copdif = value; RaisePropertyChanged("CopDif"); }
+            get { return _defcopies; }
+            set { _defcopies = value; RaisePropertyChanged("DefCopies"); }
+        }
+        public int DifCopies
+        {
+            get { return _difcopies; }
+            set { _difcopies = value; RaisePropertyChanged("DifCopies"); }
+        }
+        public int PosCopies
+        {
+            get { return _poscopies; }
+            set { _poscopies = value; RaisePropertyChanged("PosCopies"); }
         }
         public bool? PDFPrinter
         {
@@ -163,6 +177,118 @@ namespace EdlERP
             if (StdWFlows != null) StdWFlows.Clear();
         }
         #endregion
+    }
+    #endregion
+
+
+    #region dgAppDoc
+    public class dgAppDoc : Edl256.dgRow
+    {
+        private string _doctyp;
+        private string _name;
+        private string _doctype;
+        private string _printformname;
+        private int _maxcopies;
+        private int _defcopies;
+        private int _difcopies;
+        private int _poscopies;
+        private bool _pdfprinter;
+        private bool _printpreview;
+        private bool _printafterinsert;
+        private bool _printafterupdate;
+
+        #region Properties
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public string DocType
+        {
+            get { return _doctype; }
+            set { _doctype = value; RaisePropertyChanged("DocType"); }
+        }
+        public string PrintFormName
+        {
+            get { return _printformname; }
+            set { _printformname = value; RaisePropertyChanged("PrintFormName"); }
+        }
+        public int MaxCopies
+        {
+            get { return _maxcopies; }
+            set { _maxcopies = value; RaisePropertyChanged("MaxCopies"); }
+        }
+        public int DefCopies
+        {
+            get { return _defcopies; }
+            set { _defcopies = value; RaisePropertyChanged("DefCopies"); }
+        }
+        public int DifCopies
+        {
+            get { return _difcopies; }
+            set { _difcopies = value; RaisePropertyChanged("DifCopies"); }
+        }
+        public int PosCopies
+        {
+            get { return _poscopies; }
+            set { _poscopies = value; RaisePropertyChanged("PosCopies"); }
+        }
+        public bool PDFPrinter
+        {
+            get { return _pdfprinter; }
+            set { _pdfprinter = value; RaisePropertyChanged("PDFPrinter"); }
+        }
+        public bool PrintPreview
+        {
+            get { return _printpreview; }
+            set { _printpreview = value; RaisePropertyChanged("PrintPreview"); }
+        }
+        public bool PrintAfterInsert
+        {
+            get { return _printafterinsert; }
+            set { _printafterinsert = value; RaisePropertyChanged("PrintAfterInsert"); }
+        }
+        public bool PrintAfterUpdate
+        {
+            get { return _printafterupdate; }
+            set { _printafterupdate = value; RaisePropertyChanged("PrintAfterUpdate"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public string DocTyp
+        {
+            get { return _doctyp; }
+            set
+            {
+                _doctyp = value;
+                RaisePropertyChanged("DocTyp");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return DocTyp;
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region rgAppDocs
+    public class rgAppDocs : Edl256.cmRegs
+    {
+        public Edl256.FullObservableCollection<dgAppDoc> Detail = new Edl256.FullObservableCollection<dgAppDoc>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Detail != null) Detail.Clear();
+        }
+        #endregion
+
     }
     #endregion
 }
