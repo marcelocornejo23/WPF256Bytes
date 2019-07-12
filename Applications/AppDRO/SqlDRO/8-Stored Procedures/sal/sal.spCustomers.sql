@@ -413,7 +413,7 @@ Begin
 			accdeuid,accacrid,addressstreet,addressnumber,addressfloor,addressnote,
 			postalcode,cityid,cityname,citypostalcode,provinceid,provincename,email,
 			phone,fax,contact,schedule,note,upduser,upddate,creuser,credate,
-			accdeuname,accacrname,discount1,discount2,discfinc,custpayid,ownchecks,
+			accdeuname,accacrname,discount1,discount2,discfinc,custpayid,custpayname,ownchecks,
 			vacations,vacationsdateini,vacationsdateend,ivaname,paytypename,
 			limcredctr,limcredinv,limcredval,limcredday,invprod,panelgroupid,
 			noteinv,notedoc,notedel,atypeid,gln,glnactive,InvTypeID,spersonid,

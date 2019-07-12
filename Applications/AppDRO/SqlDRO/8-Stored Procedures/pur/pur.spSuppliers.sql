@@ -438,7 +438,7 @@ Begin
 			accacrid,cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provinceid,provincename,
-			schedule,note,upduser,upddate,creuser,credate,noteinv,supppayid,
+			schedule,note,upduser,upddate,creuser,credate,noteinv,supppayid,suppayname,
 			accdeuname,accacrname,discount1,discount2,discfinc,
 			vacations,VacationsDateIni,VacationsDateEnd,panelgroupid,
 			invtypeid,invprod,notedoc,atypeid,gln,glnactive' 

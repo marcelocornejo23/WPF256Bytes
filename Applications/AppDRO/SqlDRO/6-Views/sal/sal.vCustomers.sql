@@ -17,15 +17,16 @@ As
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),
 		a.email,a.phone,a.fax,a.contact,a.schedule,a.note,
-		a.discount1,a.discount2,a.discfinc,
+		a.discount1,a.discount2,a.discfinc,ownchecks,
 		a.upduser,a.upddate,a.creuser,a.credate,
 		AccDeuName=isnull(c.Name,''),AccAcrName=isnull(d.Name,''),
-		Vacations=case when VacationsDateIni is not null and VacationsDateEnd is not null
-			and Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),VacationsDateIni,112)
-			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),VacationsDateEnd,112)
-			then 1 else 0 end,VacationsDateIni,VacationsDateEnd,
+		Vacations=case when a.VacationsDateIni is not null and a.VacationsDateEnd is not null
+			and Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),a.VacationsDateIni,112)
+			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),a.VacationsDateEnd,112)
+			then 1 else 0 end,a.VacationsDateIni,a.VacationsDateEnd,
 		a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,
-		a.CustPayID,a.NoteInv,a.NoteDoc,a.NoteDel,a.ATypeID,a.Gln,a.GlnActive,
+		a.CustPayID,CustPayName=isnull(z.Name,''),
+		a.NoteInv,a.NoteDoc,a.NoteDel,a.ATypeID,a.Gln,a.GlnActive,
 		a.InvTypeID,a.SPersonID,a.SManagerID,a.AManagerID,a.PListID,
 		a.FinPrice,a.DocTypeID,a.RemCopies,a.InvCopies,a.InvProd,a.PanelGroupID,
 		IvaName=isnull(e.Name,''),PayTypeName=isnull(f.Name,'')
@@ -35,4 +36,5 @@ As
 		Left Outer Join [acc].[Accounts] d On case when a.AccAcrID='' then (Select Top 1 AccVtaID From [acc].[ParIngBrutos] Where ProvinceID=b.ProvinceID) else a.AccAcrID end=d.AccountID
 		Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
 		Left Outer Join [acc].[PaymentTypes] f On a.PayTypeID=f.PayTypeID
+		Left Outer Join [sal].[Customers] z On a.CustomerID=z.CustomerID
 GO

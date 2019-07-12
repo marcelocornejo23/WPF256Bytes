@@ -41,6 +41,14 @@ namespace AppDRO
             dtgParent.ItemsSource = obj.Detail;
         }
 
+        #region GetParameters
+        public override void GetParameters()
+        {
+            BrlERP.brParameters oBiz = new BrlERP.brParameters();
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
+        }
+        #endregion
+
         #region GetEntity
         public override void GetEntity(cmBaseINPC oEntity)
         {
