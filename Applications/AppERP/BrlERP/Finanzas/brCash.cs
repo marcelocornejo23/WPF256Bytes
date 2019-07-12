@@ -116,6 +116,7 @@ namespace BrlERP
                     EdlERP.cmCash oEntity = new EdlERP.cmCash();
                     oEntity.CashID = Bdl256.fnHelper.ConvertToInt32(dr["CashID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.ShortName = dr["ShortName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.CurrencyID = Bdl256.fnHelper.ConvertToInt32(dr["CurrencyID"]);

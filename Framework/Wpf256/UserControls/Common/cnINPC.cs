@@ -566,7 +566,7 @@ namespace Wpf256
                         InpcHelper.CopyObject(_oEntContext, obj);
                         // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                         _oEntCollection.Add(obj);
-                        if (oPar.PrintAfterInsert)
+                        if (_IsCnDocs && oPar.PrintAfterInsert)
                         {
                             ItemPrint(oPar.PrintPreview);
                         }
@@ -577,7 +577,7 @@ namespace Wpf256
                         // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                         InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                         AfterUpdItem();
-                        if (oPar.PrintAfterUpdate)
+                        if (_IsCnDocs && oPar.PrintAfterUpdate)
                         {
                             ItemPrint(oPar.PrintPreview);
                         }
@@ -1005,6 +1005,7 @@ namespace Wpf256
                         if (Preview)
                         {
                             bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+                            oCR.PrintOptions.PrinterName = obj.PrnTrayName;
                             #region Genera y Abre la Ventana Visor del Reporte
                             if (!_ReportVisible)
                             {
@@ -1100,7 +1101,9 @@ namespace Wpf256
                             else
                             {
                                 oCR.PrintOptions.PrinterName = obj.PrnTrayName;
-                                oCR.PrintToPrinter(objRep.PrnCopies, false, objRep.PrnPageIni, objRep.PrnPageEnd);
+                                oCR.PrintToPrinter(objRep.PrnCopies, false, 
+                                    objRep.PrnParcial ? objRep.PrnPageIni : 0, 
+                                    objRep.PrnParcial ? objRep.PrnPageEnd : 0);
                             }
                             #endregion
                         }
@@ -1204,9 +1207,10 @@ namespace Wpf256
             {
                 int MaxCopies = 7;
                 Copies = GetCopies(Copies);
-                //Copies = "24";
                 oDT = dsSource.Tables[0];
                 this.DocNum = DocNum;
+
+                oDT = dsSource.Tables[0];
                 if (oDT.Rows.Count != 0)
                 {
                     DataSet dsDat = new DataSet();
@@ -1232,7 +1236,6 @@ namespace Wpf256
                         dsRep.Tables.Add(dsSource.Tables[i].Copy());
                     }
                     oCR = rc;
-                    //aca se queda tildado primer reporte de consulta de facturas
                     oCR.SetDataSource(dsRep);
                 }
             }

@@ -102,6 +102,14 @@ namespace AppWPF
     #region dgCboPrintFormName
     public class dgCboPrintFormName : Wpf256.CustomControls.dgComboMul
     {
+        #region SetValueDisplayPath
+        public override void SetValueDisplayPath()
+        {
+            SelectedValuePath = "IdStr";
+            DisplayMemberPath = "Name";
+        }
+        #endregion
+
         #region GetList
         public override void GetList()
         {
@@ -115,6 +123,7 @@ namespace AppWPF
                     _oItems.Add(new Edl256.edComboBox()
                     {
                         IdInt = oEntity.PrintFormID,
+                        IdStr = oEntity.Name.ToString(),
                         Name = oEntity.Name.ToString(),
                         ValStr0 = oEntity.Name.ToString(),
                         ValStr1 = oEntity.PaperSize.ToString(),

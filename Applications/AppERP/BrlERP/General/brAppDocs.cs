@@ -113,7 +113,8 @@ namespace BrlERP
         #endregion
 
         #region AddData
-        public new string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
+        //revisar aqui tuve que usar override y brcash new
+        public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
             DalERP.daAppDocs oDal = new DalERP.daAppDocs();
             string RetVal = "";
@@ -133,7 +134,8 @@ namespace BrlERP
         #endregion
 
         #region UpdData
-        public new int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
+        //revisar aqui tuve que usar override y brcash new
+        public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
             DalERP.daAppDocs oDal = new DalERP.daAppDocs();
             int Flag = -1;

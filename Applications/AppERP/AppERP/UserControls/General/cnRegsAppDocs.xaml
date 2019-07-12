@@ -50,7 +50,7 @@
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
                             <wpf:dgCboPrintFormName x:Name="cbo" 
-                                Style="{DynamicResource wpfdgPrintFormStyle}"/>
+                                Style="{DynamicResource wpfdgPrintFormNameStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>

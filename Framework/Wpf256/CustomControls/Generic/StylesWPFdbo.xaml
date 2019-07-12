@@ -131,6 +131,24 @@
         <Setter Property="col5Width" Value="30"/>
     </Style>
 
+    <Style x:Key="wpfdgPrintFormNameStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="SelectedValue" Value="{Binding Path=PrintFormName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="DisplayMemberPath" Value="Name"/>
+        <Setter Property="col0Header" Value="formulario"/>
+        <Setter Property="col1Header" Value="tamaño papel"/>
+        <Setter Property="col2Header" Value="tipo de papel"/>
+        <Setter Property="col3Header" Value="orientacion"/>
+        <Setter Property="col4Header" Value="ambascaras"/>
+        <Setter Property="col5Header" Value="pag"/>
+        <Setter Property="col0Width" Value="150"/>
+        <Setter Property="col1Width" Value="150"/>
+        <Setter Property="col2Width" Value="120"/>
+        <Setter Property="col3Width" Value="100"/>
+        <Setter Property="col4Width" Value="80"/>
+        <Setter Property="col5Width" Value="30"/>
+    </Style>    
+    
     <Style x:Key="wpfdgPrinterTrayStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
         <Setter Property="SelectedValue" Value="{Binding Path=PrintTrayID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>

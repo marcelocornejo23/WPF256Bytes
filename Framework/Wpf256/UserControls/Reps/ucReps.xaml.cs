@@ -97,10 +97,12 @@ namespace Wpf256
                         throw new Exception("NO SE PUDO GENERAR EL REPORTE");
                     }
                     pgbProcess.Update(4);
+                    CustomControls.bcComboBox val = PrnTrays.Template.FindName("cbo", PrnTrays) as CustomControls.bcComboBox;
                     switch (RepTarget.SelectedIndex)
                     {
                         case 0:
                             bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+                            oCR.PrintOptions.PrinterName = val.SelectedValue.ToString();
                             #region OpenReportForm
                             if ((ReportTypes[Report.SelectedIndex].Orientation == "VERTICAL" & !_ReportFormVerticalVisible) ||
                                 (ReportTypes[Report.SelectedIndex].Orientation == "HORIZONTAL" & !_ReportFormHorizontalVisible))
@@ -197,7 +199,6 @@ namespace Wpf256
                                 oCR.PrintOptions.PaperOrientation = PaperOrientation.Portrait;
                             else
                                 oCR.PrintOptions.PaperOrientation = PaperOrientation.Landscape;
-                            CustomControls.bcComboBox val = PrnTrays.Template.FindName("cbo", PrnTrays) as CustomControls.bcComboBox;
                             oCR.PrintOptions.PrinterName = val.SelectedValue.ToString();
                             oCR.PrintToPrinter(obj.PrnCopies, false, obj.PrnParcial ? obj.PrnPageIni : 0, obj.PrnParcial ? obj.PrnPageEnd : 0);
                             break;

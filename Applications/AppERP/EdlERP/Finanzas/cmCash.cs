@@ -24,6 +24,7 @@ namespace EdlERP
     {
         private int _cashid;
         private string _name;
+        private string _shortname;
         private bool? _active;
         private bool? _enabled;
         private string _accountid;
@@ -41,6 +42,11 @@ namespace EdlERP
         {
             get { return _name; }
             set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public string ShortName
+        {
+            get { return _shortname; }
+            set { _shortname = value; RaisePropertyChanged("ShortName"); }
         }
         public bool? Active
         {
