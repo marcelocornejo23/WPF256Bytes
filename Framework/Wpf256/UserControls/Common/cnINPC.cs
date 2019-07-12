@@ -1271,10 +1271,18 @@ namespace Wpf256
                 default:
                     if (Copies.Contains("COPIAS"))
                     {
-                        int Cops = BaseHelper.ConvertToInt32(Copies.Replace("COPIAS", "").Trim());
-                        for (int i = 1; i <= Cops; i++)
+                        string copies = Copies.Replace("COPIAS", "").Trim();
+                        copies = copies.Replace("(", "").Trim();
+                        copies = copies.Replace(")", "").Trim();
+                        if (copies.Length > 1)
+                            RetVal = copies;
+                        else
                         {
-                            RetVal += i.ToString();
+                            int Cops = BaseHelper.ConvertToInt32(copies);
+                            for (int i = 1; i <= Cops; i++)
+                            {
+                                RetVal += i.ToString();
+                            }
                         }
                     }
                     else
