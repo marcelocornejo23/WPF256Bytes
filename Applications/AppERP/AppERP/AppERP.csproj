@@ -218,8 +218,8 @@
     <Compile Include="Reports\Deudores\rpDocRecibo.cs">
       <DependentUpon>rpDocRecibo.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
       <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Reports\Deudores\rpSAccountBal.cs">
       <DependentUpon>rpSAccountBal.rpt</DependentUpon>
