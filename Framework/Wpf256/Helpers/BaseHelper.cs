@@ -60,7 +60,7 @@ namespace Wpf256
                     RetVal = " │ " + RetVal;
                 }
             }
-            return RetVal.TrimEnd()+(Entries?"":".");
+            return RetVal.TrimEnd() + (Entries ? "" : ".");
         }
         public static string FindNameFromResource(object resourceItem)
         {
@@ -157,7 +157,7 @@ namespace Wpf256
                 {
                     spacel = spacel + " ";
                 }
-                int lengthr = Lenght - result.Length-lengthl;
+                int lengthr = Lenght - result.Length - lengthl;
                 for (int j = 1; j <= lengthr; j++)
                 {
                     spacer = spacer + " ";
@@ -165,7 +165,7 @@ namespace Wpf256
                 return spacel + result + spacer;
             }
         }
-        public static string StrZero(int i, int Lenght, bool EmptyIsZero=false)
+        public static string StrZero(int i, int Lenght, bool EmptyIsZero = false)
         {
             string result = i.ToString();
             result = result.Trim();
@@ -192,12 +192,12 @@ namespace Wpf256
         {
             string result = "";
             decimal ent = Math.Truncate(Value);
-            decimal dec = Math.Truncate((Value - ent)*100);
+            decimal dec = Math.Truncate((Value - ent) * 100);
             int declength = dec.ToString().Length;
-            string Ent = LSpace(ent.ToString().Trim(), MaxLength-DecLength);
-            string Dec=declength > DecLength ? dec.ToString().Substring(0, DecLength) :
-                dec.ToString().Trim()+StrZero(0,DecLength-declength);
-            result = Ent+Dec;
+            string Ent = LSpace(ent.ToString().Trim(), MaxLength - DecLength);
+            string Dec = declength > DecLength ? dec.ToString().Substring(0, DecLength) :
+                dec.ToString().Trim() + StrZero(0, DecLength - declength);
+            result = Ent + Dec;
             return result;
         }
 
@@ -214,9 +214,9 @@ namespace Wpf256
         public static int CharCount(string Value, string Search)
         {
             int RetVal = 0;
-            for (int i = 1; i <= Value.Length-1; i++)
+            for (int i = 1; i <= Value.Length - 1; i++)
             {
-                if(Value.Substring(i,1)==Search)
+                if (Value.Substring(i, 1) == Search)
                 {
                     RetVal++;
                 }
@@ -572,7 +572,7 @@ namespace Wpf256
                     Date = (DateTime)(Value);
             }
             catch { }
-            RetVal= StrZero(Date.Day, 2) + "/" + StrZero(Date.Month, 2) + "/" + StrZero(Date.Year, 4).Substring(2, 2);
+            RetVal = StrZero(Date.Day, 2) + "/" + StrZero(Date.Month, 2) + "/" + StrZero(Date.Year, 4).Substring(2, 2);
             if (RetVal == "01/01/00" || RetVal == "01/01/01")
                 RetVal = "";
             return RetVal;
@@ -713,6 +713,91 @@ namespace Wpf256
             inputString = u.Replace(inputString, "u");
             inputString = n.Replace(inputString, "n");
             return inputString;
+        }
+        #endregion
+
+        #region DocCopies
+        public static string[] GetDocCopiesNames(int maxCopies, int difCopies, int posCopies)
+        {
+            string[] RetVal = new string[2];
+            RetVal[0] = "";
+            RetVal[1] = "";
+            string ejemplar = "";
+            for (int i = 1; i <= maxCopies; i++)
+            {
+                switch (i)
+                {
+                    case 1:
+                        ejemplar = "ORIGINAL";
+                        break;
+                    case 2:
+                        ejemplar = "DUPLICADO";
+                        break;
+                    case 3:
+                        ejemplar = "TRIPLICADO";
+                        break;
+                    case 4:
+                        ejemplar = "CUADRUPLICADO";
+                        break;
+                    case 5:
+                        ejemplar = "QUINTUPLICADO";
+                        break;
+                    case 6:
+                        ejemplar = "SEXTUPLICADO";
+                        break;
+                    case 7:
+                        ejemplar = "SEPTUPLICADO";
+                        break;
+                }
+                RetVal[0] += ejemplar + "/";
+                if (i != difCopies & i != posCopies)
+                {
+                    RetVal[1] += ejemplar + "/";
+                }
+            }
+            if (RetVal[0] != "") RetVal[0] = RetVal[0].Substring(0, RetVal[0].Length - 1);
+            if (RetVal[1] != "") RetVal[1] = RetVal[1].Substring(0, RetVal[1].Length - 1);
+            return RetVal;
+        }
+        public static int GetDocCopiesNumber(string Ejemplar)
+        {
+            int RetVal = 0;
+            switch (Ejemplar)
+            {
+                case "ORIGINAL":
+                    RetVal = 1;
+                    break;
+                case "DUPLICADO":
+                    RetVal = 2;
+                    break;
+                case "TRIPLICADO":
+                    RetVal = 3;
+                    break;
+                case "CUADRUPLICADO":
+                    RetVal = 4;
+                    break;
+                case "QUINTUPLICADO":
+                    RetVal = 5;
+                    break;
+                case "SEXTUPLICADO":
+                    RetVal = 6;
+                    break;
+                case "SEPTUPLICADO":
+                    RetVal = 7;
+                    break;
+            }
+            return RetVal;
+        }
+        public static string GetDocCopiesString(string Copies)
+        {
+            string RetVal = "";
+            List<string> stringList = Copies.Split('/').ToList();
+            foreach (string str in stringList)
+            {
+                int i = BaseHelper.GetDocCopiesNumber(str);
+                RetVal += i.ToString();
+            }
+            return RetVal;
         }
         #endregion
     }

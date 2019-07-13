@@ -429,7 +429,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Declare @Source varchar(100),@Columns varchar(800),@Sql varchar(1000)
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[pur].[vSuppliers]'
 		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,cuit,ivaid,
 			paytypeid,daysexp,daysfin,gciatypeid,gciainsc,gciainscid,gciacomm,

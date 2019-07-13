@@ -1206,10 +1206,9 @@ namespace Wpf256
             try
             {
                 int MaxCopies = 7;
-                Copies = GetCopies(Copies);
+                Copies = BaseHelper.GetDocCopiesString(Copies);
                 oDT = dsSource.Tables[0];
                 this.DocNum = DocNum;
-
                 oDT = dsSource.Tables[0];
                 if (oDT.Rows.Count != 0)
                 {
@@ -1243,59 +1242,6 @@ namespace Wpf256
             {
                 CustomControls.TaskDialog.ShowException("REPORTE DE " + "COMPROBANTE", exCmd);
             }
-        }
-
-        private string GetCopies(string Copies)
-        {
-            string RetVal = "";
-            switch (Copies)
-            {
-                case "ORIGINAL":
-                    RetVal = "1";
-                    break;
-                case "DUPLICADO":
-                    RetVal = "2";
-                    break;
-                case "TRIPLICADO":
-                    RetVal = "3";
-                    break;
-                case "CUADRUPLICADO":
-                    RetVal = "4";
-                    break;
-                case "QUINTUPLICADO":
-                    RetVal = "5";
-                    break;
-                case "SEXTUPLICADO":
-                    RetVal = "6";
-                    break;
-                case "SEPTUPLICADO":
-                    RetVal = "7";
-                    break;
-                default:
-                    if (Copies.Contains("COPIAS"))
-                    {
-                        string copies = Copies.Replace("COPIAS", "").Trim();
-                        copies = copies.Replace("(", "").Trim();
-                        copies = copies.Replace(")", "").Trim();
-                        if (copies.Length > 1)
-                            RetVal = copies;
-                        else
-                        {
-                            int Cops = BaseHelper.ConvertToInt32(copies);
-                            for (int i = 1; i <= Cops; i++)
-                            {
-                                RetVal += i.ToString();
-                            }
-                        }
-                    }
-                    else
-                    {
-                        RetVal = Copies.Trim();
-                        // si envio Copies="24", imprimiria duplicado y cuadruplicado
-                    }
-                    break;
-            }
-            return RetVal;
         }
         #endregion
 

@@ -32,6 +32,7 @@ namespace Wpf256.CustomControls
             int defCopies = BaseHelper.ConvertToInt32(DefCopies);
             int difCopies = BaseHelper.ConvertToInt32(DifCopies);
             int posCopies = BaseHelper.ConvertToInt32(PosCopies);
+            string[] CopList = BaseHelper.GetDocCopiesNames(maxCopies, difCopies, posCopies);
             Brl256.brPrinterTrays oBrl = new Brl256.brPrinterTrays();
             try
             {
@@ -39,37 +40,28 @@ namespace Wpf256.CustomControls
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    val._oItems.Add(new Edl256.edComboBox() { Name = "ORIGINAL" });
-                    Index = maxCopies == 0 ? -1 : 0;
-                    if (maxCopies >= 2)
-                        val._oItems.Add(new Edl256.edComboBox() { Name = "DUPLICADO" });
-                    if (maxCopies >= 3)
-                        val._oItems.Add(new Edl256.edComboBox() { Name = "TRIPLICADO" });
-                    if (maxCopies >= 4)
-                        val._oItems.Add(new Edl256.edComboBox() { Name = "CUADRUPLICADO" });
-                    if (maxCopies >= 5)
-                        val._oItems.Add(new Edl256.edComboBox() { Name = "QUITUPLICADO" });
-                    if (maxCopies >= 6)
-                        val._oItems.Add(new Edl256.edComboBox() { Name = "SEXTUPLICADO" });
-                    if (maxCopies >= 7)
-                        val._oItems.Add(new Edl256.edComboBox() { Name = "SETUPLICADO" });
-                    if (maxCopies >= 2)
+                    List<string> stringList = CopList[0].Split('/').ToList();
+                    foreach (string str in stringList)
                     {
-                        string copias = maxCopies.ToString();
-                        if (difCopies > 0 || posCopies > 0)
+                        int i = BaseHelper.GetDocCopiesNumber(str);
+                        bool active = (i != difCopies & i != posCopies) ? true : false;
+                        val._oItems.Add(new Edl256.edComboBox()
                         {
-                            copias = "";
-                            for (int i = 1; i <= maxCopies; i++)
-                            {
-                                if (i != difCopies & i != posCopies)
-                                {
-                                    copias += i.ToString();
-                                }
-                            }
-                        }
-                        val._oItems.Add(new Edl256.edComboBox() { Name = "COPIAS (" + copias + ")" });
-                        Index = defCopies == 0 ? val._oItems.Count - 1 : (defCopies > 0 ? defCopies - 1 : defCopies);
+                            Name = str,
+                            Active = active
+                        });
                     }
+                    bool todaslascopias = false;
+                    if (!String.IsNullOrEmpty(CopList[1].ToString()) && CopList[1].ToString().Contains("/"))
+                    {
+                        todaslascopias = true;
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            Name = CopList[1].ToString(),
+                            Active = true
+                        });
+                    }
+                    Index = defCopies == 0 ? (todaslascopias ? val._oItems.Count - 1 : 0) : (defCopies > 0 ? defCopies - 1 : defCopies);
                     val.SelectedValuePath = "Name";
                     val.DisplayMemberPath = "Name";
                     val.UpdList();
