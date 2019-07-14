@@ -1286,7 +1286,15 @@ namespace EdlERP.Finanzas
         {
             get
             {
-                return Math.Round(AmountDoc * DiscFinc / 100, 2);
+                decimal RetVal = 0;
+                if(AmountPay+AmountPan==0)
+                {
+                    //solo se puede aplicar el descuento financiero si la 
+                    //factura esta impaga totalmente, de este modo se evita
+                    //que se aplique mas de una vez
+                    RetVal= Math.Round(AmountDoc * DiscFinc / 100, 2);
+                }
+                return RetVal;
             }
         }
         public decimal AmountIvc
@@ -1308,7 +1316,15 @@ namespace EdlERP.Finanzas
         {
             get
             {
-                return Math.Round((AmountDoc - AmountTax) * DiscFinc / 100, 2);
+                decimal RetVal = 0;
+                if (AmountPay + AmountPan == 0)
+                {
+                    //solo se puede aplicar el descuento financiero si la 
+                    //factura esta impaga totalmente, de este modo se evita
+                    //que se aplique mas de una vez
+                    RetVal = Math.Round((AmountDoc - AmountTax) * DiscFinc / 100, 2);
+                }
+                return RetVal;
             }
         }
         public bool ApplyDisc
@@ -1343,6 +1359,8 @@ namespace EdlERP.Finanzas
                 RaisePropertyChanged("AmountPay");
                 RaisePropertyChanged("AmountPar");
                 RaisePropertyChanged("AmountSal");
+                RaisePropertyChanged("AmountDto");
+                RaisePropertyChanged("AmountDtx");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -1355,6 +1373,8 @@ namespace EdlERP.Finanzas
                 RaisePropertyChanged("AmountPan");
                 RaisePropertyChanged("AmountPar");
                 RaisePropertyChanged("AmountSal");
+                RaisePropertyChanged("AmountDto");
+                RaisePropertyChanged("AmountDtx");
                 RaisePropertyChanged("Flag");
             }
         }

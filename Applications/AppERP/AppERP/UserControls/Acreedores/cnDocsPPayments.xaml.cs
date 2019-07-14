@@ -451,7 +451,7 @@ namespace AppERP
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 int IndexCol = columnHeader.DisplayIndex;
-                if (IndexCol == 6)
+                if (IndexCol == 7)
                 {
                     if (Enabled)
                     {

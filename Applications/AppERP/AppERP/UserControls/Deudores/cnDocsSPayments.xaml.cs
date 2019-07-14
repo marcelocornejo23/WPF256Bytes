@@ -320,7 +320,11 @@ namespace AppERP
                             {
                                 if (item.ApplyDisc & item.Flag.ToLower() == "yellow")
                                 {
-                                    RetVal = "EXISTEN FACTURAS A LAS QUE SE LE ESTA APLICANDO EL DESCUENTO FINANCIERO QUE TIENEN CANCELACION PARCIAL";
+                                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                                        "EXISTEN FACTURAS A LAS QUE SE LE ESTA APLICANDO EL DESCUENTO FINANCIERO QUE TIENEN CANCELACION PARCIAL, DESEA CONTINUAR") == MessageBoxResult.No)
+                                    {
+                                        RetVal = "NODIALOG";
+                                    }
                                     break;
                                 }
                             }
@@ -418,6 +422,9 @@ namespace AppERP
 
         private void dtgInvoices_MouseClick(MouseButtonEventArgs e, bool Enabled)
         {
+            //IndexCol=5 aplica descuento financiero y paga parcialmente la factura
+            //IndexCol=6 aplica descuento financiero y paga totalmente la factura
+            //IndexCol=7 no aplica descuento financiero y paga totalmente la factura
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             obj.SetTotal();
             DependencyObject dep = (DependencyObject)e.OriginalSource;
@@ -431,8 +438,8 @@ namespace AppERP
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 int IndexCol = columnHeader.DisplayIndex;
-                bool ApplyDisc = IndexCol == 5 ? true : false;
-                if (IndexCol == 5 || IndexCol == 6)
+                bool ApplyDisc = IndexCol == 5 || IndexCol == 6 ? true : false;
+                if (IndexCol == 5 || IndexCol == 6 || IndexCol == 7)
                 {
                     obj.Invoices.Update(x => x.ApplyDisc = false);
                     obj.Invoices.Update(x => x.AmountPag = 0);
@@ -507,15 +514,19 @@ namespace AppERP
                     if (dtgInvoices.CurrentColumn != null)
                     {
                         int IndexCol = dtgInvoices.CurrentColumn.DisplayIndex;
-                        bool ApplyDiscFinc = IndexCol == 5 ? true : false;
+                        bool ApplyParcFinc = IndexCol == 5 ? true : false;
+                        bool ApplyDiscFinc = IndexCol == 5 || IndexCol == 6 ? true : false;
                         int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
                         int DocID = obj.Invoices[IndexRow].DocID;
-                        decimal DiscFinc = obj.Invoices[IndexRow].DiscFinc;
+                        decimal AmountDto = obj.Invoices[IndexRow].AmountDto;
                         if (Enabled)
                         {
-                            if (ApplyDiscFinc & DiscFinc > 0)
+                            if (ApplyDiscFinc & AmountDto > 0)
                                 obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.ApplyDisc = true);
-                            obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountSal);
+                            if (ApplyParcFinc & AmountDto > 0)
+                                obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountDto);
+                            else
+                                obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountSal);
                         }
                         else
                         {

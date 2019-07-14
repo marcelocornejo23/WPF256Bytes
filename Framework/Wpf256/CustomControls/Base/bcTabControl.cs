@@ -34,6 +34,29 @@ namespace Wpf256.CustomControls
             {
                 cnCrud.TabName = this.Name;
                 cnCrud.TabFocus();
+
+                #region SetLblForeground necesita que el control este visible para funcionar por eso hay que recorrer los controles en cada TabControl
+                foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(cnCrud))
+                {
+                    ctrl.SetLblForeground(ctrl.lblForeground);
+                    string tooltip = null;
+                    string ctrlname = ctrl.Name.ToLower();
+                    if (ctrl.IsEnabled)
+                    {
+                        tooltip = "";
+                        if ((cnCrud._FormAction == Wpf256.Forms.Action.Insert || cnCrud._FormAction == Wpf256.Forms.Action.Update))
+                        {
+                            if (ctrl.cntIsRequired)
+                            {
+                                ctrl.SetLblForeground(Brushes.Red);
+                                tooltip = "Este Campo es Obligatorio";
+                            }
+                        }
+                    }
+                    ctrl.ToolTip = tooltip;
+                }
+                #endregion
+
                 bcChildWindow ucCrud = ControlsHelper.FindParentChildWindow(cnCrud);
                 if (ucCrud != null)
                 {

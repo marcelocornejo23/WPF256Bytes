@@ -26,6 +26,7 @@ namespace Wpf256
         {
             try
             {
+                _FormAction = FormAction;
                 InitCtrls();
                 cntIsEditing = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update));
                 _oEntContext.IsFormEditing = cntIsEditing;

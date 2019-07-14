@@ -75,6 +75,10 @@
         <Setter Property="col0Width" Value="60"/>
         <Setter Property="col1Width" Value="200"/>
         <Setter Property="cboSelectedValuePath" Value="IdStr"/>
+        <!--<Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
+        <Setter Property="cboIsEnterSearch" Value="True"/>
+        <Setter Property="cboMinLengthToSearch" Value="0"/>-->        
     </Style>
 
     <Style x:Key="accdgAccountsStyle" TargetType="{x:Type cc:dgComboMul}" 

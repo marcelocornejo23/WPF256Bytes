@@ -38,6 +38,7 @@ namespace Wpf256
         public bool IsFileLoaded = false;
         public Edl256.enParameters _oParameters;
         public bool _IsSetPrinter = false;
+        public Wpf256.Forms.Action _FormAction;
         #endregion
 
         #region Properties
