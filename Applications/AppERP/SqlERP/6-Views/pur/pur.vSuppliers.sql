@@ -29,5 +29,5 @@ As
 		Left Outer Join [gen].[vCities] b On a.CityID=b.CityID
 		Left Outer Join [acc].[Accounts] c On a.AccDeuID=c.AccountID
 		Left Outer Join [acc].[Accounts] d On a.AccAcrID=d.AccountID
-		Left Outer Join [pur].[Suppliers] e On a.SuppPayID=e.SupplierID
+		Left Outer Join [pur].[Suppliers] e On a.SuppPayID=e.SupplierID 
 GO

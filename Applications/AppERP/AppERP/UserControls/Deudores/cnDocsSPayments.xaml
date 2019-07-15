@@ -89,28 +89,28 @@
                 <cc:ccLblTextBox Grid.Row="0" x:Name="Note" 
                     valBinding="True" cntMargin="0,0,20,0" 
                     lblWidth="30" Key="Obs:"
-                    valWidth="290" txtHeight="20"          
+                    valWidth="330" txtHeight="20"          
                     Style="{DynamicResource genNoteStyle}"/>
                 
                 <cc:ccLblDatePicker Grid.Row="1" x:Name="PrvDate" 
-                    lblWidth="90" Key="Recibo Provisorio:" cntMargin="30,0,0,0"   
-                    valBinding="True" 
+                    lblWidth="185" Key="Recibo Provisorio (Fecha y Número):" 
+                    cntMargin="30,0,0,0" valBinding="True" 
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="PrvNum" 
-                    valBinding="True" Key="Numero:" lblWidth="50"
-                    cntMargin="210,0,0,0"  
+                    valBinding="True" Key="Numero:" 
+                    cntMargin="300,0,0,0" lblWidth="0" 
                     Style="{DynamicResource genDocNumStyle}"/>                
                 
                 <erp:ccCboSSubAccounts Grid.Row="2" x:Name="CustPayID" 
                     Key="Ctas:" lblWidth="30" valBinding="true" 
-                    valWidth="220" cntMargin="0,0,0,0" 
+                    valWidth="260" cntMargin="0,0,0,0" 
                     cntIsRequired="True"
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource gesCustomerStyle}"/>
                 <cc:ccButton  Grid.Row="2" x:Name="btnSearch"  
                     Content="BUSCAR" ToolTip="Buscar" 
                     IsEnabled="False"       
-                    Width="60" Margin="265,0,20,5"
+                    Width="60" Margin="305,0,20,5"
                     Click="btnSearch_Click" Height="20"
                     Style="{DynamicResource ButtonStyle}"/>
             </Grid>
@@ -211,7 +211,7 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid Grid.Row="1" x:Name="dtgInvoices" 
-                    Width="650" Height="380" cntIsRequired="False"
+                    Width="690" Height="380" cntIsRequired="False"
                     CanUserAddRows="False" CanUserDeleteRows="False"
                     DataGridCellValue="dtgInvoices_DataGridCellValue"
                     MouseDoubleClick="dtgInvoices_MouseDoubleClick"
@@ -221,10 +221,13 @@
                     <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
                         Header="FEC.VTO" Width="55" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding EntityID, StringFormat='{}{0:00000;;#}'}"
+                        Header="CODIGO" Width="40" IsReadOnly="True"  
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Doc}" 
                         Header="COMPROBANTE" Width="110" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                        <DataGridTextColumn Header="T" Width="8" 
+                    <DataGridTextColumn Header="T" Width="8" 
                             Binding="{Binding Flag2}" IsReadOnly="True"
                             CellStyle="{StaticResource DataGridFlag2Style}"/>                    
                     <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
@@ -278,19 +281,19 @@
                     txtStringFormatDisabled="0.00;;#" valFontSize="12"
                     Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountDoc" 
-                    valWidth="98" cntMargin="229,0,0,0" valBinding="True"
+                    valWidth="98" cntMargin="269,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountPar" 
-                    valWidth="98" cntMargin="327,0,0,0" valBinding="True"
+                    valWidth="98" cntMargin="367,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountSal" 
-                    valWidth="98" cntMargin="425,0,0,0" valBinding="True"
+                    valWidth="98" cntMargin="465,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountPag" 
-                    valWidth="98" cntMargin="523,0,0,0" valBinding="True"
+                    valWidth="98" cntMargin="563,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <Grid Grid.Row="3" Margin="0,10,0,0">

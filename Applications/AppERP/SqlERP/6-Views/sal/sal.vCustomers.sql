@@ -34,5 +34,5 @@ As
 			Where ProvinceID=b.ProvinceID) else a.AccAcrID end=d.AccountID
 		Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
 		Left Outer Join [acc].[PaymentTypes] f On a.PayTypeID=f.PayTypeID
-		Left Outer Join [sal].[Customers] z On a.CustPayID=z.CustPayID
+		Left Outer Join [sal].[Customers] z On a.CustPayID=z.CustomerID
 GO

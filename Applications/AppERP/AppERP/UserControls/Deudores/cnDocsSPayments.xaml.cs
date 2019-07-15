@@ -422,9 +422,9 @@ namespace AppERP
 
         private void dtgInvoices_MouseClick(MouseButtonEventArgs e, bool Enabled)
         {
-            //IndexCol=5 aplica descuento financiero y paga parcialmente la factura
-            //IndexCol=6 aplica descuento financiero y paga totalmente la factura
-            //IndexCol=7 no aplica descuento financiero y paga totalmente la factura
+            //IndexCol=6 aplica descuento financiero y paga parcialmente la factura
+            //IndexCol=7 aplica descuento financiero y paga totalmente la factura
+            //IndexCol=8 no aplica descuento financiero y paga totalmente la factura
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             obj.SetTotal();
             DependencyObject dep = (DependencyObject)e.OriginalSource;
@@ -438,8 +438,8 @@ namespace AppERP
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 int IndexCol = columnHeader.DisplayIndex;
-                bool ApplyDisc = IndexCol == 5 || IndexCol == 6 ? true : false;
-                if (IndexCol == 5 || IndexCol == 6 || IndexCol == 7)
+                bool ApplyDisc = IndexCol == 6 || IndexCol == 7 ? true : false;
+                if (IndexCol == 6 || IndexCol == 7 || IndexCol == 8)
                 {
                     obj.Invoices.Update(x => x.ApplyDisc = false);
                     obj.Invoices.Update(x => x.AmountPag = 0);
@@ -514,8 +514,8 @@ namespace AppERP
                     if (dtgInvoices.CurrentColumn != null)
                     {
                         int IndexCol = dtgInvoices.CurrentColumn.DisplayIndex;
-                        bool ApplyParcFinc = IndexCol == 5 ? true : false;
-                        bool ApplyDiscFinc = IndexCol == 5 || IndexCol == 6 ? true : false;
+                        bool ApplyParcFinc = IndexCol == 6 ? true : false;
+                        bool ApplyDiscFinc = IndexCol == 6 || IndexCol == 7 ? true : false;
                         int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
                         int DocID = obj.Invoices[IndexRow].DocID;
                         decimal AmountDto = obj.Invoices[IndexRow].AmountDto;
