@@ -17,7 +17,7 @@ As
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),
 		a.email,a.phone,a.fax,a.contact,a.schedule,a.note,
-		a.discount1,a.discount2,a.discfinc,ownchecks,
+		a.discount1,a.discount2,a.discfinc,a.ownchecks,
 		a.upduser,a.upddate,a.creuser,a.credate,
 		AccDeuName=isnull(c.Name,''),AccAcrName=isnull(d.Name,''),
 		Vacations=case when a.VacationsDateIni is not null and a.VacationsDateEnd is not null
@@ -36,5 +36,5 @@ As
 		Left Outer Join [acc].[Accounts] d On case when a.AccAcrID='' then (Select Top 1 AccVtaID From [acc].[ParIngBrutos] Where ProvinceID=b.ProvinceID) else a.AccAcrID end=d.AccountID
 		Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
 		Left Outer Join [acc].[PaymentTypes] f On a.PayTypeID=f.PayTypeID
-		Left Outer Join [sal].[Customers] z On a.CustomerID=z.CustomerID
+		Left Outer Join [sal].[Customers] z On a.CustPayID=z.CustomerID 
 GO
