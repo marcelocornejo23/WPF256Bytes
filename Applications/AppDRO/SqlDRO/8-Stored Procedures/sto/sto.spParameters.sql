@@ -18,7 +18,8 @@ Begin
 		PDFPrinter=isnull(z.PDFPrinter,0),
 		PrintAfterInsert=isnull(z.PrintAfterInsert,0),
 		PrintAfterUpdate=isnull(z.PrintAfterUpdate,0),
-		PrintPreview=isnull(z.PrintPreview,0)
+		PrintPreview=isnull(z.PrintPreview,0),
+		SendEMail=isnull(z.SendEMail,0)
 		From [dbo].[Parameters] a
 		Left Outer Join [gen].[AppDocs] z On z.DocTyp=@Condition
 		Where a.ParameterID=1

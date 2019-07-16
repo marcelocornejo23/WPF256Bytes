@@ -118,7 +118,11 @@ namespace Wpf256
                 ClearFilesAttachments();
                 ItemDetailClear();
                 GetParameters();
-                if (_IsCnDocs & !_IsSetPrinter) SetPrinter();
+                if (_IsCnDocs)
+                {
+                    SetEmail();
+                    if (!_IsSetPrinter) SetPrinter();
+                }
                 bool windowRefresh = false;
                 bool itemActive = true;
                 if (cntAllowBtnState & _ItemActive != itemActive)
@@ -175,7 +179,11 @@ namespace Wpf256
             ClearFilesAttachments();
             ItemDetailClear();
             GetParameters();
-            if (_IsCnDocs & !_IsSetPrinter) SetPrinter();
+            if (_IsCnDocs)
+            {
+                SetEmail();
+                if (!_IsSetPrinter) SetPrinter();
+            }
             bool windowRefresh = false;
             bool itemActive = true;
             if (cntAllowBtnState & _ItemActive != itemActive)
@@ -972,6 +980,25 @@ namespace Wpf256
                             par.DefCopies.ToString(),
                             par.DifCopies.ToString(),
                             par.PosCopies.ToString());
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region SetEmail
+        public override void SetEmail()
+        {
+            UserControl ucParentToolBar = ControlsHelper.FindParentUserControl(this);
+            if (ucParentToolBar != null)
+            {
+                foreach (ccBtnToolBar tbBtn in ControlsHelper.FindVisualChildren<ccBtnToolBar>(ucParentToolBar))
+                {
+                    if (tbBtn.Name == "tbEmail")
+                    {
+                        Edl256.enDocParams par = (Edl256.enDocParams)_oParameters;
+                        tbBtn.Visibility = par.SendEMail ? Visibility.Visible : Visibility.Hidden;
+                        break;
                     }
                 }
             }

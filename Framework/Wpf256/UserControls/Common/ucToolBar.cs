@@ -183,6 +183,9 @@ namespace Wpf256
                             if (cbo.Name == "PrnDocCopie") cbo.Visibility = btnVisibilityReport;
                         }
                         break;
+                    case "tbEmail":
+                        tbBtn.Visibility = Visibility.Hidden;
+                        break;
                     case "tbAudit":
                         tbBtn.Visibility = btnVisibilityAudit;
                         break;
@@ -299,6 +302,10 @@ namespace Wpf256
                                 val.SelectedIndex = enabled ? cbo.Index : -1;
                             }
                         }
+                        break;
+                    case "tbEmail":
+                        btnEnabled = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Init
+                            || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0);
                         break;
                     case "tbPhoto":
                         if ((FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0)

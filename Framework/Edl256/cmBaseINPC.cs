@@ -147,6 +147,7 @@ namespace Edl256
         public bool PrintAfterInsert { get; set; }
         public bool PrintAfterUpdate { get; set; }
         public bool PrintPreview { get; set; }
+        public bool SendEMail { get; set; }
     }
     #endregion
 

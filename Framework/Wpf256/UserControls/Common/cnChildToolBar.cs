@@ -221,6 +221,7 @@ namespace Wpf256
         public virtual void QueryClose() { }
         public virtual void ItemReport() { }
         public virtual void SetPrinter() { }
+        public virtual void SetEmail() { }
         public virtual void ItemPrint(bool Preview) { }
         public virtual Boolean ItemShow(int Index) { return false; }
         public virtual void ItemDetailClear() { }

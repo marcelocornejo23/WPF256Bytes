@@ -36,6 +36,7 @@ namespace BrlERP
                     oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dp["PrintAfterInsert"]);
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dp["PrintAfterUpdate"]);
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dp["PrintPreview"]);
+                    oEntity.SendEMail = Bdl256.fnHelper.ConvertToBool(dp["SendEMail"]);
                     oEntity.IvaTasaID = Bdl256.fnHelper.ConvertToInt32(dp["IvaTasaID"]);
                     oEntity.IvaTasa = Bdl256.fnHelper.ConvertToDecimal(dp["IvaTasa"]);
                     oEntity.IvaTaxIDPur = Bdl256.fnHelper.ConvertToInt32(dp["IvaTaxIDPur"]);
