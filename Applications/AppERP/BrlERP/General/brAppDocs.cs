@@ -33,6 +33,7 @@ namespace BrlERP
                     oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterUpdate"]);
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dr["PrintPreview"]);
+                    oEntity.SendEMail = Bdl256.fnHelper.ConvertToBool(dr["SendEMail"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -72,6 +73,7 @@ namespace BrlERP
                     oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterUpdate"]);
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dr["PrintPreview"]);
+                    oEntity.SendEMail = Bdl256.fnHelper.ConvertToBool(dr["SendEMail"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
@@ -184,6 +186,7 @@ namespace BrlERP
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dr["PrintPreview"]);
                     oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterUpdate"]);
+                    oEntity.SendEMail = Bdl256.fnHelper.ConvertToBool(dr["SendEMail"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.DocType).ThenBy(x => x.DocTyp));

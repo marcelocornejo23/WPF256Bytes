@@ -23,7 +23,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="DocTyp" 
             Key="Comprobante:" cntTabOrder="2"
@@ -87,8 +88,13 @@
             valBinding="True" lblWidth="250"
             cntMargin="85,0,10,0"
             Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="9" x:Name="SendEMail" 
+            Key="Enviar Notificaciones por EMail:" 
+            valBinding="True" lblWidth="250"
+            cntMargin="85,0,10,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>        
 
-        <cc:ceDataGrid x:Name="dtgStdWFlows" Grid.Row="9" 
+        <cc:ceDataGrid x:Name="dtgStdWFlows" Grid.Row="10" 
             Margin="10,10,10,10" cntIsRequired="False"
             Width="367" Height="140" 
             UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS ETAPA DE PROCESO"  

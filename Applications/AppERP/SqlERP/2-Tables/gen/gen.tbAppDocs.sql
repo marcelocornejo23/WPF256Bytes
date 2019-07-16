@@ -16,6 +16,7 @@ CREATE TABLE [gen].[AppDocs](
 	[PrintAfterInsert] [bit] NOT NULL Default(0),
 	[PrintAfterUpdate] [bit] NOT NULL Default(0),
 	[PrintPreview] [bit] NOT NULL Default(0),
+	[SendEMail] [bit] NOT NULL Default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

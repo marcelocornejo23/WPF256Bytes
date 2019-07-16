@@ -153,17 +153,26 @@ namespace Wpf256.CustomControls
                     {
                         string ctrlName = myBinding.Path.Path;
                         string id = InpcHelper.GetValueProperty(ucParent._oEntContext, ctrlName);
-                        if (!String.IsNullOrEmpty(id) & SelectedIndex < 0)
+                        if (Items.Count == 0)
                         {
-                            int i = 0;
-                            foreach (Edl256.edComboBox oEntity in Items)
+                            string entityname = ctrlName.Replace("ID", "Name");
+                            string valuename = InpcHelper.GetValueProperty(ucParent._oEntContext, entityname);
+                            TargetUpdateByName(id, valuename, id, valuename);
+                        }
+                        else
+                        {
+                            if (!String.IsNullOrEmpty(id) & SelectedIndex < 0)
                             {
-                                if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id)
+                                int i = 0;
+                                foreach (Edl256.edComboBox oEntity in Items)
                                 {
-                                    SelectedIndex = i;
-                                    break;
+                                    if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id)
+                                    {
+                                        SelectedIndex = i;
+                                        break;
+                                    }
+                                    i++;
                                 }
-                                i++;
                             }
                         }
                     }
@@ -817,25 +826,7 @@ namespace Wpf256.CustomControls
                         {
                             string entityname = ctrlName.Replace("ID", "Name");
                             string valuename = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], entityname);
-                            if (valuename != "")
-                            {
-                                if (!IsLoadData)
-                                {
-                                    _oItems.Add(new Edl256.edComboBox()
-                                    {
-                                        IdInt = Convert.ToInt32(id),
-                                        Name = valuename,
-                                    });
-                                }
-                                Items.Clear();
-                                Edl256.edComboBox oEnt = (Edl256.edComboBox)_oItems.Where(x => x.IdInt.ToString() == id || x.IdStr == id).First();
-                                if (oEnt != null)
-                                {
-                                    Items.Add(oEnt);
-                                }
-                                SetSelectedItems(Items.Count - 1);
-                                Text = valuename;
-                            }
+                            TargetUpdateByName(id, valuename);
                         }
                         else
                         {
@@ -896,22 +887,7 @@ namespace Wpf256.CustomControls
                                 {
                                     string entityname = ctrlName.Replace("ID", "Name");
                                     string valuename = InpcHelper.GetValueProperty(_ucPopup._oEntContext, entityname);
-                                    if (valuename != "")
-                                    {
-                                        if (!IsLoadData)
-                                        {
-                                            _oItems.Add(new Edl256.edComboBox()
-                                            {
-                                                IdInt = Convert.ToInt32(id),
-                                                Name = valuename,
-                                            });
-                                        }
-                                        Items.Clear();
-                                        Edl256.edComboBox oEnt = (Edl256.edComboBox)_oItems.Where(x => x.IdInt.ToString() == id || x.IdStr == id).First();
-                                        if (oEnt != null) Items.Add(oEnt);
-                                        SetSelectedItems(Items.Count - 1);
-                                        Text = valuename;
-                                    }
+                                    TargetUpdateByName(id, valuename);
                                 }
                                 else
                                 {
@@ -949,6 +925,34 @@ namespace Wpf256.CustomControls
                     }
                 }
                 #endregion
+            }
+        }
+        #endregion
+
+        #region TargetUpdateByName
+        public virtual void TargetUpdateByName(string id, string valuename,
+            string value0 = null, string value1 = null, string value2 = null, string value3 = null,
+            string value4 = null, string value5 = null, string value6 = null, string value7 = null,
+            string valueflag = null)
+        {
+            if (valuename != "")
+            {
+                if (!IsLoadData)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = Convert.ToInt32(id),
+                        Name = valuename,
+                    });
+                }
+                Items.Clear();
+                Edl256.edComboBox oEnt = (Edl256.edComboBox)_oItems.Where(x => x.IdInt.ToString() == id || x.IdStr == id).First();
+                if (oEnt != null)
+                {
+                    Items.Add(oEnt);
+                }
+                SetSelectedItems(Items.Count - 1);
+                Text = valuename;
             }
         }
         #endregion
@@ -1329,34 +1333,8 @@ namespace Wpf256.CustomControls
                                 value7 = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value7Path, true);
                             if (flagPath != "")
                                 valueflag = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], flagPath);
-                            if (valuename != "")
-                            {
-                                if (!IsLoadData)
-                                {
-                                    _oItems.Clear();
-                                    _oItems.Add(new Edl256.edComboBox()
-                                    {
-                                        IdInt = Convert.ToInt32(id),
-                                        IdStr = id,
-                                        Name = valuename,
-                                        ValStr0 = value0,
-                                        ValStr1 = value1,
-                                        ValStr2 = value2,
-                                        ValStr3 = value3,
-                                        ValStr4 = value4,
-                                        ValStr5 = value5,
-                                        ValStr6 = value6,
-                                        ValStr7 = value7,
-                                        Flag = valueflag,
-                                    });
-                                }
-                                Items.Clear();
-                                AddHeader();
-                                Edl256.edComboBox oEnt = (Edl256.edComboBox)_oItems.Where(x => x.IdInt.ToString() == id || x.IdStr == id).First();
-                                if (oEnt != null) Items.Add(oEnt);
-                                SetSelectedItems(FirstItem);
-                                Text = valuename;
-                            }
+                            TargetUpdateByName(id, valuename,
+                                value0, value1, value2, value3, value4, value5, value6, value7, valueflag);
                         }
                         else
                         {
@@ -1408,6 +1386,7 @@ namespace Wpf256.CustomControls
                                 string value5 = "";
                                 string value6 = "";
                                 string value7 = "";
+                                string valueflag = null;
                                 if (value0Path != "")
                                     value0 = InpcHelper.GetValueProperty(_ucPopup._oEntContext, value0Path, true);
                                 if (value1Path != "")
@@ -1424,33 +1403,10 @@ namespace Wpf256.CustomControls
                                     value6 = InpcHelper.GetValueProperty(_ucPopup._oEntContext, value6Path, true);
                                 if (value7Path != "")
                                     value7 = InpcHelper.GetValueProperty(_ucPopup._oEntContext, value7Path, true);
-                                if (valuename != "")
-                                {
-                                    if (!IsLoadData)
-                                    {
-                                        _oItems.Clear();
-                                        _oItems.Add(new Edl256.edComboBox()
-                                        {
-                                            IdInt = Convert.ToInt32(id),
-                                            IdStr = id,
-                                            Name = valuename,
-                                            ValStr0 = value0,
-                                            ValStr1 = value1,
-                                            ValStr2 = value2,
-                                            ValStr3 = value3,
-                                            ValStr4 = value4,
-                                            ValStr5 = value5,
-                                            ValStr6 = value6,
-                                            ValStr7 = value7,
-                                        });
-                                    }
-                                    Items.Clear();
-                                    AddHeader();
-                                    Edl256.edComboBox oEnt = (Edl256.edComboBox)_oItems.Where(x => x.IdInt.ToString() == id || x.IdStr == id).First();
-                                    if (oEnt != null) Items.Add(oEnt);
-                                    SetSelectedItems(FirstItem);
-                                    Text = valuename;
-                                }
+                                if (flagPath != "")
+                                    valueflag = InpcHelper.GetValueProperty(_ucPopup._oEntContext, flagPath);
+                                TargetUpdateByName(id, valuename,
+                                    value0, value1, value2, value3, value4, value5, value6, value7, valueflag);
                             }
                             else
                             {
@@ -1468,12 +1424,48 @@ namespace Wpf256.CustomControls
                             // limpia la coleccion para que en gotfocus la encuentre vacia y cargue la lista
                             Items.Clear();
                             SetSelectedItems(-1);
-                            //SelectedIndex = -1;
                         }
                         #endregion
                     }
                 }
                 #endregion
+            }
+        }
+        #endregion
+
+        #region TargetUpdateByName
+        public override void TargetUpdateByName(string id, string valuename,
+            string value0 = null, string value1 = null, string value2 = null, string value3 = null,
+            string value4 = null, string value5 = null, string value6 = null, string value7 = null,
+            string valueflag = null)
+        {
+            if (valuename != "")
+            {
+                if (!IsLoadData)
+                {
+                    _oItems.Clear();
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = Convert.ToInt32(id),
+                        IdStr = id,
+                        Name = valuename,
+                        ValStr0 = String.IsNullOrEmpty(value0) ? "" : value0,
+                        ValStr1 = String.IsNullOrEmpty(value1) ? "" : value1,
+                        ValStr2 = String.IsNullOrEmpty(value2) ? "" : value2,
+                        ValStr3 = String.IsNullOrEmpty(value3) ? "" : value3,
+                        ValStr4 = String.IsNullOrEmpty(value4) ? "" : value4,
+                        ValStr5 = String.IsNullOrEmpty(value5) ? "" : value5,
+                        ValStr6 = String.IsNullOrEmpty(value6) ? "" : value6,
+                        ValStr7 = String.IsNullOrEmpty(value7) ? "" : value7,
+                        Flag = String.IsNullOrEmpty(valueflag) ? "" : valueflag,
+                    });
+                }
+                Items.Clear();
+                AddHeader();
+                Edl256.edComboBox oEnt = (Edl256.edComboBox)_oItems.Where(x => x.IdInt.ToString() == id || x.IdStr == id).First();
+                if (oEnt != null) Items.Add(oEnt);
+                SetSelectedItems(FirstItem);
+                Text = valuename;
             }
         }
         #endregion

@@ -102,7 +102,7 @@ namespace Wpf256
                     {
                         case 0:
                             bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
-                            oCR.PrintOptions.PrinterName = val.SelectedValue.ToString();
+                            //oCR.PrintOptions.PrinterName = val.SelectedValue.ToString();
                             #region OpenReportForm
                             if ((ReportTypes[Report.SelectedIndex].Orientation == "VERTICAL" & !_ReportFormVerticalVisible) ||
                                 (ReportTypes[Report.SelectedIndex].Orientation == "HORIZONTAL" & !_ReportFormHorizontalVisible))

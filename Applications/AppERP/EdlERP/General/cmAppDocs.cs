@@ -20,6 +20,7 @@ namespace EdlERP
         public bool PrintAfterInsert { get; set; }
         public bool PrintAfterUpdate { get; set; }
         public bool PrintPreview { get; set; }
+        public bool SendEMail { get; set; }
     }
     #endregion
 
@@ -38,6 +39,7 @@ namespace EdlERP
         private bool? _printafterinsert;
         private bool? _printafterupdate;
         private bool? _printpreview;
+        private bool? _sendemail;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public string DocTyp
@@ -99,6 +101,11 @@ namespace EdlERP
         {
             get { return _printpreview; }
             set { _printpreview = value; RaisePropertyChanged("PrintPreview"); }
+        }
+        public bool? SendEMail
+        {
+            get { return _sendemail; }
+            set { _sendemail = value; RaisePropertyChanged("SendEMail"); }
         }
     }
     #endregion
@@ -196,6 +203,7 @@ namespace EdlERP
         private bool _printpreview;
         private bool _printafterinsert;
         private bool _printafterupdate;
+        private bool _sendemail;
 
         #region Properties
         public string Name
@@ -252,6 +260,11 @@ namespace EdlERP
         {
             get { return _printafterupdate; }
             set { _printafterupdate = value; RaisePropertyChanged("PrintAfterUpdate"); }
+        }
+        public bool SendEMail
+        {
+            get { return _sendemail; }
+            set { _sendemail = value; RaisePropertyChanged("SendEMail"); }
         }
         #endregion
 

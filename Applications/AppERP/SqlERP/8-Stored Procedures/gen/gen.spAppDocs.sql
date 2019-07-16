@@ -105,7 +105,8 @@ As
 Begin
 	Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,a.PDFPrinter,
 		a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
-		a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview
+		a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview,
+		a.SendEMail
 		From [gen].[AppDocs] a
 End	
 GO
@@ -129,15 +130,15 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [gen].[AppDocs]
 				(DocTyp,Name,DocType,PrintFormName,PDFPrinter,
-					MaxCopies,DefCopies,DifCopies,PosCopies,
+					MaxCopies,DefCopies,DifCopies,PosCopies,SendEMail,
 					PrintAfterInsert,PrintAfterUpdate,PrintPreview,CreUser)
 				Select DocTyp,Name,DocType,PrintFormName,PDFPrinter,
-					MaxCopies,DefCopies,DifCopies,PosCopies,
+					MaxCopies,DefCopies,DifCopies,PosCopies,SendEMail,
 					PrintAfterInsert,PrintAfterUpdate,PrintPreview,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
 						MaxCopies int,DefCopies int,DifCopies int,PosCopies int,
-						PrintFormName varchar(20),PDFPrinter bit,
+						PrintFormName varchar(20),PDFPrinter bit,SendEMail bit,
 						PrintAfterInsert bit,PrintAfterUpdate bit,PrintPreview bit)
 			Declare @DocTyp char(2)=(Select Top 1 DocTyp 
 				From OpenXml (@iDoc,@XmlPath,2) With (DocTyp char(2)))
@@ -182,6 +183,7 @@ Begin
 					PrintAfterInsert=x.PrintAfterInsert,
 					PrintAfterUpdate=x.PrintAfterUpdate,
 					PrintPreview=x.PrintPreview,
+					SendEMail=x.SendEMail,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [gen].[AppDocs] a,
 				OpenXml (@iDoc,@XmlPath,2) 
@@ -189,7 +191,7 @@ Begin
 						PrintFormName varchar(20),PDFPrinter bit,
 						MaxCopies int,DefCopies int,DifCopies int,PosCopies int,
 						PrintAfterInsert bit,PrintAfterUpdate bit,
-						PrintPreview bit) x
+						PrintPreview bit,SendEMail bit) x
 				Where a.DocTyp=x.DocTyp	
 			Set @Flag=@@Rowcount
 			Declare @DocTyp char(2)=(Select Top 1 DocTyp 
@@ -222,7 +224,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[gen].[AppDocs]'
 		Set @Columns='DocTyp,name,doctype,printformname,pdfprinter,
-			maxcopies,defcopies,difcopies,poscopies,
+			maxcopies,defcopies,difcopies,poscopies,sendemail,
 			printafterinsert,PrintAfterUpdate,printpreview,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
@@ -291,7 +293,7 @@ Begin
 	Begin Try
 		Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,
 			a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
-			a.PDFPrinter,a.PrintPreView,
+			a.PDFPrinter,a.PrintPreView,a.SendEMail,
 			a.PrintAfterInsert,a.PrintAfterUpdate
 			From [gen].[AppDocs] a
 		Set @Flag=@@Rowcount
@@ -331,25 +333,26 @@ Begin
 					PDFPrinter=x.PDFPrinter,PrintPreview=x.PrintPreview,
 					PrintAfterInsert=x.PrintAfterInsert,
 					PrintAfterUpdate=x.PrintAfterUpdate,
+					SendEMail=x.SendEMail,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [gen].[AppDocs] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
 						PrintFormName varchar(20),MaxCopies int,DefCopies int,
-						DifCopies int,PosCopies int,PDFPrinter bit,
+						DifCopies int,PosCopies int,PDFPrinter bit,SendEMail bit,
 						PrintPreview bit,PrintAfterInsert bit,PrintAfterUpdate bit) x
 				Where a.DocTyp=x.DocTyp	
 			Insert Into [gen].[AppDocs]
 				(DocTyp,Name,DocType,PrintFormName,MaxCopies,DefCopies,DifCopies,
 					PosCopies,PDFPrinter,PrintPreview,PrintAfterInsert,
-					PrintAfterUpdate,CreUser)
+					PrintAfterUpdate,SendEMail,CreUser)
 				Select x.DocTyp,x.Name,x.DocType,x.PrintFormName,x.MaxCopies,x.DefCopies,
 					x.DifCopies,x.PosCopies,x.PDFPrinter,x.PrintPreview,
-					x.PrintAfterInsert,x.PrintAfterUpdate,@UserLog
+					x.PrintAfterInsert,x.PrintAfterUpdate,x.SendEMail,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
 						PrintFormName varchar(20),MaxCopies int,DefCopies int,
-						DifCopies int,PosCopies int,PDFPrinter bit,
+						DifCopies int,PosCopies int,PDFPrinter bit,SendEMail bit,
 						PrintPreview bit,PrintAfterInsert bit,PrintAfterUpdate bit) x
 					Left Outer Join [gen].[AppDocs] y On x.DocTyp=y.DocTyp
 					Where y.DocTyp Is Null

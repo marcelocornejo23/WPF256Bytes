@@ -17,7 +17,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
-            Width="870" Height="490" CanUserAddRows="False" 
+            Width="900" Height="490" CanUserAddRows="False" 
             RowStyle="{DynamicResource DatagridRowAlternatingStyle}"
             Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.GroupStyle>
@@ -132,6 +132,8 @@
                     Header="IDN" Width="30" IsReadOnly="False"/>
                 <DataGridCheckBoxColumn Binding="{Binding PrintAfterEdit}" 
                     Header="IDE" Width="30" IsReadOnly="False"/>
+                <DataGridCheckBoxColumn Binding="{Binding SendEMail}" 
+                    Header="NOT" Width="30" IsReadOnly="False"/>                
             </DataGrid.Columns>
         </cc:ccDataGrid>
     </Grid>
