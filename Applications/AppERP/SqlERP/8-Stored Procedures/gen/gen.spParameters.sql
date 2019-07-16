@@ -46,6 +46,7 @@ Begin
 		PrintAfterInsert=isnull(z.PrintAfterInsert,0),
 		PrintAfterUpdate=isnull(z.PrintAfterUpdate,0),
 		PrintPreview=isnull(z.PrintPreview,0),
+		SendEMail=isnull(z.SendEMail,0),
 		a.IvaTasaID,a.IvaTasa,a.AccDeuID,a.AccAcrID,a.wsAfipFElect,
 		IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,
 		a.AccCheID,AccCheName=isnull(d.Name,''),
