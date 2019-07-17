@@ -36,7 +36,7 @@ namespace Wpf256.CustomControls
             try
             {
                 List<Edl256.edPrinterTray> oEntities = oBrl.GetList(PrintFormName,
-                   Wpf256.bcApplication._UserLog, Wpf256.bcApplication._ComputerName);
+                   Wpf256.bcApplication._ComputerName, Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

@@ -187,7 +187,6 @@ namespace EdlERP
     }
     #endregion
 
-
     #region dgAppDoc
     public class dgAppDoc : Edl256.dgRow
     {

@@ -126,6 +126,7 @@
     <Compile Include="General\cmAmountGroups.cs" />
     <Compile Include="General\cmAppDocs.cs" />
     <Compile Include="General\cmCities.cs" />
+    <Compile Include="General\cmEmailNotifications.cs" />
     <Compile Include="General\cmStates.cs" />
     <Compile Include="General\cmStdCauses.cs" />
     <Compile Include="General\cmDocNums.cs" />
