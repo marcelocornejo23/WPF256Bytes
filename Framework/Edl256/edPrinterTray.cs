@@ -13,5 +13,6 @@ namespace Edl256
         public string Location { get; set; }
         public string PrinterTrayName { get; set; }
         public bool IsDefault { get; set; }
+        public int OrdNum { get; set; }
     }
 }

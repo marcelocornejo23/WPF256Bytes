@@ -26,6 +26,7 @@ namespace Brl256
                     oEntity.PrinterName = dr["PrinterName"].ToString().Trim();
                     oEntity.Location = dr["Location"].ToString().Trim();
                     oEntity.IsDefault = Bdl256.fnHelper.ConvertToBool(dr["IsDefault"]);
+                    oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntities.Add(oEntity);
                 }
             }

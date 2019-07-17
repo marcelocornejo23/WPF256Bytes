@@ -24,7 +24,7 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region UpdList
-        public void UpdList(string PrintFormName, string PdfPrinter=null)
+        public void UpdList(string PrintFormName, string PdfPrinter = null)
         {
             if (String.IsNullOrWhiteSpace(PrintFormName))
                 PrintFormName = "GENERAL";
@@ -53,7 +53,7 @@ namespace Wpf256.CustomControls
                             ValStr1 = "",
                         });
                     }
-                    foreach (Edl256.edPrinterTray oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenBy(x => x.Location))
+                    foreach (Edl256.edPrinterTray oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenBy(x => x.OrdNum).ThenBy(x => x.Location))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
@@ -66,7 +66,7 @@ namespace Wpf256.CustomControls
                     val.SelectedValuePath = "Name";
                     val.DisplayMemberPath = "Name";
                     val.UpdList();
-                    if(val._oItems.Count==val.FirstItem)
+                    if (val._oItems.Count == val.FirstItem)
                     {
                         Index = val.FirstItem;
                     }
@@ -75,7 +75,7 @@ namespace Wpf256.CustomControls
                         // en caso de existir mas de un impresora, si el formulario indica que debe
                         // utilizarce la impresora de pdf, elige esta impresora, sino la proxima 
                         // siguiente de acuerdo a su ubicacion fisica
-                        if (val._oItems.Count >= val.FirstItem+1 & IsEnabledPDFPrinter)
+                        if (val._oItems.Count >= val.FirstItem + 1 & IsEnabledPDFPrinter)
                         {
                             Index = PdfPrinter == "YES" ? val.FirstItem : val.FirstItem + 1;
                         }

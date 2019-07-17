@@ -12,14 +12,16 @@ GO
 Create Procedure [dbo].[uspGetPrinterTrays]
 (
 	@PrintFormName varchar(20),
-	@UserLog varchar(20),@ComputerName varchar(20)
+	@ComputerName varchar(20),
+	@UserLog varchar(20)
 )
 As
 Begin
 	Declare @UserGroupName varchar(20),
 		@PrintServerID int,@PrintServer varchar(20),
 		@UserGroupID int,@ComputerID int,
-		@PrintTrayID int,@PrintFormID int
+		@PrintTrayID int,@PrintFormID int,
+		@ComputerLocation varchar(50)
 	If @UserLog<>''
 		Set @UserGroupName=(Select b.Name From [dbo].[Users] a
 			Left Outer Join [dbo].[UserGroups] b On a.UserGroupID=b.UserGroupID
@@ -48,8 +50,9 @@ Begin
 	Set @UserGroupID=(Select UserGroupID From [dbo].[UserGroups]
 		Where Name=@UserGroupName)
 	If @UserGroupID Is Null Set @UserGroupID=0
-	Set @ComputerID=(Select ComputerID From [dbo].[Computers]
-		Where Name=@ComputerName)
+	Select @ComputerID=ComputerID,@ComputerLocation=Location
+		From [dbo].[Computers]
+		Where Name=@ComputerName
 	If @ComputerID Is Null Set @ComputerID=0
 	Set @PrintTrayID=(Select PrintTrayID From [dbo].[ComputerForms]
 		Where PrintFormID=@PrintFormID and ComputerID=@ComputerID)
@@ -66,13 +69,17 @@ Begin
 		End
 	Select PrintTrayID,PrinterName,Location,IsDefault=1,
 		PrinterTrayName=case when @PrintServer='' then '' else
-			'\\'+@PrintServer+'\' end+PrinterName
+			'\\'+@PrintServer+'\' end+PrinterName,
+		OrdNum=case when rtrim(@ComputerLocation)=rtrim(Location)
+			then 0 else 1 end
 		From [dbo].[vPrinterTrays]
 		Where PrintTrayID=@PrintTrayID and Active=1
 	Union
 	Select PrintTrayID,PrinterName,Location,IsDefault=0,
 		PrinterTrayName=case when @PrintServer='' then '' else
-			'\\'+@PrintServer+'\' end+PrinterName
+			'\\'+@PrintServer+'\' end+PrinterName,
+		OrdNum=case when rtrim(@ComputerLocation)=rtrim(Location)
+			then 0 else 1 end
 		From [dbo].[vPrinterTrays]
 		Where PrintFormName=@PrintFormName
 			and PrintTrayID<>@PrintTrayID 

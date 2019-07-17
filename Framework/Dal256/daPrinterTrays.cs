@@ -20,8 +20,8 @@ namespace Dal256
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("PrintFormName", SqlDbType.VarChar).Value = PrintFormName;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 oCmd.Parameters.Add("@ComputerName", SqlDbType.VarChar).Value = ComputerName;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
                     oCon.Open();
