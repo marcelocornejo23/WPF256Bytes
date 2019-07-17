@@ -1032,7 +1032,8 @@ namespace Wpf256
                         if (Preview)
                         {
                             bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
-                            oCR.PrintOptions.PrinterName = obj.PrnTrayName;
+                            //oCR.PrintOptions.NoPrinter = false;
+                            //oCR.PrintOptions.PrinterName = obj.PrnTrayName;
                             #region Genera y Abre la Ventana Visor del Reporte
                             if (!_ReportVisible)
                             {
@@ -1127,6 +1128,7 @@ namespace Wpf256
                             }
                             else
                             {
+                                oCR.PrintOptions.NoPrinter = false;
                                 oCR.PrintOptions.PrinterName = obj.PrnTrayName;
                                 oCR.PrintToPrinter(objRep.PrnCopies, false, 
                                     objRep.PrnParcial ? objRep.PrnPageIni : 0, 

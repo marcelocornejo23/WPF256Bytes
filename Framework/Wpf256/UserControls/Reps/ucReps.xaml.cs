@@ -199,6 +199,7 @@ namespace Wpf256
                                 oCR.PrintOptions.PaperOrientation = PaperOrientation.Portrait;
                             else
                                 oCR.PrintOptions.PaperOrientation = PaperOrientation.Landscape;
+                            oCR.PrintOptions.NoPrinter = false;
                             oCR.PrintOptions.PrinterName = val.SelectedValue.ToString();
                             oCR.PrintToPrinter(obj.PrnCopies, false, obj.PrnParcial ? obj.PrnPageIni : 0, obj.PrnParcial ? obj.PrnPageEnd : 0);
                             break;

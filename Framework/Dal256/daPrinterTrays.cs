@@ -10,7 +10,7 @@ namespace Dal256
     public class daPrinterTrays : Bdl256.bdINPC
     {
         #region GetList
-        public DataTable GetList(string PrintFormName, string UserLog, string ComputerName)
+        public DataTable GetList(string PrintFormName, string ComputerName, string UserLog)
         {
             DataTable dt = new DataTable();
             try

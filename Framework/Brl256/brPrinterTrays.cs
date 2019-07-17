@@ -11,13 +11,13 @@ namespace Brl256
     public class brPrinterTrays
     {
         #region GetList
-        public List<Edl256.edPrinterTray> GetList(string PrintFormName, string UserLog, string ComputerName)
+        public List<Edl256.edPrinterTray> GetList(string PrintFormName, string ComputerName, string UserLog)
         {
             List<Edl256.edPrinterTray> oEntities = new List<Edl256.edPrinterTray>();
             try
             {
                 Dal256.daPrinterTrays oDal = new Dal256.daPrinterTrays();
-                DataTable dt = oDal.GetList(PrintFormName, UserLog, ComputerName);
+                DataTable dt = oDal.GetList(PrintFormName, ComputerName, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     Edl256.edPrinterTray oEntity = new Edl256.edPrinterTray();

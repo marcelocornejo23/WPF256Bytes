@@ -262,6 +262,7 @@
     <None Include="8-Stored Procedures\acc\acc.spRetIngBrutos.sql" />
     <None Include="4-Triggers Foreing Key\sal\sal.trInvDesCheck.sql" />
     <None Include="2-Tables\gen\gen.tbAppInfs.sql" />
+    <None Include="2-Tables\gen\gen.tbAppEmails.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

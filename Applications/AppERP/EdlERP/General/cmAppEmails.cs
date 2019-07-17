@@ -9,9 +9,8 @@ namespace EdlERP
     #region enEmailNotification
     public class enEmailNotification
     {
-        public string InfType;
+        public string InfTyp;
         public string DocTyp;
-        public string EntityType;
         public int EntityID;
         public string Email;
         public bool Active;
@@ -75,7 +74,6 @@ namespace EdlERP
         private string _inftyp;
         private string _doctyp;
         private string _infname;
-        private string _entitytype;
         private int _entityid;
 
         #region Properties
@@ -107,16 +105,6 @@ namespace EdlERP
                 RaisePropertyChanged("UniqueID");
             }
         }
-        public string EntityType
-        {
-            get { return _entitytype; }
-            set
-            {
-                _doctyp = value;
-                RaisePropertyChanged("EntityType");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
         public int EntityID
         {
             get { return _entityid; }
@@ -133,7 +121,6 @@ namespace EdlERP
             {
                 return (String.IsNullOrEmpty(InfTyp) ? "" : InfTyp.ToString()) + "," +
                     (String.IsNullOrEmpty(DocTyp) ? "" : DocTyp.ToString()) + "," +
-                    (String.IsNullOrEmpty(EntityType) ? "" : EntityType.ToString()) + "," +
                     EntityID.ToString();
             }
         }
@@ -169,10 +156,34 @@ namespace EdlERP
     }
     #endregion
 
-    #region AppEmailNotification
-    public class AppEmailNotification : Edl256.cmBaseINPC
+    #region AppEmails
+    public class AppEmails : Edl256.cmBaseINPC
     {
         public Edl256.FullObservableCollection<dgEntityContact> Contacts = new Edl256.FullObservableCollection<dgEntityContact>();
+        public List<enEmailNotification> Emails = new List<enEmailNotification>();
+
+        public AppEmails()
+        {
+            Contacts.CollectionChanged += Contacts_CollectionChanged;
+        }
+
+        private void Contacts_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            Emails.Clear();
+            foreach (dgEntityContact item in Contacts)
+            {
+                foreach (dgEmailContact email in item.Emails)
+                {
+                    Emails.Add(new enEmailNotification() {
+                        InfTyp=item.InfTyp,
+                        DocTyp=item.DocTyp,
+                        EntityID=item.EntityID,
+                        Email=email.Email,
+                        Active=email.Active
+                    });
+                }
+            }
+        }
 
         #region ResetList
         public override void ResetList()
