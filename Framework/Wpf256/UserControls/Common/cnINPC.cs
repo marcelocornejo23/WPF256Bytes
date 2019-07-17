@@ -994,11 +994,10 @@ namespace Wpf256
             {
                 foreach (ccBtnToolBar tbBtn in ControlsHelper.FindVisualChildren<ccBtnToolBar>(ucParentToolBar))
                 {
-                    if (tbBtn.Name == "tbEmail")
+                    if (tbBtn.Name == "tbContact" || tbBtn.Name == "tbEmail")
                     {
                         Edl256.enDocParams par = (Edl256.enDocParams)_oParameters;
-                        tbBtn.Visibility = par.SendEMail ? Visibility.Visible : Visibility.Hidden;
-                        break;
+                        tbBtn.Visibility = par.SendEMail ? Visibility.Visible : Visibility.Collapsed;
                     }
                 }
             }

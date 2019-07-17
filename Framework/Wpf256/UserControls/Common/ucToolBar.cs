@@ -183,8 +183,9 @@ namespace Wpf256
                             if (cbo.Name == "PrnDocCopie") cbo.Visibility = btnVisibilityReport;
                         }
                         break;
+                    case "tbContact":
                     case "tbEmail":
-                        tbBtn.Visibility = Visibility.Hidden;
+                        tbBtn.Visibility = Visibility.Collapsed;
                         break;
                     case "tbAudit":
                         tbBtn.Visibility = btnVisibilityAudit;
@@ -303,6 +304,7 @@ namespace Wpf256
                             }
                         }
                         break;
+                    case "tbContact":
                     case "tbEmail":
                         btnEnabled = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Init
                             || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0);
