@@ -421,7 +421,7 @@ Return
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),b.CustTypeID,
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			SPersonID=0,SPersonName='',
+			SPersonID=b.SPersonID,SPersonName=isnull(w.name,''),
 			AmountSal=sum((a.AmountDoc-a.AmountPay-a.AmountPan)*-1)
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
