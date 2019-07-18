@@ -117,6 +117,7 @@
     <Compile Include="Finanzas\daTransTBook.cs" />
     <Compile Include="General\daAdmDocs.cs" />
     <Compile Include="General\daAppDocs.cs" />
+    <Compile Include="General\daAppEmails.cs" />
     <Compile Include="General\daCities.cs" />
     <Compile Include="General\daDocCauses.cs" />
     <Compile Include="General\daDocNums.cs" />
