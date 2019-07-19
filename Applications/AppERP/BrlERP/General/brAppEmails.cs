@@ -4,15 +4,15 @@ using System.Text;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 
 namespace BrlERP
 {
     public class brAppCrudEmails
     {
         #region GetList
-        public EdlERP.AppEmails GetList(string EntityType, int EntityID, string UserLog)
+        public void GetList(EdlERP.AppEmails oEmails, string EntityType, int EntityID, string UserLog)
         {
-            EdlERP.AppEmails oEmails = new EdlERP.AppEmails();
             List<EdlERP.dgEntityContact> oEntities = new List<EdlERP.dgEntityContact>();
             try
             {
@@ -27,7 +27,7 @@ namespace BrlERP
                     oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
                     oEntity.InfName = dr["InfName"].ToString().Trim();
                     oEntity.EntityID = Convert.ToInt32(dr["EntityID"].ToString());
-                    if (InfTyp != oEntity.InfTyp || DocTyp == oEntity.DocTyp)
+                    if (InfTyp != oEntity.InfTyp || DocTyp != oEntity.DocTyp)
                     {
                         InfTyp = oEntity.InfTyp;
                         DocTyp = oEntity.DocTyp;
@@ -52,8 +52,8 @@ namespace BrlERP
             {
                 throw ex;
             }
-            return oEmails;
-        }
+            oEmails.Contacts.AddRange(oEntities.OrderBy(x => x.InfName).ToList());
+        }        
         #endregion
     }
 }

@@ -469,6 +469,7 @@ namespace EdlERP
         public Edl256.FullObservableCollection<dgAdmDocSupp> AdmDocs = new Edl256.FullObservableCollection<dgAdmDocSupp>();
         public Edl256.FullObservableCollection<dgTaxes> Taxes = new Edl256.FullObservableCollection<dgTaxes>();
         public Edl256.FullObservableCollection<dgRetencionesIBSupp> RetencionesIB = new Edl256.FullObservableCollection<dgRetencionesIBSupp>();
+        public EdlERP.AppEmails Notifications = new AppEmails();
 
         #region ResetList
         public override void ResetList()

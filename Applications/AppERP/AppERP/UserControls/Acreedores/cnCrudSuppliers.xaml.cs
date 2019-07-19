@@ -19,6 +19,7 @@ namespace AppERP
     {
         private bool Tab1Refresh = false;
         private bool Tab2Refresh = false;
+        private bool Tab3Refresh = false;
         public cnCrudSuppliers()
         {
             _UpdateTabDetail = true;
@@ -35,6 +36,7 @@ namespace AppERP
             dtgRetencionesIB.ItemsSource = obj.RetencionesIB;
             dtgAdmDocs.ItemsSource = obj.AdmDocs;
             dtgTaxes.ItemsSource = obj.Taxes;
+            dtgAppEmails.ItemsSource = obj.Notifications.Contacts;
         }
 
         #region ItemDetails
@@ -42,6 +44,7 @@ namespace AppERP
         {
             Tab1Refresh = false;
             Tab2Refresh = false;
+            Tab3Refresh = false;
         }
         public override void ItemDetailNew()
         {
@@ -52,6 +55,8 @@ namespace AppERP
                 oBrl.GetSubAccounts(obj.SubAccounts, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetAdmDocs(obj.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetRetencionesIB(obj.RetencionesIB, 0, Wpf256.bcApplication._UserLog);
+                BrlERP.brAppCrudEmails oBrn = new BrlERP.brAppCrudEmails();
+                oBrn.GetList(obj.Notifications, "P", obj.SupplierID, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -70,6 +75,7 @@ namespace AppERP
                     {
                         GetDetail(obj, oBrl, "Tab1");
                         GetDetail(obj, oBrl, "Tab2");
+                        GetDetail(obj, oBrl, "Tab3");
                     }
                     else
                     {
@@ -102,6 +108,14 @@ namespace AppERP
                         Tab2Refresh = true;
                         oBrl.GetTaxes(obj.Taxes, obj.SupplierID, Wpf256.bcApplication._UserLog);
                         oBrl.GetRetencionesIB(obj.RetencionesIB, obj.SupplierID, Wpf256.bcApplication._UserLog);
+                    }
+                    break;
+                case "Tab3":
+                    if (!Tab3Refresh)
+                    {
+                        Tab3Refresh = true;
+                        BrlERP.brAppCrudEmails oBrn = new BrlERP.brAppCrudEmails();
+                        oBrn.GetList(obj.Notifications, "P", obj.SupplierID, Wpf256.bcApplication._UserLog);
                     }
                     break;
             }
