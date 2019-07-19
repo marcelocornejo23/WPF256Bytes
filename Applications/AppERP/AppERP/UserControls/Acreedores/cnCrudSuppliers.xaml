@@ -13,11 +13,13 @@
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
         <TabControl x:Name="tabChildForm"  Background="Transparent">
-            <cc:bcTabItem x:Name="Tab0" Header="Datos Principales"
-                Style="{DynamicResource TabItemFormStyle}">
+            <cc:bcTabItem x:Name="Tab0" Header="Principales"
+                Style="{DynamicResource TamItemFormStyle}">
                 <Grid x:Name="grdChildForm0" Background="Transparent">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="10px"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
@@ -121,8 +123,8 @@
                         Style="{DynamicResource genNoteHStyle}"/>
                 </Grid>
             </cc:bcTabItem>
-            <cc:bcTabItem x:Name="Tab1" Header="Datos Adicionales"
-                Style="{DynamicResource TabItemFormStyle}">
+            <cc:bcTabItem x:Name="Tab1" Header="Adicionales"
+                Style="{DynamicResource TamItemFormStyle}">
                 <Grid x:Name="grdChildForm1" Background="Transparent">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="10px"/>
@@ -139,7 +141,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>                        
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_Name" 
                         Key="Nombre:" valWidth="270"
@@ -209,7 +212,7 @@
                         Key="Descuento Financiero:" lblWidth="115"    
                         cntTabOrder="3"
                         valBinding="True" cntMargin="145,0,0,0"     
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>                    
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
                     <erp:ccCboBanks Grid.Row="7" x:Name="BankID" 
                         cntTabOrder="14"
                         valBinding="true" 
@@ -228,7 +231,7 @@
                         valBinding="true" lblWidth="140" 
                         valWidth="330" txtHeight="40"
                         Style="{DynamicResource genNoteHStyle}"/>
-                    
+
                     <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="11" 
                             Margin="10,10,10,10" cntIsRequired="False"
                             Width="430" Height="80"
@@ -268,7 +271,7 @@
                                             UpdateSourceTrigger=PropertyChanged}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>                           
+                            </cc:dgTemplateColumn>
                             <DataGridCheckBoxColumn Binding="{Binding Active}" 
                                 Header="ACT" Width="30" IsReadOnly="False"/>
                             <DataGridCheckBoxColumn Binding="{Binding IsDefault}" IsReadOnly="False"                  
@@ -276,9 +279,9 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                 </Grid>
-            </cc:bcTabItem>            
-            <cc:bcTabItem x:Name="Tab2" Header="Datos Impositivos"
-                Style="{DynamicResource TabItemFormStyle}">
+            </cc:bcTabItem>
+            <cc:bcTabItem x:Name="Tab2" Header="Impositivos"
+                Style="{DynamicResource TamItemFormStyle}">
                 <Grid x:Name="grdChildForm2" Background="Transparent">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="10px"/>
@@ -297,10 +300,6 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>                        
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="TaxName" 
                         Key="Razon Social:" 
@@ -369,7 +368,7 @@
                     <cc:ccLblTextBox Grid.Row="7" x:Name="GciaExcPer" 
                         Key="Porcentaje:" valBinding="true"
                         cntMargin="285,0,0,0"   
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>                    
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
 
 
                     <erp:ccCboAccounts Grid.Row="9" x:Name="AccDeuID" 
@@ -433,7 +432,7 @@
                             </cc:dgTemplateColumn>
                             <DataGridCheckBoxColumn Binding="{Binding Active}" 
                                 Header="ACT" Width="30" IsReadOnly="False"/>
-                        </DataGrid.Columns>                        
+                        </DataGrid.Columns>
                     </cc:ceDataGrid>
 
                     <cc:ceDataGrid x:Name="dtgRetencionesIB" Grid.Row="13" Margin="10,10,10,10"
@@ -469,7 +468,7 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>                            
+                            </cc:dgTemplateColumn>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
 

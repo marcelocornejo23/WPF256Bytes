@@ -14,12 +14,11 @@
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
         <TabControl x:Name="tabChildForm" Background="Transparent">
-            <cc:bcTabItem x:Name="Tab0" Header="Datos Principales"
-                Style="{DynamicResource TabItemFormStyle}">
+            <cc:bcTabItem x:Name="Tab0" Header="Principales"
+                Style="{DynamicResource TamItemFormStyle}">
                 <Grid x:Name="grdChildForm0" Background="Transparent">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="10px"/>
-                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
@@ -120,20 +119,19 @@
                     <cc:ccLblDatePicker Grid.Row="12" x:Name="VacationsDateEnd" 
                         Key="Hasta:" lblWidth="50" cntMargin="250,0,0,0"
                         cntTabOrder="17" valBinding="True"
-                        Style="{DynamicResource wpfDateStyle}"/>                    
+                        Style="{DynamicResource wpfDateStyle}"/>
                     <cc:ccLblTextBox Grid.Row="13" x:Name="Note" 
                         cntTabOrder="18" 
                         valBinding="true" 
                         Style="{DynamicResource genNoteHStyle}"/>
                 </Grid>
             </cc:bcTabItem>
-            <cc:bcTabItem x:Name="Tab1" Header="Datos Adicionales"
-                Style="{DynamicResource TabItemFormStyle}">
+            <cc:bcTabItem x:Name="Tab1" Header="Adicionales"
+                Style="{DynamicResource TamItemFormStyle}">
                 <Grid x:Name="grdChildForm1" Background="Transparent">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="10px"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>                        
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
@@ -146,7 +144,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>                        
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_Name" 
                         Key="Nombre:" valWidth="270"
@@ -289,16 +288,20 @@
                             <DataGridCheckBoxColumn Binding="{Binding Active}" IsReadOnly="False"                  
                                 Header="ACT" Width="30"/>
                             <DataGridCheckBoxColumn Binding="{Binding IsDefault}" IsReadOnly="False"                  
-                                Header="DEF" Width="30"/>                            
+                                Header="DEF" Width="30"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                 </Grid>
             </cc:bcTabItem>
-            <cc:bcTabItem x:Name="Tab2" Header="Datos Impositivos"
-                Style="{DynamicResource TabItemFormStyle}">
+            <cc:bcTabItem x:Name="Tab2" Header="Impositivos"
+                Style="{DynamicResource TamItemFormStyle}">
                 <Grid x:Name="grdChildForm2" Background="Transparent">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="10px"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
@@ -360,7 +363,7 @@
                         valBinding="true" 
                         valWidth="200"         
                         Style="{DynamicResource accAccountStyle}"/>
-                    
+
                     <cc:ceDataGrid x:Name="dtgPercepcionesIB" Grid.Row="8" Margin="10,10,10,10" 
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             Width="330" Height="80" cntIsRequired="False"
@@ -368,7 +371,7 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding TaxName}" 
                                 Header="PERCEPCIONES DE INGRESOS BRUTOS" Width="253" IsReadOnly="True"
-                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                            
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <cc:dgTemplateColumn Header="TASA" Width="40" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
