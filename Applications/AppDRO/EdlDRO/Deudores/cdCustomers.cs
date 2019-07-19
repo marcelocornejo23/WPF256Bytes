@@ -117,6 +117,7 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<EdlERP.dgTaxes> Taxes = new Edl256.FullObservableCollection<EdlERP.dgTaxes>();
         public Edl256.FullObservableCollection<EdlDRO.dgLogAgentCust> LogAgents = new Edl256.FullObservableCollection<EdlDRO.dgLogAgentCust>();
         public Edl256.FullObservableCollection<EdlDRO.dgBusinessAgentCust> BusinessAgents = new Edl256.FullObservableCollection<EdlDRO.dgBusinessAgentCust>();
+        public EdlERP.AppEmails Notifications = new EdlERP.AppEmails();
 
         #region ResetList
         public override void ResetList()

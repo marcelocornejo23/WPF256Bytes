@@ -667,6 +667,35 @@
                     </cc:ceDataGrid>
                 </Grid>
             </cc:bcTabItem>
+            <cc:bcTabItem x:Name="Tab5" Header="Notificaciones"
+                Style="{DynamicResource TamItemFormStyle}">
+                <Grid x:Name="grdChildForm5" Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10px"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="w_Name" 
+                        Key="Nombre:"
+                        lblWidth="45" valWidth="440"
+                        valBinding="True" cntMargin="10,0,0,0" 
+                        Style="{DynamicResource LbvTextBlockStyle}"/>
+                    <cc:ceDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
+                            CanUserAddRows="False" CanUserDeleteRows="False"
+                            Width="490" Height="200" cntIsRequired="False"
+                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding InfName}" 
+                                Header="COMPROBANTE" Width="150" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding EmailAddresses}" 
+                                Header="EMAILS" Width="303" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        </DataGrid.Columns>
+                    </cc:ceDataGrid>
+                </Grid>
+            </cc:bcTabItem>
         </TabControl>            
     </Grid>
 </ui:cnCRUD>

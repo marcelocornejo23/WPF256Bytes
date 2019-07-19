@@ -63,6 +63,7 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<EdlERP.dgRetencionesIBSupp> RetencionesIB = new Edl256.FullObservableCollection<EdlERP.dgRetencionesIBSupp>();
         public Edl256.FullObservableCollection<EdlDRO.dgLogAgentSupp> LogAgents = new Edl256.FullObservableCollection<EdlDRO.dgLogAgentSupp>();
         public Edl256.FullObservableCollection<EdlDRO.dgLaboratoriesSupp> Laboratories = new Edl256.FullObservableCollection<EdlDRO.dgLaboratoriesSupp>();
+        public EdlERP.AppEmails Notifications = new EdlERP.AppEmails();
 
         #region ResetList
         public override void ResetList()
