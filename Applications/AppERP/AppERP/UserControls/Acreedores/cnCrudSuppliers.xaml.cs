@@ -36,7 +36,7 @@ namespace AppERP
             dtgRetencionesIB.ItemsSource = obj.RetencionesIB;
             dtgAdmDocs.ItemsSource = obj.AdmDocs;
             dtgTaxes.ItemsSource = obj.Taxes;
-            dtgAppEmails.ItemsSource = obj.Notifications.Contacts;
+            dtgAppEmails.ItemsSource = obj.Notifications;
         }
 
         #region ItemDetails

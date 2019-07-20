@@ -164,11 +164,14 @@ namespace Wpf256.CustomControls
             FirstColumnEditable = -1;
             foreach (DataGridColumn dc in Columns)
             {
-                if (!dc.IsReadOnly & dc.Visibility == Visibility.Visible)
+                if (dc.GetType().Name != "DataGridCheckBoxColumn")
                 {
-                    if (FirstColumnEditable == -1)
-                        FirstColumnEditable = dc.DisplayIndex;
-                    LastColumnEditable = dc.DisplayIndex;
+                    if (!dc.IsReadOnly & dc.Visibility == Visibility.Visible)
+                    {
+                        if (FirstColumnEditable == -1)
+                            FirstColumnEditable = dc.DisplayIndex;
+                        LastColumnEditable = dc.DisplayIndex;
+                    }
                 }
             }
         }
@@ -744,7 +747,6 @@ namespace Wpf256.CustomControls
         #region OnPreviewKeyDown
         private void OnPreviewKeyDown(object sender, KeyEventArgs e)
         {
-
             if (CurrentCell.Column != null)
             {
                 if (CanUserDeleteRows & e.Key == Key.Delete & CurrentCell.Column.DisplayIndex == FirstColumnEditable & !IsEditing)

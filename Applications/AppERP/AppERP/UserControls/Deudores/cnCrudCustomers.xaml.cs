@@ -38,7 +38,7 @@ namespace AppERP
             dtgPercepcionesIB.ItemsSource = obj.PercepcionesIB;
             dtgAdmDocs.ItemsSource = obj.AdmDocs;
             dtgTaxes.ItemsSource = obj.Taxes;
-            dtgAppEmails.ItemsSource = obj.Notifications.Contacts;
+            dtgAppEmails.ItemsSource = obj.Notifications;
         }
 
         #region ItemDetails
@@ -187,6 +187,45 @@ namespace AppERP
         }
         #endregion
 
+        #region dtgAppEmails_MouseDoubleClick
+        private void dtgAppEmails_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) && !(dep is DataGridRow))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep != null && dep is DataGridRow)
+            {
+                DataGridRow row = dep as DataGridRow;
+                if (row.Height == 40 || row.Height == 160)
+                {
+                    if (row.DetailsVisibility == Visibility.Collapsed)
+                    {
+                        row.Height = 160;
+                        row.DetailsVisibility = Visibility.Visible;
+                    }
+                    else
+                    {
+                        row.Height = 40;
+                        row.DetailsVisibility = Visibility.Collapsed;
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region dtgAppEmails_RowDetailsVisibilityChanged
+        private void dtgAppEmails_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+            foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+            {
+                dtg.ItemsSource = obj.Notifications[dtgAppEmails.SelectedIndex].Emails;
+            }
+        }
+        #endregion
         public override void Debug()
         {
             EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;

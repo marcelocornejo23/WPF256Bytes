@@ -11,7 +11,7 @@ namespace BrlERP
     public class brAppCrudEmails
     {
         #region GetList
-        public void GetList(EdlERP.AppEmails oEmails, string EntityType, int EntityID, string UserLog)
+        public void GetList(Edl256.FullObservableCollection<EdlERP.dgEntityContact> oCollection, string EntityType, int EntityID, string UserLog)
         {
             List<EdlERP.dgEntityContact> oEntities = new List<EdlERP.dgEntityContact>();
             try
@@ -52,7 +52,7 @@ namespace BrlERP
             {
                 throw ex;
             }
-            oEmails.Contacts.AddRange(oEntities.OrderBy(x => x.InfName).ToList());
+            oCollection.AddRange(oEntities.OrderBy(x => x.InfName).ToList());
         }        
         #endregion
     }

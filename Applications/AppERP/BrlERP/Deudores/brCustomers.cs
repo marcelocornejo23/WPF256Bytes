@@ -344,6 +344,8 @@ namespace BrlERP
             string RetVal = "";
             try
             {
+                EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)oEntity;
+                obj.SetEmails();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
@@ -370,6 +372,8 @@ namespace BrlERP
             int Flag = -1;
             try
             {
+                EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)oEntity;
+                obj.SetEmails();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
@@ -377,6 +381,7 @@ namespace BrlERP
                 string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeCust";
                 string XmlPathPercepcionesIB = XmlPath + "/PercepcionesIB/dgPercepcionesIBCust";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
+                string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
                 Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathSubAccounts, 
                     XmlPathAdmDocs, XmlPathFacTypes,
                     XmlPathPercepcionesIB, XmlPathTaxes, UserLog);

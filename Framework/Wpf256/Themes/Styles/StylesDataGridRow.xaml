@@ -34,7 +34,12 @@
            BasedOn="{StaticResource DataGridRowBaseStyle}">
         <Setter Property="Height" Value="20"/>
     </Style>
-    
+
+    <Style x:Key="DataGridRowDoubleStyle" TargetType="{x:Type DataGridRow}"
+           BasedOn="{StaticResource DataGridRowBaseStyle}">
+        <Setter Property="Height" Value="40"/>
+    </Style>
+
     <Style x:Key="DataGridBorRowHeaderStyle" TargetType="{x:Type Border}">
         <Setter Property="Background" Value="{DynamicResource ScrollBarBackgroundBrush}"/>
         <Setter Property="BorderBrush" Value="Black"/>

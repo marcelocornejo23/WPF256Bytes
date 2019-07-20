@@ -21,7 +21,7 @@ namespace EdlERP
     public class dgEmailContact : Edl256.dgRow
     {
         private string _email;
-        private bool _active;
+        private bool _active=true;
 
         #region Properties
         public bool Active
@@ -153,44 +153,6 @@ namespace EdlERP
                 return RetVal;
             }
         }
-    }
-    #endregion
-
-    #region AppEmails
-    public class AppEmails : Edl256.cmBaseINPC
-    {
-        public Edl256.FullObservableCollection<dgEntityContact> Contacts = new Edl256.FullObservableCollection<dgEntityContact>();
-        public List<enEmailNotification> Emails = new List<enEmailNotification>();
-
-        public AppEmails()
-        {
-            Contacts.CollectionChanged += Contacts_CollectionChanged;
-        }
-
-        private void Contacts_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            Emails.Clear();
-            foreach (dgEntityContact item in Contacts)
-            {
-                foreach (dgEmailContact email in item.Emails)
-                {
-                    Emails.Add(new enEmailNotification() {
-                        InfTyp=item.InfTyp,
-                        DocTyp=item.DocTyp,
-                        EntityID=item.EntityID,
-                        Email=email.Email,
-                        Active=email.Active
-                    });
-                }
-            }
-        }
-
-        #region ResetList
-        public override void ResetList()
-        {
-            if (Contacts != null) Contacts.Clear();
-        }
-        #endregion
     }
     #endregion
 }

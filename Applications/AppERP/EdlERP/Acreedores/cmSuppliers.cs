@@ -469,7 +469,32 @@ namespace EdlERP
         public Edl256.FullObservableCollection<dgAdmDocSupp> AdmDocs = new Edl256.FullObservableCollection<dgAdmDocSupp>();
         public Edl256.FullObservableCollection<dgTaxes> Taxes = new Edl256.FullObservableCollection<dgTaxes>();
         public Edl256.FullObservableCollection<dgRetencionesIBSupp> RetencionesIB = new Edl256.FullObservableCollection<dgRetencionesIBSupp>();
-        public EdlERP.AppEmails Notifications = new AppEmails();
+        public Edl256.FullObservableCollection<dgEntityContact> Notifications = new Edl256.FullObservableCollection<dgEntityContact>();
+        public List<enEmailNotification> Emails = new List<enEmailNotification>();
+
+        #region SetEmails
+        public void SetEmails()
+        {
+            Emails.Clear();
+            foreach (dgEntityContact item in Notifications)
+            {
+                foreach (dgEmailContact email in item.Emails)
+                {
+                    if (!String.IsNullOrEmpty(email.Email))
+                    {
+                        Emails.Add(new enEmailNotification()
+                        {
+                            InfTyp = item.InfTyp,
+                            DocTyp = item.DocTyp,
+                            EntityID = item.EntityID,
+                            Email = email.Email,
+                            Active = email.Active
+                        });
+                    }
+                }
+            }
+        }
+        #endregion
 
         #region ResetList
         public override void ResetList()
