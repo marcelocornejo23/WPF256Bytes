@@ -264,6 +264,8 @@
     <None Include="2-Tables\gen\gen.tbAppInfs.sql" />
     <None Include="2-Tables\gen\gen.tbAppEmails.sql" />
     <None Include="8-Stored Procedures\gen\gen.spAppEmail.sql" />
+    <None Include="8-Stored Procedures\gen\gen.spAppEmailCust.sql" />
+    <None Include="8-Stored Procedures\gen\gen.spAppEmailSupp.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

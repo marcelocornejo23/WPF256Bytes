@@ -57,8 +57,6 @@ namespace AppERP
                 oBrl.GetSubAccounts(obj.SubAccounts, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetAdmDocs(obj.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetPercepcionesIB(obj.PercepcionesIB, 0, Wpf256.bcApplication._UserLog);
-                BrlERP.brAppCrudEmails oBrn = new BrlERP.brAppCrudEmails();
-                oBrn.GetList(obj.Notifications, "C", obj.CustomerID, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -117,8 +115,7 @@ namespace AppERP
                     if (!Tab3Refresh)
                     {
                         Tab3Refresh = true;
-                        BrlERP.brAppCrudEmails oBrn = new BrlERP.brAppCrudEmails();
-                        oBrn.GetList(obj.Notifications, "C", obj.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetEmails(obj.Notifications, obj.CustomerID, Wpf256.bcApplication._UserLog);
                     }
                     break;
             }

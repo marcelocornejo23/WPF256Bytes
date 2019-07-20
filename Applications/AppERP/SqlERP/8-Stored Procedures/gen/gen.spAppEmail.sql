@@ -4,10 +4,8 @@
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[gen].[uspUpdDocsAppEmails]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [gen].[uspUpdDocsAppEmails]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[gen].[uspGetCrudAppEmails]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [gen].[uspGetCrudAppEmails]
 GO
+
 Create Procedure [gen].[uspGetDocsAppEmails] 
 (
 	@InfTyp char(1),@DocTyp char(2),
@@ -86,40 +84,6 @@ Begin
 		Set @Flag=-1
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Procedure [gen].[uspGetCrudAppEmails] 
-(
-	@EntityType char(1),@EntityID int,
-	@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Select InfTyp='D',a.DocTyp,InfName=a.Name,
-			EntityID=@EntityID,Email=isnull(b.Email,''),
-			Active=isnull(b.Active,1)
-			From [gen].[AppDocs] a
-			Left Outer Join [gen].[AppEmails] b On InfTyp='D'
-				and a.DocTyp=b.DocTyp and b.EntityID=@EntityID
-			Where a.SendEmail=1 and case 
-				when @EntityType='C' and a.DocType='DEUDORES' then 1
-				when @EntityType='C' and a.DocType='VENTAS' then 1
-				when @EntityType='P' and a.DocType='ACREEDORES' then 1
-				when @EntityType='P' and a.DocType='COMPRAS' then 1
-				else 0 end=1
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
