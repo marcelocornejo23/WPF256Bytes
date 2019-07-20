@@ -337,6 +337,52 @@ namespace BrlDRO
         }
         #endregion
 
+        #region GetEmails
+        public void GetEmails(Edl256.FullObservableCollection<EdlERP.dgEntityContact> oCollection, int EntityID, string UserLog)
+        {
+            List<EdlERP.dgEntityContact> oEntities = new List<EdlERP.dgEntityContact>();
+            try
+            {
+                string InfTyp = "";
+                string DocTyp = "";
+                DalDRO.daCustomers oDal = new DalDRO.daCustomers();
+                DataTable dt = oDal.GetEmails(EntityID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgEntityContact oEntity = new EdlERP.dgEntityContact();
+                    oEntity.InfTyp = dr["InfTyp"].ToString().Trim();
+                    oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.InfName = dr["InfName"].ToString().Trim();
+                    oEntity.EntityID = Convert.ToInt32(dr["EntityID"].ToString());
+                    if (InfTyp != oEntity.InfTyp || DocTyp != oEntity.DocTyp)
+                    {
+                        InfTyp = oEntity.InfTyp;
+                        DocTyp = oEntity.DocTyp;
+                        foreach (DataRow dx in dt.Rows)
+                        {
+                            string inftyp = dx["InfTyp"].ToString().Trim();
+                            string doctyp = dx["DocTyp"].ToString().Trim();
+                            EdlERP.dgEmailContact oEmail = new EdlERP.dgEmailContact();
+                            oEmail.Email = dx["Email"].ToString().Trim();
+                            oEmail.Active = Bdl256.fnHelper.ConvertToBool(dx["Active"]);
+                            if (!String.IsNullOrEmpty(oEmail.Email) & InfTyp == inftyp & DocTyp == doctyp)
+                            {
+                                oEntity.Emails.Add(oEmail);
+                            }
+                        }
+                        oEntities.Add(oEntity);
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            oCollection.AddRange(oEntities.OrderBy(x => x.InfName).ToList());
+        }
+        #endregion
+
         #region GetLogAgents
         public void GetLogAgents(Edl256.FullObservableCollection<EdlDRO.dgLogAgentCust> oCollection, int EntityID, string UserLog)
         {
@@ -405,6 +451,8 @@ namespace BrlDRO
             string RetVal = "";
             try
             {
+                EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)oEntity;
+                obj.SetEmails();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
@@ -412,11 +460,13 @@ namespace BrlDRO
                 string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeCust";
                 string XmlPathPercepcionesIB = XmlPath + "/PercepcionesIB/dgPercepcionesIBCust";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
+                string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
                 string XmlPathLogAgents = XmlPath + "/LogAgents/dgLogAgentCust";
                 string XmlPathBusinessAgents = XmlPath + "/BusinessAgents/dgBusinessAgentCust";
-                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathSubAccounts, 
-                    XmlPathAdmDocs, XmlPathFacTypes,
-                    XmlPathPercepcionesIB, XmlPathTaxes, 
+                RetVal = oDal.AddData(XmlPath, XmlEntity, 
+                    XmlPathSubAccounts, XmlPathAdmDocs, 
+                    XmlPathFacTypes, XmlPathPercepcionesIB, 
+                    XmlPathTaxes, XmlPathEmails,
                     XmlPathLogAgents, XmlPathBusinessAgents, UserLog);
             }
             catch (Exception ex)
@@ -434,6 +484,8 @@ namespace BrlDRO
             int Flag = -1;
             try
             {
+                EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)oEntity;
+                obj.SetEmails();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
@@ -441,11 +493,13 @@ namespace BrlDRO
                 string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeCust";
                 string XmlPathPercepcionesIB = XmlPath + "/PercepcionesIB/dgPercepcionesIBCust";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
+                string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
                 string XmlPathLogAgents = XmlPath + "/LogAgents/dgLogAgentCust";
                 string XmlPathBusinessAgents = XmlPath + "/BusinessAgents/dgBusinessAgentCust";
-                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathSubAccounts, 
-                    XmlPathAdmDocs, XmlPathFacTypes,
-                    XmlPathPercepcionesIB, XmlPathTaxes,
+                Flag = oDal.UpdData(XmlPath, XmlEntity, 
+                    XmlPathSubAccounts, XmlPathAdmDocs, 
+                    XmlPathFacTypes, XmlPathPercepcionesIB, 
+                    XmlPathTaxes, XmlPathEmails,
                     XmlPathLogAgents, XmlPathBusinessAgents, UserLog);
             }
             catch (Exception ex)

@@ -175,6 +175,44 @@ namespace DalDRO
         }
         #endregion
 
+        #region GetRetencionesIB
+        public DataTable GetRetencionesIB(int EntityID, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[acc].[uspGetCrudRetencionesIBSupp]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
         #region GetTaxes
         public DataTable GetTaxes(int EntityID, string UserLog)
         {
@@ -213,17 +251,17 @@ namespace DalDRO
         }
         #endregion
 
-        #region GetRetencionesIB
-        public DataTable GetRetencionesIB(int EntityID, string UserLog)
+        #region GetEmails
+        public DataTable GetEmails(int EntityID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[acc].[uspGetCrudRetencionesIBSupp]", oCon);
+                SqlCommand oCmd = new SqlCommand("[gen].[uspGetCrudEmailsSupp]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
+                oCmd.Parameters.Add("@EntityID", SqlDbType.Int).Value = EntityID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -330,8 +368,10 @@ namespace DalDRO
         #region AddData
         public string AddData(string XmlPath, string XmlEntity, 
             string XmlPathSubAccounts, string XmlPathAdmDocs,
-            string XmlPathFacTypes, string XmlPathTaxes, string XmlPathRetencionesIB,
-            string XmlPathLogAgents, string XmlPathLaboratories, string UserLog)
+            string XmlPathFacTypes, string XmlPathRetencionesIB,
+            string XmlPathTaxes, string XmlPathEmails,
+            string XmlPathLogAgents, string XmlPathLaboratories,
+            string UserLog)
         {
             string RetVal = "";
             int Flag = -1;
@@ -346,8 +386,9 @@ namespace DalDRO
                 oCmd.Parameters.Add("@XmlPathSubAccounts", SqlDbType.VarChar).Value = XmlPathSubAccounts;
                 oCmd.Parameters.Add("@XmlPathAdmDocs", SqlDbType.VarChar).Value = XmlPathAdmDocs;
                 oCmd.Parameters.Add("@XmlPathFacTypes", SqlDbType.VarChar).Value = XmlPathFacTypes;
-                oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
                 oCmd.Parameters.Add("@XmlPathRetencionesIB", SqlDbType.VarChar).Value = XmlPathRetencionesIB;
+                oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
+                oCmd.Parameters.Add("@XmlPathEmails", SqlDbType.VarChar).Value = XmlPathEmails;
                 oCmd.Parameters.Add("@XmlPathLogAgents", SqlDbType.VarChar).Value = XmlPathLogAgents;
                 oCmd.Parameters.Add("@XmlPathLaboratories", SqlDbType.VarChar).Value = XmlPathLaboratories;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
@@ -387,8 +428,10 @@ namespace DalDRO
         #region UpdData
         public int UpdData(string XmlPath, string XmlEntity, 
             string XmlPathSubAccounts, string XmlPathAdmDocs,
-            string XmlPathFacTypes, string XmlPathTaxes, string XmlPathRetencionesIB,
-            string XmlPathLogAgents, string XmlPathLaboratories, string UserLog)
+            string XmlPathFacTypes, string XmlPathRetencionesIB,
+            string XmlPathTaxes, string XmlPathEmails,
+            string XmlPathLogAgents, string XmlPathLaboratories,
+            string UserLog)
         {
             int Flag = -1;
             try
@@ -402,8 +445,9 @@ namespace DalDRO
                 oCmd.Parameters.Add("@XmlPathSubAccounts", SqlDbType.VarChar).Value = XmlPathSubAccounts;
                 oCmd.Parameters.Add("@XmlPathAdmDocs", SqlDbType.VarChar).Value = XmlPathAdmDocs;
                 oCmd.Parameters.Add("@XmlPathFacTypes", SqlDbType.VarChar).Value = XmlPathFacTypes;
-                oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
                 oCmd.Parameters.Add("@XmlPathRetencionesIB", SqlDbType.VarChar).Value = XmlPathRetencionesIB;
+                oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
+                oCmd.Parameters.Add("@XmlPathEmails", SqlDbType.VarChar).Value = XmlPathEmails;
                 oCmd.Parameters.Add("@XmlPathLogAgents", SqlDbType.VarChar).Value = XmlPathLogAgents;
                 oCmd.Parameters.Add("@XmlPathLaboratories", SqlDbType.VarChar).Value = XmlPathLaboratories;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

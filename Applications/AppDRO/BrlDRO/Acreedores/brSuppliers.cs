@@ -270,6 +270,33 @@ namespace BrlDRO
         }
         #endregion
 
+        #region GetRetencionesIB
+        public void GetRetencionesIB(Edl256.FullObservableCollection<EdlERP.dgRetencionesIBSupp> oCollection, int EntityID, string UserLog)
+        {
+            DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
+            try
+            {
+                Edl256.FullObservableCollection<EdlERP.dgRetencionesIBSupp> oEntities = new Edl256.FullObservableCollection<EdlERP.dgRetencionesIBSupp>();
+                DataTable dt = oDal.GetRetencionesIB(EntityID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgRetencionesIBSupp oEntity = new EdlERP.dgRetencionesIBSupp();
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
+                    oEntity.TaxName = dr["TaxName"].ToString().Trim();
+                    oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
+                    oEntity.Coeficiente = Bdl256.fnHelper.ConvertToDecimal(dr["Coeficiente"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.TaxName));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
         #region GetTaxes
         public void GetTaxes(Edl256.FullObservableCollection<EdlERP.dgTaxes> oCollection, int EntityID, string UserLog)
         {
@@ -297,30 +324,49 @@ namespace BrlDRO
         }
         #endregion
 
-        #region GetRetencionesIB
-        public void GetRetencionesIB(Edl256.FullObservableCollection<EdlERP.dgRetencionesIBSupp> oCollection, int EntityID, string UserLog)
+        #region GetEmails
+        public void GetEmails(Edl256.FullObservableCollection<EdlERP.dgEntityContact> oCollection, int EntityID, string UserLog)
         {
-            DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
+            List<EdlERP.dgEntityContact> oEntities = new List<EdlERP.dgEntityContact>();
             try
             {
-                Edl256.FullObservableCollection<EdlERP.dgRetencionesIBSupp> oEntities = new Edl256.FullObservableCollection<EdlERP.dgRetencionesIBSupp>();
-                DataTable dt = oDal.GetRetencionesIB(EntityID, UserLog);
+                string InfTyp = "";
+                string DocTyp = "";
+                DalDRO.daCustomers oDal = new DalDRO.daCustomers();
+                DataTable dt = oDal.GetEmails(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.dgRetencionesIBSupp oEntity = new EdlERP.dgRetencionesIBSupp();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
-                    oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
-                    oEntity.TaxName = dr["TaxName"].ToString().Trim();
-                    oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
-                    oEntity.Coeficiente = Bdl256.fnHelper.ConvertToDecimal(dr["Coeficiente"]);
-                    oEntities.Add(oEntity);
+                    EdlERP.dgEntityContact oEntity = new EdlERP.dgEntityContact();
+                    oEntity.InfTyp = dr["InfTyp"].ToString().Trim();
+                    oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.InfName = dr["InfName"].ToString().Trim();
+                    oEntity.EntityID = Convert.ToInt32(dr["EntityID"].ToString());
+                    if (InfTyp != oEntity.InfTyp || DocTyp != oEntity.DocTyp)
+                    {
+                        InfTyp = oEntity.InfTyp;
+                        DocTyp = oEntity.DocTyp;
+                        foreach (DataRow dx in dt.Rows)
+                        {
+                            string inftyp = dx["InfTyp"].ToString().Trim();
+                            string doctyp = dx["DocTyp"].ToString().Trim();
+                            EdlERP.dgEmailContact oEmail = new EdlERP.dgEmailContact();
+                            oEmail.Email = dx["Email"].ToString().Trim();
+                            oEmail.Active = Bdl256.fnHelper.ConvertToBool(dx["Active"]);
+                            if (!String.IsNullOrEmpty(oEmail.Email) & InfTyp == inftyp & DocTyp == doctyp)
+                            {
+                                oEntity.Emails.Add(oEmail);
+                            }
+                        }
+                        oEntities.Add(oEntity);
+                    }
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.TaxName));
+
             }
             catch (Exception ex)
             {
                 throw ex;
             }
+            oCollection.AddRange(oEntities.OrderBy(x => x.InfName).ToList());
         }
         #endregion
 
@@ -388,18 +434,22 @@ namespace BrlDRO
             string RetVal = "";
             try
             {
+                EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)oEntity;
+                obj.SetEmails();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
                 string XmlPathAdmDocs = XmlPath + "/AdmDocs/dgAdmDocSupp";
                 string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeSupp";
-                string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathRetencionesIB = XmlPath + "/RetencionesIB/dgRetencionesIBSupp";
+                string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
+                string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
                 string XmlPathLogAgents = XmlPath + "/LogAgents/dgLogAgentSupp";
                 string XmlPathLaboratories = XmlPath + "/Laboratories/dgLaboratoriesSupp";
-                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathSubAccounts, 
-                    XmlPathAdmDocs, XmlPathFacTypes,
-                    XmlPathTaxes, XmlPathRetencionesIB,
+                RetVal = oDal.AddData(XmlPath, XmlEntity, 
+                    XmlPathSubAccounts, XmlPathAdmDocs, 
+                    XmlPathFacTypes, XmlPathRetencionesIB,
+                    XmlPathTaxes, XmlPathEmails,
                     XmlPathLogAgents, XmlPathLaboratories, UserLog);
             }
             catch (Exception ex)
@@ -417,18 +467,22 @@ namespace BrlDRO
             int Flag = -1;
             try
             {
+                EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)oEntity;
+                obj.SetEmails();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
                 string XmlPathAdmDocs = XmlPath + "/AdmDocs/dgAdmDocSupp";
                 string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeSupp";
-                string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathRetencionesIB = XmlPath + "/RetencionesIB/dgRetencionesIBSupp";
+                string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
+                string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
                 string XmlPathLogAgents = XmlPath + "/LogAgents/dgLogAgentSupp";
                 string XmlPathLaboratories = XmlPath + "/Laboratories/dgLaboratoriesSupp";
-                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathSubAccounts, 
-                    XmlPathAdmDocs, XmlPathFacTypes,
-                    XmlPathTaxes, XmlPathRetencionesIB,
+                Flag = oDal.UpdData(XmlPath, XmlEntity, 
+                    XmlPathSubAccounts, XmlPathAdmDocs, 
+                    XmlPathFacTypes, XmlPathRetencionesIB,
+                    XmlPathTaxes, XmlPathEmails,
                     XmlPathLogAgents, XmlPathLaboratories, UserLog);
             }
             catch (Exception ex)

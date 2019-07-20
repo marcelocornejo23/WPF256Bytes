@@ -63,7 +63,32 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<EdlERP.dgRetencionesIBSupp> RetencionesIB = new Edl256.FullObservableCollection<EdlERP.dgRetencionesIBSupp>();
         public Edl256.FullObservableCollection<EdlDRO.dgLogAgentSupp> LogAgents = new Edl256.FullObservableCollection<EdlDRO.dgLogAgentSupp>();
         public Edl256.FullObservableCollection<EdlDRO.dgLaboratoriesSupp> Laboratories = new Edl256.FullObservableCollection<EdlDRO.dgLaboratoriesSupp>();
-        public EdlERP.AppEmails Notifications = new EdlERP.AppEmails();
+        public Edl256.FullObservableCollection<EdlERP.dgEntityContact> Notifications = new Edl256.FullObservableCollection<EdlERP.dgEntityContact>();
+        public List<EdlERP.enEmailNotification> Emails = new List<EdlERP.enEmailNotification>();
+
+        #region SetEmails
+        public void SetEmails()
+        {
+            Emails.Clear();
+            foreach (EdlERP.dgEntityContact item in Notifications)
+            {
+                foreach (EdlERP.dgEmailContact email in item.Emails)
+                {
+                    if (!String.IsNullOrEmpty(email.Email))
+                    {
+                        Emails.Add(new EdlERP.enEmailNotification()
+                        {
+                            InfTyp = item.InfTyp,
+                            DocTyp = item.DocTyp,
+                            EntityID = item.EntityID,
+                            Email = email.Email,
+                            Active = email.Active
+                        });
+                    }
+                }
+            }
+        }
+        #endregion
 
         #region ResetList
         public override void ResetList()
