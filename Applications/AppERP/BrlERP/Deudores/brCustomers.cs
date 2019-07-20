@@ -353,9 +353,11 @@ namespace BrlERP
                 string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeCust";
                 string XmlPathPercepcionesIB = XmlPath + "/PercepcionesIB/dgPercepcionesIBCust";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
+                string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
                 RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathSubAccounts, 
                     XmlPathAdmDocs, XmlPathFacTypes, 
-                    XmlPathPercepcionesIB, XmlPathTaxes, UserLog);
+                    XmlPathPercepcionesIB, XmlPathTaxes,
+                    XmlPathEmails, UserLog);
             }
             catch (Exception ex)
             {
@@ -384,7 +386,8 @@ namespace BrlERP
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
                 Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathSubAccounts, 
                     XmlPathAdmDocs, XmlPathFacTypes,
-                    XmlPathPercepcionesIB, XmlPathTaxes, UserLog);
+                    XmlPathPercepcionesIB, XmlPathTaxes,
+                    XmlPathEmails, UserLog);
             }
             catch (Exception ex)
             {

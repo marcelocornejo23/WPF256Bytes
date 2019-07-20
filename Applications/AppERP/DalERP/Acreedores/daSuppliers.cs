@@ -253,7 +253,8 @@ namespace DalERP
 
         #region AddData
         public string AddData(string XmlPath, string XmlEntity, string XmlPathSubAccounts, string XmlPathAdmDocs,
-            string XmlPathFacTypes, string XmlPathTaxes, string XmlPathRetencionesIB, string UserLog)
+            string XmlPathFacTypes, string XmlPathTaxes, string XmlPathRetencionesIB, 
+            string XmlPathEmails, string UserLog)
         {
             string RetVal = "";
             int Flag = -1;
@@ -270,6 +271,7 @@ namespace DalERP
                 oCmd.Parameters.Add("@XmlPathFacTypes", SqlDbType.VarChar).Value = XmlPathFacTypes;
                 oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
                 oCmd.Parameters.Add("@XmlPathRetencionesIB", SqlDbType.VarChar).Value = XmlPathRetencionesIB;
+                oCmd.Parameters.Add("@XmlPathEmails", SqlDbType.VarChar).Value = XmlPathEmails;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
                 parRetVal.Direction = ParameterDirection.Output;
@@ -306,7 +308,8 @@ namespace DalERP
 
         #region UpdData
         public int UpdData(string XmlPath, string XmlEntity, string XmlPathSubAccounts, string XmlPathAdmDocs,
-            string XmlPathFacTypes, string XmlPathTaxes, string XmlPathRetencionesIB, string UserLog)
+            string XmlPathFacTypes, string XmlPathTaxes, string XmlPathRetencionesIB,
+            string XmlPathEmails, string UserLog)
         {
             int Flag = -1;
             try
@@ -322,6 +325,7 @@ namespace DalERP
                 oCmd.Parameters.Add("@XmlPathFacTypes", SqlDbType.VarChar).Value = XmlPathFacTypes;
                 oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
                 oCmd.Parameters.Add("@XmlPathRetencionesIB", SqlDbType.VarChar).Value = XmlPathRetencionesIB;
+                oCmd.Parameters.Add("@XmlPathEmails", SqlDbType.VarChar).Value = XmlPathEmails;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

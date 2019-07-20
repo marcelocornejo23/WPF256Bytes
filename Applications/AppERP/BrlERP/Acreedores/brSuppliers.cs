@@ -348,6 +348,8 @@ namespace BrlERP
             string RetVal = "";
             try
             {
+                EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)oEntity;
+                obj.SetEmails();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
@@ -355,9 +357,11 @@ namespace BrlERP
                 string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeSupp";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathRetencionesIB = XmlPath + "/RetencionesIB/dgRetencionesIBSupp";
+                string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
                 RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathSubAccounts, 
                     XmlPathAdmDocs, XmlPathFacTypes,
-                    XmlPathTaxes, XmlPathRetencionesIB, UserLog);
+                    XmlPathTaxes, XmlPathRetencionesIB, 
+                    XmlPathEmails, UserLog);
             }
             catch (Exception ex)
             {
@@ -374,6 +378,8 @@ namespace BrlERP
             int Flag = -1;
             try
             {
+                EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)oEntity;
+                obj.SetEmails();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
@@ -381,9 +387,11 @@ namespace BrlERP
                 string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeSupp";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathRetencionesIB = XmlPath + "/RetencionesIB/dgRetencionesIBSupp";
+                string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
                 Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathSubAccounts, 
                     XmlPathAdmDocs, XmlPathFacTypes,
-                    XmlPathTaxes, XmlPathRetencionesIB, UserLog);
+                    XmlPathTaxes, XmlPathRetencionesIB,
+                    XmlPathEmails, UserLog);
             }
             catch (Exception ex)
             {
