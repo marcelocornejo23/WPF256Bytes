@@ -67,8 +67,8 @@ Begin
 				Where a.InfTyp=x.InfTyp and a.DocTyp=x.DocTyp
 					and a.EntityID=x.EntityID and a.Email=x.Email
 			Insert Into [gen].[AppEmails]
-				(InfTyp,DocTyp,EntityID,Email,Active)
-				Select x.InfTyp,x.DocTyp,x.EntityID,x.Email,x.Active
+				(InfTyp,DocTyp,EntityID,Email,Active,UpdUser)
+				Select x.InfTyp,x.DocTyp,x.EntityID,x.Email,x.Active,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (InfTyp char(1),DocTyp char(2),
 						EntityID int,Email varchar(200),Active bit) x
