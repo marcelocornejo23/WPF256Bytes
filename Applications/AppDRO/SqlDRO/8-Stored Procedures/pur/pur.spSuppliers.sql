@@ -75,9 +75,9 @@ GO
 Create Procedure [pur].[uspAddCrudSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@XmlPathSubAccounts varchar(100),
-	@XmlPathAdmDocs varchar(100),@XmlPathFacTypes varchar(100),
-	@XmlPathTaxes varchar(100),@XmlPathRetencionesIB varchar(100),
+	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
+	@XmlPathFacTypes varchar(100),@XmlPathRetencionesIB varchar(100),
+	@XmlPathTaxes varchar(100),@XmlPathEmails varchar(100),
 	@XmlPathLogAgents varchar(100),@XmlPathLaboratories varchar(100),
 	@UserLog varchar(20),@RetVal Varchar(100) output
 )
@@ -149,8 +149,9 @@ Begin
 			Exec [pur].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudAdmDocSupp] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudFacTypeSupp] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
-			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
+			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
+			Exec [gen].[uspUpdCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudLogAgentSupp] @XmlPathLogAgents,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudLaboratoriesSupp] @XmlPathLaboratories,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
@@ -173,9 +174,9 @@ GO
 Create Procedure [pur].[uspUpdCrudSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@XmlPathSubAccounts varchar(100),
-	@XmlPathAdmDocs varchar(100),@XmlPathFacTypes varchar(100),
-	@XmlPathTaxes varchar(100),@XmlPathRetencionesIB varchar(100),
+	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
+	@XmlPathFacTypes varchar(100),@XmlPathRetencionesIB varchar(100),
+	@XmlPathTaxes varchar(100),@XmlPathEmails varchar(100),
 	@XmlPathLogAgents varchar(100),@XmlPathLaboratories varchar(100),
 	@UserLog varchar(20)
 )
@@ -253,8 +254,9 @@ Begin
 			Exec [pur].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudAdmDocSupp] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudFacTypeSupp] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
-			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
+			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
+			Exec [gen].[uspUpdCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudLogAgentSupp] @XmlPathLogAgents,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudLaboratoriesSupp] @XmlPathLaboratories,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
