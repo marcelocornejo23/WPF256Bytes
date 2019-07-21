@@ -140,7 +140,7 @@ Begin
 			Exec [pur].[uspUpdCrudFacTypeSupp] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
-			Exec [gen].[uspGetCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
+			Exec [gen].[uspUpdCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -235,7 +235,7 @@ Begin
 			Exec [pur].[uspUpdCrudFacTypeSupp] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
-			Exec [gen].[uspGetCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
+			Exec [gen].[uspUpdCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
