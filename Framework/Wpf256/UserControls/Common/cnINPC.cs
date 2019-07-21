@@ -37,19 +37,6 @@ namespace Wpf256
                     ctrl._Action = FormAction;
                     ctrl.IsReadOnlyChanged();
                     ctrl.SetValidationRules();
-
-                    //var rows = DataGridHelper.GetDataGridRows(ctrl);
-                    //foreach (DataGridRow row in rows)
-                    //{
-                    //    DataRowView rowView = (DataRowView)row.Item;
-                    //    foreach (Wpf256.CustomControls.bcDataGrid ctrd in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(row))
-                    //    {
-                    //        ctrd.IsReadOnly = !ctrlsEnabled;
-                    //        ctrd._Action = FormAction;
-                    //        ctrd.IsReadOnlyChanged();
-                    //        ctrd.SetValidationRules();
-                    //    }
-                    //}
                 }
                 int ctrls = 0;
                 int ctrEn = 0;

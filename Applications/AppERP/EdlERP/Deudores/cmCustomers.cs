@@ -445,6 +445,8 @@ namespace EdlERP
             if (AdmDocs != null) AdmDocs.Clear();
             if (PercepcionesIB != null) PercepcionesIB.Clear();
             if (Taxes != null) Taxes.Clear();
+            if (Notifications != null) Notifications.Clear();
+            if (Emails != null) Emails.Clear();
         }
         #endregion
 
@@ -463,6 +465,7 @@ namespace EdlERP
                 }
                 j++;
             }
+            dgRow.Clear();
             dgRow.AddRange(FacTypes.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
             j = 0;
             for (int i = 0; i < dgRow.Count; i++)
@@ -497,6 +500,24 @@ namespace EdlERP
                     j--;
                 }
                 j++;
+            }
+            foreach (dgEntityContact item in Notifications)
+            {
+                if (item.Emails.Count > 0)
+                {
+                    dgRow.Clear();
+                    dgRow.AddRange(item.Emails.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
+                    j = 0;
+                    for (int i = 0; i < dgRow.Count; i++)
+                    {
+                        if (dgRow[i].RowInvalid)
+                        {
+                            Taxes.RemoveAt(j);
+                            j--;
+                        }
+                        j++;
+                    }
+                }
             }
         }
         #endregion

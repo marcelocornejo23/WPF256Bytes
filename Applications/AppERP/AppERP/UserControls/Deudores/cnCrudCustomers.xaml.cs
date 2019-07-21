@@ -166,7 +166,7 @@ namespace AppERP
         }
         #endregion
 
-        #region  dtg_RowDelete
+        #region dtg_RowDelete
         private void dtgSubAccounts_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
@@ -190,47 +190,40 @@ namespace AppERP
         }
         #endregion
 
-        #region dtgAppEmails_MouseDoubleClick
-        private void dtgAppEmails_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) && !(dep is DataGridRow))
-            {
-                dep = VisualTreeHelper.GetParent(dep);
-            }
-            if (dep != null && dep is DataGridRow)
-            {
-                DataGridRow row = dep as DataGridRow;
-                if (row.Height == 40 || row.Height == 160)
-                {
-                    if (row.DetailsVisibility == Visibility.Collapsed)
-                    {
-                        row.Height = 160;
-                        row.DetailsVisibility = Visibility.Visible;
-                    }
-                    else
-                    {
-                        row.Height = 40;
-                        row.DetailsVisibility = Visibility.Collapsed;
-                    }
-                }
-            }
-        }
-        #endregion
-
         #region dtgAppEmails_RowDetailsVisibilityChanged
+        //De este modo puedo mostrar mas de una fila expandida 
+        //MouseDoubleClick="dtgAppEmails_MouseDoubleClick" 
+        //private void dtgAppEmails_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        //{
+        //    DependencyObject dep = (DependencyObject)e.OriginalSource;
+        //    while ((dep != null) && !(dep is DataGridRow))
+        //    {
+        //        dep = VisualTreeHelper.GetParent(dep);
+        //    }
+        //    if (dep != null && dep is DataGridRow)
+        //    {
+        //        DataGridRow row = dep as DataGridRow;
+        //        row.DetailsVisibility = row.DetailsVisibility==Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
+        //    }
+        //}
+
         private void dtgAppEmails_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
+            e.Row.Height = e.Row.DetailsVisibility == Visibility.Collapsed ? 40 : 160;
             DataGrid dgp= (DataGrid)sender;
             EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
             foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
             {
-                dtg.IsReadOnly = dgp.IsReadOnly;
-                dtg._Action = FormAction;
-                dtg.IsReadOnlyChanged();
-                dtg.SetValidationRules();
-                dtg.ItemsSource = obj.Notifications[dtgAppEmails.SelectedIndex].Emails;
+                try
+                {
+                    dtg.IsReadOnly = dgp.IsReadOnly;
+                    dtg._Action = FormAction;
+                    dtg.IsReadOnlyChanged();
+                    dtg.SetValidationRules();
+                    dtg.ItemsSource = obj.Notifications[dtgAppEmails.SelectedIndex].Emails;
+                }
+                catch {}
+
             }
         }
         #endregion

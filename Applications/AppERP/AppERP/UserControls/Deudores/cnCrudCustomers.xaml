@@ -496,13 +496,12 @@
                         valBinding="True" cntMargin="10,0,0,0" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
                     <cc:ccDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
-                            Width="523" Height="200" HorizontalScrollBarVisibility="Hidden"
+                            Width="523" Height="280" HorizontalScrollBarVisibility="Hidden"
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             RowStyle="{StaticResource DataGridRowDoubleStyle}"
-                            MouseDoubleClick="dtgAppEmails_MouseDoubleClick" 
                             RowDetailsTemplate="{StaticResource EmailTemplate}" 
-                            RowDetailsVisibilityMode="Collapsed"   
-                            RowDetailsVisibilityChanged="dtgAppEmails_RowDetailsVisibilityChanged"                                   
+                            RowDetailsVisibilityMode="VisibleWhenSelected"   
+                            RowDetailsVisibilityChanged="dtgAppEmails_RowDetailsVisibilityChanged"  
                             Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding InfName}" 
