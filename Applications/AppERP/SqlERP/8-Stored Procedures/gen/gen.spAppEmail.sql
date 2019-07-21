@@ -66,7 +66,7 @@ Begin
 						EntityID int,Email varchar(200),Active bit)) x
 				Where a.InfTyp=x.InfTyp and a.DocTyp=x.DocTyp
 					and a.EntityID=x.EntityID and a.Email=x.Email
-			Insert Into [gen].[AppEmail]
+			Insert Into [gen].[AppEmails]
 				(InfTyp,DocTyp,EntityID,Email,Active)
 				Select x.InfTyp,x.DocTyp,x.EntityID,x.Email,x.Active
 					From OpenXml (@iDoc,@XmlPath,2) 

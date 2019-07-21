@@ -72,9 +72,9 @@ GO
 Create Procedure [sal].[uspAddCrudCustomers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@XmlPathSubAccounts varchar(100),
-	@XmlPathAdmDocs varchar(100),@XmlPathFacTypes varchar(100),
-	@XmlPathPercepcionesIB varchar(100),@XmlPathTaxes varchar(100),
+	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
+	@XmlPathFacTypes varchar(100),@XmlPathPercepcionesIB varchar(100),
+	@XmlPathTaxes varchar(100),@XmlPathEmails varchar(100),
 	@UserLog varchar(20),@RetVal Varchar(100) output
 )
 As
@@ -129,6 +129,7 @@ Begin
 			Exec [sal].[uspUpdCrudFacTypeCust] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudPercepcionesIBCust] @XmlPathPercepcionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesCust] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
+			Exec [gen].[uspGetCrudEmailsCust] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -149,9 +150,9 @@ GO
 Create Procedure [sal].[uspUpdCrudCustomers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@XmlPathSubAccounts varchar(100),
-	@XmlPathAdmDocs varchar(100),@XmlPathFacTypes varchar(100),
-	@XmlPathPercepcionesIB varchar(100),@XmlPathTaxes varchar(100),
+	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
+	@XmlPathFacTypes varchar(100),@XmlPathPercepcionesIB varchar(100),
+	@XmlPathTaxes varchar(100),@XmlPathEmails varchar(100),
 	@UserLog varchar(20)
 )
 As
@@ -212,6 +213,7 @@ Begin
 			Exec [sal].[uspUpdCrudFacTypeCust] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudPercepcionesIBCust] @XmlPathPercepcionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesCust] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
+			Exec [gen].[uspGetCrudEmailsCust] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch

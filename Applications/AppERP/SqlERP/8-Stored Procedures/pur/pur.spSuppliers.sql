@@ -71,11 +71,10 @@ GO
 Create Procedure [pur].[uspAddCrudSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@XmlPathSubAccounts varchar(100),
-	@XmlPathAdmDocs varchar(100),@XmlPathFacTypes varchar(100),
-	@XmlPathTaxes varchar(100),@XmlPathRetencionesIB varchar(100),
-		@UserLog varchar(20),
-		@RetVal Varchar(100) output
+	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
+	@XmlPathFacTypes varchar(100),@XmlPathRetencionesIB varchar(100),
+	@XmlPathTaxes varchar(100),@XmlPathEmails varchar(100),
+	@UserLog varchar(20),@RetVal Varchar(100) output
 )
 As
 Begin
@@ -139,8 +138,9 @@ Begin
 			Exec [pur].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudAdmDocSupp] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudFacTypeSupp] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
-			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
+			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
+			Exec [gen].[uspGetCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -161,9 +161,9 @@ GO
 Create Procedure [pur].[uspUpdCrudSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@XmlPathSubAccounts varchar(100),
-	@XmlPathAdmDocs varchar(100),@XmlPathFacTypes varchar(100),
-	@XmlPathTaxes varchar(100),@XmlPathRetencionesIB varchar(100),
+	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
+	@XmlPathFacTypes varchar(100),@XmlPathRetencionesIB varchar(100),
+	@XmlPathTaxes varchar(100),@XmlPathEmails varchar(100),
 		@UserLog varchar(20)
 )
 As
@@ -233,8 +233,9 @@ Begin
 			Exec [pur].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudAdmDocSupp] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudFacTypeSupp] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
-			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
+			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
+			Exec [gen].[uspGetCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
