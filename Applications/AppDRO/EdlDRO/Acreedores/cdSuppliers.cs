@@ -167,13 +167,14 @@ namespace EdlDRO
                     {
                         if (dgRow[i].RowInvalid)
                         {
-                            Taxes.RemoveAt(j);
+                            item.Emails.RemoveAt(j);
                             j--;
                         }
                         j++;
                     }
                 }
             }
+            SetEmails();
             dgRow.Clear();
             dgRow.AddRange(LogAgents.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
             j = 0;

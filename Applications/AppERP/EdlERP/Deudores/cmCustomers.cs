@@ -512,13 +512,14 @@ namespace EdlERP
                     {
                         if (dgRow[i].RowInvalid)
                         {
-                            Taxes.RemoveAt(j);
+                            item.Emails.RemoveAt(j);
                             j--;
                         }
                         j++;
                     }
                 }
             }
+            SetEmails();
         }
         #endregion
     }

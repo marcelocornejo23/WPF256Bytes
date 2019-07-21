@@ -562,7 +562,7 @@ namespace EdlERP
             }
             foreach (dgEntityContact item in Notifications)
             {
-                if(item.Emails.Count>0)
+                if (item.Emails.Count > 0)
                 {
                     dgRow.Clear();
                     dgRow.AddRange(item.Emails.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
@@ -571,13 +571,14 @@ namespace EdlERP
                     {
                         if (dgRow[i].RowInvalid)
                         {
-                            Taxes.RemoveAt(j);
+                            item.Emails.RemoveAt(j);
                             j--;
                         }
                         j++;
                     }
                 }
             }
+            SetEmails();
         }
         #endregion
     }

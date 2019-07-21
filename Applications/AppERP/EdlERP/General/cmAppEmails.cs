@@ -60,6 +60,13 @@ namespace EdlERP
                 case "Email":
                     if (String.IsNullOrEmpty(Email))
                         ErrorMsg = "DEBE INGRESAR LA DIRECCION DE EMAIL";
+                    else
+                    {
+                        if(!Edl256.Helper.IsValidEmail(Email))
+                        {
+                            ErrorMsg = "LA DIRECCION DE EMAIL NO ES VALIDA";
+                        }
+                    }
                     break;
             }
             return ErrorMsg;
