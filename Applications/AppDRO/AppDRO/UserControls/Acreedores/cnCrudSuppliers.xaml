@@ -12,6 +12,44 @@
              cntQueryOrder="Name"
              cntAllowBtnState="True" cntAllowBtnAudit="True"
              d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <DataTemplate x:Key="EmailTemplate">
+            <Grid Background="LightGray" HorizontalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ceDataGrid x:Name="dtgEmails" Grid.Row="0" HorizontalAlignment="Left"
+                    Width="353" Height="120" Margin="150,0,0,0" 
+                    CanUserAddRows="True" CanUserDeleteRows="True"
+                    DataGridRowDelete="dtgEmails_DataGridRowDelete" 
+                    Style="{DynamicResource DataGridEditErrorStyle}">
+                    <DataGrid.Columns>
+                        <cc:dgTemplateColumn Header="EMAIL" Width="286">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Email}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" >
+                                        <TextBox.Text>
+                                            <Binding Path="Email" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                        </TextBox.Text>
+                                    </cc:dgTextBox>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridCheckBoxColumn Binding="{Binding Active}" IsReadOnly="False" 
+                            CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}"
+                            Header="ACT" Width="30"/>
+                    </DataGrid.Columns>
+                </cc:ceDataGrid>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>    
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
         <TabControl x:Name="tabChildForm" Background="Transparent">
@@ -657,19 +695,30 @@
                         lblWidth="45" valWidth="440"
                         valBinding="True" cntMargin="10,0,0,0" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-                    <cc:ceDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
+                    <cc:ccDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
+                            Width="523" Height="280" HorizontalScrollBarVisibility="Hidden"
                             CanUserAddRows="False" CanUserDeleteRows="False"
-                            Width="490" Height="200" cntIsRequired="False"
-                            Style="{DynamicResource DataGridEditErrorStyle}">
+                            MouseRightButtonDown="dtgAppEmails_MouseRightButtonDown"
+                            RowStyle="{StaticResource DataGridRowDoubleStyle}"
+                            RowDetailsTemplate="{StaticResource EmailTemplate}" 
+                            RowDetailsVisibilityMode="VisibleWhenSelected"   
+                            RowDetailsVisibilityChanged="dtgAppEmails_RowDetailsVisibilityChanged"  
+                            Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding InfName}" 
                                 Header="COMPROBANTE" Width="150" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding EmailAddresses}" 
-                                Header="EMAILS" Width="303" IsReadOnly="True"
-                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                                Header="EMAILS" Width="353" IsReadOnly="True" 
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style>
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
                         </DataGrid.Columns>
-                    </cc:ceDataGrid>
+                    </cc:ccDataGrid>
                 </Grid>
             </cc:bcTabItem>            
         </TabControl>

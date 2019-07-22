@@ -332,7 +332,7 @@ namespace BrlDRO
             {
                 string InfTyp = "";
                 string DocTyp = "";
-                DalDRO.daCustomers oDal = new DalDRO.daCustomers();
+                DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
                 DataTable dt = oDal.GetEmails(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {

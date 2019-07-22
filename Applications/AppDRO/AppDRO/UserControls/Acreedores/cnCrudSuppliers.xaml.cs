@@ -41,7 +41,7 @@ namespace AppDRO
             dtgTaxes.ItemsSource = obj.Taxes;
             dtgLogAgents.ItemsSource = obj.LogAgents;
             dtgLaboratories.ItemsSource = obj.Laboratories;
-            dtgAppEmails.ItemsSource = obj.Notifications.Contacts;
+            dtgAppEmails.ItemsSource = obj.Notifications;
         }
 
         #region ItemDetails
@@ -62,8 +62,6 @@ namespace AppDRO
                 oBrl.GetSubAccounts(obj.SubAccounts, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetAdmDocs(obj.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetRetencionesIB(obj.RetencionesIB, 0, Wpf256.bcApplication._UserLog);
-                BrlERP.brAppCrudEmails oBrn = new BrlERP.brAppCrudEmails();
-                oBrn.GetList(obj.Notifications, "P", obj.SupplierID, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -138,8 +136,7 @@ namespace AppDRO
                     if (!Tab5Refresh)
                     {
                         Tab5Refresh = true;
-                        BrlERP.brAppCrudEmails oBrn = new BrlERP.brAppCrudEmails();
-                        oBrn.GetList(obj.Notifications, "P", obj.SupplierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetEmails(obj.Notifications, obj.SupplierID, Wpf256.bcApplication._UserLog);
                     }
                     break;
             }
@@ -206,6 +203,12 @@ namespace AppDRO
             EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
             obj.Taxes.RemoveAt(dtgTaxes.SelectedIndex);
         }
+        private void dtgEmails_DataGridRowDelete(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
+            DataGrid dtg = (DataGrid)sender;
+            obj.Notifications[dtgAppEmails.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
+        }
         private void dtgLaboratories_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
@@ -215,6 +218,29 @@ namespace AppDRO
         {
             EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
             obj.Laboratories.RemoveAt(dtgLogAgents.SelectedIndex);
+        }
+        #endregion
+
+        #region dtgAppEmails_RowDetailsVisibilityChanged
+        private void dtgAppEmails_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            DataGrid dtg = (DataGrid)sender;
+            dtg.SelectedIndex = -1;
+        }
+        private void dtgAppEmails_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            e.Row.Height = e.Row.DetailsVisibility == Visibility.Collapsed ? 40 : 160;
+            DataGrid dgp = (DataGrid)sender;
+            EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
+            foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+            {
+                try
+                {
+                    dtg.SetCtrls(FormAction, dgp.IsReadOnly);
+                    dtg.ItemsSource = obj.Notifications[dtgAppEmails.SelectedIndex].Emails;
+                }
+                catch { }
+            }
         }
         #endregion
     }
