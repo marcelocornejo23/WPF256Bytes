@@ -14,6 +14,7 @@ namespace EdlERP
         private bool? _active;
         private bool? _enabled;
         private string _accountid;
+        private string _accountname;
         private bool? _general;
         private int _taxtypeid;
         private int _taxgroupid;
@@ -61,6 +62,11 @@ namespace EdlERP
         {
             get { return _accountid; }
             set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
         }
         public bool? General
         {

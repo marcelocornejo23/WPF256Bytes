@@ -156,9 +156,9 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[acc].[Taxes]'
+		Set @Source='[acc].[vTaxes]'
 		Set @Columns='TaxID,name,shortname,active,enabled,general,taxtypeid,
-			taxgroupid,accountid,upduser,upddate,creuser,credate' 
+			taxgroupid,accountid,accountname,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

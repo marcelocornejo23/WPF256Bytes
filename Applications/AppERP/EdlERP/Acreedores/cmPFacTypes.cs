@@ -35,6 +35,7 @@ namespace EdlERP.Acreedores
         private bool? _enabled;
         private int _invtypeid;
         private string _accacrid;
+        private string _accacrname;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int FacTypeID
@@ -84,6 +85,11 @@ namespace EdlERP.Acreedores
         {
             get { return _accacrid; }
             set { _accacrid = value; RaisePropertyChanged("AccAcrID"); }
+        }
+        public string AccAcrName
+        {
+            get { return _accacrname; }
+            set { _accacrname = value; RaisePropertyChanged("AccAcrName"); }
         }
     }
 }

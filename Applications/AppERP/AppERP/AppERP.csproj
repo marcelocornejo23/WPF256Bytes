@@ -159,6 +159,14 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Contabilidad\dsComRetencion.cs">
+      <DependentUpon>dsComRetencion.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Contabilidad\dsComRetencion.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsComRetencion.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Reports\Contabilidad\dsRepContabilidad.cs">
       <DependentUpon>dsRepContabilidad.xsd</DependentUpon>
     </Compile>
@@ -173,6 +181,12 @@
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Contabilidad\rpDocRetencion.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>rpDocRetencion.rpt</DependentUpon>
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\Contabilidad\rpIvaIns.cs">
       <DependentUpon>rpIvaIns.rpt</DependentUpon>
@@ -1338,6 +1352,10 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpCtasMayor.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Contabilidad\rpDocRetencion.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpDocRetencion.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\Contabilidad\rpIvaIns.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpIvaIns.cs</LastGenOutput>
@@ -1528,6 +1546,17 @@
     </None>
     <None Include="Reports\Calidad\dsRepCalidad.xss">
       <DependentUpon>dsRepCalidad.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Contabilidad\dsComRetencion.xsc">
+      <DependentUpon>dsComRetencion.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Contabilidad\dsComRetencion.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsComRetencion.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Contabilidad\dsComRetencion.xss">
+      <DependentUpon>dsComRetencion.xsd</DependentUpon>
     </None>
     <None Include="Reports\Contabilidad\dsRepContabilidad.xsc">
       <DependentUpon>dsRepContabilidad.xsd</DependentUpon>

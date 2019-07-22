@@ -60,9 +60,9 @@
                     cntIsRequired="true"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
         <local:ccCboAccounts Grid.Row="5" x:Name="AccountID" 
-                    Key="Cuenta Contable:" cntTabOrder="7"
-                    valBinding="true" cntMargin="0,0,0,0"
-                    valWidth="245" lblWidth="85"
+                    Key="Cuenta Contable:" cntMargin="0,0,0,0"   
+                    cntTabOrder="7" valBinding="true" 
+                    valWidth="245" lblWidth="85"       
                     Style="{DynamicResource accAccountStyle}"/>
     </Grid>
 </ui:cnCRUD>

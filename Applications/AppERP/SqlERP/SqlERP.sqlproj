@@ -266,6 +266,9 @@
     <None Include="8-Stored Procedures\gen\gen.spAppEmail.sql" />
     <None Include="8-Stored Procedures\gen\gen.spAppEmailCust.sql" />
     <None Include="8-Stored Procedures\gen\gen.spAppEmailSupp.sql" />
+    <None Include="6-Views\acc\acc.vTaxes.sql" />
+    <None Include="6-Views\sal\sal.vFacTypes.sql" />
+    <None Include="6-Views\pur\pur.vFacTypes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

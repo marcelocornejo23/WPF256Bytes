@@ -182,8 +182,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[sal].[FacTypes]'
-		Set @Columns='FacTypeID,name,active,enabled,InvTypeID,AccAcrID,
+		Set @Source='[sal].[vFacTypes]'
+		Set @Columns='FacTypeID,name,active,enabled,InvTypeID,AccAcrID,AccAcrName,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
