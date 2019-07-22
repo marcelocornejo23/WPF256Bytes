@@ -78,8 +78,29 @@ As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Select Top 1 *
-			From [dbo].[Parameters]
+		Select Top 1 a.SRVFileName,a.SRVFilePath,
+			a.IvaTasaID,a.IvaTasa,a.wsAfipFElect,
+			IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,
+			a.AccDeuID,AccDeuName=isnull(f.Name,''),
+			a.AccAcrID,AccAcrName=isnull(g.Name,''),
+			a.AccCheID,AccCheName=isnull(d.Name,''),
+			a.AccVarID,AccVarName=isnull(h.Name,''),
+			a.AccIbaID,AccIbaName=isnull(e.Name,''),
+			a.AccIdcID,AccIdcName=isnull(i.Name,''),
+			a.AccCdtID,AccCdtName=isnull(j.Name,''),
+			a.AccCdpID,AccCdpName=isnull(k.Name,''),
+			a.BExpCdpID,a.BExpCdtID,a.BExpIdcID
+			From [dbo].[Parameters] a
+			Left Outer Join [acc].[Taxes] b On b.Name='IVA DEBITO FISCAL'
+			Left Outer Join [acc].[Taxes] c On c.Name='IVA CREDITO FISCAL'
+			Left Outer Join [acc].[Accounts] d On a.AccCheID=d.AccountID
+			Left Outer Join [acc].[Accounts] e On a.AccIbaID=e.AccountID
+			Left Outer Join [acc].[Accounts] f On a.AccDeuID=f.AccountID
+			Left Outer Join [acc].[Accounts] g On a.AccAcrID=g.AccountID
+			Left Outer Join [acc].[Accounts] h On a.AccVarID=h.AccountID
+			Left Outer Join [acc].[Accounts] i On a.AccIdcID=i.AccountID
+			Left Outer Join [acc].[Accounts] j On a.AccCdtID=j.AccountID
+			Left Outer Join [acc].[Accounts] k On a.AccCdpID=k.AccountID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

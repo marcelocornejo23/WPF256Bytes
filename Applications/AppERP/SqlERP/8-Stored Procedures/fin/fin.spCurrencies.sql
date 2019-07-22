@@ -145,8 +145,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[fin].[Currencies]'
-		Set @Columns='CurrencyID,name,currency,accountid,
+		Set @Source='[fin].[vCurrencies]'
+		Set @Columns='CurrencyID,name,currency,accountid,accountname,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
