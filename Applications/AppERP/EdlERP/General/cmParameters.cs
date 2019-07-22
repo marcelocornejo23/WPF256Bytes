@@ -41,6 +41,17 @@ namespace EdlERP
         private string _acccheid;
         private string _accvarid;
         private string _accibaid;
+        private string _accidcid;
+        private string _acccdtid;
+        private string _acccdpid;
+        private string _accdeuname;
+        private string _accacrname;
+        private string _accchename;
+        private string _accvarname;
+        private string _accibaname;
+        private string _accidcname;
+        private string _acccdtname;
+        private string _acccdpname;
         private int _bexpcdtid;
         private int _bexpcdpid;
         private int _bexpidcid;
@@ -70,6 +81,61 @@ namespace EdlERP
         {
             get { return _accibaid; }
             set { _accibaid = value; RaisePropertyChanged("AccIbaID"); }
+        }
+        public string AccIdcID
+        {
+            get { return _accidcid; }
+            set { _accidcid = value; RaisePropertyChanged("AccIdcID"); }
+        }
+        public string AccCdtID
+        {
+            get { return _acccdtid; }
+            set { _acccdtid = value; RaisePropertyChanged("AccCdtID"); }
+        }
+        public string AccCdpID
+        {
+            get { return _acccdpid; }
+            set { _acccdpid = value; RaisePropertyChanged("AccCdpID"); }
+        }
+        public string AccDeuName
+        {
+            get { return _accdeuname; }
+            set { _accdeuname = value; RaisePropertyChanged("AccDeuName"); }
+        }
+        public string AccAcrName
+        {
+            get { return _accacrname; }
+            set { _accacrname = value; RaisePropertyChanged("AccAcrName"); }
+        }
+        public string AccCheName
+        {
+            get { return _accchename; }
+            set { _accchename = value; RaisePropertyChanged("AccCheName"); }
+        }
+        public string AccVarName
+        {
+            get { return _accvarname; }
+            set { _accvarname = value; RaisePropertyChanged("AccVarName"); }
+        }
+        public string AccIbaName
+        {
+            get { return _accibaname; }
+            set { _accibaname = value; RaisePropertyChanged("AccIbaName"); }
+        }
+        public string AccIdcName
+        {
+            get { return _accidcname; }
+            set { _accidcname = value; RaisePropertyChanged("AccIdcName"); }
+        }
+        public string AccCdtName
+        {
+            get { return _acccdtname; }
+            set { _acccdtname = value; RaisePropertyChanged("AccCdtName"); }
+        }
+        public string AccCdpName
+        {
+            get { return _acccdpname; }
+            set { _acccdpname = value; RaisePropertyChanged("AccCdpName"); }
         }
         public int BExpCdtID
         {

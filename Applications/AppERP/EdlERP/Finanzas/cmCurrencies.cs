@@ -18,6 +18,7 @@ namespace EdlERP
         private string _name;
         private string _currency;
         private string _accountid;
+        private string _accountname;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int CurrencyID
@@ -39,6 +40,11 @@ namespace EdlERP
         {
             get { return _accountid; }
             set { _accountid = value; RaisePropertyChanged("AccountID"); }
+        }
+        public string AccountName
+        {
+            get { return _accountname; }
+            set { _accountname = value; RaisePropertyChanged("AccountName"); }
         }
     }
 }
