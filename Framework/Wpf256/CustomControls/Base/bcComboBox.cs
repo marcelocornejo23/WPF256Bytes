@@ -146,17 +146,19 @@ namespace Wpf256.CustomControls
             if (IsTargetUpdateEnabled)
             {
                 cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
-                if (ucParent != null)
+                cnRegs ucRegs = Wpf256.ControlsHelper.FindParentcnRegs(this);
+                if (ucParent != null || ucRegs != null)
                 {
+                    cnChildForm ucForm = ucParent != null ? (cnChildForm)ucParent : (cnChildForm)ucRegs;
                     Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
                     if (myBinding != null)
                     {
                         string ctrlName = myBinding.Path.Path;
-                        string id = InpcHelper.GetValueProperty(ucParent._oEntContext, ctrlName);
+                        string id = InpcHelper.GetValueProperty(ucForm._oEntContext, ctrlName);
                         if (Items.Count == 0)
                         {
                             string entityname = ctrlName.Replace("ID", "Name");
-                            string valuename = InpcHelper.GetValueProperty(ucParent._oEntContext, entityname);
+                            string valuename = InpcHelper.GetValueProperty(ucForm._oEntContext, entityname);
                             TargetUpdateByName(id, valuename, id, valuename);
                         }
                         else

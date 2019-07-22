@@ -78,5 +78,10 @@ namespace AppERP
             return RetVal;
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlERP.cmParameters obj = (EdlERP.cmParameters)_oEntContext;
+        }
     }
 }
