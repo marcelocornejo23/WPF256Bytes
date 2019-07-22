@@ -229,6 +229,8 @@
     <None Include="z-Deploy\99-Control Saldos.sql" />
     <None Include="4-Triggers\sal\sal.trAccRel.sql" />
     <None Include="z-Deploy\99-Impresora Facturas.sql" />
+    <None Include="6-Views\sal\sal.vFacTypes.sql" />
+    <None Include="6-Views\pur\pur.vFacTypes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

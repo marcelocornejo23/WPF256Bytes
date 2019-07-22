@@ -126,6 +126,7 @@ namespace BrlDRO.Deudores
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.InvTypeID = Convert.ToInt32(dr["InvTypeID"].ToString());
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
+                    oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
                     oEntity.DatDefault = Bdl256.fnHelper.ConvertToBool(dr["DatDefault"]);
                     oEntity.CustInvID = Bdl256.fnHelper.ConvertToInt32(dr["CustInvID"]);
                     oEntity.CustPayID = Bdl256.fnHelper.ConvertToInt32(dr["CustPayID"]);

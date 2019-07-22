@@ -287,14 +287,14 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[sal].[FacTypes]'
-		Set @Columns='FacTypeID,name,active,enabled,InvTypeID,accacrid,DatDefault,DocTypeID,
-			StockID,CustInvID,CustPayID,NoteInv,NoteDoc,RemCopies,InvCopies,
-			RemCopDif,InvCopDif,TemplateID,PayTypeID,DaysExp,Discount1,
-			Discount2,DaysFin,DiscFinc,FinPrice,PListID,LimCredCtr,SignDispatchNotes,
-			FixPrice,DecPrice,PurTypeID,DruPrice,UniPrice,UtiPrice,EnabledPBase,
-			EnabledDisc1,EnabledDisc2,EnabledPrice,EnabledPCost,EnabledPUtil,
-			upduser,upddate,creuser,credate' 
+		Set @Source='[sal].[vFacTypes]'
+		Set @Columns='FacTypeID,name,active,enabled,InvTypeID,accacrid,accacrname,
+			DatDefault,DocTypeID,StockID,CustInvID,CustPayID,NoteInv,NoteDoc,
+			RemCopies,InvCopies,RemCopDif,InvCopDif,TemplateID,PayTypeID,DaysExp,
+			Discount1,Discount2,DaysFin,DiscFinc,FinPrice,PListID,LimCredCtr,
+			SignDispatchNotes,FixPrice,DecPrice,PurTypeID,DruPrice,UniPrice,UtiPrice,
+			EnabledPBase,EnabledDisc1,EnabledDisc2,EnabledPrice,EnabledPCost,
+			EnabledPUtil,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

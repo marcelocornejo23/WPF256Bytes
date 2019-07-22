@@ -239,9 +239,9 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[pur].[FacTypes]'
-		Set @Columns='FacTypeID,name,active,enabled,InvTypeID,AccAcrID,
-			DecPrice,UniPrice,DruPrice,
+		Set @Source='[pur].[vFacTypes]'
+		Set @Columns='FacTypeID,name,active,enabled,InvTypeID,
+			AccAcrID,AccAcrName,DecPrice,UniPrice,DruPrice,
 			EnabledPBase,EnabledDisc1,EnabledDisc2,EnabledPrice,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition

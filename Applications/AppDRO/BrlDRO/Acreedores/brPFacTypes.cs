@@ -98,6 +98,7 @@ namespace BrlDRO.Acreedores
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.InvTypeID = Convert.ToInt32(dr["InvTypeID"].ToString());
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
+                    oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
                     oEntity.DecPrice = Convert.ToInt32(dr["DecPrice"].ToString());
                     oEntity.DruPrice = Bdl256.fnHelper.ConvertToBool(dr["DruPrice"]);
                     oEntity.UniPrice = Bdl256.fnHelper.ConvertToBool(dr["UniPrice"]);
