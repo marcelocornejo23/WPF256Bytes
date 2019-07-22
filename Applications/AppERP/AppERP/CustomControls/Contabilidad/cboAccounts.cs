@@ -22,6 +22,8 @@ namespace AppERP
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
                     if (val.SearchText != null)
                     {
                         List<EdlERP.enAccount> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);

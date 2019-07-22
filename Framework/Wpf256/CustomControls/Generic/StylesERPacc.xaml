@@ -77,7 +77,6 @@
         <Setter Property="cboSelectedValuePath" Value="IdStr"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>
-        <Setter Property="cboIsEnterSearch" Value="True"/>
         <Setter Property="cboMinLengthToSearch" Value="0"/>        
     </Style>
 
