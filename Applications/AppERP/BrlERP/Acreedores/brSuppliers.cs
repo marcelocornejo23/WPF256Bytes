@@ -349,7 +349,7 @@ namespace BrlERP
             {
                 string InfTyp = "";
                 string DocTyp = "";
-                DalERP.daCustomers oDal = new DalERP.daCustomers();
+                DalERP.daSuppliers oDal = new DalERP.daSuppliers();
                 DataTable dt = oDal.GetEmails(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
