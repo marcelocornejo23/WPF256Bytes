@@ -33,10 +33,12 @@ namespace Wpf256
                 foreach (Wpf256.CustomControls.bcDataGrid ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(this))
                 {
                     string grdName = ctrl.Name;
-                    ctrl.IsReadOnly = !ctrlsEnabled;
-                    ctrl._Action = FormAction;
-                    ctrl.IsReadOnlyChanged();
-                    ctrl.SetValidationRules();
+                    ctrl.SetCtrls(FormAction, !ctrlsEnabled);
+                    foreach (Wpf256.CustomControls.bcDataGrid dtg in ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcDataGrid>(ctrl))
+                    {
+                        //rowdetailstemplate que contienen datagrid dtgAppEmail cnCrudCustomers
+                        dtg.SetCtrls(FormAction, !ctrlsEnabled);
+                    }
                 }
                 int ctrls = 0;
                 int ctrEn = 0;
@@ -246,7 +248,7 @@ namespace Wpf256
         #endregion
 
         #region ItemShow
-        public override bool ItemShow(int Index)
+        public override bool ItemShow(int Index, bool Copy)
         {
             IndexQ = Index;
             Boolean Flag = false;
@@ -254,7 +256,10 @@ namespace Wpf256
             {
                 if (Index + 1 <= _oEntCollection.Count)
                 {
-                    Wpf256.InpcHelper.CopyObject(_oEntCollection[Index], _oEntContext);
+                    if (Copy)
+                    {
+                        Wpf256.InpcHelper.CopyObject(_oEntCollection[Index], _oEntContext);
+                    }
                     bool windowRefresh = false;
                     // actualiza el boton tbState si cambio el valor de Active 
                     if (cntAllowBtnState)

@@ -606,7 +606,7 @@ namespace Wpf256
                         }
                         else
                         {
-                            cnChild.FormAction = cnChild.ItemShow(_ItemIndex) ?
+                            cnChild.FormAction = cnChild.ItemShow(_ItemIndex, false) ?
                                 Wpf256.Forms.Action.Query : Wpf256.Forms.Action.Init;
                         }
                         SetCtrEnabled(cnChild.FormAction, false);

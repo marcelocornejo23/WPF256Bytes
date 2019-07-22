@@ -278,6 +278,16 @@ namespace Wpf256.CustomControls
             GetFirstColumnEditable();
         }
         #endregion
+
+        #region SetCtrls
+        public void SetCtrls(Wpf256.Forms.Action FormAction, bool ReadOnly)
+        {
+            IsReadOnly = ReadOnly;
+            _Action = FormAction;
+            IsReadOnlyChanged();
+            SetValidationRules();
+        }
+        #endregion
     }
 
     public class ccDataGrid : bcDataGrid

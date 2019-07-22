@@ -498,6 +498,7 @@
                     <cc:ccDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
                             Width="523" Height="280" HorizontalScrollBarVisibility="Hidden"
                             CanUserAddRows="False" CanUserDeleteRows="False"
+                            MouseRightButtonDown="dtgAppEmails_MouseRightButtonDown"
                             RowStyle="{StaticResource DataGridRowDoubleStyle}"
                             RowDetailsTemplate="{StaticResource EmailTemplate}" 
                             RowDetailsVisibilityMode="VisibleWhenSelected"   

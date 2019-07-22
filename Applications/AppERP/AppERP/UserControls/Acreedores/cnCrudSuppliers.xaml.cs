@@ -178,6 +178,35 @@ namespace AppERP
             EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
             obj.Taxes.RemoveAt(dtgTaxes.SelectedIndex);
         }
+        private void dtgEmails_DataGridRowDelete(object sender, RoutedEventArgs e)
+        {
+            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
+            DataGrid dtg = (DataGrid)sender;
+            obj.Notifications[dtgAppEmails.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
+        }
+        #endregion
+
+        #region dtgAppEmails_RowDetailsVisibilityChanged
+        private void dtgAppEmails_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            DataGrid dtg = (DataGrid)sender;
+            dtg.SelectedIndex = -1;
+        }
+        private void dtgAppEmails_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            e.Row.Height = e.Row.DetailsVisibility == Visibility.Collapsed ? 40 : 160;
+            DataGrid dgp = (DataGrid)sender;
+            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
+            foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+            {
+                try
+                {
+                    dtg.SetCtrls(FormAction, dgp.IsReadOnly);
+                    dtg.ItemsSource = obj.Notifications[dtgAppEmails.SelectedIndex].Emails;
+                }
+                catch { }
+            }
+        }
         #endregion
     }
 }

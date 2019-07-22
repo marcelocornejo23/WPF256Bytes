@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace Wpf256.CustomControls
 {
@@ -200,6 +201,29 @@ namespace Wpf256.CustomControls
         }
 
         public event EventHandler CanExecuteChanged;
+    }
+    #endregion
+
+    #region bcTextBoxEmail
+    public static class ValidatorExtensions
+    {
+        public static bool IsValidEmailAddress(this string s)
+        {
+            Regex regex = new Regex(@"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
+            return regex.IsMatch(s);
+        }
+    }
+    public class bcTextBoxEmail : bcTextBox
+    {
+        public bcTextBoxEmail()
+        {
+            TextChanged += OnTextChanged;
+        }
+
+        private void OnTextChanged(object sender, TextChangedEventArgs e)
+        {
+            bool result = ValidatorExtensions.IsValidEmailAddress(Text);
+        }
     }
     #endregion
 }

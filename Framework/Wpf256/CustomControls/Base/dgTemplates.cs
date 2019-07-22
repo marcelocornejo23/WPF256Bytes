@@ -162,29 +162,6 @@ namespace Wpf256.CustomControls
     }
     #endregion
 
-    #region dgTextBoxEmail
-    public static class ValidatorExtensions
-    {
-        public static bool IsValidEmailAddress(this string s)
-        {
-            Regex regex = new Regex(@"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
-            return regex.IsMatch(s);
-        }
-    }
-    public class dgTextBoxEmail : dgTextBox
-    {
-        public dgTextBoxEmail()
-        {
-            TextChanged += OnTextChanged;
-        }
-
-        private void OnTextChanged(object sender, TextChangedEventArgs e)
-        {
-            bool result = ValidatorExtensions.IsValidEmailAddress(Text);
-        }
-    }
-    #endregion
-
     #region dgTextBoxInteger
     public class dgTextBoxInteger : dgTextBox
     {

@@ -191,22 +191,11 @@ namespace AppERP
         #endregion
 
         #region dtgAppEmails_RowDetailsVisibilityChanged
-        //De este modo puedo mostrar mas de una fila expandida 
-        //MouseDoubleClick="dtgAppEmails_MouseDoubleClick" 
-        //private void dtgAppEmails_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        //{
-        //    DependencyObject dep = (DependencyObject)e.OriginalSource;
-        //    while ((dep != null) && !(dep is DataGridRow))
-        //    {
-        //        dep = VisualTreeHelper.GetParent(dep);
-        //    }
-        //    if (dep != null && dep is DataGridRow)
-        //    {
-        //        DataGridRow row = dep as DataGridRow;
-        //        row.DetailsVisibility = row.DetailsVisibility==Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
-        //    }
-        //}
-
+        private void dtgAppEmails_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            DataGrid dtg = (DataGrid)sender;
+            dtg.SelectedIndex = -1;
+        }
         private void dtgAppEmails_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             e.Row.Height = e.Row.DetailsVisibility == Visibility.Collapsed ? 40 : 160;
@@ -216,14 +205,10 @@ namespace AppERP
             {
                 try
                 {
-                    dtg.IsReadOnly = dgp.IsReadOnly;
-                    dtg._Action = FormAction;
-                    dtg.IsReadOnlyChanged();
-                    dtg.SetValidationRules();
+                    dtg.SetCtrls(FormAction, dgp.IsReadOnly);
                     dtg.ItemsSource = obj.Notifications[dtgAppEmails.SelectedIndex].Emails;
                 }
                 catch {}
-
             }
         }
         #endregion
