@@ -1334,6 +1334,8 @@ namespace AppERP.Reports.Deudores {
             
             private global::System.Data.DataColumn columnDocID;
             
+            private global::System.Data.DataColumn columnItem;
+            
             private global::System.Data.DataColumn columnTipo;
             
             private global::System.Data.DataColumn columnDescripcion;
@@ -1382,6 +1384,14 @@ namespace AppERP.Reports.Deudores {
             public global::System.Data.DataColumn DocIDColumn {
                 get {
                     return this.columnDocID;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ItemColumn {
+                get {
+                    return this.columnItem;
                 }
             }
             
@@ -1462,10 +1472,11 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtValoresRow AdddtValoresRow(int DocID, string Tipo, string Descripcion, string Numero, System.DateTime Fecha, decimal Importe) {
+            public dtValoresRow AdddtValoresRow(int DocID, int Item, string Tipo, string Descripcion, string Numero, System.DateTime Fecha, decimal Importe) {
                 dtValoresRow rowdtValoresRow = ((dtValoresRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         DocID,
+                        Item,
                         Tipo,
                         Descripcion,
                         Numero,
@@ -1494,6 +1505,7 @@ namespace AppERP.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
                 this.columnDocID = base.Columns["DocID"];
+                this.columnItem = base.Columns["Item"];
                 this.columnTipo = base.Columns["Tipo"];
                 this.columnDescripcion = base.Columns["Descripcion"];
                 this.columnNumero = base.Columns["Numero"];
@@ -1506,6 +1518,12 @@ namespace AppERP.Reports.Deudores {
             private void InitClass() {
                 this.columnDocID = new global::System.Data.DataColumn("DocID", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDocID);
+                this.columnItem = new global::System.Data.DataColumn("Item", typeof(int), null, global::System.Data.MappingType.Element);
+                this.columnItem.ExtendedProperties.Add("Generator_ColumnPropNameInRow", "Item");
+                this.columnItem.ExtendedProperties.Add("Generator_ColumnPropNameInTable", "ItemColumn");
+                this.columnItem.ExtendedProperties.Add("Generator_ColumnVarNameInTable", "columnItem");
+                this.columnItem.ExtendedProperties.Add("Generator_UserColumnName", "Item");
+                base.Columns.Add(this.columnItem);
                 this.columnTipo = new global::System.Data.DataColumn("Tipo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTipo);
                 this.columnDescripcion = new global::System.Data.DataColumn("Descripcion", typeof(string), null, global::System.Data.MappingType.Element);
@@ -4036,6 +4054,22 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int Item {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtValores.ItemColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Item\' in table \'dtValores\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtValores.ItemColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string Tipo {
                 get {
                     try {
@@ -4124,6 +4158,18 @@ namespace AppERP.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetDocIDNull() {
                 this[this.tabledtValores.DocIDColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsItemNull() {
+                return this.IsNull(this.tabledtValores.ItemColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetItemNull() {
+                this[this.tabledtValores.ItemColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

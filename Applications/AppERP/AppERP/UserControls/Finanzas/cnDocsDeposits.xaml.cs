@@ -221,6 +221,7 @@ namespace AppERP
                     {
                         dtValores.AdddtValoresRow(
                             val.DocID,
+                            val.Item,
                             val.Tipo,
                             val.Descripcion,
                             val.Numero,

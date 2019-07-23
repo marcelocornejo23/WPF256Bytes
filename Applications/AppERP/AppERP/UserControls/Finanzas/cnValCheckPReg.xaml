@@ -91,6 +91,10 @@
                 </cc:dgTemplateColumn>
             </DataGrid.Columns>
         </cc:ceDataGrid>
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="QtyChecPTot" 
+            valWidth="55" cntMargin="290,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"             
+            Style="{DynamicResource LbvDGTotCenterStyle}"/>        
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumChecPTot" 
             valWidth="100" cntMargin="345,0,0,0" valBinding="True"
             txtStringFormatDisabled="0.00;;#"             

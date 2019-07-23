@@ -960,21 +960,25 @@ namespace EdlERP.Finanzas
         private void ChecTBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumChecTTot");
+            RaisePropertyChanged("QtyChecTTot");
             SetTotal();
         }
         private void ChecPBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumChecPTot");
+            RaisePropertyChanged("QtyChecPTot");
             SetTotal();
         }
         private void TranTBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumTranTTot");
+            RaisePropertyChanged("QtyTranTTot");
             SetTotal();
         }
         private void TranPBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumTranPTot");
+            RaisePropertyChanged("QtyTranPTot");
             SetTotal();
         }
         private void CashsBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -1003,19 +1007,34 @@ namespace EdlERP.Finanzas
         {
             get { return ChecTBook.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum)).Select(x => x.Amount).Sum(); }
         }
+        public int QtyChecTTot
+        {
+            get { return ChecTBook.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum)).Count(); }
+        }
         public decimal SumChecPTot
         {
             get { return ChecPBook.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum)).Select(x => x.Amount).Sum(); }
+        }
+        public int QtyChecPTot
+        {
+            get { return ChecPBook.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum)).Count(); }
         }
         public decimal SumTranTTot
         {
             get { return TranTBook.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.Amount).Sum(); }
         }
+        public int QtyTranTTot
+        {
+            get { return TranTBook.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Count(); }
+        }
         public decimal SumTranPTot
         {
             get { return TranPBook.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Select(x => x.Amount).Sum(); }
         }
-
+        public int QtyTranPTot
+        {
+            get { return TranPBook.Where(x => !String.IsNullOrWhiteSpace(x.BankName)).Count(); }
+        }
         public decimal SumCashsTot
         {
             get { return CashsBook.Where(x => !String.IsNullOrWhiteSpace(x.CashName)).Select(x => x.Amount).Sum(); }
