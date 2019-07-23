@@ -434,7 +434,7 @@ namespace BrlDRO
             string RetVal = "";
             try
             {
-                EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)oEntity;
+                EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)oEntity;
                 obj.SetEmails();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
@@ -467,7 +467,7 @@ namespace BrlDRO
             int Flag = -1;
             try
             {
-                EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)oEntity;
+                EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)oEntity;
                 obj.SetEmails();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
