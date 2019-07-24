@@ -45,19 +45,29 @@ Begin
 	Begin Try
 		Select a.DocID,a.DocIDD,a.DocIDC,a.DocD,a.DocC,a.Amount,
 			b.CustomerID,CustomerName=isnull(c.Name,''),
+			CustDocDID=isnull(d.CustomerID,0),
+			CustDocCID=case when substring(a.DocC,1,2)='RE' 
+				then b.CustomerID else isnull(e.CustomerID,0) end,
 			PayNum=isnull(b.DocNum,0),PayDate=b.DocDate
 		From [sal].[AccRel] a
 		Left Outer Join [sal].[Payments] b On a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [sal].[Invoices] d On a.DocIDD=d.DocID
+		Left Outer Join [sal].[Invoices] e On a.DocIDC=e.DocID
 		Where a.DocID>0 and a.RetVal=0 
 			and b.CustomerID is not null
 		Union
 		Select a.DocID,a.DocIDD,a.DocIDC,a.DocD,a.DocC,a.Amount,
 			b.CustomerID,CustomerName=isnull(c.Name,''),
+			CustDocDID=isnull(d.CustomerID,0),
+			CustDocCID=case when substring(a.DocC,1,2)='RE' 
+				then b.CustomerID else isnull(e.CustomerID,0) end,
 			PayNum=99000000+isnull(b.DocNum,0),PayDate=b.DocDate
 		From [clp].[AccRel] a
 		Left Outer Join [sal].[Payments] b On a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [sal].[Invoices] d On a.DocIDD=d.DocID
+		Left Outer Join [sal].[Invoices] e On a.DocIDC=e.DocID
 		Where a.DocID>0 and a.RetVal=0 
 			and b.CustomerID is not null
 		Set @Flag=@@Rowcount
@@ -71,6 +81,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspUpdInvoicesPago]') AND type in (N'P', N'PC'))

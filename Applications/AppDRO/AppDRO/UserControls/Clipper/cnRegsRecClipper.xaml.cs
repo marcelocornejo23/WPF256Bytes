@@ -119,9 +119,11 @@ namespace AppDRO
                     {
                         Recibo = item.PayNum,
                         CodCli = item.CustomerID,
+                        CodCliD = item.CustDocDID,
                         DocTipD = item.DocD.Substring(0,2),
                         DocPtoD = Convert.ToInt32(item.DocD.Substring(3,4)),
                         DocNumD = Convert.ToInt32(item.DocD.Substring(7, 8)),
+                        CodCliC = item.CustDocCID,
                         DocTipC = item.DocC.Substring(0, 2),
                         DocPtoC = Convert.ToInt32(item.DocC.Substring(3, 4)),
                         DocNumC = Convert.ToInt32(item.DocC.Substring(7, 8)),

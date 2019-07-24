@@ -31,6 +31,8 @@ namespace BrlDRO.Deudores
                     oEntity.PayDate = Bdl256.fnHelper.ConvertToDateTime(dr["PayDate"]);
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
+                    oEntity.CustDocDID = Bdl256.fnHelper.ConvertToInt32(dr["CustDocDID"]);
+                    oEntity.CustDocCID = Bdl256.fnHelper.ConvertToInt32(dr["CustDocCID"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oInvoices.Add(oEntity);
                 }
@@ -132,7 +134,7 @@ namespace BrlDRO.Deudores
                 string Path = ColVarParams.Where(x => x.ParamName == "PathData").First().ParamValue.ToString();
                 string SQLDBF = Path + "SQLREBOS";
                 string sBase = SQLDBF;
-                string CMDBase = "INSERT INTO " + SQLDBF + " (RECIBO,CODCLI,DOCTIPD,DOCPTOD,DOCNUMD,DOCTIPC,DOCPTOC,DOCNUMC,IMPPAG,DOCID,DOCIDD,DOCIDC,RETVAL) VALUES (";
+                string CMDBase = "INSERT INTO " + SQLDBF + " (RECIBO,CODCLI,CODCLID,DOCTIPD,DOCPTOD,DOCNUMD,CODCLIC,DOCTIPC,DOCPTOC,DOCNUMC,IMPPAG,DOCID,DOCIDD,DOCIDC,RETVAL) VALUES (";
                 string sConn = "Driver={Microsoft dBASE Driver (*.dbf)};DriverID=277;Dbq=" +
                     System.IO.Path.GetDirectoryName(sBase);
                 using (System.Data.Odbc.OdbcConnection dbConn = new System.Data.Odbc.OdbcConnection(sConn))
@@ -145,9 +147,11 @@ namespace BrlDRO.Deudores
                             string dbCmd = CMDBase +
                                 item.Recibo.ToString() + "," +
                                 item.CodCli.ToString() + "," +
+                                item.CodCliD.ToString() + "," +
                                 "'" + item.DocTipD.ToString() + "'," +
                                 item.DocPtoD.ToString() + "," +
                                 item.DocNumD.ToString() + "," +
+                                item.CodCliC.ToString() + "," +
                                 "'" + item.DocTipC.ToString() + "'," +
                                 item.DocPtoC.ToString() + "," +
                                 item.DocNumC.ToString() + "," +

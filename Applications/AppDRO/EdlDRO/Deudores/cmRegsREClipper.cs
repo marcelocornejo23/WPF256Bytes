@@ -20,6 +20,8 @@ namespace EdlDRO.Deudores
         private string _docc;
         private int _customerid;
         private string _customername;
+        private int _custdocdid;
+        private int _custdoccid;
         #endregion
 
         #region Properties
@@ -73,6 +75,16 @@ namespace EdlDRO.Deudores
             get { return _customername; }
             set { _customername = value; RaisePropertyChanged("CustomerName"); }
         }
+        public int CustDocDID
+        {
+            get { return _custdocdid; }
+            set { _custdocdid = value; RaisePropertyChanged("CustDocDID"); }
+        }
+        public int CustDocCID
+        {
+            get { return _custdoccid; }
+            set { _custdoccid = value; RaisePropertyChanged("CustDocCID"); }
+        }
         #endregion
     }
     #endregion
@@ -103,9 +115,11 @@ namespace EdlDRO.Deudores
     {
         public int Recibo { get; set; }
         public int CodCli { get; set; }
+        public int CodCliD { get; set; }
         public string DocTipD { get; set; }
         public int DocPtoD { get; set; }
         public int DocNumD { get; set; }
+        public int CodCliC { get; set; }
         public string DocTipC { get; set; }
         public int DocPtoC { get; set; }
         public int DocNumC { get; set; }

@@ -334,7 +334,7 @@ namespace AppDRO
                 Type type = Type.GetType(ReporteFactura);
                 ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
                 FormRep.BuildReport(Report, obj.DocNum, dsSource,
-                    dsSort, obj.PrnDocCopie.ToString(), true);
+                    dsSort, obj.PrnDocCopie, true);
             }
             catch (Exception exCmd)
             {
