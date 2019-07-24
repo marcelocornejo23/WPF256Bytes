@@ -46,8 +46,8 @@ namespace WslSNT
             ws = new WebReference.IWebService();
             ws.Url = this.WsUrl;
             UsernameToken token = new UsernameToken(this.WsUser, this.WsPass, PasswordOption.SendPlainText);
-            ws.SetClientCredential<UsernameToken>(token);
-            ws.SetPolicy(new Helpers.UsernameTokenPolicy());
+            //ws.SetClientCredential<UsernameToken>(token);
+            //ws.SetPolicy(new Helpers.UsernameTokenPolicy());
             ServicePointManager.ServerCertificateValidationCallback += new RemoteCertificateValidationCallback(ValidateServerCertificate);
         }
         private bool ValidateServerCertificate(object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
