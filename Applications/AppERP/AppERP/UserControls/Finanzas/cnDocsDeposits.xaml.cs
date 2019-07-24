@@ -213,7 +213,7 @@ namespace AppERP
                         item.TotalEfectivo,
                         0,
                         0,
-                        0,
+                        item.Valores.Count(),
                         item.TotalDepositado,
                         0,
                         item.Anulado);
