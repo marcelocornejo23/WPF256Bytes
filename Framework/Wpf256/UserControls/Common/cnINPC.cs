@@ -1239,6 +1239,10 @@ namespace Wpf256
         {
             try
             {
+                if(string.IsNullOrEmpty(Copies))
+                {
+                    Copies = "ORIGINAL";
+                }
                 int MaxCopies = 7;
                 Copies = BaseHelper.GetDocCopiesString(Copies);
                 oDT = dsSource.Tables[0];
