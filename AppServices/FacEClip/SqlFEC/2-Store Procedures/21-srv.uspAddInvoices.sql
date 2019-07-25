@@ -83,13 +83,14 @@ Begin
 
 			Insert Into [256DRO].[sal].[Invoices]
 				(DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
-					CustomerID,CustPayID,PayTypeID,DocDate,ExpDate,FinDate,
+					CustomerID,CustPayID,SPersonID,PayTypeID,DocDate,ExpDate,FinDate,
 					Concepto,Amount,AmountPIBr,DiscFinc,Cai,CaiExp,
 					Note,NoteHeader,NoteFooter,CreUser,CreDate,IvaTasas,
 					AmountGrav,AmountIFac,AmountIInt,AmountIva,AmountNGra,
 					AmountOTri,AmountPIva,AmountPMun,TmpPto,TmpNum,Printed)
 				Select z.DocID,x.InvTypeID,x.FacTypeID,x.DocTypeID,x.DocLet,x.Doc,x.DocPto,x.DocNum,x.Trans,
-					x.CustomerID,x.CustPayID,x.PayTypeID,x.DocDate,x.ExpDate,x.FinDate,
+					x.CustomerID,case when w.CustPayID<>0 then w.CustPayID else x.CustomerID end,w.SPersonID,
+					x.PayTypeID,x.DocDate,x.ExpDate,x.FinDate,
 					x.Concepto,x.Amount,x.AmountPIBr,x.DiscFinc,x.Cai,x.CaiExp,
 					x.Note,x.NoteHeader,x.NoteFooter,x.CreUser,CreDate=getdate(),
 					IvaTasas=0,AmountGrav=0,AmountIFac=0,AmountIInt=0,
@@ -110,6 +111,7 @@ Begin
 						Right('00000000'+Convert(varchar(8),x.DocNum),8)=z.Doc
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate
 					Left Outer Join [256DRO].[sal].[Invoices] y On z.DocID=y.DocID
+					Left Outer Join [256DRO].[sal].[Customers] w On x.CustomerID=w.CustomerID
 					Where z.DocID Is Not Null and y.DocID Is Null
 						 and x.Repeat=0 and rtrim(x.Cai)<>''
 			Set @Flag=@@Rowcount
