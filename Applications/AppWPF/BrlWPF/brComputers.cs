@@ -48,6 +48,7 @@ namespace BrlWPF
                     oEntity.ComputerID = Bdl256.fnHelper.ConvertToInt32(dr["ComputerID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Description = dr["Description"].ToString().Trim();
+                    oEntity.Users = dr["Users"].ToString().Trim();
                     oEntity.Location = dr["Location"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Maintenance = Bdl256.fnHelper.ConvertToBool(dr["Maintenance"]);
@@ -82,7 +83,9 @@ namespace BrlWPF
                     oEntity.ComputerID = Bdl256.fnHelper.ConvertToInt32(dr["ComputerID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Description = dr["Description"].ToString().Trim();
+                    oEntity.Users = dr["Users"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
+                    oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.Maintenance = Bdl256.fnHelper.ConvertToBoolean(dr["Maintenance"]);
                     oEntity.PrintServerID = Bdl256.fnHelper.ConvertToInt32(dr["PrintServerID"]);
                     oEntity.MacAddress = dr["MacAddress"].ToString().Trim();
@@ -174,6 +177,71 @@ namespace BrlWPF
             finally
             {
                 oDal = null;
+            }
+            return Flag;
+        }
+        #endregion
+    }
+
+    public class brRegsComputers
+    {
+        #region GetData
+        public int GetData(Edl256.FullObservableCollection<EdlWPF.dgComputer> oCollection, string UserLog)
+        {
+            try
+            {
+                Edl256.FullObservableCollection<EdlWPF.dgComputer> oEntities = new Edl256.FullObservableCollection<EdlWPF.dgComputer>();
+                DalWPF.daRegsComputers oDal = new DalWPF.daRegsComputers();
+                DataTable dt = oDal.GetData("", UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlWPF.dgComputer oEntity = new EdlWPF.dgComputer();
+                    oEntity.ComputerID = Bdl256.fnHelper.ConvertToInt32(dr["ComputerID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Description = dr["Description"].ToString().Trim();
+                    oEntity.Users = dr["Users"].ToString().Trim();
+                    oEntity.Location = dr["Location"].ToString().Trim();
+                    oEntity.MacAddress = dr["MacAddress"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.Maintenance = Bdl256.fnHelper.ConvertToBool(dr["Maintenance"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.Location).ThenBy(x => x.Users).ThenBy(x => x.Name));
+                string location="";
+                int alternationindex = 1;
+                for (int i = 0; i < oCollection.Count; i++)
+                {
+                    if (oCollection[i].Location != location)
+                    {
+                        location = oCollection[i].Location;
+                        alternationindex = alternationindex == 0 ? 1 : 0;
+                    }
+                    oCollection[i].AlternationIndex = alternationindex;
+                }
+                oEntities = null;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection.Count;
+        }
+        #endregion
+
+        #region UpdData
+        public int UpdData(Edl256.FullObservableCollection<EdlWPF.dgComputer> oCollection, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                DalWPF.daRegsComputers oDal = new DalWPF.daRegsComputers();
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfDgComputer/dgComputer";
+                Flag = oDal.UpdData(XmlPath, XmlCollection, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
             }
             return Flag;
         }

@@ -149,4 +149,13 @@ namespace DalWPF
         }
         #endregion
     }
+
+    public class daRegsComputers : Bdl256.bdRegs
+    {
+        public daRegsComputers()
+        {
+            spGetData = "[dbo].[uspGetRegsComputers]";
+            spUpdData = "[dbo].[uspUpdRegsComputers]";
+        }
+    }
 }

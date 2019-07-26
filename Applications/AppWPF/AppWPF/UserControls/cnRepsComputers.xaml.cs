@@ -46,7 +46,7 @@ namespace AppWPF
                 foreach (EdlWPF.enComputer oEnt in SortedList)
                 {
                     dt.AdddtComputersRow(Wpf256.BaseHelper.StrZero(oEnt.ComputerID, 3),
-                        oEnt.Name, oEnt.Description ,oEnt.Location,
+                        oEnt.Name, oEnt.Description ,oEnt.Location,oEnt.Users,
                         Wpf256.BaseHelper.BoolToString(oEnt.Active),
                         Wpf256.BaseHelper.BoolToString(oEnt.Maintenance));
                 }

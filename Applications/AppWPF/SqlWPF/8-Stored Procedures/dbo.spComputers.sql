@@ -43,7 +43,7 @@ Create Procedure [dbo].[uspRepComputers]
 As
 Begin
 	Begin Try
-	Select ComputerID,Name,Description,Location,Active,Maintenance
+	Select ComputerID,Name,Description,Users,Location,Active,Maintenance
 		From [dbo].[Computers]
 		Where Enabled=1 and (case when @Filter=0 and Active=1 then 1
 			when @Filter=1 and Active=0 then 1
@@ -151,13 +151,13 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [dbo].[Computers]
-				(Name,Description,Active,Maintenance,PrintServerID,
+				(Name,Description,Users,Active,Maintenance,PrintServerID,
 					MacAddress,Location,CreUser)
-				Select Name,Description,Active,Maintenance,PrintServerID,
+				Select Name,Description,Users,Active,Maintenance,PrintServerID,
 					MacAddress,Location,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(20),Description varchar(100),
-						Active bit,Maintenance bit,
+						Active bit,Maintenance bit,Users varchar(100),
 						MacAddress char(12),PrintServerID int,
 						Location varchar(50))
 			Declare @EntityID int=(Select Scope_Identity())
@@ -197,13 +197,14 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [dbo].[Computers]
-				Set Name=x.Name,Description=x.Description,Active=x.Active,
+				Set Name=x.Name,Description=x.Description,
+					Users=x.Users,Active=x.Active,
 					Maintenance=x.Maintenance,PrintServerID=x.PrintServerID,
 					MacAddress=x.MacAddress,Location=x.Location,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [dbo].[Computers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (ComputerID int,Name varchar(20),
+					With (ComputerID int,Name varchar(20),Users varchar(100),
 						Description varchar(100),Active bit,
 						Maintenance bit,PrintServerID int,
 						MacAddress char(12),Location varchar(50)) x
@@ -262,7 +263,6 @@ End
 Return @Flag
 GO
 
-
 Create Procedure [dbo].[uspActCrudComputers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -310,7 +310,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
 		Set @Source='[dbo].[Computers]'
-		Set @Columns='Computerid,name,description,active,enabled,maintenance,printserverid,
+		Set @Columns='Computerid,name,description,users,active,enabled,maintenance,printserverid,
 			macaddress,location,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -326,4 +326,85 @@ End
 Return @Flag
 GO
 
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspGetRegsComputers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspGetRegsComputers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspUpdRegsComputers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspUpdRegsComputers]
+GO	
 
+Create Procedure [dbo].[uspGetRegsComputers] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Begin Try
+		Select ComputerID,Name,Users,Location,Description,MacAddress,Maintenance,Active
+			From [dbo].[Computers]
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [dbo].[uspUpdRegsComputers]
+(
+	@XmlPath varchar(50),@XmlCollection nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete From [dbo].[Computers] Where ComputerID Not In
+				(Select ComputerID From OpenXml (@iDoc,@XmlPath,2) With (ComputerID int))
+			Update [dbo].[Computers]
+				Set Name=x.Name,Users=x.Users,Location=x.Location,Description=x.Description,
+					MacAddress=x.MacAddress,Maintenance=x.Maintenance,Active=x.Active,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [dbo].[Computers] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (ComputerID int,Name varchar(20),Description varchar(100),
+						Active bit,Maintenance bit,Users varchar(100),
+						MacAddress char(12),Location varchar(50)) x
+				Where a.ComputerID=x.ComputerID	
+			Insert Into [dbo].[Computers]
+				(Name,Users,Description,Location,MacAddress,Maintenance,Active)
+				Select x.Name,x.Users,x.Description,x.Location,x.MacAddress,x.Maintenance,x.Active
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (ComputerID int,Name varchar(20),Description varchar(100),
+						Active bit,Maintenance bit,Users varchar(100),
+						MacAddress char(12),Location varchar(50)) x
+					Left Outer Join [dbo].[Computers] y On x.ComputerID=y.ComputerID
+					Where y.ComputerID Is Null
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

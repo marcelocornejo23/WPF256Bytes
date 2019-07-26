@@ -41,32 +41,38 @@
                             cntMargin="240,0,10,0" 
                             Style="{DynamicResource wpfActiveStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
-                            Key="Nombre:" 
+                            Key="Nombre:" valQueryWidth="100"
                             valWidth="200" cntIsRequired="true"
                             cntIsGridQuery="true" valBinding="True"   
                             Style="{DynamicResource LbvTextBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="3" x:Name="Description" 
-                            Key="Descripcion:" 
-                            valWidth="400" cntIsRequired="true"
+                    <cc:ccLblTextBox Grid.Row="3" x:Name="Users" 
+                            Key="Usuario/s:" 
+                            valWidth="400" valQueryWidth="150"
                             cntIsGridQuery="true" valBinding="True"   
-                            Style="{DynamicResource LbvTextBoxStyle}"/>                    
-                    <wpf:ccCboPrintServers Grid.Row="4" x:Name="PrintServerID" 
+                            Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="4" x:Name="Description" 
+                            Key="Descripcion:" 
+                            valWidth="400" 
+                            valBinding="True"   
+                            Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <wpf:ccCboPrintServers Grid.Row="5" x:Name="PrintServerID" 
                         Key="PrintServer:" valBinding="true" 
                         Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="MacAddress" 
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="MacAddress" 
                             Key="MacAddress:" valBinding="True"
                             valWidth="90" txtMaxLength="12"
                             Style="{DynamicResource LbvTextBoxStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="5" x:Name="Maintenance"  
+                    <cc:ccLblCheckBox Grid.Row="6" x:Name="Maintenance"  
                             Key="Mantenimiento:" valBinding="True"
                             cntMargin="185,0,10,0" lblWidth="100"     
                             Style="{DynamicResource wpfActiveStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="Location" 
+                    <cc:ccLblTextBox Grid.Row="7" x:Name="Location" 
                             Key="Ubicacion:" valBinding="True" 
-                            valWidth="200" txtMaxLength="50"
+                            valWidth="200" txtMaxLength="50" valQueryWidth="100"
+                            cntIsRequired="true" cntIsGridQuery="true" 
                             Style="{DynamicResource LbvTextBoxStyle}"/>
 
-                    <cc:ceDataGrid x:Name="dtgPrinterForms" Grid.Row="7" 
+                    <cc:ceDataGrid x:Name="dtgPrinterForms" Grid.Row="8" 
                             Margin="10,10,10,10" Width="520" Height="200"
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             Style="{DynamicResource DataGridEditErrorStyle}">
