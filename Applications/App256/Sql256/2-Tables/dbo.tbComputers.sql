@@ -12,6 +12,7 @@ CREATE TABLE [dbo].[Computers](
 	[Description] [varchar](100) NOT NULL,
 	[Active] [bit] NOT NULL default (1),
 	[Enabled] [bit] NOT NULL default (1),
+	[UserID] [int] NOT NULL default(0),
 	[Maintenance] [bit] NOT NULL default (0),
 	[PrintServerID] [tinyint] NOT NULL default(1),
 	[MacAddress] [char](12) NOT NULL default(''),
