@@ -10,6 +10,7 @@ CREATE TABLE [dbo].[Computers](
 	[ComputerID] [tinyint] IDENTITY(1,1) NOT NULL,
 	[Name] [varchar](20) NOT NULL,
 	[Description] [varchar](100) NOT NULL,
+	[Users] [varchar](100) NOT NULL default(''),
 	[Active] [bit] NOT NULL default (1),
 	[Enabled] [bit] NOT NULL default (1),
 	[Maintenance] [bit] NOT NULL default (0),
