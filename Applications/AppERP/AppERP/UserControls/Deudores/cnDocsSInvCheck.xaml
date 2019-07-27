@@ -237,9 +237,14 @@
                     </cc:dgTemplateColumn>
 
 
-                    <DataGridTextColumn Binding="{Binding CheckDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FECHA" Width="55" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
+                    <cc:dgDatePickerColumn Header="FECHA" Width="55" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{DynamicResource TextBlockCheckDateStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgDatePickerColumn>
+
                     <cc:dgTemplateColumn Header="IMPORTE" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>

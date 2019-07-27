@@ -11,6 +11,7 @@ namespace EdlERP.Deudores
     public class dgInvDesCheck : Edl256.dgDocDetail
     {
         private int _tbankid;
+        private string _bankcityid;
         private int _bankid;
         private int _cityid;
         private int _currencyid;
@@ -28,6 +29,11 @@ namespace EdlERP.Deudores
         private decimal _amountexp;
 
         #region Properties
+        public string BankCityID
+        {
+            get { return _bankcityid; }
+            set { _bankcityid = value; RaisePropertyChanged("BankCityID"); }
+        }
         public int BankID
         {
             get { return _bankid; }
