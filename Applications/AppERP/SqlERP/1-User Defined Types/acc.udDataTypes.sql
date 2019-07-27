@@ -16,6 +16,7 @@ CREATE TYPE [acc].[TaxGroupID] FROM [tinyint] NOT NULL
 CREATE TYPE [acc].[TaxTypeID] FROM [tinyint] NOT NULL
 GO
 
+CREATE TYPE [acc].[CbteTipo] FROM [int] NOT NULL
 CREATE TYPE [acc].[Cai] FROM [char](14) NOT NULL
 CREATE TYPE [acc].[CaiExp] FROM [date] NULL
 GO
@@ -30,4 +31,5 @@ EXEC sys.sp_bindefault @defname=N'[dbo].[dflInt]', @objname=N'[acc].[GciaTypeID]
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflInt]', @objname=N'[acc].[IngBTypeID]'
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflInt]', @objname=N'[acc].[GciaInscID]'
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflInt]', @objname=N'[acc].[GciaComm]'
+EXEC sys.sp_bindefault @defname=N'[dbo].[dflInt]', @objname=N'[acc].[CbteTipo]'
 GO

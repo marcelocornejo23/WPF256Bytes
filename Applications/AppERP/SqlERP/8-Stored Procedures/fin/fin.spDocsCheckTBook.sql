@@ -37,7 +37,8 @@ Begin
 					Update [fin].[CheckTBook]
 						Set BankID=z.BankID,CityID=z.CityID,Own=z.Own,
 							CurrencyID=z.CurrencyID,CheckNum=z.CheckNum,
-							CheckDate=z.CheckDate,Amount=z.Amount
+							CheckDate=z.CheckDate,DepoDate=z.CheckDate,
+							Amount=z.Amount
 						From [fin].[CheckTBook] y,
 						OpenXml (@iDoc,@XmlPath,2) 
 							With (BankID int,CityID int,CurrencyID int,
@@ -145,12 +146,14 @@ Begin
 			a.CheckNum,a.CheckDate,a.Amount,a.Hsa,a.Own,
 			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 			a.CurrencyID,Currency=isnull(d.Currency,''),
-			CurrencyName=isnull(d.Name,''),MsgInvalid=a.DocI
+			CurrencyName=isnull(d.Name,''),MsgInvalid=a.DocI,
+			CustomerID=isnull(f.CustomerID,0)
 			From [fin].[CheckTBook] a
 			Left Outer Join [fin].[Banks] b On a.BankID=b.BankID
 			Left Outer Join [gen].[Cities] c On a.CityID=c.CityID
 			Left Outer Join [fin].[Currencies] d On a.CurrencyID=d.CurrencyID
 			Left Outer Join [acc].[Accounts] e On d.AccountID=e.AccountID
+			Left Outer Join [sal].[Payments] f On a.DocIDI=f.DocID
 			Where a.BankID=@BankID and a.CityID=@CityID
 				and a.CheckNum=@CheckNum
 				and a.CurrencyID=@CurrencyID

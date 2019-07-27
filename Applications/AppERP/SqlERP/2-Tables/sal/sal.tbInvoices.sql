@@ -52,6 +52,7 @@ CREATE TABLE [sal].[Invoices](
 	[Discount1] [smallmoney] NOT NULL DEFAULT(0),
 	[Discount2] [smallmoney] NOT NULL DEFAULT(0),
 	[DiscFinc] [smallmoney] NOT NULL DEFAULT(0),
+	[CbteTipo] [acc].[CbteTipo] NOT NULL DEFAULT(0),
 	[Cai] [acc].[Cai] NOT NULL,
 	[CaiExp] [acc].[CaiExp] NULL,	
 	[StdID] [gen].[StdID],

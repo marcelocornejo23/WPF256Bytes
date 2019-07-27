@@ -19,7 +19,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.Item,a.TBankID,a.AmountExp,a.IvaTasa,a.IvaTasaID,
-			a.BankName,a.City,a.Currency,a.CheckNum,a.CheckDate,
+			a.BankID,a.BankName,a.CityID,a.CityName,a.ProvinceID,
+			a.CurrencyID,a.Currency,a.CheckNum,a.CheckDate,
 			a.Amount,IvaTasaName=isnull(b.Name,'')
 		From [sal].[vInvDesCheck] a
 		Left Outer Join [acc].[IvaTasas] b On a.IvaTasaID=b.IvaTasaID

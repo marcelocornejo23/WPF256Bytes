@@ -234,7 +234,7 @@ Begin
 			CustomerID,CustPayID,paytypeid,customername,
 			cityname,provinceid,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
-			discount1,discount2,discfinc,cai,caiexp,note,noteheader,notefooter,copies,
+			discount1,discount2,discfinc,cbtetipo,cai,caiexp,note,noteheader,notefooter,copies,
 			detourid,detour,complaintid,complaint,ticketid,ticket,stddocid,stddoc,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate,
 			gln,cuit,ivaname,paytypename,address,postalcode,provincename,

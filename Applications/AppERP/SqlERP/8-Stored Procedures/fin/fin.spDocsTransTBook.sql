@@ -62,7 +62,7 @@ Begin
 			a.TTypeID,TTypeName=isnull(c.Name,''),a.Amount,a.BankDate,
 			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 			b.CurrencyID,Currency=isnull(d.Currency,''),
-			CurrencyName=isnull(d.Name,'')
+			CurrencyName=isnull(d.Name,''),a.Note
 			From [fin].[TransTBook] a
 			Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 			Left Outer Join [fin].[TransfTypes] c On a.TTypeID=c.TTypeID
