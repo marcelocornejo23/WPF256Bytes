@@ -146,4 +146,9 @@
         </Style.Triggers>
     </Style>
 
+    <Style x:Key="DataGridTextBoxErrorUpperStyle" TargetType="{x:Type TextBox}"
+         BasedOn="{StaticResource DataGridTextBoxErrorStyle}">
+        <Setter Property="CharacterCasing" Value="Upper"/>
+    </Style>
+
 </ResourceDictionary>
