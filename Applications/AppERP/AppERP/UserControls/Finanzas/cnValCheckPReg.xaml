@@ -40,7 +40,7 @@
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding City}" 
                     Header="PLAZA" Width="74" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/> 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="NUMERO" Width="60">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -94,7 +94,7 @@
         <cc:ccLblTextBlock Grid.Row="1" x:Name="QtyChecPTot" 
             valWidth="55" cntMargin="290,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"             
-            Style="{DynamicResource LbvDGTotCenterStyle}"/>        
+            Style="{DynamicResource LbvDGTotCenterStyle}"/>
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumChecPTot" 
             valWidth="100" cntMargin="345,0,0,0" valBinding="True"
             txtStringFormatDisabled="0.00;;#"             

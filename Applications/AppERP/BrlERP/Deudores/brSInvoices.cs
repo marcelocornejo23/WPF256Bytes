@@ -104,6 +104,7 @@ namespace BrlERP.Deudores
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.NoteHeader = dr["NoteHeader"].ToString().Trim();
                     oEntity.NoteFooter = dr["NoteFooter"].ToString().Trim();
+                    oEntity.CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
                     oEntity.Cai = dr["Cai"].ToString().Trim();
                     oEntity.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
                     oEntity.StdID = dr["StdID"].ToString().Trim();

@@ -138,6 +138,7 @@ namespace BrlERP.Finanzas
                     oEntity.TBankID = Bdl256.fnHelper.ConvertToInt32(dr["TBankID"]);
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.TTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TTypeID"]);
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
                     oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
@@ -217,6 +218,7 @@ namespace BrlERP.Finanzas
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.MsgInvalid = dr["MsgInvalid"].ToString().Trim();
+                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                 }
             }
             catch (Exception ex)

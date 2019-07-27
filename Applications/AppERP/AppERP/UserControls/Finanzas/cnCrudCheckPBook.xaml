@@ -98,7 +98,7 @@
                     cntIsRequired="true" txtMaxLength="1"    
                     valBinding="True"      
                     cntMargin="175,0,10,0"     
-                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
+                    Style="{DynamicResource LbvTextBoxStyle}"/>        
         <cc:ccLblTextBox Grid.Row="8" x:Name="DocIDB" 
                     cntTabOrder="11" Key="Conciliacion:"
                     valWidth="60" txtMaxLength="8" cntIsGridQuery="False"

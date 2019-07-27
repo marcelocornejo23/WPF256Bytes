@@ -52,6 +52,7 @@ namespace EdlERP.Deudores
         private decimal _discount1;
         private decimal _discount2;
         private decimal _discfinc;
+        private int _cbtetipo;
         private string _cai;
         private DateTime _caiexp;
         //private int _copies;
@@ -354,6 +355,11 @@ namespace EdlERP.Deudores
             {
                 return _amount - Math.Round(_amount * _discfinc / 100, 2);
             }
+        }
+        public int CbteTipo
+        {
+            get { return _cbtetipo; }
+            set { _cbtetipo = value; RaisePropertyChanged("CbteTipo"); }
         }
         public string Cai
         {

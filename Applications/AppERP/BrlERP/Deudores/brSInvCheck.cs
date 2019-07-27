@@ -29,8 +29,12 @@ namespace BrlERP.Deudores
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                     oEntity.TBankID = Bdl256.fnHelper.ConvertToInt32(dr["TBankID"]);
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
+                    oEntity.CurrencyID = Bdl256.fnHelper.ConvertToInt32(dr["CurrencyID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();
-                    oEntity.City = dr["City"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);

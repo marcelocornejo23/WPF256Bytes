@@ -11,8 +11,13 @@ namespace EdlERP.Deudores
     public class dgInvDesCheck : Edl256.dgDocDetail
     {
         private int _tbankid;
+        private int _bankid;
+        private int _cityid;
+        private int _currencyid;
+        private int _customerid;
         private string _bankname;
-        private string _city;
+        private string _cityname;
+        private string _provinceid;
         private string _checknum;
         private DateTime _checkdate;
         private int _ivatasaid;
@@ -23,15 +28,66 @@ namespace EdlERP.Deudores
         private decimal _amountexp;
 
         #region Properties
+        public int BankID
+        {
+            get { return _bankid; }
+            set { _bankid = value; RaisePropertyChanged("BankID"); }
+        }
+        public int CityID
+        {
+            get { return _cityid; }
+            set { _cityid = value; RaisePropertyChanged("CityID"); }
+        }
+        public int CurrencyID
+        {
+            get { return _currencyid; }
+            set { _currencyid = value; RaisePropertyChanged("CurrencyID"); }
+        }
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
+        }
         public string BankName
         {
             get { return _bankname; }
             set { _bankname = value; RaisePropertyChanged("BankName"); }
         }
+        public string CityName
+        {
+            get { return _cityname; }
+            set
+            {
+                _cityname = value;
+                RaisePropertyChanged("CityName");
+                RaisePropertyChanged("City");
+            }
+        }
+        public string ProvinceID
+        {
+            get { return _provinceid; }
+            set
+            {
+                _provinceid = value;
+                RaisePropertyChanged("ProvinceID");
+                RaisePropertyChanged("City");
+            }
+        }
         public string City
         {
-            get { return _city; }
-            set { _city = value; RaisePropertyChanged("City"); }
+            get
+            {
+                string RetVal = "";
+                if (!String.IsNullOrEmpty(CityName))
+                {
+                    RetVal = CityName.Trim();
+                    if (!String.IsNullOrEmpty(ProvinceID))
+                    {
+                        RetVal = RetVal + " (" + ProvinceID.Trim() + ")";
+                    }
+                }
+                return RetVal;
+            }
         }
         public string CheckNum
         {
@@ -144,7 +200,7 @@ namespace EdlERP.Deudores
 
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumQuantity");
+            //RaisePropertyChanged("SumQuantity");
             RaisePropertyChanged("SumTotal");
         }
         #endregion

@@ -250,31 +250,31 @@ namespace AppERP
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-            EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-            {
-                obj.ItemsList();
-            }
-            if (_IvaTasas.Count > 0)
-            {
-                obj.IvaTaxID = par.IvaTaxIDSal;
-                obj.Taxes = _Taxes;
-                int Item = 0;
-                for (int i = 0; i < obj.Detail.Count; i++)
-                {
-                    Item++;
-                    obj.Detail[i].Item = Item;
-                    if (_IvaTasaID != 0)
-                    {
-                        if (obj.Detail[i].IvaTasaID == 0)
-                            obj.Detail[i].IvaTasaID = _IvaTasaID;
-                        obj.Detail[i].IvaTasa = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Tasa).Single();
-                        obj.Detail[i].IvaTypeID = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).Single();
-                        obj.Detail[i].IvaTasaName = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Name).Single();
-                    }
-                }
-            }
+            //EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            //EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
+            //if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            //{
+            //    obj.ItemsList();
+            //}
+            //if (_IvaTasas.Count > 0)
+            //{
+            //    obj.IvaTaxID = par.IvaTaxIDSal;
+            //    obj.Taxes = _Taxes;
+            //    int Item = 0;
+            //    for (int i = 0; i < obj.Detail.Count; i++)
+            //    {
+            //        Item++;
+            //        obj.Detail[i].Item = Item;
+            //        if (_IvaTasaID != 0)
+            //        {
+            //            if (obj.Detail[i].IvaTasaID == 0)
+            //                obj.Detail[i].IvaTasaID = _IvaTasaID;
+            //            obj.Detail[i].IvaTasa = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Tasa).Single();
+            //            obj.Detail[i].IvaTypeID = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).Single();
+            //            obj.Detail[i].IvaTasaName = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Name).Single();
+            //        }
+            //    }
+            //}
         }
         #endregion
 
@@ -463,7 +463,7 @@ namespace AppERP
                 {
                     EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
                     BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
-                    RetVal = oBiz.GetCae(obj,Wpf256.bcApplication._UserLog);
+                    RetVal = oBiz.GetCae(obj, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception ex)
                 {
@@ -485,9 +485,61 @@ namespace AppERP
             }
         }
         #endregion
+
         public override void Debug()
         {
             EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
+        }
+
+        private void dtgParent_DataGridCellValid(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
+            bool IsValid = true;
+
+
+
+            //if (obj.Detail.Count > 0 & dtgParent.SelectedIndex > -1)
+            //{
+            //    //dtgParent.ValidErrorMsg = "";
+            //    if (!obj.Detail[dtgParent.SelectedIndex].IsLocked &&
+            //        obj.Detail[dtgParent.SelectedIndex].TBankID == 0 &&
+            //        obj.Detail[dtgParent.SelectedIndex].BankID != 0 &&
+            //        obj.Detail[dtgParent.SelectedIndex].CityID != 0 &&
+            //        !String.IsNullOrEmpty(obj.Detail[dtgParent.SelectedIndex].CheckNum))
+            //    {
+            //        obj.Detail[dtgParent.SelectedIndex].IsInvalid = false;
+            //        obj.Detail[dtgParent.SelectedIndex].MsgInvalid = "";
+            //        BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
+            //        EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(obj.Detail[dtgParent.SelectedIndex].BankID,
+            //            obj.Detail[dtgParent.SelectedIndex].CityID,
+            //            obj.Detail[dtgParent.SelectedIndex].CheckNum,
+            //            obj.Detail[dtgParent.SelectedIndex].CurrencyID,
+            //            Wpf256.bcApplication._UserLog);
+            //        if (!String.IsNullOrEmpty(oChe.CheckNum))
+            //        {
+            //            if (oChe.CustomerID != obj.CustomerID)
+            //            {
+            //                oChe.MsgInvalid = "ESTE CHEQUE PERTENECE AL CLIENTE " + oChe.CustomerID.ToString();
+            //                obj.Detail[dtgParent.SelectedIndex].IsInvalid = true;
+            //                obj.Detail[dtgParent.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+            //                //dtgParent.ValidErrorMsg = oChe.MsgInvalid;
+            //                IsValid = false;
+            //            }
+            //            else
+            //            {
+            //                obj.Detail[dtgParent.SelectedIndex].TBankID = oChe.TBankID;
+            //                obj.Detail[dtgParent.SelectedIndex].Amount = oChe.Amount;
+            //            }
+            //        }
+            //        else
+            //        {
+            //            oChe.MsgInvalid = "ESTE CHEQUE NO ESTA DISPONIBLE";
+            //            obj.Detail[dtgParent.SelectedIndex].IsInvalid = true;
+            //            //obj.Detail[dtgParent.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+            //            IsValid = false;
+            //        }
+            //    }
+            //}
         }
     }
 }

@@ -21,7 +21,7 @@ As
 		a.amount,a.amountgrav,a.amountngra,a.amountiva,a.ivatasas,
 		a.amountpiva,a.amountpibr,a.amountpmun,a.amountiint,
 		a.amountotri,a.amountifac,a.discount1,a.discount2,a.discfinc,
-		a.cai,a.caiexp,a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,
+		a.cbtetipo,a.cai,a.caiexp,a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,
 		a.stddocid,a.note,a.noteheader,a.notefooter,a.copies,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed,
 		GLN=case when substring(b.Gln,1,3)='111' then '' else b.GLN end,

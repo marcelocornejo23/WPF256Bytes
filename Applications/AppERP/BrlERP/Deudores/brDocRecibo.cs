@@ -113,7 +113,7 @@ namespace BrlERP.Deudores
                             Tipo = "TRAN",
                             TBankID = valor.TBankID,
                             BankName = valor.BankName,
-                            City = "",
+                            City = valor.Note,
                             Numero = "",
                             Fecha = valor.BankDate,
                             Importe = valor.Amount

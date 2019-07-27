@@ -27,6 +27,7 @@ namespace EdlERP.Finanzas
         private string _accountid;
         private string _accountname;
         private bool _own;
+        private int _customerid;
 
         #region Properties
         public int TBankID
@@ -115,6 +116,11 @@ namespace EdlERP.Finanzas
         {
             get { return _currencyid; }
             set { _currencyid = value; RaisePropertyChanged("CurrencyID"); }
+        }
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
         }
         #endregion
 

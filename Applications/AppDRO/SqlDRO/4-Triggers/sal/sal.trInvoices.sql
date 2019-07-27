@@ -31,6 +31,20 @@ Begin
 			From [sal].[Invoices] y,
 			(Select DocID,StdDocID,CreUser,CreDate From Inserted Where StdDocID>0) z
 			Where y.DocID=z.StdDocID
+		Update [sal].[Invoices]
+			Set CbteTipo=case 
+				when DocLet='A' and Doc='FC' then 1
+				when DocLet='A' and Doc='ND' then 2
+				when DocLet='A' and Doc='NC' then 3
+				when DocLet='B' and Doc='FC' then 6
+				when DocLet='B' and Doc='ND' then 7
+				when DocLet='B' and Doc='NC' then 8 
+				when DocLet='C' and Doc='FC' then 11
+				when DocLet='C' and Doc='ND' then 12
+				when DocLet='C' and Doc='NC' then 13
+				end
+			From [sal].[Invoices]
+			Where DocID In (Select DocID From Inserted)
 		Insert Into [sal].[AccRel]
 			(DocID,DocIDD,DocD,DocIDC,DocC,Amount,UpdDate)	
 			Select DocID=0,
