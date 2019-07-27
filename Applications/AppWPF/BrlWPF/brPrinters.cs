@@ -49,6 +49,7 @@ namespace BrlWPF
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.Location = dr["Location"].ToString().Trim();
+                    oEntity.IPAddress = dr["IPAddress"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Maintenance = Bdl256.fnHelper.ConvertToBool(dr["Maintenance"]);
                     oEntities.Add(oEntity);
@@ -86,6 +87,7 @@ namespace BrlWPF
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.Maintenance = Bdl256.fnHelper.ConvertToBoolean(dr["Maintenance"]);
                     oEntity.Trays = Bdl256.fnHelper.ConvertToInt32(dr["Trays"]);
+                    oEntity.IPAddress = dr["IPAddress"].ToString().Trim();
                     oEntity.MacAddress = dr["MacAddress"].ToString().Trim();
                     oEntity.Location = dr["Location"].ToString().Trim();
                     oEntity.Driver = dr["Driver"].ToString().Trim();
@@ -176,6 +178,72 @@ namespace BrlWPF
             finally
             {
                 oDal = null;
+            }
+            return Flag;
+        }
+        #endregion
+    }
+
+    public class brRegsPrinters
+    {
+        #region GetData
+        public int GetData(Edl256.FullObservableCollection<EdlWPF.dgPrinter> oCollection, string UserLog)
+        {
+            try
+            {
+                Edl256.FullObservableCollection<EdlWPF.dgPrinter> oEntities = new Edl256.FullObservableCollection<EdlWPF.dgPrinter>();
+                DalWPF.daRegsPrinters oDal = new DalWPF.daRegsPrinters();
+                DataTable dt = oDal.GetData("", UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlWPF.dgPrinter oEntity = new EdlWPF.dgPrinter();
+                    oEntity.PrinterID = Bdl256.fnHelper.ConvertToInt32(dr["PrinterID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Trays = Bdl256.fnHelper.ConvertToInt32(dr["Trays"]);
+                    oEntity.Description = dr["Description"].ToString().Trim();
+                    oEntity.Location = dr["Location"].ToString().Trim();
+                    oEntity.IPAddress = dr["IPAddress"].ToString().Trim();
+                    oEntity.MacAddress = dr["MacAddress"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.Maintenance = Bdl256.fnHelper.ConvertToBool(dr["Maintenance"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.Location).ThenBy(x => x.Name));
+                string location = "";
+                int alternationindex = 1;
+                for (int i = 0; i < oCollection.Count; i++)
+                {
+                    if (oCollection[i].Location != location)
+                    {
+                        location = oCollection[i].Location;
+                        alternationindex = alternationindex == 0 ? 1 : 0;
+                    }
+                    oCollection[i].AlternationIndex = alternationindex;
+                }
+                oEntities = null;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection.Count;
+        }
+        #endregion
+
+        #region UpdData
+        public int UpdData(Edl256.FullObservableCollection<EdlWPF.dgPrinter> oCollection, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                DalWPF.daRegsPrinters oDal = new DalWPF.daRegsPrinters();
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfDgPrinter/dgPrinter";
+                Flag = oDal.UpdData(XmlPath, XmlCollection, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
             }
             return Flag;
         }

@@ -462,6 +462,8 @@ namespace AppWPF.Reports {
             
             private global::System.Data.DataColumn columnUbicacion;
             
+            private global::System.Data.DataColumn columnIP;
+            
             private global::System.Data.DataColumn columnUsuarios;
             
             private global::System.Data.DataColumn columnActivo;
@@ -535,6 +537,14 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn IPColumn {
+                get {
+                    return this.columnIP;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn UsuariosColumn {
                 get {
                     return this.columnUsuarios;
@@ -594,13 +604,14 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtComputersRow AdddtComputersRow(string Codigo, string Nombre, string Descripcion, string Ubicacion, string Usuarios, string Activo, string Mantenimiento) {
+            public dtComputersRow AdddtComputersRow(string Codigo, string Nombre, string Descripcion, string Ubicacion, string IP, string Usuarios, string Activo, string Mantenimiento) {
                 dtComputersRow rowdtComputersRow = ((dtComputersRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Codigo,
                         Nombre,
                         Descripcion,
                         Ubicacion,
+                        IP,
                         Usuarios,
                         Activo,
                         Mantenimiento};
@@ -630,6 +641,7 @@ namespace AppWPF.Reports {
                 this.columnNombre = base.Columns["Nombre"];
                 this.columnDescripcion = base.Columns["Descripcion"];
                 this.columnUbicacion = base.Columns["Ubicacion"];
+                this.columnIP = base.Columns["IP"];
                 this.columnUsuarios = base.Columns["Usuarios"];
                 this.columnActivo = base.Columns["Activo"];
                 this.columnMantenimiento = base.Columns["Mantenimiento"];
@@ -646,6 +658,8 @@ namespace AppWPF.Reports {
                 base.Columns.Add(this.columnDescripcion);
                 this.columnUbicacion = new global::System.Data.DataColumn("Ubicacion", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnUbicacion);
+                this.columnIP = new global::System.Data.DataColumn("IP", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnIP);
                 this.columnUsuarios = new global::System.Data.DataColumn("Usuarios", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnUsuarios);
                 this.columnActivo = new global::System.Data.DataColumn("Activo", typeof(string), null, global::System.Data.MappingType.Element);
@@ -656,6 +670,7 @@ namespace AppWPF.Reports {
                 this.columnNombre.MaxLength = 20;
                 this.columnDescripcion.MaxLength = 100;
                 this.columnUbicacion.MaxLength = 50;
+                this.columnIP.MaxLength = 15;
                 this.columnUsuarios.MaxLength = 100;
                 this.columnActivo.MaxLength = 1;
                 this.columnMantenimiento.MaxLength = 1;
@@ -800,6 +815,8 @@ namespace AppWPF.Reports {
             
             private global::System.Data.DataColumn columnUbicacion;
             
+            private global::System.Data.DataColumn columnIP;
+            
             private global::System.Data.DataColumn columnActivo;
             
             private global::System.Data.DataColumn columnMantenimiento;
@@ -871,6 +888,14 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn IPColumn {
+                get {
+                    return this.columnIP;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn ActivoColumn {
                 get {
                     return this.columnActivo;
@@ -922,13 +947,14 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtPrintersRow AdddtPrintersRow(string Codigo, string Nombre, string Descripcion, string Ubicacion, string Activo, string Mantenimiento) {
+            public dtPrintersRow AdddtPrintersRow(string Codigo, string Nombre, string Descripcion, string Ubicacion, string IP, string Activo, string Mantenimiento) {
                 dtPrintersRow rowdtPrintersRow = ((dtPrintersRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Codigo,
                         Nombre,
                         Descripcion,
                         Ubicacion,
+                        IP,
                         Activo,
                         Mantenimiento};
                 rowdtPrintersRow.ItemArray = columnValuesArray;
@@ -957,6 +983,7 @@ namespace AppWPF.Reports {
                 this.columnNombre = base.Columns["Nombre"];
                 this.columnDescripcion = base.Columns["Descripcion"];
                 this.columnUbicacion = base.Columns["Ubicacion"];
+                this.columnIP = base.Columns["IP"];
                 this.columnActivo = base.Columns["Activo"];
                 this.columnMantenimiento = base.Columns["Mantenimiento"];
             }
@@ -972,6 +999,8 @@ namespace AppWPF.Reports {
                 base.Columns.Add(this.columnDescripcion);
                 this.columnUbicacion = new global::System.Data.DataColumn("Ubicacion", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnUbicacion);
+                this.columnIP = new global::System.Data.DataColumn("IP", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnIP);
                 this.columnActivo = new global::System.Data.DataColumn("Activo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnActivo);
                 this.columnMantenimiento = new global::System.Data.DataColumn("Mantenimiento", typeof(string), null, global::System.Data.MappingType.Element);
@@ -980,6 +1009,7 @@ namespace AppWPF.Reports {
                 this.columnNombre.MaxLength = 20;
                 this.columnDescripcion.MaxLength = 100;
                 this.columnUbicacion.MaxLength = 50;
+                this.columnIP.MaxLength = 15;
                 this.columnActivo.MaxLength = 1;
                 this.columnMantenimiento.MaxLength = 1;
             }
@@ -2749,6 +2779,22 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string IP {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtComputers.IPColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'IP\' in table \'dtComputers\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComputers.IPColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string Usuarios {
                 get {
                     try {
@@ -2841,6 +2887,18 @@ namespace AppWPF.Reports {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetUbicacionNull() {
                 this[this.tabledtComputers.UbicacionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsIPNull() {
+                return this.IsNull(this.tabledtComputers.IPColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetIPNull() {
+                this[this.tabledtComputers.IPColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2960,6 +3018,22 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string IP {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPrinters.IPColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'IP\' in table \'dtPrinters\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPrinters.IPColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string Activo {
                 get {
                     try {
@@ -3036,6 +3110,18 @@ namespace AppWPF.Reports {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetUbicacionNull() {
                 this[this.tabledtPrinters.UbicacionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsIPNull() {
+                return this.IsNull(this.tabledtPrinters.IPColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetIPNull() {
+                this[this.tabledtPrinters.IPColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

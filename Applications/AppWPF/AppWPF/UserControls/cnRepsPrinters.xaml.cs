@@ -43,7 +43,7 @@ namespace AppWPF
                 foreach (EdlWPF.enPrinter oEnt in SortedList)
                 {
                     dt.AdddtPrintersRow(Wpf256.BaseHelper.StrZero(oEnt.PrinterID, 3),
-                        oEnt.Name, oEnt.Description, oEnt.Location,
+                        oEnt.Name, oEnt.Description, oEnt.Location,oEnt.IPAddress,
                         Wpf256.BaseHelper.BoolToString(oEnt.Active),
                         Wpf256.BaseHelper.BoolToString(oEnt.Maintenance));
                 }

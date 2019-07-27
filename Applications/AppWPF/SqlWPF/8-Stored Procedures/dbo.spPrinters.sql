@@ -37,7 +37,7 @@ Create Procedure [dbo].[uspRepPrinters]
 As
 Begin
 	Begin Try
-		Select PrinterID,Name,Description,Location,Active,Maintenance
+		Select PrinterID,Name,Description,Location,IPAddress,Active,Maintenance
 			From [dbo].[Printers]
 			Where Enabled=1 and (case when @Filter=0 and Active=1 then 1
 				when @Filter=1 and Active=0 then 1
@@ -70,12 +70,12 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [dbo].[Printers]
 				(Name,Description,Active,Trays,Maintenance,MacAddress,
-					Location,Driver,CreUser)
+					Location,IPAddress,Driver,CreUser)
 				Select Name,Description,Active,Trays,Maintenance,MacAddress,
-					Location,Driver,@UserLog
+					Location,IPAddress,Driver,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(20),Description varchar(100),
-						Active bit,Trays tinyint,
+						Active bit,Trays tinyint,IPAddress char(15),
 						Maintenance bit,MacAddress char(12),
 						Location varchar(50),Driver varchar(50))
 			Declare @EntityID int=(Select Scope_Identity())
@@ -119,12 +119,13 @@ Begin
 				Set Name=x.Name,Description=x.Description,
 					Active=x.Active,Trays=x.Trays,
 					Maintenance=x.Maintenance,MacAddress=x.MacAddress,
+					IPAddress=x.IPAddress,
 					Location=x.Location,Driver=x.Driver,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [dbo].[Printers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (PrinterID int,Name varchar(20),
-						Description varchar(100),Active bit,
+						Description varchar(100),Active bit,IPAddress char(15),
 						Trays tinyint,Maintenance bit,MacAddress char(12),
 						Location varchar(50),Driver varchar(50)) x
 				Where a.PrinterID=x.PrinterID	
@@ -149,7 +150,6 @@ Begin
 End
 Return @Flag
 GO
-
 
 Create Procedure [dbo].[uspDelCrudPrinters] 
 	(
@@ -231,7 +231,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
 		Set @Source='[dbo].[Printers]'
 		Set @Columns='Printerid,name,description,active,enabled,trays,maintenance,macaddress,
-			location,driver,upduser,upddate,creuser,credate' 
+			location,ipaddress,driver,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -246,6 +246,91 @@ End
 Return @Flag
 GO
 
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspGetRegsPrinters]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspGetRegsPrinters]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspUpdRegsPrinters]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspUpdRegsPrinters]
+GO	
+
+Create Procedure [dbo].[uspGetRegsPrinters] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Begin Try
+		Select PrinterID,Name,Trays,Location,Description,
+			IPAddress,MacAddress,Maintenance,Active
+			From [dbo].[Printers] Where Enabled=1
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [dbo].[uspUpdRegsPrinters]
+(
+	@XmlPath varchar(50),@XmlCollection nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete From [dbo].[Printers] Where PrinterID Not In
+				(Select PrinterID From OpenXml (@iDoc,@XmlPath,2) With (PrinterID int))
+			Update [dbo].[Printers]
+				Set Name=x.Name,Trays=x.Trays,
+					Location=x.Location,Description=x.Description,
+					IPAddress=x.IPAddress,MacAddress=x.MacAddress,
+					Maintenance=x.Maintenance,Active=x.Active,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [dbo].[Printers] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (PrinterID int,Name varchar(20),Description varchar(100),
+						Active bit,Maintenance bit,Trays int,
+						IPAddress char(15),MacAddress char(12),Location varchar(50)) x
+				Where a.PrinterID=x.PrinterID	
+			Insert Into [dbo].[Printers]
+				(Name,Trays,Description,Location,IPAddress,MacAddress,Maintenance,Active)
+				Select x.Name,x.Trays,x.Description,x.Location,x.IPAddress,x.MacAddress,x.Maintenance,x.Active
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (PrinterID int,Name varchar(20),Description varchar(100),
+						Active bit,Maintenance bit,Trays int,
+						IPAddress char(15),MacAddress char(12),Location varchar(50)) x
+					Left Outer Join [dbo].[Printers] y On x.PrinterID=y.PrinterID
+					Where y.PrinterID Is Null
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
 
 
 

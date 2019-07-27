@@ -13,6 +13,7 @@ namespace EdlWPF
         public string Description { get; set; }
         public string Users { get; set; }
         public string Location { get; set; }
+        public string IPAddress { get; set; }
         public bool Active { get; set; }
         public bool Maintenance { get; set; }
     }
@@ -29,6 +30,7 @@ namespace EdlWPF
         private bool? _enabled;
         private bool? _maintenance;
         private int _printserverid;
+        private string _ipaddress;
         private string _macaddress;
         private string _location;
 
@@ -86,6 +88,11 @@ namespace EdlWPF
             get { return _printserverid; }
             set { _printserverid = value; RaisePropertyChanged("PrintServerID"); }
         }
+        public string IPAddress
+        {
+            get { return _ipaddress; }
+            set { _ipaddress = value; RaisePropertyChanged("IPAddress"); }
+        }
         public string MacAddress
         {
             get { return _macaddress; }
@@ -118,11 +125,12 @@ namespace EdlWPF
     {
         private int _computerid;
         private string _name;
-        private string _description;
-        private string _users;
+        private string _description="";
+        private string _users="";
         private string _location;
-        private string _macaddress;
-        private bool _active;
+        private string _ipaddress = "";
+        private string _macaddress="";
+        private bool _active=true;
         private bool _maintenance;
 
         #region Properties
@@ -145,6 +153,11 @@ namespace EdlWPF
         {
             get { return _location; }
             set { _location = value; RaisePropertyChanged("Location"); }
+        }
+        public string IPAddress
+        {
+            get { return _ipaddress; }
+            set { _ipaddress = value; RaisePropertyChanged("IPAddress"); }
         }
         public string MacAddress
         {

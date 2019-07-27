@@ -17,13 +17,13 @@
         </Grid.RowDefinitions>
         <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
             Content="BUSCAR" ToolTip="Buscar"         
-            Width="70" Margin="960,0,10,0" 
+            Width="70" Margin="980,0,10,0" 
             Click="btnBegin_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
 
 
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
-            Width="1020" Height="490" CanUserAddRows="False"
+            Width="1040" Height="490" CanUserAddRows="False"
             UniqueErrorMsg="NO PUEDE REPETIRSE LOS NOMBRES DE LAS COMPUTADORAS"
             RowStyle="{DynamicResource DatagridRowEditAlternatingStyle}"
             DataGridRowDelete="dtgParent_DataGridRowDelete"
@@ -41,36 +41,43 @@
                 <DataGridTextColumn Binding="{Binding ComputerID, StringFormat='{}{000:000}'}"
                     Header="ID" Width="25" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridDisabledAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Header="NOMBRE" Width="150"
-                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                <DataGridTextColumn Header="NOMBRE" Width="120"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorUpperStyle}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                     <DataGridTextColumn.Binding>
                         <Binding Path="Name" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
-                <DataGridTextColumn Header="UBICACION" Width="150"
-                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                <DataGridTextColumn Header="UBICACION" Width="118"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorUpperStyle}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                     <DataGridTextColumn.Binding>
                         <Binding Path="Location" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>                
-                <DataGridTextColumn Header="USUARIOS" Width="150"
-                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                <DataGridTextColumn Header="USUARIOS" Width="180"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorUpperStyle}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                     <DataGridTextColumn.Binding>
                         <Binding Path="Users" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
                 <DataGridTextColumn Header="DESCRIPCION" Width="300"
-                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorUpperStyle}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                     <DataGridTextColumn.Binding>
                         <Binding Path="Description" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
-                <DataGridTextColumn Header="MACADDRESS" Width="150"
-                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                <DataGridTextColumn Header="DIRECCION IP" Width="100"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorUpperStyle}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                    <DataGridTextColumn.Binding>
+                        <Binding Path="IPAddress" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>                
+                <DataGridTextColumn Header="MACADDRESS" Width="100"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorUpperStyle}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                     <DataGridTextColumn.Binding>
                         <Binding Path="MacAddress" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>

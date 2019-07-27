@@ -43,7 +43,8 @@ Create Procedure [dbo].[uspRepComputers]
 As
 Begin
 	Begin Try
-	Select ComputerID,Name,Description,Users,Location,Active,Maintenance
+	Select ComputerID,Name,Description,Users,Location,Active,Maintenance,
+		IPAddress,MacAddress
 		From [dbo].[Computers]
 		Where Enabled=1 and (case when @Filter=0 and Active=1 then 1
 			when @Filter=1 and Active=0 then 1
@@ -152,13 +153,13 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [dbo].[Computers]
 				(Name,Description,Users,Active,Maintenance,PrintServerID,
-					MacAddress,Location,CreUser)
+					IPAddress,MacAddress,Location,CreUser)
 				Select Name,Description,Users,Active,Maintenance,PrintServerID,
-					MacAddress,Location,@UserLog
+					IPAddress,MacAddress,Location,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(20),Description varchar(100),
 						Active bit,Maintenance bit,Users varchar(100),
-						MacAddress char(12),PrintServerID int,
+						IPAddress char(15),MacAddress char(12),PrintServerID int,
 						Location varchar(50))
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
@@ -200,13 +201,13 @@ Begin
 				Set Name=x.Name,Description=x.Description,
 					Users=x.Users,Active=x.Active,
 					Maintenance=x.Maintenance,PrintServerID=x.PrintServerID,
-					MacAddress=x.MacAddress,Location=x.Location,
-					UpdUser=@UserLog,UpdDate=GETDATE()
+					IPAddress=x.IPAddress,MacAddress=x.MacAddress,
+					Location=x.Location,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [dbo].[Computers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (ComputerID int,Name varchar(20),Users varchar(100),
 						Description varchar(100),Active bit,
-						Maintenance bit,PrintServerID int,
+						Maintenance bit,PrintServerID int,IPAddress char(15),
 						MacAddress char(12),Location varchar(50)) x
 				Where a.ComputerID=x.ComputerID	
 			Set @Flag=@@Rowcount
@@ -311,7 +312,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
 		Set @Source='[dbo].[Computers]'
 		Set @Columns='Computerid,name,description,users,active,enabled,maintenance,printserverid,
-			macaddress,location,upduser,upddate,creuser,credate' 
+			ipaddress,macaddress,location,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -343,8 +344,9 @@ Begin
 	Set Nocount On
 	Declare @Flag int
 	Begin Try
-		Select ComputerID,Name,Users,Location,Description,MacAddress,Maintenance,Active
-			From [dbo].[Computers]
+		Select ComputerID,Name,Users,Location,Description,
+			IPAddress,MacAddress,Maintenance,Active
+			From [dbo].[Computers] Where Enabled=1
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -376,21 +378,22 @@ Begin
 				(Select ComputerID From OpenXml (@iDoc,@XmlPath,2) With (ComputerID int))
 			Update [dbo].[Computers]
 				Set Name=x.Name,Users=x.Users,Location=x.Location,Description=x.Description,
-					MacAddress=x.MacAddress,Maintenance=x.Maintenance,Active=x.Active,
+					IPAddress=x.IPAddress,MacAddress=x.MacAddress,
+					Maintenance=x.Maintenance,Active=x.Active,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [dbo].[Computers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (ComputerID int,Name varchar(20),Description varchar(100),
 						Active bit,Maintenance bit,Users varchar(100),
-						MacAddress char(12),Location varchar(50)) x
+						IPAddress char(15),MacAddress char(12),Location varchar(50)) x
 				Where a.ComputerID=x.ComputerID	
 			Insert Into [dbo].[Computers]
-				(Name,Users,Description,Location,MacAddress,Maintenance,Active)
-				Select x.Name,x.Users,x.Description,x.Location,x.MacAddress,x.Maintenance,x.Active
+				(Name,Users,Description,Location,IPAddress,MacAddress,Maintenance,Active)
+				Select x.Name,x.Users,x.Description,x.Location,x.IPAddress,x.MacAddress,x.Maintenance,x.Active
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ComputerID int,Name varchar(20),Description varchar(100),
 						Active bit,Maintenance bit,Users varchar(100),
-						MacAddress char(12),Location varchar(50)) x
+						IPAddress char(15),MacAddress char(12),Location varchar(50)) x
 					Left Outer Join [dbo].[Computers] y On x.ComputerID=y.ComputerID
 					Where y.ComputerID Is Null
 			Set @Flag=@@Rowcount
@@ -408,3 +411,4 @@ Begin
 End
 Return @Flag
 GO
+

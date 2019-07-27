@@ -50,6 +50,7 @@ namespace BrlWPF
                     oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.Users = dr["Users"].ToString().Trim();
                     oEntity.Location = dr["Location"].ToString().Trim();
+                    oEntity.IPAddress = dr["IPAddress"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Maintenance = Bdl256.fnHelper.ConvertToBool(dr["Maintenance"]);
                     oEntities.Add(oEntity);
@@ -88,6 +89,7 @@ namespace BrlWPF
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.Maintenance = Bdl256.fnHelper.ConvertToBoolean(dr["Maintenance"]);
                     oEntity.PrintServerID = Bdl256.fnHelper.ConvertToInt32(dr["PrintServerID"]);
+                    oEntity.IPAddress = dr["IPAddress"].ToString().Trim();
                     oEntity.MacAddress = dr["MacAddress"].ToString().Trim();
                     oEntity.Location = dr["Location"].ToString().Trim();
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
@@ -201,6 +203,7 @@ namespace BrlWPF
                     oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.Users = dr["Users"].ToString().Trim();
                     oEntity.Location = dr["Location"].ToString().Trim();
+                    oEntity.IPAddress = dr["IPAddress"].ToString().Trim();
                     oEntity.MacAddress = dr["MacAddress"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Maintenance = Bdl256.fnHelper.ConvertToBool(dr["Maintenance"]);

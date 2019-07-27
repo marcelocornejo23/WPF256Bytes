@@ -149,4 +149,13 @@ namespace DalWPF
         }
         #endregion
     }
+
+    public class daRegsPrinters : Bdl256.bdRegs
+    {
+        public daRegsPrinters()
+        {
+            spGetData = "[dbo].[uspGetRegsPrinters]";
+            spUpdData = "[dbo].[uspUpdRegsPrinters]";
+        }
+    }
 }
