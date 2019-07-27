@@ -21,9 +21,11 @@ Begin
 		Select a.DocID,a.Item,a.TBankID,a.AmountExp,a.IvaTasa,a.IvaTasaID,
 			a.BankID,a.BankName,a.CityID,a.CityName,a.ProvinceID,
 			a.CurrencyID,a.Currency,a.CheckNum,a.CheckDate,
-			a.Amount,IvaTasaName=isnull(b.Name,'')
+			a.Amount,IvaTasaName=isnull(b.Name,''),
+			CustomerID=isnull(f.CustomerID,0)
 		From [sal].[vInvDesCheck] a
 		Left Outer Join [acc].[IvaTasas] b On a.IvaTasaID=b.IvaTasaID
+		Left Outer Join [sal].[Payments] f On a.DocIDI=f.DocID
 		Where a.DocID=@DocID
 		Set @Flag=@@Rowcount
 	End Try
