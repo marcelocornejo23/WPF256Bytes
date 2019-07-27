@@ -218,7 +218,7 @@ namespace BrlERP.Finanzas
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.MsgInvalid = dr["MsgInvalid"].ToString().Trim();
-                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.CustChecID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                 }
             }
             catch (Exception ex)

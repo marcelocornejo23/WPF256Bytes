@@ -34,7 +34,7 @@ namespace AppERP
             EdlERP.Deudores.cmDocInvCheck def = new EdlERP.Deudores.cmDocInvCheck();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            def.Doc = "FC";
+            def.Doc = "ND";
             def.DocDate = DateTime.Now;
             def.Concepto = 2;
             def.DocTypeID = 2;
@@ -62,10 +62,15 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
+                def.Doc = "ND";
+                def.DocTypeID = 2;
                 def.IvaTaxID = par.IvaTaxIDSal;
                 def.DocDate = DateTime.Now;
                 def.ExpDate = DateTime.Now;
                 def.FinDate = DateTime.Now;
+                def.Concepto = 2;
+                def.PerSerIni = DateTime.Now;
+                def.PerSerEnd = DateTime.Now;
                 GetDocNum(def, 1);
             }
             _oDefContext = def;
@@ -109,9 +114,6 @@ namespace AppERP
                 obj.AccAcrID = oEntity.AccAcrID;
                 obj.AccAcrName = oEntity.AccAcrName;
                 obj.Note = oEntity.NoteInv;
-                obj.Discount1 = oEntity.Discount1;
-                obj.Discount2 = oEntity.Discount2;
-                obj.DiscFinc = oEntity.DiscFinc;
                 obj.PayTypeID = oEntity.PayTypeID;
                 obj.DaysExp = oEntity.DaysExp;
                 obj.DaysFin = oEntity.DaysFin;
@@ -272,6 +274,38 @@ namespace AppERP
                         obj.Detail[i].IvaTasa = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Tasa).Single();
                         obj.Detail[i].IvaTypeID = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).Single();
                         obj.Detail[i].IvaTasaName = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Name).Single();
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region dtgParent_DataGridCellValid
+        private void dtgParent_DataGridCellValid(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
+
+            if (obj.Detail.Count > 0 && dtgParent.SelectedIndex > -1 && obj.Detail.Count > dtgParent.SelectedIndex)
+            {
+                if (!obj.Detail[dtgParent.SelectedIndex].IsLocked &&
+                    obj.Detail[dtgParent.SelectedIndex].TBankID == 0 &&
+                    obj.Detail[dtgParent.SelectedIndex].BankID != 0 &&
+                    obj.Detail[dtgParent.SelectedIndex].CityID != 0 &&
+                    !String.IsNullOrEmpty(obj.Detail[dtgParent.SelectedIndex].CheckNum))
+                {
+                    obj.Detail[dtgParent.SelectedIndex].CustomerID = obj.CustomerID;
+                    BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
+                    EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(obj.Detail[dtgParent.SelectedIndex].BankID,
+                        obj.Detail[dtgParent.SelectedIndex].CityID,
+                        obj.Detail[dtgParent.SelectedIndex].CheckNum,
+                        obj.Detail[dtgParent.SelectedIndex].CurrencyID,
+                        Wpf256.bcApplication._UserLog);
+                    if (!String.IsNullOrEmpty(oChe.CheckNum))
+                    {
+                        obj.Detail[dtgParent.SelectedIndex].TBankID = oChe.TBankID;
+                        obj.Detail[dtgParent.SelectedIndex].CheckDate = oChe.CheckDate;
+                        obj.Detail[dtgParent.SelectedIndex].Amount = oChe.Amount;
+                        obj.Detail[dtgParent.SelectedIndex].CustChecID = oChe.CustChecID;
                     }
                 }
             }
@@ -457,6 +491,7 @@ namespace AppERP
         public override string ValidFormSave()
         {
             string RetVal = "";
+            //if (_wsAfipFElect & !bcApplication.Testing)
             if (_wsAfipFElect)
             {
                 try
@@ -489,57 +524,6 @@ namespace AppERP
         public override void Debug()
         {
             EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
-        }
-
-        private void dtgParent_DataGridCellValid(object sender, RoutedEventArgs e)
-        {
-            EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
-            bool IsValid = true;
-
-
-
-            //if (obj.Detail.Count > 0 & dtgParent.SelectedIndex > -1)
-            //{
-            //    //dtgParent.ValidErrorMsg = "";
-            //    if (!obj.Detail[dtgParent.SelectedIndex].IsLocked &&
-            //        obj.Detail[dtgParent.SelectedIndex].TBankID == 0 &&
-            //        obj.Detail[dtgParent.SelectedIndex].BankID != 0 &&
-            //        obj.Detail[dtgParent.SelectedIndex].CityID != 0 &&
-            //        !String.IsNullOrEmpty(obj.Detail[dtgParent.SelectedIndex].CheckNum))
-            //    {
-            //        obj.Detail[dtgParent.SelectedIndex].IsInvalid = false;
-            //        obj.Detail[dtgParent.SelectedIndex].MsgInvalid = "";
-            //        BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
-            //        EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(obj.Detail[dtgParent.SelectedIndex].BankID,
-            //            obj.Detail[dtgParent.SelectedIndex].CityID,
-            //            obj.Detail[dtgParent.SelectedIndex].CheckNum,
-            //            obj.Detail[dtgParent.SelectedIndex].CurrencyID,
-            //            Wpf256.bcApplication._UserLog);
-            //        if (!String.IsNullOrEmpty(oChe.CheckNum))
-            //        {
-            //            if (oChe.CustomerID != obj.CustomerID)
-            //            {
-            //                oChe.MsgInvalid = "ESTE CHEQUE PERTENECE AL CLIENTE " + oChe.CustomerID.ToString();
-            //                obj.Detail[dtgParent.SelectedIndex].IsInvalid = true;
-            //                obj.Detail[dtgParent.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
-            //                //dtgParent.ValidErrorMsg = oChe.MsgInvalid;
-            //                IsValid = false;
-            //            }
-            //            else
-            //            {
-            //                obj.Detail[dtgParent.SelectedIndex].TBankID = oChe.TBankID;
-            //                obj.Detail[dtgParent.SelectedIndex].Amount = oChe.Amount;
-            //            }
-            //        }
-            //        else
-            //        {
-            //            oChe.MsgInvalid = "ESTE CHEQUE NO ESTA DISPONIBLE";
-            //            obj.Detail[dtgParent.SelectedIndex].IsInvalid = true;
-            //            //obj.Detail[dtgParent.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
-            //            IsValid = false;
-            //        }
-            //    }
-            //}
         }
     }
 }

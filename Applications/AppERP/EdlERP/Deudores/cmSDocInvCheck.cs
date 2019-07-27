@@ -15,6 +15,7 @@ namespace EdlERP.Deudores
         private int _bankid;
         private int _cityid;
         private int _currencyid;
+        private int _custchecid;
         private int _customerid;
         private string _bankname;
         private string _cityname;
@@ -53,6 +54,11 @@ namespace EdlERP.Deudores
         {
             get { return _customerid; }
             set { _customerid = value; RaisePropertyChanged("CustomerID"); }
+        }
+        public int CustChecID
+        {
+            get { return _custchecid; }
+            set { _custchecid = value; RaisePropertyChanged("CustChecID"); }
         }
         public string BankName
         {
@@ -187,6 +193,21 @@ namespace EdlERP.Deudores
                     if (string.IsNullOrEmpty(CheckNum))
                         ErrorMsg = "DEBE INGRESAR EL CHEQUE";
                     break;
+                case "CustomerID":
+                    if(CustomerID==0)
+                    {
+                        ErrorMsg = "NO HA SELECCIONADO EL CLIENTE";
+                    }
+                    else
+                    {
+                        if (CustomerID != CustChecID & Amount > 0)
+                            ErrorMsg = "ESTE CHEQUE PERTENECE AL CLIENTE: " + CustChecID.ToString();
+                    }
+                    break;
+                case "Amount":
+                    if (Amount==0)
+                        ErrorMsg = "ESTE CHEQUE NO ESTA DISPONIBLE";
+                    break;
             }
             return ErrorMsg;
         }
@@ -206,7 +227,6 @@ namespace EdlERP.Deudores
 
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            //RaisePropertyChanged("SumQuantity");
             RaisePropertyChanged("SumTotal");
         }
         #endregion
