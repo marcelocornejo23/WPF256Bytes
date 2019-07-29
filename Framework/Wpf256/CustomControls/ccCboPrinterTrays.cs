@@ -47,7 +47,7 @@ namespace Wpf256.CustomControls
                         IsEnabledPDFPrinter = true;
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = 0,
+                            IdStr = bcApplication._PDFPrinterInstalled,
                             Name = bcApplication._PDFPrinterInstalled,
                             ValStr0 = bcApplication._PDFPrinterInstalled,
                             ValStr1 = "",
@@ -57,13 +57,13 @@ namespace Wpf256.CustomControls
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.PrintTrayID,
-                            Name = oEntity.PrinterTrayName.ToString().Replace(@"\\" + Wpf256.bcApplication._ComputerName + @"\", ""),
+                            IdStr = oEntity.PrinterTrayName.ToString().Replace(@"\\" + Wpf256.bcApplication._ComputerName+"x" + @"\", ""),
+                            Name = oEntity.PrinterName,
                             ValStr0 = oEntity.PrinterTrayName.ToString(),
                             ValStr1 = oEntity.Location.ToString(),
                         });
                     }
-                    val.SelectedValuePath = "Name";
+                    val.SelectedValuePath = "IdStr";
                     val.DisplayMemberPath = "Name";
                     val.UpdList();
                     if (val._oItems.Count == val.FirstItem)
