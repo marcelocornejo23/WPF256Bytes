@@ -1611,6 +1611,8 @@ namespace EdlERP.Finanzas
             RaisePropertyChanged("SumAmountPar");
             RaisePropertyChanged("SumAmountSal");
             InvoicesRaise();
+            if(DocTyp=="OP")    // retenciones
+                TaxesBookRaise();
         }
         public void InvoicesRaise()
         {

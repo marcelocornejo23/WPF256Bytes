@@ -76,12 +76,12 @@
                 <my:ccBtnToolBar x:Name="tbRepDoc" 
                     ToolTip="Vista Previa Comprobante [Ctrl+R]" IconName="iconReport"
                     Style="{DynamicResource btnToolBarStyle}"/>
-                <my:ccBtnToolBar x:Name="tbContact" 
+                <!--<my:ccBtnToolBar x:Name="tbContact" 
                     ToolTip="Contactos" IconName="iconContact"
                     Style="{DynamicResource btnToolBarStyle}"/>                
                 <my:ccBtnToolBar x:Name="tbEmail" 
                     ToolTip="Enviar Comprobante por EMail [Ctrl+E]" IconName="iconEmail"
-                    Style="{DynamicResource btnToolBarStyle}"/>
+                    Style="{DynamicResource btnToolBarStyle}"/>-->
 
                 <!--<my:ccBtnToolBar x:Name="tbPhoto" 
                     ToolTip="Fotografiar [Ctrl+K]" IconName="iconPhoto"                

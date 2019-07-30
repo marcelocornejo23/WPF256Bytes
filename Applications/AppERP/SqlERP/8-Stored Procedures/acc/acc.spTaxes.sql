@@ -51,12 +51,15 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [acc].[Taxes]
-				(Name,ShortName,Active,General,TaxTypeID,TaxGroupID,AccountID,CreUser)
-				Select Name,ShortName,Active,General,TaxTypeID,TaxGroupID,AccountID,@UserLog
+				(Name,ShortName,Active,General,TaxTypeID,TaxGroupID,
+					AccountID,ProvinceID,Comprobante,CreUser)
+				Select Name,ShortName,Active,General,TaxTypeID,TaxGroupID,
+					AccountID,ProvinceID,Comprobante,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(40),ShortName varchar(20),
 					Active bit,General bit,TaxTypeID tinyint,
-					TaxGroupID tinyint,AccountID char(7))
+					TaxGroupID tinyint,AccountID char(7),
+					ProvinceID char(2),Comprobante varchar(100))
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -89,14 +92,20 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [acc].[Taxes]
-				Set Name=x.Name,ShortName=x.ShortName,Active=x.Active,General=x.General,
-					TaxTypeID=x.TaxTypeID,TaxGroupID=x.TaxGroupID,AccountID=x.AccountID,
+				Set Name=x.Name,ShortName=x.ShortName,
+					Active=x.Active,General=x.General,
+					TaxTypeID=x.TaxTypeID,
+					TaxGroupID=x.TaxGroupID,
+					AccountID=x.AccountID,
+					ProvinceID=x.ProvinceID,
+					Comprobante=x.Comprobante,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [acc].[Taxes] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (TaxID int,Name char(40),ShortName varchar(20),
 					Active bit,General bit,TaxTypeID tinyint,
-					TaxGroupID tinyint,AccountID char(7)) x
+					TaxGroupID tinyint,AccountID char(7),
+					ProvinceID char(2),Comprobante varchar(100)) x
 				Where a.TaxID=x.TaxID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -158,7 +167,8 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[acc].[vTaxes]'
 		Set @Columns='TaxID,name,shortname,active,enabled,general,taxtypeid,
-			taxgroupid,accountid,accountname,upduser,upddate,creuser,credate' 
+			taxgroupid,accountid,accountname,provinceid,comprobante,
+			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

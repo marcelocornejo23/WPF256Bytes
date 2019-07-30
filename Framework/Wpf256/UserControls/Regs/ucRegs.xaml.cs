@@ -102,7 +102,6 @@ namespace Wpf256
             {
                 if (CustomControls.TaskDialog.ShowNoYes("DESEA EJECUTAR ESE PROCESO", ValidBegin) == MessageBoxResult.Yes)
                 {
-                    btnEnabled(false, false);
                     string RetVal = "";
                     try
                     {
@@ -116,6 +115,7 @@ namespace Wpf256
                     {
                         RetVal = exCmd.Message;
                     }
+                    btnEnabled(false, false);
                 }
             }
         }

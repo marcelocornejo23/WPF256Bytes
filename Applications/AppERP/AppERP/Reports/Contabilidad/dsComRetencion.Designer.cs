@@ -305,15 +305,19 @@ namespace AppERP.Reports.Contabilidad {
             
             private global::System.Data.DataColumn columnComprobanteCopia;
             
+            private global::System.Data.DataColumn columnComprobantePunto;
+            
             private global::System.Data.DataColumn columnComprobanteNumero;
             
             private global::System.Data.DataColumn columnComprobante;
             
             private global::System.Data.DataColumn columnConprobanteDescripcion;
             
-            private global::System.Data.DataColumn columnFechaEmision;
+            private global::System.Data.DataColumn columnComprobanteFecha;
             
-            private global::System.Data.DataColumn columnOrdenPago;
+            private global::System.Data.DataColumn columnOrdenPagoPunto;
+            
+            private global::System.Data.DataColumn columnOrdenPagoNumero;
             
             private global::System.Data.DataColumn columnBeneficiarioCodigo;
             
@@ -328,8 +332,6 @@ namespace AppERP.Reports.Contabilidad {
             private global::System.Data.DataColumn columnBeneficiarioLocalidad;
             
             private global::System.Data.DataColumn columnBeneficiarioProvincia;
-            
-            private global::System.Data.DataColumn columnBeneficiarioCodigoPostal;
             
             private global::System.Data.DataColumn columnConceptoPago;
             
@@ -488,6 +490,14 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ComprobantePuntoColumn {
+                get {
+                    return this.columnComprobantePunto;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn ComprobanteNumeroColumn {
                 get {
                     return this.columnComprobanteNumero;
@@ -512,17 +522,25 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn FechaEmisionColumn {
+            public global::System.Data.DataColumn ComprobanteFechaColumn {
                 get {
-                    return this.columnFechaEmision;
+                    return this.columnComprobanteFecha;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn OrdenPagoColumn {
+            public global::System.Data.DataColumn OrdenPagoPuntoColumn {
                 get {
-                    return this.columnOrdenPago;
+                    return this.columnOrdenPagoPunto;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn OrdenPagoNumeroColumn {
+                get {
+                    return this.columnOrdenPagoNumero;
                 }
             }
             
@@ -579,14 +597,6 @@ namespace AppERP.Reports.Contabilidad {
             public global::System.Data.DataColumn BeneficiarioProvinciaColumn {
                 get {
                     return this.columnBeneficiarioProvincia;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn BeneficiarioCodigoPostalColumn {
-                get {
-                    return this.columnBeneficiarioCodigoPostal;
                 }
             }
             
@@ -713,11 +723,13 @@ namespace AppERP.Reports.Contabilidad {
                         string EmpresaInscripcionIngresosBrutos, 
                         string EmpresaFechaInicioActividades, 
                         int ComprobanteCopia, 
+                        int ComprobantePunto, 
                         int ComprobanteNumero, 
                         string Comprobante, 
                         string ConprobanteDescripcion, 
-                        System.DateTime FechaEmision, 
-                        string OrdenPago, 
+                        System.DateTime ComprobanteFecha, 
+                        int OrdenPagoPunto, 
+                        int OrdenPagoNumero, 
                         int BeneficiarioCodigo, 
                         string BeneficiarioCondicionIva, 
                         string BeneficiarioCuit, 
@@ -725,7 +737,6 @@ namespace AppERP.Reports.Contabilidad {
                         string BeneficiarioDomicilio, 
                         string BeneficiarioLocalidad, 
                         string BeneficiarioProvincia, 
-                        string BeneficiarioCodigoPostal, 
                         string ConceptoPago, 
                         decimal MinimoImponible, 
                         decimal TasaAplicada, 
@@ -750,11 +761,13 @@ namespace AppERP.Reports.Contabilidad {
                         EmpresaInscripcionIngresosBrutos,
                         EmpresaFechaInicioActividades,
                         ComprobanteCopia,
+                        ComprobantePunto,
                         ComprobanteNumero,
                         Comprobante,
                         ConprobanteDescripcion,
-                        FechaEmision,
-                        OrdenPago,
+                        ComprobanteFecha,
+                        OrdenPagoPunto,
+                        OrdenPagoNumero,
                         BeneficiarioCodigo,
                         BeneficiarioCondicionIva,
                         BeneficiarioCuit,
@@ -762,7 +775,6 @@ namespace AppERP.Reports.Contabilidad {
                         BeneficiarioDomicilio,
                         BeneficiarioLocalidad,
                         BeneficiarioProvincia,
-                        BeneficiarioCodigoPostal,
                         ConceptoPago,
                         MinimoImponible,
                         TasaAplicada,
@@ -807,11 +819,13 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnEmpresaInscripcionIngresosBrutos = base.Columns["EmpresaInscripcionIngresosBrutos"];
                 this.columnEmpresaFechaInicioActividades = base.Columns["EmpresaFechaInicioActividades"];
                 this.columnComprobanteCopia = base.Columns["ComprobanteCopia"];
+                this.columnComprobantePunto = base.Columns["ComprobantePunto"];
                 this.columnComprobanteNumero = base.Columns["ComprobanteNumero"];
                 this.columnComprobante = base.Columns["Comprobante"];
                 this.columnConprobanteDescripcion = base.Columns["ConprobanteDescripcion"];
-                this.columnFechaEmision = base.Columns["FechaEmision"];
-                this.columnOrdenPago = base.Columns["OrdenPago"];
+                this.columnComprobanteFecha = base.Columns["ComprobanteFecha"];
+                this.columnOrdenPagoPunto = base.Columns["OrdenPagoPunto"];
+                this.columnOrdenPagoNumero = base.Columns["OrdenPagoNumero"];
                 this.columnBeneficiarioCodigo = base.Columns["BeneficiarioCodigo"];
                 this.columnBeneficiarioCondicionIva = base.Columns["BeneficiarioCondicionIva"];
                 this.columnBeneficiarioCuit = base.Columns["BeneficiarioCuit"];
@@ -819,7 +833,6 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnBeneficiarioDomicilio = base.Columns["BeneficiarioDomicilio"];
                 this.columnBeneficiarioLocalidad = base.Columns["BeneficiarioLocalidad"];
                 this.columnBeneficiarioProvincia = base.Columns["BeneficiarioProvincia"];
-                this.columnBeneficiarioCodigoPostal = base.Columns["BeneficiarioCodigoPostal"];
                 this.columnConceptoPago = base.Columns["ConceptoPago"];
                 this.columnMinimoImponible = base.Columns["MinimoImponible"];
                 this.columnTasaAplicada = base.Columns["TasaAplicada"];
@@ -860,16 +873,20 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnEmpresaFechaInicioActividades);
                 this.columnComprobanteCopia = new global::System.Data.DataColumn("ComprobanteCopia", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteCopia);
+                this.columnComprobantePunto = new global::System.Data.DataColumn("ComprobantePunto", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobantePunto);
                 this.columnComprobanteNumero = new global::System.Data.DataColumn("ComprobanteNumero", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteNumero);
                 this.columnComprobante = new global::System.Data.DataColumn("Comprobante", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobante);
                 this.columnConprobanteDescripcion = new global::System.Data.DataColumn("ConprobanteDescripcion", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnConprobanteDescripcion);
-                this.columnFechaEmision = new global::System.Data.DataColumn("FechaEmision", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnFechaEmision);
-                this.columnOrdenPago = new global::System.Data.DataColumn("OrdenPago", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnOrdenPago);
+                this.columnComprobanteFecha = new global::System.Data.DataColumn("ComprobanteFecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteFecha);
+                this.columnOrdenPagoPunto = new global::System.Data.DataColumn("OrdenPagoPunto", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnOrdenPagoPunto);
+                this.columnOrdenPagoNumero = new global::System.Data.DataColumn("OrdenPagoNumero", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnOrdenPagoNumero);
                 this.columnBeneficiarioCodigo = new global::System.Data.DataColumn("BeneficiarioCodigo", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnBeneficiarioCodigo);
                 this.columnBeneficiarioCondicionIva = new global::System.Data.DataColumn("BeneficiarioCondicionIva", typeof(string), null, global::System.Data.MappingType.Element);
@@ -884,8 +901,6 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnBeneficiarioLocalidad);
                 this.columnBeneficiarioProvincia = new global::System.Data.DataColumn("BeneficiarioProvincia", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnBeneficiarioProvincia);
-                this.columnBeneficiarioCodigoPostal = new global::System.Data.DataColumn("BeneficiarioCodigoPostal", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnBeneficiarioCodigoPostal);
                 this.columnConceptoPago = new global::System.Data.DataColumn("ConceptoPago", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnConceptoPago);
                 this.columnMinimoImponible = new global::System.Data.DataColumn("MinimoImponible", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -1260,6 +1275,22 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int ComprobantePunto {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtComprobante.ComprobantePuntoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobantePunto\' in table \'dtComprobante\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.ComprobantePuntoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public int ComprobanteNumero {
                 get {
                     try {
@@ -1309,33 +1340,49 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public System.DateTime FechaEmision {
+            public System.DateTime ComprobanteFecha {
                 get {
                     try {
-                        return ((global::System.DateTime)(this[this.tabledtComprobante.FechaEmisionColumn]));
+                        return ((global::System.DateTime)(this[this.tabledtComprobante.ComprobanteFechaColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'FechaEmision\' in table \'dtComprobante\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteFecha\' in table \'dtComprobante\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtComprobante.FechaEmisionColumn] = value;
+                    this[this.tabledtComprobante.ComprobanteFechaColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string OrdenPago {
+            public int OrdenPagoPunto {
                 get {
                     try {
-                        return ((string)(this[this.tabledtComprobante.OrdenPagoColumn]));
+                        return ((int)(this[this.tabledtComprobante.OrdenPagoPuntoColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'OrdenPago\' in table \'dtComprobante\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'OrdenPagoPunto\' in table \'dtComprobante\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtComprobante.OrdenPagoColumn] = value;
+                    this[this.tabledtComprobante.OrdenPagoPuntoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int OrdenPagoNumero {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtComprobante.OrdenPagoNumeroColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'OrdenPagoNumero\' in table \'dtComprobante\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.OrdenPagoNumeroColumn] = value;
                 }
             }
             
@@ -1450,23 +1497,6 @@ namespace AppERP.Reports.Contabilidad {
                 }
                 set {
                     this[this.tabledtComprobante.BeneficiarioProvinciaColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string BeneficiarioCodigoPostal {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtComprobante.BeneficiarioCodigoPostalColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'BeneficiarioCodigoPostal\' in table \'dtComprobante\' is DBNul" +
-                                "l.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtComprobante.BeneficiarioCodigoPostalColumn] = value;
                 }
             }
             
@@ -1772,6 +1802,18 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsComprobantePuntoNull() {
+                return this.IsNull(this.tabledtComprobante.ComprobantePuntoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetComprobantePuntoNull() {
+                this[this.tabledtComprobante.ComprobantePuntoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsComprobanteNumeroNull() {
                 return this.IsNull(this.tabledtComprobante.ComprobanteNumeroColumn);
             }
@@ -1808,26 +1850,38 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsFechaEmisionNull() {
-                return this.IsNull(this.tabledtComprobante.FechaEmisionColumn);
+            public bool IsComprobanteFechaNull() {
+                return this.IsNull(this.tabledtComprobante.ComprobanteFechaColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetFechaEmisionNull() {
-                this[this.tabledtComprobante.FechaEmisionColumn] = global::System.Convert.DBNull;
+            public void SetComprobanteFechaNull() {
+                this[this.tabledtComprobante.ComprobanteFechaColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsOrdenPagoNull() {
-                return this.IsNull(this.tabledtComprobante.OrdenPagoColumn);
+            public bool IsOrdenPagoPuntoNull() {
+                return this.IsNull(this.tabledtComprobante.OrdenPagoPuntoColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetOrdenPagoNull() {
-                this[this.tabledtComprobante.OrdenPagoColumn] = global::System.Convert.DBNull;
+            public void SetOrdenPagoPuntoNull() {
+                this[this.tabledtComprobante.OrdenPagoPuntoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsOrdenPagoNumeroNull() {
+                return this.IsNull(this.tabledtComprobante.OrdenPagoNumeroColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetOrdenPagoNumeroNull() {
+                this[this.tabledtComprobante.OrdenPagoNumeroColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1912,18 +1966,6 @@ namespace AppERP.Reports.Contabilidad {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetBeneficiarioProvinciaNull() {
                 this[this.tabledtComprobante.BeneficiarioProvinciaColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsBeneficiarioCodigoPostalNull() {
-                return this.IsNull(this.tabledtComprobante.BeneficiarioCodigoPostalColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetBeneficiarioCodigoPostalNull() {
-                this[this.tabledtComprobante.BeneficiarioCodigoPostalColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

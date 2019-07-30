@@ -14,6 +14,7 @@ CREATE TABLE [acc].[Taxes](
 	[TaxGroupID] [acc].[TaxGroupID] NOT NULL,
 	[AccountID] [acc].[AccountID] NOT NULL,
 	[ProvinceID] [gen].[ProvinceID] NOT NULL,
+	[Comprobante] [varchar](100) NOT NULL DEFAULT(''),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

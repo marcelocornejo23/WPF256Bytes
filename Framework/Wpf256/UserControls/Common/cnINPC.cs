@@ -583,6 +583,7 @@ namespace Wpf256
                         if (_IsCnDocs && oPar.PrintAfterInsert)
                         {
                             ItemPrint(oPar.PrintPreview);
+                            ItemPrintOtherDocs(oPar.PrintPreview);
                         }
                     }
                     else
@@ -594,6 +595,7 @@ namespace Wpf256
                         if (_IsCnDocs && oPar.PrintAfterUpdate)
                         {
                             ItemPrint(oPar.PrintPreview);
+                            ItemPrintOtherDocs(oPar.PrintPreview);
                         }
                     }
                     Flag = true;
@@ -1247,7 +1249,6 @@ namespace Wpf256
                 Copies = BaseHelper.GetDocCopiesString(Copies);
                 oDT = dsSource.Tables[0];
                 this.DocNum = DocNum;
-                oDT = dsSource.Tables[0];
                 if (oDT.Rows.Count != 0)
                 {
                     DataSet dsDat = new DataSet();

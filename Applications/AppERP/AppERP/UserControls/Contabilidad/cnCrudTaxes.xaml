@@ -18,7 +18,9 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="TaxID" 
                     cntTabOrder="1" cntMargin="0,0,0,0" lblWidth="85"
@@ -64,5 +66,14 @@
                     cntTabOrder="7" valBinding="true" 
                     valWidth="245" lblWidth="85"       
                     Style="{DynamicResource accAccountStyle}"/>
+        <local:ccCboProvinces Grid.Row="6" x:Name="ProvinceID" 
+                    Key="Provincia:" valBinding="true" 
+                    valWidth="150" lblWidth="85"   
+                    cntMargin="0,0,0,0"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="7" x:Name="Comprobante" 
+                valBinding="true" Key="Comprobante:"  
+                cntMargin="20,0,0,0"
+                Style="{DynamicResource genNoteHStyle}"/>
     </Grid>
 </ui:cnCRUD>

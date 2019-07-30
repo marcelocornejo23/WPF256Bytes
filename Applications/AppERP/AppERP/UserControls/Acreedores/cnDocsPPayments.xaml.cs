@@ -165,7 +165,7 @@ namespace AppERP
                         oBrl.GetRetGanancias(obj.RetGanancias, obj.DocID, Wpf256.bcApplication._UserLog);
                         foreach (EdlERP.cmRetGanancias item in obj.RetGanancias)
                         {
-                            obj.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID=0, DocNum=item.DocNum});
+                            obj.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID = 0, DocNum = item.DocNum });
                         }
                     }
                     if (obj.EnabledRetIngBrutos)
@@ -239,7 +239,7 @@ namespace AppERP
                         item.Comprobante,
                         item.ComprobantePuntoVenta,
                         item.ComprobanteNumero,
-                        item.ComprobanteCodigoBarras,0,item.FechaEmision,
+                        item.ComprobanteCodigoBarras, 0, item.FechaEmision,
                         item.FechaEmision,
                         item.EntidadCodigo,
                         item.EntidadCondicionIva,
@@ -538,6 +538,203 @@ namespace AppERP
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
             obj.InvoicesRaise();
             obj.SetTotal();
+        }
+        #endregion
+
+        #region ItemPrintOtherDocs
+        public override void ItemPrintOtherDocs(bool Preview)
+        {
+            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+            if (obj.SumTaxesTot == 0)
+            {
+                return;
+            }
+            try
+            {
+                RetencionSetReport(this);
+                if (oDT != null)
+                {
+                    if (oDT.Rows.Count == 0)
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowWarning("NO EXISTEN DATOS PARA LA IMPRESION DEL COMPROBANTE DE RETENCION");
+                    }
+                    else
+                    {
+                        if (oCR == null)
+                        {
+                            throw new Exception("NO SE PUDO GENERAR LA IMPRESION DEL COMPROBANTE DE RETENCION");
+                        }
+                        if (Preview)
+                        {
+                            bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+                            #region Genera y Abre la Ventana Visor del Reporte
+                            if (!_ReportVisible)
+                            {
+                                if (Win != null)
+                                {
+                                    var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                                    if (Men != null)
+                                    {
+                                        var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                                        if (Con != null)
+                                        {
+                                            for (int i = 0; i < Con.Children.Count; i++)
+                                            {
+                                                Wpf256.MdiChild mdiChild = Con.Children[i];
+                                                if (mdiChild is MdiForm)
+                                                {
+                                                    if (mdiChild.FormID == this.FormID)
+                                                    {
+                                                        mdiChild.QueryFormVisible = true;
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                            int ReportZoomFactor = 100;
+                                            double ReportWinWidth = 0;
+                                            double ReportWinHeight = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHeight;
+                                            if (objRep.VerticalOrientation == true)
+                                            {
+                                                ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewVWidth;
+                                                ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewVZoomFactor;
+                                            }
+                                            else
+                                            {
+                                                ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHWidth;
+                                                ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHZoomFactor;
+                                            }
+                                            _ReportVisible = true;
+                                            ucReportForm oReportWin = new ucReportForm();
+                                            oReportWin.Report = false;
+                                            oReportWin.WinWidth = ReportWinWidth;
+                                            oReportWin.WinHeight = ReportWinHeight;
+                                            oReportWin.ZoomFactor = ReportZoomFactor;
+                                            oReportWin.ParentFormID = this.FormID;
+                                            Con.Children.Add(new Wpf256.MdiReport
+                                            {
+                                                Orientation = objRep.VerticalOrientation == true ? "VERTICAL" : "HORIZONTAL",
+                                                ParentFormID = this.FormID,
+                                                FormID = "Report" + this.FormID,
+                                                Title = "Reporte",
+                                                Content = oReportWin,
+                                                Width = oReportWin.Width,
+                                                Height = oReportWin.Height,
+                                                Resizable = false,
+                                                MaximizeBox = false,
+                                            });
+                                        }
+                                    }
+                                }
+                            }
+                            #endregion
+                            #region Carga el Reporte en la Ventana Visor
+                            if (Win != null)
+                            {
+                                var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                                if (Men != null)
+                                {
+                                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                                    if (Con != null)
+                                    {
+                                        for (int i = 0; i < Con.Children.Count; i++)
+                                        {
+                                            Wpf256.MdiChild mdiChild = Con.Children[i];
+                                            if (mdiChild is MdiReport)
+                                            {
+                                                foreach (ucReportForm rep in ControlsHelper.FindVisualChildren<ucReportForm>(mdiChild))
+                                                {
+                                                    PreviewReport(rep);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            #endregion
+                        }
+                        else
+                        {
+                            #region Impresion Directa
+                            oCR.PrintOptions.PrinterName = obj.PrnTrayName;
+                            oCR.PrintToPrinter(objRep.PrnCopies, false, 0, 0);
+                            #endregion
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(ex);
+            }
+        }
+        #endregion
+
+        #region RetencionSetReport
+        private void RetencionSetReport(Wpf256.cnDocs FormRep)
+        {
+            try
+            {
+                string dsSort = "ComprobanteNumero ASC";
+                Reports.Contabilidad.dsComRetencion.dtComprobanteDataTable dtParent = new Reports.Contabilidad.dsComRetencion.dtComprobanteDataTable();
+                EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+                List<EdlERP.Acreedores.cmDocPayments> objDocs = new List<EdlERP.Acreedores.cmDocPayments>();
+                objDocs.Add(obj);
+                BrlERP.Contabilidad.brDocRetencion oBiz = new BrlERP.Contabilidad.brDocRetencion();
+                List<EdlERP.Contabilidad.enDocRetencion> Comprobantes = oBiz.GetComprobantes(objDocs);
+                foreach (EdlERP.Contabilidad.enDocRetencion item in Comprobantes)
+                {
+                    dtParent.AdddtComprobanteRow(
+                        item.DocID,
+                        item.EmpresaRazonSocial,
+                        item.EmpresaNombreFantasia,
+                        item.EmpresaDomicilio,
+                        item.EmpresaLocalidad,
+                        item.EmpresaProvincia,
+                        item.EmpresaCodigoPostal,
+                        item.EmpresaCondicionIva,
+                        item.EmpresaCUIT,
+                        item.EmpresaCondicionIngresosBrutos,
+                        item.EmpresaInscripcionIngresosBrutos,
+                        item.EmpresaFechaInicioActividades,
+                        item.ComprobanteCopia,
+                        item.ComprobantePunto,
+                        item.ComprobanteNumero,
+                        item.Comprobante,
+                        item.ComprobanteDescripcion,
+                        item.ComprobanteFecha,
+                        item.OrdenPagoPunto,
+                        item.OrdenPagoNumero,
+                        item.BeneficiarioCodigo,
+                        item.BeneficiarioCondicionIva,
+                        item.BeneficiarioCuit,
+                        item.BeneficiarioRazonSocial,
+                        item.BeneficiarioDomicilio,
+                        item.BeneficiarioLocalidad,
+                        item.BeneficiarioProvincia,
+                        item.ConceptoPago,
+                        item.MinimoImponible,
+                        item.TasAplicada,
+                        item.Coeficiente,
+                        item.PagosAcumulados,
+                        item.PagoActual,
+                        item.SujetoRetencion,
+                        item.RetencionesAplicadas,
+                        item.Retencion);
+                }
+
+                DataSet dsSource = new DataSet();
+                dsSource.Tables.Add(dtParent);
+
+                string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRetencion"];
+                Type type = Type.GetType(Reporte);
+                ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
+                FormRep.BuildReport(Report, obj.RetDocNums[0].DocNum, dsSource,
+                    dsSort, String.IsNullOrEmpty(obj.PrnDocCopie) ? "" : obj.PrnDocCopie, true);
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         #endregion
         public override void Debug()

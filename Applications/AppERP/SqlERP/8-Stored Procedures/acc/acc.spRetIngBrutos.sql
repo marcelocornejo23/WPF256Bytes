@@ -22,7 +22,7 @@ Begin
 			d.DocDate,PayPto=d.DocPto,PayNum=d.DocNum,d.SupplierID,
 			SupplierName=e.Name,e.AddressStreet,e.Cuit,e.IngBInsc,
 			CityName=isnull(f.Name,''),ProvinceID=isnull(f.ProvinceID,''),
-			IvaName=isnull(g.Name,'')
+			IvaName=isnull(g.Name,''),Comprobante=isnull(j.Comprobante,'')
 			From [acc].[RetIngBrutos] a
 			Left Outer Join [acc].[IngBrutosTypes] b On a.IngBTypeID=b.IngBTypeID
 			Left Outer Join [pur].[Payments] d On a.DocID=d.DocID
@@ -31,6 +31,7 @@ Begin
 			Left Outer Join [acc].[Iva] g On e.IvaID=g.IvaID
 			Left Outer Join [acc].[ParIngBrutos] h On a.TaxID=h.TaxRetID
 			Left Outer Join [gen].[Provinces] i On h.ProvinceID=i.ProvinceID
+			Left Outer Join [acc].[Taxes] j On a.TaxID=j.TaxID
 			Where a.DocID=@DocID and a.StdID<>'A'
 		Set @Flag=@@Rowcount
 	End Try

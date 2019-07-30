@@ -64,6 +64,8 @@ namespace BrlERP
                     oEntity.TaxGroupID = Bdl256.fnHelper.ConvertToInt32(dr["TaxGroupID"]);
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.General = Bdl256.fnHelper.ConvertToBool(dr["General"]);
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.Comprobante = dr["Comprobante"].ToString().Trim();
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

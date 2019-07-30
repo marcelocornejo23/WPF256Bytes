@@ -18,6 +18,8 @@ namespace EdlERP
         private bool? _general;
         private int _taxtypeid;
         private int _taxgroupid;
+        private string _provinceid;
+        private string _comprobante;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int TaxID
@@ -82,6 +84,16 @@ namespace EdlERP
         {
             get { return _taxgroupid; }
             set { _taxgroupid = value; RaisePropertyChanged("TaxGroupID"); }
+        }
+        public string ProvinceID
+        {
+            get { return _provinceid; }
+            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+        }
+        public string Comprobante
+        {
+            get { return _comprobante; }
+            set { _comprobante = value; RaisePropertyChanged("Comprobante"); }
         }
     }
     #endregion

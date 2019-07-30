@@ -181,6 +181,7 @@ namespace BrlERP.Acreedores
                 {
                     EdlERP.cmRetGanancias oEntity = new EdlERP.cmRetGanancias();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.Comprobante = dr["Comprobante"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.PayPto = Bdl256.fnHelper.ConvertToInt32(dr["PayPto"]);
@@ -191,7 +192,7 @@ namespace BrlERP.Acreedores
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.AddressStreet = dr["AddressStreet"].ToString().Trim();
-                    oEntity.Cuit = dr["CityName"].ToString().Trim();
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
                     oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
@@ -233,6 +234,7 @@ namespace BrlERP.Acreedores
                     EdlERP.cmRetIngBrutos oEntity = new EdlERP.cmRetIngBrutos();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
+                    oEntity.Comprobante = dr["Comprobante"].ToString().Trim();
                     oEntity.RetProvinceID = dr["RetProvinceID"].ToString().Trim();
                     oEntity.RetProvinceName = dr["RetProvinceName"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
@@ -245,7 +247,7 @@ namespace BrlERP.Acreedores
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.AddressStreet = dr["AddressStreet"].ToString().Trim();
-                    oEntity.Cuit = dr["CityName"].ToString().Trim();
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
                     oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);

@@ -223,6 +223,7 @@ namespace Wpf256
         public virtual void SetPrinter() { }
         public virtual void SetEmail() { }
         public virtual void ItemPrint(bool Preview) { }
+        public virtual void ItemPrintOtherDocs(bool Preview) { }
         public virtual Boolean ItemShow(int Index, bool Copy=true) { return false; }
         public virtual void ItemDetailClear() { }
         public virtual void ItemDetailNew() { }

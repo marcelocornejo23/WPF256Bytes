@@ -125,6 +125,7 @@ namespace EdlERP
             }
         }
 
+        public string Comprobante { get; set; }
         public int DocID { get; set; }
         public DateTime DocDate { get; set; }
         public int SupplierID { get; set; }

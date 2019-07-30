@@ -81,7 +81,7 @@ Begin
 			d.DocDate,PayPto=d.DocPto,PayNum=d.DocNum,d.SupplierID,
 			SupplierName=e.Name,e.AddressStreet,e.Cuit,e.GciaInsc,
 			CityName=isnull(f.Name,''),ProvinceID=isnull(f.ProvinceID,''),
-			IvaName=isnull(g.Name,'')
+			IvaName=isnull(g.Name,''),Comprobante=isnull(h.Comprobante,'')
 			From [acc].[RetGanancias] a
 			Left Outer Join [acc].[InscGciasTypes] b On a.GciaTypeID=b.GciaTypeID
 			Left Outer Join [acc].[GciasInscTypes] c On a.GciaInscID=c.GciaInscID
@@ -89,6 +89,8 @@ Begin
 			Left Outer Join [pur].[Suppliers] e On d.SupplierID=e.SupplierID
 			Left Outer Join [gen].[Cities] f On e.CityID=f.CityID
 			Left Outer Join [acc].[Iva] g On e.IvaID=g.IvaID
+			Left Outer Join [acc].[Taxes] h On h.TaxGroupID=4 
+				and h.Name='RETENCION DE GANANCIAS'
 			Where a.DocID=@DocID and a.StdID<>'A'
 		Set @Flag=@@Rowcount
 	End Try

@@ -51,6 +51,7 @@
     <Compile Include="Acreedores\cmPDocPayments.cs" />
     <Compile Include="Acreedores\cmSubAccounts.cs" />
     <Compile Include="Acreedores\cmSupplierGroups.cs" />
+    <Compile Include="Contabilidad\enDocRetencion.cs" />
     <Compile Include="Acreedores\enDocOPago.cs" />
     <Compile Include="Comprobantes\enComprobante.cs" />
     <Compile Include="Comprobantes\enDocPrinted.cs" />
