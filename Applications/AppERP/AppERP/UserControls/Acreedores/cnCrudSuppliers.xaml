@@ -366,7 +366,7 @@
                         Style="{DynamicResource accIngBTypeStyle}"/>
 
                     <cc:ccLblDatePicker Grid.Row="4" x:Name="IngBExcIni" 
-                        Key="Gcia. Exclusion:" lblWidth="100"
+                        Key="IngB. Exclusion:" lblWidth="100"
                         valBinding="True"
                         Style="{DynamicResource wpfDateStyle}"/>
                     <cc:ccLblDatePicker Grid.Row="4" x:Name="IngBExcEnd" 
