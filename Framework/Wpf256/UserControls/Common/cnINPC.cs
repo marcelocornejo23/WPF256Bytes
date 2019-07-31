@@ -583,7 +583,8 @@ namespace Wpf256
                         if (_IsCnDocs && oPar.PrintAfterInsert)
                         {
                             ItemPrint(oPar.PrintPreview);
-                            ItemPrintOtherDocs(oPar.PrintPreview);
+                            if (_IsPrintOtherDocs & !oPar.PrintPreview)
+                                ItemPrintOtherDocs(oPar.PrintPreview);
                         }
                     }
                     else
@@ -595,7 +596,8 @@ namespace Wpf256
                         if (_IsCnDocs && oPar.PrintAfterUpdate)
                         {
                             ItemPrint(oPar.PrintPreview);
-                            ItemPrintOtherDocs(oPar.PrintPreview);
+                            if (_IsPrintOtherDocs & !oPar.PrintPreview)
+                                ItemPrintOtherDocs(oPar.PrintPreview);
                         }
                     }
                     Flag = true;
@@ -983,7 +985,7 @@ namespace Wpf256
                     foreach (Wpf256.CustomControls.ccCboPrinterCops ctrl in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.ccCboPrinterCops>(tb))
                     {
                         ctrl.cboParameter = par.MaxCopies.ToString();
-                        ctrl.UpdList(ctrl.cboParameter, 
+                        ctrl.UpdList(ctrl.cboParameter,
                             par.DefCopies.ToString(),
                             par.DifCopies.ToString(),
                             par.PosCopies.ToString());
@@ -1023,6 +1025,7 @@ namespace Wpf256
             Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
             try
             {
+                _FlagPrintOtherDocs = false;
                 SetReport(this);
                 if (oDT != null)
                 {
@@ -1137,8 +1140,8 @@ namespace Wpf256
                             {
                                 oCR.PrintOptions.NoPrinter = false;
                                 oCR.PrintOptions.PrinterName = obj.PrnTrayName;
-                                oCR.PrintToPrinter(objRep.PrnCopies, false, 
-                                    objRep.PrnParcial ? objRep.PrnPageIni : 0, 
+                                oCR.PrintToPrinter(objRep.PrnCopies, false,
+                                    objRep.PrnParcial ? objRep.PrnPageIni : 0,
                                     objRep.PrnParcial ? objRep.PrnPageEnd : 0);
                             }
                             #endregion
@@ -1188,30 +1191,38 @@ namespace Wpf256
                 {
                     rep.TabReport();
                 }
-                foreach (TabControl tc in ControlsHelper.FindLogicalChildren<TabControl>(rep))
+                try
                 {
-                    int i = 0;
-                    foreach (TabItem ti in ControlsHelper.FindLogicalChildren<TabItem>(tc))
+                    foreach (TabControl tc in ControlsHelper.FindLogicalChildren<TabControl>(rep))
                     {
-                        i++;
-                        if (i == tbExist || i == tc.Items.Count)
+                        int i = 0;
+                        foreach (TabItem ti in ControlsHelper.FindLogicalChildren<TabItem>(tc))
                         {
-                            foreach (SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer rv in ControlsHelper.FindLogicalChildren<SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer>(ti))
+                            i++;
+                            if (i == tbExist || i == tc.Items.Count)
                             {
-                                rv.ViewerCore.PreviewMouseDoubleClick += ViewerCore_PreviewMouseDoubleClick;
-                                rv.ViewerCore.MouseDoubleClick += ViewerCore_MouseDoubleClick;
-                                rv.ViewerCore.MouseLeftButtonDown += ViewerCore_MouseLeftButtonDown;
-                                ti.Header = TabHeader;
-                                rv.ViewerCore.Focus();
-                                rv.ViewerCore.EnableDrillDown = false;
-                                rv.ViewerCore.ReportSource = oCR;
-                                rv.ViewerCore.Focusable = true;
-                                rv.ViewerCore.Focus();
+                                foreach (SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer rv in ControlsHelper.FindLogicalChildren<SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer>(ti))
+                                {
+                                    rv.ViewerCore.PreviewMouseDoubleClick += ViewerCore_PreviewMouseDoubleClick;
+                                    rv.ViewerCore.MouseDoubleClick += ViewerCore_MouseDoubleClick;
+                                    rv.ViewerCore.MouseLeftButtonDown += ViewerCore_MouseLeftButtonDown;
+                                    ti.Header = TabHeader;
+                                    rv.ViewerCore.Focus();
+                                    rv.ViewerCore.EnableDrillDown = false;
+                                    rv.ViewerCore.ReportSource = oCR;
+                                    rv.ViewerCore.Focusable = true;
+                                    rv.ViewerCore.Focus();
+                                }
                             }
                         }
                     }
-
+                    //if (_IsPrintOtherDocs & !_FlagPrintOtherDocs)
+                    //{
+                    //    _FlagPrintOtherDocs = true;
+                    //    ItemPrintOtherDocs(true);
+                    //}
                 }
+                catch { }
             }
             catch (Exception exCmd)
             {
@@ -1241,7 +1252,7 @@ namespace Wpf256
         {
             try
             {
-                if(string.IsNullOrEmpty(Copies))
+                if (string.IsNullOrEmpty(Copies))
                 {
                     Copies = "ORIGINAL";
                 }

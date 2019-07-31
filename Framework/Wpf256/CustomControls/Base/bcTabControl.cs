@@ -67,7 +67,7 @@ namespace Wpf256.CustomControls
                         {
                             if (Sli.FormID == cnCrud.FormID)
                             {
-                                string GrdReSize = "grdChildForm"+this.Name.Replace("Tab","");
+                                string GrdReSize = "grdChildForm" + this.Name.Replace("Tab", "");
                                 Sli.ValueChanged(GrdReSize);
                                 break;
                             }

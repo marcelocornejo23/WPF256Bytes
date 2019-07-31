@@ -39,6 +39,8 @@ namespace Wpf256
         public Edl256.enParameters _oParameters;
         public bool _IsSetPrinter = false;
         public Wpf256.Forms.Action _FormAction;
+        public bool _IsPrintOtherDocs = false;
+        public bool _FlagPrintOtherDocs = false;
         #endregion
 
         #region Properties

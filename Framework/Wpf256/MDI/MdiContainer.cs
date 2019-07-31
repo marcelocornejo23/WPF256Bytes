@@ -198,21 +198,25 @@ namespace Wpf256
 		/// <param name="e">The <see cref="System.Windows.RoutedEventArgs"/> instance containing the event data.</param>
 		private void MdiContainer_Loaded(object sender, RoutedEventArgs e)
 		{
-			Window wnd = Window.GetWindow(this);
-			if (wnd != null)
-			{
-				wnd.Activated += MdiContainer_Activated;
-				wnd.Deactivated += MdiContainer_Deactivated;
-			}
+            try
+            {
+                Window wnd = Window.GetWindow(this);
+                if (wnd != null)
+                {
+                    wnd.Activated += MdiContainer_Activated;
+                    wnd.Deactivated += MdiContainer_Deactivated;
+                }
 
-			_windowCanvas.Width = _windowCanvas.ActualWidth;
-			_windowCanvas.Height = _windowCanvas.ActualHeight;
+                _windowCanvas.Width = _windowCanvas.ActualWidth;
+                _windowCanvas.Height = _windowCanvas.ActualHeight;
 
-			_windowCanvas.VerticalAlignment = VerticalAlignment.Top;
-			_windowCanvas.HorizontalAlignment = HorizontalAlignment.Left;
+                _windowCanvas.VerticalAlignment = VerticalAlignment.Top;
+                _windowCanvas.HorizontalAlignment = HorizontalAlignment.Left;
 
-			InvalidateSize();
-		}
+                InvalidateSize();
+            }
+            catch { }
+        }
 
 		/// <summary>
 		/// Handles the Activated event of the MdiContainer control.
@@ -221,20 +225,24 @@ namespace Wpf256
 		/// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
 		private void MdiContainer_Activated(object sender, EventArgs e)
 		{
-			if (Children.Count == 0)
-				return;
+            try
+            {
+                if (Children.Count == 0)
+                    return;
 
-			int index = 0, maxZindex = Panel.GetZIndex(Children[0]);
-			for (int i = 0; i < Children.Count; i++)
-			{
-				int zindex = Panel.GetZIndex(Children[i]);
-				if (zindex > maxZindex)
-				{
-					maxZindex = zindex;
-					index = i;
-				}
-			}
-			Children[index].Focused = true;
+                int index = 0, maxZindex = Panel.GetZIndex(Children[0]);
+                for (int i = 0; i < Children.Count; i++)
+                {
+                    int zindex = Panel.GetZIndex(Children[i]);
+                    if (zindex > maxZindex)
+                    {
+                        maxZindex = zindex;
+                        index = i;
+                    }
+                }
+                Children[index].Focused = true;
+            }
+            catch  { }
 		}
 
 		/// <summary>
@@ -244,12 +252,16 @@ namespace Wpf256
 		/// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
 		private void MdiContainer_Deactivated(object sender, EventArgs e)
 		{
-			if (Children.Count == 0)
-				return;
+            try
+            {
+                if (Children.Count == 0)
+                    return;
 
-			for (int i = 0; i < _windowCanvas.Children.Count; i++)
-				Children[i].Focused = false;
-		}
+                for (int i = 0; i < _windowCanvas.Children.Count; i++)
+                    Children[i].Focused = false;
+            }
+            catch { }
+        }
 
 		/// <summary>
 		/// Handles the SizeChanged event of the MdiContainer control.

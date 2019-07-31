@@ -32,94 +32,106 @@ namespace Wpf256
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            this.Width = WinWidth;
-            this.Height = WinHeight;
-            SetReport();
+            try
+            {
+                this.Width = WinWidth;
+                this.Height = WinHeight;
+                SetReport();
+            }
+            catch { }
         }
         #endregion
 
         #region TabReport
         public void TabReport()
         {
-            SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer rv = new SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer();
-            //rv.ViewerCore.EnableDrillDown = false;
-            rv.ViewerCore.ZoomFactor = ZoomFactor;
-            rv.Height = this.Height-20;
-            rv.Width = this.Width;
-            rv.EnableToolTips = false;
-            rv.ToggleSidePanel = SAPBusinessObjects.WPF.Viewer.Constants.SidePanelKind.None;
-            rv.ShowCopyButton = false;
-            rv.ShowExportButton = true;
-            rv.ShowGoToPageButton = true;
-            rv.ShowLogo = false;
-            rv.ShowNextPageButton = true;
-            rv.ShowOpenFileButton = false;
-            rv.ShowPrevPageButton = true;
-            rv.ShowPrintButton = true;
-            rv.ShowRefreshButton = false;
-            rv.ShowSearchTextButton = true;
-            rv.ShowStatusbar = true;
-            rv.ShowToggleSidePanelButton = false;
-            foreach (FrameworkElement tc in ControlsHelper.FindLogicalChildren<FrameworkElement>(rv))
+            try
             {
-                if (tc is TabControl)
+                SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer rv = new SAPBusinessObjects.WPF.Viewer.CrystalReportsViewer();
+                //rv.ViewerCore.EnableDrillDown = false;
+                rv.ViewerCore.ZoomFactor = ZoomFactor;
+                rv.Height = this.Height - 20;
+                rv.Width = this.Width;
+                rv.EnableToolTips = false;
+                rv.ToggleSidePanel = SAPBusinessObjects.WPF.Viewer.Constants.SidePanelKind.None;
+                rv.ShowCopyButton = false;
+                rv.ShowExportButton = true;
+                rv.ShowGoToPageButton = true;
+                rv.ShowLogo = false;
+                rv.ShowNextPageButton = true;
+                rv.ShowOpenFileButton = false;
+                rv.ShowPrevPageButton = true;
+                rv.ShowPrintButton = true;
+                rv.ShowRefreshButton = false;
+                rv.ShowSearchTextButton = true;
+                rv.ShowStatusbar = true;
+                rv.ShowToggleSidePanelButton = false;
+                foreach (FrameworkElement tc in ControlsHelper.FindLogicalChildren<FrameworkElement>(rv))
                 {
-                    TabControl var = (TabControl)tc;
-                    Style s = new Style();
-                    s.Setters.Add(new Setter(UIElement.VisibilityProperty, Visibility.Collapsed));
-                    var.ItemContainerStyle = s;
-                    break;
+                    if (tc is TabControl)
+                    {
+                        TabControl var = (TabControl)tc;
+                        Style s = new Style();
+                        s.Setters.Add(new Setter(UIElement.VisibilityProperty, Visibility.Collapsed));
+                        var.ItemContainerStyle = s;
+                        break;
+                    }
                 }
+                CustomControls.bcTabItem ti = new CustomControls.bcTabItem();
+                ti.Style = (Style)FindResource("TabItemRepsStyle");
+                ti.Content = rv;
+                int j = tabChildReps.Items.Count;
+                tabChildReps.Items.Add(ti);
+                tabChildReps.SelectedItem = ti;
             }
-            CustomControls.bcTabItem ti = new CustomControls.bcTabItem();
-            ti.Style = (Style)FindResource("TabItemRepsStyle");
-            ti.Content = rv;
-            int j = tabChildReps.Items.Count;
-            tabChildReps.Items.Add(ti);
-            tabChildReps.SelectedItem = ti;
-         }
+            catch { }
+        }
         #endregion
 
         #region SetReport
         private void SetReport()
         {
-            bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
-            if (Win != null)
+            try
             {
-                var Men = (ucMenuTop)Win.FindName("ucMainMenu");
-                if (Men != null)
+                bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+                if (Win != null)
                 {
-                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
-                    if (Con != null)
+                    var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                    if (Men != null)
                     {
-                        for (int i = 0; i < Con.Children.Count; i++)
+                        var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                        if (Con != null)
                         {
-                            Wpf256.MdiChild mdiChild = Con.Children[i];
-                            if (mdiChild is MdiForm)
+                            for (int i = 0; i < Con.Children.Count; i++)
                             {
-                                if (mdiChild.FormID == ParentFormID)
+                                Wpf256.MdiChild mdiChild = Con.Children[i];
+                                if (mdiChild is MdiForm)
                                 {
-                                    if (Report)
+                                    if (mdiChild.FormID == ParentFormID)
                                     {
-                                        foreach (ucReps rep in ControlsHelper.FindVisualChildren<ucReps>(mdiChild))
+                                        if (Report)
                                         {
-                                            rep.PreviewReport(this);
+                                            foreach (ucReps rep in ControlsHelper.FindVisualChildren<ucReps>(mdiChild))
+                                            {
+                                                rep.PreviewReport(this);
+                                            }
                                         }
-                                    }
-                                    else
-                                    {
-                                        foreach (cnDocs rep in ControlsHelper.FindVisualChildren<cnDocs>(mdiChild))
+                                        else
                                         {
-                                            rep.PreviewReport(this);
+                                            foreach (cnDocs rep in ControlsHelper.FindVisualChildren<cnDocs>(mdiChild))
+                                            {
+                                                rep.PreviewReport(this);
+                                            }
                                         }
+                                        break;
                                     }
-                                    break;
                                 }
                             }
                         }
                     }
                 }
             }
+            catch { }
         }
         #endregion
     }

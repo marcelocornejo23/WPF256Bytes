@@ -27,6 +27,7 @@ namespace AppERP
         public cnDocsPPayments()
         {
             _IsCnDocs = true;
+            _IsPrintOtherDocs = true;
             EdlERP.Acreedores.cmDocPayments def = new EdlERP.Acreedores.cmDocPayments();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
@@ -545,10 +546,7 @@ namespace AppERP
         public override void ItemPrintOtherDocs(bool Preview)
         {
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            if (obj.SumTaxesTot == 0)
-            {
-                return;
-            }
+            if (obj.SumTaxesTot == 0) return;
             try
             {
                 RetencionSetReport(this);
@@ -567,66 +565,6 @@ namespace AppERP
                         if (Preview)
                         {
                             bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
-                            #region Genera y Abre la Ventana Visor del Reporte
-                            if (!_ReportVisible)
-                            {
-                                if (Win != null)
-                                {
-                                    var Men = (ucMenuTop)Win.FindName("ucMainMenu");
-                                    if (Men != null)
-                                    {
-                                        var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
-                                        if (Con != null)
-                                        {
-                                            for (int i = 0; i < Con.Children.Count; i++)
-                                            {
-                                                Wpf256.MdiChild mdiChild = Con.Children[i];
-                                                if (mdiChild is MdiForm)
-                                                {
-                                                    if (mdiChild.FormID == this.FormID)
-                                                    {
-                                                        mdiChild.QueryFormVisible = true;
-                                                        break;
-                                                    }
-                                                }
-                                            }
-                                            int ReportZoomFactor = 100;
-                                            double ReportWinWidth = 0;
-                                            double ReportWinHeight = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHeight;
-                                            if (objRep.VerticalOrientation == true)
-                                            {
-                                                ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewVWidth;
-                                                ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewVZoomFactor;
-                                            }
-                                            else
-                                            {
-                                                ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHWidth;
-                                                ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHZoomFactor;
-                                            }
-                                            _ReportVisible = true;
-                                            ucReportForm oReportWin = new ucReportForm();
-                                            oReportWin.Report = false;
-                                            oReportWin.WinWidth = ReportWinWidth;
-                                            oReportWin.WinHeight = ReportWinHeight;
-                                            oReportWin.ZoomFactor = ReportZoomFactor;
-                                            oReportWin.ParentFormID = this.FormID;
-                                            Con.Children.Add(new Wpf256.MdiReport
-                                            {
-                                                Orientation = objRep.VerticalOrientation == true ? "VERTICAL" : "HORIZONTAL",
-                                                ParentFormID = this.FormID,
-                                                FormID = "Report" + this.FormID,
-                                                Title = "Reporte",
-                                                Content = oReportWin,
-                                                Width = oReportWin.Width,
-                                                Height = oReportWin.Height,
-                                                Resizable = false,
-                                                MaximizeBox = false,
-                                            });
-                                        }
-                                    }
-                                }
-                            }
-                            #endregion
                             #region Carga el Reporte en la Ventana Visor
                             if (Win != null)
                             {
