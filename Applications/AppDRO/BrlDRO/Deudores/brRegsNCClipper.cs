@@ -26,7 +26,7 @@ namespace BrlDRO.Deudores
                     case 1:
                         foreach (EdlDRO.Deudores.enDocClipper item in Invoices)
                         {
-                            if (item.CustomerID == 9999)
+                            if (item.CustomerID == 9999 & item.TmpNum!=0)
                             {
                                 Condition += item.TmpNum.ToString().Trim() + ",";
                             }
