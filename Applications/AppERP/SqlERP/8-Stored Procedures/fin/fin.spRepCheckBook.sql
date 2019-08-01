@@ -193,7 +193,7 @@ Begin
 			a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own
 			From [fin].[vCheckTBook] a
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
-				and a.DocIDO=0
+				and a.DocIDO=0 and a.StdID=''
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

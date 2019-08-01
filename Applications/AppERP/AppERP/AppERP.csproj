@@ -468,6 +468,9 @@
     <Compile Include="UserControls\Acreedores\cnCrudSupplierTypes.xaml.cs">
       <DependentUpon>cnCrudSupplierTypes.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Acreedores\cnDocsPInvDocs.xaml.cs">
+      <DependentUpon>cnDocsPInvDocs.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Acreedores\cnEntSupplierDet.xaml.cs">
       <DependentUpon>cnEntSupplierDet.xaml</DependentUpon>
     </Compile>
@@ -854,6 +857,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Acreedores\cnCrudSupplierTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Acreedores\cnDocsPInvDocs.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

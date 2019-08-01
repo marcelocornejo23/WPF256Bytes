@@ -542,73 +542,8 @@ namespace AppERP
         }
         #endregion
 
-        #region ItemPrintOtherDocs
-        public override void ItemPrintOtherDocs(bool Preview)
-        {
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            if (obj.SumTaxesTot == 0) return;
-            try
-            {
-                RetencionSetReport(this);
-                if (oDT != null)
-                {
-                    if (oDT.Rows.Count == 0)
-                    {
-                        Wpf256.CustomControls.TaskDialog.ShowWarning("NO EXISTEN DATOS PARA LA IMPRESION DEL COMPROBANTE DE RETENCION");
-                    }
-                    else
-                    {
-                        if (oCR == null)
-                        {
-                            throw new Exception("NO SE PUDO GENERAR LA IMPRESION DEL COMPROBANTE DE RETENCION");
-                        }
-                        if (Preview)
-                        {
-                            bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
-                            #region Carga el Reporte en la Ventana Visor
-                            if (Win != null)
-                            {
-                                var Men = (ucMenuTop)Win.FindName("ucMainMenu");
-                                if (Men != null)
-                                {
-                                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
-                                    if (Con != null)
-                                    {
-                                        for (int i = 0; i < Con.Children.Count; i++)
-                                        {
-                                            Wpf256.MdiChild mdiChild = Con.Children[i];
-                                            if (mdiChild is MdiReport)
-                                            {
-                                                foreach (ucReportForm rep in ControlsHelper.FindVisualChildren<ucReportForm>(mdiChild))
-                                                {
-                                                    PreviewReport(rep);
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                            #endregion
-                        }
-                        else
-                        {
-                            #region Impresion Directa
-                            oCR.PrintOptions.PrinterName = obj.PrnTrayName;
-                            oCR.PrintToPrinter(objRep.PrnCopies, false, 0, 0);
-                            #endregion
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(ex);
-            }
-        }
-        #endregion
-
-        #region RetencionSetReport
-        private void RetencionSetReport(Wpf256.cnDocs FormRep)
+        #region SetReportOther
+        public override void SetReportOther(Wpf256.cnDocs FormRep)
         {
             try
             {
@@ -659,10 +594,8 @@ namespace AppERP
                         item.RetencionesAplicadas,
                         item.Retencion);
                 }
-
                 DataSet dsSource = new DataSet();
                 dsSource.Tables.Add(dtParent);
-
                 string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRetencion"];
                 Type type = Type.GetType(Reporte);
                 ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);

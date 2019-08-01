@@ -45,7 +45,7 @@ namespace Wpf256
                             double TopMargin = mdiChild.Position.Y;
                             double mdiWidth = mdiChild.Position.X + mdiChild.ActualWidth + AdjustWin;
                             double mdiHeight = mdiChild.Position.Y + mdiChild.ActualHeight + AdjustWin; ;
-                            if(mdiWidth>ScreenWidth)
+                            if (mdiWidth > ScreenWidth)
                             {
                                 AdjustMargin = true;
                                 LeftMargin = mdiWidth - ScreenWidth > mdiChild.Position.X ? 0 : mdiChild.Position.X - (mdiWidth - ScreenWidth);
@@ -55,7 +55,7 @@ namespace Wpf256
                                 AdjustMargin = true;
                                 TopMargin = mdiHeight - ScreenHeight > mdiChild.Position.Y ? 0 : mdiChild.Position.Y - (mdiHeight - ScreenHeight);
                             }
-                            if(AdjustMargin)
+                            if (AdjustMargin)
                             {
                                 mdiChild.Position = new Point(LeftMargin, TopMargin);
                             }
@@ -114,7 +114,7 @@ namespace Wpf256
                                         if (mdiChild is MdiQuery)
                                         {
                                             double ScreenWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth;
-                                            if (LeftFactor + mdiChild.ActualWidth + LeftMargin> ScreenWidth)
+                                            if (LeftFactor + mdiChild.ActualWidth + LeftMargin > ScreenWidth)
                                             {
                                                 LeftFactor = ScreenWidth - mdiChild.ActualWidth - AdjutLeftMargin - LeftMargin;
                                             }
@@ -146,7 +146,7 @@ namespace Wpf256
                                         {
                                             double TopFactor = this.ActualHeight;
                                             double ScreenHeight = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight;
-                                            if (TopFactor + mdiChild.ActualHeight + TopMargin> ScreenHeight)
+                                            if (TopFactor + mdiChild.ActualHeight + TopMargin > ScreenHeight)
                                             {
                                                 TopFactor = ScreenHeight - mdiChild.ActualHeight - AdjustTopMargin;
                                                 TopMargin = 0;
@@ -161,7 +161,7 @@ namespace Wpf256
                                         {
                                             double LeftFactor = this.ActualWidth;
                                             double ScreenWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth;
-                                            if (LeftFactor + mdiChild.ActualWidth + LeftMargin> ScreenWidth)
+                                            if (LeftFactor + mdiChild.ActualWidth + LeftMargin > ScreenWidth)
                                             {
                                                 LeftFactor = ScreenWidth - mdiChild.ActualWidth - AdjutLeftMargin - LeftMargin;
                                             }

@@ -170,7 +170,14 @@ namespace Wpf256
                         tbBtn.Visibility = btnVisibilityDelete;
                         break;
                     case "tbReport":
+                    case "tbRepDoc":
                         tbBtn.Visibility = btnVisibilityReport;
+                        break;
+                    case "tbRepDocOther":
+                        if (cnChild._IsPrintOtherDocs)
+                            tbBtn.Visibility = btnVisibilityReport;
+                        else
+                            tbBtn.Visibility = Visibility.Collapsed;
                         break;
                     case "tbPrinter":
                         tbBtn.Visibility = btnVisibilityReport;
@@ -278,6 +285,7 @@ namespace Wpf256
                             btnEnabled = true;
                         break;
                     case "tbRepDoc":
+                    case "tbRepDocOther":
                         if ((FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0)
                             btnEnabled = true;
                         break;
@@ -591,12 +599,18 @@ namespace Wpf256
                     case "tbRepDoc":
                         cnChild.FormAction = Wpf256.Forms.Action.Report;
                         cnChild.ItemPrint(true);
+                        //if (cnChild._IsPrintOtherDocs)
+                        //    cnChild.ItemPrint(true, "SI");
+                        break;
+                    case "tbRepDocOther":
+                        cnChild.FormAction = Wpf256.Forms.Action.Report;
+                        cnChild.ItemPrint(true, "SI");
                         break;
                     case "tbPrinter":
                         cnChild.FormAction = Wpf256.Forms.Action.Report;
                         cnChild.ItemPrint(false);
                         if(cnChild._IsPrintOtherDocs)
-                            cnChild.ItemPrintOtherDocs(false);
+                            cnChild.ItemPrint(false, "SI");
                         break;
                     case "tbCancel":
                         cnChild.FormAction = Wpf256.Forms.Action.Init;

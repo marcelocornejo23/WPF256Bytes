@@ -34,8 +34,8 @@ Begin
 	Begin Try
 		Select *
 			From [fin].[vCheckTBook]
-			Where CurrencyID=@CurrencyID and DocO='' and
-				DepoDate>=@DateIni and DepoDate<dateadd(dd,1,@DateEnd)
+			Where CurrencyID=@CurrencyID and DocO='' and StdID=''
+				and DepoDate>=@DateIni and DepoDate<dateadd(dd,1,@DateEnd)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

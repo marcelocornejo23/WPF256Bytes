@@ -159,7 +159,7 @@ namespace AppERP
         private void Concepto_ValueChanged(object sender, RoutedEventArgs e)
         {
             bool IsRequired = false;
-            EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+            EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
             if (obj.Concepto > 1 & (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update))
             {
                 IsRequired = true;
@@ -496,7 +496,7 @@ namespace AppERP
             {
                 try
                 {
-                    EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+                    EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
                     BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
                     RetVal = oBiz.GetCae(obj, Wpf256.bcApplication._UserLog);
                 }

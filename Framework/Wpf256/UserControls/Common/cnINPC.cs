@@ -584,7 +584,7 @@ namespace Wpf256
                         {
                             ItemPrint(oPar.PrintPreview);
                             if (_IsPrintOtherDocs & !oPar.PrintPreview)
-                                ItemPrintOtherDocs(oPar.PrintPreview);
+                                ItemPrint(oPar.PrintPreview, "SI");
                         }
                     }
                     else
@@ -597,7 +597,7 @@ namespace Wpf256
                         {
                             ItemPrint(oPar.PrintPreview);
                             if (_IsPrintOtherDocs & !oPar.PrintPreview)
-                                ItemPrintOtherDocs(oPar.PrintPreview);
+                                ItemPrint(oPar.PrintPreview, "SI");
                         }
                     }
                     Flag = true;
@@ -1015,18 +1015,21 @@ namespace Wpf256
 
         #region ItemPrint
         public virtual void SetReport(cnDocs FormRep) { }
+        public virtual void SetReportOther(cnDocs FormRep) { }
         public CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
         public DataTable oDT;
         private int DocNum;
         public bool _ReportVisible = false;
         public Edl256.cmReps objRep = new Edl256.cmReps();
-        public override void ItemPrint(bool Preview)
+        public override void ItemPrint(bool Preview, string OtherDocs=null)
         {
             Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
             try
             {
-                _FlagPrintOtherDocs = false;
-                SetReport(this);
+                if(String.IsNullOrEmpty(OtherDocs))
+                    SetReport(this);
+                else
+                    SetReportOther(this);
                 if (oDT != null)
                 {
                     if (oDT.Rows.Count == 0)
@@ -1216,11 +1219,6 @@ namespace Wpf256
                             }
                         }
                     }
-                    //if (_IsPrintOtherDocs & !_FlagPrintOtherDocs)
-                    //{
-                    //    _FlagPrintOtherDocs = true;
-                    //    ItemPrintOtherDocs(true);
-                    //}
                 }
                 catch { }
             }
