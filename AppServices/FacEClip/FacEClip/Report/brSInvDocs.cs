@@ -269,41 +269,6 @@ namespace FacEClip.Report
         }
         #endregion
 
-        #region ProClip
-        //public void ProClip(int DocPto, string DocNums)
-        //{
-        //    try
-        //    {
-        //        Program.SrvLog.Params = "ProInvoices";
-        //        string Path = Program.Service.InitParams.Where(x => x.ParamName == "PathClipperData").First().ParamValue.ToString();
-        //        string CTC = Path + "CTCBOS";
-        //        string sBase = CTC;
-        //        string dbCmd = "" + "UPDATE " + CTC + " SET SRV=1 WHERE SUC=" + 
-        //            DocPto.ToString() + " AND NRO IN (" + DocNums.ToString() + ")";
-        //        string sConn = "Driver={Microsoft dBASE Driver (*.dbf)};DriverID=277;Dbq=" +
-        //            System.IO.Path.GetDirectoryName(sBase);
-        //        using (System.Data.Odbc.OdbcConnection dbConn = new System.Data.Odbc.OdbcConnection(sConn))
-        //        {
-        //            try
-        //            {
-        //                dbConn.Open();
-        //                System.Data.Odbc.OdbcCommand oCmd = new System.Data.Odbc.OdbcCommand(dbCmd, dbConn);
-        //                oCmd.ExecuteNonQuery();
-        //                dbConn.Close();
-        //            }
-        //            catch (Exception ex)
-        //            {
-        //                throw ex;
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        throw ex;
-        //    }
-        //}
-        #endregion
-
         #region UpdPPrn
         public int UpdPPrn(List<Report.enDocPrinted> oCollection, string UserLog)
         {

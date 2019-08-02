@@ -106,6 +106,7 @@ namespace FacEClip
                             Invoice.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FVE"]);
                             Invoice.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["COD"]);
                             Invoice.CustPayID = Bdl256.fnHelper.ConvertToInt32(dr["COD"]);
+                            Invoice.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["VEN"]);
                             Invoice.AmountPIBr = Bdl256.fnHelper.ConvertToDecimal(dr["PIB"]);
                             Invoice.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["IMP"]);
                             Invoice.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["PAG"]);
@@ -124,7 +125,7 @@ namespace FacEClip
                             Invoice.CreDate = DateTime.Now;
                             Invoice.CreUser = GetUserName(ope);
 
-                            string ItemID = Invoice.Doc + Invoice.DocLet + Bdl256.fnHelper.StrZero(Invoice.DocPto, 4) + Bdl256.fnHelper.StrZero(Invoice.DocNum, 8);
+                            string ItemID = Invoice.Doc + Invoice.DocLet + Bdl256.fnHelper.StrZero(Invoice.DocPto, 5) + Bdl256.fnHelper.StrZero(Invoice.DocNum, 8);
                             bool InProcess = false;
                             // solo aplica este control si el servicio se ejecuta en modo automatico
                             if (Automatic)

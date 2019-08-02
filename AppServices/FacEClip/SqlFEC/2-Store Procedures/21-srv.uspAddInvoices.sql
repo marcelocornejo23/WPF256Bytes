@@ -69,14 +69,14 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [256DRO].[gen].[Documents]
 				(Doc,YDocDate,EntityID)
-				Select x.Doc+x.DocLet+Right('0000'+Convert(varchar(4),x.DocPto),4)+
+				Select x.Doc+x.DocLet+Right('00000'+Convert(varchar(5),x.DocPto),5)+
 					Right('00000000'+Convert(varchar(8),DocNum),8),
 					substring(convert(char(4),datepart(year,x.DocDate)),3,2),0
 					From OpenXml (@iDoc,@XmlPathInvoices,2) 
 					With (Doc char(2),DocLet char(1),DocPto int,DocNum int,
 						DocDate datetime,Cai varchar(14),Repeat bit) x
 					Left Outer Join [256DRO].[gen].[Documents] z On  x.Doc+x.DocLet+
-						Right('0000'+Convert(varchar(4),x.DocPto),4)+
+						Right('00000'+Convert(varchar(5),x.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),x.DocNum),8)=z.Doc
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate
 					Where z.DocID Is Null and rtrim(x.Cai)<>'' and x.Repeat=0
@@ -89,8 +89,8 @@ Begin
 					AmountGrav,AmountIFac,AmountIInt,AmountIva,AmountNGra,
 					AmountOTri,AmountPIva,AmountPMun,TmpPto,TmpNum,Printed)
 				Select z.DocID,x.InvTypeID,x.FacTypeID,x.DocTypeID,x.DocLet,x.Doc,x.DocPto,x.DocNum,x.Trans,
-					x.CustomerID,case when w.CustPayID<>0 then w.CustPayID else x.CustomerID end,w.SPersonID,
-					x.PayTypeID,x.DocDate,x.ExpDate,x.FinDate,
+					x.CustomerID,case when w.CustPayID<>0 then w.CustPayID else x.CustomerID end,
+					x.SPersonID,x.PayTypeID,x.DocDate,x.ExpDate,x.FinDate,
 					x.Concepto,x.Amount,x.AmountPIBr,x.DiscFinc,x.Cai,x.CaiExp,
 					x.Note,x.NoteHeader,x.NoteFooter,x.CreUser,CreDate=getdate(),
 					IvaTasas=0,AmountGrav=0,AmountIFac=0,AmountIInt=0,
@@ -101,13 +101,13 @@ Begin
 					With (InvTypeID tinyint,FacTypeID int,DocTypeID tinyint,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
 						DocDate smalldatetime,ExpDate smalldatetime,FinDate smalldatetime,
-						CustomerID int,CustPayID int,PayTypeID tinyint,
+						CustomerID int,CustPayID int,PayTypeID tinyint,SPersonID int,
 						Amount money,AmountPIBr money,DiscFinc smallmoney,
 						Cai char(14),CaiExp smalldatetime,Note varchar(250),
 						NoteHeader varchar(250),NoteFooter varchar(250),Concepto int,
 						CreUser varchar(20),CreDate datetime,TmpPto int,TmpNum int,Repeat bit) x
 					Left Outer Join [256DRO].[gen].[Documents] z On  x.Doc+x.DocLet+
-						Right('0000'+Convert(varchar(4),x.DocPto),4)+
+						Right('00000'+Convert(varchar(5),x.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),x.DocNum),8)=z.Doc
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate
 					Left Outer Join [256DRO].[sal].[Invoices] y On z.DocID=y.DocID
@@ -124,18 +124,18 @@ Begin
 					With (DocLet char(1),Doc char(2),DocPto int,DocNum int,
 						DocDate smalldatetime,AmountPay money,AmountPan money) x
 					Left Outer Join  [256DRO].[gen].[Documents] z On  x.Doc+x.DocLet+
-						Right('0000'+Convert(varchar(4),x.DocPto),4)+
+						Right('00000'+Convert(varchar(5),x.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),x.DocNum),8)=z.Doc
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate) z
 				Where y.DocID=z.DocID
 
 			Set Identity_Insert [256DRO].[sal].[Customers] On
 			Insert Into [256DRO].[sal].[Customers]
-				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,PayTypeID,CustTypeID,CityID)
-				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID,0,0
+				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,PayTypeID,SPersonID,CustTypeID,CityID)
+				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID,x.SPersonID,0,0
 				From OpenXml (@iDoc,@XmlPathCustomers,2) 
 					With (CustomerID int,Name varchar(50),AddressStreet varchar(200),
-						CityName varchar(30),IvaID int,Cuit char(11),PayTypeID int) x
+						CityName varchar(30),IvaID int,Cuit char(11),PayTypeID int,SPersonID int) x
 				Left Outer Join [256DRO].[sal].[Customers] y On x.CustomerID=y.CustomerID
 				Where y.CustomerID Is Null
 				Group By x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID

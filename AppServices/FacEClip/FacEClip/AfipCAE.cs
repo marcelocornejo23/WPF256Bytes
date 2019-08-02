@@ -21,7 +21,7 @@ namespace FacEClip
                     {
                         EdlSRV.ServiceLog SrvLog = new EdlSRV.ServiceLog();
                         SrvLog.ServiceID = Program.Service.ServiceID;
-                        SrvLog.Params = item.Doc + item.DocLet + Bdl256.fnHelper.StrZero(item.DocPto, 4) + Bdl256.fnHelper.StrZero(item.DocNum, 8) +
+                        SrvLog.Params = item.Doc + item.DocLet + Bdl256.fnHelper.StrZero(item.DocPto, 5) + Bdl256.fnHelper.StrZero(item.DocNum, 8) +
                             " CLIENTE: " + Bdl256.fnHelper.StrZero(item.CustomerID, 5) + " CUIT: "+item.Cuit+
                             " FECHA: "+item.DocDate.ToShortDateString()+" IMPORTE: "+item.Amount.ToString();
                         SrvLog.Msg = "";
