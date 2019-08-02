@@ -294,7 +294,7 @@
     <None Include="0-Data Base\256ERP.DBSize.sql" />
     <None Include="0-Data Base\256ERP.Schemas.sql" />
     <None Include="8-Stored Procedures\sal\sal.spAdjustmentsAcc.sql" />
-    <None Include="8-Stored Procedures\sal\sal.spSInvoices.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spInvoices.sql" />
     <None Include="8-Stored Procedures\sal\sal.spInvDes.sql" />
     <None Include="8-Stored Procedures\sal\sal.spAccountManagement.sql" />
   </ItemGroup>

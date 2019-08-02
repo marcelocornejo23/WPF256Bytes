@@ -237,7 +237,7 @@ Begin
 			discount1,discount2,discfinc,cbtetipo,cai,caiexp,note,noteheader,notefooter,copies,
 			detourid,detour,complaintid,complaint,ticketid,ticket,stddocid,stddoc,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate,
-			gln,cuit,ivaname,paytypename,address,postalcode,provincename,
+			cuit,ivaname,paytypename,address,postalcode,provincename,
 			obsadicionales1,obsadicionales2,obsadicionales3,
 			obsadicionales4,obsadicionales5,obsadicionales6' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition

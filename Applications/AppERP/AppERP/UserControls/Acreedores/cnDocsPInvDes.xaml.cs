@@ -247,6 +247,11 @@ namespace AppERP
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
+        }
     }
 }
 

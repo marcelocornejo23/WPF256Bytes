@@ -19,7 +19,6 @@ namespace EdlERP.Acreedores
         #region Fields
         private int _taxid;
         private int _taxtypeid;
-        private int _ivatasaid;
         private decimal _ivatasa;
         private string _description;
         private decimal _amount;
@@ -47,11 +46,6 @@ namespace EdlERP.Acreedores
         {
             get { return _taxtypeid; }
             set { _taxtypeid = value; RaisePropertyChanged("TaxTypeID"); }
-        }
-        public int IvaTasaID
-        {
-            get { return _ivatasaid; }
-            set { _ivatasaid = value; RaisePropertyChanged("IvaTasaID"); }
         }
         public decimal IvaTasa
         {
@@ -113,48 +107,7 @@ namespace EdlERP.Acreedores
                 subtotal = Amount - Detail.Where(x => x.TaxID != 0).Select(x => x.Amount).Sum();
                 if (Edl256.Helper.ConvertToBool(InEdition))
                 {
-                    List<enTaxBook> oTaxIva = Detail.Where(x => x.IvaTasa > 0 & x.Amount > 0).Select(y => new EdlERP.enTaxBook
-                    {
-                        TaxID = y.TaxID,
-                        IvaTasaID = y.IvaTasaID,
-                        Tasa = y.IvaTasa,
-                        AmountGrav = Math.Round(y.Amount * y.IvaTasa / 100, 2),
-                        AmountTax = y.Amount
-                    }).ToList();
-                    List<enTaxBook> oTaxVar = Detail.Where(x => x.IvaTasa == 0 & x.Amount > 0).Select(y => new EdlERP.enTaxBook
-                    {
-                        TaxID = y.TaxID,
-                        AmountGrav = subtotal,
-                        AmountTax = y.Amount
-                    }).ToList();
-                    List<enTaxBook> oTaxes = new List<enTaxBook>();
-                    var TaxFull = oTaxIva.Union(oTaxVar).ToList();
-                    oTaxes.Clear();
-                    oTaxes.AddRange((from Col1 in TaxFull
-                                     join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
-                                     select new EdlERP.enTaxBook
-                                     {
-                                         TaxID = Col1.TaxID,
-                                         Tasa = Col1.Tasa,
-                                         IvaTasaID = Col1.IvaTasaID,
-                                         AmountTax = Col1.AmountTax,
-                                         IsModified = Col1.IsModified,
-                                         TaxName = Col2.ShortName,
-                                         TaxTypeID = Col2.TaxTypeID,
-                                         AmountGrav = Col1.AmountGrav,
-                                         AccountID = Col2.AccountID,
-                                         AccountName = Col2.AccountName,
-                                         ShortName = Col2.ShortName,
-                                     }).ToList());
-                    decimal AmountGrav= AmountIva = oTaxes.Where(z => z.TaxTypeID == 1).Select(z => z.AmountGrav).Sum();
-                    AmountIva = oTaxes.Where(z => z.TaxTypeID == 1).Select(z => z.AmountTax).Sum();
-                    AmountPIva = oTaxes.Where(z => z.TaxTypeID == 2).Select(z => z.AmountTax).Sum();
-                    AmountPIBr = oTaxes.Where(z => z.TaxTypeID == 3).Select(z => z.AmountTax).Sum();
-                    AmountPMun = oTaxes.Where(z => z.TaxTypeID == 4).Select(z => z.AmountTax).Sum();
-                    AmountIInt = oTaxes.Where(z => z.TaxTypeID == 5).Select(z => z.AmountTax).Sum();
-                    AmountOTri = oTaxes.Where(z => z.TaxTypeID == 6).Select(z => z.AmountTax).Sum();
-                    AmountIFac = oTaxes.Where(z => z.TaxTypeID == 8).Select(z => z.AmountTax).Sum();
-                    TaxBook = oTaxes;
+                    SetTaxes();
                     RetVal= (subtotal-AmountGrav) + AmountIva + AmountPIva + AmountPIBr + AmountPMun + AmountIInt + AmountOTri;
                 }
                 else
@@ -163,6 +116,52 @@ namespace EdlERP.Acreedores
                 }
                 return RetVal;
             }
+        }
+        #endregion
+
+        #region SetTaxes
+        public void SetTaxes()
+        {
+            List<enTaxBook> oTaxIva = Detail.Where(x => x.IvaTasa > 0 & x.Amount > 0).Select(y => new EdlERP.enTaxBook
+            {
+                TaxID = y.TaxID,
+                Tasa = y.IvaTasa,
+                AmountGrav = Math.Round(y.Amount * 100 / y.IvaTasa, 2),
+                AmountTax = y.Amount
+            }).ToList();
+            List<enTaxBook> oTaxVar = Detail.Where(x => x.IvaTasa == 0 & x.Amount > 0).Select(y => new EdlERP.enTaxBook
+            {
+                TaxID = y.TaxID,
+                AmountGrav = subtotal,
+                AmountTax = y.Amount
+            }).ToList();
+            List<enTaxBook> oTaxes = new List<enTaxBook>();
+            var TaxFull = oTaxIva.Union(oTaxVar).ToList();
+            oTaxes.Clear();
+            oTaxes.AddRange((from Col1 in TaxFull
+                             join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                             select new EdlERP.enTaxBook
+                             {
+                                 TaxID = Col1.TaxID,
+                                 Tasa = Col1.Tasa,
+                                 AmountTax = Col1.AmountTax,
+                                 IsModified = Col1.IsModified,
+                                 TaxName = Col2.ShortName,
+                                 TaxTypeID = Col2.TaxTypeID,
+                                 AmountGrav = Col1.AmountGrav,
+                                 AccountID = Col2.AccountID,
+                                 AccountName = Col2.AccountName,
+                                 ShortName = Col2.ShortName,
+                             }).ToList());
+            AmountGrav = AmountIva = oTaxes.Where(z => z.TaxTypeID == 1).Select(z => z.AmountGrav).Sum();
+            AmountIva = oTaxes.Where(z => z.TaxTypeID == 1).Select(z => z.AmountTax).Sum();
+            AmountPIva = oTaxes.Where(z => z.TaxTypeID == 2).Select(z => z.AmountTax).Sum();
+            AmountPIBr = oTaxes.Where(z => z.TaxTypeID == 3).Select(z => z.AmountTax).Sum();
+            AmountPMun = oTaxes.Where(z => z.TaxTypeID == 4).Select(z => z.AmountTax).Sum();
+            AmountIInt = oTaxes.Where(z => z.TaxTypeID == 5).Select(z => z.AmountTax).Sum();
+            AmountOTri = oTaxes.Where(z => z.TaxTypeID == 6).Select(z => z.AmountTax).Sum();
+            AmountIFac = oTaxes.Where(z => z.TaxTypeID == 8).Select(z => z.AmountTax).Sum();
+            TaxBook = oTaxes;
         }
         #endregion
 

@@ -254,10 +254,10 @@
         <Setter Property="Key" Value="Pto:"/>
         <Setter Property="cntKeyQuery" Value="Pto"/>
         <Setter Property="lblWidth" Value="0"/>
-        <Setter Property="valWidth" Value="35"/>
-        <Setter Property="txtMaxLength" Value="4"/>
-        <Setter Property="txtStringFormatEnabled" Value="####"/>
-        <Setter Property="txtStringFormatDisabled" Value="0000;;####"/>
+        <Setter Property="valWidth" Value="40"/>
+        <Setter Property="txtMaxLength" Value="5"/>
+        <Setter Property="txtStringFormatEnabled" Value="#####"/>
+        <Setter Property="txtStringFormatDisabled" Value="00000;;#####"/>
     </Style>
 
     <Style x:Key="genDocNumStyle" TargetType="{x:Type cc:ccLblTextBox}" 

@@ -6,8 +6,8 @@
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:local="clr-namespace:AppERP"          
-             mc:Ignorable="d" 
-             cntPrimaryKey="DocID" cntAllowBtnState="True" cntAllowBtnAudit="True"
+             mc:Ignorable="d" cntAllowBtnDelete="False" cntAllowBtnEdit="True"
+             cntPrimaryKey="DocID" cntAllowBtnState="True" cntAllowBtnAudit="True"     
              cntQueryOrder="DocDate Desc, DocNum Desc"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
