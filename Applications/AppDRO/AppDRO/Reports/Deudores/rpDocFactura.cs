@@ -16,14 +16,14 @@ namespace AppDRO.Reports.Deudores {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpFactura : ReportClass {
+    public class rpDocFactura : ReportClass {
         
-        public rpFactura() {
+        public rpDocFactura() {
         }
         
         public override string ResourceName {
             get {
-                return "rpFactura.rpt";
+                return "rpDocFactura.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppDRO.Reports.Deudores {
         
         public override string FullResourceName {
             get {
-                return "AppDRO.Reports.Deudores.rpFactura.rpt";
+                return "AppDRO.Reports.Deudores.rpDocFactura.rpt";
             }
             set {
                 // Do nothing
@@ -154,9 +154,9 @@ namespace AppDRO.Reports.Deudores {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpFactura : Component, ICachedReport {
+    public class CachedrpDocFactura : Component, ICachedReport {
         
-        public CachedrpFactura() {
+        public CachedrpDocFactura() {
         }
         
         [Browsable(false)]
@@ -193,7 +193,7 @@ namespace AppDRO.Reports.Deudores {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpFactura rpt = new rpFactura();
+            rpDocFactura rpt = new rpDocFactura();
             rpt.Site = this.Site;
             return rpt;
         }
