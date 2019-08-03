@@ -248,6 +248,8 @@ namespace BrlERP
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                    oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oCollection.Add(oEntity);
                 }

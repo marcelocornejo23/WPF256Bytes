@@ -68,12 +68,14 @@ namespace AppERP
                         var SortedList0 = oCol0.OrderBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList0)
                         {
-                            string bankname = item.BankName.Trim() + "     " + item.ProvinceID + " " + item.CityName.Trim();
+                            string bankname = item.BankName;
                             dt.AdddtChecksRow(item.CheckDate,
                                 item.CheckNum,
                                 bankname,
                                 item.Amount,
-                                "", "", "", "");
+                                Wpf256.BaseHelper.StrZero(item.EntityID, 5),
+                                item.EntityName,
+                                "", "");
                         }
                         oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckPend(), dt, oCF);
