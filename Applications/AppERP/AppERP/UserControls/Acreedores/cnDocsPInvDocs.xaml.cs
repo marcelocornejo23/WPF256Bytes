@@ -125,17 +125,9 @@ namespace AppERP
                 if (FormAction == Wpf256.Forms.Action.Insert)
                 {
                     obj.Taxes = _Taxes;
-                    List<EdlERP.Acreedores.dgInvDocDetail> oDetail = obj.Taxes.Select(y => new EdlERP.Acreedores.dgInvDocDetail
-                    {
-                        TaxTypeID = y.TaxTypeID,
-                        TaxID = y.TaxID,
-                        IvaTasa = y.Tasa,
-                        AccountID = y.AccountID,
-                        AccountName = y.AccountName,
-                        Description = y.ShortName.Trim().ToUpper() + (y.Tasa == 0 ? "" : " " + y.Tasa.ToString("N2", CultureInfo.InvariantCulture) + " %")
-                    }).ToList();
-                    obj.Detail.Clear();
-                    obj.Detail.AddRange(oDetail);
+                    obj.InEdition = false;
+                    obj.SetTaxes();
+                    obj.InEdition = true;
                 }
                 #endregion
             }
@@ -185,21 +177,11 @@ namespace AppERP
             EdlERP.Acreedores.cmDocInvDocs obj = (EdlERP.Acreedores.cmDocInvDocs)_oEntContext;
             if (obj.DocID != 0)
             {
-                BrlERP.Acreedores.brDocsInvDes oBrl = new BrlERP.Acreedores.brDocsInvDes();
-                try
-                {
-                    //oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
-                    dtgParent.ItemsSource = obj.Detail;
-                }
-                catch (Exception exCmd)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                }
-                finally { oBrl = null; }
                 BrlERP.brDocsEntry oBrE = new BrlERP.brDocsEntry();
                 try
                 {
                     oBrE.GetData(obj, SubDiaID, obj.Doc);
+                    obj.SetTaxes();
                 }
                 catch (Exception exCmd)
                 {

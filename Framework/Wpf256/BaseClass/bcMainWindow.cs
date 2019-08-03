@@ -60,7 +60,7 @@ namespace Wpf256
                 if (System.Deployment.Application.ApplicationDeployment.IsNetworkDeployed)
                 {
                     AppVersion = ApplicationDeployment.CurrentDeployment.CurrentVersion.ToString();
-                    AppVersion = AppVersion.Substring(4) + " " + BaseHelper.DateToDDMMYYHHMM(lastModified);
+                    AppVersion = AppVersion + " " + lastModified.ToString("yyMMddHHmm");
                 }
             }
             catch { }

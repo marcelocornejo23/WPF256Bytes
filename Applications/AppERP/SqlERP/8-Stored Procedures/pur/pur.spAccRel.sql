@@ -15,7 +15,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
-			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			EntityID=isnull(c.SupplierID,0),EntityName=isnull(c.Name,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountTax=isnull(b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri+
@@ -26,14 +26,16 @@ Begin
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
 		From [pur].[Accounts] a
 		Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
-		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Left Outer Join [pur].[Suppliers] c On 
+			case when substring(a.Doc,3,1)='X' then a.SupplierID 
+				else b.SupplierID end=c.SupplierID
 		Where a.SupplierID=@SupplierID
 			and substring(a.Doc,1,2) In ('FC','ND')
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 			and a.DocDate>@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
-			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			EntityID=isnull(c.SupplierID,0),EntityName=isnull(c.Name,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountTax=isnull((b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri+
@@ -44,7 +46,9 @@ Begin
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [pur].[Accounts] a
 		Left Outer Join [pur].[Invoices] b On b.Doc='NC' and a.DocID=b.DocID
-		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Left Outer Join [pur].[Suppliers] c On 
+			case when substring(a.Doc,3,1)='X' then a.SupplierID 
+				else b.SupplierID end=c.SupplierID
 		Where a.SupplierID=@SupplierID
 			and substring(a.Doc,1,2)='NC'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
@@ -89,7 +93,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
-			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			EntityID=isnull(c.SupplierID,0),EntityName=isnull(c.Name,''),
 			AmountTax=isnull(b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri+
 				case when b.AmountIva>0 then b.AmountIva when b.AmountIFac>0 then b.AmountIFac else
 					round(((a.AmountDoc-b.AmountPIbr-b.AmountPMun-b.AmountPIva-b.AmountIInt-b.AmountOTri)/(1+(c.GciaIvaE/100)))*c.GciaIvaE/100,2) end,0),
@@ -100,15 +104,17 @@ Begin
 		From [pur].[AccRel] z
 		Left Outer Join [pur].[Accounts] a On a.DocID=z.DocIDD
 		Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
-		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Left Outer Join [pur].[Suppliers] c On 
+			case when substring(a.Doc,3,1)='X' then a.SupplierID 
+				else b.SupplierID end=c.SupplierID
 		Where z.DocID=@DocID
-		Group By z.DocIDD,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,b.SupplierID,c.Name,
+		Group By z.DocIDD,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,c.SupplierID,c.Name,
 			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan,
 			b.AmountPIbr,b.AmountPMun,b.AmountPIva,b.AmountIInt,b.AmountOTri,
 			b.AmountIva,b.AmountIFac,c.GciaIvaE,c.GciaIvaM
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
-			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+			EntityID=isnull(c.SupplierID,0),EntityName=isnull(c.Name,''),
 			AmountTax=isnull((b.AmountPIbr+b.AmountPMun+b.AmountPIva+b.AmountIInt+b.AmountOTri+
 				case when b.AmountIva>0 then b.AmountIva when b.AmountIFac>0 then b.AmountIFac else
 					round(((a.AmountDoc-b.AmountPIbr-b.AmountPMun-b.AmountPIva-b.AmountIInt-b.AmountOTri)/(1+(c.GciaIvaE/100)))*c.GciaIvaE/100,2) end)*-1,0),
@@ -119,9 +125,11 @@ Begin
 		From [pur].[AccRel] z
 		Left Outer Join [pur].[Accounts] a On a.DocID=z.DocIDC 
 		Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
-		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Left Outer Join [pur].[Suppliers] c On 
+			case when substring(a.Doc,3,1)='X' then a.SupplierID 
+				else b.SupplierID end=c.SupplierID
 		Where z.DocID=@DocID and substring(z.DocC,1,2)='NC'
-		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,b.SupplierID,c.Name,
+		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,c.SupplierID,c.Name,
 			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan,
 			b.AmountPIbr,b.AmountPMun,b.AmountPIva,b.AmountIInt,b.AmountOTri,
 			b.AmountIva,b.AmountIFac,c.GciaIvaE,c.GciaIvaM

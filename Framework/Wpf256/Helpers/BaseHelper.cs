@@ -226,14 +226,6 @@ namespace Wpf256
         #endregion
 
         #region DateConverter
-        public static string DateToDDMMYYHHMM(DateTime Date)
-        {
-            string dia = Date.ToShortDateString();
-            dia = dia.Substring(0, 6) + dia.Substring(8, 2);
-            string hora = Date.ToString("hh:mm");
-            return dia + " " + hora;
-        }
-
         public static string DateToYYYY(DateTime Date)
         {
             return StrZero(Date.Year, 4);

@@ -15,7 +15,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
-			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
+			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountTax=b.AmountPIbr+b.AmountPMun+
@@ -23,14 +23,16 @@ Begin
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
-		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [sal].[Customers] c On 
+			case when substring(a.Doc,3,1)='X' then a.CustomerID 
+				else b.CustomerID end=c.CustomerID
 		Where a.CustomerID=@CustomerID
 			and substring(a.Doc,1,2) In ('FC','ND')
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 			and a.DocDate>@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
-			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
+			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountTax=(b.AmountPIbr+b.AmountPMun+
@@ -38,7 +40,9 @@ Begin
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[Invoices] b On b.Doc='NC' and a.DocID=b.DocID
-		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [sal].[Customers] c On 
+			case when substring(a.Doc,3,1)='X' then a.CustomerID 
+				else b.CustomerID end=c.CustomerID
 		Where a.CustomerID=@CustomerID
 			and substring(a.Doc,1,2)='NC'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
@@ -81,7 +85,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
-			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
+			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountTax=b.AmountPIbr+b.AmountPMun+
@@ -91,15 +95,17 @@ Begin
 		From [sal].[AccRel] z
 		Left Outer Join [sal].[Accounts] a On a.DocID=z.DocIDD
 		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
-		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [sal].[Customers] c On 
+			case when substring(a.Doc,3,1)='X' then a.CustomerID 
+				else b.CustomerID end=c.CustomerID
 		Where z.DocID=@DocID
-		Group By z.DocIDD,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,b.CustomerID,c.Name,
+		Group By z.DocIDD,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,c.CustomerID,c.Name,
 			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan,
 			b.AmountPIbr,b.AmountPMun,b.AmountIva,
 			b.AmountPIva,b.AmountIInt,b.AmountOTri
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
-			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
+			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountTax=(b.AmountPIbr+b.AmountPMun+
@@ -109,9 +115,11 @@ Begin
 		From [sal].[AccRel] z
 		Left Outer Join [sal].[Accounts] a On a.DocID=z.DocIDC 
 		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
-		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [sal].[Customers] c On 
+			case when substring(a.Doc,3,1)='X' then a.CustomerID 
+				else b.CustomerID end=c.CustomerID
 		Where z.DocID=@DocID and substring(z.DocC,1,2)='NC'
-		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,b.CustomerID,c.Name,
+		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,c.CustomerID,c.Name,
 			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan,
 			b.AmountPIbr,b.AmountPMun,b.AmountIva,
 			b.AmountPIva,b.AmountIInt,b.AmountOTri

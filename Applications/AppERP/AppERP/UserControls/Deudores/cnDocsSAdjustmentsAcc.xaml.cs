@@ -36,10 +36,11 @@ namespace AppERP
                 EdlERP.Deudores.cmAdjustmentsAcc def = new EdlERP.Deudores.cmAdjustmentsAcc();
                 Wpf256.InpcHelper.ResetProperties(def);
                 BrlERP.brParameters oBiz = new BrlERP.brParameters();
-                EdlERP.enParameters oEnt = (EdlERP.enParameters)oBiz.GetParameters("0AV");
-                def.DocLet = oEnt.DocNums[0].DocLet;
-                def.DocPto = oEnt.DocNums[0].DocPto;
-                def.DocNum = oEnt.DocNums[0].DocNum;
+                _oParameters = (EdlERP.enParameters)oBiz.GetParameters("0AV");
+                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                def.DocLet = par.DocNums[0].DocLet;
+                def.DocPto = par.DocNums[0].DocPto;
+                def.DocNum = par.DocNums[0].DocNum;
                 def.Doc = "FC";
                 def.DocDate = DateTime.Now;
                _oNewContext = def;
