@@ -3,7 +3,6 @@
 GO
 Create View [sal].[vSalesPersons]
 As
-	Select SPersonID=a.UserID,Name=isnull(b.UserName,''),a.Active,a.Enabled
+	Select *
 		From [sal].[SalesPersons] a
-		Left Outer Join [dbo].[Users] b On a.UserID=b.UserID
 GO

@@ -28,6 +28,20 @@ Begin
 							and b.AmountPay=0) z
 					Where y.DocID=z.DocID
 			End
+		If Update(SPersonID)
+			Begin
+				Update [sal].[Invoices] 
+					Set SPersonID=z.SPersonID
+					From [sal].[Invoices] y,
+					(Select a.DocID,i.SPersonID
+						From [sal].[Invoices] a
+						Left Outer Join Inserted i On a.CustomerID=i.CustomerID
+						Where a.CustomerID In (Select i.CustomerID 
+							From Inserted i
+							Left Outer Join Deleted d On i.CustomerID=d.CustomerID
+							Where i.SPersonID<>d.SPersonID)) z
+					Where y.DocID=z.DocID
+			End
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

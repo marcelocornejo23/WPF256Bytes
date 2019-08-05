@@ -32,6 +32,14 @@ Begin
 			(Select DocID,StdDocID,CreUser,CreDate From Inserted Where StdDocID>0) z
 			Where y.DocID=z.StdDocID
 		Update [sal].[Invoices]
+			Set SPersonID=z.SPersonID
+			From [sal].[Invoices] y,
+			(Select i.DocID,b.SPersonID
+				From Inserted i
+				Left Outer Join [sal].[Customers] b On i.CustomerID=b.CustomerID
+				Where i.SPersonID=0) z
+			Where y.DocID=z.DocID
+		Update [sal].[Invoices]
 			Set CbteTipo=case 
 				when DocLet='A' and Doc='FC' then 1
 				when DocLet='A' and Doc='ND' then 2
