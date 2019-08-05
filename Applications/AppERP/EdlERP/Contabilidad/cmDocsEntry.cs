@@ -239,7 +239,7 @@ namespace EdlERP
 
                 if (oTaxBook != null)
                 {
-                    List<enTaxBook> oTaxes = oTaxBook.GroupBy(x => new { x.AccountID, x.AccountName })
+                    List<enTaxBook> oTaxes = oTaxBook.Where(x => !String.IsNullOrEmpty(x.AccountID)).GroupBy(x => new { x.AccountID, x.AccountName })
                         .Select(y => new enTaxBook
                         {
                             AccountID = y.First().AccountID,

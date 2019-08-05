@@ -191,10 +191,12 @@ Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
 			a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own,
-			EntityID=isnull(b.CustomerID,0),EntityName=isnull(c.Name,'')
+			EntityID=case when b.CustomerID is null then a.CustomerID else b.CustomerID end,
+			EntityName=isnull(c.Name,'')
 			From [fin].[vCheckTBook] a
 			Left Outer Join [sal].[Payments] b On a.DocIDI=b.DocID
-			Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+			Left Outer Join [sal].[Customers] c On 
+				case when b.CustomerID is null then a.CustomerID else b.CustomerID end=c.CustomerID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and a.DocIDO=0 and a.StdID=''
 	End Try

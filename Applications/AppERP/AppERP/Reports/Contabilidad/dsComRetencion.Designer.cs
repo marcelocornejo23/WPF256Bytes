@@ -297,6 +297,10 @@ namespace AppERP.Reports.Contabilidad {
             
             private global::System.Data.DataColumn columnEmpresaCUIT;
             
+            private global::System.Data.DataColumn columnEmpresaAgenteRetencionGcia;
+            
+            private global::System.Data.DataColumn columnEmpresaAgenteRetencionIB;
+            
             private global::System.Data.DataColumn columnEmpresaCondicionIngresosBrutos;
             
             private global::System.Data.DataColumn columnEmpresaInscripcionIngresosBrutos;
@@ -453,6 +457,22 @@ namespace AppERP.Reports.Contabilidad {
             public global::System.Data.DataColumn EmpresaCUITColumn {
                 get {
                     return this.columnEmpresaCUIT;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn EmpresaAgenteRetencionGciaColumn {
+                get {
+                    return this.columnEmpresaAgenteRetencionGcia;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn EmpresaAgenteRetencionIBColumn {
+                get {
+                    return this.columnEmpresaAgenteRetencionIB;
                 }
             }
             
@@ -719,6 +739,8 @@ namespace AppERP.Reports.Contabilidad {
                         string EmpresaCodigoPostal, 
                         string EmpresaCondicionIva, 
                         string EmpresaCUIT, 
+                        string EmpresaAgenteRetencionGcia, 
+                        string EmpresaAgenteRetencionIB, 
                         string EmpresaCondicionIngresosBrutos, 
                         string EmpresaInscripcionIngresosBrutos, 
                         string EmpresaFechaInicioActividades, 
@@ -757,6 +779,8 @@ namespace AppERP.Reports.Contabilidad {
                         EmpresaCodigoPostal,
                         EmpresaCondicionIva,
                         EmpresaCUIT,
+                        EmpresaAgenteRetencionGcia,
+                        EmpresaAgenteRetencionIB,
                         EmpresaCondicionIngresosBrutos,
                         EmpresaInscripcionIngresosBrutos,
                         EmpresaFechaInicioActividades,
@@ -815,6 +839,8 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnEmpresaCodigoPostal = base.Columns["EmpresaCodigoPostal"];
                 this.columnEmpresaCondicionIva = base.Columns["EmpresaCondicionIva"];
                 this.columnEmpresaCUIT = base.Columns["EmpresaCUIT"];
+                this.columnEmpresaAgenteRetencionGcia = base.Columns["EmpresaAgenteRetencionGcia"];
+                this.columnEmpresaAgenteRetencionIB = base.Columns["EmpresaAgenteRetencionIB"];
                 this.columnEmpresaCondicionIngresosBrutos = base.Columns["EmpresaCondicionIngresosBrutos"];
                 this.columnEmpresaInscripcionIngresosBrutos = base.Columns["EmpresaInscripcionIngresosBrutos"];
                 this.columnEmpresaFechaInicioActividades = base.Columns["EmpresaFechaInicioActividades"];
@@ -865,6 +891,10 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnEmpresaCondicionIva);
                 this.columnEmpresaCUIT = new global::System.Data.DataColumn("EmpresaCUIT", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEmpresaCUIT);
+                this.columnEmpresaAgenteRetencionGcia = new global::System.Data.DataColumn("EmpresaAgenteRetencionGcia", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnEmpresaAgenteRetencionGcia);
+                this.columnEmpresaAgenteRetencionIB = new global::System.Data.DataColumn("EmpresaAgenteRetencionIB", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnEmpresaAgenteRetencionIB);
                 this.columnEmpresaCondicionIngresosBrutos = new global::System.Data.DataColumn("EmpresaCondicionIngresosBrutos", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEmpresaCondicionIngresosBrutos);
                 this.columnEmpresaInscripcionIngresosBrutos = new global::System.Data.DataColumn("EmpresaInscripcionIngresosBrutos", typeof(string), null, global::System.Data.MappingType.Element);
@@ -1203,6 +1233,40 @@ namespace AppERP.Reports.Contabilidad {
                 }
                 set {
                     this[this.tabledtComprobante.EmpresaCUITColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string EmpresaAgenteRetencionGcia {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtComprobante.EmpresaAgenteRetencionGciaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'EmpresaAgenteRetencionGcia\' in table \'dtComprobante\' is DBN" +
+                                "ull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.EmpresaAgenteRetencionGciaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string EmpresaAgenteRetencionIB {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtComprobante.EmpresaAgenteRetencionIBColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'EmpresaAgenteRetencionIB\' in table \'dtComprobante\' is DBNul" +
+                                "l.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.EmpresaAgenteRetencionIBColumn] = value;
                 }
             }
             
@@ -1750,6 +1814,30 @@ namespace AppERP.Reports.Contabilidad {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEmpresaCUITNull() {
                 this[this.tabledtComprobante.EmpresaCUITColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsEmpresaAgenteRetencionGciaNull() {
+                return this.IsNull(this.tabledtComprobante.EmpresaAgenteRetencionGciaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetEmpresaAgenteRetencionGciaNull() {
+                this[this.tabledtComprobante.EmpresaAgenteRetencionGciaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsEmpresaAgenteRetencionIBNull() {
+                return this.IsNull(this.tabledtComprobante.EmpresaAgenteRetencionIBColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetEmpresaAgenteRetencionIBNull() {
+                this[this.tabledtComprobante.EmpresaAgenteRetencionIBColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

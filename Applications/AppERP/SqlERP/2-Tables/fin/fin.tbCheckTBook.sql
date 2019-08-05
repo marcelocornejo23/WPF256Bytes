@@ -36,6 +36,7 @@ CREATE TABLE [fin].[CheckTBook](
 	[DocO] [gen].[DocAccount] NOT NULL default(''),
 	[DocIDO] [gen].[DocID] NOT NULL default(0),
 	[StdID] [gen].[StdID],
+	[CustomerID] [int] NOT NULL default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

@@ -50,7 +50,7 @@ namespace EdlERP.Acreedores
         public decimal IvaTasa
         {
             get { return _ivatasa; }
-            set {  _ivatasa = value; RaisePropertyChanged("IvaTasa"); }
+            set { _ivatasa = value; RaisePropertyChanged("IvaTasa"); }
         }
         public decimal Amount
         {
@@ -107,8 +107,8 @@ namespace EdlERP.Acreedores
                 subtotal = Amount - Detail.Where(x => x.TaxID != 0).Select(x => x.Amount).Sum();
                 if (Edl256.Helper.ConvertToBool(InEdition))
                 {
-                    SetTaxes();
-                    RetVal= (subtotal-AmountGrav) + AmountIva + AmountPIva + AmountPIBr + AmountPMun + AmountIInt + AmountOTri;
+                    SetTaxes(Edl256.Helper.ConvertToBool(InEdition));
+                    RetVal = (subtotal - AmountGrav) + AmountIva + AmountPIva + AmountPIBr + AmountPMun + AmountIInt + AmountOTri;
                 }
                 else
                 {
@@ -120,9 +120,9 @@ namespace EdlERP.Acreedores
         #endregion
 
         #region SetTaxes
-        public void SetTaxes()
+        public void SetTaxes(bool InEdition)
         {
-            if (Edl256.Helper.ConvertToBool(InEdition))
+            if (InEdition)
             {
                 List<enTaxBook> oTaxIva = Detail.Where(x => x.IvaTasa > 0 & x.Amount > 0).Select(y => new EdlERP.enTaxBook
                 {
@@ -167,7 +167,7 @@ namespace EdlERP.Acreedores
             }
             else
             {
-                if (TaxBook == null)
+                if (TaxBook == null || TaxBook.Count == 0)
                 {
                     TaxBook = Taxes.Select(y => new enTaxBook
                     {
@@ -187,7 +187,7 @@ namespace EdlERP.Acreedores
                     AccountID = y.AccountID,
                     AccountName = y.AccountName,
                     Description = y.ShortName.Trim().ToUpper() + (y.Tasa == 0 ? "" : " " + y.Tasa.ToString("N2", CultureInfo.InvariantCulture) + " %"),
-                    Amount=y.AmountTax
+                    Amount = y.AmountTax
                 }).ToList();
                 Detail.Clear();
                 Detail.AddRange(oDetail);
@@ -207,7 +207,7 @@ namespace EdlERP.Acreedores
                 EntDesc = Doc + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(SupplierID, 5) + ") " + SupplierName;
                 if (Doc != "" & Amount != 0 & TaxBook != null)
                 {
-                    SetEntry(Doc, Amount, Amount - TaxBook.Sum(x => x.AmountTax), TaxBook);
+                    SetEntry(Doc, Amount, Amount - TaxBook.Where(x => !String.IsNullOrEmpty(x.AccountID)).Sum(x => x.AmountTax), TaxBook);
                 }
             }
         }

@@ -90,7 +90,7 @@ Begin
 			Left Outer Join [gen].[Cities] f On e.CityID=f.CityID
 			Left Outer Join [acc].[Iva] g On e.IvaID=g.IvaID
 			Left Outer Join [acc].[Taxes] h On h.TaxGroupID=4 
-				and h.Name='RETENCION DE GANANCIAS'
+				and h.TaxTypeID=9
 			Where a.DocID=@DocID and a.StdID<>'A'
 		Set @Flag=@@Rowcount
 	End Try

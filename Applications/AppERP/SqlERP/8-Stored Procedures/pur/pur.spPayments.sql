@@ -251,7 +251,7 @@ Begin
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 		Update [pur].[Payments] 
 			Set StdID=case when @Active=0 then 'A' else ' ' end,
-				UpdUser=@UserLog,UpdDate=getdate() 
+				AmountVar=0,UpdUser=@UserLog,UpdDate=getdate() 
 			From [pur].[Payments]
 			Where DocID In (Select DocID From 
 				OpenXml (@iDoc,@XmlPath,2) 

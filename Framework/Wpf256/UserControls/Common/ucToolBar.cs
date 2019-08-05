@@ -599,17 +599,16 @@ namespace Wpf256
                     case "tbRepDoc":
                         cnChild.FormAction = Wpf256.Forms.Action.Report;
                         cnChild.ItemPrint(true);
-                        //if (cnChild._IsPrintOtherDocs)
-                        //    cnChild.ItemPrint(true, "SI");
                         break;
                     case "tbRepDocOther":
                         cnChild.FormAction = Wpf256.Forms.Action.Report;
-                        cnChild.ItemPrint(true, "SI");
+                        if(cnChild._IsExistPrintOtherDocs)
+                            cnChild.ItemPrint(true, "SI");
                         break;
                     case "tbPrinter":
                         cnChild.FormAction = Wpf256.Forms.Action.Report;
                         cnChild.ItemPrint(false);
-                        if(cnChild._IsPrintOtherDocs)
+                        if(cnChild._IsPrintOtherDocs & cnChild._IsExistPrintOtherDocs)
                             cnChild.ItemPrint(false, "SI");
                         break;
                     case "tbCancel":

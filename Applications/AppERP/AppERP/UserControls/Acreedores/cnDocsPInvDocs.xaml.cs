@@ -88,46 +88,49 @@ namespace AppERP
                         obj.CaiExp = oSupplier.CaiExp;
                     else
                         obj.CaiExp = new DateTime(2001, 01, 01);
+                    obj.DocLet = BrlERP.Comprobantes.ComprobanteHelper.GetDocLet(2, oSupplier.IvaID);
                 }
                 else
                 {
                     obj.InvTypeID = 0;
                     obj.FacTypeID = 0;
                     obj.PayTypeID = 0;
+                    obj.Detail.Clear();
                 }
                 FacTypeID.UpdList(obj.SupplierID, true, true);
                 #region Impuestos
-                /// Solo permitira los impuestos generales (ej iva) y agregando 
-                /// solo los que estan asignados en la ficha del proveedor
-                _Taxes.Clear();
-                BrlERP.brTaxesSupp oBiz = new BrlERP.brTaxesSupp();
-                _TaxSupp = oBiz.GetList(obj.SupplierID, Wpf256.bcApplication._UserLog);
-                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-                for (int i = 0; i < par.Taxes.Count; i++)
+                if (obj.SupplierID != 0)
                 {
-                    bool flag = par.Taxes[i].General ? true : false;
-                    if (!flag)
+                    /// Solo permitira los impuestos generales (ej iva) y agregando 
+                    /// solo los que estan asignados en la ficha del proveedor
+                    _Taxes.Clear();
+                    BrlERP.brTaxesSupp oBiz = new BrlERP.brTaxesSupp();
+                    _TaxSupp = oBiz.GetList(obj.SupplierID, Wpf256.bcApplication._UserLog);
+                    EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                    for (int i = 0; i < par.Taxes.Count; i++)
                     {
-                        for (int j = 0; j < _TaxSupp.Count; j++)
+                        bool flag = par.Taxes[i].General ? true : false;
+                        if (!flag)
                         {
-                            if (par.Taxes[i].TaxID == _TaxSupp[j].TaxID)
+                            for (int j = 0; j < _TaxSupp.Count; j++)
                             {
-                                flag = true;
-                                break;
+                                if (par.Taxes[i].TaxID == _TaxSupp[j].TaxID)
+                                {
+                                    flag = true;
+                                    break;
+                                }
                             }
                         }
+                        if (flag)
+                        {
+                            _Taxes.Add(par.Taxes[i]);
+                        }
                     }
-                    if (flag)
+                    if (FormAction == Wpf256.Forms.Action.Insert)
                     {
-                        _Taxes.Add(par.Taxes[i]);
+                        obj.Taxes = _Taxes;
+                        obj.SetTaxes(false);
                     }
-                }
-                if (FormAction == Wpf256.Forms.Action.Insert)
-                {
-                    obj.Taxes = _Taxes;
-                    obj.InEdition = false;
-                    obj.SetTaxes();
-                    obj.InEdition = true;
                 }
                 #endregion
             }
@@ -181,7 +184,7 @@ namespace AppERP
                 try
                 {
                     oBrE.GetData(obj, SubDiaID, obj.Doc);
-                    obj.SetTaxes();
+                    obj.SetTaxes(false);
                 }
                 catch (Exception exCmd)
                 {
@@ -209,7 +212,7 @@ namespace AppERP
             EdlERP.Acreedores.cmDocInvDocs obj = (EdlERP.Acreedores.cmDocInvDocs)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                obj.SetTaxes();
+                obj.SetTaxes(true);
                 obj.UpdEntry();
             }
         }

@@ -113,7 +113,7 @@ namespace EdlERP.Acreedores
                             AmountPayInv += item.AmountPag - AmountTax;
                         }
                     }
-                    if (oSupplier.GciaComm > 0) Math.Round(AmountPayInv * oSupplier.GciaComm / 100, 2);
+                    if (oSupplier.GciaComm > 0) AmountPayInv = Math.Round(AmountPayInv * oSupplier.GciaComm / 100, 2);
                     if (AmountPayInv > 0)
                     {
                         enParGanancias ParGcias = new enParGanancias();
@@ -134,11 +134,13 @@ namespace EdlERP.Acreedores
                             }
                         }
                         Tasa = ParGcias.Tasa;
-                        if (AmountPayInv >= ParGcias.MinimoNoImponible)
+                        // aplica si el pago actual + los pagos acumulados del mes superan el minimo imponible
+                        if (AmountPayInv + ParGcias.AmountPayM >= ParGcias.MinimoNoImponible)
                         {
                             AmountRetGcia = Math.Round((ParGcias.AmountPayM + AmountPayInv - ParGcias.MinimoNoImponible -
-                                ParGcias.EscalaMinimo) * ParGcias.Tasa / 100, 2) - ParGcias.AmountRetM - ParGcias.EscalaMontoFijo;
-                            if (ExcPer > 0) Math.Round(AmountRetGcia * ExcPer / 100, 2);
+                                ParGcias.EscalaMinimo) * ParGcias.Tasa / 100, 2) - ParGcias.AmountRetM + ParGcias.EscalaMontoFijo;
+
+                            if (ExcPer > 0) AmountRetGcia = Math.Round(AmountRetGcia * ExcPer / 100, 2);
                             if (AmountRetGcia < 0 || AmountRetGcia < ParGcias.MinimoRetencion) AmountRetGcia = 0;
 
                             AmountGrav = AmountRetGcia == 0 ? 0 : Math.Round(AmountRetGcia * 100 / ParGcias.Tasa, 2);
@@ -220,15 +222,17 @@ namespace EdlERP.Acreedores
                         {
                             if (item.TaxTypeID == TaxTypeIngBID & item.Tasa > 0)
                             {
+                                // la retencion de ib se aplica si se supera el minimo
+                                // pero el minimo no se resta del monto gravado
                                 int TaxID = item.TaxID;
                                 decimal AmountGrav = AmountPayInv;
                                 decimal AmountTax = 0;
                                 decimal AmountMin = ParIngBrutos.Where(x => x.TaxID == TaxID).Select(x => x.IMin1Ret).First();
                                 if (AmountGrav >= AmountMin)
                                 {
-                                    AmountTax = Math.Round((AmountGrav - AmountMin) * item.Tasa / 100, 2);
+                                    AmountTax = Math.Round(AmountGrav * item.Tasa / 100, 2);
                                 }
-                                item.AmountGrav = AmountGrav - AmountMin;
+                                item.AmountGrav = AmountGrav;
                                 item.Amount = AmountTax;
                                 int DocNumRetIngB = 0;
                                 foreach (enRetDocNum iret in RetDocNums)

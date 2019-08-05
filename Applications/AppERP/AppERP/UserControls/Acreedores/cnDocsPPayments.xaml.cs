@@ -161,22 +161,7 @@ namespace AppERP
                     oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetAccountsDoc(obj.Invoices, obj.DocID, Wpf256.bcApplication._UserLog);
-                    if (obj.EnabledRetGanancias)
-                    {
-                        oBrl.GetRetGanancias(obj.RetGanancias, obj.DocID, Wpf256.bcApplication._UserLog);
-                        foreach (EdlERP.cmRetGanancias item in obj.RetGanancias)
-                        {
-                            obj.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID = 0, DocNum = item.DocNum });
-                        }
-                    }
-                    if (obj.EnabledRetIngBrutos)
-                    {
-                        oBrl.GetRetIngBrutos(obj.RetIngBrutos, obj.DocID, Wpf256.bcApplication._UserLog);
-                        foreach (EdlERP.cmRetIngBrutos item in obj.RetIngBrutos)
-                        {
-                            obj.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID = item.TaxID, DocNum = item.DocNum });
-                        }
-                    }
+                    GetRetenciones(obj);
                     obj.SetTotal();
                 }
                 catch (Exception exCmd)
@@ -382,6 +367,7 @@ namespace AppERP
             {
                 obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
                 obj.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
+                GetRetenciones(obj);
             }
         }
         #endregion
@@ -542,6 +528,32 @@ namespace AppERP
         }
         #endregion
 
+        #region GetRetenciones
+        private void GetRetenciones(EdlERP.Acreedores.cmDocPayments obj)
+        {
+            BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
+            if (obj.EnabledRetGanancias)
+            {
+                oBrl.GetRetGanancias(obj.RetGanancias, obj.DocID, Wpf256.bcApplication._UserLog);
+                foreach (EdlERP.cmRetGanancias item in obj.RetGanancias)
+                {
+                    obj.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID = 0, DocNum = item.DocNum });
+                }
+            }
+            if (obj.EnabledRetIngBrutos)
+            {
+                oBrl.GetRetIngBrutos(obj.RetIngBrutos, obj.DocID, Wpf256.bcApplication._UserLog);
+                foreach (EdlERP.cmRetIngBrutos item in obj.RetIngBrutos)
+                {
+                    obj.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID = item.TaxID, DocNum = item.DocNum });
+                }
+            }
+            _IsExistPrintOtherDocs = false;
+            if (obj.RetGanancias.Count > 0 || obj.RetIngBrutos.Count > 0)
+                _IsExistPrintOtherDocs = true;
+        }
+        #endregion
+
         #region SetReportOther
         public override void SetReportOther(Wpf256.cnDocs FormRep)
         {
@@ -566,6 +578,8 @@ namespace AppERP
                         item.EmpresaCodigoPostal,
                         item.EmpresaCondicionIva,
                         item.EmpresaCUIT,
+                        item.EmpresaAgenteRetencionGcia,
+                        item.EmpresaAgenteRetencionIB,
                         item.EmpresaCondicionIngresosBrutos,
                         item.EmpresaInscripcionIngresosBrutos,
                         item.EmpresaFechaInicioActividades,

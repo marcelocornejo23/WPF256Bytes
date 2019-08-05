@@ -110,7 +110,7 @@ namespace AppERP
             obj.Currency = oEntity.ValStr5;
             obj.AccountID = oEntity.ValStr6;
             obj.AccountName = oEntity.ValStr7;
-            obj.CurrencyID = oEntity.ValInt3;
+            obj.CurrencyID = oEntity.ValInt3 == 0 ? 1 : oEntity.ValInt3;
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
@@ -176,7 +176,7 @@ namespace AppERP
             obj.CityID = (int)oEntity.ValInt2;
             obj.ProvinceID = oEntity.ValStr3;
             obj.CityName = oEntity.ValStr4;
-            obj.CurrencyID = oEntity.ValInt3;
+            obj.CurrencyID = oEntity.ValInt3 == 0 ? 1 : oEntity.ValInt3;
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion

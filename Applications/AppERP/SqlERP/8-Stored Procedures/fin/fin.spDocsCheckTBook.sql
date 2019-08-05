@@ -36,7 +36,8 @@ Begin
 
 					Update [fin].[CheckTBook]
 						Set BankID=z.BankID,CityID=z.CityID,Own=z.Own,
-							CurrencyID=z.CurrencyID,CheckNum=z.CheckNum,
+							CurrencyID=case when z.CurrencyID=0 then 1 else z.CurrencyID end,
+							CheckNum=z.CheckNum,
 							CheckDate=z.CheckDate,DepoDate=z.CheckDate,
 							Amount=z.Amount
 						From [fin].[CheckTBook] y,
@@ -47,14 +48,18 @@ Begin
 						Where y.TBankID=z.TBankID
 
 					Insert Into [fin].[CheckTBook]
-						(BankID,CityID,CurrencyID,CheckNum,Own,
-							CheckDate,DepoDate,Amount,DocI,DocIDI,CreUser)
-						Select y.BankID,y.CityID,y.CurrencyID,y.CheckNum,Own,
-							y.CheckDate,y.CheckDate,y.Amount,@DocAccount,@DocID,@UserLog
+						(BankID,CityID,CheckNum,Own,CurrencyID,
+							CheckDate,DepoDate,Amount,CustomerID,DocI,DocIDI,CreUser)
+						Select y.BankID,y.CityID,y.CheckNum,Own,
+							case when y.CurrencyID=0 then 1 else y.CurrencyID end,
+							y.CheckDate,y.CheckDate,y.Amount,
+							case when z.CustomerID is null then 0 else z.CustomerID end,
+							@DocAccount,@DocID,@UserLog
 							From OpenXml (@iDoc,@XmlPath,2) 
 							With (BankID int,CityID int,CurrencyID int,
 								CheckNum char(8),CheckDate date,
 								Amount money,TBankID int,Own bit) y
+							Left Outer Join [sal].[Payments] z On z.DocID=@DocID
 							Where y.TBankID=0
 				End
 			Else

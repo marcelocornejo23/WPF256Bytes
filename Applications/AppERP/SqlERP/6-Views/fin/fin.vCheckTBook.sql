@@ -13,7 +13,7 @@ As
 		CityPostalCode=isnull(c.PostalCode,''),
 		AccountID=d.AccountID,d.AccountName,a.hsa,a.own,
 		a.amount,a.doci,a.docidi,a.doco,a.docido,a.stdid,
-		a.upduser,a.upddate,a.creuser,a.credate
+		a.customerid,a.upduser,a.upddate,a.creuser,a.credate
 		From [fin].[CheckTBook] a
 		Left Outer Join [fin].[Banks] b On a.bankid=b.bankid
 		Left Outer Join [gen].[vCities] c On a.cityid=c.cityid

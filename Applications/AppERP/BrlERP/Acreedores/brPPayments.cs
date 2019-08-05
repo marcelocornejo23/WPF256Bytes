@@ -172,6 +172,7 @@ namespace BrlERP.Acreedores
         public void GetRetGanancias(List<EdlERP.cmRetGanancias> oCollection, 
             int DocID, string UserLog)
         {
+            oCollection.Clear();
             List<EdlERP.cmRetGanancias> oEntities = new List<EdlERP.cmRetGanancias>();
             try
             {
@@ -224,6 +225,7 @@ namespace BrlERP.Acreedores
         public void GetRetIngBrutos(List<EdlERP.cmRetIngBrutos> oCollection, 
             int DocID, string UserLog)
         {
+            oCollection.Clear();
             List<EdlERP.cmRetIngBrutos> oEntities = new List<EdlERP.cmRetIngBrutos>();
             try
             {

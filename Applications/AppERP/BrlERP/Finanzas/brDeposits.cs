@@ -88,6 +88,7 @@ namespace BrlERP.Finanzas
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.Own = Bdl256.fnHelper.ConvertToBool(dr["Own"]);
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);

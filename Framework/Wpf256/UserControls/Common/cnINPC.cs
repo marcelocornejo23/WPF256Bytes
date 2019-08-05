@@ -583,7 +583,7 @@ namespace Wpf256
                         if (_IsCnDocs && oPar.PrintAfterInsert)
                         {
                             ItemPrint(oPar.PrintPreview);
-                            if (_IsPrintOtherDocs & !oPar.PrintPreview)
+                            if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
                                 ItemPrint(oPar.PrintPreview, "SI");
                         }
                     }
@@ -596,7 +596,7 @@ namespace Wpf256
                         if (_IsCnDocs && oPar.PrintAfterUpdate)
                         {
                             ItemPrint(oPar.PrintPreview);
-                            if (_IsPrintOtherDocs & !oPar.PrintPreview)
+                            if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
                                 ItemPrint(oPar.PrintPreview, "SI");
                         }
                     }

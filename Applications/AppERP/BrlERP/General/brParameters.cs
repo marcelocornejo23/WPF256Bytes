@@ -20,6 +20,11 @@ namespace BrlERP
         {
             int TaxGroupID = Convert.ToInt32(Condition.Substring(0, 1));
             string DocTyp = Condition.Substring(1, 2);
+            bool Iva = true;
+            if (System.Configuration.ConfigurationManager.AppSettings["EmpresaIvaID"] != "1" & TaxGroupID == 2)
+            {
+                Iva = false;
+            }
             EdlERP.enParameters oEntity = new EdlERP.enParameters();
             try
             {
@@ -41,12 +46,12 @@ namespace BrlERP
                     oEntity.IvaTasa = Bdl256.fnHelper.ConvertToDecimal(dp["IvaTasa"]);
                     oEntity.IvaTaxIDPur = Bdl256.fnHelper.ConvertToInt32(dp["IvaTaxIDPur"]);
                     oEntity.IvaTaxIDSal = Bdl256.fnHelper.ConvertToInt32(dp["IvaTaxIDSal"]);
-                    oEntity.wsAfipFElect= Bdl256.fnHelper.ConvertToBool(dp["wsAfipFElect"]);
+                    oEntity.wsAfipFElect = Bdl256.fnHelper.ConvertToBool(dp["wsAfipFElect"]);
                     oEntity.IdcTasa = Bdl256.fnHelper.ConvertToDecimal(dp["IdcTasa"]);
                     oEntity.BExpCdpID = Bdl256.fnHelper.ConvertToInt32(dp["BExpCdpID"]);
                     oEntity.BExpCdtID = Bdl256.fnHelper.ConvertToInt32(dp["BExpCdtID"]);
                     oEntity.BExpIdcID = Bdl256.fnHelper.ConvertToInt32(dp["BExpIdcID"]);
-                    oEntity.AccCheID= dp["AccCheID"].ToString().Trim();
+                    oEntity.AccCheID = dp["AccCheID"].ToString().Trim();
                     oEntity.AccCheName = dp["AccCheName"].ToString().Trim();
                     oEntity.AccIbaID = dp["AccIbaID"].ToString().Trim();
                     oEntity.AccIbaName = dp["AccIbaName"].ToString().Trim();
@@ -67,21 +72,24 @@ namespace BrlERP
                     oEntity.DocNums.Add(oEntNum);
                 }
 
-                DalERP.daIvaTasas oDal = new DalERP.daIvaTasas();
-                dt = oDal.GetList(TaxGroupID);
-                foreach (DataRow dr in dt.Rows)
+                if (Iva)
                 {
-                    EdlERP.enIvaTasa oEntTas = new EdlERP.enIvaTasa();
-                    oEntTas.IvaTasaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaTasaID"]);
-                    oEntTas.Name = dr["Name"].ToString().Trim();
-                    oEntTas.IvaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IvaTypeID"]);
-                    oEntTas.IvaTypeName = dr["IvaTypeName"].ToString().Trim();
-                    oEntTas.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
-                    oEntity.IvaTasas.Add(oEntTas);
+                    DalERP.daIvaTasas oDal = new DalERP.daIvaTasas();
+                    dt = oDal.GetList(TaxGroupID);
+                    foreach (DataRow dr in dt.Rows)
+                    {
+                        EdlERP.enIvaTasa oEntTas = new EdlERP.enIvaTasa();
+                        oEntTas.IvaTasaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaTasaID"]);
+                        oEntTas.Name = dr["Name"].ToString().Trim();
+                        oEntTas.IvaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IvaTypeID"]);
+                        oEntTas.IvaTypeName = dr["IvaTypeName"].ToString().Trim();
+                        oEntTas.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
+                        oEntity.IvaTasas.Add(oEntTas);
+                    }
                 }
 
                 DalERP.daTaxes oDac = new DalERP.daTaxes();
-                dt = oDac.GetList(TaxGroupID,0);
+                dt = oDac.GetList(TaxGroupID, 0);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enTaxes oEntTax = new EdlERP.enTaxes();
@@ -112,7 +120,11 @@ namespace BrlERP
                             }
                         }
                     }
-                    else oEntity.Taxes.Add(oEntTax);
+                    else
+                    {
+                        if (Iva & oEntTax.TaxTypeID == 1 || oEntTax.TaxTypeID != 1)
+                            oEntity.Taxes.Add(oEntTax);
+                    }
                 }
             }
             catch (Exception ex)

@@ -40,6 +40,7 @@ namespace Wpf256
         public bool _IsSetPrinter = false;
         public Wpf256.Forms.Action _FormAction;
         public bool _IsPrintOtherDocs = false;
+        public bool _IsExistPrintOtherDocs = false;
         #endregion
 
         #region Properties
