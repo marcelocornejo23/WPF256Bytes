@@ -20,10 +20,10 @@ Insert Into [dbo].[FileTablesMenu]
 		and REPLACE(UserControl,'cnCrud','') In ('Suppliers')
 	Union
 	Select MenuID,ParentSchema='pur',ParentTable=case 
-		when UserControl='cnDocsPInvDes' 
+		when UserControl='cnDocsPInvDes' or UserControl='cnDocsPInvDocs'
 		then 'Invoices' else 'Payments' end
 	From [dbo].[Menu] Where PadID=5 and ParentControl='ucDocs'
-		and REPLACE(UserControl,'cnDocs','') In ('PInvDes','PPayments')
+		and REPLACE(UserControl,'cnDocs','') In ('PInvDocs','PInvDes','PPayments')
 	Union
 	Select MenuID,ParentSchema='acc',ParentTable=REPLACE(UserControl,'cnCrud','')
 	From [dbo].[Menu] Where PadID=6 and ParentControl='ucCrud'
