@@ -18,7 +18,38 @@ Begin
 			Select Doc+DocLet+Right('0000'+Convert(varchar(4),DocPto),4)+
 				Right('00000000'+Convert(varchar(8),DocNum),8),
 				docid,docdate,expdate,SuppPayID,amount	
-				From Inserted Where StdID<>'A'			
+				From Inserted Where StdID<>'A'	
+		If (Select sum(AmountDiscf) From Inserted)>0
+			Begin
+				Declare @DocID int
+				Declare @ACDocID int,@ACDocLet='X',@ACDocPto int=1,@ACDocNum int
+				Declare C_DISCF Cursor Static For
+					Select DocID
+						From Inserted 
+						Where StdID<>'A' and AmountDiscf>0 and DocIDDiscf=0
+				Open C_DISCF
+				Fetch Next From C_DISCF Into @DocID
+				While @@FETCH_STATUS<>-1
+					Begin
+						Set @ACDocNum=(Select Top 1 DocNum From [gen].[DocNums] Where DocTyp='AC' and Active=1)
+						Update [gen].[DocNums] Set DocNum=DocNum+1
+							From [gen].[DocNums] Where DocTyp='AC' and Active=1
+						Exec [gen].[uspAddDocuments] @ACDocLet,'AC',@ACDocPto,@ACDocNum,0,@ACDocID output
+						Insert Into [pur].[AdjustmentsAcc]
+							(DocID,InvTypeID,DocLet,Doc,DocPto,DocNum,DocDate,SupplierID,Amount,Note,CreUser)
+							Select @ACDocID,i.InvTypeID,@ACDocLet,case when i.Doc='NC' then 'ND' else 'NC' end,
+								 @ACDocPto,@ACDocNum,i.DocDate,i.SupplierID,i.AmountDiscf,
+								Note='DESCUENTO FINANCIERO '+y.Doc,i.CreUser
+							From Inserted i 
+							Left Outer Join [pur].[Accounts] y On i.DocID=y.DocID
+							Where i.DocID=@DocID
+						Update [pur].[Invoices] Set DocIDDiscf=@ACDocID
+							From [pur].[Invoices] Where DocID=@DocID
+						Fetch Next From C_DISCF Into @DocID
+					End
+				Close C_DISCF
+				Deallocate C_DISCF
+			End
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

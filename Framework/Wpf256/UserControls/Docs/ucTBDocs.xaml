@@ -62,7 +62,7 @@
                 <!--<my:ccBtnToolBar x:Name="tbRefresh"
                     ToolTip="Actualizar [Ctrl+F5]" IconName="iconRefresh"                
                     Style="{DynamicResource btnToolBarStyle}"/>-->
-                <Separator Margin="3,0,3,0"/>
+                <Separator Margin="3,0,3,0" x:Name="SepPrn"/>
                 
                 <cc:ccCboPrinterTrays x:Name="PrnTrayName" 
                     cntMargin="0,2,0,0" valBinding="True"
@@ -92,7 +92,7 @@
                 <!--<my:ccBtnToolBar x:Name="tbAudit"
                     ToolTip="Auditoria [Ctrl+T]" IconName="iconAudit"                
                     Style="{DynamicResource btnToolBarStyle}"/>-->
-                <Separator Margin="3,0,3,0"/>                
+                <Separator Margin="3,0,3,0" x:Name="SepAttachment"/>                
                 <my:ccBtnToolBar x:Name="tbAttachment"
                     ToolTip="Adjuntar Archivos [Ctrl+A]" IconName="iconAttachment"                
                     Style="{DynamicResource btnToolBarStyle}"/>

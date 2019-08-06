@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace EdlERP.Acreedores
 {
     #region enInvoice
-    public class enInvoice: Edl256.enDocs
+    public class enInvoice : Edl256.enDocs
     {
         public int SupplierID { get; set; }
         public string SupplierName { get; set; }
@@ -59,6 +59,10 @@ namespace EdlERP.Acreedores
         private decimal _discount1;
         private decimal _discount2;
         private decimal _discfinc;
+        private decimal _amountdiscf;
+        private int _dociddiscf;
+        private string _docdiscf;
+        private int _purchaseorder;
         private string _cai;
         private DateTime _caiexp;
         public int InvTypeID
@@ -89,7 +93,7 @@ namespace EdlERP.Acreedores
         public int DocPto
         {
             get { return _docpto; }
-            set {_docpto = value; RaisePropertyChanged("DocPto"); }
+            set { _docpto = value; RaisePropertyChanged("DocPto"); }
         }
         public int Trans
         {
@@ -318,15 +322,20 @@ namespace EdlERP.Acreedores
             set
             {
                 _discfinc = value;
+                _amountdiscf = _discfinc > 0 & _amount > 0 ? Math.Round(_amount * _discfinc / 100, 2) : _amountdiscf;
                 RaisePropertyChanged("DiscFinc");
-                RaisePropertyChanged("AmountFinc");
+                RaisePropertyChanged("AmountDiscf");
             }
         }
         public decimal AmountDiscf
         {
-            get
+            get { return _amountdiscf; }
+            set
             {
-                return Math.Round(_amount * _discfinc / 100, 2);
+                _amountdiscf = value;
+                _discfinc = _amountdiscf > 0 & _amount > 0 ? Math.Round(_amountdiscf * 100 / _amount, 2) : _discfinc;
+                RaisePropertyChanged("AmountDiscf");
+                RaisePropertyChanged("DiscFinc");
             }
         }
         public decimal AmountFinc
@@ -335,6 +344,21 @@ namespace EdlERP.Acreedores
             {
                 return _amount - Math.Round(_amount * _discfinc / 100, 2);
             }
+        }
+        public int DocIDDiscf
+        {
+            get { return _dociddiscf; }
+            set { _dociddiscf = value; RaisePropertyChanged("DocIDDiscf"); }
+        }
+        public string DocDiscf
+        {
+            get { return _docdiscf; }
+            set { _docdiscf = value; RaisePropertyChanged("DocDiscf"); }
+        }
+        public int PurchaseOrder
+        {
+            get { return _purchaseorder; }
+            set { _purchaseorder = value; RaisePropertyChanged("PurchaseOrder"); }
         }
         public string Cai
         {

@@ -189,6 +189,11 @@ namespace Wpf256
                         {
                             if (cbo.Name == "PrnDocCopie") cbo.Visibility = btnVisibilityReport;
                         }
+                        foreach (Separator sep in ControlsHelper.FindVisualChildren<Separator>(this))
+                        {
+                            if (sep.Name == "SepPrn") sep.Visibility = btnVisibilityReport;
+                            if (sep.Name == "SepAttachment") sep.Visibility = btnVisibilityAttachment;
+                        }
                         break;
                     case "tbContact":
                     case "tbEmail":

@@ -21,6 +21,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="SupplierName" 
             Key="Proveedor:" cntTabOrder="5" Visibility="Collapsed" 
@@ -90,7 +91,7 @@
             <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
                 cntTabOrder="4" valBinding="True"
                 cntMargin="340,0,0,0" 
-                cntIsGridQuery="true" cntIsRequired="True"               
+                cntIsGridQuery="true" cntIsRequired="True"
                 Style="{DynamicResource genDocNumStyle}"/>
 
             <cc:ccLblDatePicker Grid.Row="1" x:Name="DocDate" 
@@ -114,6 +115,10 @@
                 cntTabOrder="11" valBinding="True" 
                 cntIsGridQuery="true" cntIsRequired="True"           
                 Style="{DynamicResource wpfAmount2DecStyle}"/>
+            <cc:ccLblTextBox Grid.Row="2" x:Name="PurchaseOrder" 
+                Key="Orden de Compra:" lblWidth="100"
+                valBinding="True" cntMargin="240,0,0,0" 
+                Style="{DynamicResource genDocNumStyle}"/>            
         </Grid>
 
         <Grid Grid.Row="6" Margin="50,0,10,5">
@@ -121,7 +126,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0"
-                Width="300" Height="200" cntIsRequired="False"
+                Width="300" Height="120" cntIsRequired="False"
                 CanUserAddRows="False" CanUserDeleteRows="False"
                 DataGridCellValue="dtgParent_DataGridCellValue"  
                 Style="{DynamicResource DataGridEditErrorStyle}">
@@ -149,7 +154,20 @@
             </cc:ceDataGrid>
         </Grid>
 
-        <Grid Grid.Row="7" Margin="10,0,10,0">
+        <cc:ccLblTextBox Grid.Row="7" x:Name="DiscFinc" 
+            Key="Dto Financiero:" valBinding="True" 
+            cntMargin="10,0,0,0" 
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="7" x:Name="AmountDiscf" 
+            Key="Importe:" valBinding="True" 
+            cntMargin="150,0,0,0" lblWidth="50"          
+            Style="{DynamicResource wpfAmount2DecStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="7" x:Name="DocDiscf" 
+            lblWidth="0" valWidth="110"
+            valBinding="True" cntMargin="300,0,0,0"
+            Style="{DynamicResource LbvTextBlockStyle}"/>
+
+        <Grid Grid.Row="8" Margin="10,0,10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -168,7 +186,7 @@
                 HorizontalAlignment="Right" />
         </Grid>
 
-        <Grid Grid.Row="8" Margin="10,0,10,0">
+        <Grid Grid.Row="9" Margin="10,0,10,0">
             <cc:ccPopupExpander
                 BarTitle=" A S I E N T O   C O N T A B L E"   
                 CntChild="AppERP.cnDocsEntry,AppERP"         

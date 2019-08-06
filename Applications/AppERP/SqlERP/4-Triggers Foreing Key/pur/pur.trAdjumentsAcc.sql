@@ -104,6 +104,12 @@ Begin
 						Left Outer Join Deleted d On i.DocID<>d.DocID
 						Where i.UpdDate<>d.UpdDate
 			End
+		If Update(StdID)
+			If (Select Count(docid) From Inserted Where StdID='A')>0
+				Delete From [pur].[Accounts] Where DocID In 
+					(Select i.docid From Inserted i
+						Left Outer Join Deleted d On i.DocID=d.DocID
+						Where i.StdID='A' and d.StdID<>'A')
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

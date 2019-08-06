@@ -61,7 +61,7 @@ Begin
 			Exec [gen].[uspAddDocuments] @DocLet,@DocTyp,@DocPto,@DocNum,@EntityID,@DocID output
 			Insert Into [fin].[BankTransfers]
 				(DocID,DocPto,DocNum,DocDate,Amount,BankID,Note,CreUser)
-				Select @DocID,DocPto,DocNum,DocDate,Amount,BankID,Note,@UserLog
+				Select @DocID,DocPto,@DocNum,DocDate,Amount,BankID,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,DocPto int,DocNum int,DocDate smalldatetime,
 						Amount money,BankID int,Note varchar(250))					

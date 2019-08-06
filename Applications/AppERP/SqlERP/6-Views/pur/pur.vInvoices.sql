@@ -20,11 +20,13 @@ As
 		a.amount,a.amountgrav,a.amountngra,a.amountiva,a.ivatasas,
 		a.amountpiva,a.amountpibr,a.amountpmun,a.amountiint,
 		a.amountotri,a.amountifac,a.discount1,a.discount2,a.discfinc,
+		a.amountdiscf,a.dociddiscf,docdiscf=isnull(d.doc,''),a.purchaseorder,
 		a.cai,a.caiexp,a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,a.note,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed
 		From [pur].[Invoices] a
 		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+		Left Outer Join [pur].[Accounts] d On a.dociddiscf=d.docid
 GO
 
 Create View [pur].[vDocInvoices]

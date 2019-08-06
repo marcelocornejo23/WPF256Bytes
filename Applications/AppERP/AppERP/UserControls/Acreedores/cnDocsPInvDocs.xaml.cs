@@ -110,6 +110,9 @@ namespace AppERP
                     for (int i = 0; i < par.Taxes.Count; i++)
                     {
                         bool flag = par.Taxes[i].General ? true : false;
+                        // si gciaivam>0 es un proveedor de medicamentos entonces
+                        if (par.Taxes[i].TaxTypeID == 8 & oSupplier.GciaIvaM > 0) flag = false;
+                        // no carga el impuesto iva facturado
                         if (!flag)
                         {
                             for (int j = 0; j < _TaxSupp.Count; j++)
@@ -128,6 +131,8 @@ namespace AppERP
                     }
                     if (FormAction == Wpf256.Forms.Action.Insert)
                     {
+                        if (obj.TaxBook != null)
+                            obj.TaxBook.Clear();
                         obj.Taxes = _Taxes;
                         obj.SetTaxes(false);
                     }

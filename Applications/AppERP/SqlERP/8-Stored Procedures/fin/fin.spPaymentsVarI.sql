@@ -64,7 +64,7 @@ Begin
 			Exec [gen].[uspAddDocuments] @DocLet,@DocTyp,@DocPto,@DocNum,@EntityID,@DocID output
 			Insert Into [fin].[PaymentsVarI]
 				(DocID,DocPto,DocNum,DocDate,Description,Amount,AmountVar,Note,CreUser)
-				Select @DocID,DocPto,DocNum,DocDate,Description,Amount,AmountVar,Note,@UserLog
+				Select @DocID,DocPto,@DocNum,DocDate,Description,Amount,AmountVar,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,DocPto int,DocNum int,DocDate smalldatetime,
 						Description varchar(250),Amount money,AmountVar money,Note varchar(250))					

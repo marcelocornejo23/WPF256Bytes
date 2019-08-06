@@ -56,13 +56,15 @@ Begin
 					SupplierID,SuppPayID,PayTypeID,DocDate,ExpDate,FinDate,RegDate,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
-					Discount1,Discount2,DiscFinc,Cai,CaiExp,Note,CreUser)
+					Discount1,Discount2,DiscFinc,AmountDiscf,DocIDDiscf,
+					PurchaseOrder,Cai,CaiExp,Note,CreUser)
 				Select @DocID,InvTypeID,FacTypeID,DocLet,Doc,DocPto,DocNum,Trans,
 					SupplierID,SuppPayID,PayTypeID,DocDate,ExpDate,FinDate,
 					RegDate=case when RegDate is null or RegDate<DocDate then DocDate else RegDate end,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
-					Discount1,Discount2,DiscFinc,Cai,CaiExp,Note,@UserLog
+					Discount1,Discount2,DiscFinc,AmountDiscf,DocIDDiscf,
+					PurchaseOrder,Cai,CaiExp,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
@@ -73,6 +75,7 @@ Begin
 						AmountPIva money,AmountPIBr money,AmountPMun money,
 						AmountIInt money,AmountOTri money,AmountIFac money,
 						Discount1 smallmoney,Discount2 smallmoney,DiscFinc smallmoney,
+						AmountDiscf money,DocIDDiscf int,PurchaseOrder int,
 						Cai char(14),CaiExp smalldatetime,Note varchar(250))				
 			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
 			Exec sp_xml_removedocument @iDoc
@@ -125,7 +128,8 @@ Begin
 					AmountIInt=x.AmountIInt,AmountOTri=x.AmountOTri,AmountIFac=x.AmountIFac,
 					IvaTasas=x.IvaTasas,StdID=x.StdID,Closed=x.Closed,
 					Discount1=x.Discount1,Discount2=x.Discount2,DiscFinc=x.DiscFinc,
-					Cai=x.Cai,CaiExp=x.CaiExp,Note=x.Note,
+					AmountDiscf=x.AmountDiscf,DocIDDiscf=x.DocIDDiscf,
+					PurchaseOrder=x.PurchaseOrder,Cai=x.Cai,CaiExp=x.CaiExp,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Invoices] a,
 				OpenXml (@iDoc,@XmlPath,2) 
@@ -138,6 +142,7 @@ Begin
 						AmountPIva money,AmountPIBr money,AmountPMun money,
 						AmountIInt money,AmountOTri money,AmountIFac money,
 						Discount1 smallmoney,Discount2 smallmoney,DiscFinc smallmoney,
+						AmountDiscf money,DocIDDiscf int,PurchaseOrder int,
 						Cai char(14),CaiExp smalldatetime,Note varchar(250),
 						StdID char(1),Closed bit)  x
 				Where a.DocID=x.DocID	
@@ -203,14 +208,15 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Declare @Source varchar(100),@Columns varchar(1100),@Sql varchar(1200)
 		Set @Source='[pur].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,doclet,doc,docpto,docnum,
 			trans,docdate,expdate,regdate,findate,daysexp,daysfin,
 			SupplierID,SuppPayID,paytypeid,Suppliername,
 			cityname,provinceid,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
-			discount1,discount2,discfinc,cai,caiexp,note,
+			discount1,discount2,discfinc,amountdiscf,dociddiscf,docdiscf,
+			purchaseorder,cai,caiexp,note,
 			detourid,detour,complaintid,complaint,ticketid,ticket,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition

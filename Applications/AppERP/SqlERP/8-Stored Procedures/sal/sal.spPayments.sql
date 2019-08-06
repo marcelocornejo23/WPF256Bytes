@@ -66,7 +66,7 @@ Begin
 			Insert Into [sal].[Payments]
 				(DocID,DocPto,DocNum,CustomerID,CustPayID,DocDate,
 					Amount,AmountVar,Note,PrvDate,PrvNum,CreUser)
-				Select @DocID,DocPto,DocNum,CustomerID,CustPayID,DocDate,
+				Select @DocID,DocPto,@DocNum,CustomerID,CustPayID,DocDate,
 					Amount,AmountVar,Note,PrvDate,PrvNum,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,DocPto int,DocNum int,DocDate smalldatetime,
