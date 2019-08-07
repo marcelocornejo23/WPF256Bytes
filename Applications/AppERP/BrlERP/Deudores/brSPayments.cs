@@ -139,7 +139,8 @@ namespace BrlERP.Deudores
                         oEntity.Doc = dr["Doc"].ToString().Trim();
                         oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                         oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                        oEntity.Note = dr["Note"].ToString().Trim();
+                        oEntity.Note = "";
+                            //dr["Note"].ToString().Trim();
                         oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                         oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
                         oEntity.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FinDate"]);
@@ -178,7 +179,8 @@ namespace BrlERP.Deudores
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                    oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.Note = "";
+                        //dr["Note"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
                     oEntity.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FinDate"]);
