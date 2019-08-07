@@ -301,6 +301,7 @@ namespace BrlERP.Acreedores
                         oEntity.Doc = dr["Doc"].ToString().Trim();
                         oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                         oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                        oEntity.Note = dr["Note"].ToString().Trim();
                         oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                         oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
                         oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
@@ -338,6 +339,7 @@ namespace BrlERP.Acreedores
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
                     oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);

@@ -811,6 +811,13 @@ namespace Edl256
             get { return _validate; }
             set { _validate = value; RaisePropertyChanged("Validate"); }
         }
+
+        private string _tooltip;
+        public string ToolTip
+        {
+            get { return _tooltip; }
+            set { _tooltip = value; RaisePropertyChanged("ToolTip"); }
+        }
         public virtual string UniqueID
         {
             get { return ""; }

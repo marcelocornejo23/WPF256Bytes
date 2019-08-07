@@ -81,6 +81,77 @@ namespace EdlERP.Acreedores
     }
     #endregion
 
+    #region dgInvAdjDetail
+    public class dgInvAdjDetail : Edl256.dgDocDetail
+    {
+        private string _doc;
+        private DateTime _docdate;
+        private decimal _amountdoc;
+        private decimal _amountpay;
+        private decimal _amountpan;
+        private string _note;
+        private bool _selected;
+ 
+        #region Properties
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
+        public string Doc
+        {
+            get { return _doc; }
+            set { _doc = value; RaisePropertyChanged("Doc"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public decimal AmountDoc
+        {
+            get { return _amountdoc; }
+            set
+            {
+                _amountdoc = value;
+                RaisePropertyChanged("AmountDoc");
+                RaisePropertyChanged("AmountSal");
+            }
+        }
+        public decimal AmountPay
+        {
+            get { return _amountpay; }
+            set
+            {
+                _amountpay = value;
+                RaisePropertyChanged("AmountPay");
+                RaisePropertyChanged("AmountSal");
+            }
+        }
+        public decimal AmountPan
+        {
+            get { return _amountpan; }
+            set
+            {
+                _amountpan = value;
+                RaisePropertyChanged("AmountPan");
+                RaisePropertyChanged("AmountSal");
+            }
+        }
+        public decimal AmountSal
+        {
+            get { return AmountDoc - AmountPay - AmountPan; }
+        }
+
+        public bool Selected
+        {
+            get { return _selected; }
+            set { _selected = value; RaisePropertyChanged("Selected"); }
+        }
+        #endregion
+    }
+    #endregion
+
     #region cmDocInvDocs
     public class cmDocInvDocs : cmInvoice
     {

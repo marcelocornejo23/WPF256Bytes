@@ -1259,6 +1259,7 @@ namespace EdlERP.Finanzas
         private decimal _amountpay;
         private decimal _amountpan;
         private decimal _amountpag;
+        private string _note;
         private bool _applydisc;
 
         #region Properties
@@ -1271,6 +1272,17 @@ namespace EdlERP.Finanzas
         {
             get { return _entityname; }
             set { _entityname = value; RaisePropertyChanged("EntityName"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set
+            {
+                _note = value;
+                RaisePropertyChanged("Note");
+                ToolTip = String.IsNullOrEmpty(value) ? null : value;
+                RaisePropertyChanged("ToolTip");
+            }
         }
         public string Doc
         {
@@ -1312,12 +1324,12 @@ namespace EdlERP.Finanzas
             get
             {
                 decimal RetVal = 0;
-                if(AmountPay+AmountPan==0)
+                if (AmountPay + AmountPan == 0)
                 {
                     //solo se puede aplicar el descuento financiero si la 
                     //factura esta impaga totalmente, de este modo se evita
                     //que se aplique mas de una vez
-                    RetVal= Math.Round(AmountDoc * DiscFinc / 100, 2);
+                    RetVal = Math.Round(AmountDoc * DiscFinc / 100, 2);
                 }
                 return RetVal;
             }
@@ -1453,7 +1465,7 @@ namespace EdlERP.Finanzas
             get
             {
                 string RetVal = "";
-                switch (Doc.Substring(0,2))
+                switch (Doc.Substring(0, 2))
                 {
                     case "RE":
                         RetVal = "blue";
@@ -1611,7 +1623,7 @@ namespace EdlERP.Finanzas
             RaisePropertyChanged("SumAmountPar");
             RaisePropertyChanged("SumAmountSal");
             InvoicesRaise();
-            if(DocTyp=="OP")    // retenciones
+            if (DocTyp == "OP")    // retenciones
                 TaxesBookRaise();
         }
         public void InvoicesRaise()

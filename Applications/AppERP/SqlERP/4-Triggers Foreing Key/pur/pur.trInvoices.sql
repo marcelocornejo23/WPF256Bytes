@@ -39,7 +39,8 @@ Begin
 							(DocID,InvTypeID,DocLet,Doc,DocPto,DocNum,DocDate,SupplierID,Amount,Note,CreUser)
 							Select @ACDocID,i.InvTypeID,@ACDocLet,case when i.Doc='NC' then 'ND' else 'NC' end,
 								 @ACDocPto,@ACDocNum,i.DocDate,i.SupplierID,i.AmountDiscf,
-								Note='DESCUENTO FINANCIERO '+y.Doc,i.CreUser
+								Note='DESCUENTO SOBRE '+y.Doc+
+									case when rtrim(i.Note)='' then '' else ' ('+rtrim(i.Note)+')' end,i.CreUser
 							From Inserted i 
 							Left Outer Join [pur].[Accounts] y On i.DocID=y.DocID
 							Where i.DocID=@DocID
@@ -192,6 +193,57 @@ Begin
 					From [acc].[Entries] a,
 					(Select DocID,RegDate From inserted) i
 					Where a.DocID=i.DocID
+			End
+		If Update(AmountDiscf)
+			Begin
+				If (Select sum(i.AmountDiscf) From Inserted i
+						Left Outer Join Deleted d On i.DocID=d.DocID
+						Where i.AmountDiscf<>d.AmountDiscf and i.DocIDDiscf<>0)>0
+					Begin
+						Update [pur].[AdjustmentsAcc]
+							Set Amount=z.AmountDiscf,DocDate=z.DocDate
+							From [pur].[AdjustmentsAcc] y,
+							(Select i.DocIDDiscf,i.AmountDiscf,i.DocDate 
+								From Inserted i
+								Left Outer Join Deleted d On i.DocID=d.DocID
+								Left Outer Join [pur].[Accounts] x On i.DocIDDiscf=x.DocID
+								Where i.AmountDiscf<>d.AmountDiscf 
+									and i.DocIDDiscf<>0 and substring(x.Doc,3,1)='X') z
+							Where y.DocID=z.DocIDDiscf
+					End
+				If (Select sum(AmountDiscf) From Inserted
+						Where AmountDiscf>0 and DocIDDiscf=0)>0
+					Begin
+						Declare @DocID int
+						Declare @ACDocID int,@ACDocLet char(1)='X',@ACDocPto int=1,@ACDocNum int
+						Declare C_DISCF Cursor Static For
+							Select DocID
+								From Inserted 
+								Where StdID<>'A' and AmountDiscf>0 and DocIDDiscf=0
+						Open C_DISCF
+						Fetch Next From C_DISCF Into @DocID
+						While @@FETCH_STATUS<>-1
+							Begin
+								Set @ACDocNum=(Select Top 1 DocNum From [gen].[DocNums] Where DocTyp='AC' and Active=1)
+								Update [gen].[DocNums] Set DocNum=DocNum+1
+									From [gen].[DocNums] Where DocTyp='AC' and Active=1
+								Exec [gen].[uspAddDocuments] @ACDocLet,'AC',@ACDocPto,@ACDocNum,0,@ACDocID output
+								Insert Into [pur].[AdjustmentsAcc]
+									(DocID,InvTypeID,DocLet,Doc,DocPto,DocNum,DocDate,SupplierID,Amount,Note,CreUser)
+									Select @ACDocID,i.InvTypeID,@ACDocLet,case when i.Doc='NC' then 'ND' else 'NC' end,
+										 @ACDocPto,@ACDocNum,i.DocDate,i.SupplierID,i.AmountDiscf,
+										Note='DESCUENTO SOBRE '+y.Doc+
+											case when rtrim(i.Note)='' then '' else ' ('+rtrim(i.Note)+')' end,i.CreUser
+									From Inserted i 
+									Left Outer Join [pur].[Accounts] y On i.DocID=y.DocID
+									Where i.DocID=@DocID
+								Update [pur].[Invoices] Set DocIDDiscf=@ACDocID
+									From [pur].[Invoices] Where DocID=@DocID
+								Fetch Next From C_DISCF Into @DocID
+							End
+						Close C_DISCF
+						Deallocate C_DISCF
+					End
 			End
 	End Try
 	Begin Catch

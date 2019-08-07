@@ -973,7 +973,7 @@ namespace Wpf256
             _IsSetPrinter = true;
             Edl256.enDocParams par = (Edl256.enDocParams)_oParameters;
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-            if (chw != null)
+            if (chw != null & par!=null)
             {
                 foreach (Wpf256.ucTBDocs tb in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.ucTBDocs>(chw))
                 {

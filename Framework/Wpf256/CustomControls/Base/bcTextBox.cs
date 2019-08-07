@@ -85,7 +85,10 @@ namespace Wpf256.CustomControls
             switch (e.Key)
             {
                 case Key.Escape:
-                    this.Text = "";
+                    if (this.Text.Length==8 && this.Text.Substring(2,1)=="/" && this.Text.Substring(5,1)=="/")
+                        this.Text = "01/01/01";
+                    else
+                        this.Text = "";
                     break;
                 case Key.Enter:
                     // traslada el foco al proximo control
