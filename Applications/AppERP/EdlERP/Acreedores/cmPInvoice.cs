@@ -117,8 +117,9 @@ namespace EdlERP.Acreedores
             set
             {
                 _recdate = value;
-                if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
-                {
+               // if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01" && InEdition != null && (bool)InEdition)
+                    if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
+                    {
                     _expdate = _recdate.AddDays(_daysexp);
                     _findate = _recdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
                 }
@@ -157,8 +158,9 @@ namespace EdlERP.Acreedores
             set
             {
                 _daysexp = value;
-                if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
-                {
+                //if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01" && InEdition!=null && (bool)InEdition)
+                    if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
+                    {
                     _expdate = _recdate.AddDays(_daysexp);
                     _findate = _recdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
                 }
