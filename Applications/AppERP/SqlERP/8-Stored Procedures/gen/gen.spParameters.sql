@@ -55,8 +55,8 @@ Begin
 		From [dbo].[Parameters] a
 		Left Outer Join [acc].[Taxes] b On b.Name='IVA DEBITO FISCAL'
 		Left Outer Join [acc].[Taxes] c On c.Name='IVA CREDITO FISCAL'
-		Left Outer Join [acc].[Taxes] d On a.AccCheID=d.AccountID
-		Left Outer Join [acc].[Taxes] e On a.AccIbaID=e.AccountID
+		Left Outer Join [acc].[Accounts] d On a.AccCheID=d.AccountID
+		Left Outer Join [acc].[Accounts] e On a.AccIbaID=e.AccountID
 		Left Outer Join [gen].[AppDocs] z On z.DocTyp=@Condition
 		Where a.ParameterID=1
 End	

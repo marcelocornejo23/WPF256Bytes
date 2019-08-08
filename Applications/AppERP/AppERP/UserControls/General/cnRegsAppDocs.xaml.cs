@@ -20,6 +20,7 @@ namespace AppERP
 {
     public partial class cnRegsAppDocs : Wpf256.cnRegs
     {
+        private ListCollectionView _collectionView;
         public cnRegsAppDocs()
         {
             _oEntContext = new EdlERP.rgAppDocs();
@@ -45,6 +46,9 @@ namespace AppERP
                 EdlERP.rgAppDocs obj = (EdlERP.rgAppDocs)_oEntContext;
                 BrlERP.brRegsAppDocs oBiz = new BrlERP.brRegsAppDocs();
                 oBiz.GetData(obj.Detail, Wpf256.bcApplication._UserLog);
+                _collectionView = new ListCollectionView(obj.Detail);
+                _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("DocType"));
+                dtgParent.ItemsSource = _collectionView;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {

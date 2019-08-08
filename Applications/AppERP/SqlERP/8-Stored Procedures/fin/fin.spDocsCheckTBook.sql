@@ -152,7 +152,8 @@ Begin
 			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 			a.CurrencyID,Currency=isnull(d.Currency,''),
 			CurrencyName=isnull(d.Name,''),MsgInvalid=a.DocI,
-			CustomerID=isnull(f.CustomerID,0)
+			CustomerID=case when isnull(f.CustomerID,0)=0 
+				then a.CustomerID else f.CustomerID end
 			From [fin].[CheckTBook] a
 			Left Outer Join [fin].[Banks] b On a.BankID=b.BankID
 			Left Outer Join [gen].[Cities] c On a.CityID=c.CityID

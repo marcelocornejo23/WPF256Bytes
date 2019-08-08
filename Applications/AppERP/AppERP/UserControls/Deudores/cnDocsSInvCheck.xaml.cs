@@ -103,16 +103,17 @@ namespace AppERP
         #region ParEntity
         private void ParEntity(EdlERP.cmCustomer oEntity)
         {
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
             if (oEntity.Name != null)
             {
+                obj.AccAcrID = par.AccCheID;
+                obj.AccAcrName = par.AccCheName;
                 obj.CustomerID = oEntity.CustomerID;
                 obj.CustomerName = oEntity.Name;
                 obj.CustPayID = oEntity.CustomerID;
                 obj.AccDeuID = oEntity.AccDeuID;
                 obj.AccDeuName = oEntity.AccDeuName;
-                obj.AccAcrID = oEntity.AccAcrID;
-                obj.AccAcrName = oEntity.AccAcrName;
                 obj.Note = oEntity.NoteInv;
                 obj.PayTypeID = oEntity.PayTypeID;
                 obj.DaysExp = oEntity.DaysExp;
