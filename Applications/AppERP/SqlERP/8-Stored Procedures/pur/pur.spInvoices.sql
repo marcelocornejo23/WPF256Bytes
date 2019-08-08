@@ -53,7 +53,7 @@ Begin
 			Exec [gen].[uspAddDocuments] @DocLet,@Doc,@DocPto,@DocNum,@EntityID,@DocID output
 			Insert Into [pur].[Invoices]
 				(DocID,InvTypeID,FacTypeID,DocLet,Doc,DocPto,DocNum,Trans,
-					SupplierID,SuppPayID,PayTypeID,DocDate,ExpDate,FinDate,RegDate,
+					SupplierID,SuppPayID,PayTypeID,DocDate,ExpDate,FinDate,RegDate,RecDate,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
 					Discount1,Discount2,DiscFinc,AmountDiscf,DocIDDiscf,
@@ -61,6 +61,7 @@ Begin
 				Select @DocID,InvTypeID,FacTypeID,DocLet,Doc,DocPto,DocNum,Trans,
 					SupplierID,SuppPayID,PayTypeID,DocDate,ExpDate,FinDate,
 					RegDate=case when RegDate is null or RegDate<DocDate then DocDate else RegDate end,
+					RecDate=case when RecDate is null or RecDate<DocDate then DocDate else RecDate end,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
 					Discount1,Discount2,DiscFinc,AmountDiscf,DocIDDiscf,
@@ -69,7 +70,7 @@ Begin
 					With (DocID int,InvTypeID tinyint,FacTypeID int,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
 						DocDate smalldatetime,ExpDate smalldatetime,
-						RegDate smalldatetime,FinDate smalldatetime,
+						RegDate smalldatetime,RecDate smalldatetime,FinDate smalldatetime,
 						SupplierID int,SuppPayID int,PayTypeID tinyint,Amount money,
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,
 						AmountPIva money,AmountPIBr money,AmountPMun money,
@@ -120,6 +121,7 @@ Begin
 				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,
 					DocLet=x.DocLet,Doc=x.Doc,DocPto=x.DocPto,DocNum=x.DocNum,
 					RegDate=case when x.RegDate is null or x.RegDate<x.DocDate then x.DocDate else x.RegDate end,
+					RecDate=case when x.RecDate is null or x.RecDate<x.DocDate then x.DocDate else x.RecDate end,
 					Trans=x.Trans,SupplierID=x.SupplierID,
 					SuppPayID=x.SuppPayID,PayTypeID=x.PayTypeID,
 					DocDate=x.DocDate,ExpDate=x.ExpDate,FinDate=x.FinDate,Amount=x.Amount,
@@ -136,7 +138,7 @@ Begin
 					With (DocID int,InvTypeID tinyint,FacTypeID int,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
 						DocDate smalldatetime,ExpDate smalldatetime,
-						RegDate smalldatetime,FinDate smalldatetime,
+						RegDate smalldatetime,RecDate smalldatetime,FinDate smalldatetime,
 						SupplierID int,SuppPayID int,PayTypeID tinyint,Amount money,
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,
 						AmountPIva money,AmountPIBr money,AmountPMun money,
@@ -211,7 +213,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(1100),@Sql varchar(1200)
 		Set @Source='[pur].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,doclet,doc,docpto,docnum,
-			trans,docdate,expdate,regdate,findate,daysexp,daysfin,
+			trans,docdate,expdate,regdate,recdate,findate,daysexp,daysfin,
 			SupplierID,SuppPayID,paytypeid,Suppliername,
 			cityname,provinceid,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,

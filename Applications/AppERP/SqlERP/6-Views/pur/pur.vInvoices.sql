@@ -8,7 +8,7 @@ Create View [pur].[vInvoices]
 As
 	Select a.docid,a.doctyp,a.invtypeid,a.factypeid,
 		a.doclet,a.doc,a.docpto,a.docnum,a.trans,
-		a.docdate,a.expdate,a.regdate,a.findate,
+		a.docdate,a.expdate,a.regdate,a.recdate,a.findate,
 		a.Supplierid,a.SuppPayid,a.paytypeid,
 		SupplierName=isnull(b.Name,''),
 		ProvinceID=isnull(c.ProvinceID,''),

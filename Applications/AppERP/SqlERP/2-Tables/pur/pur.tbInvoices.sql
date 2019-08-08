@@ -31,6 +31,7 @@ CREATE TABLE [pur].[Invoices](
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[ExpDate] [gen].[DocDate] NOT NULL,
 	[RegDate] [gen].[DocDate] NOT NULL,
+	[RecDate] [gen].[DocDate] NOT NULL,
 	[FinDate] [gen].[DocDate] NOT NULL,
 	[SupplierID] [pur].[SupplierID] NOT NULL,
 	[SuppPayID] [pur].[SupplierID] NOT NULL,	

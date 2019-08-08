@@ -61,6 +61,7 @@ namespace AppERP
                 def.Doc = "FC";
                 def.ExpDate = DateTime.Now;
                 def.RegDate = DateTime.Now;
+                def.RecDate = DateTime.Now;
                 def.FinDate = DateTime.Now;
                 def.Cai = "";
                 def.CaiExp = new DateTime(2001, 01, 01);
@@ -91,8 +92,8 @@ namespace AppERP
                     obj.PayTypeID = oSupplier.PayTypeID;
                     obj.DaysExp = oSupplier.DaysExp;
                     obj.DaysFin = oSupplier.DaysFin;
-                    obj.ExpDate = obj.DocDate.AddDays(oSupplier.DaysExp);
-                    obj.FinDate = obj.DocDate.AddDays(oSupplier.DaysFin == 0 ? oSupplier.DaysExp : oSupplier.DaysFin);
+                    obj.ExpDate = obj.RecDate.AddDays(oSupplier.DaysExp);
+                    obj.FinDate = obj.RecDate.AddDays(oSupplier.DaysFin == 0 ? oSupplier.DaysExp : oSupplier.DaysFin);
                     obj.Cai = oSupplier.Cai;
                     if (oSupplier.Cai != "")
                         obj.CaiExp = oSupplier.CaiExp;

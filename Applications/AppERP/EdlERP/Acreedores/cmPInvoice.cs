@@ -36,6 +36,7 @@ namespace EdlERP.Acreedores
         private DateTime _docdate;
         private DateTime _expdate;
         private DateTime _regdate;
+        private DateTime _recdate;
         private DateTime _findate;
         private int _supplierid;
         private string _suppliername;
@@ -100,23 +101,28 @@ namespace EdlERP.Acreedores
             get { return _trans; }
             set { _trans = value; RaisePropertyChanged("Trans"); }
         }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
         public DateTime RegDate
         {
             get { return _regdate; }
             set { _regdate = value; RaisePropertyChanged("RegDate"); }
         }
-        public DateTime DocDate
+        public DateTime RecDate
         {
-            get { return _docdate; }
+            get { return _recdate; }
             set
             {
-                _docdate = value;
-                if (_docdate != null)
+                _recdate = value;
+                if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
                 {
-                    _expdate = _docdate.AddDays(_daysexp);
-                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
+                    _expdate = _recdate.AddDays(_daysexp);
+                    _findate = _recdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
                 }
-                RaisePropertyChanged("DocDate");
+                RaisePropertyChanged("RecDate");
                 RaisePropertyChanged("ExpDate");
                 RaisePropertyChanged("FinDate");
             }
@@ -124,12 +130,26 @@ namespace EdlERP.Acreedores
         public DateTime ExpDate
         {
             get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+            set
+            {
+                _expdate = value;
+                if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
+                {
+                    _daysexp = Convert.ToInt32((_expdate - _recdate).TotalDays);
+                }
+                RaisePropertyChanged("ExpDate");
+                RaisePropertyChanged("DaysExp");
+            }
         }
         public DateTime FinDate
         {
             get { return _findate; }
-            set { _findate = value; RaisePropertyChanged("FinDate"); }
+            set
+            {
+                _findate = value;
+                RaisePropertyChanged("FinDate");
+                RaisePropertyChanged("DaysFin");
+            }
         }
         public int DaysExp
         {
@@ -137,10 +157,10 @@ namespace EdlERP.Acreedores
             set
             {
                 _daysexp = value;
-                if (_docdate != null)
+                if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
                 {
-                    _expdate = _docdate.AddDays(_daysexp);
-                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
+                    _expdate = _recdate.AddDays(_daysexp);
+                    _findate = _recdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
                 }
                 RaisePropertyChanged("DaysExp");
                 RaisePropertyChanged("ExpDate");
@@ -153,8 +173,8 @@ namespace EdlERP.Acreedores
             set
             {
                 _daysfin = value;
-                if (_docdate != null)
-                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
+                if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
+                    _findate = _recdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
                 RaisePropertyChanged("DaysFin");
                 RaisePropertyChanged("FinDate");
             }

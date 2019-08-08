@@ -62,7 +62,7 @@ namespace Wpf256
                                 ctrl.SetLblForeground(Brushes.Red);
                                 tooltip = "Este Campo es Obligatorio";
                             }
-                            if (ctrl.cntTipNote.Length > 0)
+                            if (!String.IsNullOrEmpty(ctrl.cntTipNote))
                             {
                                 if (tooltip.Length > 0)
                                     tooltip = tooltip + Environment.NewLine;
