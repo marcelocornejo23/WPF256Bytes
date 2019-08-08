@@ -13,10 +13,10 @@ As
 		SupplierName=isnull(b.Name,''),
 		ProvinceID=isnull(c.ProvinceID,''),
 		CityName=isnull(c.name,''),
-		daysexp=case when a.docdate is not null and a.expdate is not null 
-			then datediff(dd,a.docdate,a.expdate) else 0 end,
-		daysfin=case when a.docdate is not null and a.findate is not null 
-			then datediff(dd,a.docdate,a.findate) else 0 end,
+		daysexp=case when a.recdate is not null and a.expdate is not null 
+			then datediff(dd,a.recdate,a.expdate) else 0 end,
+		daysfin=case when a.recdate is not null and a.findate is not null 
+			then datediff(dd,a.recdate,a.findate) else 0 end,
 		a.amount,a.amountgrav,a.amountngra,a.amountiva,a.ivatasas,
 		a.amountpiva,a.amountpibr,a.amountpmun,a.amountiint,
 		a.amountotri,a.amountifac,a.discount1,a.discount2,a.discfinc,
