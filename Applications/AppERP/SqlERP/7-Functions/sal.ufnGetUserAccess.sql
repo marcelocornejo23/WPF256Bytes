@@ -29,11 +29,10 @@ Return
 			and b.UserName=@UserName and a.CustGroupID=b.EntityID
 	Union
 	Select UserName=@UserName,GroupName='CLIENTES',
-		EntityID=a.CustomerID,
-		EntityName=rtrim(a.Name)+' '+a.provinceid+' '+a.cityname,
+		EntityID=a.CustomerID,EntityName=a.Name,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
-		From [sal].[vCustomers] a
+		From [sal].[Customers] a
 		Left Outer Join [sal].[UserAccess] b On b.GroupName='CLIENTES'
 			and b.UserName=@UserName and a.CustomerID=b.EntityID
 		Where b.EntityID is not null

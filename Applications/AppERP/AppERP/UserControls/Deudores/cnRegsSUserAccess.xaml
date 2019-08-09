@@ -29,7 +29,8 @@
             Style="{DynamicResource ButtonStyle}"/>        
         <cc:ccDataGrid x:Name="dtgGroups" Grid.Row="1" Margin="10,10,10,0"
             Width="687" Height="300" CanUserAddRows="False" 
-            HorizontalAlignment="Left" RowHeight="24"          
+            HorizontalAlignment="Left" RowHeight="24"       
+            MouseDoubleClick="dtgGroups_MouseDoubleClick"
             RowStyle="{DynamicResource DatagridRowAlternatingStyle}"
             Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.GroupStyle>
@@ -51,31 +52,51 @@
                 <DataGridTextColumn Binding="{Binding EntityName}" 
                     Header="DESCRIPCION" Width="340" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding UnLocked}" 
+                <DataGridCheckBoxColumn Binding="{Binding UnLocked, 
+                    UpdateSourceTrigger=PropertyChanged}" 
                     Header="INC" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding Locked}" 
+                <DataGridCheckBoxColumn Binding="{Binding Locked, 
+                    UpdateSourceTrigger=PropertyChanged}" 
                     Header="EXC" Width="30" IsReadOnly="False"/>                
             </DataGrid.Columns>
         </cc:ccDataGrid>
-        <cc:ccDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,10,10,0"
+        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,10,10,0"
             Width="687" Height="200" 
-            Style="{DynamicResource DataGridEditStyle}">
+            MouseDoubleClick="dtgParent_MouseDoubleClick"
+            DataGridCellValue="dtgParent_DataGridCellValue"
+            DataGridRowDelete="dtgParent_DataGridRowDelete"
+            Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding GroupName}" 
                     Header="TIPO" Width="200" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding EntityID, StringFormat={}{#####}}"  
+                <DataGridTextColumn Binding="{Binding EntityCode}"  
                     Header="CODIGO" Width="50" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding EntityName}" 
-                    Header="DESCRIPCION" Width="340" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding UnLocked}" 
+                <cc:dgTemplateColumn Header="DESCRIPCION" Width="340" IsReadOnly="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding EntityName}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <my:dgCboCustomers Style="{DynamicResource ComboBoxGridStyle}"  
+                                cboParentName="EntityName"
+                                SelectedValue="{Binding Path=EntityID, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridCheckBoxColumn Binding="{Binding UnLocked, 
+                    UpdateSourceTrigger=PropertyChanged}" 
                     Header="INC" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding Locked}" 
+                <DataGridCheckBoxColumn Binding="{Binding Locked, 
+                    UpdateSourceTrigger=PropertyChanged}" 
                     Header="EXC" Width="30" IsReadOnly="False"/>
             </DataGrid.Columns>
-        </cc:ccDataGrid>
+        </cc:ceDataGrid>
     </Grid>
 </ui:cnRegs>
 

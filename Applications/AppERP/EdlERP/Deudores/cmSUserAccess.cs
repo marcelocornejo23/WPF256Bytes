@@ -123,15 +123,18 @@ namespace EdlERP.Deudores
 
         private void Groups_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            Detail.Clear();
-            Detail.AddRange(Groups);
-            Detail.AddRange(Entities);
+            SetDetail();
         }
         private void Entities_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            SetDetail();
+        }
+
+        public void SetDetail()
+        {
             Detail.Clear();
-            Detail.AddRange(Groups);
-            Detail.AddRange(Entities);
+            Detail.AddRange(Groups.Where(x => x.UnLocked != null));
+            Detail.AddRange(Entities.Where(x => x.UnLocked != null));
         }
 
         #region ResetList

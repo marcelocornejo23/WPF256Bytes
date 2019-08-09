@@ -22,7 +22,7 @@ namespace BrlERP.Deudores
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Deudores.dgUserAcces oEntity = new EdlERP.Deudores.dgUserAcces();
-                    if(oEntity.GroupName!="CLIENTES")
+                    if(dr["GroupName"].ToString().Trim() != "CLIENTES")
                     {
                         oEntity.UserName = dr["UserName"].ToString().Trim();
                         oEntity.GroupName = dr["GroupName"].ToString().Trim();
@@ -36,7 +36,7 @@ namespace BrlERP.Deudores
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Deudores.dgUserAcces oEntity = new EdlERP.Deudores.dgUserAcces();
-                    if (oEntity.GroupName == "CLIENTES")
+                    if (dr["GroupName"].ToString().Trim() == "CLIENTES")
                     {
                         oEntity.UserName = dr["UserName"].ToString().Trim();
                         oEntity.GroupName = dr["GroupName"].ToString().Trim();
@@ -74,6 +74,7 @@ namespace BrlERP.Deudores
             int Flag = -1;
             try
             {
+                oEntity.SetDetail();
                 DalERP.Deudores.daRegsUserAccess oDal = new DalERP.Deudores.daRegsUserAccess();
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEntity.Detail);
                 string XmlPath = "ArrayOfDgUserAcces/dgUserAcces";
