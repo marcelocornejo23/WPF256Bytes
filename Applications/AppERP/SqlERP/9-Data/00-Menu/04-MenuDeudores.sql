@@ -60,4 +60,8 @@ Insert Into dbo.Menu
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
 	Values (4,19,'Asignacion de Clientes','AppERP','ucProc','cnProcUserCustomers','Gear')
+
+Insert Into dbo.Menu
+	(PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter)
+	values (4,99,'Varios','Restricciones de Acceso','AppERP','ucRegs','cnRegsSUserAccess','KeyAccess','')
 GO

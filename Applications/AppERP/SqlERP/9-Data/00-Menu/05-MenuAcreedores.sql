@@ -50,3 +50,8 @@ Insert Into dbo.Menu
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
 	Values (5,16,'Reportes de Proveedores','AppERP','ucReps','cnRepsSuppliers','Report')
 GO
+
+Insert Into dbo.Menu
+	(PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter)
+	values (5,99,'Varios','Restricciones de Acceso','AppERP','ucRegs','cnRegsPUserAccess','KeyAccess','')
+GO

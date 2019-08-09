@@ -269,6 +269,10 @@
     <None Include="6-Views\acc\acc.vTaxes.sql" />
     <None Include="6-Views\sal\sal.vFacTypes.sql" />
     <None Include="6-Views\pur\pur.vFacTypes.sql" />
+    <None Include="4-Triggers Foreing Key\gen\dbo.fuUsers.sql" />
+    <None Include="2-Tables\pur\pur.tbUserAccess.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spUserAccess.sql" />
+    <None Include="7-Functions\sal.ufnGetUserAccess.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -741,5 +745,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\fin\fin.spDocATransTBook.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbUserAccess.sql" />
   </ItemGroup>
 </Project>

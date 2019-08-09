@@ -50,6 +50,7 @@
     <Compile Include="Acreedores\cmPDocInvDocs.cs" />
     <Compile Include="Acreedores\cmPPayments.cs" />
     <Compile Include="Acreedores\cmPDocPayments.cs" />
+    <Compile Include="Acreedores\cmPUserAccess.cs" />
     <Compile Include="Acreedores\cmSubAccounts.cs" />
     <Compile Include="Acreedores\cmSupplierGroups.cs" />
     <Compile Include="Contabilidad\enDocRetencion.cs" />
@@ -60,6 +61,7 @@
     <Compile Include="Contabilidad\cmRegEntry.cs" />
     <Compile Include="Deudores\cmSDocPayments.cs" />
     <Compile Include="Deudores\cmSubAccounts.cs" />
+    <Compile Include="Deudores\cmSUserAccess.cs" />
     <Compile Include="Deudores\enDocFactura.cs" />
     <Compile Include="Deudores\cmCustomerGroups.cs" />
     <Compile Include="Contabilidad\cmDocsEntry.cs" />

@@ -102,6 +102,7 @@
     <Compile Include="Deudores\brSRepInvoices.cs" />
     <Compile Include="Deudores\brSRepPayments.cs" />
     <Compile Include="Deudores\brSubAccounts.cs" />
+    <Compile Include="Deudores\brSUserAccess.cs" />
     <Compile Include="Finanzas\brBankBook.cs" />
     <Compile Include="Finanzas\brBankExpenses.cs" />
     <Compile Include="Finanzas\brBanks.cs" />
