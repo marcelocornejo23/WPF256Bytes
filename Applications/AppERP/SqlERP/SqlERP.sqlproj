@@ -278,6 +278,9 @@
     <None Include="7-Functions\fin.ufnGetUserAccess.sql" />
     <None Include="8-Stored Procedures\pur\pur.spUserAccess.sql" />
     <None Include="8-Stored Procedures\fin\fin.spUserAccess.sql" />
+    <None Include="7-Functions\sal.ufnGetUserRestrictions.sql" />
+    <None Include="7-Functions\pur.ufnGetUserRestrictions.sql" />
+    <None Include="7-Functions\fin.ufnGetUserRestrictions.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

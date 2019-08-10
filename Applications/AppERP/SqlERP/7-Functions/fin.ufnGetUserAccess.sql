@@ -2,14 +2,6 @@
 	object_id(N'[fin].[ufnGetUserAccess]') 
     AND xtype IN (N'FN', N'IF', N'TF'))
     DROP FUNCTION [fin].[ufnGetUserAccess]
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[fin].[ufnGetUserRestrictions]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [fin].[ufnGetUserRestrictions]
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[fin].[ufnGetCashRestrictions]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [fin].[ufnGetCashRestrictions]
 GO
 
 Create Function [fin].[ufnGetUserAccess]
@@ -50,66 +42,5 @@ Return
 )
 GO
 
-Create Function [fin].[ufnGetUserRestrictions]
-	(
-		@UserLog varchar(20)
-	)
-Returns Table
-As
-Return
-(	Select BankID From 
-	(
-		Select Distinct BankID From [fin].[BankAccounts] Where BTypeID In 
-			(Select BTypeID From [fin].[BankAccountTypes] a
-				Left Outer Join [fin].[UserAccess] b On b.UserName=@UserLog
-					and b.GroupName='TIPOS DE CUENTAS' 
-					and a.BTypeID=b.EntityID
-					and b.UnLocked=1
-				Left Outer Join [fin].[UserAccess] c On c.UserName=@UserLog
-					and c.GroupName='TIPOS DE CUENTAS' 
-					and c.UnLocked=1
-				Where b.UserName Is Null and c.UnLocked=1)
-		Union
-		Select BankID From [fin].[BankAccounts] a
-			Left Outer Join [fin].[UserAccess] b On b.UserName=@UserLog
-					and b.GroupName='CUENTAS BANCARIAS' 
-					and a.BankID=b.EntityID
-					and b.UnLocked=0
-				Where b.UserName Is Not Null
-	) z
-	Where BankID Not In 
-		(Select BankID From [fin].[BankAccounts] a
-			Left Outer Join [fin].[UserAccess] b On b.UserName=@UserLog
-					and b.GroupName='CUENTAS BANCARIAS' 
-					and a.BankID=b.EntityID
-					and b.UnLocked=1
-				Where b.UserName Is Not Null)
-)
-GO
 
-Create Function [fin].[ufnGetCashRestrictions]
-	(
-		@UserLog varchar(20)
-	)
-Returns Table
-As
-Return
-(	Select CashID From 
-	(
-		Select CashID From [fin].[Cash] a
-			Left Outer Join [fin].[UserAccess] b On b.UserName=@UserLog
-					and b.GroupName='EFECTIVO' 
-					and a.CashID=b.EntityID
-					and b.UnLocked=0
-				Where b.UserName Is Not Null
-	) z
-	Where CashID Not In 
-		(Select CashID From [fin].[Cash] a
-			Left Outer Join [fin].[UserAccess] b On b.UserName=@UserLog
-					and b.GroupName='EFECTIVO' 
-					and a.CashID=b.EntityID
-					and b.UnLocked=1
-				Where b.UserName Is Not Null)
-)
-GO
 
