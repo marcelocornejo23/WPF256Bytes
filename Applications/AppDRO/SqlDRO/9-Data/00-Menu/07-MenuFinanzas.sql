@@ -71,8 +71,9 @@ Insert Into dbo.Menu
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (7,22,'Tipos de Transferencias','AppERP','ucCrud','cnCrudTransfTypes','','Varios')
+GO
 
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (7,24,'Asignacion de Cajas','AppERP','ucProc','cnProcUserCash','','Varios')
+Insert Into dbo.Menu
+	(PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter)
+	values (5,99,'Varios','Restricciones de Acceso','AppERP','ucRegs','cnRegsPUserAccess','KeyAccess','')
 GO

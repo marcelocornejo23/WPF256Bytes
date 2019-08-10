@@ -62,8 +62,10 @@ Insert Into dbo.Menu
 	Values (5,43,'Documentacion','AppERP','ucRegs','cnRegsPAdmDocTypes','Document2','Varios')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (5,44,'Asignacion de Proveedores','AppERP','ucProc','cnProcUserSuppliers','Gear','Varios')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (5,49,'Panel Grupos','AppDRO','ucCrud','cnCrudAPanelGroups','Crud','Varios')
+GO
+
+Insert Into dbo.Menu
+	(PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter)
+	values (5,99,'Varios','Restricciones de Acceso','AppERP','ucRegs','cnRegsPUserAccess','KeyAccess','')
 GO

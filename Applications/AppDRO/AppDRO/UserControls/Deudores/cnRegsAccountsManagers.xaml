@@ -25,12 +25,18 @@
                 <DataGridTemplateColumn Header="AGENTES DE CUENTA" Width="300" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
+                            <TextBlock Text="{Binding UserName}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
                             <wpf:dgCboUsers Style="{DynamicResource ComboBoxGridStyle}"  
                                 cboParentName="UserName"
                                 SelectedValue="{Binding Path=UserID, Mode=TwoWay, 
                                 UpdateSourceTrigger=PropertyChanged}"/>
                         </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
                 <DataGridCheckBoxColumn Binding="{Binding Active}" Header="ACT"
                     IsReadOnly="False"  Width="40"/>

@@ -58,8 +58,12 @@ namespace EdlDRO
             switch (ColumnName)
             {
                 case "UserID":
-                    if (UserID == 0)
+                    if (UserID == 0 & Active != null)
                         ErrorMsg = "DEBE SELECCIONAR EL AGENTE DE VENTA";
+                    break;
+                case "Active":
+                    if (UserID != 0 & Active == null)
+                        ErrorMsg = "EL AGENTE DEBE ESTAR ACTIVAD O DESACTIVADO";
                     break;
             }
             return ErrorMsg;

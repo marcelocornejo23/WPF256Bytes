@@ -97,9 +97,6 @@ Insert Into dbo.Menu
 	Values (4,45,'Documentacion','AppERP','ucRegs','cnRegsSAdmDocTypes','Document2','Varios')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (4,46,'Asignacion de Clientes','AppERP','ucProc','cnProcUserCustomers','Gear','Varios')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (4,47,'Panel Grupos','AppDRO','ucCrud','cnCrudDPanelGroups','Crud','Varios')
 GO
 
@@ -112,4 +109,9 @@ Insert Into dbo.Menu
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (4,32,'Conciliacion Sistema Clipper','AppDRO','ucRegs','cnRegsSisClipper','Document2','Facturacion Electronica')
+GO
+
+Insert Into dbo.Menu
+	(PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter)
+	values (4,99,'Varios','Restricciones de Acceso','AppERP','ucRegs','cnRegsSUserAccess','KeyAccess','')
 GO
