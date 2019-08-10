@@ -19,14 +19,6 @@ Return
 		From [sal].[CustomerTypes] a
 		Left Outer Join [sal].[UserAccess] b On b.GroupName='TIPOS DE CLIENTES'
 			and b.UserName=@UserName and a.CustTypeID=b.EntityID
-	--Union
-	--Select UserName=@UserName,GroupName='GRUPOS DE CLIENTES',
-	--	EntityID=a.CustGroupID,EntityName=a.Name,
-	--	b.UnLocked,Locked=case when b.UnLocked=0 then 1 
-	--	when b.UnLocked=1 then 0 else null end
-	--	From [sal].[CustomerGroups] a
-	--	Left Outer Join [sal].[UserAccess] b On b.GroupName='GRUPOS DE CLIENTES'
-	--		and b.UserName=@UserName and a.CustGroupID=b.EntityID
 	Union
 	Select UserName=@UserName,GroupName='CLIENTES',
 		EntityID=a.CustomerID,EntityName=a.Name,
