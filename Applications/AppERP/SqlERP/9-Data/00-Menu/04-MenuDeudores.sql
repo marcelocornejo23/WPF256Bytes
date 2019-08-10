@@ -57,9 +57,6 @@ Insert Into dbo.Menu
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
 	Values (4,18,'Nota de Debito Cheques','AppERP','ucDocs','cnDocsSInvCheck','Invoice1')
 
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
-	Values (4,19,'Asignacion de Clientes','AppERP','ucProc','cnProcUserCustomers','Gear')
 
 Insert Into dbo.Menu
 	(PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter)

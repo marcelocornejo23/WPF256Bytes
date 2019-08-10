@@ -4,6 +4,9 @@
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetRegsUserAccess]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetRegsUserAccess]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspUpdRegsUserAccess]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspUpdRegsUserAccess]
 GO
 
 Create Procedure [sal].[uspGetRegsUserAccess] 

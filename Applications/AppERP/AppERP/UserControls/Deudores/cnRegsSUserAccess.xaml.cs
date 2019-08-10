@@ -23,10 +23,10 @@ namespace AppERP
         private ListCollectionView _collectionView;
         public cnRegsSUserAccess()
         {
-            _oEntContext = new EdlERP.Deudores.rgUserAccess();
+            _oEntContext = new EdlERP.rgUserAccess();
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlERP.Deudores.rgUserAccess obj = (EdlERP.Deudores.rgUserAccess)_oEntContext;
+            EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
             dtgGroups.ItemsSource = obj.Groups;
             dtgParent.ItemsSource = obj.Entities;
         }
@@ -34,6 +34,10 @@ namespace AppERP
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            ToolTip = Environment.NewLine +
+                "Doble Click Sobre los Titulos de la Grilla, Se Aplica a Todos los Items." + Environment.NewLine +
+                "Doble Click Sobre la Columna Tipo, Se Aplica a Todo el Grupo" + Environment.NewLine +
+                "Doble Click Sobre la Columna Codigo, Se Aplica al Renglon." + Environment.NewLine;
             dtgParent._Action = Wpf256.Forms.Action.Insert;
             Init();
         }
@@ -58,7 +62,7 @@ namespace AppERP
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlERP.Deudores.rgUserAccess obj = (EdlERP.Deudores.rgUserAccess)_oEntContext;
+            EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
             if (obj.UserID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UN USUARIO");
@@ -97,7 +101,7 @@ namespace AppERP
             string RetVal = "";
             try
             {
-                EdlERP.Deudores.rgUserAccess obj = (EdlERP.Deudores.rgUserAccess)_oEntContext;
+                EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
                 pgbBegin(10);
                 if (!obj.Detail[obj.Detail.Count - 1].IsValid)
                     obj.Detail.RemoveAt(obj.Detail.Count - 1);
@@ -127,15 +131,11 @@ namespace AppERP
             if (dep is DataGridColumnHeader)
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                int IndexCol = columnHeader.DisplayIndex;
-                if (IndexCol == 0)
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION GENERAL", "DESEA QUITAR LAS RESTRICCIONES DE TODOS LOS GRUPOS") == MessageBoxResult.Yes)
                 {
-                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA QUITAR LAS RESTRICCIONES DE TODOS LOS GRUPOS") == MessageBoxResult.Yes)
-                    {
-                        EdlERP.Deudores.rgUserAccess objEnt = (EdlERP.Deudores.rgUserAccess)_oEntContext;
-                        objEnt.Groups.Update(x => x.UnLocked = null);
-                        objEnt.Groups.Update(x => x.Locked = null);
-                    }
+                    EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
+                    objEnt.Groups.Update(x => x.UnLocked = null);
+                    objEnt.Groups.Update(x => x.Locked = null);
                 }
             }
             else
@@ -144,24 +144,24 @@ namespace AppERP
                 {
                     DataGridCell cell = dep as DataGridCell;
                     int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
-                    if (IndexCol == 0 || IndexCol == 2)
+                    if (IndexCol == 0 || IndexCol == 1)
                     {
-                        EdlERP.Deudores.rgUserAccess objEnt = (EdlERP.Deudores.rgUserAccess)_oEntContext;
-                        EdlERP.Deudores.dgUserAcces obj = (EdlERP.Deudores.dgUserAcces)dtgGroups.Items[dtgGroups.SelectedIndex];
-                        if (IndexCol == 1)
+                        EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
+                        EdlERP.dgUserAcces obj = (EdlERP.dgUserAcces)dtgGroups.Items[dtgGroups.SelectedIndex];
+                        if (IndexCol == 0)
                         {
                             if (Wpf256.CustomControls.TaskDialog.ShowNoYes("GRUPO " + obj.GroupName, "DESEA QUITAR LAS RESTRICCIONES DE ESTE GRUPO") == MessageBoxResult.Yes)
                             {
-                                objEnt.Groups.Update(x => x.UnLocked = null).Where(x => x.GroupName == obj.GroupName);
-                                objEnt.Groups.Update(x => x.Locked = null).Where(x => x.GroupName == obj.GroupName);
+                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName).Update(x => x.UnLocked = null);
+                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName).Update(x => x.Locked = null);
                             }
                         }
                         else
                         {
                             if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.EntityName, "DESEA QUITAR LAS RESTRICCIONES DE ESTE RENGLON") == MessageBoxResult.Yes)
                             {
-                                objEnt.Groups.Update(x => x.UnLocked = null).Where(x => x.GroupName == obj.GroupName & x.EntityID == obj.EntityID);
-                                objEnt.Groups.Update(x => x.Locked = null).Where(x => x.GroupName == obj.GroupName & x.EntityID == obj.EntityID);
+                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName & x.EntityID == obj.EntityID).Update(x => x.UnLocked = null);
+                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName & x.EntityID == obj.EntityID).Update(x => x.Locked = null);
                             }
                         }
                     }
@@ -173,7 +173,7 @@ namespace AppERP
         #region  dtgParent_RowDelete
         private void dtgParent_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
-            EdlERP.Deudores.rgUserAccess obj = (EdlERP.Deudores.rgUserAccess)_oEntContext;
+            EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
             obj.Entities.RemoveAt(dtgParent.SelectedIndex);
         }
         #endregion
@@ -191,31 +191,28 @@ namespace AppERP
             if (dep is DataGridColumnHeader)
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                int IndexCol = columnHeader.DisplayIndex;
-                if (IndexCol == 0)
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION GENERAL", "DESEA QUITAR LAS RESTRICCIONES DE TODA ESTA GRILLA") == MessageBoxResult.Yes)
                 {
-                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION GENERAL", "DESEA QUITAR LAS RESTRICCIONES DE TODA ESTA GRILLA") == MessageBoxResult.Yes)
-                    {
-                        EdlERP.Deudores.rgUserAccess objEnt = (EdlERP.Deudores.rgUserAccess)_oEntContext;
-                        objEnt.Entities.Update(x => x.UnLocked = null);
-                        objEnt.Entities.Update(x => x.Locked = null);
-                    }
+                    EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
+                    objEnt.Entities.Update(x => x.UnLocked = null);
+                    objEnt.Entities.Update(x => x.Locked = null);
                 }
             }
             else
             {
                 if (dep is DataGridCell)
                 {
+
                     DataGridCell cell = dep as DataGridCell;
                     int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
-                    if (IndexCol == 2)
+                    if (IndexCol == 1)
                     {
-                        EdlERP.Deudores.rgUserAccess objEnt = (EdlERP.Deudores.rgUserAccess)_oEntContext;
-                        EdlERP.Deudores.dgUserAcces obj = (EdlERP.Deudores.dgUserAcces)dtgParent.Items[dtgParent.SelectedIndex];
+                        EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
+                        EdlERP.dgUserAcces obj = (EdlERP.dgUserAcces)dtgParent.Items[dtgParent.SelectedIndex];
                         if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.EntityName, "DESEA QUITAR LAS RESTRICCIONES DE ESTE RENGLON") == MessageBoxResult.Yes)
                         {
-                            objEnt.Entities.Update(x => x.UnLocked = null).Where(x => x.EntityID == obj.EntityID);
-                            objEnt.Entities.Update(x => x.Locked = null).Where(x => x.EntityID == obj.EntityID);
+                            objEnt.Entities.Where(x => x.EntityID == obj.EntityID).Update(x => x.UnLocked = null);
+                            objEnt.Entities.Where(x => x.EntityID == obj.EntityID).Update(x => x.Locked = null);
                         }
                     }
                 }
@@ -226,8 +223,8 @@ namespace AppERP
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            EdlERP.Deudores.rgUserAccess objEnt = (EdlERP.Deudores.rgUserAccess)_oEntContext;
-            EdlERP.Deudores.dgUserAcces obj = (EdlERP.Deudores.dgUserAcces)dtgParent.Items[dtgParent.SelectedIndex];
+            EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
+            EdlERP.dgUserAcces obj = (EdlERP.dgUserAcces)dtgParent.Items[dtgParent.SelectedIndex];
             if (String.IsNullOrEmpty(obj.UserName))
             {
                 obj.UserName = objEnt.Groups[0].UserName;
@@ -238,7 +235,7 @@ namespace AppERP
         #endregion
         public override void Debug()
         {
-            EdlERP.Deudores.rgUserAccess obj = (EdlERP.Deudores.rgUserAccess)_oEntContext;
+            EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
         }
     }
 }

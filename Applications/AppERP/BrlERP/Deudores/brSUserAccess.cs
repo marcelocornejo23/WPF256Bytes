@@ -10,18 +10,18 @@ namespace BrlERP.Deudores
     public class brRegsUserAccess
     {
         #region GetData
-        public void GetData(EdlERP.Deudores.rgUserAccess Entity, string UserLog)
+        public void GetData(EdlERP.rgUserAccess Entity, string UserLog)
         {
             try
             {
                 Entity.ResetList();
-                Edl256.FullObservableCollection<EdlERP.Deudores.dgUserAcces> oGroups = new Edl256.FullObservableCollection<EdlERP.Deudores.dgUserAcces>();
-                Edl256.FullObservableCollection<EdlERP.Deudores.dgUserAcces> oEntities = new Edl256.FullObservableCollection<EdlERP.Deudores.dgUserAcces>();
+                Edl256.FullObservableCollection<EdlERP.dgUserAcces> oGroups = new Edl256.FullObservableCollection<EdlERP.dgUserAcces>();
+                Edl256.FullObservableCollection<EdlERP.dgUserAcces> oEntities = new Edl256.FullObservableCollection<EdlERP.dgUserAcces>();
                 DalERP.Deudores.daRegsUserAccess oDal = new DalERP.Deudores.daRegsUserAccess();
                 DataTable dt = oDal.GetData(Entity.UserID.ToString(), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Deudores.dgUserAcces oEntity = new EdlERP.Deudores.dgUserAcces();
+                    EdlERP.dgUserAcces oEntity = new EdlERP.dgUserAcces();
                     if(dr["GroupName"].ToString().Trim() != "CLIENTES")
                     {
                         oEntity.UserName = dr["UserName"].ToString().Trim();
@@ -35,7 +35,7 @@ namespace BrlERP.Deudores
                 }
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Deudores.dgUserAcces oEntity = new EdlERP.Deudores.dgUserAcces();
+                    EdlERP.dgUserAcces oEntity = new EdlERP.dgUserAcces();
                     if (dr["GroupName"].ToString().Trim() == "CLIENTES")
                     {
                         oEntity.UserName = dr["UserName"].ToString().Trim();
@@ -69,7 +69,7 @@ namespace BrlERP.Deudores
         #endregion
 
         #region UpdData
-        public int UpdData(EdlERP.Deudores.rgUserAccess oEntity, string UserLog)
+        public int UpdData(EdlERP.rgUserAccess oEntity, string UserLog)
         {
             int Flag = -1;
             try

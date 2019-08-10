@@ -110,6 +110,7 @@
     <Compile Include="Finanzas\daCurrencies.cs" />
     <Compile Include="Finanzas\daDeposits.cs" />
     <Compile Include="Finanzas\daFincBase.cs" />
+    <Compile Include="Finanzas\daFUserAccess.cs" />
     <Compile Include="Finanzas\daPaymentsVarE.cs" />
     <Compile Include="Finanzas\daPaymentsVarI.cs" />
     <Compile Include="Finanzas\daBankTransfers.cs" />

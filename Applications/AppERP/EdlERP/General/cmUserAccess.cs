@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace EdlERP.Acreedores
+namespace EdlERP
 {
     #region dgUserAcces
     public class dgUserAcces : Edl256.dgRow
@@ -25,12 +25,24 @@ namespace EdlERP.Acreedores
         public bool? UnLocked
         {
             get { return _unlocked; }
-            set { _unlocked = value; RaisePropertyChanged("UnLocked"); }
+            set
+            {
+                _unlocked = value;
+                if (_unlocked != null) _locked = !_unlocked;
+                RaisePropertyChanged("UnLocked");
+                RaisePropertyChanged("Locked");
+            }
         }
         public bool? Locked
         {
             get { return _locked; }
-            set { _locked = value; RaisePropertyChanged("Locked"); }
+            set
+            {
+                _locked = value;
+                if (_locked != null) _unlocked = !_locked;
+                RaisePropertyChanged("Locked");
+                RaisePropertyChanged("UnLocked");
+            }
         }
         #endregion
 
@@ -72,7 +84,7 @@ namespace EdlERP.Acreedores
             {
                 string RetVal = "";
                 if (_entityid != 0)
-                    RetVal = _entityid.ToString().PadLeft(5, '0');
+                    RetVal=_entityid.ToString().PadLeft(5, '0');
                 return RetVal;
             }
         }
@@ -111,15 +123,18 @@ namespace EdlERP.Acreedores
 
         private void Groups_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            Detail.Clear();
-            Detail.AddRange(Groups);
-            Detail.AddRange(Entities);
+            SetDetail();
         }
         private void Entities_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            SetDetail();
+        }
+
+        public void SetDetail()
+        {
             Detail.Clear();
-            Detail.AddRange(Groups);
-            Detail.AddRange(Entities);
+            Detail.AddRange(Groups.Where(x => x.UnLocked != null));
+            Detail.AddRange(Entities.Where(x => x.UnLocked != null));
         }
 
         #region ResetList

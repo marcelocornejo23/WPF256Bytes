@@ -82,10 +82,11 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <my:dgCboCustomers Style="{DynamicResource ComboBoxGridStyle}"  
-                                cboParentName="EntityName"
+                            <my:dgCboCustomers x:Name="cbo" dtgRowReset="True"
+                                Style="{DynamicResource gendgEntityStyle}"  
+                                cboParentName="EntityName" 
                                 SelectedValue="{Binding Path=EntityID, Mode=TwoWay, 
-                                    UpdateSourceTrigger=PropertyChanged}"/>
+                                UpdateSourceTrigger=PropertyChanged}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>

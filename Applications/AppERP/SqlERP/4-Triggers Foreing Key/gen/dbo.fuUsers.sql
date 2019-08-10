@@ -23,6 +23,13 @@ Begin
 						Left Outer Join Deleted d On i.UserID=d.UserID
 						Where i.UserName<>d.UserName) z
 					Where y.UserName=z.UserOld
+				Update [fin].[UserAccess]
+					Set UserName=z.UserName
+					From [fin].[UserAccess] y,
+					(Select i.UserName,UserOld=d.UserName From Inserted i
+						Left Outer Join Deleted d On i.UserID=d.UserID
+						Where i.UserName<>d.UserName) z
+					Where y.UserName=z.UserOld
 			End
 	End Try
 	Begin Catch

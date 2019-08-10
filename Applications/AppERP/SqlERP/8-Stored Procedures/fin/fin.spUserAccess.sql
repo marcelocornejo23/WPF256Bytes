@@ -1,0 +1,101 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetRegsUserAccess]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetRegsUserAccess]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspUpdRegsUserAccess]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspUpdRegsUserAccess]
+GO
+
+Create Procedure [fin].[uspGetRegsUserAccess] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select UserName,GroupName,EntityID,EntityName,UnLocked,Locked
+			From [fin].[ufnGetUserAccess]((Select UserName From [dbo].[Users] Where UserID=Convert(int,@Condition)))
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [fin].[uspUpdRegsUserAccess]
+(
+	@EntityID int,
+	@XmlPath varchar(50),@XmlCollection nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @UserName varchar(20)=(Select UserName From [dbo].[Users] Where UserID=@EntityID)
+			Delete a From [fin].[UserAccess] a
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
+					With (UserName varchar(20),GroupName varchar(30),
+						EntityID int) x
+					On a.UserName=x.UserName
+						and a.GroupName=x.GroupName
+						and a.EntityID=x.EntityID
+				Where a.UserName=@UserName and x.EntityID is null
+
+			Update [fin].[UserAccess]
+				Set UnLocked=case when x.UnLocked='True' then 1
+						when x.Locked='True' then 0 end,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [fin].[UserAccess] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (UserName varchar(20),GroupName varchar(30),
+						EntityID int,UnLocked varchar(5),Locked varchar(5)) x
+				Where a.UserName=x.UserName
+					and a.GroupName=x.GroupName
+					and a.EntityID=x.EntityID
+
+			Insert Into [fin].[UserAccess]
+				(UserName,GroupName,EntityID,UnLocked,UpdUser)
+				Select x.UserName,x.GroupName,x.EntityID,
+					UnLocked=case when x.UnLocked='True' then 1
+						when x.Locked='True' then 0 end,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (UserName varchar(20),GroupName varchar(30),
+						EntityID int,UnLocked varchar(5),Locked varchar(5)) x
+					Left Outer Join [fin].[UserAccess] y On x.UserName=y.UserName
+						and x.GroupName=y.GroupName
+						and x.EntityID=y.EntityID
+					Where case 
+						when x.UnLocked='True' and x.Locked='False' then 1 
+						when x.UnLocked='False' and x.Locked='True' then 1 
+						else 0 end=1 
+						and y.UserName Is Null
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+

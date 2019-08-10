@@ -43,9 +43,7 @@ Insert Into dbo.Menu
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
 	Values (5,14,'Documentacion','AppERP','ucRegs','cnRegsPAdmDocTypes','Document2')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
-	Values (5,15,'Asignacion de Proveedores','AppERP','ucProc','cnProcUserSuppliers','Gear')
+
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
 	Values (5,16,'Reportes de Proveedores','AppERP','ucReps','cnRepsSuppliers','Report')

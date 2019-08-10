@@ -89,5 +89,10 @@
         <Setter Property="value0Path" Value="customerid"/>
         <Setter Property="Key" Value="Cliente:"/>
         <Setter Property="lblWidth" Value="50"/>
-    </Style>    
+    </Style>
+
+    <Style x:Key="gendgCustomerStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource gendgEntityStyle}">
+        <Setter Property="SelectedValue" Value="{Binding Path=CustomerID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+    </Style>
 </ResourceDictionary>
