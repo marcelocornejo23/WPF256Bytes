@@ -5,23 +5,8 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[fin].[uspGetCash]') AND type in (N'P', N'PC'))
 	DROP Procedure [fin].[uspGetCash]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspAddCrudCash]') AND type in (N'P', N'PC'))
-	DROP Procedure [fin].[uspAddCrudCash]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspUpdCrudCash]') AND type in (N'P', N'PC'))
-	DROP Procedure [fin].[uspUpdCrudCash]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspDelCrudCash]') AND type in (N'P', N'PC'))
-	DROP Procedure [fin].[uspDelCrudCash]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspActCrudCash]') AND type in (N'P', N'PC'))
-	DROP Procedure [fin].[uspActCrudCash]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspGetCrudCash]') AND type in (N'P', N'PC'))
 	DROP Procedure [fin].[uspGetCrudCash]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspUpdDocsCash]') AND type in (N'P', N'PC'))
-	DROP Procedure [fin].[uspUpdDocsCash]
 GO
 
 Create Procedure [fin].[uspGetCashList]
@@ -36,6 +21,7 @@ Begin
 		Select CashID,Name,ShortName,CurrencyName,Active
 			From [fin].[vCash]
 			Where Enabled=1
+				and CashID Not In (Select CashID From [fin].[ufnGetUserCashRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -59,11 +45,13 @@ Begin
 			From [fin].[vCash]
 			Where Substring(Name,1,len(@SearchText))=@SearchText
 				and Enabled=1
+				and CashID Not In (Select CashID From [fin].[ufnGetUserCashRestrictions](@UserLog))
 		Else
 			Select *
 			From [fin].[vCash]
 			Where Convert(int,@SearchText)=CashID
 				and Enabled=1
+				and CashID Not In (Select CashID From [fin].[ufnGetUserCashRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -71,6 +59,52 @@ Begin
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End	
+GO
+
+Create Procedure [fin].[uspGetCrudCash] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Declare @Filter varchar(100)=' and CashID Not In (Select CashID From [fin].[ufnGetUserCashRestrictions](@UserLog))'
+		Set @Source='[fin].[vCash]'
+		Set @Columns='CashID,name,shortname,active,enabled,
+			currencyid,currencyname,accountid,accountname,
+			upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspAddCrudCash]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspAddCrudCash]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspUpdCrudCash]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspUpdCrudCash]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspDelCrudCash]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspDelCrudCash]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspActCrudCash]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspActCrudCash]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspUpdDocsCash]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspUpdDocsCash]
 GO
 
 Create Procedure [fin].[uspAddCrudCash]
@@ -267,30 +301,3 @@ End
 Return @Flag
 GO
 
-Create Procedure [fin].[uspGetCrudCash] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[fin].[vCash]'
-		Set @Columns='CashID,name,shortname,active,enabled,
-			currencyid,currencyname,accountid,accountname,
-			upduser,upddate,creuser,credate' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO

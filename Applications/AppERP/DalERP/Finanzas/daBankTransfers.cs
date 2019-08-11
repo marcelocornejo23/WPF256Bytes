@@ -11,7 +11,6 @@ namespace DalERP.Finanzas
     {
         public daBankTransfers()
         {
-            spGetList = "[fin].[uspGetBankTransfers]";
             spGetData = "[fin].[uspGetDocsBankTransfers]";
             spAddData = "[fin].[uspAddDocsBankTransfers]";
             spUpdData = "[fin].[uspUpdDocsBankTransfers]";

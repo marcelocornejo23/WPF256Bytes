@@ -5,23 +5,8 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[fin].[uspGetBankAccounts]') AND type in (N'P', N'PC'))
 	DROP Procedure [fin].[uspGetBankAccounts]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspAddCrudBankAccounts]') AND type in (N'P', N'PC'))
-	DROP Procedure [fin].[uspAddCrudBankAccounts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspUpdCrudBankAccounts]') AND type in (N'P', N'PC'))
-	DROP Procedure [fin].[uspUpdCrudBankAccounts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspDelCrudBankAccounts]') AND type in (N'P', N'PC'))
-	DROP Procedure [fin].[uspDelCrudBankAccounts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspActCrudBankAccounts]') AND type in (N'P', N'PC'))
-	DROP Procedure [fin].[uspActCrudBankAccounts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspGetCrudBankAccounts]') AND type in (N'P', N'PC'))
 	DROP Procedure [fin].[uspGetCrudBankAccounts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspUpdDocsBankAccounts]') AND type in (N'P', N'PC'))
-	DROP Procedure [fin].[uspUpdDocsBankAccounts]
 GO
 
 Create Procedure [fin].[uspGetBankAccountsList]
@@ -36,6 +21,7 @@ Begin
 		Select BankID,Name,Active,BTypeID
 			From [fin].[BankAccounts]
 			Where Enabled=1
+				and BankID Not In (Select BankID From [fin].[ufnGetUserBankRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -59,11 +45,13 @@ Begin
 			From [fin].[vBankAccounts]
 			Where Substring(Name,1,len(@SearchText))=@SearchText
 				and Enabled=1
+				and BankID Not In (Select BankID From [fin].[ufnGetUserBankRestrictions](@UserLog))
 		Else
 			Select *
 			From [fin].[vBankAccounts]
 			Where Convert(int,@SearchText)=BankID
 				and Enabled=1
+				and BankID Not In (Select BankID From [fin].[ufnGetUserBankRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -71,6 +59,55 @@ Begin
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End	
+GO
+
+Create Procedure [fin].[uspGetCrudBankAccounts] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(3000)
+		Declare @Filter varchar(100)=' and BankID Not In (Select BankID From [fin].[ufnGetUserBankRestrictions](@UserLog))'
+		Set @Source='[fin].[vBankAccounts]'
+		Set @Columns='BankID,name,active,enabled,cityid,cityname,
+			citypostalcode,provinceid,provincename,bankaccount,
+			aliascbu,cbu,currencyid,currencyname,currency,
+			btypeid,btypename,accountid,accountname,
+			accpdebid,accpdebname,accpcreid,accpcrename,
+			accptraid,accptraname,hsa,idc,upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspAddCrudBankAccounts]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspAddCrudBankAccounts]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspUpdCrudBankAccounts]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspUpdCrudBankAccounts]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspDelCrudBankAccounts]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspDelCrudBankAccounts]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspActCrudBankAccounts]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspActCrudBankAccounts]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspUpdDocsBankAccounts]') AND type in (N'P', N'PC'))
+	DROP Procedure [fin].[uspUpdDocsBankAccounts]
 GO
 
 Create Procedure [fin].[uspAddCrudBankAccounts]
@@ -289,38 +326,6 @@ Begin
 End
 Return @Flag
 GO
-
-Create Procedure [fin].[uspGetCrudBankAccounts] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[fin].[vBankAccounts]'
-		Set @Columns='BankID,name,active,enabled,cityid,cityname,
-			citypostalcode,provinceid,provincename,bankaccount,
-			aliascbu,cbu,currencyid,currencyname,currency,
-			btypeid,btypename,accountid,accountname,
-			accpdebid,accpdebname,accpcreid,accpcrename,
-			accptraid,accptraname,hsa,idc,upduser,upddate,creuser,credate' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspGetBanksCheckP]') AND type in (N'P', N'PC'))

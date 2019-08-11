@@ -22,6 +22,7 @@ Begin
 			From [fin].[vBankBook] a
 			Where a.BankDate<@DateIni
 				and (a.BankID=@BankID or @BankID=0)
+				and a.BankID Not In (Select BankID From [fin].[ufnGetUserBankRestrictions](@UserLog))
 			Group By a.BankID,a.BankName
 		Union
 		Select a.TypeID,a.TypeName,a.Descrip,
@@ -31,6 +32,7 @@ Begin
 			From [fin].[vBankBook] a
 			Where a.BankDate>=@DateIni and a.BankDate<dateadd(dd,1,@DateEnd)
 				and (a.BankID=@BankID or @BankID=0)
+				and a.BankID Not In (Select BankID From [fin].[ufnGetUserBankRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -52,6 +54,7 @@ Begin
 			From [fin].[vBankBook] a
 			Where a.BankDate<dateadd(dd,1,@DateEnd)
 				and (a.BankID=@BankID or @BankID=0)
+				and a.BankID Not In (Select BankID From [fin].[ufnGetUserBankRestrictions](@UserLog))
 			Group By a.BankID,a.BankName
 	End Try
 	Begin Catch

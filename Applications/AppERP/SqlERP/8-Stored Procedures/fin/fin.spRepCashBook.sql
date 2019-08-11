@@ -24,6 +24,7 @@ Begin
 			From [fin].[vCashBook] a
 			Where a.DocDate<@DateIni
 				and (a.CashID=@CashID or @CashID=0)
+				and a.CashID Not In (Select CashID From [fin].[ufnGetUserCashRestrictions](@UserLog))
 			Group By a.CashID,a.CashName
 		Union
 		Select Descrip=a.Doc,a.DocDate,a.CashID,a.CashName,
@@ -34,6 +35,7 @@ Begin
 			From [fin].[vCashBook] a
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (a.CashID=@CashID or @CashID=0)
+				and a.CashID Not In (Select CashID From [fin].[ufnGetUserCashRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -57,6 +59,7 @@ Begin
 			From [fin].[vCashBook] a
 			Where a.DocDate<dateadd(dd,1,@DateEnd)
 				and (a.CashID=@CashID or @CashID=0)
+				and a.CashID Not In (Select CashID From [fin].[ufnGetUserCashRestrictions](@UserLog))
 			Group By a.CashID,a.CashName
 	End Try
 	Begin Catch

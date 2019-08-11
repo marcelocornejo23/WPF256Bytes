@@ -11,7 +11,6 @@ namespace DalERP.Finanzas
     {
         public daDeposits()
         {
-            spGetList = "[fin].[uspGetDeposits]";
             spGetData = "[fin].[uspGetDocsDeposits]";
             spAddData = "[fin].[uspAddDocsDeposits]";
             spUpdData = "[fin].[uspUpdDocsDeposits]";

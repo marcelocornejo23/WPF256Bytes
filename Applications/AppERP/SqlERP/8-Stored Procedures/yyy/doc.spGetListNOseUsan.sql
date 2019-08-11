@@ -136,3 +136,38 @@ Begin
 		From [acc].[vEntries] a
 End	
 GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetBankTransfers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetBankTransfers]
+GO
+Create Procedure [fin].[uspGetBankTransfers]
+As
+Begin
+	Select docid,doclet,doctyp,docpto,docnum,docdate,
+		bankid,bankname,note,amount,stdid,detour,complaint,ticket
+		From [fin].[vDocBankTransfers]
+End	
+GO
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspGetDeposits]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspGetDeposits]
+GO
+Create Procedure [fin].[uspGetDeposits]
+As
+Begin
+	Select docid,doclet,doctyp,docpto,docnum,docdate,
+		bankid,bankname,currencyid,note,amount,stdid,detour,complaint,ticket
+		From [fin].[vDocDeposits]
+End	
+GO
+
+
+Create Procedure [fin].[uspGetBankStatements]
+As
+Begin
+	Select docid,doctyp,doclet,docpto,docnum,docdate,amountsrb,amountsib
+		bankid,bankname,currencyid,note,stdid,detour,complaint,ticket
+		From [fin].[vDocBankStatements]
+End	
+GO
