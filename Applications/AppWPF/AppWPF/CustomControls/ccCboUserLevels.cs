@@ -19,7 +19,7 @@ namespace AppWPF
             BrlWPF.brUserLevels oBrl = new BrlWPF.brUserLevels();
             try
             {
-                List<EdlWPF.enUserLevel> oEntities = oBrl.GetList();
+                List<EdlWPF.enUserLevel> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.UserLevelID).ToList(); Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -53,7 +53,7 @@ namespace AppWPF
             BrlWPF.brUserLevels oBrl = new BrlWPF.brUserLevels();
             try
             {
-                List<EdlWPF.enUserLevel> oEntities = oBrl.GetList();
+                List<EdlWPF.enUserLevel> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.UserLevelID).ToList();
                 foreach (EdlWPF.enUserLevel oEntity in SortedList)
                 {

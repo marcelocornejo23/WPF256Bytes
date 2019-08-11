@@ -22,11 +22,24 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [dbo].[uspGetPrinters]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select PrinterID,Name
-		From [dbo].[Printers]
-		Where Enabled=1 and Active=1 and Maintenance=0
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select PrinterID,Name
+			From [dbo].[Printers]
+			Where Enabled=1 and Active=1 and Maintenance=0
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

@@ -10,13 +10,13 @@ namespace BrlWPF
     public class brUserLevels
     {
         #region GetList
-        public List<EdlWPF.enUserLevel> GetList()
+        public List<EdlWPF.enUserLevel> GetList(string UserLog)
         {
             List<EdlWPF.enUserLevel> oEntities = new List<EdlWPF.enUserLevel>();
             try
             {
                 DalWPF.daUserLevels oDal = new DalWPF.daUserLevels();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.enUserLevel oEntity = new EdlWPF.enUserLevel();

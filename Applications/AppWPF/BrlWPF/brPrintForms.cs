@@ -10,13 +10,13 @@ namespace BrlWPF
     public class brPrintForms
     {
         #region GetList
-        public List<EdlWPF.enPrintForm> GetList()
+        public List<EdlWPF.enPrintForm> GetList(string UserLog)
         {
             List<EdlWPF.enPrintForm> oEntities = new List<EdlWPF.enPrintForm>();
             try
             {
                 DalWPF.daPrintForms oDal = new DalWPF.daPrintForms();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.enPrintForm oEntity = new EdlWPF.enPrintForm();

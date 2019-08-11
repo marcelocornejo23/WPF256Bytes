@@ -10,13 +10,13 @@ namespace BrlWPF
     public class brPrintServers
     {
         #region GetList
-        public List<EdlWPF.enPrintServer> GetList()
+        public List<EdlWPF.enPrintServer> GetList(string UserLog)
         {
             List<EdlWPF.enPrintServer> oEntities = new List<EdlWPF.enPrintServer>();
             try
             {
                 DalWPF.daPrintServers oDal = new DalWPF.daPrintServers();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.enPrintServer oEntity = new EdlWPF.enPrintServer();

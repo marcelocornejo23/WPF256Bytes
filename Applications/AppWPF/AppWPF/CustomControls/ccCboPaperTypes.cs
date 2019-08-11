@@ -19,7 +19,7 @@ namespace AppWPF
             BrlWPF.brPaperTypes oBrl = new BrlWPF.brPaperTypes();
             try
             {
-                List<EdlWPF.enPaperType> oEntities = oBrl.GetList();
+                List<EdlWPF.enPaperType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.PaperTypeID).ToList();
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)

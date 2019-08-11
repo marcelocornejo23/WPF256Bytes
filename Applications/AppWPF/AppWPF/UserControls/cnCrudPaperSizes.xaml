@@ -18,7 +18,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <cc:ccLblTextBox Grid.Row="0" x:Name="PrintServerID" 
+        <cc:ccLblTextBox Grid.Row="0" x:Name="PaperSizeID" 
             lblWidth="50" cntMargin="0,0,0,0"   
             valWidth="25" txtMaxLength="2"
             txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"  

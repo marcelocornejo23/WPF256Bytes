@@ -19,15 +19,28 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [dbo].[uspGetPrintForms]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select a.PrintFormID,a.Name,PaperSize=isnull(b.Name,''),
-		PaperType=isnull(c.Name,''),a.Orientation,
-		a.BothSides,a.PagesPerSheet
-		From [dbo].[PrintForms] a
-		Left Outer Join [dbo].[PaperSizes] b On a.PaperSizeID=b.PaperSizeID
-		Left Outer Join [dbo].[PaperTypes] c On a.PaperTypeID=c.PaperTypeID
-		Where a.Active=1
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.PrintFormID,a.Name,PaperSize=isnull(b.Name,''),
+			PaperType=isnull(c.Name,''),a.Orientation,
+			a.BothSides,a.PagesPerSheet
+			From [dbo].[PrintForms] a
+			Left Outer Join [dbo].[PaperSizes] b On a.PaperSizeID=b.PaperSizeID
+			Left Outer Join [dbo].[PaperTypes] c On a.PaperTypeID=c.PaperTypeID
+			Where a.Active=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 
@@ -195,7 +208,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
 		Set @Source='[dbo].[PrintForms]'
-		Set @Columns='PrintFormID,name,active,enabled,papersizeid,papertypeid,bothside,
+		Set @Columns='PrintFormID,name,active,enabled,papersizeid,papertypeid,bothsides,
 			orientation,pagespersheet,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

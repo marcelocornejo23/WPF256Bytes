@@ -11,13 +11,13 @@ namespace BrlWPF
     public class brUserGroups
     {
         #region GetList
-        public List<EdlWPF.enUserGroup> GetList()
+        public List<EdlWPF.enUserGroup> GetList(string UserLog)
         {
             List<EdlWPF.enUserGroup> oEntities = new List<EdlWPF.enUserGroup>();
             try
             {
                 DalWPF.daUserGroups oDal = new DalWPF.daUserGroups();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.enUserGroup oEntity = new EdlWPF.enUserGroup();

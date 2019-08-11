@@ -19,7 +19,7 @@ namespace AppWPF
             BrlWPF.brPrintForms oBrl = new BrlWPF.brPrintForms();
             try
             {
-                List<EdlWPF.enPrintForm> oEntities = oBrl.GetList();
+                List<EdlWPF.enPrintForm> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.PrintFormID).ToList();
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
@@ -55,7 +55,7 @@ namespace AppWPF
             BrlWPF.brPrintForms oBrl = new BrlWPF.brPrintForms();
             try
             {
-                List<EdlWPF.enPrintForm> oEntities = oBrl.GetList();
+                List<EdlWPF.enPrintForm> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.PrintFormID).ToList();
                 foreach (EdlWPF.enPrintForm oEntity in SortedList)
                 {
@@ -116,7 +116,7 @@ namespace AppWPF
             BrlWPF.brPrintForms oBrl = new BrlWPF.brPrintForms();
             try
             {
-                List<EdlWPF.enPrintForm> oEntities = oBrl.GetList();
+                List<EdlWPF.enPrintForm> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.PrintFormID).ToList();
                 foreach (EdlWPF.enPrintForm oEntity in SortedList)
                 {

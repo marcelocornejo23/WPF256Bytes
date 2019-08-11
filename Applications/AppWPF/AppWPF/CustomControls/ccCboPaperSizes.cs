@@ -19,7 +19,7 @@ namespace AppWPF
             BrlWPF.brPaperSizes oBrl = new BrlWPF.brPaperSizes();
             try
             {
-                List<EdlWPF.enPaperSize> oEntities = oBrl.GetList();
+                List<EdlWPF.enPaperSize> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.PaperSizeID).ToList();
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)

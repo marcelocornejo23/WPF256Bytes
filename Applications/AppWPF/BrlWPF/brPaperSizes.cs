@@ -10,13 +10,13 @@ namespace BrlWPF
     public class brPaperSizes
     {
         #region GetList
-        public List<EdlWPF.enPaperSize> GetList()
+        public List<EdlWPF.enPaperSize> GetList(string UserLog)
         {
             List<EdlWPF.enPaperSize> oEntities = new List<EdlWPF.enPaperSize>();
             try
             {
                 DalWPF.daPaperSizes oDal = new DalWPF.daPaperSizes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.enPaperSize oEntity = new EdlWPF.enPaperSize();

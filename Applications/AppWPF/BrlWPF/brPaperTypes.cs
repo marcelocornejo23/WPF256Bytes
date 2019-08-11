@@ -10,13 +10,13 @@ namespace BrlWPF
     public class brPaperTypes
     {
         #region GetList
-        public List<EdlWPF.enPaperType> GetList()
+        public List<EdlWPF.enPaperType> GetList(string UserLog)
         {
             List<EdlWPF.enPaperType> oEntities = new List<EdlWPF.enPaperType>();
             try
             {
                 DalWPF.daPaperTypes oDal = new DalWPF.daPaperTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.enPaperType oEntity = new EdlWPF.enPaperType();

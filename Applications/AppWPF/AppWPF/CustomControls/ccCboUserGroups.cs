@@ -19,7 +19,7 @@ namespace AppWPF
             BrlWPF.brUserGroups oBrl = new BrlWPF.brUserGroups();
             try
             {
-                List<EdlWPF.enUserGroup> oEntities = oBrl.GetList();
+                List<EdlWPF.enUserGroup> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
@@ -56,7 +56,7 @@ namespace AppWPF
             BrlWPF.brUserGroups oBrl = new BrlWPF.brUserGroups();
             try
             {
-                List<EdlWPF.enUserGroup> oEntities = oBrl.GetList();
+                List<EdlWPF.enUserGroup> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.UserGroupID).ToList();
                 foreach (EdlWPF.enUserGroup oEntity in SortedList)
                 {

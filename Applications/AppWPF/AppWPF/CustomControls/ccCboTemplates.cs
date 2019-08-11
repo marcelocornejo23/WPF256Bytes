@@ -19,7 +19,7 @@ namespace AppWPF
             BrlWPF.brTemplates oBrl = new BrlWPF.brTemplates();
             try
             {
-                List<EdlWPF.enTemplate> oEntities = oBrl.GetList();
+                List<EdlWPF.enTemplate> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.TemplateID).ToList();
                 foreach (EdlWPF.enTemplate oEntity in SortedList)
                 {

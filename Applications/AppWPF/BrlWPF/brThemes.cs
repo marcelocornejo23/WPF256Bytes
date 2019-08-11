@@ -10,13 +10,13 @@ namespace BrlWPF
     public class brThemes
     {
         #region GetList
-        public List<EdlWPF.enTheme> GetList()
+        public List<EdlWPF.enTheme> GetList(string UserLog)
         {
             List<EdlWPF.enTheme> oEntities = new List<EdlWPF.enTheme>();
             try
             {
                 DalWPF.daThemes oDal = new DalWPF.daThemes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.enTheme oEntity = new EdlWPF.enTheme();

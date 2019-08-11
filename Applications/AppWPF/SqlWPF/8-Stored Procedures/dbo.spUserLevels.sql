@@ -19,13 +19,25 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [dbo].[uspGetUserLevels]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select UserLevelID,Name
-		From [dbo].[UserLevels]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select UserLevelID,Name
+			From [dbo].[UserLevels]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
-
 
 Create Procedure [dbo].[uspAddCrudUserLevels]
 (

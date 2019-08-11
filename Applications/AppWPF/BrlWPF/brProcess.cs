@@ -10,13 +10,13 @@ namespace BrlWPF
     public class brProcess
     {
         #region GetList
-        public List<EdlWPF.enProces> GetList()
+        public List<EdlWPF.enProces> GetList(string UserLog)
         {
             List<EdlWPF.enProces> oEntities = new List<EdlWPF.enProces>();
             try
             {
                 DalWPF.daProcess oDal = new DalWPF.daProcess();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.enProces oEntity = new EdlWPF.enProces();

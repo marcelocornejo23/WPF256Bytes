@@ -11,13 +11,13 @@ namespace BrlWPF
     public class brTemplates
     {
         #region GetList
-        public List<EdlWPF.enTemplate> GetList()
+        public List<EdlWPF.enTemplate> GetList(string UserLog)
         {
             List<EdlWPF.enTemplate> oEntities = new List<EdlWPF.enTemplate>();
             try
             {
                 DalWPF.daTemplates oDal = new DalWPF.daTemplates();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.enTemplate oEntity = new EdlWPF.enTemplate();

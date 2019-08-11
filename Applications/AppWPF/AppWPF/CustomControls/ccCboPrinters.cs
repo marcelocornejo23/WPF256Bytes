@@ -19,7 +19,7 @@ namespace AppWPF
             BrlWPF.brPrinters oBrl = new BrlWPF.brPrinters();
             try
             {
-                List<EdlWPF.enPrinter> oEntities = oBrl.GetList();
+                List<EdlWPF.enPrinter> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.PrinterID).ToList();
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
@@ -54,7 +54,7 @@ namespace AppWPF
             BrlWPF.brPrinters oBrl = new BrlWPF.brPrinters();
             try
             {
-                List<EdlWPF.enPrinter> oEntities = oBrl.GetList();
+                List<EdlWPF.enPrinter> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.PrinterID).ToList();
                 foreach (EdlWPF.enPrinter oEntity in SortedList)
                 {

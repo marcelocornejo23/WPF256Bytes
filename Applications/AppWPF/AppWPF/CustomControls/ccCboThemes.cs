@@ -19,7 +19,7 @@ namespace AppWPF
             BrlWPF.brThemes oBrl = new BrlWPF.brThemes();
             try
             {
-                List<EdlWPF.enTheme> oEntities = oBrl.GetList();
+                List<EdlWPF.enTheme> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)

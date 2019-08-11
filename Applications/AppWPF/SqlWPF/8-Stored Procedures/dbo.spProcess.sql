@@ -123,7 +123,7 @@ GO
 
 Create Procedure [dbo].[uspGetCrudProcess] 
 	(
-		@Condition varchar(200)
+		@Condition varchar(200),@UserLog varchar(20)
 	)
 As
 Begin
@@ -141,7 +141,7 @@ Begin
 	Begin Catch
 		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End

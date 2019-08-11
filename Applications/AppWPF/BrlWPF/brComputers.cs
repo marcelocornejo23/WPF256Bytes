@@ -11,13 +11,13 @@ namespace BrlWPF
     public class brComputers
     {
         #region GetList
-        public List<EdlWPF.enComputer> GetList()
+        public List<EdlWPF.enComputer> GetList(string UserLog)
         {
             List<EdlWPF.enComputer> oEntities = new List<EdlWPF.enComputer>();
             try
             {
                 DalWPF.daComputers oDal = new DalWPF.daComputers();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.enComputer oEntity = new EdlWPF.enComputer();
