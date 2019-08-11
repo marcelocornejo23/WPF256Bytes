@@ -20,11 +20,13 @@ namespace AppDRO
 {
     public partial class cnRegsAccountsManagers : Wpf256.cnRegs
     {
-        public List<EdlDRO.dgAccountsManager> _oEntCollection = new List<EdlDRO.dgAccountsManager>();
         public cnRegsAccountsManagers()
         {
+            _oEntContext = new EdlDRO.rgAccountsManager();
             Loaded += OnLoaded;
             InitializeComponent();
+            EdlDRO.rgAccountsManager obj = (EdlDRO.rgAccountsManager)_oEntContext;
+            dtgParent.ItemsSource = obj.Users;
             dtgParent._Action = Wpf256.Forms.Action.Insert;
         }
 
@@ -40,9 +42,9 @@ namespace AppDRO
         {
             try
             {
+                EdlDRO.rgAccountsManager obj = (EdlDRO.rgAccountsManager)_oEntContext;
                 BrlDRO.brRegsAccountsManagers oBiz = new BrlDRO.brRegsAccountsManagers();
-                oBiz.GetData(_oEntCollection, Wpf256.bcApplication._UserLog);
-                dtgParent.ItemsSource = _oEntCollection;
+                oBiz.GetData(obj.Users, Wpf256.bcApplication._UserLog);
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -59,41 +61,16 @@ namespace AppDRO
         }
         #endregion
 
-        #region ValidBeginProcess
-        public override string ValidBeginProcess()
-        {
-            string RetVal = "NO SE HA INGRESADO NINGUN RENGLON VALIDO EN LA GRILLA";
-            try
-            {
-                for (int i = 0; i < _oEntCollection.Count; i++)
-                {
-                    if (_oEntCollection[i].UserID != 0)
-                    {
-                        RetVal = "";
-                        break;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                RetVal = ex.Message;
-            }
-            return RetVal;
-        }
-        #endregion
-
         #region Process
         public override string Process()
         {
             string RetVal = "";
             try
             {
+                EdlDRO.rgAccountsManager obj = (EdlDRO.rgAccountsManager)_oEntContext;
                 pgbBegin(10);
-                if (_oEntCollection[_oEntCollection.Count - 1].UserID == 0)
-                    _oEntCollection.RemoveAt(_oEntCollection.Count - 1);
-                pgbUpdate(5);
                 BrlDRO.brRegsAccountsManagers oBiz = new BrlDRO.brRegsAccountsManagers();
-                int Flag = oBiz.UpdData(_oEntCollection, Wpf256.bcApplication._UserLog);
+                int Flag = oBiz.UpdData(obj.Users, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -107,7 +84,22 @@ namespace AppDRO
         #region  dtgParent_RowDelete
         private void dtgParent_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
-            _oEntCollection.RemoveAt(dtgParent.SelectedIndex);
+            EdlDRO.rgAccountsManager obj = (EdlDRO.rgAccountsManager)_oEntContext;
+            obj.Users.RemoveAt(dtgParent.SelectedIndex);
+        }
+        #endregion
+
+        #region dtgParent_DataGridCellValue
+        private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            if (dtgParent.SelectedIndex > -1)
+            {
+                EdlDRO.dgAccountsManager obj = (EdlDRO.dgAccountsManager)dtgParent.Items[dtgParent.SelectedIndex];
+                if (obj.UserID != 0 & obj.Active == null)
+                {
+                    obj.Active = true;
+                }
+            }
         }
         #endregion
     }

@@ -81,6 +81,9 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete From [sal].[AccountsManagers] Where UserID Not In
+				(Select UserID From OpenXml (@iDoc,@XmlPath,2) 
+					With (UserID int))
 			Update [sal].[BusinessAgents]
 				Set Name=x.Name,Active=x.Active,
 					BAgentTypeID=x.BAgentTypeID,

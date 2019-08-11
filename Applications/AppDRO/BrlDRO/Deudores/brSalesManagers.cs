@@ -37,7 +37,7 @@ namespace BrlDRO
     public class brRegsSalesManagers
     {
         #region GetData
-        public int GetData(List<EdlDRO.dgSalesManager> oCollection, string UserLog)
+        public int GetData(Edl256.FullObservableCollection<EdlDRO.dgSalesManager> oCollection, string UserLog)
         {
             try
             {
@@ -64,7 +64,7 @@ namespace BrlDRO
         #endregion
 
         #region UpdData
-        public int UpdData(List<EdlDRO.dgSalesManager> oCollection, string UserLog)
+        public int UpdData(Edl256.FullObservableCollection<EdlDRO.dgSalesManager> oCollection, string UserLog)
         {
             int Flag = -1;
             try

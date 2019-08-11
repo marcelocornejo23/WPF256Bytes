@@ -347,12 +347,12 @@
                         Style="{DynamicResource wpfDateStyle}"/>
 
                     <cc:ceDataGrid x:Name="dtgTaxes" Grid.Row="12" Margin="10,10,10,10" 
-                            Width="330" Height="80" cntIsRequired="False"
+                            Width="400" Height="80" cntIsRequired="False"
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE IMPUESTOS"  
                             DataGridRowDelete="dtgTaxes_DataGridRowDelete"                                   
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
-                            <cc:dgTemplateColumn Header="OTROS IMPUESTOS PERCIBIDOS" Width="260" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="OTROS IMPUESTOS PERCIBIDOS" Width="323" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding TaxName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -374,11 +374,11 @@
 
                     <cc:ceDataGrid x:Name="dtgRetencionesIB" Grid.Row="13" Margin="10,10,10,10"
                             CanUserAddRows="False" CanUserDeleteRows="False"                                   
-                            Width="330" Height="80" cntIsRequired="False"
+                            Width="400" Height="80" cntIsRequired="False"
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding TaxName}" 
-                                Header="RETENCIONES DE INGRESOS BRUTOS" Width="220" IsReadOnly="True"
+                                Header="RETENCIONES DE INGRESOS BRUTOS" Width="283" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <cc:dgTemplateColumn Header="TASA" Width="40" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -435,7 +435,7 @@
                         Style="{DynamicResource gecSupplierStyle}"/>
                     <cc:ceDataGrid x:Name="dtgSubAccounts" Grid.Row="3" 
                             Margin="10,10,10,10" cntIsRequired="False"
-                            Width="430" Height="80" 
+                            Width="460" Height="80" 
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS SUBCUENTAS"  
                             DataGridRowDelete="dtgSubAccounts_DataGridRowDelete"
                             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -457,7 +457,7 @@
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding City}" 
-                                Header="LOCALIDAD" Width="153" IsReadOnly="True"
+                                Header="LOCALIDAD" Width="183" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridCheckBoxColumn Binding="{Binding IsDefault}" IsReadOnly="False"                  
                                 Header="DEF" Width="30"/>
@@ -497,12 +497,12 @@
 
                     <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="7" 
                             Margin="10,0,10,10" cntIsRequired="False"
-                            Width="430" Height="80"
+                            Width="460" Height="80"
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
                             DataGridRowDelete="dtgFacTypes_DataGridRowDelete"                                   
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
-                            <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="190" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="210" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding FacTypeName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -517,7 +517,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="150" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="153" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding AccAcrName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -541,12 +541,12 @@
                     </cc:ceDataGrid>
 
                     <cc:ceDataGrid x:Name="dtgLaboratories" Grid.Row="8" Margin="10,10,10,10" 
-                            Width="430" Height="80" cntIsRequired="False"
+                            Width="460" Height="80" cntIsRequired="False"
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS LABORATORIOS"  
                             DataGridRowDelete="dtgLaboratories_DataGridRowDelete"                                   
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
-                            <cc:dgTemplateColumn Header="LABORATORIOS" Width="200" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="LABORATORIOS" Width="210" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding LaboratoryName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -561,7 +561,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PROVEEDOR CTA CORRIENTE" Width="170" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PROVEEDOR CTA CORRIENTE" Width="183" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding SuppPayName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -577,7 +577,7 @@
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridCheckBoxColumn Binding="{Binding Active}" 
-                                Header="ACT" Width="40" IsReadOnly="False"/>
+                                Header="ACT" Width="30" IsReadOnly="False"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                 </Grid>
@@ -616,7 +616,7 @@
                         Style="{DynamicResource LblCheckBoxStyle}"/>
                     <cc:ceDataGrid x:Name="dtgLogAgents" Grid.Row="5" 
                             Margin="10,10,10,10" cntIsRequired="False"
-                            Width="430" Height="100" 
+                            Width="440" Height="100" 
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS AGENTES LOGISTICOS"  
                             DataGridRowDelete="dtgLogAgents_DataGridRowDelete"                                   
                             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -634,7 +634,7 @@
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding City}" 
-                                Header="LOCALIDAD" Width="100" IsReadOnly="True"
+                                Header="LOCALIDAD" Width="108" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding Gln}" 
                                 Header="GLN" Width="95" IsReadOnly="True"
@@ -657,24 +657,26 @@
 
                     <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="10" Margin="10,10,10,10" 
                             CanUserAddRows="False" CanUserDeleteRows="False"
-                            Width="430" Height="80" cntIsRequired="False"
+                            Width="440" Height="80" cntIsRequired="False"
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding AdmDocName}" 
-                                Header="DOCUMENTACION" Width="290" IsReadOnly="True"
+                                Header="DOCUMENTACION" Width="318" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <cc:dgTemplateColumn Header="VTO" Width="80">
+                            <cc:dgDatePickerColumn Header="VTO" Width="55">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" HorizontalAlignment="Center"/>
+                                        <TextBlock Style="{DynamicResource TextBlockExpDateStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <cc:bcDatePicker SelectedDate="{Binding ExpDate}"/>
+                                        <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
+                                SelectedDate="{Binding Path=ExpDate, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
+                            </cc:dgDatePickerColumn>
                             <DataGridCheckBoxColumn Binding="{Binding Active}" 
                                 Header="INC" Width="30" IsReadOnly="False"/>
                         </DataGrid.Columns>
@@ -696,7 +698,7 @@
                         valBinding="True" cntMargin="10,0,0,0" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
                     <cc:ccDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
-                            Width="523" Height="280" HorizontalScrollBarVisibility="Hidden"
+                            Width="530" Height="280" HorizontalScrollBarVisibility="Hidden"
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             MouseRightButtonDown="dtgAppEmails_MouseRightButtonDown"
                             RowStyle="{StaticResource DataGridRowDoubleStyle}"
@@ -709,7 +711,7 @@
                                 Header="COMPROBANTE" Width="150" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding EmailAddresses}" 
-                                Header="EMAILS" Width="353" IsReadOnly="True" 
+                                Header="EMAILS" Width="358" IsReadOnly="True" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                                 <DataGridTextColumn.ElementStyle>
                                     <Style>

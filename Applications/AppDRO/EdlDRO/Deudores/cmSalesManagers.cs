@@ -70,4 +70,16 @@ namespace EdlDRO
         }
         #endregion
     }
+
+    public class rgSalesManager: Edl256.cmRegs
+    {
+        public Edl256.FullObservableCollection<dgSalesManager> Users = new Edl256.FullObservableCollection<dgSalesManager>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Users != null) Users.Clear();
+        }
+        #endregion
+    }
 }

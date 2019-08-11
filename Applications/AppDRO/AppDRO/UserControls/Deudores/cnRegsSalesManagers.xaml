@@ -18,7 +18,8 @@
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1" Margin="10,0,10,10"
             Width="370" Height="300" 
-            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS AGENTES DE VENTA"  
+            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS AGENTES DE VENTA" 
+            DataGridCellValue="dtgParent_DataGridCellValue"
             DataGridRowDelete="dtgParent_DataGridRowDelete"                       
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
@@ -32,7 +33,7 @@
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
                             <wpf:dgCboUsers Style="{DynamicResource ComboBoxGridStyle}"  
-                                cboParentName="UserName"
+                                cboParentName="UserName" cboMaxItemsCollection="1000"
                                 SelectedValue="{Binding Path=UserID, Mode=TwoWay, 
                                 UpdateSourceTrigger=PropertyChanged}"/>
                         </DataTemplate>

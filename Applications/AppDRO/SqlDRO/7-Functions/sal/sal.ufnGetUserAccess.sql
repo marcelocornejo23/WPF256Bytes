@@ -28,6 +28,24 @@ Return
 		Left Outer Join [sal].[UserAccess] b On b.GroupName='REPRESENTANTES COMERCIALES'
 			and b.UserName=@UserName and a.SPersonID=b.EntityID
 	Union
+	Select UserName=@UserName,GroupName='AGENTES DE VENTA',
+		EntityID=a.UserID,EntityName=C.UserName,
+		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
+		when b.UnLocked=1 then 0 else null end
+		From [sal].[SalesManagers] a
+		Left Outer Join [sal].[UserAccess] b On b.GroupName='AGENTES DE VENTA'
+			and b.UserName=@UserName and a.UserID=b.EntityID
+		Left Outer Join [dbo].[Users] c On a.UserID=c.UserID
+	Union
+	Select UserName=@UserName,GroupName='AGENTES DE CUENTA',
+		EntityID=a.UserID,EntityName=c.UserName,
+		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
+		when b.UnLocked=1 then 0 else null end
+		From [sal].[AccountsManagers] a
+		Left Outer Join [sal].[UserAccess] b On b.GroupName='AGENTES DE CUENTA'
+			and b.UserName=@UserName and a.UserID=b.EntityID
+		Left Outer Join [dbo].[Users] c On a.UserID=c.UserID
+	Union
 	Select UserName=@UserName,GroupName='CLIENTES',
 		EntityID=a.CustomerID,EntityName=a.Name,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
