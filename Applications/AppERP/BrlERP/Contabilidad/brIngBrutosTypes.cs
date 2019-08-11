@@ -10,13 +10,13 @@ namespace BrlERP
     public class brIngBrutosTypes
     {
         #region GetList
-        public List<EdlERP.enIngBrutosType> GetList()
+        public List<EdlERP.enIngBrutosType> GetList(string UserLog)
         {
             List<EdlERP.enIngBrutosType> oEntities = new List<EdlERP.enIngBrutosType>();
             try
             {
                 DalERP.daIngBrutosTypes oDal = new DalERP.daIngBrutosTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enIngBrutosType oEntity = new EdlERP.enIngBrutosType();

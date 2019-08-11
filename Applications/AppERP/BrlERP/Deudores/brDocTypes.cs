@@ -10,13 +10,13 @@ namespace BrlERP
     public class brDocTypes
     {
         #region GetList
-        public List<EdlERP.enDocType> GetList()
+        public List<EdlERP.enDocType> GetList(string UserLog)
         {
             List<EdlERP.enDocType> oEntities = new List<EdlERP.enDocType>();
             try
             {
                 DalERP.daDocTypes oDal = new DalERP.daDocTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enDocType oEntity = new EdlERP.enDocType();

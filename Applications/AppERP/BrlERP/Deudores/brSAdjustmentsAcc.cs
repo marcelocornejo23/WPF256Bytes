@@ -10,13 +10,13 @@ namespace BrlERP.Deudores
     public class brAdjustmentsAcc
     {
         #region GetList
-        public List<EdlERP.Deudores.enAdjustmentsAcc> GetList()
+        public List<EdlERP.Deudores.enAdjustmentsAcc> GetList(string UserLog)
         {
             List<EdlERP.Deudores.enAdjustmentsAcc> oEntities = new List<EdlERP.Deudores.enAdjustmentsAcc>();
             try
             {
                 DalERP.Deudores.daAdjustmentsAcc oDal = new DalERP.Deudores.daAdjustmentsAcc();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Deudores.enAdjustmentsAcc oEntity = new EdlERP.Deudores.enAdjustmentsAcc();

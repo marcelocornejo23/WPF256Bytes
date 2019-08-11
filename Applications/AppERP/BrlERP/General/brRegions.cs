@@ -10,13 +10,13 @@ namespace BrlERP
     public class brRegions
     {
         #region GetList
-        public List<EdlERP.enRegion> GetList()
+        public List<EdlERP.enRegion> GetList(string UserLog)
         {
             List<EdlERP.enRegion> oEntities = new List<EdlERP.enRegion>();
             try
             {
                 DalERP.daRegions oDal = new DalERP.daRegions();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enRegion oEntity = new EdlERP.enRegion();

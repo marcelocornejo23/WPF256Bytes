@@ -22,10 +22,23 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [acc].[uspGetGciasInscTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select GciaInscID,Name
-		From [acc].[GciasInscTypes]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select GciaInscID,Name
+			From [acc].[GciasInscTypes]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

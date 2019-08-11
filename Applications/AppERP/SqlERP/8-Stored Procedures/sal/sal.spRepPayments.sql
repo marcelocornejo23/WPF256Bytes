@@ -31,6 +31,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -61,6 +62,7 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,b.CustTypeID,
 				d.Name,c.Name,c.ProvinceID,c.ProvinceName
 	End Try
@@ -111,6 +113,7 @@ Begin
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 				Group By a.CustomerID,b.Name,
 					b.CustTypeID,d.Name,c.Name,c.ProvinceID,c.ProvinceName,a.DocDate
 					) v PIVOT (Sum(Amount) For MesNum

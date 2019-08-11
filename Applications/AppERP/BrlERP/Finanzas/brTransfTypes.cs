@@ -10,13 +10,13 @@ namespace BrlERP
     public class brTransfTypes
     {
         #region GetList
-        public List<EdlERP.enTransfType> GetList()
+        public List<EdlERP.enTransfType> GetList(string UserLog)
         {
             List<EdlERP.enTransfType> oEntities = new List<EdlERP.enTransfType>();
             try
             {
                 DalERP.daTransfTypes oDal = new DalERP.daTransfTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enTransfType oEntity = new EdlERP.enTransfType();

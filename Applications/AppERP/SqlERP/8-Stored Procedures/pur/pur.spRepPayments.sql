@@ -1,6 +1,12 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspRepPaymentsDet]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspRepPaymentsDet]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspRepPaymentsSum]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspRepPaymentsSum]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspRepPaymentsMen]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspRepPaymentsMen]
 GO
 
 Create Procedure [pur].[uspRepPaymentsDet]
@@ -25,6 +31,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -32,11 +39,6 @@ Begin
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End	
-GO
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspRepPaymentsSum]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspRepPaymentsSum]
 GO
 
 Create Procedure [pur].[uspRepPaymentsSum]
@@ -61,6 +63,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,
 				b.SuppTypeID,d.Name,c.Name,c.ProvinceID,c.ProvinceName
 	End Try
@@ -70,11 +73,6 @@ Begin
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End	
-GO
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspRepPaymentsMen]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspRepPaymentsMen]
 GO
 
 Create Procedure [pur].[uspRepPaymentsMen]
@@ -116,6 +114,7 @@ Begin
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 					and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 				Group By a.SupplierID,b.Name,b.SuppTypeID,d.Name,
 					c.Name,c.ProvinceID,c.ProvinceName,a.DocDate
 					) v PIVOT (Sum(Amount) For MesNum

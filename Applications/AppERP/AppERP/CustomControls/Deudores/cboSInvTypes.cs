@@ -19,7 +19,7 @@ namespace AppERP
             BrlERP.Deudores.brInvTypes oBrl = new BrlERP.Deudores.brInvTypes();
             try
             {
-                List<EdlERP.Deudores.enInvType> oEntities = oBrl.GetList();
+                List<EdlERP.Deudores.enInvType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -154,7 +154,7 @@ namespace AppERP
             BrlERP.Deudores.brInvTypes oBrl = new BrlERP.Deudores.brInvTypes();
             try
             {
-                List<EdlERP.Deudores.enInvType> oEntities = oBrl.GetList();
+                List<EdlERP.Deudores.enInvType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.InvTypeID).ToList();
                 foreach (EdlERP.Deudores.enInvType oEntity in SortedList)
                 {

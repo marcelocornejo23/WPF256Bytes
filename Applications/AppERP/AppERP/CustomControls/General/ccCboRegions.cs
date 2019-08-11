@@ -19,7 +19,7 @@ namespace AppERP
             BrlERP.brRegions oBrl = new BrlERP.brRegions();
             try
             {
-                List<EdlERP.enRegion> oEntities = oBrl.GetList();
+                List<EdlERP.enRegion> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

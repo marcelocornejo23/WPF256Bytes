@@ -8,46 +8,6 @@ using System.Linq;
 
 namespace BrlERP.Acreedores
 {
-    public class brInvDes
-    {
-        #region GetList
-        public List<EdlERP.Acreedores.enInvoice> GetList()
-        {
-            List<EdlERP.Acreedores.enInvoice> oEntities = new List<EdlERP.Acreedores.enInvoice>();
-            try
-            {
-                DalERP.Acreedores.daInvDes oDal = new DalERP.Acreedores.daInvDes();
-                DataTable dt = oDal.GetList();
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.Acreedores.enInvoice oEntity = new EdlERP.Acreedores.enInvoice();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
-                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
-                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
-                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
-                    oEntity.Detour = dr["Detour"].ToString().Trim();
-                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
-                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
     public class brDocsInvDes : Brl256.brDocs
     {
         public brDocsInvDes()

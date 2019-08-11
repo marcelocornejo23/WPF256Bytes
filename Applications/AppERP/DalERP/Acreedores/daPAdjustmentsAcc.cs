@@ -12,7 +12,6 @@ namespace DalERP.Acreedores
     {
         public daAdjustmentsAcc()
         {
-            spGetList = "[pur].[uspGetAdjustmentsAcc]";
             spGetData = "[pur].[uspGetDocsAdjustmentsAcc]";
             spAddData = "[pur].[uspAddDocsAdjustmentsAcc]";
             spUpdData = "[pur].[uspUpdDocsAdjustmentsAcc]";

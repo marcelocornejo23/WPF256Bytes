@@ -19,7 +19,7 @@ namespace AppERP
             BrlERP.brTaxGroups oBrl = new BrlERP.brTaxGroups();
             try
             {
-                List<EdlERP.enTaxGroup> oEntities = oBrl.GetList();
+                List<EdlERP.enTaxGroup> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

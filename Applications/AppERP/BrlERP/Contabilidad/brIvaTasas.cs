@@ -10,13 +10,13 @@ namespace BrlERP
     public class brIvaTasaTypes
     {
         #region GetList
-        public List<EdlERP.enIvaTasaType> GetList()
+        public List<EdlERP.enIvaTasaType> GetList(string UserLog)
         {
             List<EdlERP.enIvaTasaType> oEntities = new List<EdlERP.enIvaTasaType>();
             try
             {
                 DalERP.daIvaTasaTypes oDal = new DalERP.daIvaTasaTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enIvaTasaType oEntity = new EdlERP.enIvaTasaType();

@@ -10,13 +10,13 @@ namespace BrlERP
     public class brBankAccountTypes
     {
         #region GetList
-        public List<EdlERP.enBankAccountType> GetList()
+        public List<EdlERP.enBankAccountType> GetList(string UserLog)
         {
             List<EdlERP.enBankAccountType> oEntities = new List<EdlERP.enBankAccountType>();
             try
             {
                 DalERP.daBankAccountTypes oDal = new DalERP.daBankAccountTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enBankAccountType oEntity = new EdlERP.enBankAccountType();

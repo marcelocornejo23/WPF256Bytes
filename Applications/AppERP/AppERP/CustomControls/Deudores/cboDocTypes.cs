@@ -19,7 +19,7 @@ namespace AppERP
             BrlERP.brDocTypes oBrl = new BrlERP.brDocTypes();
             try
             {
-                List<EdlERP.enDocType> oEntities = oBrl.GetList();
+                List<EdlERP.enDocType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

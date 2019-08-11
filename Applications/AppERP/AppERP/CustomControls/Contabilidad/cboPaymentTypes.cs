@@ -19,7 +19,7 @@ namespace AppERP
             BrlERP.brPaymentTypes oBrl = new BrlERP.brPaymentTypes();
             try
             {
-                List<EdlERP.enPaymentType> oEntities = oBrl.GetList();
+                List<EdlERP.enPaymentType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -77,7 +77,7 @@ namespace AppERP
             BrlERP.brPaymentTypes oBrl = new BrlERP.brPaymentTypes();
             try
             {
-                List<EdlERP.enPaymentType> oEntities = oBrl.GetList();
+                List<EdlERP.enPaymentType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.PayTypeID).ToList();
                 foreach (EdlERP.enPaymentType oEntity in SortedList)
                 {

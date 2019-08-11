@@ -20,10 +20,23 @@ GO
 
 
 Create Procedure [fin].[uspGetBankExpenses]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select BExpID,Name
-		From [fin].[BankExpenses]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select BExpID,Name
+			From [fin].[BankExpenses]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

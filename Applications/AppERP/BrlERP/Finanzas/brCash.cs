@@ -11,13 +11,13 @@ namespace BrlERP
     public class brCash
     {
         #region GetList
-        public List<EdlERP.enCash> GetList()
+        public List<EdlERP.enCash> GetList(string UserLog)
         {
             List<EdlERP.enCash> oEntities = new List<EdlERP.enCash>();
             try
             {
                 DalERP.daCash oDal = new DalERP.daCash();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enCash oEntity = new EdlERP.enCash();

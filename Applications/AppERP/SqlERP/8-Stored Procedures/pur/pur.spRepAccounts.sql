@@ -55,6 +55,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			ExpDays=0,
@@ -79,6 +80,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -127,6 +129,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			ExpDays=0,
@@ -151,6 +154,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -191,6 +195,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,c.Name,
 				c.ProvinceName,c.ProvinceID,d.Name,z.Name
 			Having sum(case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -216,6 +221,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			AmountDeb=0,AmountHab=a.AmountDoc,
@@ -236,6 +242,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -249,7 +256,8 @@ Create Function [pur].[ufnRepAccountsSum]
 (
 	@SupplierID int,
 	@SuppGroupID int,@SuppTypeID tinyint,
-	@ProvinceID char(2),@DateEnd char(8)
+	@ProvinceID char(2),@DateEnd char(8),
+	@UserLog varchar(20)
 )
 Returns Table
 As
@@ -274,6 +282,7 @@ Return
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,c.Name,b.SuppTypeID,
 				c.ProvinceName,c.ProvinceID,d.Name,z.Name
 		Union
@@ -295,6 +304,7 @@ Return
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,c.Name,b.SuppTypeID,
 				c.ProvinceName,c.ProvinceID,d.Name,z.Name
 )
@@ -313,7 +323,7 @@ Begin
 		Select SupplierID,SupplierName,CityName,ProvinceID,ProvinceName,
 			SubAccount,SuppTypeID,SuppTypeName,
 			AmountSal=sum(AmountSal)
-			From [pur].[ufnRepAccountsSum](@SupplierID,@SuppGroupID,@SuppTypeID,@ProvinceID,@DateEnd)
+			From [pur].[ufnRepAccountsSum](@SupplierID,@SuppGroupID,@SuppTypeID,@ProvinceID,@DateEnd,@UserLog)
 			Group By SupplierID,SupplierName,CityName,ProvinceID,ProvinceName,
 				SubAccount,SuppTypeID,SuppTypeName
 			Having sum(AmountSal)<>0

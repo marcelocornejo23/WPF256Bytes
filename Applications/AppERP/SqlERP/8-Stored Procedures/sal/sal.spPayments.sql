@@ -1,6 +1,40 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetPayments]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetPayments]
+	OBJECT_ID(N'[sal].[uspGetDocsPayments]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetDocsPayments]
+GO
+
+Create Procedure [sal].[uspGetDocsPayments] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Declare @Filter varchar(100)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))'
+		Set @Source='[sal].[vDocPayments]'
+		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,prvnum,prvdate,
+			CustomerID,CustPayID,Customername,
+			cityname,provinceid,provincename,cuit,ivaname,address,postalcode,
+			amount,amountvar,note,
+			detourid,detour,complaintid,complaint,ticketid,ticket,
+			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspAddDocsPayments]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspAddDocsPayments]
@@ -13,19 +47,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspActDocsPayments]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspActDocsPayments]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetDocsPayments]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetDocsPayments]
-GO
-
-Create Procedure [sal].[uspGetPayments]
-As
-Begin
-	Select docid,doclet,doctyp,docpto,docnum,docdate,
-		CustomerID,Customername,provinceid,cityname,
-		amount,stdid,detour,complaint,ticket
-		From [sal].[vDocPayments] a
-End	
 GO
 
 Create Procedure [sal].[uspAddDocsPayments]
@@ -189,37 +210,6 @@ Begin
 		Set @Flag=-1
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Procedure [sal].[uspGetDocsPayments] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[sal].[vDocPayments]'
-		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,prvnum,prvdate,
-			CustomerID,CustPayID,Customername,
-			cityname,provinceid,provincename,cuit,ivaname,address,postalcode,
-			amount,amountvar,note,
-			detourid,detour,complaintid,complaint,ticketid,ticket,
-			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError

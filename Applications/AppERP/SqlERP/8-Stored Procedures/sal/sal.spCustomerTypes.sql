@@ -2,6 +2,62 @@
 	OBJECT_ID(N'[sal].[uspGetCustomerTypes]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetCustomerTypes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetCrudCustomerTypes]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetCrudCustomerTypes]
+GO
+
+Create Procedure [sal].[uspGetCustomerTypes]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select CustTypeID,Name
+			From [sal].[CustomerTypes]
+			Where CustTypeID Not In (Select CustTypeID From [sal].[ufnGetUserCTypRestrictions](@UserLog))
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [sal].[uspGetCrudCustomerTypes] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Declare @Filter varchar(100)=' and CustTypeID Not In (Select CustTypeID From [sal].[ufnGetUserCTypRestrictions](@UserLog))'
+		Set @Source='[sal].[CustomerTypes]'
+		Set @Columns='CustTypeID,name,
+			upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspAddCrudCustomerTypes]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspAddCrudCustomerTypes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -13,17 +69,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspActCrudCustomerTypes]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspActCrudCustomerTypes]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetCrudCustomerTypes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetCrudCustomerTypes]
-GO
-
-Create Procedure [sal].[uspGetCustomerTypes]
-As
-Begin
-	Select CustTypeID,Name
-		From [sal].[CustomerTypes]
-End	
 GO
 
 Create Procedure [sal].[uspAddCrudCustomerTypes]
@@ -133,29 +178,3 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspGetCrudCustomerTypes] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[sal].[CustomerTypes]'
-		Set @Columns='CustTypeID,name,
-			upduser,upddate,creuser,credate' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO

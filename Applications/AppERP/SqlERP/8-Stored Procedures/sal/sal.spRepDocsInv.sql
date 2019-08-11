@@ -53,6 +53,7 @@ Begin
 				and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
 				and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
 				and (@ProvinceID='' Or c.ProvinceID=@ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -89,7 +90,8 @@ Begin
 					and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
 					and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
 					and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
-					and (@ProvinceID='' Or c.ProvinceID=@ProvinceID))
+					and (@ProvinceID='' Or c.ProvinceID=@ProvinceID)
+					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog)))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -126,7 +128,8 @@ Begin
 					and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
 					and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
 					and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
-					and (@ProvinceID='' Or c.ProvinceID=@ProvinceID))
+					and (@ProvinceID='' Or c.ProvinceID=@ProvinceID)
+					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog)))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -163,7 +166,8 @@ Begin
 					and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
 					and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
 					and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
-					and (@ProvinceID='' Or c.ProvinceID=@ProvinceID))
+					and (@ProvinceID='' Or c.ProvinceID=@ProvinceID)
+					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog)))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

@@ -20,10 +20,23 @@ GO
 
 
 Create Procedure [acc].[uspGetPaymentTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select PayTypeID,Name,LimCred
-		From [acc].[PaymentTypes]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select PayTypeID,Name,LimCred
+			From [acc].[PaymentTypes]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

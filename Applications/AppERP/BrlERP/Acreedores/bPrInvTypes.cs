@@ -10,13 +10,13 @@ namespace BrlERP.Acreedores
     public class brInvTypes
     {
         #region GetList
-        public List<EdlERP.Acreedores.enInvType> GetList()
+        public List<EdlERP.Acreedores.enInvType> GetList(string UserLog)
         {
             List<EdlERP.Acreedores.enInvType> oEntities = new List<EdlERP.Acreedores.enInvType>();
             try
             {
                 DalERP.Acreedores.daInvTypes oDal = new DalERP.Acreedores.daInvTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Acreedores.enInvType oEntity = new EdlERP.Acreedores.enInvType();

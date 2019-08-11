@@ -1,7 +1,4 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspGetEntries]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspGetEntries]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[acc].[uspAddDocsEntries]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [acc].[uspAddDocsEntries]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -19,15 +16,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[acc].[uspGetDocsEntries]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [acc].[uspGetDocsEntries]
-GO
-
-Create Procedure [acc].[uspGetEntries]
-As
-Begin
-	Select entryid,entdesc,entdate,docid,closed,
-		subdiaid,subdianame,stdid
-		From [acc].[vEntries] a
-End	
 GO
 
 Create Procedure [acc].[uspAddDocsEntries]

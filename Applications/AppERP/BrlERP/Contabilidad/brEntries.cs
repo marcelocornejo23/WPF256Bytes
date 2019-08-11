@@ -8,37 +8,6 @@ using System.Linq;
 
 namespace BrlERP
 {
-    public class brEntries
-    {
-        #region GetList
-        public List<EdlERP.cmEntry> GetList()
-        {
-            List<EdlERP.cmEntry> oEntities = new List<EdlERP.cmEntry>();
-            try
-            {
-                DalERP.daEntries oDal = new DalERP.daEntries();
-                DataTable dt = oDal.GetList();
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.cmEntry oEntity = new EdlERP.cmEntry();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.EntryID = Bdl256.fnHelper.ConvertToInt32(dr["EntryID"]);
-                    oEntity.SubDiaID = Bdl256.fnHelper.ConvertToInt32(dr["SubDiaID"]);
-                    oEntity.EntDesc = dr["EntDesc"].ToString().Trim();
-                    oEntity.EntDate = Bdl256.fnHelper.ConvertToDateTime(dr["EntDate"]);
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
     public class brDocsEntries : Brl256.brINPC
     {
         public brDocsEntries()

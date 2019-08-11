@@ -55,6 +55,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			ExpDays=0,
@@ -79,6 +80,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -127,6 +129,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			ExpDays=0,
@@ -151,6 +154,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -191,6 +195,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,
 				c.ProvinceName,c.ProvinceID,d.Name,z.Name
 			Having sum(case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -216,6 +221,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			AmountDeb=0,AmountHab=a.AmountDoc,
@@ -236,6 +242,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -249,7 +256,8 @@ Create Function [sal].[ufnRepAccountsSum]
 (
 	@CustomerID int,
 	@CustGroupID int,@CustTypeID tinyint,
-	@ProvinceID char(2),@DateEnd char(8)
+	@ProvinceID char(2),@DateEnd char(8),
+	@UserLog varchar(20)
 )
 Returns Table
 As
@@ -274,6 +282,7 @@ Return
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,b.CustTypeID,
 				c.ProvinceName,c.ProvinceID,d.Name,z.Name
 		Union
@@ -295,6 +304,7 @@ Return
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,b.CustTypeID,
 				c.ProvinceName,c.ProvinceID,d.Name,z.Name
 )
@@ -312,7 +322,7 @@ Begin
 	Begin Try
 		Select CustomerID,CustomerName,CityName,ProvinceID,ProvinceName,
 			SubAccount,CustTypeID,CustTypeName,AmountSal=sum(AmountSal)
-			From [sal].[ufnRepAccountsSum](@CustomerID,@CustGroupID,@CustTypeID,@ProvinceID,@DateEnd)
+			From [sal].[ufnRepAccountsSum](@CustomerID,@CustGroupID,@CustTypeID,@ProvinceID,@DateEnd,@UserLog)
 			Group By CustomerID,CustomerName,CityName,ProvinceID,ProvinceName,
 				SubAccount,CustTypeID,CustTypeName
 			Having sum(AmountSal)<>0

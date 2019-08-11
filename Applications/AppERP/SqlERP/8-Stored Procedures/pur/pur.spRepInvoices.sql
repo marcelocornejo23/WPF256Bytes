@@ -1,19 +1,19 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspRepInvoicesDet]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspRepInvoicesDet]
+	OBJECT_ID(N'[pur].[uspRepInvoicesDet]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspRepInvoicesDet]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspRepInvoicesSum]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspRepInvoicesSum]
+	OBJECT_ID(N'[pur].[uspRepInvoicesSum]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspRepInvoicesSum]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspRepInvoicesMen]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspRepInvoicesMen]
+	OBJECT_ID(N'[pur].[uspRepInvoicesMen]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspRepInvoicesMen]
 GO
 
-Create Procedure [sal].[uspRepInvoicesDet]
+Create Procedure [pur].[uspRepInvoicesDet]
 (
-	@CustomerID int,
+	@SupplierID int,
 	@InvTypeID tinyint,@PayTypeID tinyint,
-	@CustGroupID tinyint,@CustTypeID tinyint,
+	@SuppGroupID tinyint,@SuppTypeID tinyint,
 	@ProvinceID char(2),@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -23,21 +23,22 @@ Begin
 	Begin Try
 		Select a.DocDate,a.DocLet,a.Doc,a.DocPto,a.DocNum,a.StdID,
 			Amount=case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end,
-			a.CustomerID,CustomerName=isnull(b.Name,''),
+			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
-			InvTypeName=isnull(d.Name,''),CustTypeName=isnull(e.Name,'')
-			From [sal].[Invoices] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			InvTypeName=isnull(d.Name,''),SuppTypeName=isnull(e.Name,'')
+			From [pur].[Invoices] a
+			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
-			Left Outer Join [sal].[InvTypes] d On a.InvTypeID=d.InvTypeID
-			Left Outer Join [sal].[CustomerTypes] e On b.CustTypeID=e.CustTypeID
+			Left Outer Join [pur].[InvTypes] d On a.InvTypeID=d.InvTypeID
+			Left Outer Join [pur].[SupplierTypes] e On b.SuppTypeID=e.SuppTypeID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
-				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
-				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 				and (rtrim(@Doc)='' or a.Doc=@Doc)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -47,11 +48,11 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspRepInvoicesSum]
+Create Procedure [pur].[uspRepInvoicesSum]
 (
-	@CustomerID int,
+	@SupplierID int,
 	@InvTypeID tinyint,@PayTypeID tinyint,
-	@CustGroupID tinyint,@CustTypeID tinyint,
+	@SuppGroupID tinyint,@SuppTypeID tinyint,
 	@ProvinceID char(2),@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -59,25 +60,26 @@ Create Procedure [sal].[uspRepInvoicesSum]
 As
 Begin
 	Begin Try
-		Select a.CustomerID,CustomerName=isnull(b.Name,''),
+		Select a.SupplierID,SupplierName=isnull(b.Name,''),
 			a.InvTypeID,InvTypeName=isnull(c.Name,''),
-			b.CustTypeID,CustTypeName=isnull(d.Name,''),
+			b.SuppTypeID,SuppTypeName=isnull(d.Name,''),
 			CityName=isnull(e.Name,''),	ProvinceID=isnull(e.ProvinceID,''),
 			ProvinceName=isnull(e.ProvinceName,''),
 			Amount=sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
-			From [sal].[Invoices] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-			Left Outer Join [sal].[InvTypes] c On a.InvTypeID=c.InvTypeID
-			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			From [pur].[Invoices] a
+			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [pur].[InvTypes] c On a.InvTypeID=c.InvTypeID
+			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
 			Left Outer Join [gen].[vCities] e On b.CityID=e.CityID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
-				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
-				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=e.ProvinceID)
 				and (rtrim(@Doc)='' or a.Doc=@Doc)
-			Group By a.CustomerID,b.Name,a.InvTypeID,c.Name,
-				b.CustTypeID,d.Name,e.Name,e.ProvinceID,e.ProvinceName
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
+			Group By a.SupplierID,b.Name,a.InvTypeID,c.Name,
+				b.SuppTypeID,d.Name,e.Name,e.ProvinceID,e.ProvinceName
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -87,11 +89,11 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspRepInvoicesMen]
+Create Procedure [pur].[uspRepInvoicesMen]
 (
-	@CustomerID int,
+	@SupplierID int,
 	@InvTypeID tinyint,@PayTypeID tinyint,
-	@CustGroupID tinyint,@CustTypeID tinyint,
+	@SuppGroupID tinyint,@SuppTypeID tinyint,
 	@ProvinceID char(2),@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -99,9 +101,9 @@ Create Procedure [sal].[uspRepInvoicesMen]
 As
 Begin
 	Begin Try
-		Select CustomerID,CustomerName,
+		Select SupplierID,SupplierName,
 			CityName,ProvinceID,ProvinceName,
-			InvTypeID,InvTypeName,CustTypeID,CustTypeName,
+			InvTypeID,InvTypeName,SuppTypeID,SuppTypeName,
 			ENE=case when [01] is null then 0 else [01] end,
 			FEB=case when [02] is null then 0 else [02] end,
 			MAR=case when [03] is null then 0 else [03] end,
@@ -115,26 +117,27 @@ Begin
 			NOV=case when [11] is null then 0 else [11] end,
 			DIC=case when [12] is null then 0 else [12] end
 			From (
-			Select a.CustomerID,CustomerName=isnull(b.Name,''),
+			Select a.SupplierID,SupplierName=isnull(b.Name,''),
 				a.InvTypeID,InvTypeName=isnull(c.Name,''),
-				b.CustTypeID,CustTypeName=isnull(d.Name,''),
+				b.SuppTypeID,SuppTypeName=isnull(d.Name,''),
 				CityName=isnull(e.Name,''),	ProvinceID=isnull(e.ProvinceID,''),
 				ProvinceName=isnull(e.ProvinceName,''),
 				MesNum=DATEPART(MONTH,a.DocDate),
 				Amount=sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
-				From [sal].[Invoices] a
-				Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-				Left Outer Join [sal].[InvTypes] c On a.InvTypeID=c.InvTypeID
-				Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+				From [pur].[Invoices] a
+				Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+				Left Outer Join [pur].[InvTypes] c On a.InvTypeID=c.InvTypeID
+				Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
 				Left Outer Join [gen].[vCities] e On b.CityID=e.CityID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
-				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
-					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 					and (@ProvinceID='' or @ProvinceID=e.ProvinceID)
 					and (rtrim(@Doc)='' or a.Doc=@Doc)
-				Group By a.CustomerID,b.Name,a.InvTypeID,c.Name,
-					b.CustTypeID,d.Name,e.Name,e.ProvinceID,e.ProvinceName,a.DocDate
+					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
+				Group By a.SupplierID,b.Name,a.InvTypeID,c.Name,
+					b.SuppTypeID,d.Name,e.Name,e.ProvinceID,e.ProvinceName,a.DocDate
 					) v PIVOT (Sum(Amount) For MesNum
 					In ([01],[02],[03],[04],[05],[06],
 					[07],[08],[09],[10],[11],[12])) as PT

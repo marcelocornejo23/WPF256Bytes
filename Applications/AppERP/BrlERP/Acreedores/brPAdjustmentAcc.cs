@@ -7,46 +7,6 @@ using System.Data.SqlClient;
 
 namespace BrlERP.Acreedores
 {
-    public class brAdjustmentsAcc
-    {
-        #region GetList
-        public List<EdlERP.Acreedores.enAdjustmentsAcc> GetList()
-        {
-            List<EdlERP.Acreedores.enAdjustmentsAcc> oEntities = new List<EdlERP.Acreedores.enAdjustmentsAcc>();
-            try
-            {
-                DalERP.Acreedores.daAdjustmentsAcc oDal = new DalERP.Acreedores.daAdjustmentsAcc();
-                DataTable dt = oDal.GetList();
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.Acreedores.enAdjustmentsAcc oEntity = new EdlERP.Acreedores.enAdjustmentsAcc();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
-                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
-                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
-                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
-                    oEntity.Detour = dr["Detour"].ToString().Trim();
-                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
-                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
     public class brDocsAdjustmentsAcc : Brl256.brDocs
     {
         public brDocsAdjustmentsAcc()

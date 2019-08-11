@@ -10,13 +10,13 @@ namespace BrlERP
     public class brTaxGroups
     {
         #region GetList
-        public List<EdlERP.enTaxGroup> GetList()
+        public List<EdlERP.enTaxGroup> GetList(string UserLog)
         {
             List<EdlERP.enTaxGroup> oEntities = new List<EdlERP.enTaxGroup>();
             try
             {
                 DalERP.daTaxGroups oDal = new DalERP.daTaxGroups();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enTaxGroup oEntity = new EdlERP.enTaxGroup();

@@ -19,7 +19,7 @@ namespace AppERP
             BrlERP.Acreedores.brFacTypes oBrl = new BrlERP.Acreedores.brFacTypes();
             try
             {
-                List<EdlERP.Acreedores.enFacType> oEntities = oBrl.GetList();
+                List<EdlERP.Acreedores.enFacType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -54,7 +54,7 @@ namespace AppERP
             BrlERP.Acreedores.brFacTypes oBrl = new BrlERP.Acreedores.brFacTypes();
             try
             {
-                List<EdlERP.Acreedores.enFacType> oEntities = oBrl.GetList();
+                List<EdlERP.Acreedores.enFacType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlERP.Acreedores.enFacType oEntity in SortedList)
                 {

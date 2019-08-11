@@ -11,13 +11,13 @@ namespace BrlERP
     public class brStdCauses
     {
         #region GetList
-        public List<EdlERP.enStdCause> GetList()
+        public List<EdlERP.enStdCause> GetList(string UserLog)
         {
             List<EdlERP.enStdCause> oEntities = new List<EdlERP.enStdCause>();
             try
             {
                 DalERP.daStdCauses oDal = new DalERP.daStdCauses();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enStdCause oEntity = new EdlERP.enStdCause();

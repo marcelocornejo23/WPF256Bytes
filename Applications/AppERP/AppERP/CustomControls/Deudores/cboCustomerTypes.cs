@@ -19,7 +19,7 @@ namespace AppERP
             BrlERP.brCustomerTypes oBrl = new BrlERP.brCustomerTypes();
             try
             {
-                List<EdlERP.enCustomerType> oEntities = oBrl.GetList();
+                List<EdlERP.enCustomerType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -53,7 +53,7 @@ namespace AppERP
             BrlERP.brCustomerTypes oBrl = new BrlERP.brCustomerTypes();
             try
             {
-                List<EdlERP.enCustomerType> oEntities = oBrl.GetList();
+                List<EdlERP.enCustomerType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.CustTypeID).ToList();
                 foreach (EdlERP.enCustomerType oEntity in SortedList)
                 {

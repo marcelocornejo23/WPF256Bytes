@@ -12,7 +12,6 @@ namespace DalERP.Deudores
     {
         public daInvCheck()
         {
-            spGetList = "[sal].[uspGetInvoices]";
             spGetData = "[sal].[uspGetDocsInvoices]";
             spAddData = "[sal].[uspAddDocsInvDesCheck]";
             spUpdData = "[sal].[uspUpdDocsInvDesCheck]";

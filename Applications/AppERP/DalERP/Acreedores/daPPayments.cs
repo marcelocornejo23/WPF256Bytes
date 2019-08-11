@@ -12,7 +12,6 @@ namespace DalERP.Acreedores
     {
         public daPayments()
         {
-            spGetList = "[pur].[uspGetPayments]";
             spGetData = "[pur].[uspGetDocsPayments]";
             spAddData = "[pur].[uspAddDocsPayments]";
             spUpdData = "[pur].[uspUpdDocsPayments]";

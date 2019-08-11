@@ -10,13 +10,13 @@ namespace BrlERP
     public class brSupplierTypes
     {
         #region GetList
-        public List<EdlERP.enSupplierType> GetList()
+        public List<EdlERP.enSupplierType> GetList(string UserLog)
         {
             List<EdlERP.enSupplierType> oEntities = new List<EdlERP.enSupplierType>();
             try
             {
                 DalERP.daSupplierTypes oDal = new DalERP.daSupplierTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enSupplierType oEntity = new EdlERP.enSupplierType();

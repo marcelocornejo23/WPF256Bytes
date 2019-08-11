@@ -10,13 +10,13 @@ namespace BrlERP
     public class brInscGciasTypes
     {
         #region GetList
-        public List<EdlERP.enInscGciasType> GetList()
+        public List<EdlERP.enInscGciasType> GetList(string UserLog)
         {
             List<EdlERP.enInscGciasType> oEntities = new List<EdlERP.enInscGciasType>();
             try
             {
                 DalERP.daInscGciasTypes oDal = new DalERP.daInscGciasTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enInscGciasType oEntity = new EdlERP.enInscGciasType();

@@ -12,7 +12,6 @@ namespace DalERP
     {
         public daEntries()
         {
-            spGetList = "[acc].[uspGetEntries]";
             spGetData = "[acc].[uspGetDocsEntries]";
             spAddData = "[acc].[uspAddDocsEntries]";
             spUpdData = "[acc].[uspUpdDocsEntries]";

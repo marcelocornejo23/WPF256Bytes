@@ -19,7 +19,7 @@ namespace AppERP
             BrlERP.brBankAccounts oBrl = new BrlERP.brBankAccounts();
             try
             {
-                List<EdlERP.enBankAccount> oEntities = oBrl.GetList();
+                List<EdlERP.enBankAccount> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

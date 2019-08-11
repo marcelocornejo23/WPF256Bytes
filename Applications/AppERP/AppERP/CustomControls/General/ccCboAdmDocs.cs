@@ -19,7 +19,7 @@ namespace AppERP
             BrlERP.brAdmDocs oBrl = new BrlERP.brAdmDocs();
             try
             {
-                List<EdlERP.enAdmDoc> oEntities = oBrl.GetList();
+                List<EdlERP.enAdmDoc> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.AdmDocID).ToList();
                 foreach (EdlERP.enAdmDoc oEntity in SortedList)
                 {

@@ -10,13 +10,13 @@ namespace BrlERP
     public class brPaymentTypes
     {
         #region GetList
-        public List<EdlERP.enPaymentType> GetList()
+        public List<EdlERP.enPaymentType> GetList(string UserLog)
         {
             List<EdlERP.enPaymentType> oEntities = new List<EdlERP.enPaymentType>();
             try
             {
                 DalERP.daPaymentTypes oDal = new DalERP.daPaymentTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enPaymentType oEntity = new EdlERP.enPaymentType();

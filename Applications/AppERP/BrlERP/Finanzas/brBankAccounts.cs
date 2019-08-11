@@ -13,13 +13,13 @@ namespace BrlERP
     public class brBankAccounts
     {
         #region GetList
-        public List<EdlERP.enBankAccount> GetList()
+        public List<EdlERP.enBankAccount> GetList(string UserLog)
         {
             List<EdlERP.enBankAccount> oEntities = new List<EdlERP.enBankAccount>();
             try
             {
                 DalERP.daBankAccounts oDal = new DalERP.daBankAccounts();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enBankAccount oEntity = new EdlERP.enBankAccount();

@@ -10,13 +10,13 @@ namespace BrlERP
     public class brSubDialy
     {
         #region GetList
-        public List<EdlERP.enSubDialy> GetList()
+        public List<EdlERP.enSubDialy> GetList(string UserLog)
         {
             List<EdlERP.enSubDialy> oEntities = new List<EdlERP.enSubDialy>();
             try
             {
                 DalERP.daSubDialy oDal = new DalERP.daSubDialy();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enSubDialy oEntity = new EdlERP.enSubDialy();

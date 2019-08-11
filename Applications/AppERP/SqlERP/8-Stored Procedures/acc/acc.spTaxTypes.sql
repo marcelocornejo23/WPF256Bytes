@@ -19,10 +19,23 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [acc].[uspGetTaxTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select TaxTypeID,Name
-		From [acc].[TaxTypes]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select TaxTypeID,Name
+			From [acc].[TaxTypes]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

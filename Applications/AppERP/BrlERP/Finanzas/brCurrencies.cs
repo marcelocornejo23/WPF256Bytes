@@ -10,13 +10,13 @@ namespace BrlERP
     public class brCurrencies
     {
         #region GetList
-        public List<EdlERP.enCurrencies> GetList()
+        public List<EdlERP.enCurrencies> GetList(string UserLog)
         {
             List<EdlERP.enCurrencies> oEntities = new List<EdlERP.enCurrencies>();
             try
             {
                 DalERP.daCurrencies oDal = new DalERP.daCurrencies();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enCurrencies oEntity = new EdlERP.enCurrencies();

@@ -19,10 +19,23 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [acc].[uspGetIngBrutosTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select IngBTypeID,Name
-		From [acc].[IngBrutosTypes]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select IngBTypeID,Name
+			From [acc].[IngBrutosTypes]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

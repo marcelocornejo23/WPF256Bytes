@@ -10,13 +10,13 @@ namespace BrlERP
     public class brIva
     {
         #region GetList
-        public List<EdlERP.enIva> GetList()
+        public List<EdlERP.enIva> GetList(string UserLog)
         {
             List<EdlERP.enIva> oEntities = new List<EdlERP.enIva>();
             try
             {
                 DalERP.daIva oDal = new DalERP.daIva();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enIva oEntity = new EdlERP.enIva();

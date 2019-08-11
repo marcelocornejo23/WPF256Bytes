@@ -10,13 +10,13 @@ namespace BrlERP
     public class brChecksBook
     {
         #region GetList
-        public List<EdlERP.cmChecksBook> GetList()
+        public List<EdlERP.cmChecksBook> GetList(string UserLog)
         {
             List<EdlERP.cmChecksBook> oEntities = new List<EdlERP.cmChecksBook>();
             try
             {
                 DalERP.daChecksBook oDal = new DalERP.daChecksBook();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.cmChecksBook oEntity = new EdlERP.cmChecksBook();

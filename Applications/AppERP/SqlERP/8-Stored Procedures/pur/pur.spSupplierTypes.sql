@@ -2,6 +2,62 @@
 	OBJECT_ID(N'[pur].[uspGetSupplierTypes]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspGetSupplierTypes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspGetCrudSupplierTypes]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetCrudSupplierTypes]
+GO
+
+Create Procedure [pur].[uspGetSupplierTypes]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select SuppTypeID,Name
+			From [pur].[SupplierTypes]
+			Where SuppTypeID Not In (Select SuppTypeID From [pur].[ufnGetUserSTypRestrictions](@UserLog))
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [pur].[uspGetCrudSupplierTypes] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Declare @Filter varchar(100)=' and SuppTypeID Not In (Select SuppTypeID From [pur].[ufnGetUserSTypRestrictions](@UserLog))'
+		Set @Source='[pur].[SupplierTypes]'
+		Set @Columns='SuppTypeID,name,
+			upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspAddCrudSupplierTypes]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspAddCrudSupplierTypes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -13,19 +69,8 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspActCrudSupplierTypes]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspActCrudSupplierTypes]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetCrudSupplierTypes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetCrudSupplierTypes]
 GO
 
-
-Create Procedure [pur].[uspGetSupplierTypes]
-As
-Begin
-	Select SuppTypeID,Name
-		From [pur].[SupplierTypes]
-End	
-GO
 
 Create Procedure [pur].[uspAddCrudSupplierTypes]
 (
@@ -134,29 +179,3 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetCrudSupplierTypes] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[pur].[SupplierTypes]'
-		Set @Columns='SuppTypeID,name,
-			upduser,upddate,creuser,credate' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO

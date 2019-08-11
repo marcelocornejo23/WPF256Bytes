@@ -10,13 +10,13 @@ namespace BrlERP
     public class brCustomerTypes
     {
         #region GetList
-        public List<EdlERP.enCustomerType> GetList()
+        public List<EdlERP.enCustomerType> GetList(string UserLog)
         {
             List<EdlERP.enCustomerType> oEntities = new List<EdlERP.enCustomerType>();
             try
             {
                 DalERP.daCustomerTypes oDal = new DalERP.daCustomerTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enCustomerType oEntity = new EdlERP.enCustomerType();

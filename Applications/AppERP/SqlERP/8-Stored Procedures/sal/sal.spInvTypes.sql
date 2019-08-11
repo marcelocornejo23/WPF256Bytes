@@ -18,13 +18,25 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspGetCrudInvTypes]
 GO
 
-
 Create Procedure [sal].[uspGetInvTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select InvTypeID,Name,Active
-		From [sal].[InvTypes]
-		Where Enabled=1
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select InvTypeID,Name,Active
+			From [sal].[InvTypes]
+			Where Enabled=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

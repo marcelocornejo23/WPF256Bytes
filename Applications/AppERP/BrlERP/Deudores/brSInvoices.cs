@@ -8,46 +8,6 @@ using System.Linq;
 
 namespace BrlERP.Deudores
 {
-    public class brInvoices
-    {
-        #region GetList
-        public List<EdlERP.Deudores.enInvoice> GetList()
-        {
-            List<EdlERP.Deudores.enInvoice> oEntities = new List<EdlERP.Deudores.enInvoice>();
-            try
-            {
-                DalERP.Deudores.daInvoices oDal = new DalERP.Deudores.daInvoices();
-                DataTable dt = oDal.GetList();
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.Deudores.enInvoice oEntity = new EdlERP.Deudores.enInvoice();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
-                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
-                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
-                    oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
-                    oEntity.Detour = dr["Detour"].ToString().Trim();
-                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
-                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
     public class brDocsInvoices : Brl256.brDocs
     {
         public brDocsInvoices()

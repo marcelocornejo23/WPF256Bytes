@@ -12,7 +12,6 @@ namespace DalERP.Deudores
     {
         public daPayments()
         {
-            spGetList = "[sal].[uspGetPayments]";
             spGetData = "[sal].[uspGetDocsPayments]";
             spAddData = "[sal].[uspAddDocsPayments]";
             spUpdData = "[sal].[uspUpdDocsPayments]";

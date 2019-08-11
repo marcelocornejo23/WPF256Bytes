@@ -101,13 +101,26 @@ Return @Flag
 GO
 
 Create Procedure [gen].[uspGetAppDocs]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,a.PDFPrinter,
-		a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
-		a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview,
-		a.SendEMail
-		From [gen].[AppDocs] a
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,a.PDFPrinter,
+			a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
+			a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview,
+			a.SendEMail
+			From [gen].[AppDocs] a
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 
