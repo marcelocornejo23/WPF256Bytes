@@ -1,4 +1,8 @@
 ﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[sal].[ufnGetUserInvTRestrictions]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION [sal].[ufnGetUserInvTRestrictions]
+IF EXISTS (SELECT * FROM sysobjects WHERE id = 
 	object_id(N'[sal].[ufnGetUserCustRestrictions]') 
     AND xtype IN (N'FN', N'IF', N'TF'))
     DROP FUNCTION [sal].[ufnGetUserCustRestrictions]
@@ -61,6 +65,28 @@ Return
 				and b.UnLocked=1
 			Left Outer Join [sal].[UserAccess] c On c.UserName=@UserLog
 				and c.GroupName='TIPOS DE CLIENTES' 
+				and c.UnLocked=1
+			Where b.UserName Is Null and c.UnLocked=1)
+	) z
+)
+GO
+
+Create Function [sal].[ufnGetUserInvTRestrictions]
+	(
+		@UserLog varchar(20)
+	)
+Returns Table
+As
+Return
+(	Select InvTypeID From 
+	(
+		(Select InvTypeID From [sal].[InvTypes] a
+			Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+				and b.GroupName='TIPOS DE VENTAS' 
+				and a.InvTypeID=b.EntityID
+				and b.UnLocked=1
+			Left Outer Join [sal].[UserAccess] c On c.UserName=@UserLog
+				and c.GroupName='TIPOS DE VENTAS' 
 				and c.UnLocked=1
 			Where b.UserName Is Null and c.UnLocked=1)
 	) z

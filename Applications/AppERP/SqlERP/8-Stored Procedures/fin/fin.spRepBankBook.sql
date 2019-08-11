@@ -50,7 +50,7 @@ Create Procedure [fin].[uspRepBankBookSum]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,AmountSal=sum(a.AmountDeb-a.AmountCre)
+		Select a.BankID,a.BankName,AmountSal=sum(case when a.IsDebit=1 then a.Amount else a.Amount*-1 end)
 			From [fin].[vBankBook] a
 			Where a.BankDate<dateadd(dd,1,@DateEnd)
 				and (a.BankID=@BankID or @BankID=0)
