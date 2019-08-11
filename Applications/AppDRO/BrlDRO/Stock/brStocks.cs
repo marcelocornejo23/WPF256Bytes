@@ -7,6 +7,33 @@ using System.Data.SqlClient;
 
 namespace BrlDRO
 {
+    public class brStocks
+    {
+        #region GetList
+        public List<EdlDRO.enStock> GetList(string UserLog)
+        {
+            List<EdlDRO.enStock> oEntities = new List<EdlDRO.enStock>();
+            try
+            {
+                DalDRO.daStocks oDal = new DalDRO.daStocks();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enStock oEntity = new EdlDRO.enStock();
+                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
     public class brCrudStocks : Brl256.brINPC
     {
         public brCrudStocks()
