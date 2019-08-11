@@ -51,12 +51,6 @@ namespace AppWPF
 
     public class dgCboUsers : Wpf256.CustomControls.dgComboBox
     {
-        public dgCboUsers()
-        {
-            cboMaxItemsCollection = 1000;
-            cboIsEnabledDoubleClickClearText = false;
-        }
-
         #region GetList
         public override void GetList()
         {

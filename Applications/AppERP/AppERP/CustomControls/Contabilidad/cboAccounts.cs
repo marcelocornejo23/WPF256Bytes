@@ -115,9 +115,13 @@ namespace AppERP
         #region ValueChanged
         public override void ValueChanged()
         {
-            EdlERP.Finanzas.dgExpenses obj = (EdlERP.Finanzas.dgExpenses)dgParent.Items[dgParent.SelectedIndex];
-            obj.AccountID = oEntity.ValStr0;
-            obj.AccountName = oEntity.ValStr1;
+            try
+            {
+                EdlERP.Finanzas.dgExpenses obj = (EdlERP.Finanzas.dgExpenses)dgParent.Items[dgParent.SelectedIndex];
+                obj.AccountID = oEntity.ValStr0;
+                obj.AccountName = oEntity.ValStr1;
+            }
+            catch { }
         }
         #endregion
     }

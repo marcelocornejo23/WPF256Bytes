@@ -95,7 +95,6 @@
     <Folder Include="x-Testing" />
     <Folder Include="2-Tables\dbo" />
     <Folder Include="9-Afip" />
-    <Folder Include="8-Stored Procedures\zzz" />
     <Folder Include="4-Triggers Foreing Key\fin" />
     <Folder Include="8-Stored Procedures\yyy" />
   </ItemGroup>
