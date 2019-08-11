@@ -12,6 +12,14 @@ Returns Table
 As
 Return
 (	
+	Select UserName=@UserName,GroupName='TIPOS DE VENTAS',
+		EntityID=a.InvTypeID,EntityName=a.Name,
+		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
+		when b.UnLocked=1 then 0 else null end
+		From [sal].[InvTypes] a
+		Left Outer Join [sal].[UserAccess] b On b.GroupName='TIPOS DE VENTAS'
+			and b.UserName=@UserName and a.InvTypeID=b.EntityID
+	Union
 	Select UserName=@UserName,GroupName='TIPOS DE CLIENTES',
 		EntityID=a.CustTypeID,EntityName=a.Name,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 

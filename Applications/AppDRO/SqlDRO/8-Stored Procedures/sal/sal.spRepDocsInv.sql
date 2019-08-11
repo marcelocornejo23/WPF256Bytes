@@ -1,0 +1,100 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspRepDocsInvDesProds]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspRepDocsInvDesProds]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspRepDocsInvHeaders]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspRepDocsInvHeaders]
+GO
+
+Create Procedure [sal].[uspRepDocsInvDesProds]
+(
+	@CustomerID int,
+	@InvTypeID tinyint,@CustGroupID tinyint,
+	@CustTypeID tinyint,@PayTypeID tinyint,
+	@ProvinceID char(2),@Doc char(2),
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.DocID,a.DisID,a.Item,a.ProductID,a.ProdDesc,
+			a.LaboratoryID,a.LaboratoryName,a.DrugID,a.DrugName,
+			a.Batch,a.ExpDate,a.Obs,a.Note,a.AverageCost,a.DiscFinc,
+			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,a.Quantity,
+			RemDate=z.DocDate,RemPto=z.DocPto,RemNum=z.DocNum
+			From [sal].[InvDesProds] a
+			Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
+			Left Outer Join [sal].[DispatchNotes] z On a.DisID=z.DocID
+			Where a.DocID In (Select a.DocID
+				From [sal].[Invoices] a
+				Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+				Left Outer Join [gen].[Cities] c On b.CityID=c.CityID
+				Left Outer Join [gen].[Provinces] d On c.ProvinceID=d.ProvinceID
+				Where a.DocDate>=@DateIni and a.DocDate<DATEADD(dd,1,@DateEnd)
+					and (@Doc='' Or a.Doc=@Doc)
+					and (@CustomerID=0 Or a.CustomerID=@CustomerID)
+					and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
+					and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
+					and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
+					and (@ProvinceID='' Or c.ProvinceID=@ProvinceID)
+					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog)))
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [sal].[uspRepDocsInvHeaders]
+(
+	@CustomerID int,
+	@InvTypeID tinyint,@CustGroupID tinyint,
+	@CustTypeID tinyint,@PayTypeID tinyint,
+	@ProvinceID char(2),@Doc char(2),
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.DocID,a.DocTypeID,a.Concepto,
+			a.DocLet,a.Doc,a.DocPto,a.DocNum,a.StdID,
+			a.DocDate,a.ExpDate,a.PerSerIni,a.PerSerEnd,a.CustomerID,
+			CustomerName=ISNULL(b.Name,''),IvaName=ISNULL(e.Name,''),
+			b.CUIT,b.GLN,Address=rtrim(RTRIM(b.AddressStreet)+' '+
+				b.AddressNumber+' '+case when b.AddressFloor>0 
+				then Convert(char,b.AddressFloor) else '' end),
+			CityName=ISNULL(c.Name,''),ProvinceName=ISNULL(d.Name,''),
+			CodigoPostal=case when b.PostalCode<>'' then b.PostalCode
+				else c.PostalCode end,PayTypeName=isnull(f.Name,''),
+			a.NoteHeader,a.NoteFooter,a.Cai,a.CaiExp,a.DocTypeID,a.Amount,
+			a.AmountIInt,a.AmountIva,a.AmountOTri,a.AmountPIBr,
+			a.AmountPIva,a.AmountPMun,a.DiscFinc,a.Discount1,a.Discount2,
+			z.ObsAdicionales1,z.ObsAdicionales2,z.ObsAdicionales3,
+			z.ObsAdicionales4,z.ObsAdicionales5,z.ObsAdicionales6
+			From [sal].[Invoices] a
+			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [gen].[Cities] c On b.CityID=c.CityID
+			Left Outer Join [gen].[Provinces] d On c.ProvinceID=d.ProvinceID
+			Left Outer Join [acc].[Iva] e On b.IvaID=e.IvaID
+			Left Outer Join [acc].[PaymentTypes] f On a.PayTypeID=f.PayTypeID
+			Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
+			Where a.DocDate>=@DateIni and a.DocDate<DATEADD(dd,1,@DateEnd)
+				and (@Doc='' Or a.Doc=@Doc)
+				and (@CustomerID=0 Or a.CustomerID=@CustomerID)
+				and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
+				and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
+				and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
+				and (@ProvinceID='' Or c.ProvinceID=@ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO

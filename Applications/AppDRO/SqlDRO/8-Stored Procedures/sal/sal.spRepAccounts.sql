@@ -58,6 +58,7 @@ Begin
 				and (@SPersonID=0 or @SPersonID=x.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			ExpDays=datediff(day,a.ExpDate,GetDate()),
@@ -90,6 +91,7 @@ Begin
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			ExpDays=0,
@@ -117,6 +119,7 @@ Begin
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -168,6 +171,7 @@ Begin
 				and (@SPersonID=0 or @SPersonID=x.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			ExpDays=datediff(day,a.ExpDate,GetDate()),
@@ -200,6 +204,7 @@ Begin
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			ExpDays=0,
@@ -227,6 +232,7 @@ Begin
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -270,6 +276,7 @@ Begin
 				and (@SPersonID=0 or @SPersonID=x.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,
 				c.ProvinceName,c.ProvinceID,d.Name,z.Name,
 				x.SPersonID,w.Name
@@ -299,6 +306,7 @@ Begin
 				and (@SPersonID=0 or @SPersonID=x.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else 0 end,
@@ -323,6 +331,7 @@ Begin
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			AmountDeb=0,AmountHab=a.AmountDoc,
@@ -346,6 +355,7 @@ Begin
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -359,7 +369,8 @@ Create Function [sal].[ufnRepAccountsSum]
 (
 	@CustomerID int,@SPersonID int,
 	@CustGroupID int,@CustTypeID tinyint,
-	@ProvinceID char(2),@DateEnd char(8)
+	@ProvinceID char(2),@DateEnd char(8),
+	@UserLog varchar(20)
 )
 Returns Table
 As
@@ -387,6 +398,7 @@ Return
 				and (@SPersonID=0 or @SPersonID=x.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,b.CustTypeID,
 				c.ProvinceName,c.ProvinceID,d.Name,z.Name,
 				x.SPersonID,w.Name
@@ -413,6 +425,7 @@ Return
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,b.CustTypeID,
 				c.ProvinceName,c.ProvinceID,d.Name,z.Name,
 				b.SPersonID,w.Name
@@ -438,6 +451,7 @@ Return
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,b.CustTypeID,
 				c.ProvinceName,c.ProvinceID,d.Name,z.Name,
 				b.SPersonID,w.Name
@@ -456,7 +470,7 @@ Begin
 	Begin Try
 		Select CustomerID,CustomerName,CityName,ProvinceID,ProvinceName,
 			SubAccount,CustTypeID,CustTypeName,SPersonID,SPersonName,AmountSal=sum(AmountSal)
-			From [sal].[ufnRepAccountsSum](@CustomerID,@SPersonID,@CustGroupID,@CustTypeID,@ProvinceID,@DateEnd)
+			From [sal].[ufnRepAccountsSum](@CustomerID,@SPersonID,@CustGroupID,@CustTypeID,@ProvinceID,@DateEnd,@UserLog)
 			Group By CustomerID,CustomerName,CityName,ProvinceID,ProvinceName,
 				SubAccount,CustTypeID,CustTypeName,SPersonID,SPersonName
 			Having sum(AmountSal)<>0

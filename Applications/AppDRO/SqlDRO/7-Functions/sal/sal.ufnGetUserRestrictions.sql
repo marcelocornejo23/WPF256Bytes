@@ -29,6 +29,17 @@ As
 Return
 (	Select CustomerID From 
 	(
+		Select Distinct CustomerID From [sal].[Customers] Where InvTypeID In 
+			(Select InvTypeID From [sal].[InvTypes] a
+				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+					and b.GroupName='TIPOS DE VENTAS' 
+					and a.InvTypeID=b.EntityID
+					and b.UnLocked=1
+				Left Outer Join [sal].[UserAccess] c On c.UserName=@UserLog
+					and c.GroupName='TIPOS DE VENTAS' 
+					and c.UnLocked=1
+				Where b.UserName Is Null and c.UnLocked=1)
+		Union
 		Select Distinct CustomerID From [sal].[Customers] Where CustTypeID In 
 			(Select CustTypeID From [sal].[CustomerTypes] a
 				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
@@ -52,10 +63,10 @@ Return
 				Where b.UserName Is Null and c.UnLocked=1)
 		Union
 		Select Distinct CustomerID From [sal].[Customers] Where SPersonID In 
-			(Select SManagerID From [sal].[SalesManagers] a
+			(Select UserID From [sal].[SalesManagers] a
 				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='AGENTES DE VENTA' 
-					and a.SManagerID=b.EntityID
+					and a.UserID=b.EntityID
 					and b.UnLocked=1
 				Left Outer Join [sal].[UserAccess] c On c.UserName=@UserLog
 					and c.GroupName='AGENTES DE VENTA' 
@@ -63,10 +74,10 @@ Return
 				Where b.UserName Is Null and c.UnLocked=1)
 		Union
 		Select Distinct CustomerID From [sal].[Customers] Where SPersonID In 
-			(Select AManagerID From [sal].[AccountsManagers] a
+			(Select UserID From [sal].[AccountsManagers] a
 				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='AGENTES DE CUENTA' 
-					and a.AManagerID=b.EntityID
+					and a.UserID=b.EntityID
 					and b.UnLocked=1
 				Left Outer Join [sal].[UserAccess] c On c.UserName=@UserLog
 					and c.GroupName='AGENTES DE CUENTA' 
@@ -177,6 +188,3 @@ Return
 	) z
 )
 GO
-
-
-
