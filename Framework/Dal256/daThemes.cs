@@ -11,7 +11,7 @@ namespace Dal256
     {
         public daThemes()
         {
-            spGetList = "[dbo].[uspGetThemes]";
+            spGetList = "[dbo].[uspGetThemesApp]";
             spGetListById = "[dbo].[uspGetThemeById]";
         }
 

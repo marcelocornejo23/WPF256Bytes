@@ -266,14 +266,14 @@ End
 GO
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspGetThemes]') AND type in (N'P', N'PC'))
+	OBJECT_ID(N'[dbo].[uspGetThemesApp]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetThemes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspGetThemeByUser]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetThemeByUser]
 GO
 
-Create Procedure [dbo].[uspGetThemes]
+Create Procedure [dbo].[uspGetThemesApp]
 As
 Begin
 	Select ThemeID,Name,Skin,Active

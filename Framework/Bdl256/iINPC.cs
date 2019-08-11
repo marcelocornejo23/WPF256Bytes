@@ -21,7 +21,7 @@ namespace Bdl256
         #endregion
 
         #region Methods
-        DataTable GetList();
+        DataTable GetList(string UserLog);
         DataTable GetData(string Condition, string UserLog);
         int ActData(string XmlPath, string XmlEntity, bool Active, string UserLog);
         int DelData(string XmlPath, string XmlEntity, string UserLog);
@@ -105,7 +105,7 @@ namespace Bdl256
         #endregion
 
         #region GetList
-        public DataTable GetList()
+        public DataTable GetList(string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -114,6 +114,7 @@ namespace Bdl256
                 SqlCommand oCmd = new SqlCommand(spGetList, oCon);
                 oCmd.CommandTimeout = bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
                     oCon.Open();
