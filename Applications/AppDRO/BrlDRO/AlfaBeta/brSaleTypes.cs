@@ -10,13 +10,13 @@ namespace BrlDRO.AlfaBeta
     public class brSaleTypes
     {
         #region GetList
-        public List<EdlDRO.AlfaBeta.enSaleType> GetList()
+        public List<EdlDRO.AlfaBeta.enSaleType> GetList(string UserLog)
         {
             List<EdlDRO.AlfaBeta.enSaleType> oEntities = new List<EdlDRO.AlfaBeta.enSaleType>();
             try
             {
                 DalDRO.AlfaBeta.daSaleTypes oDal = new DalDRO.AlfaBeta.daSaleTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.AlfaBeta.enSaleType oEntity = new EdlDRO.AlfaBeta.enSaleType();

@@ -8,42 +8,6 @@ using System.Linq;
 
 namespace BrlDRO.Compras
 {
-    public class brQuoteRequests
-    {
-        #region GetList
-        public List<EdlDRO.Compras.enQuoteRequest> GetList()
-        {
-            List<EdlDRO.Compras.enQuoteRequest> oEntities = new List<EdlDRO.Compras.enQuoteRequest>();
-            try
-            {
-                DalDRO.Compras.daQuoteRequests oDal = new DalDRO.Compras.daQuoteRequests();
-                DataTable dt = oDal.GetList();
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.Compras.enQuoteRequest oEntity = new EdlDRO.Compras.enQuoteRequest();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
-                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
-                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
-                    oEntity.Detour = dr["Detour"].ToString().Trim();
-                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
-                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
     public class brDocsQuoteRequests : Brl256.brDocs
     {
         public brDocsQuoteRequests()

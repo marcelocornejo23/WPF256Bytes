@@ -19,7 +19,7 @@ namespace AppDRO
             BrlDRO.AlfaBeta.brMultiDrugs oBrl = new BrlDRO.AlfaBeta.brMultiDrugs();
             try
             {
-                List<EdlDRO.AlfaBeta.enMultiDrug> oEntities = oBrl.GetList();
+                List<EdlDRO.AlfaBeta.enMultiDrug> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

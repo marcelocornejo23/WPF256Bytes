@@ -5,9 +5,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspGetDocsAdjustmentsPosDetail]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspGetDocsAdjustmentsPosDetail]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetAdjustmentsPos]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetAdjustmentsPos]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sto].[uspAddDocsAdjustmentsPos]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspAddDocsAdjustmentsPos]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -123,15 +120,6 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
-Create Procedure [sto].[uspGetAdjustmentsPos]
-As
-Begin
-	Select docid,stockid,stockname,warehid,docdate,
-		stdid,detour,complaint,ticket
-		From [sto].[vDocAdjustmentsPos]
-End	
 GO
 
 Create Procedure [sto].[uspAddDocsAdjustmentsPos]

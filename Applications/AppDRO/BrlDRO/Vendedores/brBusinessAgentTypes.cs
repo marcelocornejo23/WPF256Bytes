@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brBusinessAgentTypes
     {
         #region GetList
-        public List<EdlDRO.enBusinessAgentType> GetList()
+        public List<EdlDRO.enBusinessAgentType> GetList(string UserLog)
         {
             List<EdlDRO.enBusinessAgentType> oEntities = new List<EdlDRO.enBusinessAgentType>();
             try
             {
                 DalDRO.daBusinessAgentTypes oDal = new DalDRO.daBusinessAgentTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enBusinessAgentType oEntity = new EdlDRO.enBusinessAgentType();

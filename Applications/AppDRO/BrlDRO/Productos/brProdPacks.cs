@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brProdPacks
     {
         #region GetList
-        public List<EdlDRO.enProdPack> GetList()
+        public List<EdlDRO.enProdPack> GetList(string UserLog)
         {
             List<EdlDRO.enProdPack> oEntities = new List<EdlDRO.enProdPack>();
             try
             {
                 DalDRO.daProdPacks oDal = new DalDRO.daProdPacks();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enProdPack oEntity = new EdlDRO.enProdPack();

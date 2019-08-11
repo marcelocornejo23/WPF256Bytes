@@ -19,7 +19,7 @@ namespace AppDRO
             BrlDRO.AlfaBeta.brUnitsOfMeasurement oBrl = new BrlDRO.AlfaBeta.brUnitsOfMeasurement();
             try
             {
-                List<EdlDRO.AlfaBeta.enUnitOfMeasurement> oEntities = oBrl.GetList();
+                List<EdlDRO.AlfaBeta.enUnitOfMeasurement> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -53,7 +53,7 @@ namespace AppDRO
             BrlDRO.AlfaBeta.brUnitsOfMeasurement oBrl = new BrlDRO.AlfaBeta.brUnitsOfMeasurement();
             try
             {
-                List<EdlDRO.AlfaBeta.enUnitOfMeasurement> oEntities = oBrl.GetList();
+                List<EdlDRO.AlfaBeta.enUnitOfMeasurement> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlDRO.AlfaBeta.enUnitOfMeasurement oEntity in SortedList)
                 {

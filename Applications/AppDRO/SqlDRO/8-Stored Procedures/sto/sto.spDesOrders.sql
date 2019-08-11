@@ -5,9 +5,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspGetDocsDesOrdersDetail]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspGetDocsDesOrdersDetail]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetDesOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetDesOrders]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sto].[uspAddDocsDesOrders]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspAddDocsDesOrders]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -123,15 +120,6 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
-Create Procedure [sto].[uspGetDesOrders]
-As
-Begin
-	Select docid,stockid,stockname,warehid,eventtypeid,docdate,
-		stdid,detour,complaint,ticket
-		From [sto].[vDocDesOrders]
-End	
 GO
 
 Create Procedure [sto].[uspAddDocsDesOrders]

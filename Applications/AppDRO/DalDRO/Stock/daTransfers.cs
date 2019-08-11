@@ -11,7 +11,6 @@ namespace DalDRO
     {
         public daTransfers()
         {
-            spGetList = "[sto].[uspGetTransfers]";
             spGetData = "[sto].[uspGetDocsTransfers]";
             spAddData = "[sto].[uspAddDocsTransfers]";
             spUpdData = "[sto].[uspUpdDocsTransfers]";

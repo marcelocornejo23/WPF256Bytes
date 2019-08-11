@@ -19,7 +19,7 @@ namespace AppDRO
             BrlDRO.brDeliveryPerson oBrl = new BrlDRO.brDeliveryPerson();
             try
             {
-                List<EdlDRO.enDeliveryPerson> oEntities = oBrl.GetList();
+                List<EdlDRO.enDeliveryPerson> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

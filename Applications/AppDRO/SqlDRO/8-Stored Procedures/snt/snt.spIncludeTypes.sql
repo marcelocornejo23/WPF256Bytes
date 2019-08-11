@@ -20,10 +20,23 @@ GO
 
 
 Create Procedure [snt].[uspGetIncludeTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select ITypeID,Name
-		From [snt].[IncludeTypes]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select ITypeID,Name
+			From [snt].[IncludeTypes]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

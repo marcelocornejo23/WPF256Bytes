@@ -11,13 +11,13 @@ namespace BrlDRO
     public class brCarriers
     {
         #region GetList
-        public List<EdlDRO.enCarrier> GetList()
+        public List<EdlDRO.enCarrier> GetList(string UserLog)
         {
             List<EdlDRO.enCarrier> oEntities = new List<EdlDRO.enCarrier>();
             try
             {
                 DalDRO.daCarriers oDal = new DalDRO.daCarriers();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enCarrier oEntity = new EdlDRO.enCarrier();

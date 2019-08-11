@@ -19,13 +19,26 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [snt].[uspGetErrorTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select ErrorID,Name
-		From [snt].[ErrorTypes]
-		Where Convert(char(4),ErrorID) In (Select substring(ErrMsg,1,4) 
-			From [snt].[TransacInf] Where State=' ' or State='G'
-			Group By substring(ErrMsg,1,4)) 
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select ErrorID,Name
+			From [snt].[ErrorTypes]
+			Where Convert(char(4),ErrorID) In (Select substring(ErrMsg,1,4) 
+				From [snt].[TransacInf] Where State=' ' or State='G'
+				Group By substring(ErrMsg,1,4)) 
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

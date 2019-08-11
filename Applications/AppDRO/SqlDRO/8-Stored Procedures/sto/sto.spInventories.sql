@@ -5,9 +5,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspGetDocsInventoriesDetail]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspGetDocsInventoriesDetail]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetInventories]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetInventories]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sto].[uspAddDocsInventories]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspAddDocsInventories]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -96,16 +93,6 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
-Create Procedure [sto].[uspGetInventories]
-As
-Begin
-	Select docid,docdate,stockid,stockname,
-		laboratoryid,laboratoryname,
-		stdid,detour,complaint,ticket
-		From [sto].[vDocInventories]
-End	
 GO
 
 Create Procedure [sto].[uspAddDocsInventories]

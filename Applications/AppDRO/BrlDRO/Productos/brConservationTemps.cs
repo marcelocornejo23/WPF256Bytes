@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brConservationTemps
     {
         #region GetList
-        public List<EdlDRO.enConservationTemp> GetList()
+        public List<EdlDRO.enConservationTemp> GetList(string UserLog)
         {
             List<EdlDRO.enConservationTemp> oEntities = new List<EdlDRO.enConservationTemp>();
             try
             {
                 DalDRO.daConservationTemps oDal = new DalDRO.daConservationTemps();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enConservationTemp oEntity = new EdlDRO.enConservationTemp();

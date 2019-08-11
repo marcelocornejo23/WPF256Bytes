@@ -11,13 +11,13 @@ namespace BrlDRO
     public class brPListTypes
     {
         #region GetList
-        public List<EdlDRO.cmPListType> GetList()
+        public List<EdlDRO.cmPListType> GetList(string UserLog)
         {
             List<EdlDRO.cmPListType> oEntities = new List<EdlDRO.cmPListType>();
             try
             {
                 DalDRO.daPListTypes oDal = new DalDRO.daPListTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.cmPListType oEntity = new EdlDRO.cmPListType();
@@ -37,13 +37,13 @@ namespace BrlDRO
     public class brPPriceList
     {
         #region GetList
-        public List<EdlDRO.enPPriceList> GetList()
+        public List<EdlDRO.enPPriceList> GetList(string UserLog)
         {
             List<EdlDRO.enPPriceList> oEntities = new List<EdlDRO.enPPriceList>();
             try
             {
                 DalDRO.daPPriceList oDal = new DalDRO.daPPriceList();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enPPriceList oEntity = new EdlDRO.enPPriceList();

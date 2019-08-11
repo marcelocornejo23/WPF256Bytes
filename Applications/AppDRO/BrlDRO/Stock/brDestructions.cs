@@ -8,41 +8,6 @@ using System.Linq;
 
 namespace BrlDRO
 {
-    public class brDestructions
-    {
-        #region GetList
-        public List<EdlDRO.enDestruction> GetList()
-        {
-            List<EdlDRO.enDestruction> oEntities = new List<EdlDRO.enDestruction>();
-            try
-            {
-                DalDRO.daDestructions oDal = new DalDRO.daDestructions();
-                DataTable dt = oDal.GetList();
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.enDestruction oEntity = new EdlDRO.enDestruction();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
-                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
-                    oEntity.Detour = dr["Detour"].ToString().Trim();
-                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
-                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
     public class brDocsDestructions : Brl256.brDocs
     {
         public brDocsDestructions()

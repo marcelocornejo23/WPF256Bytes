@@ -5,9 +5,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspGetDocsLossesDetail]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspGetDocsLossesDetail]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetLosses]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetLosses]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sto].[uspAddDocsLosses]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspAddDocsLosses]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -123,15 +120,6 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
-Create Procedure [sto].[uspGetLosses]
-As
-Begin
-	Select docid,stockid,stockname,eventtypeid,docdate,
-		stdid,detour,complaint,ticket
-		From [sto].[vDocLosses]
-End	
 GO
 
 Create Procedure [sto].[uspAddDocsLosses]

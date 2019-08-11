@@ -19,7 +19,7 @@ namespace AppDRO
             BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
             try
             {
-                List<EdlDRO.enCarrier> oEntities = oBrl.GetList();
+                List<EdlDRO.enCarrier> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -53,7 +53,7 @@ namespace AppDRO
             BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
             try
             {
-                List<EdlDRO.enCarrier> oEntities = oBrl.GetList();
+                List<EdlDRO.enCarrier> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -225,7 +225,7 @@ namespace AppDRO
             BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
             try
             {
-                List<EdlDRO.enCarrier> oEntities = oBrl.GetList();
+                List<EdlDRO.enCarrier> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.Where(x=>x.Active).OrderBy(x => x.Name).ToList();
                 foreach (EdlDRO.enCarrier oEntity in SortedList)
                 {

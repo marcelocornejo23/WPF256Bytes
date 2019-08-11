@@ -5,9 +5,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[pur].[uspGetDocsOrdersDetail]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspGetDocsOrdersDetail]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetOrders]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspAddDocsOrders]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspAddDocsOrders]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -97,16 +94,6 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
-Create Procedure [pur].[uspGetOrders]
-As
-Begin
-	Select docid,docdate,SupplierID,Suppliername,
-		laboratoryname,provinceid,cityname,stdid,
-		detour,complaint,ticket
-		From [pur].[vDocOrders] a
-End	
 GO
 
 Create Procedure [pur].[uspAddDocsOrders]

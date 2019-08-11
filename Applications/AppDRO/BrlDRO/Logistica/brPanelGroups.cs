@@ -10,13 +10,13 @@ namespace BrlDRO.Logistica
     public class brPanelGroups
     {
         #region GetList
-        public List<EdlDRO.Logistica.enPanelGroup> GetList()
+        public List<EdlDRO.Logistica.enPanelGroup> GetList(string UserLog)
         {
             List<EdlDRO.Logistica.enPanelGroup> oEntities = new List<EdlDRO.Logistica.enPanelGroup>();
             try
             {
                 DalDRO.Logistica.daPanelGroups oDal = new DalDRO.Logistica.daPanelGroups();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Logistica.enPanelGroup oEntity = new EdlDRO.Logistica.enPanelGroup();

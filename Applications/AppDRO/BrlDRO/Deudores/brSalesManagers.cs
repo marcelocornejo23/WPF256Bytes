@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brSalesManagers
     {
         #region GetList
-        public List<EdlDRO.enSalesManager> GetList()
+        public List<EdlDRO.enSalesManager> GetList(string UserLog)
         {
             List<EdlDRO.enSalesManager> oEntities = new List<EdlDRO.enSalesManager>();
             try
             {
                 DalDRO.daSalesManagers oDal = new DalDRO.daSalesManagers();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enSalesManager oEntity = new EdlDRO.enSalesManager();

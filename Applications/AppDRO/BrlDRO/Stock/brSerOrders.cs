@@ -8,42 +8,6 @@ using System.Linq;
 
 namespace BrlDRO
 {
-    public class brSerOrders
-    {
-        #region GetList
-        public List<EdlDRO.enSerOrders> GetList()
-        {
-            List<EdlDRO.enSerOrders> oEntities = new List<EdlDRO.enSerOrders>();
-            try
-            {
-                DalDRO.daSerOrders oDal = new DalDRO.daSerOrders();
-                DataTable dt = oDal.GetList();
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.enSerOrders oEntity = new EdlDRO.enSerOrders();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
-                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
-                    oEntity.Detail = dr["Detail"].ToString().Trim();
-                    oEntity.BatchName = dr["BatchName"].ToString().Trim();
-                    oEntity.VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
-                    oEntity.Detour = dr["Detour"].ToString().Trim();
-                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
-                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
     public class brDocsSerOrders : Brl256.brINPC
     {
         public brDocsSerOrders()

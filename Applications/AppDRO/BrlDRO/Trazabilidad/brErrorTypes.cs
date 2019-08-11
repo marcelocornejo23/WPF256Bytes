@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brErrorTypes
     {
         #region GetList
-        public List<EdlDRO.enErrorType> GetList()
+        public List<EdlDRO.enErrorType> GetList(string UserLog)
         {
             List<EdlDRO.enErrorType> oEntities = new List<EdlDRO.enErrorType>();
             try
             {
                 DalDRO.daErrorTypes oDal = new DalDRO.daErrorTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enErrorType oEntity = new EdlDRO.enErrorType();

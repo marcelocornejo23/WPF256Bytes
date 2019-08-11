@@ -10,13 +10,13 @@ namespace BrlDRO.AlfaBeta
     public class brAdministrationMethods
     {
         #region GetList
-        public List<EdlDRO.AlfaBeta.enAdministrationMethod> GetList()
+        public List<EdlDRO.AlfaBeta.enAdministrationMethod> GetList(string UserLog)
         {
             List<EdlDRO.AlfaBeta.enAdministrationMethod> oEntities = new List<EdlDRO.AlfaBeta.enAdministrationMethod>();
             try
             {
                 DalDRO.AlfaBeta.daAdministrationMethods oDal = new DalDRO.AlfaBeta.daAdministrationMethods();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.AlfaBeta.enAdministrationMethod oEntity = new EdlDRO.AlfaBeta.enAdministrationMethod();

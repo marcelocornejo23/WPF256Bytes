@@ -8,41 +8,6 @@ using System.Linq;
 
 namespace BrlDRO.Compras
 {
-    public class brDevolutions
-    {
-        #region GetList
-        public List<EdlDRO.Compras.enDevolution> GetList()
-        {
-            List<EdlDRO.Compras.enDevolution> oEntities = new List<EdlDRO.Compras.enDevolution>();
-            try
-            {
-                DalDRO.Compras.daDevolutions oDal = new DalDRO.Compras.daDevolutions();
-                DataTable dt = oDal.GetList();
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.Compras.enDevolution oEntity = new EdlDRO.Compras.enDevolution();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
-                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
-                    oEntity.Detour = dr["Detour"].ToString().Trim();
-                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
-                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
     public class brDocsDevolutions : Brl256.brDocs
     {
         public brDocsDevolutions()

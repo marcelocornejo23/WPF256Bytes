@@ -12,7 +12,6 @@ namespace DalDRO.Ventas
     {
         public daInvProds()
         {
-            spGetList = "[sal].[uspGetInvoices]";
             spGetData = "[sal].[uspGetDocsInvoices]";
             spAddData = "[sal].[uspAddDocsInvDesProds]";
             spUpdData = "[sal].[uspUpdDocsInvDesProds]";

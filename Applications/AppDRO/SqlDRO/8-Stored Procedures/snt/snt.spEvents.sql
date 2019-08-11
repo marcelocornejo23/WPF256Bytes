@@ -20,10 +20,23 @@ GO
 
 
 Create Procedure [snt].[uspGetEvents]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select *
-		From [snt].[vEvents]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select *
+			From [snt].[vEvents]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

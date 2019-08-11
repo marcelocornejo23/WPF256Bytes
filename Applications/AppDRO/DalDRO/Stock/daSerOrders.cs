@@ -11,7 +11,6 @@ namespace DalDRO
     {
         public daSerOrders()
         {
-            spGetList = "[sto].[uspGetSerOrders]";
             spGetData = "[sto].[uspGetDocsSerOrders]";
             spActData = "[sto].[uspActDocsSerOrders]";
         }

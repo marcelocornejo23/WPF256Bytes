@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brIncludeTypes
     {
         #region GetList
-        public List<EdlDRO.enIncludeType> GetList()
+        public List<EdlDRO.enIncludeType> GetList(string UserLog)
         {
             List<EdlDRO.enIncludeType> oEntities = new List<EdlDRO.enIncludeType>();
             try
             {
                 DalDRO.daIncludeTypes oDal = new DalDRO.daIncludeTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enIncludeType oEntity = new EdlDRO.enIncludeType();

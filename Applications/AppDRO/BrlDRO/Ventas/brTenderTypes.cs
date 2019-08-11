@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brTenderTypes
     {
         #region GetList
-        public List<EdlDRO.enTenderType> GetList()
+        public List<EdlDRO.enTenderType> GetList(string UserLog)
         {
             List<EdlDRO.enTenderType> oEntities = new List<EdlDRO.enTenderType>();
             try
             {
                 DalDRO.daTenderTypes oDal = new DalDRO.daTenderTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enTenderType oEntity = new EdlDRO.enTenderType();

@@ -11,12 +11,11 @@ namespace DalDRO.Ventas
     {
         public daTenders()
         {
-            spGetList = "[pur].[uspGetDevOrders]";
-            spGetData = "[pur].[uspGetDocsDevOrders]";
-            spAddData = "[pur].[uspAddDocsDevOrders]";
-            spUpdData = "[pur].[uspUpdDocsDevOrders]";
-            spDelData = "[pur].[uspDelDocsDevOrders]";
-            spActData = "[pur].[uspActDocsDevOrders]";
+            spGetData = "[sal].[uspGetDocsTenders]";
+            spAddData = "[sal].[uspAddDocsTenders]";
+            spUpdData = "[sal].[uspUpdDocsTenders]";
+            spDelData = "[sal].[uspDelDocsTenders]";
+            spActData = "[sal].[uspActDocsTenders]";
         }
 
         #region GetDetail
@@ -26,7 +25,7 @@ namespace DalDRO.Ventas
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetDocsDevOrdersDetail]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetDocsTendersDetail]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;

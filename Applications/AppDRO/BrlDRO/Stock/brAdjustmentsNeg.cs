@@ -8,39 +8,6 @@ using System.Linq;
 
 namespace BrlDRO
 {
-    public class brAdjustmentsNeg
-    {
-        #region GetList
-        public List<EdlDRO.enAdjustmentNeg> GetList()
-        {
-            List<EdlDRO.enAdjustmentNeg> oEntities = new List<EdlDRO.enAdjustmentNeg>();
-            try
-            {
-                DalDRO.daAdjustmentsNeg oDal = new DalDRO.daAdjustmentsNeg();
-                DataTable dt = oDal.GetList();
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.enAdjustmentNeg oEntity = new EdlDRO.enAdjustmentNeg();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
-                    oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
-                    oEntity.Detour = dr["Detour"].ToString().Trim();
-                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
-                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
     public class brDocsAdjustmentsNeg : Brl256.brDocs
     {
         public brDocsAdjustmentsNeg()

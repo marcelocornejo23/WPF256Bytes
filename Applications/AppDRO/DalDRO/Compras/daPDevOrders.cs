@@ -11,7 +11,6 @@ namespace DalDRO.Compras
     {
         public daDevOrders()
         {
-            spGetList = "[pur].[uspGetDevOrders]";
             spGetData = "[pur].[uspGetDocsDevOrders]";
             spAddData = "[pur].[uspAddDocsDevOrders]";
             spUpdData = "[pur].[uspUpdDocsDevOrders]";

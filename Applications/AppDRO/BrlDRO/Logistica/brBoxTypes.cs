@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brBoxTypes
     {
         #region GetList
-        public List<EdlDRO.enBoxType> GetList()
+        public List<EdlDRO.enBoxType> GetList(string UserLog)
         {
             List<EdlDRO.enBoxType> oEntities = new List<EdlDRO.enBoxType>();
             try
             {
                 DalDRO.daBoxTypes oDal = new DalDRO.daBoxTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enBoxType oEntity = new EdlDRO.enBoxType();

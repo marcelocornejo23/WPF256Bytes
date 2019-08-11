@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brSchedules
     {
         #region GetList
-        public List<EdlDRO.enSchedule> GetList()
+        public List<EdlDRO.enSchedule> GetList(string UserLog)
         {
             List<EdlDRO.enSchedule> oEntities = new List<EdlDRO.enSchedule>();
             try
             {
                 DalDRO.daSchedules oDal = new DalDRO.daSchedules();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enSchedule oEntity = new EdlDRO.enSchedule();

@@ -120,6 +120,7 @@
     <Folder Include="8-Stored Procedures\snt\snt" />
     <Folder Include="8-Stored Procedures\snt\erp" />
     <Folder Include="7-Functions\sal" />
+    <Folder Include="8-Stored Procedures\zzz" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -234,6 +235,8 @@
     <None Include="6-Views\pur\pur.vFacTypes.sql" />
     <None Include="7-Functions\sal\sal.ufnGetUserAccess.sql" />
     <None Include="7-Functions\sal\sal.ufnGetUserRestrictions.sql" />
+    <None Include="z-Deploy\256DRO.02.spWpf.sql" />
+    <None Include="8-Stored Procedures\zzz\dro.spGetListNOseUSA.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

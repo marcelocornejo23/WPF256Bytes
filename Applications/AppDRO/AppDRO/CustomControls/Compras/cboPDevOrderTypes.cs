@@ -19,7 +19,7 @@ namespace AppDRO
             BrlDRO.Compras.brDevOrderTypes oBrl = new BrlDRO.Compras.brDevOrderTypes();
             try
             {
-                List<EdlDRO.Compras.enDevOrderType> oEntities = oBrl.GetList();
+                List<EdlDRO.Compras.enDevOrderType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

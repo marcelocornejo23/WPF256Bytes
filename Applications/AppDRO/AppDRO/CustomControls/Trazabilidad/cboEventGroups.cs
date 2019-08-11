@@ -39,7 +39,7 @@ namespace AppDRO
             BrlDRO.brEventGroups oBrl = new BrlDRO.brEventGroups();
             try
             {
-                List<EdlDRO.enEventGroup> oEntities = oBrl.GetList();
+                List<EdlDRO.enEventGroup> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

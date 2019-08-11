@@ -11,7 +11,6 @@ namespace DalDRO
     {
         public daDesOrders()
         {
-            spGetList = "[sto].[uspGetDesOrders]";
             spGetData = "[sto].[uspGetDocsDesOrders]";
             spAddData = "[sto].[uspAddDocsDesOrders]";
             spUpdData = "[sto].[uspUpdDocsDesOrders]";

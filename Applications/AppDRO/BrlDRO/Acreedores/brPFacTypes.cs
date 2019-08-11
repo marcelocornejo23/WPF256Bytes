@@ -10,13 +10,13 @@ namespace BrlDRO.Acreedores
     public class brFacTypes
     {
         #region GetList
-        public List<EdlDRO.Acreedores.enFacType> GetList()
+        public List<EdlDRO.Acreedores.enFacType> GetList(string UserLog)
         {
             List<EdlDRO.Acreedores.enFacType> oEntities = new List<EdlDRO.Acreedores.enFacType>();
             try
             {
                 DalDRO.Acreedores.daFacTypes oDal = new DalDRO.Acreedores.daFacTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Acreedores.enFacType oEntity = new EdlDRO.Acreedores.enFacType();

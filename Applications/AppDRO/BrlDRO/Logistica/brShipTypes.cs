@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brShipTypes
     {
         #region GetList
-        public List<EdlDRO.enShipType> GetList()
+        public List<EdlDRO.enShipType> GetList(string UserLog)
         {
             List<EdlDRO.enShipType> oEntities = new List<EdlDRO.enShipType>();
             try
             {
                 DalDRO.daShipTypes oDal = new DalDRO.daShipTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enShipType oEntity = new EdlDRO.enShipType();

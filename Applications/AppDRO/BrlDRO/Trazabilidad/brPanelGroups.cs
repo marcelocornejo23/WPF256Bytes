@@ -10,13 +10,13 @@ namespace BrlDRO.Trazabilidad
     public class brPanelGroups
     {
         #region GetList
-        public List<EdlDRO.Trazabilidad.enPanelGroup> GetList()
+        public List<EdlDRO.Trazabilidad.enPanelGroup> GetList(string UserLog)
         {
             List<EdlDRO.Trazabilidad.enPanelGroup> oEntities = new List<EdlDRO.Trazabilidad.enPanelGroup>();
             try
             {
                 DalDRO.Trazabilidad.daPanelGroups oDal = new DalDRO.Trazabilidad.daPanelGroups();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Trazabilidad.enPanelGroup oEntity = new EdlDRO.Trazabilidad.enPanelGroup();

@@ -42,19 +42,45 @@ End
 GO
 
 Create Procedure [pur].[uspGetListTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select LTypeID,Name
-		From [pur].[ListTypes]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select LTypeID,Name
+			From [pur].[ListTypes]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 
 Create Procedure [pur].[uspGetPriceList]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select PListID,Name,Active,ProcFile,LTypeID,CostID
-		From [pur].[PriceList]
-		Where Enabled=1
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select PListID,Name,Active,ProcFile,LTypeID,CostID
+			From [pur].[PriceList]
+			Where Enabled=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

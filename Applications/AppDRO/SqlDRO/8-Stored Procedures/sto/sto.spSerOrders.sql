@@ -1,21 +1,9 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetSerOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetSerOrders]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sto].[uspActDocsSerOrders]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspActDocsSerOrders]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sto].[uspGetDocsSerOrders]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspGetDocsSerOrders]
-GO
-
-Create Procedure [sto].[uspGetSerOrders]
-As
-Begin
-	Select docid,docdate,ing,ingid,
-		productname,detail,batchname,vtodate,stdid
-		From [sto].[vSerOrders]
-End	
 GO
 
 Create Procedure [sto].[uspGetDocsSerOrders] 

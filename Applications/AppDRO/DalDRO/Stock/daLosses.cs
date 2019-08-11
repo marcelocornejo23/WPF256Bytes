@@ -11,7 +11,6 @@ namespace DalDRO
     {
         public daLosses()
         {
-            spGetList = "[sto].[uspGetLosses]";
             spGetData = "[sto].[uspGetDocsLosses]";
             spAddData = "[sto].[uspAddDocsLosses]";
             spUpdData = "[sto].[uspUpdDocsLosses]";

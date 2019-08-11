@@ -11,7 +11,6 @@ namespace DalDRO.Compras
     {
         public daReceivings()
         {
-            spGetList = "[pur].[uspGetReceivings]";
             spGetData = "[pur].[uspGetDocsReceivings]";
             spAddData = "[pur].[uspAddDocsReceivings]";
             spUpdData = "[pur].[uspUpdDocsReceivings]";

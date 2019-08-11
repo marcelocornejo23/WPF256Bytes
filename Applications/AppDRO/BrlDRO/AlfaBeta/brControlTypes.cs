@@ -10,13 +10,13 @@ namespace BrlDRO.AlfaBeta
     public class brControlTypes
     {
         #region GetList
-        public List<EdlDRO.AlfaBeta.enControlType> GetList()
+        public List<EdlDRO.AlfaBeta.enControlType> GetList(string UserLog)
         {
             List<EdlDRO.AlfaBeta.enControlType> oEntities = new List<EdlDRO.AlfaBeta.enControlType>();
             try
             {
                 DalDRO.AlfaBeta.daControlTypes oDal = new DalDRO.AlfaBeta.daControlTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.AlfaBeta.enControlType oEntity = new EdlDRO.AlfaBeta.enControlType();

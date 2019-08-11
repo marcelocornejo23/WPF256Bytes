@@ -19,7 +19,7 @@ namespace AppDRO
             BrlDRO.AlfaBeta.brSizeTypes oBrl = new BrlDRO.AlfaBeta.brSizeTypes();
             try
             {
-                List<EdlDRO.AlfaBeta.enSizeType> oEntities = oBrl.GetList();
+                List<EdlDRO.AlfaBeta.enSizeType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

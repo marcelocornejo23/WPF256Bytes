@@ -19,13 +19,26 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [sal].[uspGetBusinessAgents]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select a.BAgentID,a.Name,a.active,
-		a.BAgentTypeID,BAgentTypeName=isnull(c.Name,'')
-		From [sal].[BusinessAgents] a
-		Left Outer Join [sal].[BusinessAgentTypes] c On a.BAgentTypeID=c.BAgentTypeID
-		Where a.Enabled=1
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.BAgentID,a.Name,a.active,
+			a.BAgentTypeID,BAgentTypeName=isnull(c.Name,'')
+			From [sal].[BusinessAgents] a
+			Left Outer Join [sal].[BusinessAgentTypes] c On a.BAgentTypeID=c.BAgentTypeID
+			Where a.Enabled=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

@@ -51,7 +51,7 @@ namespace AppDRO
             try
             {
                 BrlDRO.brEventGroups oBrl = new BrlDRO.brEventGroups();
-                List<EdlDRO.enEventGroup> oEntities = oBrl.GetList();
+                List<EdlDRO.enEventGroup> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 eventgroupid = 0;
                 foreach (EdlDRO.enEventGroup oEntity in oEntities)
                 {

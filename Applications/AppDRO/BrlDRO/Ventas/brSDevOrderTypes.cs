@@ -10,13 +10,13 @@ namespace BrlDRO.Ventas
     public class brDevOrderTypes
     {
         #region GetList
-        public List<EdlDRO.Ventas.enDevOrderType> GetList()
+        public List<EdlDRO.Ventas.enDevOrderType> GetList(string UserLog)
         {
             List<EdlDRO.Ventas.enDevOrderType> oEntities = new List<EdlDRO.Ventas.enDevOrderType>();
             try
             {
                 DalDRO.Ventas.daDevOrderTypes oDal = new DalDRO.Ventas.daDevOrderTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Ventas.enDevOrderType oEntity = new EdlDRO.Ventas.enDevOrderType();

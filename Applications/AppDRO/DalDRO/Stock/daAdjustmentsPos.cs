@@ -11,7 +11,6 @@ namespace DalDRO
     {
         public daAdjustmentsPos()
         {
-            spGetList = "[sto].[uspGetAdjustmentsPos]";
             spGetData = "[sto].[uspGetDocsAdjustmentsPos]";
             spAddData = "[sto].[uspAddDocsAdjustmentsPos]";
             spUpdData = "[sto].[uspUpdDocsAdjustmentsPos]";

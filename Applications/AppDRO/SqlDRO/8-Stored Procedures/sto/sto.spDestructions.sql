@@ -5,9 +5,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspGetDocsDestructionsDetail]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspGetDocsDestructionsDetail]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetDestructions]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetDestructions]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sto].[uspAddDocsDestructions]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspAddDocsDestructions]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -121,16 +118,6 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
-Create Procedure [sto].[uspGetDestructions]
-As
-Begin
-	Select docid,docdate,
-		supplierid,suppliername,cityname,provinceid,
-		stdid,detour,complaint,ticket
-		From [sto].[vDocDestructions]
-End	
 GO
 
 Create Procedure [sto].[uspAddDocsDestructions]

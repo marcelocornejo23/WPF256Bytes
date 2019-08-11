@@ -5,9 +5,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[pur].[uspGetDocsQuoteRequestsDetail]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspGetDocsQuoteRequestsDetail]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetQuoteRequests]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetQuoteRequests]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspAddDocsQuoteRequests]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspAddDocsQuoteRequests]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -95,16 +92,6 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
-Create Procedure [pur].[uspGetQuoteRequests]
-As
-Begin
-	Select docid,docdate,SupplierID,Suppliername,
-		laboratoryname,provinceid,cityname,stdid,
-		detour,complaint,ticket
-		From [pur].[vDocQuoteRequests] a
-End	
 GO
 
 Create Procedure [pur].[uspAddDocsQuoteRequests]

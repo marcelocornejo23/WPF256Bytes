@@ -1,8 +1,21 @@
 ﻿Create Procedure [alf].[uspGetUnitTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select UTypeID,Name
-		From [alf].[UnitTypes]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select UTypeID,Name
+			From [alf].[UnitTypes]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

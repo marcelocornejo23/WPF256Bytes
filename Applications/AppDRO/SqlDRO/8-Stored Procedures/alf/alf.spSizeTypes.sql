@@ -1,8 +1,21 @@
 ﻿Create Procedure [alf].[uspGetSizeTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select ZTypeID,Name
-		From [alf].[SizeTypes]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select ZTypeID,Name
+			From [alf].[SizeTypes]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

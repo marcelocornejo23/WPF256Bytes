@@ -5,9 +5,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspGetDocsTransfersDetail]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspGetDocsTransfersDetail]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetTransfers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetTransfers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sto].[uspAddDocsTransfers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspAddDocsTransfers]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -123,15 +120,6 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
-Create Procedure [sto].[uspGetTransfers]
-As
-Begin
-	Select docid,stockid,stockname,warehid,docdate,
-		stdid,detour,complaint,ticket
-		From [sto].[vDocTransfers]
-End	
 GO
 
 Create Procedure [sto].[uspAddDocsTransfers]

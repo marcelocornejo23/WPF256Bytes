@@ -10,13 +10,13 @@ namespace BrlDRO.AlfaBeta
     public class brUnitsOfMeasurement
     {
         #region GetList
-        public List<EdlDRO.AlfaBeta.enUnitOfMeasurement> GetList()
+        public List<EdlDRO.AlfaBeta.enUnitOfMeasurement> GetList(string UserLog)
         {
             List<EdlDRO.AlfaBeta.enUnitOfMeasurement> oEntities = new List<EdlDRO.AlfaBeta.enUnitOfMeasurement>();
             try
             {
                 DalDRO.AlfaBeta.daUnitsOfMeasurement oDal = new DalDRO.AlfaBeta.daUnitsOfMeasurement();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.AlfaBeta.enUnitOfMeasurement oEntity = new EdlDRO.AlfaBeta.enUnitOfMeasurement();

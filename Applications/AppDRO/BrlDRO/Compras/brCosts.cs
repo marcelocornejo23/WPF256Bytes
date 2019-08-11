@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brCosts
     {
         #region GetList
-        public List<EdlDRO.enCost> GetList()
+        public List<EdlDRO.enCost> GetList(string UserLog)
         {
             List<EdlDRO.enCost> oEntities = new List<EdlDRO.enCost>();
             try
             {
                 DalDRO.daCosts oDal = new DalDRO.daCosts();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enCost oEntity = new EdlDRO.enCost();

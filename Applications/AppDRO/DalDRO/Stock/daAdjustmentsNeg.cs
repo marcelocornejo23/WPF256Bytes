@@ -11,7 +11,6 @@ namespace DalDRO
     {
         public daAdjustmentsNeg()
         {
-            spGetList = "[sto].[uspGetAdjustmentsNeg]";
             spGetData = "[sto].[uspGetDocsAdjustmentsNeg]";
             spAddData = "[sto].[uspAddDocsAdjustmentsNeg]";
             spUpdData = "[sto].[uspUpdDocsAdjustmentsNeg]";

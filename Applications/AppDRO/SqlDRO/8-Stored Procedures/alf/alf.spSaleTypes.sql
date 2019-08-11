@@ -1,8 +1,21 @@
 ﻿Create Procedure [alf].[uspGetSaleTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select STypeID,Name
-		From [alf].[SaleTypes]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select STypeID,Name
+			From [alf].[SaleTypes]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

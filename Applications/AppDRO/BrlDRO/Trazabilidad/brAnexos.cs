@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brAnexos
     {
         #region GetList
-        public List<EdlDRO.enAnexo> GetList()
+        public List<EdlDRO.enAnexo> GetList(string UserLog)
         {
             List<EdlDRO.enAnexo> oEntities = new List<EdlDRO.enAnexo>();
             try
             {
                 DalDRO.daAnexos oDal = new DalDRO.daAnexos();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enAnexo oEntity = new EdlDRO.enAnexo();

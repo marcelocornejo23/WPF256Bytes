@@ -35,7 +35,7 @@ namespace AppDRO
             BrlDRO.AlfaBeta.brLaboratories oBrl = new BrlDRO.AlfaBeta.brLaboratories();
             try
             {
-                List<EdlDRO.AlfaBeta.enLaboratory> oEntities = oBrl.GetList();
+                List<EdlDRO.AlfaBeta.enLaboratory> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -70,7 +70,7 @@ namespace AppDRO
             BrlDRO.AlfaBeta.brLaboratories oBrl = new BrlDRO.AlfaBeta.brLaboratories();
             try
             {
-                List<EdlDRO.AlfaBeta.enLaboratory> oEntities = oBrl.GetList();
+                List<EdlDRO.AlfaBeta.enLaboratory> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlDRO.AlfaBeta.enLaboratory oEntity in SortedList)
                 {

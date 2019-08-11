@@ -11,7 +11,6 @@ namespace DalDRO.Compras
     {
         public daDevolutions()
         {
-            spGetList = "[pur].[uspGetDevolutions]";
             spGetData = "[pur].[uspGetDocsDevolutions]";
             spAddData = "[pur].[uspAddDocsDevolutions]";
             spDelData = "[pur].[uspDelDocsDevolutions]";

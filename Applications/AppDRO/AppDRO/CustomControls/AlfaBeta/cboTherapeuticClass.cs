@@ -19,7 +19,7 @@ namespace AppDRO
             BrlDRO.AlfaBeta.brTherapeuticClass oBrl = new BrlDRO.AlfaBeta.brTherapeuticClass();
             try
             {
-                List<EdlDRO.AlfaBeta.enTherapeuticClass> oEntities = oBrl.GetList();
+                List<EdlDRO.AlfaBeta.enTherapeuticClass> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

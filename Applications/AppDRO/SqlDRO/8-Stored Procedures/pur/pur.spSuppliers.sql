@@ -2,23 +2,11 @@
 	OBJECT_ID(N'[pur].[uspGetSuppliers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspGetSuppliers]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspAddCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspAddCrudSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdCrudSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspDelCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspDelCrudSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspActCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspActCrudSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspGetCrudSuppliers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspGetCrudSuppliers]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsSuppliers]
+	OBJECT_ID(N'[pur].[uspRepSuppliers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspRepSuppliers]
 GO
 
 Create Procedure [pur].[uspGetSuppliers]
@@ -43,6 +31,7 @@ Begin
 				Where (@SearchText='' 
 					OR Substring(a.Name,1,len(@SearchText))=@SearchText)
 					and a.Enabled=1
+					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Else
 			Begin
 				If Len(@SearchText)<6
@@ -52,6 +41,7 @@ Begin
 						Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 						Where Convert(int,@SearchText)=a.SupplierID
 							and a.Enabled=1
+							and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 				Else
 					Select a.SupplierID,a.Name,b.provinceid,
 						cityname=b.name,a.active,a.phone,a.cuit,a.gln
@@ -60,6 +50,7 @@ Begin
 						Where (((Len(@SearchText)=11 and a.Cuit=@SearchText))
 							or ((Len(@SearchText)=13 and a.Gln=@SearchText)))
 							and a.Enabled=1
+							and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			End
 	End Try
 	Begin Catch
@@ -71,6 +62,122 @@ Begin
 End	
 GO
 
+Create Procedure [pur].[uspGetCrudSuppliers] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(3000)
+		Declare @Filter varchar(100)=' and SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))'
+		Set @Source='[pur].[vSuppliers]'
+		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,cuit,ivaid,
+			paytypeid,daysexp,daysfin,gciatypeid,gciainsc,gciainscid,gciacomm,
+			gciaivae,gciaivam,gciaexcini,gciaexcend,gciaexcper,
+			ingbtypeid,ingbinsc,ingbexcini,ingbexcend,ingbexcper,accdeuid,
+			accacrid,cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
+			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
+			cityid,cityname,citypostalcode,provinceid,provincename,
+			schedule,note,upduser,upddate,creuser,credate,noteinv,supppayid,supppayname,
+			accdeuname,accacrname,discount1,discount2,discfinc,
+			vacations,VacationsDateIni,VacationsDateEnd,panelgroupid,
+			invtypeid,invprod,notedoc,atypeid,gln,glnactive' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [pur].[uspRepSuppliers]
+(
+	@Filter int,
+	@InvTypeID tinyint,@SuppGroupID tinyint,
+	@SuppTypeID tinyint,@ATypeID tinyint,
+	@PayTypeID tinyint,
+	@ProvinceID char(2),@CityID int,
+	@IvaID int,@IngBTypeID tinyint,
+	@GciaTypeID tinyint,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.SupplierID,a.Name,a.Active,a.AdmDoc,a.TaxName,
+			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
+			a.Email,a.Phone,a.Fax,a.Contact,a.Schedule,a.Note,
+			a.Discount1,a.Discount2,a.DiscFinc,
+			a.VacationsDateIni,a.VacationsDateEnd,a.NoteInv,a.PostalCode,
+			a.SuppTypeID,SuppTypeName=isnull(b.Name,'SIN ASIGNAR'),a.PostalCode,
+			a.PayTypeID,PayTypeName=isnull(c.Name,'SIN ASIGNAR'),a.DaysExp,a.DaysFin,a.CityID,
+			CityName=isnull(d.Name,'SIN ASIGNAR'),CityPostalCode=isnull(d.PostalCode,''),
+			ProvinceID=isnull(d.ProvinceID,''),ProvinceName=isnull(d.ProvinceName,'SIN ASIGNAR'),
+			a.IvaID,IvaName=isnull(e.Name,'SIN ASIGNAR'),a.Cuit,
+			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,'SIN ASIGNAR'),
+			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,'SIN ASIGNAR'),
+			a.GciaInscID,GciaInscName=isnull(h.Name,''),a.GciaComm,a.GciaIvaE,
+			a.Gln,a.GlnActive,a.ATypeID,ATypeName=isnull(z.Name,'SIN ASIGNAR'),
+			a.GciaExcIni,a.GciaExcEnd,a.GciaExcPer,a.GciaIvaE,a.GciaIvaM,
+			a.IngBExcIni,a.IngBExcEnd,a.IngBExcPer
+			From [pur].[Suppliers] a
+			Left Outer Join [pur].[SupplierTypes] b On a.SuppTypeID=b.SuppTypeID
+			Left Outer Join [acc].[PaymentTypes] c On a.PayTypeID=c.PayTypeID
+			Left Outer Join [gen].[vCities] d On a.CityID=d.CityID
+			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
+			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
+			Left Outer Join [acc].[InscGciasTypes] g On a.GciaTypeID=g.GciaTypeID
+			Left Outer Join [acc].[GciasInscTypes] h On a.GciaInscID=h.GciaInscID
+			Left Outer Join [snt].[AgentTypes] z On a.ATypeID=z.ATypeID
+			Where case when @Filter=0 and a.Active=1 then 1
+				when @Filter=1 and a.Active=0 then 1
+				when @Filter=2 then 1 else 0 end=1
+				and (@InvTypeID=0 or a.SupplierID In 
+					(Select SupplierID From [pur].[vInvTypeSupp] Where InvTypeID=@InvTypeID))
+				and (@SuppTypeID=0 or @SuppTypeID=a.SuppTypeID or (@SuppTypeID=100 and b.Name Is Null))
+				and (@ATypeID=0 or @ATypeID=a.ATypeID or (@ATypeID=100 and z.Name Is Null))
+				and (@PayTypeID=0 or @PayTypeID=a.PayTypeID or (@PayTypeID=100 and c.Name Is Null))
+				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and d.Name Is Null))
+				and (@ProvinceID='' or @ProvinceID=d.ProvinceID or (@ProvinceID='ZZ' and d.Name Is Null))
+				and (@IvaID=0 or @IvaID=a.IvaID or (@IvaID=100 and f.Name Is Null))
+				and (@IngBTypeID=0 or @IngBTypeID=a.IngBTypeID or (@IngBTypeID=100 and f.Name Is Null))
+				and (@GciaTypeID=0 or @GciaTypeID=a.GciaTypeID or (@GciaTypeID=100 and g.Name Is Null))
+				and a.Enabled=1
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspAddCrudSuppliers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspAddCrudSuppliers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspUpdCrudSuppliers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspUpdCrudSuppliers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspDelCrudSuppliers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspDelCrudSuppliers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspActCrudSuppliers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspActCrudSuppliers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspUpdDocsSuppliers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspUpdDocsSuppliers]
+GO
 
 Create Procedure [pur].[uspAddCrudSuppliers]
 (
@@ -422,104 +529,4 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetCrudSuppliers] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[pur].[vSuppliers]'
-		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,cuit,ivaid,
-			paytypeid,daysexp,daysfin,gciatypeid,gciainsc,gciainscid,gciacomm,
-			gciaivae,gciaivam,gciaexcini,gciaexcend,gciaexcper,
-			ingbtypeid,ingbinsc,ingbexcini,ingbexcend,ingbexcper,accdeuid,
-			accacrid,cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
-			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
-			cityid,cityname,citypostalcode,provinceid,provincename,
-			schedule,note,upduser,upddate,creuser,credate,noteinv,supppayid,supppayname,
-			accdeuname,accacrname,discount1,discount2,discfinc,
-			vacations,VacationsDateIni,VacationsDateEnd,panelgroupid,
-			invtypeid,invprod,notedoc,atypeid,gln,glnactive' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspRepSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspRepSuppliers]
-GO
-Create Procedure [pur].[uspRepSuppliers]
-(
-	@Filter int,
-	@InvTypeID tinyint,@SuppGroupID tinyint,
-	@SuppTypeID tinyint,@ATypeID tinyint,
-	@PayTypeID tinyint,
-	@ProvinceID char(2),@CityID int,
-	@IvaID int,@IngBTypeID tinyint,
-	@GciaTypeID tinyint,
-	@UserLog varchar(20)
-)
-As
-Begin
-	Begin Try
-		Select a.SupplierID,a.Name,a.Active,a.AdmDoc,a.TaxName,
-			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
-			a.Email,a.Phone,a.Fax,a.Contact,a.Schedule,a.Note,
-			a.Discount1,a.Discount2,a.DiscFinc,
-			a.VacationsDateIni,a.VacationsDateEnd,a.NoteInv,a.PostalCode,
-			a.SuppTypeID,SuppTypeName=isnull(b.Name,'SIN ASIGNAR'),a.PostalCode,
-			a.PayTypeID,PayTypeName=isnull(c.Name,'SIN ASIGNAR'),a.DaysExp,a.DaysFin,a.CityID,
-			CityName=isnull(d.Name,'SIN ASIGNAR'),CityPostalCode=isnull(d.PostalCode,''),
-			ProvinceID=isnull(d.ProvinceID,''),ProvinceName=isnull(d.ProvinceName,'SIN ASIGNAR'),
-			a.IvaID,IvaName=isnull(e.Name,'SIN ASIGNAR'),a.Cuit,
-			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,'SIN ASIGNAR'),
-			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,'SIN ASIGNAR'),
-			a.GciaInscID,GciaInscName=isnull(h.Name,''),a.GciaComm,a.GciaIvaE,
-			a.Gln,a.GlnActive,a.ATypeID,ATypeName=isnull(z.Name,'SIN ASIGNAR'),
-			a.GciaExcIni,a.GciaExcEnd,a.GciaExcPer,a.GciaIvaE,a.GciaIvaM,
-			a.IngBExcIni,a.IngBExcEnd,a.IngBExcPer
-			From [pur].[Suppliers] a
-			Left Outer Join [pur].[SupplierTypes] b On a.SuppTypeID=b.SuppTypeID
-			Left Outer Join [acc].[PaymentTypes] c On a.PayTypeID=c.PayTypeID
-			Left Outer Join [gen].[vCities] d On a.CityID=d.CityID
-			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
-			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
-			Left Outer Join [acc].[InscGciasTypes] g On a.GciaTypeID=g.GciaTypeID
-			Left Outer Join [acc].[GciasInscTypes] h On a.GciaInscID=h.GciaInscID
-			Left Outer Join [snt].[AgentTypes] z On a.ATypeID=z.ATypeID
-			Where case when @Filter=0 and a.Active=1 then 1
-				when @Filter=1 and a.Active=0 then 1
-				when @Filter=2 then 1 else 0 end=1
-				and (@InvTypeID=0 or a.SupplierID In 
-					(Select SupplierID From [pur].[vInvTypeSupp] Where InvTypeID=@InvTypeID))
-				and (@SuppTypeID=0 or @SuppTypeID=a.SuppTypeID or (@SuppTypeID=100 and b.Name Is Null))
-				and (@ATypeID=0 or @ATypeID=a.ATypeID or (@ATypeID=100 and z.Name Is Null))
-				and (@PayTypeID=0 or @PayTypeID=a.PayTypeID or (@PayTypeID=100 and c.Name Is Null))
-				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and d.Name Is Null))
-				and (@ProvinceID='' or @ProvinceID=d.ProvinceID or (@ProvinceID='ZZ' and d.Name Is Null))
-				and (@IvaID=0 or @IvaID=a.IvaID or (@IvaID=100 and f.Name Is Null))
-				and (@IngBTypeID=0 or @IngBTypeID=a.IngBTypeID or (@IngBTypeID=100 and f.Name Is Null))
-				and (@GciaTypeID=0 or @GciaTypeID=a.GciaTypeID or (@GciaTypeID=100 and g.Name Is Null))
-				and a.Enabled=1
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO

@@ -19,7 +19,7 @@ namespace AppDRO
             BrlDRO.brPListTypes oBrl = new BrlDRO.brPListTypes();
             try
             {
-                List<EdlDRO.cmPListType> oEntities = oBrl.GetList();
+                List<EdlDRO.cmPListType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 oEntities.OrderBy(x => x.LTypeID);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
@@ -55,7 +55,7 @@ namespace AppDRO
             BrlDRO.brPPriceList oBrl = new BrlDRO.brPPriceList();
             try
             {
-                List<EdlDRO.enPPriceList> oEntities = oBrl.GetList();
+                List<EdlDRO.enPPriceList> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 oEntities.OrderBy(x => x.PListID);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)

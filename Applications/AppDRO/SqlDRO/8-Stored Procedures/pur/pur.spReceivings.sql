@@ -5,9 +5,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[pur].[uspGetDocsReceivingsDetail]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspGetDocsReceivingsDetail]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetReceivings]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetReceivings]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspAddDocsReceivings]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspAddDocsReceivings]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -94,16 +91,6 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
-Create Procedure [pur].[uspGetReceivings]
-As
-Begin
-	Select docid,docdate,SupplierID,Suppliername,
-		laboratoryname,provinceid,cityname,
-		stdid,detour,complaint,ticket
-		From [pur].[vDocReceivings] a
-End	
 GO
 
 Create Procedure [pur].[uspAddDocsReceivings]

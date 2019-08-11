@@ -34,7 +34,7 @@ namespace AppDRO
             BrlDRO.brProductTypes oBrl = new BrlDRO.brProductTypes();
             try
             {
-                List<EdlDRO.enProductType> oEntities = oBrl.GetList();
+                List<EdlDRO.enProductType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

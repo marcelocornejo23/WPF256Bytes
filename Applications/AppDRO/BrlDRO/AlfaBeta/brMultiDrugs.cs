@@ -10,13 +10,13 @@ namespace BrlDRO.AlfaBeta
     public class brMultiDrugs
     {
         #region GetList
-        public List<EdlDRO.AlfaBeta.enMultiDrug> GetList()
+        public List<EdlDRO.AlfaBeta.enMultiDrug> GetList(string UserLog)
         {
             List<EdlDRO.AlfaBeta.enMultiDrug> oEntities = new List<EdlDRO.AlfaBeta.enMultiDrug>();
             try
             {
                 DalDRO.AlfaBeta.daMultiDrugs oDal = new DalDRO.AlfaBeta.daMultiDrugs();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.AlfaBeta.enMultiDrug oEntity = new EdlDRO.AlfaBeta.enMultiDrug();

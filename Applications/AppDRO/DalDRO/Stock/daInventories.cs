@@ -11,7 +11,6 @@ namespace DalDRO
     {
         public daInventories()
         {
-            spGetList = "[sto].[uspGetInventories]";
             spGetData = "[sto].[uspGetDocsInventories]";
             spAddData = "[sto].[uspAddDocsInventories]";
             spUpdData = "[sto].[uspUpdDocsInventories]";

@@ -67,14 +67,28 @@ GO
 
 
 Create Procedure [log].[uspGetCarriers]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select a.CarrierID,a.Name,a.Active,a.OwnCarrier,
-		a.DirDispatch,a.DCarrierID
-		From [log].[Carriers] a
-		Where a.Enabled=1
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.CarrierID,a.Name,a.Active,a.OwnCarrier,
+			a.DirDispatch,a.DCarrierID
+			From [log].[Carriers] a
+			Where a.Enabled=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
+
 
 Create Procedure [log].[uspGetCarriersDispatch]
 As

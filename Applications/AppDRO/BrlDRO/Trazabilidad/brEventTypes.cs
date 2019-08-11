@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brEventTypes
     {
         #region GetList
-        public List<EdlDRO.enEventType> GetList()
+        public List<EdlDRO.enEventType> GetList(string UserLog)
         {
             List<EdlDRO.enEventType> oEntities = new List<EdlDRO.enEventType>();
             try
             {
                 DalDRO.daEventTypes oDal = new DalDRO.daEventTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enEventType oEntity = new EdlDRO.enEventType();

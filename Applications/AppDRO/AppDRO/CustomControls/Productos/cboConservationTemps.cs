@@ -19,7 +19,7 @@ namespace AppDRO
             BrlDRO.brConservationTemps oBrl = new BrlDRO.brConservationTemps();
             try
             {
-                List<EdlDRO.enConservationTemp> oEntities = oBrl.GetList();
+                List<EdlDRO.enConservationTemp> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

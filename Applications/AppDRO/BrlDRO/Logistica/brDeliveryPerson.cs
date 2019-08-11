@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brDeliveryPerson
     {
         #region GetList
-        public List<EdlDRO.enDeliveryPerson> GetList()
+        public List<EdlDRO.enDeliveryPerson> GetList(string UserLog)
         {
             List<EdlDRO.enDeliveryPerson> oEntities = new List<EdlDRO.enDeliveryPerson>();
             try
             {
                 DalDRO.daDeliveryPerson oDal = new DalDRO.daDeliveryPerson();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enDeliveryPerson oEntity = new EdlDRO.enDeliveryPerson();

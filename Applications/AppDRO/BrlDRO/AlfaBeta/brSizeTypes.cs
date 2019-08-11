@@ -10,13 +10,13 @@ namespace BrlDRO.AlfaBeta
     public class brSizeTypes
     {
         #region GetList
-        public List<EdlDRO.AlfaBeta.enSizeType> GetList()
+        public List<EdlDRO.AlfaBeta.enSizeType> GetList(string UserLog)
         {
             List<EdlDRO.AlfaBeta.enSizeType> oEntities = new List<EdlDRO.AlfaBeta.enSizeType>();
             try
             {
                 DalDRO.AlfaBeta.daSizeTypes oDal = new DalDRO.AlfaBeta.daSizeTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.AlfaBeta.enSizeType oEntity = new EdlDRO.AlfaBeta.enSizeType();

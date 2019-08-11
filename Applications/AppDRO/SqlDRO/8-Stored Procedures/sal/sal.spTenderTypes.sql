@@ -19,11 +19,24 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [sal].[uspGetTenderTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select TenderTypeID,Name,Active
-		From [sal].[TenderTypes]
-		Where Enabled=1
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select TenderTypeID,Name,Active
+			From [sal].[TenderTypes]
+			Where Enabled=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

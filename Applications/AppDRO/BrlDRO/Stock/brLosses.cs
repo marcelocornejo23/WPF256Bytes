@@ -8,39 +8,6 @@ using System.Linq;
 
 namespace BrlDRO
 {
-    public class brLosses
-    {
-        #region GetList
-        public List<EdlDRO.enLosses> GetList()
-        {
-            List<EdlDRO.enLosses> oEntities = new List<EdlDRO.enLosses>();
-            try
-            {
-                DalDRO.daLosses oDal = new DalDRO.daLosses();
-                DataTable dt = oDal.GetList();
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.enLosses oEntity = new EdlDRO.enLosses();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
-                    oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
-                    oEntity.Detour = dr["Detour"].ToString().Trim();
-                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
-                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
     public class brDocsLosses : Brl256.brDocs
     {
         public brDocsLosses()

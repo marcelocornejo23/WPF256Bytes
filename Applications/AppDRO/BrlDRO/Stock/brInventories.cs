@@ -8,40 +8,6 @@ using System.Linq;
 
 namespace BrlDRO
 {
-    public class brInventories
-    {
-        #region GetList
-        public List<EdlDRO.enInventories> GetList()
-        {
-            List<EdlDRO.enInventories> oEntities = new List<EdlDRO.enInventories>();
-            try
-            {
-                DalDRO.daInventories oDal = new DalDRO.daInventories();
-                DataTable dt = oDal.GetList();
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.enInventories oEntity = new EdlDRO.enInventories();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
-                    oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
-                    oEntity.Detour = dr["Detour"].ToString().Trim();
-                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
-                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
     public class brDocsInventories : Brl256.brDocs
     {
         public brDocsInventories()

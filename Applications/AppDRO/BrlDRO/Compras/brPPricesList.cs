@@ -11,13 +11,13 @@ namespace BrlDRO.Compras
     public class brPPricesList
     {
         #region GetList
-        public List<EdlDRO.Compras.enPPricesList> GetList()
+        public List<EdlDRO.Compras.enPPricesList> GetList(string UserLog)
         {
             List<EdlDRO.Compras.enPPricesList> oEntities = new List<EdlDRO.Compras.enPPricesList>();
             try
             {
                 DalDRO.daPPricesList oDal = new DalDRO.daPPricesList();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Compras.enPPricesList oEntity = new EdlDRO.Compras.enPPricesList();

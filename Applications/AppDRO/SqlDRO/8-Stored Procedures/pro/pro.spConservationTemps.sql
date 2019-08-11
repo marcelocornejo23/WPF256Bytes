@@ -19,12 +19,26 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [pro].[uspGetConservationTemps]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select CTempID,Name,Note
-		From [pro].[ConservationTemps]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select CTempID,Name,Note
+			From [pro].[ConservationTemps]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
+
 
 Create Procedure [pro].[uspAddCrudConservationTemps]
 (

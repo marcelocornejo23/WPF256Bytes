@@ -19,7 +19,7 @@ namespace AppDRO.Trazabilidad
             BrlDRO.Trazabilidad.brPanelGroups oBrl = new BrlDRO.Trazabilidad.brPanelGroups();
             try
             {
-                List<EdlDRO.Trazabilidad.enPanelGroup> oEntities = oBrl.GetList();
+                List<EdlDRO.Trazabilidad.enPanelGroup> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

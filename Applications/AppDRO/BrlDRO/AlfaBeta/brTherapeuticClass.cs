@@ -10,13 +10,13 @@ namespace BrlDRO.AlfaBeta
     public class brTherapeuticClass
     {
         #region GetList
-        public List<EdlDRO.AlfaBeta.enTherapeuticClass> GetList()
+        public List<EdlDRO.AlfaBeta.enTherapeuticClass> GetList(string UserLog)
         {
             List<EdlDRO.AlfaBeta.enTherapeuticClass> oEntities = new List<EdlDRO.AlfaBeta.enTherapeuticClass>();
             try
             {
                 DalDRO.AlfaBeta.daTherapeuticClass oDal = new DalDRO.AlfaBeta.daTherapeuticClass();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.AlfaBeta.enTherapeuticClass oEntity = new EdlDRO.AlfaBeta.enTherapeuticClass();

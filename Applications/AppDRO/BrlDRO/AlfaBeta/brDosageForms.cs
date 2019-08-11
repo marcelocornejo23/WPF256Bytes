@@ -10,13 +10,13 @@ namespace BrlDRO.AlfaBeta
     public class brDosageForms
     {
         #region GetList
-        public List<EdlDRO.AlfaBeta.enDosageForm> GetList()
+        public List<EdlDRO.AlfaBeta.enDosageForm> GetList(string UserLog)
         {
             List<EdlDRO.AlfaBeta.enDosageForm> oEntities = new List<EdlDRO.AlfaBeta.enDosageForm>();
             try
             {
                 DalDRO.AlfaBeta.daDosageForms oDal = new DalDRO.AlfaBeta.daDosageForms();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.AlfaBeta.enDosageForm oEntity = new EdlDRO.AlfaBeta.enDosageForm();

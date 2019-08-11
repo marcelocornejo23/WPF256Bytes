@@ -19,7 +19,7 @@ namespace AppDRO
             BrlDRO.brIncludeTypes oBrl = new BrlDRO.brIncludeTypes();
             try
             {
-                List<EdlDRO.enIncludeType> oEntities = oBrl.GetList();
+                List<EdlDRO.enIncludeType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

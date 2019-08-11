@@ -11,7 +11,6 @@ namespace DalDRO.Compras
     {
         public daQuoteRequests()
         {
-            spGetList = "[pur].[uspGetQuoteRequests]";
             spGetData = "[pur].[uspGetDocsQuoteRequests]";
             spAddData = "[pur].[uspAddDocsQuoteRequests]";
             spUpdData = "[pur].[uspUpdDocsQuoteRequests]";

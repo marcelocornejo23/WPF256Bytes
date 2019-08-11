@@ -10,13 +10,13 @@ namespace BrlDRO.AlfaBeta
     public class brUnitTypes
     {
         #region GetList
-        public List<EdlDRO.AlfaBeta.enUnitType> GetList()
+        public List<EdlDRO.AlfaBeta.enUnitType> GetList(string UserLog)
         {
             List<EdlDRO.AlfaBeta.enUnitType> oEntities = new List<EdlDRO.AlfaBeta.enUnitType>();
             try
             {
                 DalDRO.AlfaBeta.daUnitTypes oDal = new DalDRO.AlfaBeta.daUnitTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.AlfaBeta.enUnitType oEntity = new EdlDRO.AlfaBeta.enUnitType();

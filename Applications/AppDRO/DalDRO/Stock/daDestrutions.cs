@@ -11,7 +11,6 @@ namespace DalDRO
     {
         public daDestructions()
         {
-            spGetList = "[sto].[uspGetDestructions]";
             spGetData = "[sto].[uspGetDocsDestructions]";
             spAddData = "[sto].[uspAddDocsDestructions]";
             spDelData = "[sto].[uspDelDocsDestructions]";

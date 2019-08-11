@@ -8,39 +8,6 @@ using System.Linq;
 
 namespace BrlDRO
 {
-    public class brTransfers
-    {
-        #region GetList
-        public List<EdlDRO.enTransfers> GetList()
-        {
-            List<EdlDRO.enTransfers> oEntities = new List<EdlDRO.enTransfers>();
-            try
-            {
-                DalDRO.daTransfers oDal = new DalDRO.daTransfers();
-                DataTable dt = oDal.GetList();
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.enTransfers oEntity = new EdlDRO.enTransfers();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
-                    oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
-                    oEntity.Detour = dr["Detour"].ToString().Trim();
-                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
-                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
     public class brDocsTransfers : Brl256.brDocs
     {
         public brDocsTransfers()

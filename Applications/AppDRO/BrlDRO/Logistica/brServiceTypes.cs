@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brServiceTypes
     {
         #region GetList
-        public List<EdlDRO.enServiceType> GetList()
+        public List<EdlDRO.enServiceType> GetList(string UserLog)
         {
             List<EdlDRO.enServiceType> oEntities = new List<EdlDRO.enServiceType>();
             try
             {
                 DalDRO.daServiceTypes oDal = new DalDRO.daServiceTypes();
-                DataTable dt = oDal.GetList();
+                DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enServiceType oEntity = new EdlDRO.enServiceType();
