@@ -280,6 +280,57 @@ namespace EdlWPF
     }
     #endregion
 
+    public class rgPermission : Edl256.cmRegs
+    {
+        #region Properties
+        private int _userid;
+        private int _padid;
+        private int _usergroupid;
+        private int _userlevelid;
+        private int _suserid;
+        public int UserID
+        {
+            get { return _userid; }
+            set
+            {
+                _userid = value;
+                _suserid = _userid;
+                RaisePropertyChanged("UserID");
+                RaisePropertyChanged("SUserID");
+            }
+        }
+        public int UserGroupID
+        {
+            get { return _usergroupid; }
+            set { _usergroupid = value; RaisePropertyChanged("UserGroupID"); }
+        }
+        public int UserLevelID
+        {
+            get { return _userlevelid; }
+            set { _userlevelid = value;  RaisePropertyChanged("UserLevelID");  }
+        }
+        public int PadID
+        {
+            get { return _padid; }
+            set { _padid = value; RaisePropertyChanged("PadID"); }
+        }
+        public int SUserID
+        {
+            get { return _suserid; }
+            set { _suserid = value; RaisePropertyChanged("SUserID"); }
+        }
+        #endregion
+
+        public Edl256.FullObservableCollection<dgPermission> Permissions = new Edl256.FullObservableCollection<dgPermission>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Permissions != null) Permissions.Clear();
+        }
+        #endregion
+    }
+
     #region rfPermission
 
     public class rfPermission : Edl256.cmReps

@@ -12,7 +12,7 @@
         Style="{DynamicResource GridChildFormStyle}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="10px"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <my:ccCboUsers Grid.Row="0" x:Name="UserID" 
@@ -27,12 +27,32 @@
             cntMargin="610,0,0,0" 
             valQueryWidth="100" valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
+
+        <my:ccCboUserGroups Grid.Row="1" x:Name="UserGroupID" 
+            Key="Grupo:" cntTabOrder="5" 
+            valWidth="200" lblWidth="50"
+            cntMargin="10,0,0,0" 
+            valQueryWidth="100" valBinding="True"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboUserLevels Grid.Row="1" x:Name="UserLevelID" 
+            Key="Nivel:" cntTabOrder="5" 
+            valWidth="190" lblWidth="40"
+            cntMargin="255,0,0,0" 
+            valQueryWidth="100" valBinding="True"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboUsers Grid.Row="1" x:Name="SUserID" 
+            Key="Usuario:" cntTabOrder="5" 
+            valWidth="200" lblWidth="50"
+            cntMargin="600,0,0,0" cboActiveOnly="true"
+            valQueryWidth="100" valBinding="True"
+            Style="{DynamicResource RbvComboBoxStyle}"/>        
+
         <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
             Content="BUSCAR" ToolTip="Buscar"         
             Width="70" Margin="885,0,10,0" 
             Click="btnBegin_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
-        <cc:ccDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
+        <cc:ccDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,10,10,0"
             Width="940" Height="490" CanUserAddRows="False"
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             MouseRightButtonUp="dtgParent_MouseRightButtonUp"                       

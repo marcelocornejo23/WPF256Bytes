@@ -33,6 +33,11 @@
             cntMargin="510,0,0,0" 
             valQueryWidth="100" valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
+        <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
+            Content="BUSCAR" ToolTip="Buscar"         
+            Width="70" Margin="785,0,10,0" 
+            Click="btnBegin_Click" VerticalAlignment="Top"           
+            Style="{DynamicResource ButtonStyle}"/>
 
         <my:ccCboUserLevels Grid.Row="1" x:Name="SUserLevelID" 
             Key="Nivel:" cntTabOrder="5" 
@@ -40,12 +45,7 @@
             cntMargin="255,0,0,0" 
             valQueryWidth="100" valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
-            Content="BUSCAR" ToolTip="Buscar"         
-            Width="70" Margin="785,0,10,0" 
-            Click="btnBegin_Click" VerticalAlignment="Top"           
-            Style="{DynamicResource ButtonStyle}"/>        
-        
+           
         <cc:ccDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,10,10,0" 
             Width="840" Height="490" CanUserAddRows="False" 
             MouseDoubleClick="dtgParent_MouseDoubleClick"
