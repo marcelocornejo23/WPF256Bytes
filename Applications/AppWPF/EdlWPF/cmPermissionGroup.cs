@@ -160,7 +160,7 @@ namespace EdlWPF
         public bool IsEnabledR
         {
             get { return _isenabledr; }
-            set { _isenabledr = value; RaisePropertyChanged("IsEnableR"); }
+            set { _isenabledr = value; RaisePropertyChanged("IsEnabledR"); }
         }
         public bool IsEnabledI
         {
@@ -184,4 +184,40 @@ namespace EdlWPF
         }
     }
     #endregion
+
+    public class rgPermissionGroup: Edl256.cmRegs
+    {
+        #region Properties
+        private int _usergroupid;
+        private int _userlevelid;
+        private int _padid;
+        private int _susergroupid;
+        private int _suserlevelid;
+        private int _spadid;
+        public int UserGroupID
+        {
+            get { return _usergroupid; }
+            set { _usergroupid = value; RaisePropertyChanged("UserGroupID"); }
+        }
+        public int UserLevelID
+        {
+            get { return _userlevelid; }
+            set { _userlevelid = value; RaisePropertyChanged("UserLevelID"); }
+        }
+        public int PadID
+        {
+            get { return _padid; }
+            set { _padid = value; RaisePropertyChanged("PadID"); }
+        }
+        #endregion
+
+        public Edl256.FullObservableCollection<dgPermissionGroup> Permissions = new Edl256.FullObservableCollection<dgPermissionGroup>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Permissions != null) Permissions.Clear();
+        }
+        #endregion
+    }
 }

@@ -62,9 +62,9 @@ namespace Wpf256.CustomControls
 
         #region Static Generic Show Methods
         [SecurityCritical]
-        public static void Show(string header)
+        public static void Show(string content)
         {
-            Show(header, null, null, null, TaskDialogIcon.None, TaskDialogIcon.None);
+            Show(null, content, null, null, TaskDialogIcon.None, TaskDialogIcon.None);
         }
         [SecurityCritical]
         public static void Show(string header, string content)
@@ -72,9 +72,9 @@ namespace Wpf256.CustomControls
             Show(header, content, null, null, TaskDialogIcon.None, TaskDialogIcon.None);
         }
         [SecurityCritical]
-        public static void Show(string header, TaskDialogIcon icon)
+        public static void Show(string content, TaskDialogIcon icon)
         {
-            Show(header, null, null, null, icon, TaskDialogIcon.None);
+            Show(null, content, null, null, icon, TaskDialogIcon.None);
         }
         [SecurityCritical]
         public static void Show(string header, string content, TaskDialogIcon icon)
@@ -98,7 +98,7 @@ namespace Wpf256.CustomControls
                 TaskDialogButton = TaskDialogButton.Ok,
                 DefaultResult = TaskDialogResult.None,
                 HeaderIcon = headerIcon,
-                Header = header,
+                Header = header == null ? "ALERTA DEL SISTEMA" : header,
                 Content = content,
                 Detail = detail,
                 Footer = footer,
@@ -133,9 +133,9 @@ namespace Wpf256.CustomControls
 
         #region Static Generic ShowCancelOk Methods
         [SecurityCritical]
-        public static MessageBoxResult ShowCancelOk(string ok, string header)
+        public static MessageBoxResult ShowCancelOk(string ok, string content)
         {
-            return ShowOkCancel(ok, header, null, null, null, TaskDialogResult.Button2, TaskDialogIcon.None, TaskDialogIcon.None);
+            return ShowOkCancel(ok, null, content, null, null, TaskDialogResult.Button2, TaskDialogIcon.None, TaskDialogIcon.None);
         }
         [SecurityCritical]
         public static MessageBoxResult ShowCancelOk(string ok, string header, string content)
@@ -143,9 +143,9 @@ namespace Wpf256.CustomControls
             return ShowOkCancel(ok, header, content, null, null, TaskDialogResult.Button2, TaskDialogIcon.None, TaskDialogIcon.None);
         }
         [SecurityCritical]
-        public static MessageBoxResult ShowCancelOk(string ok, string header, TaskDialogIcon icon)
+        public static MessageBoxResult ShowCancelOk(string ok, string content, TaskDialogIcon icon)
         {
-            return ShowOkCancel(ok, header, null, null, null, TaskDialogResult.Button2, icon, TaskDialogIcon.None);
+            return ShowOkCancel(ok, null, content, null, null, TaskDialogResult.Button2, icon, TaskDialogIcon.None);
         }
         [SecurityCritical]
         public static MessageBoxResult ShowCancelOk(string ok, string header, string content, TaskDialogIcon icon)
@@ -161,9 +161,9 @@ namespace Wpf256.CustomControls
 
         #region Static Generic ShowOkCancel Methods
         [SecurityCritical]
-        public static MessageBoxResult ShowOkCancel(string ok, string header)
+        public static MessageBoxResult ShowOkCancel(string ok, string content)
         {
-            return ShowOkCancel(ok, header, null, null, null, TaskDialogResult.Button1, TaskDialogIcon.None, TaskDialogIcon.None);
+            return ShowOkCancel(ok, null, content, null, null, TaskDialogResult.Button1, TaskDialogIcon.None, TaskDialogIcon.None);
         }
         [SecurityCritical]
         public static MessageBoxResult ShowOkCancel(string ok, string header, string content)
@@ -171,9 +171,9 @@ namespace Wpf256.CustomControls
             return ShowOkCancel(ok, header, content, null, null, TaskDialogResult.Button1, TaskDialogIcon.None, TaskDialogIcon.None);
         }
         [SecurityCritical]
-        public static MessageBoxResult ShowOkCancel(string ok, string header, TaskDialogIcon icon)
+        public static MessageBoxResult ShowOkCancel(string ok, string content, TaskDialogIcon icon)
         {
-            return ShowOkCancel(ok, header, null, null, null, TaskDialogResult.Button1, icon, TaskDialogIcon.None);
+            return ShowOkCancel(ok, null, content, null, null, TaskDialogResult.Button1, icon, TaskDialogIcon.None);
         }
         [SecurityCritical]
         public static MessageBoxResult ShowOkCancel(string ok, string header, string content, TaskDialogIcon icon)
@@ -199,7 +199,7 @@ namespace Wpf256.CustomControls
                 Button2Text = "Cancelar",
                 DefaultResult = defaultResult,
                 HeaderIcon = headerIcon,
-                Header = header,
+                Header = header == null ? "ALERTA DEL SISTEMA" : header,
                 Content = content,
                 Detail = detail,
                 Footer = footer,
@@ -237,9 +237,9 @@ namespace Wpf256.CustomControls
 
         #region Static Generic ShowNoYes Methods
         [SecurityCritical]
-        public static MessageBoxResult ShowNoYes(string header)
+        public static MessageBoxResult ShowNoYes(string content)
         {
-            return ShowYesNo(header, null, null, null, TaskDialogResult.Button2, TaskDialogIcon.Question, TaskDialogIcon.None);
+            return ShowYesNo(null, content, null, null, TaskDialogResult.Button2, TaskDialogIcon.Question, TaskDialogIcon.None);
         }
         [SecurityCritical]
         public static MessageBoxResult ShowNoYes(string header, string content)
@@ -247,9 +247,9 @@ namespace Wpf256.CustomControls
             return ShowYesNo(header, content, null, null, TaskDialogResult.Button2, TaskDialogIcon.Question, TaskDialogIcon.None);
         }
         [SecurityCritical]
-        public static MessageBoxResult ShowNoYes(string header, TaskDialogIcon icon)
+        public static MessageBoxResult ShowNoYes(string content, TaskDialogIcon icon)
         {
-            return ShowYesNo(header, null, null, null, TaskDialogResult.Button2, icon, TaskDialogIcon.None);
+            return ShowYesNo(null, content, null, null, TaskDialogResult.Button2, icon, TaskDialogIcon.None);
         }
         [SecurityCritical]
         public static MessageBoxResult ShowNoYes(string header, string content, TaskDialogIcon icon)
@@ -265,9 +265,9 @@ namespace Wpf256.CustomControls
 
         #region Static Generic ShowYesNo Methods
         [SecurityCritical]
-        public static MessageBoxResult ShowYesNo(string header)
+        public static MessageBoxResult ShowYesNo(string content)
         {
-            return ShowYesNo(header, null, null, null, TaskDialogResult.Button1, TaskDialogIcon.Question, TaskDialogIcon.None);
+            return ShowYesNo(null, content, null, null, TaskDialogResult.Button1, TaskDialogIcon.Question, TaskDialogIcon.None);
         }
         [SecurityCritical]
         public static MessageBoxResult ShowYesNo(string header, string content)
@@ -275,9 +275,9 @@ namespace Wpf256.CustomControls
             return ShowYesNo(header, content, null, null, TaskDialogResult.Button1, TaskDialogIcon.Question, TaskDialogIcon.None);
         }
         [SecurityCritical]
-        public static MessageBoxResult ShowYesNo(string header, TaskDialogIcon icon)
+        public static MessageBoxResult ShowYesNo(string content, TaskDialogIcon icon)
         {
-            return ShowYesNo(header, null, null, null, TaskDialogResult.Button1, icon, TaskDialogIcon.None);
+            return ShowYesNo(null, content, null, null, TaskDialogResult.Button1, icon, TaskDialogIcon.None);
         }
         [SecurityCritical]
         public static MessageBoxResult ShowYesNo(string header, string content, TaskDialogIcon icon)
@@ -303,7 +303,7 @@ namespace Wpf256.CustomControls
                 Button2Text = "No",
                 DefaultResult = defaultResult,
                 HeaderIcon = headerIcon,
-                Header = header,
+                Header = header == null ? "ALERTA DEL SISTEMA" : header,
                 Content = content,
                 Detail = detail,
                 Footer = footer,
@@ -342,9 +342,9 @@ namespace Wpf256.CustomControls
 
         #region Static Generic ShowYesNoCancel Methods
         [SecurityCritical]
-        public static MessageBoxResult ShowYesNoCancel(string header, MessageBoxResult defaultResult)
+        public static MessageBoxResult ShowYesNoCancel(string content, MessageBoxResult defaultResult)
         {
-            return ShowYesNoCancel(header, null, null, null, defaultResult, TaskDialogIcon.Question, TaskDialogIcon.None);
+            return ShowYesNoCancel(null, content, null, null, defaultResult, TaskDialogIcon.Question, TaskDialogIcon.None);
         }
         [SecurityCritical]
         public static MessageBoxResult ShowYesNoCancel(string header, string content, MessageBoxResult defaultResult)
@@ -352,9 +352,9 @@ namespace Wpf256.CustomControls
             return ShowYesNoCancel(header, content, null, null, defaultResult, TaskDialogIcon.Question, TaskDialogIcon.None);
         }
         [SecurityCritical]
-        public static MessageBoxResult ShowYesNoCancel(string header, MessageBoxResult defaultResult, TaskDialogIcon icon)
+        public static MessageBoxResult ShowYesNoCancel(string content, MessageBoxResult defaultResult, TaskDialogIcon icon)
         {
-            return ShowYesNoCancel(header, null, null, null, defaultResult, icon, TaskDialogIcon.None);
+            return ShowYesNoCancel(null, content, null, null, defaultResult, icon, TaskDialogIcon.None);
         }
         [SecurityCritical]
         public static MessageBoxResult ShowYesNoCancel(string header, string content, MessageBoxResult defaultResult, TaskDialogIcon icon)
@@ -396,7 +396,7 @@ namespace Wpf256.CustomControls
                 Button3Text = "Cancelar",
                 DefaultResult = defaultButton,
                 HeaderIcon = headerIcon,
-                Header = header,
+                Header = header == null ? "ALERTA DEL SISTEMA" : header,
                 Content = content,
                 Detail = detail,
                 Footer = footer,
@@ -444,9 +444,9 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region Static ShowWarning Method
-        public static void ShowWarning(string header)
+        public static void ShowWarning(string content)
         {
-            ShowWarning(header, null, null);
+            ShowWarning(null, content, null);
         }
         public static void ShowWarning(string header, string content)
         {
@@ -463,7 +463,7 @@ namespace Wpf256.CustomControls
                 TaskDialogButton = TaskDialogButton.Ok,
                 DefaultResult = TaskDialogResult.None,
                 HeaderIcon = TaskDialogIcon.Warning,
-                Header = header,
+                Header = header == null ? "ALERTA DEL SISTEMA" : header,
                 Content = content,
                 Detail = detail,
                 SystemSound = TaskDialogSound.Exclamation,
@@ -494,15 +494,15 @@ namespace Wpf256.CustomControls
         {
             string numbermsg = "";
             string detailmsg = "";
-            string[] RetVal= CustomMessage(exception.Message);
+            string[] RetVal = CustomMessage(exception.Message);
             string errormsg = RetVal[0];
-            if (errormsg.Substring(0,8)=="Error Nº")
+            if (errormsg.Substring(0, 8) == "Error Nº")
             {
                 errormsg = errormsg.Replace("Message ", "");
                 detailmsg = errormsg;
                 errormsg = errormsg.Substring(errormsg.LastIndexOf("Error Nº"), errormsg.Length - errormsg.LastIndexOf("Error Nº"));
                 errormsg = errormsg.Substring(0, errormsg.IndexOf(", Number")).ToUpper(); ;
-                numbermsg = BaseHelper.LSpace(errormsg.Substring(0, 17),30);
+                numbermsg = BaseHelper.LSpace(errormsg.Substring(0, 17), 30);
                 errormsg = errormsg.Substring(19, errormsg.Length - 19);
             }
             TaskDialog td = new TaskDialog
@@ -510,11 +510,11 @@ namespace Wpf256.CustomControls
                 TaskDialogButton = TaskDialogButton.Ok,
                 DefaultResult = TaskDialogResult.None,
                 HeaderIcon = TaskDialogIcon.Error,
-                Header = RetVal[1]!=""? RetVal[1]:header,
+                Header = RetVal[1] != "" ? RetVal[1] : header,
                 Content = errormsg,
-                Detail = detailmsg.Length==0? exception.StackTrace: detailmsg + Environment.NewLine + Environment.NewLine + exception.StackTrace,
+                Detail = detailmsg.Length == 0 ? exception.StackTrace : detailmsg + Environment.NewLine + Environment.NewLine + exception.StackTrace,
                 SystemSound = TaskDialogSound.Hand,
-                ToggleButtonTexts = new TaskDialogToggleButtonTexts { ExpandText = "Ver Traza del Error"+numbermsg, CollapseText = "Ocultar Traza del Error"+numbermsg }
+                ToggleButtonTexts = new TaskDialogToggleButtonTexts { ExpandText = "Ver Traza del Error" + numbermsg, CollapseText = "Ocultar Traza del Error" + numbermsg }
             };
             TaskDialogWindow window = td.TaskDialogWindow;
             td.DialogType = TaskDialogType.Exception;
@@ -526,9 +526,9 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region Static ShowPassword Method
-        public static void ShowPassword(cnChildForm ucParent, string header)
+        public static void ShowPassword(cnChildForm ucParent, string content)
         {
-            ShowPassword(ucParent, header, null, null);
+            ShowPassword(ucParent, null, content, null);
         }
         public static void ShowPassword(cnChildForm ucParent, string header, string content)
         {
@@ -542,12 +542,12 @@ namespace Wpf256.CustomControls
         {
             TaskDialog td = new TaskDialog
             {
-                MaxWidth=340,
-                HasPassword=true,
+                MaxWidth = 340,
+                HasPassword = true,
                 TaskDialogButton = TaskDialogButton.Ok,
                 DefaultResult = TaskDialogResult.None,
                 HeaderIcon = TaskDialogIcon.Key,
-                Header = header,
+                Header = header == null ? "ALERTA DEL SISTEMA" : header,
                 Content = content,
                 Detail = detail,
                 SystemSound = TaskDialogSound.Exclamation,
@@ -565,7 +565,7 @@ namespace Wpf256.CustomControls
             //DE UNA FACTURA EL MENSAJE DEBERA CONTENER LOS DATOS IMPORTANTE DE LA MISMA, COMO
             //TAMBIEN FECHA, HORA Y USUARIO QUE DESBLOQUEO
             //WINLOGON DEBERA DEBOLVER EL USERNAME Y USERLEVELID DEL USUARIO QUE DESBLOQUEO
-            if(ucParent!=null)
+            if (ucParent != null)
             {
                 td.MenuID = ucParent.MenuID;
                 td.AlertUserLevelID = ucParent._AlertUserLevelID;
@@ -669,7 +669,7 @@ namespace Wpf256.CustomControls
         private static void Focus(UIElement element)
         {
             ThreadPool.QueueUserWorkItem(
-                delegate(object foo)
+                delegate (object foo)
                 {
                     int count = 10; // loop a maximum of 10 times
                     UIElement uiElement = (UIElement)foo;
@@ -2064,7 +2064,7 @@ namespace Wpf256.CustomControls
             string[] RetVal = new string[2];
             RetVal[0] = Message;
             RetVal[1] = "";
-            if(RetVal[0].ToLower().Contains("while establishing a connection to sql server"))
+            if (RetVal[0].ToLower().Contains("while establishing a connection to sql server"))
             {
                 RetVal[0] = "NO SE HA PODIDO ESTABLECER LA CONEXION CON EL SERVIDOR";
                 RetVal[1] = "ERROR AL INTENTAR ACCEDER A LA BASE DE DATOS";

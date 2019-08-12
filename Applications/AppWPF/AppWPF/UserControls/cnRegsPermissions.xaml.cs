@@ -70,6 +70,11 @@ namespace AppWPF
             {
                 int PadNameID = Wpf256.InpcHelper.GetValuePropertyInt(_oEntContext, "PadID");
                 int UserNameID = Wpf256.InpcHelper.GetValuePropertyInt(_oEntContext, "UserID");
+                if(UserNameID==0)
+                {
+                    Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UN USUARIO");
+                    return;
+                }
                 dtgParent.ItemsSource = "";
                 _oEntCollection.Clear();
                 BrlWPF.brRegsPermissions oBiz = new BrlWPF.brRegsPermissions();
@@ -182,6 +187,7 @@ namespace AppWPF
                                     i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
                                     i.IsEnabledI = Enabled; i.IsEnabledU = Enabled;
                                     i.IsEnabledD = Enabled; i.IsEnabledS = Enabled;
+                                    i.IsShortCut = !Enabled ? false : i.IsShortCut;
                                 });
                             break;
                         case 1:
@@ -272,10 +278,11 @@ namespace AppWPF
                     DataGridCell cell = dep as DataGridCell;
                     int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
                     int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
+                    int PadID = _oEntCollection[IndexRow].PadID;
+                    int MenuID = _oEntCollection[IndexRow].MenuID;
                     switch (IndexCol)
                     {
                         case 0:
-                            int PadID = _oEntCollection[IndexRow].PadID;
                             if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
                             {
                                 _oEntCollection.Where(w => w.PadID == PadID).ToList().
@@ -285,28 +292,29 @@ namespace AppWPF
                                     i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
                                     i.IsEnabledI = Enabled; i.IsEnabledU = Enabled;
                                     i.IsEnabledD = Enabled; i.IsEnabledS = Enabled;
+                                    i.IsShortCut = !Enabled ? false : i.IsShortCut;
                                 });
                             }
                             else
                             {
-                                _oEntCollection.Where(w => w.PadID == PadID).ToList().
-                                ForEach(i => {
-                                    i.IsVisible = Enabled; i.IsEnabled = Enabled;
-                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
-                                });
-                            }
-                            break;
-                        case 1:
-                            int MenuID = _oEntCollection[IndexRow].MenuID;
-                            if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
-                            {
                                 _oEntCollection.Where(w => w.MenuID == MenuID).ToList().
-                                ForEach(i =>
-                                {
+                                ForEach(i => {
                                     i.IsVisible = Enabled; i.IsEnabled = Enabled;
                                     i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
                                     i.IsEnabledI = Enabled; i.IsEnabledU = Enabled;
                                     i.IsEnabledD = Enabled; i.IsEnabledS = Enabled;
+                                    i.IsShortCut = !Enabled ? false : i.IsShortCut;
+                                });
+                            }
+                            break;
+                        case 1:
+                            if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
+                            {
+                                _oEntCollection.Where(w => w.PadID == PadID).ToList().
+                                ForEach(i =>
+                                {
+                                    i.IsVisible = Enabled; i.IsEnabled = Enabled;
+                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
                                 });
                             }
                             else
@@ -322,8 +330,6 @@ namespace AppWPF
                     }
                 }
             }
-            dtgParent.ItemsSource = "";
-            dtgParent.ItemsSource = _collectionView;
         }
         #endregion
     }

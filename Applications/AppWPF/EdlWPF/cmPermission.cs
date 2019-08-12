@@ -255,7 +255,7 @@ namespace EdlWPF
         public bool IsEnabledR
         {
             get { return _isenabledr; }
-            set { _isenabledr = value; RaisePropertyChanged("IsEnableR"); }
+            set { _isenabledr = value; RaisePropertyChanged("IsEnabledR"); }
         }
         public bool IsEnabledI
         {

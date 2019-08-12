@@ -61,7 +61,7 @@
             </DataGrid.Columns>
         </cc:ccDataGrid>
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,10,10,0"
-            Width="687" Height="200" 
+            Width="687" Height="200" cntIsRequired="False"
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             DataGridCellValue="dtgParent_DataGridCellValue"
             DataGridRowDelete="dtgParent_DataGridRowDelete"

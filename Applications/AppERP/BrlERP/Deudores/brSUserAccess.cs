@@ -47,7 +47,7 @@ namespace BrlERP.Deudores
                         oEntities.Add(oEntity);
                     }
                 }
-                Entity.Groups.AddRange(oGroups.OrderBy(x => x.EntityName));
+                Entity.Groups.AddRange(oGroups.OrderBy(x => x.GroupName).ThenBy(x=>x.EntityName));
                 string groupname = "";
                 int alternationindex = 1;
                 for (int i = 0; i < Entity.Groups.Count; i++)
