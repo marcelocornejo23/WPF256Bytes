@@ -25,7 +25,7 @@ namespace AppWPF
 
         public cnRegsPermisGroup()
         {
-            _oEntContext = new EdlWPF.cmPermissionGroup();
+            _oEntContext = new EdlWPF.rgPermissionGroup();
             Loaded += OnLoaded;
             InitializeComponent();
         }
@@ -51,9 +51,10 @@ namespace AppWPF
             try
             {
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
-                PadID.IsEnabled = true;
                 UserGroupID.IsEnabled = true;
                 UserLevelID.IsEnabled = true;
+                PadID.IsEnabled = true;
+                SUserLevelID.IsEnabled = true;
                 dtgParent.IsEnabled = false;
                 dtgParent.ItemsSource = "";
                 _oEntCollection.Clear();
@@ -70,10 +71,8 @@ namespace AppWPF
         {
             try
             {
-                int PadNameID = Wpf256.InpcHelper.GetValuePropertyInt(_oEntContext, "PadID");
-                int UserGroupNameID = Wpf256.InpcHelper.GetValuePropertyInt(_oEntContext, "UserGroupID");
-                int UserLevelNameID = Wpf256.InpcHelper.GetValuePropertyInt(_oEntContext, "UserLevelID");
-                if (UserGroupNameID == 0 || UserLevelNameID==0)
+                EdlWPF.rgPermissionGroup obj = (EdlWPF.rgPermissionGroup)_oEntContext;
+                if (obj.UserGroupID == 0 || obj.UserLevelID == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UN GRUPO Y SU NIVEL DE ACCESO");
                     return;
@@ -81,7 +80,12 @@ namespace AppWPF
                 dtgParent.ItemsSource = "";
                 _oEntCollection.Clear();
                 BrlWPF.brRegsPermissionGroups oBiz = new BrlWPF.brRegsPermissionGroups();
-                oBiz.GetData(_oEntCollection, PadNameID, UserGroupNameID, UserLevelNameID, Wpf256.bcApplication._UserLog);
+                oBiz.GetData(_oEntCollection, obj.UserGroupID, obj.SUserLevelID, obj.PadID, Wpf256.bcApplication._UserLog);
+                _oEntCollection.ToList().
+                    ForEach(i =>
+                    {
+                        i.UserLevelID = obj.UserLevelID;
+                    });
                 _collectionView = new ListCollectionView(_oEntCollection);
                 _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("PadName"));
                 dtgParent.ItemsSource = _collectionView;
@@ -89,9 +93,10 @@ namespace AppWPF
                     Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVO NINGUN RESULTADO", "DEBE INGRESAR LOS PARAMETROS DE BUSQUEDA");
                 else
                 {
-                    PadID.IsEnabled = false;
                     UserGroupID.IsEnabled = false;
                     UserLevelID.IsEnabled = false;
+                    PadID.IsEnabled = false;
+                    SUserLevelID.IsEnabled = false;
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)
                     {
@@ -110,29 +115,6 @@ namespace AppWPF
         }
         #endregion
 
-        #region ValidBeginProcess
-        public override string ValidBeginProcess()
-        {
-            string RetVal = "NO SE HA INGRESADO NINGUN RENGLON VALIDO EN LA GRILLA";
-            try
-            {
-                for (int i = 0; i < _oEntCollection.Count; i++)
-                {
-                    if (_oEntCollection[i].MenuID != 0)
-                    {
-                        RetVal = "";
-                        break;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                RetVal = ex.Message;
-            }
-            return RetVal;
-        }
-        #endregion
-
         #region Process
         public override string Process()
         {
@@ -140,9 +122,6 @@ namespace AppWPF
             try
             {
                 pgbBegin(10);
-                if (_oEntCollection[_oEntCollection.Count - 1].OrdNum == 0)
-                    _oEntCollection.RemoveAt(_oEntCollection.Count - 1);
-                pgbUpdate(5);
                 BrlWPF.brRegsPermissionGroups oBiz = new BrlWPF.brRegsPermissionGroups();
                 int Flag = oBiz.UpdData(_oEntCollection, Wpf256.bcApplication._UserLog);
                 pgbEnd();

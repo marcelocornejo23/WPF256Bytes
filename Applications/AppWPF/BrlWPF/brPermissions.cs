@@ -10,7 +10,7 @@ namespace BrlWPF
     public class brRegsPermissionGroups
     {
         #region GetData
-        public int GetData(List<EdlWPF.dgPermissionGroup> oCollection, int PadID, int UserGroupID, int UserLevelID, string UserLog)
+        public int GetData(List<EdlWPF.dgPermissionGroup> oCollection,int UserGroupID, int UserLevelID, int PadID, string UserLog)
         {
             try
             {

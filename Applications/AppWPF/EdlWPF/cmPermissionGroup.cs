@@ -5,31 +5,6 @@ using System.Text;
 
 namespace EdlWPF
 {
-    #region cmPermissionGroup
-    public class cmPermissionGroup : Edl256.cmBaseINPC
-    {
-        private int _usergroupid;
-        private int _userlevelid;
-        private int _padid;
-
-        public int PadID
-        {
-            get { return _padid; }
-            set { _padid = value; RaisePropertyChanged("PadID"); }
-        }
-        public int UserGroupID
-        {
-            get { return _usergroupid; }
-            set { _usergroupid = value; RaisePropertyChanged("UserGroupID"); }
-        }
-        public int UserLevelID
-        {
-            get { return _userlevelid; }
-            set { _userlevelid = value; RaisePropertyChanged("UserLevelID"); }
-        }
-    }
-    #endregion
-
     #region dgPermissionGroup
     public class dgPermissionGroup : Edl256.dgRow
     {
@@ -191,9 +166,7 @@ namespace EdlWPF
         private int _usergroupid;
         private int _userlevelid;
         private int _padid;
-        private int _susergroupid;
         private int _suserlevelid;
-        private int _spadid;
         public int UserGroupID
         {
             get { return _usergroupid; }
@@ -202,12 +175,23 @@ namespace EdlWPF
         public int UserLevelID
         {
             get { return _userlevelid; }
-            set { _userlevelid = value; RaisePropertyChanged("UserLevelID"); }
+            set
+            {
+                _userlevelid = value;
+                _suserlevelid = _userlevelid;
+                RaisePropertyChanged("UserLevelID");
+                RaisePropertyChanged("SUserLevelID");
+            }
         }
         public int PadID
         {
             get { return _padid; }
             set { _padid = value; RaisePropertyChanged("PadID"); }
+        }
+        public int SUserLevelID
+        {
+            get { return _suserlevelid; }
+            set { _suserlevelid = value; RaisePropertyChanged("SUserLevelID"); }
         }
         #endregion
 
