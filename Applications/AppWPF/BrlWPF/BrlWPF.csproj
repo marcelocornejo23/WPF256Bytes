@@ -61,6 +61,7 @@
     <Compile Include="brTemplates.cs" />
     <Compile Include="brThemes.cs" />
     <Compile Include="brUserGroups.cs" />
+    <Compile Include="brUserProfiles.cs" />
     <Compile Include="brUserLevels.cs" />
     <Compile Include="brUsers.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

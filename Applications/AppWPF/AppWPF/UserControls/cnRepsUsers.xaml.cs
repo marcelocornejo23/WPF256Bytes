@@ -38,9 +38,9 @@ namespace AppWPF
             {
                 EdlWPF.rfUser obj = (EdlWPF.rfUser)_oEntContext;
                 BrlWPF.brUsers oBiz = new BrlWPF.brUsers();
-                List<EdlWPF.cmUser> oCol=oBiz.RepData(obj.Filter, obj.UserGroupID, obj.UserLevelID,
+                List<EdlWPF.cmUser> oCol=oBiz.RepData(obj.Filter, obj.UserGroupID, obj.UserProfileID,
                     Wpf256.bcApplication._UserLog);
-                var SortedList = oCol.OrderBy(x => x.UserGroupName).ThenBy(x=>x.UserLevelID).ThenBy(x => x.UserName);
+                var SortedList = oCol.OrderBy(x => x.UserGroupName).ThenBy(x=>x.UserProfileID).ThenBy(x => x.UserName);
                 Reports.dsRepUtilidades.dtUsersDataTable dt = new Reports.dsRepUtilidades.dtUsersDataTable();
                 foreach (EdlWPF.cmUser oEnt in SortedList)
                 {
@@ -50,7 +50,7 @@ namespace AppWPF
                         oEnt.Resolution,
                         oEnt.FormZoom,
                         oEnt.UserGroupName,
-                        oEnt.UserLevelName);
+                        oEnt.UserProfileName);
                 }
                 oCF.Clear();
                 FormRep.BuildReport(new Reports.rpUsers(), dt, oCF);

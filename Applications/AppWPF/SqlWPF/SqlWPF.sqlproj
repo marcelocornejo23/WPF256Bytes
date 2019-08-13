@@ -136,4 +136,7 @@
   <ItemGroup>
     <None Include="9-Data\dbo.dtThemes.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\dbo.spUserProfiles.sql" />
+  </ItemGroup>
 </Project>

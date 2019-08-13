@@ -6,10 +6,10 @@ Create View [dbo].[vUsers]
 As
 	Select a.UserID,a.UserName,a.Active,a.Enabled,a.ThemeID,
 		a.Email,a.Resolution,a.FormZoom,a.OpenMenu,
-		a.UserLevelID,UserLevelName=isnull(b.Name,''),
+		a.UserProfileID,UserProfileName=isnull(b.Name,''),
 		a.UserGroupID,UserGroupName=isnull(c.Name,''),
 		a.UpdUser,a.UpdDate,a.CreUser,a.CreDate
 		From [dbo].[Users] a
-		Left Outer Join [dbo].[UserLevels] b On a.UserLevelID=b.UserLevelID
+		Left Outer Join [dbo].[UserProfiles] b On a.UserProfileID=b.UserProfileID
 		Left Outer Join [dbo].[UserGroups] c On a.UserGroupID=c.UserGroupID
 GO

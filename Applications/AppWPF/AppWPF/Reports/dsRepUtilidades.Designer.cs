@@ -1157,7 +1157,7 @@ namespace AppWPF.Reports {
             
             private global::System.Data.DataColumn columnGrupo;
             
-            private global::System.Data.DataColumn columnNivel;
+            private global::System.Data.DataColumn columnPerfil;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
@@ -1242,9 +1242,9 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn NivelColumn {
+            public global::System.Data.DataColumn PerfilColumn {
                 get {
-                    return this.columnNivel;
+                    return this.columnPerfil;
                 }
             }
             
@@ -1285,7 +1285,7 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtUsersRow AdddtUsersRow(string Codigo, string Usuario, string Activo, string Resolucion, int Zoom, string Grupo, string Nivel) {
+            public dtUsersRow AdddtUsersRow(string Codigo, string Usuario, string Activo, string Resolucion, int Zoom, string Grupo, string Perfil) {
                 dtUsersRow rowdtUsersRow = ((dtUsersRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Codigo,
@@ -1294,7 +1294,7 @@ namespace AppWPF.Reports {
                         Resolucion,
                         Zoom,
                         Grupo,
-                        Nivel};
+                        Perfil};
                 rowdtUsersRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtUsersRow);
                 return rowdtUsersRow;
@@ -1323,7 +1323,7 @@ namespace AppWPF.Reports {
                 this.columnResolucion = base.Columns["Resolucion"];
                 this.columnZoom = base.Columns["Zoom"];
                 this.columnGrupo = base.Columns["Grupo"];
-                this.columnNivel = base.Columns["Nivel"];
+                this.columnPerfil = base.Columns["Perfil"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1341,14 +1341,14 @@ namespace AppWPF.Reports {
                 base.Columns.Add(this.columnZoom);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
-                this.columnNivel = new global::System.Data.DataColumn("Nivel", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnNivel);
+                this.columnPerfil = new global::System.Data.DataColumn("Perfil", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPerfil);
                 this.columnCodigo.MaxLength = 3;
                 this.columnUsuario.MaxLength = 20;
                 this.columnActivo.MaxLength = 1;
                 this.columnResolucion.MaxLength = 11;
                 this.columnGrupo.MaxLength = 30;
-                this.columnNivel.MaxLength = 30;
+                this.columnPerfil.MaxLength = 30;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3261,17 +3261,17 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string Nivel {
+            public string Perfil {
                 get {
                     try {
-                        return ((string)(this[this.tabledtUsers.NivelColumn]));
+                        return ((string)(this[this.tabledtUsers.PerfilColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Nivel\' in table \'dtUsers\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'Perfil\' in table \'dtUsers\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtUsers.NivelColumn] = value;
+                    this[this.tabledtUsers.PerfilColumn] = value;
                 }
             }
             
@@ -3349,14 +3349,14 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsNivelNull() {
-                return this.IsNull(this.tabledtUsers.NivelColumn);
+            public bool IsPerfilNull() {
+                return this.IsNull(this.tabledtUsers.PerfilColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetNivelNull() {
-                this[this.tabledtUsers.NivelColumn] = global::System.Convert.DBNull;
+            public void SetPerfilNull() {
+                this[this.tabledtUsers.PerfilColumn] = global::System.Convert.DBNull;
             }
         }
         

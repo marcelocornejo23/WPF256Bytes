@@ -52,8 +52,8 @@
                 valBinding="true" cntIsRequired="true"
                 cntIsGridQuery="true"                   
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <my:ccCboUserLevels Grid.Row="4" x:Name="UserLevelID" 
-                Key="Nivel:" cntTabOrder="5"
+            <my:ccCboUserProfiles Grid.Row="4" x:Name="UserProfileID" 
+                Key="Perfil:" cntTabOrder="5"
                 valBinding="true" cntIsRequired="true"
                 cntIsGridQuery="true"                 
                 Style="{DynamicResource LbvComboBoxStyle}"/>

@@ -24,7 +24,7 @@ GO
 Create Procedure [dbo].[uspRepUsers]
 (
 	@Filter int,
-	@UserGroupID tinyint,@UserLevelID tinyint,
+	@UserGroupID tinyint,@UserProfileID tinyint,
 	@UserLog varchar(20)
 )
 As
@@ -32,15 +32,15 @@ Begin
 	Begin Try
 		Select a.UserID,a.UserName,a.Active,a.Resolution,a.FormZoom,a.OpenMenu,
 			a.UserGroupID,UserGroupName=isnull(b.Name,''),
-			a.UserLevelID,UserLevelName=isnull(c.Name,'')
+			a.UserProfileID,UserProfileName=isnull(c.Name,'')
 			From [dbo].[Users] a
 			Left Outer Join [dbo].[UserGroups] b On a.UserGroupID=b.UserGroupID
-			Left Outer Join [dbo].[UserLevels] c On a.UserLevelID=c.UserLevelID
+			Left Outer Join [dbo].[UserProfiles] c On a.UserProfileID=c.UserProfileID
 			Where a.Enabled=1 and (case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
 				and (@UserGroupID=0 or @UserGroupID=a.UserGroupID)
-				and (@UserLevelID=0 or @UserLevelID=a.UserLevelID))
+				and (@UserProfileID=0 or @UserProfileID=a.UserProfileID))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -88,13 +88,13 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [dbo].[Users]
-				(UserName,Active,UserGroupID,UserLevelID,OpenMenu,
+				(UserName,Active,UserGroupID,UserProfileID,OpenMenu,
 					ThemeID,Email,Resolution,FormZoom,CreUser)
-				Select UserName,Active,UserGroupID,UserLevelID,OpenMenu,
+				Select UserName,Active,UserGroupID,UserProfileID,OpenMenu,
 					ThemeID,Email,Resolution,FormZoom,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (UserName char(20),Active bit,UserGroupID int,
-						UserLevelID int,ThemeID int,Email varchar(50),
+						UserProfileID int,ThemeID int,Email varchar(50),
 						Resolution varchar(15),FormZoom int,OpenMenu bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
@@ -130,14 +130,14 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [dbo].[Users]
 				Set UserName=x.UserName,Active=x.Active,
-					UserGroupID=x.UserGroupID,UserLevelID=x.UserLevelID,
+					UserGroupID=x.UserGroupID,UserProfileID=x.UserProfileID,
 					ThemeID=x.ThemeID,Email=x.Email,OpenMenu=x.OpenMenu,
 					Resolution=x.Resolution,FormZoom=x.FormZoom,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [dbo].[Users] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (UserID int,UserName char(20),Active bit,UserGroupID int,
-						UserLevelID int,ThemeID int,Email varchar(50),
+						UserProfileID int,ThemeID int,Email varchar(50),
 						Resolution varchar(15),FormZoom int,OpenMenu bit) x
 				Where a.UserID=x.UserID	
 			Set @Flag=@@Rowcount
@@ -236,7 +236,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
 		Set @Source='[dbo].[vUsers]'
 		Set @Columns='userid,username,active,enabled,usergroupid,usergroupname,
-			userlevelid,userlevelname,themeid,email,resolution,formzoom,
+			UserProfileid,UserProfilename,themeid,email,resolution,formzoom,
 			upduser,upddate,creuser,credate,openmenu' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

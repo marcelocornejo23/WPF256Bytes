@@ -61,6 +61,7 @@
     <Compile Include="daTemplates.cs" />
     <Compile Include="daThemes.cs" />
     <Compile Include="daUserGroups.cs" />
+    <Compile Include="daUserProfiles.cs" />
     <Compile Include="daUserLevels.cs" />
     <Compile Include="daUsers.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

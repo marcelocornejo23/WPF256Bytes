@@ -114,6 +114,7 @@
     <Compile Include="CustomControls\ccCboPrintForms.cs" />
     <Compile Include="CustomControls\ccCboPrintServers.cs" />
     <Compile Include="CustomControls\ccCboTemplates.cs" />
+    <Compile Include="CustomControls\ccCboUserProfiles.cs" />
     <Compile Include="Reports\dsRepUtilidades.cs">
       <DependentUpon>dsRepUtilidades.xsd</DependentUpon>
     </Compile>
@@ -166,6 +167,9 @@
     </Compile>
     <Compile Include="UserControls\cnCrudPrintForms.xaml.cs">
       <DependentUpon>cnCrudPrintForms.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\cnCrudUserProfiles.xaml.cs">
+      <DependentUpon>cnCrudUserProfiles.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\cnProcServices.xaml.cs">
       <DependentUpon>cnProcServices.xaml</DependentUpon>
@@ -266,6 +270,10 @@
     <Page Include="UserControls\cnCrudPrintForms.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\cnCrudUserProfiles.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\cnProcServices.xaml">
       <Generator>MSBuild:Compile</Generator>

@@ -22,13 +22,13 @@ namespace EdlWPF
         private bool? _active;
         private bool? _enabled;
         private bool? _openmenu;
-        private int _userlevelid;
+        private int _userprofileid;
         private int _usergroupid;
         private int _themeid;
         private string _email;
         private string _resolution;
         private int _formzoom;
-        private string _userlevelname;
+        private string _userprofilename;
         private string _usergroupname;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
@@ -70,15 +70,15 @@ namespace EdlWPF
             get { return _openmenu; }
             set { _openmenu = value; RaisePropertyChanged("OpenMenu"); }
         }
-        public int UserLevelID
+        public int UserProfileID
         {
-            get { return _userlevelid; }
-            set { _userlevelid = value; RaisePropertyChanged("UserLevelID"); }
+            get { return _userprofileid; }
+            set { _userprofileid = value; RaisePropertyChanged("UserProfileID"); }
         }
-        public string UserLevelName
+        public string UserProfileName
         {
-            get { return _userlevelname; }
-            set { _userlevelname = value; RaisePropertyChanged("UserLevelName"); }
+            get { return _userprofilename; }
+            set { _userprofilename = value; RaisePropertyChanged("UserProfileName"); }
         }
         public int UserGroupID
         {
@@ -117,7 +117,7 @@ namespace EdlWPF
     public class rfUser : Edl256.cmReps
     {
         public int UserGroupID { get; set; }
-        public int UserLevelID { get; set; }
+        public int UserProfileID { get; set; }
     }
     #endregion
 }
