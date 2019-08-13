@@ -19,8 +19,9 @@ namespace Wpf256
     public class cnChildForm: UserControl
     {
         public int MenuID = 0;
+        public int UserLevelID = 0;
         public string FormID = "";
-        public int _TemplateID = 0;
+        public int TemplateID = 0;
         public string MenuParameter = "";
         public Edl256.cmBaseINPC _oEntContext;
         public virtual void Debug() { }

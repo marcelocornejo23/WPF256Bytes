@@ -16,21 +16,20 @@ Create Procedure [dbo].[uspGetMenuFly]
 	(@UserName Char(20))
 As
 Begin
-	Declare @Active bit,@UserID int,@OpenMenu bit,
-		@UserGroupID tinyint,@UserLevelID tinyint
+	Declare @Active bit,@UserID int,@OpenMenu bit,@UserGroupID tinyint
 	Select @Active=Active,@UserID=UserID,@OpenMenu=OpenMenu,
-		@UserGroupID=UserGroupID,@UserLevelID=UserLevelID 
+		@UserGroupID=UserGroupID
 		From [dbo].[Users]
 		Where RTRIM(UserName)=RTRIM(@UserName)
 	Declare @DefaultActive bit=
-		case when @UserGroupID=1 and @UserLevelID=1 then 1 else 0 end,
+		case when @UserGroupID=1 then 1 else 0 end,
 			@DefaultLevel tinyint=
-		case when @UserGroupID=1 and @UserLevelID=1 then 1 else 5 end
+		case when @UserGroupID=1 then 1 else 3 end
 	If @Active=1
 		Select OpenMenu=@OpenMenu,a.MenuID,a.PadOrdNum,a.PadName,a.OrdNum,a.SubMenu,a.Header,
 			a.AssemblyName,a.ParentControl,a.UserControl,a.Icon,a.Parameter,
 			IsEnabled=case when a.MenuID=0 then 1 else isnull(b.IsEnabled,@DefaultActive) end,
-			UserLevelID=case when a.MenuID=0 then @UserLevelID else isnull(b.UserLevelID,@DefaultLevel) end,
+			UserLevelID=isnull(b.UserLevelID,@DefaultLevel),
 			TemplateID=isnull(b.TemplateID,0),
 			IsEnabledQ=isnull(b.IsEnabledQ,@DefaultActive),
 			IsEnabledR=isnull(b.IsEnabledR,@DefaultActive),
@@ -44,7 +43,7 @@ Begin
 				and b.UserID=@UserID
 			Left Outer Join [dbo].[vPadPermissions] c On a.PadID=c.PadID
 				and c.UserID=@UserID
-			Where ((b.UserID=@UserID and b.IsVisible=1) or (@UserGroupID=1 and @UserLevelID=1))
+			Where ((b.UserID=@UserID and b.IsVisible=1) or @UserGroupID=1)
 				OR (a.MenuID=0 and c.PadID is not null)
 End
 GO
@@ -53,15 +52,14 @@ Create Procedure [dbo].[uspGetMenuTop]
 	(@UserName Char(20))
 As
 Begin
-	Declare @Active bit,@UserID int,@UserGroupID tinyint,@UserLevelID tinyint
-	Select @Active=Active,@UserID=UserID,
-		@UserGroupID=UserGroupID,@UserLevelID=UserLevelID 
+	Declare @Active bit,@UserID int,@UserGroupID tinyint
+	Select @Active=Active,@UserID=UserID,@UserGroupID=UserGroupID
 		From [dbo].[Users]
 		Where RTRIM(UserName)=RTRIM(@UserName)
 	Declare @DefaultActive bit=
-		case when @UserGroupID=1 and @UserLevelID=1 then 1 else 0 end,
+		case when @UserGroupID=1 then 1 else 0 end,
 			@DefaultLevel tinyint=
-		case when @UserGroupID=1 and @UserLevelID=1 then 1 else 5 end
+		case when @UserGroupID=1 then 1 else 3 end
 	If @Active=1
 		Select a.MenuID,a.SubMenu,a.Header,d.OrdNum,PadName=isnull(e.Name,''),
 			a.AssemblyName,a.ParentControl,a.UserControl,a.Icon,a.Parameter,
@@ -103,9 +101,9 @@ Create Procedure [dbo].[uspGetFileTypesMenu]
 	(@UserName Char(20))
 As
 Begin
-	Declare @UserID int,@UserGroupID tinyint,@UserLevelID tinyint
-	Select @UserID=UserID,@UserGroupID=UserGroupID,
-		@UserLevelID=UserLevelID From [dbo].[Users]
+	Declare @UserID int,@UserGroupID tinyint
+	Select @UserID=UserID,@UserGroupID=UserGroupID
+		From [dbo].[Users]
 		Where RTRIM(UserName)=RTRIM(@UserName)
 	Select a.MenuID,y.FileTypeID,z.Name
 		From [dbo].[vPadMenu] a
@@ -115,8 +113,7 @@ Begin
 			and c.UserID=@UserID
 		Left Outer Join [dbo].[FileTypesMenu] y On a.MenuID=y.MenuID
 		Left Outer Join [dbo].[FileTypes] z On y.FileTypeID=z.FileTypeID
-		Where (((b.UserID=@UserID and b.IsVisible=1)
-			or (@UserGroupID=1 and @UserLevelID=1))
+		Where (((b.UserID=@UserID and b.IsVisible=1) or @UserGroupID=1)
 		    or (a.MenuID=0 and c.PadID is not null)) and y.MenuID Is Not Null
 End
 GO

@@ -32,7 +32,6 @@ namespace Brl256
                     oEntity.Icon = dr["Icon"].ToString().Trim();
                     oEntity.IsEnabled = Bdl256.fnHelper.ConvertToBool(dr["IsEnabled"]);
                     oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
-                    oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                     oEntity.IsEnabledQ = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledQ"]);
                     oEntity.IsEnabledR = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledR"]);

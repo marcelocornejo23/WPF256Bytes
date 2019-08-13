@@ -31,6 +31,7 @@ CREATE TABLE [dbo].[Permissions](
 	[IsEnabledU] [bit] NOT NULL,
 	[IsEnabledD] [bit] NOT NULL,
 	[IsEnabledS] [bit] NOT NULL,
+	[IsCustom] [bit] NOT NULL default(0),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,

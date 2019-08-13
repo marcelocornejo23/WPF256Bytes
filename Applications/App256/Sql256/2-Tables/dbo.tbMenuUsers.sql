@@ -4,14 +4,13 @@
 GO
 
 CREATE TABLE [dbo].[MenuUsers](
-	[UserGroupID] [tinyint] NOT NULL,
 	[UserID] [int] NOT NULL,
 	[MenuID] [int]  NOT NULL,
 	[IsOpen] [bit] NOT NULL,
 	[OrdNum] [int] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_dbo.MenuUsers] PRIMARY KEY CLUSTERED 
-(	[UserGroupID] ASC, [UserID] ASC, [MenuID] ASC
+(	[UserID] ASC, [MenuID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY],
  CONSTRAINT [UQ_dbo.MenuUsers] UNIQUE NONCLUSTERED 

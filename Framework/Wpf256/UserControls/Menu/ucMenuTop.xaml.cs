@@ -109,8 +109,9 @@ namespace Wpf256
                                 Wpf256.cnChildForm cnChild = (Wpf256.cnChildForm)Activator.CreateInstance(ctrl);
                                 cnChild.MenuID = MenuID;
                                 cnChild.FormID = FormID;
-                                cnChild._TemplateID = TemplateID;
+                                cnChild.TemplateID = TemplateID;
                                 cnChild.MenuParameter = Parameter;
+                                cnChild.UserLevelID = bcApplication._oPermissions.Where(x => x.MenuID == MenuID).Select(x => x.UserLevelID).First();
                                 DockPanel stp = (DockPanel)ucChildWindow.FindName("dkpContainer");
                                 if (stp != null)
                                 {

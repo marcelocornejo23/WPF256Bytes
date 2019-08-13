@@ -17,5 +17,6 @@ namespace Edl256
         public bool IsEnabledD { get; set; }
         public bool IsEnabledS { get; set; }
         public bool Attachments { get; set; }
+        public bool IsCustom { get; set; }
     }
 }

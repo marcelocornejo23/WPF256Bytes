@@ -117,6 +117,7 @@
     <None Include="2-Tables\dbo.tbPaperSizes.sql" />
     <None Include="2-Tables\dbo.tbPrinterTrays.sql" />
     <None Include="4-Triggers Foreign Key\dbo.fkUserGroups.sql" />
+    <None Include="4-Triggers Foreign Key\dbo.trPermissionGroups.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="4-Triggers Foreign Key\dbo.trUsers.sql" />

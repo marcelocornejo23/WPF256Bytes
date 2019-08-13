@@ -14,6 +14,7 @@ CREATE TABLE [dbo].[Menu](
 	[UserControl] [varchar](50) NOT NULL,
 	[Icon] [varchar](500) NOT NULL,
 	[Parameter] [varchar](20) NOT NULL default(''),
+	[Note] [varchar](250) NOT NULL default(''),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,

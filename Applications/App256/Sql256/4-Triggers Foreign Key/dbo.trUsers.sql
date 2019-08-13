@@ -24,15 +24,17 @@ Begin
 				Left Outer Join [dbo].[PermissionGroups] b 
 					On a.UserGroupID=b.UserGroupID 
 						and a.UserProfileID=b.UserProfileID
-				Where b.MenuID is not null	
+				Where b.MenuID is not null and b.IsVisible=1	
 		Insert Into [dbo].[MenuUsers]
-			(UserID,MenuID,OrdNum,UserGroupID)
-			Select a.UserID,b.MenuID,99,0
+			(UserID,MenuID,OrdNum)
+			Select a.UserID,b.MenuID,(d.OrdNum*1000)+c.OrdNum
 				From Inserted a
 				Left Outer Join [dbo].[PermissionGroups] b 
 					On a.UserGroupID=b.UserGroupID 
 						and a.UserProfileID=b.UserProfileID
-				Where b.IsShortCut=1					
+				Left Outer Join [dbo].[Menus] c On b.MenuID=c.MenuID
+				Left Outer Join [dbo].[PadMenu] d On c.PadID=d.PadID
+				Where b.IsShortCut=1 and b.IsVisible=1						
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -84,15 +86,17 @@ Begin
 						Left Outer Join [dbo].[PermissionGroups] b 
 							On a.UserGroupID=b.UserGroupID 
 								and a.UserProfileID=b.UserProfileID
-						Where b.MenuID is not null	
+						Where b.MenuID is not null and b.IsVisible=1		
 				Insert Into [dbo].[MenuUsers]
-					(UserID,MenuID,OrdNum,UserGroupID)
-					Select a.UserID,b.MenuID,99,0
+					(UserID,MenuID,OrdNum)
+					Select a.UserID,b.MenuID,(d.OrdNum*1000)+c.OrdNum
 						From Inserted a
 						Left Outer Join [dbo].[PermissionGroups] b 
 							On a.UserGroupID=b.UserGroupID 
 								and a.UserProfileID=b.UserProfileID
-						Where b.IsShortCut=1
+						Left Outer Join [dbo].[Menus] c On b.MenuID=c.MenuID
+						Left Outer Join [dbo].[PadMenu] d On c.PadID=d.PadID
+						Where b.IsShortCut=1 and b.IsVisible=1	
 			End
 	End Try
 	Begin Catch
