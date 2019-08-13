@@ -38,7 +38,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Declare @Filter varchar(100)=' and SuppTypeID Not In (Select SuppTypeID From [pur].[ufnGetUserSTypRestrictions](@UserLog))'
+		Declare @Filter varchar(200)=' and SuppTypeID Not In (Select SuppTypeID From [pur].[ufnGetUserSTypRestrictions]('''+@UserLog+'''))'
 		Set @Source='[pur].[SupplierTypes]'
 		Set @Columns='SuppTypeID,name,
 			upduser,upddate,creuser,credate' 

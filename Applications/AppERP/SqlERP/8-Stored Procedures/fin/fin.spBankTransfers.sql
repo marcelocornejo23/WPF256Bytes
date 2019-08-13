@@ -13,7 +13,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(3000)
-		Declare @Filter varchar(100)=' and BankID Not In (Select BankID From [fin].[ufnGetUserBankRestrictions](@UserLog))'
+		Declare @Filter varchar(200)=' and BankID Not In (Select BankID From [fin].[ufnGetUserBankRestrictions]('''+@UserLog+'''))'
 		Set @Source='[fin].[vDocBankTransfers]'
 		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,bankid,bankname,
 			CurrencyID,BankAccount,BTypeName,CBU,Currency,

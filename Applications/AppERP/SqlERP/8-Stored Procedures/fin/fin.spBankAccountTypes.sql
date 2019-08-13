@@ -38,7 +38,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(3000)
-		Declare @Filter varchar(100)=' and BTypeID Not In (Select BTypeID From [fin].[ufnGetUserBTypRestrictions](@UserLog))'
+		Declare @Filter varchar(200)=' and BTypeID Not In (Select BTypeID From [fin].[ufnGetUserBTypRestrictions]('''+@UserLog+'''))'
 		Set @Source='[fin].[BankAccountTypes]'
 		Set @Columns='BTypeID,name,
 			upduser,upddate,creuser,credate' 

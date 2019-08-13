@@ -13,7 +13,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(1100),@Sql varchar(3000)
-		Declare @Filter varchar(100)=' and SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))'
+		Declare @Filter varchar(200)=' and SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions]('''+@UserLog+'''))'
 		Set @Source='[pur].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,doclet,doc,docpto,docnum,
 			trans,docdate,expdate,regdate,recdate,findate,daysexp,daysfin,
