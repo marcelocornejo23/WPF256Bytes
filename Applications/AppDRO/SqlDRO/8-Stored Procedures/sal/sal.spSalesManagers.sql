@@ -21,6 +21,8 @@ Begin
 		Select a.UserID,b.UserName,a.Active
 			From [sal].[SalesManagers] a
 			Left Outer Join [dbo].[Users] b On a.UserID=b.UserID
+			Where b.Enabled=1
+				and b.UserID Not In (Select UserID From [sal].[ufnGetUserSManRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Set @Flag=-1

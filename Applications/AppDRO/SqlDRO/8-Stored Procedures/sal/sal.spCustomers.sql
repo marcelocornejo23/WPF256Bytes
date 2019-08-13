@@ -72,7 +72,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(3000)
-		Declare @Filter varchar(100)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))'
+		Declare @Filter varchar(200)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions]('''+@UserLog+'''))'
 		Set @Source='[sal].[vCustomers]'
 		Set @Columns='CustomerID,name,active,enabled,admdoc,CustTypeID,paytypeid,daysexp,
 			daysfin,taxname,cuit,ivaid,gciatypeid,gciainsc,ingbtypeid,ingbinsc,

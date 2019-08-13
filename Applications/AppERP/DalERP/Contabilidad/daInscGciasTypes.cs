@@ -23,7 +23,7 @@ namespace DalERP
     public class daGciasInscTypes
     {
         #region GetList
-        public DataTable GetList()
+        public DataTable GetList(string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -32,6 +32,7 @@ namespace DalERP
                 SqlCommand oCmd = new SqlCommand("[acc].[uspGetGciasInscTypes]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar, 20).Value = UserLog;
                 try
                 {
                     oCon.Open();

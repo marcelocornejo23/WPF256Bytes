@@ -72,7 +72,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(3000)
-		Declare @Filter varchar(100)=' and SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))'
+		Declare @Filter varchar(200)=' and SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions]('''+@UserLog+'''))'
 		Set @Source='[pur].[vSuppliers]'
 		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,cuit,ivaid,
 			paytypeid,daysexp,daysfin,gciatypeid,gciainsc,gciainscid,gciacomm,

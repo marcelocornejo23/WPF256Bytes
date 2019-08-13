@@ -53,7 +53,7 @@ namespace AppERP
             BrlERP.brGciasInscTypes oBrl = new BrlERP.brGciasInscTypes();
             try
             {
-                List<EdlERP.enGciasInscType> oEntities = oBrl.GetList();
+                List<EdlERP.enGciasInscType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

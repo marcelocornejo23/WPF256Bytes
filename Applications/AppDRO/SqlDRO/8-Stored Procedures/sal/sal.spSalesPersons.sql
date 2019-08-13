@@ -30,6 +30,7 @@ Begin
 		Select SPersonID,Name,Active
 			From [sal].[SalesPersons]
 			Where Enabled=1
+				and SPersonID Not In (Select SPersonID From [sal].[ufnGetUserSPerRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Set @Flag=-1
