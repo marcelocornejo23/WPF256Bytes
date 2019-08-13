@@ -32,7 +32,7 @@ Begin
 				Left Outer Join [dbo].[PermissionGroups] b 
 					On a.UserGroupID=b.UserGroupID 
 						and a.UserProfileID=b.UserProfileID
-				Left Outer Join [dbo].[Menus] c On b.MenuID=c.MenuID
+				Left Outer Join [dbo].[Menu] c On b.MenuID=c.MenuID
 				Left Outer Join [dbo].[PadMenu] d On c.PadID=d.PadID
 				Where b.IsShortCut=1 and b.IsVisible=1						
 	End Try
@@ -94,7 +94,7 @@ Begin
 						Left Outer Join [dbo].[PermissionGroups] b 
 							On a.UserGroupID=b.UserGroupID 
 								and a.UserProfileID=b.UserProfileID
-						Left Outer Join [dbo].[Menus] c On b.MenuID=c.MenuID
+						Left Outer Join [dbo].[Menu] c On b.MenuID=c.MenuID
 						Left Outer Join [dbo].[PadMenu] d On c.PadID=d.PadID
 						Where b.IsShortCut=1 and b.IsVisible=1	
 			End
