@@ -6,10 +6,19 @@ GO
 
 Insert Into dbo.UserGroups (Name) values ('SISTEMAS')
 Insert Into dbo.UserGroups (Name) values ('ADMINISTRACION')
-Insert Into [dbo].[UserLevels] (Name) values ('ADMINISTRADOR')
 
-Insert Into [dbo].[UserLevels] (Name) values ('SUPERVISOR')
-Insert Into [dbo].[UserLevels] (Name) values ('NIVEL ALTO')
-Insert Into [dbo].[UserLevels] (Name) values ('NIVEL MEDIO')
-Insert Into [dbo].[UserLevels] (Name) values ('NIVEL BASICO')
+Set Identity_Insert [dbo].[UserProfiles] On
+Insert Into [dbo].[UserProfiles] (UserProfileID,Name) values (1,'ADMINISTRADOR')
+Insert Into [dbo].[UserProfiles] (UserProfileID,Name) values (2,'DIRECTOR')
+Insert Into [dbo].[UserProfiles] (UserProfileID,Name) values (3,'GERENTE')
+Insert Into [dbo].[UserProfiles] (UserProfileID,Name) values (4,'SUPERVISOR')
+Insert Into [dbo].[UserProfiles] (UserProfileID,Name) values (5,'CALIFICADO')
+Insert Into [dbo].[UserProfiles] (UserProfileID,Name) values (6,'PRINCIPIANTE')
+Set Identity_Insert [dbo].[UserProfiles] Off
+
+Set Identity_Insert [dbo].[UserLevels] On
+Insert Into [dbo].[UserLevels] (UserLevelID,Name) values (1,'ADMINISTRADOR')
+Insert Into [dbo].[UserLevels] (UserLevelID,Name) values (2,'SUPERVISOR')
+Insert Into [dbo].[UserLevels] (UserLevelID,Name) values (3,'ESTANDARD')
+Set Identity_Insert [dbo].[UserLevels] Off
 GO

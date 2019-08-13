@@ -24,7 +24,7 @@ CREATE TABLE [dbo].[Users](
 	[Active] [bit] NOT NULL default (1),
 	[Enabled] [bit] NOT NULL default (1),
 	[UserGroupID] [tinyint] NOT NULL default (0),
-	[UserLevelID] [tinyint] NOT NULL default (0),
+	[UserProfileID] [tinyint] NOT NULL default (0),
 	[ThemeID] [int] NOT NULL default (0),
 	[EMail] [varchar](50) NOT NULL default (''),
 	[Resolution] [varchar](15) NOT NULL default(''),

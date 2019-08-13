@@ -91,7 +91,7 @@ namespace Edl256
         {
             get
             {
-                return UserGroupID.ToString()+UserLevelID.ToString()+UserID.ToString();
+                return UserGroupID.ToString() + UserLevelID.ToString() + UserID.ToString();
             }
         }
         #endregion
@@ -103,7 +103,7 @@ namespace Edl256
             switch (ColumnName)
             {
                 case "UserID":
-                    if (UserID == 0 & UserGroupID==0 & UserLevelID==0)
+                    if (UserID == 0 & UserGroupID == 0 & UserLevelID == 0)
                         ErrorMsg = "DEBE SELECCIONAR UN GRUPO, NIVEL O USUARIO";
                     break;
                 case "Include":

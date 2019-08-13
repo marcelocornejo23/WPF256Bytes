@@ -83,7 +83,7 @@ namespace Bdl256
             return dt;
         }
 
-        public DataTable GetList(string Condition)
+        public DataTable GetList(string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -92,7 +92,7 @@ namespace Bdl256
                 SqlCommand oCmd = new SqlCommand(spGetList, oCon);
                 oCmd.CommandTimeout = bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@Condition", SqlDbType.VarChar, 500).Value = Condition;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar, 20).Value = UserLog;
                 try
                 {
                     oCon.Open();
@@ -117,6 +117,41 @@ namespace Bdl256
             }
             return dt;
         }
+
+        //public DataTable GetList(string Condition)
+        //{
+        //    DataTable dt = new DataTable();
+        //    try
+        //    {
+        //        SqlConnection oCon = new SqlConnection(bdHelper.GetBDConnectionString());
+        //        SqlCommand oCmd = new SqlCommand(spGetList, oCon);
+        //        oCmd.CommandTimeout = bdHelper.GetBDCommandTimeout();
+        //        oCmd.CommandType = CommandType.StoredProcedure;
+        //        oCmd.Parameters.Add("@Condition", SqlDbType.VarChar, 500).Value = Condition;
+        //        try
+        //        {
+        //            oCon.Open();
+        //            SqlDataAdapter da = new SqlDataAdapter(oCmd);
+        //            da.Fill(dt);
+        //        }
+        //        catch (Exception exCmd)
+        //        {
+        //            throw exCmd;
+        //        }
+        //        finally
+        //        {
+        //            if (oCmd != null)
+        //                oCmd = null;
+        //            if (oCon != null)
+        //                oCon.Close();
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw ex;
+        //    }
+        //    return dt;
+        //}
         #endregion
 
         #region GetData

@@ -20,6 +20,7 @@ GO
 
 CREATE TABLE [dbo].[PermissionGroups](
 	[UserGroupID] [tinyint] NOT NULL,
+	[UserProfileID] [tinyint] NOT NULL,
 	[UserLevelID] [tinyint] NOT NULL,
 	[MenuID] [int] NOT NULL,
 	[IsVisible] [bit] NOT NULL,
@@ -36,7 +37,7 @@ CREATE TABLE [dbo].[PermissionGroups](
 	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_dbo.PermissionGroups] PRIMARY KEY CLUSTERED 
-(	[UserGroupID] ASC, [UserLevelID] ASC, [MenuID] ASC
+(	[UserGroupID] ASC, [UserProfileID] ASC, [MenuID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY],
  CONSTRAINT [UQ_dbo.PermissionGroups] UNIQUE NONCLUSTERED 
@@ -51,9 +52,11 @@ ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsVisible]
 GO
 ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsEnabled]
 GO
-ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((5)) FOR [UserLevelID]
+ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [UserProfileID]
 GO
-ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((5)) FOR [TemplateID]
+ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [UserLevelID]
+GO
+ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [TemplateID]
 GO
 ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsShortCut]
 GO
@@ -85,5 +88,5 @@ ALTER TABLE [dbo].[PermissionGroups]
 GO
 
 CREATE NONCLUSTERED INDEX IX_dboPermissionGroups_ID_PERIOD_COLUMNS   
-   ON his.dboPermissionGroups (ValidFrom, ValidTo, UserGroupID, UserLevelID, MenuID);   
+   ON his.dboPermissionGroups (ValidFrom, ValidTo, UserGroupID, UserProfileID, MenuID);   
 GO
