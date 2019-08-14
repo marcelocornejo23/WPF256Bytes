@@ -16,7 +16,8 @@ namespace BrlWPF
             {
                 List<EdlWPF.dgPermissionGroup> oEntities = new List<EdlWPF.dgPermissionGroup>();
                 DalWPF.daPermissionGroups oDal = new DalWPF.daPermissionGroups();
-                DataTable dt = oDal.GetData(oPermission.UserGroupID, oPermission.SUserProfileID, oPermission.PadID, UserLog);
+                DataTable dt = oDal.GetData(oPermission.UserGroupID, oPermission.UserProfileID, 
+                    oPermission.SUserProfileID, oPermission.PadID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.dgPermissionGroup oEntity = new EdlWPF.dgPermissionGroup();
@@ -33,6 +34,7 @@ namespace BrlWPF
                     oEntity.UserLevelName = dr["UserLevelName"].ToString().Trim();
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                     oEntity.TemplateName = dr["TemplateName"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.IsVisible = Bdl256.fnHelper.ConvertToBool(dr["IsVisible"]);
                     oEntity.IsEnabled = Bdl256.fnHelper.ConvertToBool(dr["IsEnabled"]);
                     oEntity.IsEnabledQ = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledQ"]);
@@ -129,7 +131,8 @@ namespace BrlWPF
             {
                 List<EdlWPF.dgPermission> oEntities = new List<EdlWPF.dgPermission>();
                 DalWPF.daPermissions oDal = new DalWPF.daPermissions();
-                DataTable dt = oDal.GetData(oPermission.SUserID, oPermission.PadID, UserLog);
+                DataTable dt = oDal.GetData(oPermission.UserID, 
+                    oPermission.SUserID, oPermission.PadID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.dgPermission oEntity = new EdlWPF.dgPermission();
@@ -147,6 +150,7 @@ namespace BrlWPF
                     oEntity.UserLevelName = dr["UserLevelName"].ToString().Trim();
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                     oEntity.TemplateName = dr["TemplateName"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.IsVisible = Bdl256.fnHelper.ConvertToBool(dr["IsVisible"]);
                     oEntity.IsEnabled = Bdl256.fnHelper.ConvertToBool(dr["IsEnabled"]);
                     oEntity.IsEnabledQ = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledQ"]);
@@ -159,11 +163,11 @@ namespace BrlWPF
                     if (oEntity.UserID == 0)
                     {
                         oPermission.PermissionGroups.Add(oEntity);
+                        oPermission.UserGroupID = oEntity.UserGroupID;
+                        oPermission.UserProfileID = oEntity.UserProfileID;
                     }
                     else
                     {
-                        oPermission.UserGroupID = oEntity.UserGroupID;
-                        oPermission.UserProfileID = oEntity.UserProfileID;
                         oEntities.Add(oEntity);
                     }
                 }

@@ -30,12 +30,12 @@
         <my:ccCboPadMenu Grid.Row="0" x:Name="PadID" 
             Key="PadMenu:" cntTabOrder="5" 
             valWidth="200" lblWidth="50"
-            cntMargin="510,0,0,0" 
+            cntMargin="600,0,0,0" 
             valQueryWidth="100" valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
             Content="BUSCAR" ToolTip="Buscar"         
-            Width="70" Margin="785,0,10,0" 
+            Width="70" Margin="880,0,10,0" 
             Click="btnBegin_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
 
@@ -47,7 +47,7 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>
            
         <cc:ccDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,10,10,0" 
-            Width="840" Height="490" CanUserAddRows="False" 
+            Width="943" Height="490" CanUserAddRows="False" 
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             MouseRightButtonUp="dtgParent_MouseRightButtonUp"
             RowStyle="{DynamicResource DatagridRowAlternatingStyle}"

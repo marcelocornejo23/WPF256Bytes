@@ -73,6 +73,22 @@ namespace EdlWPF
         }
         #endregion
 
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "UserLevelID":
+                    if (UserLevelID == 0)
+                        ErrorMsg = "DEBE ASIGNAR EL NIVEL DE ACCESO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+
+        #region Properties
         public string MenuName
         {
             get { return _menuname; }
@@ -178,9 +194,10 @@ namespace EdlWPF
         {
             get
             {
-                return !String.IsNullOrEmpty(Note) ? "gray" : "";
+                return !String.IsNullOrEmpty(Note) ? "green" : "";
             }
         }
+        #endregion
     }
     #endregion
 

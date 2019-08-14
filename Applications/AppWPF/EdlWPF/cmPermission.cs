@@ -197,6 +197,22 @@ namespace EdlWPF
         }
         #endregion
 
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "UserLevelID":
+                    if (UserLevelID == 0)
+                        ErrorMsg = "DEBE ASIGNAR EL NIVEL DE ACCESO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+
+        #region Properties
         public int UserGroupID
         {
             get { return _usergroupid; }
@@ -312,7 +328,7 @@ namespace EdlWPF
         {
             get
             {
-                return !String.IsNullOrEmpty(Note) ? "gray" : "";
+                return !String.IsNullOrEmpty(Note) ? "green" : "";
             }
         }
         public bool IsCustom
@@ -332,6 +348,7 @@ namespace EdlWPF
                 return IsCustom ? "red" : "";
             }
         }
+        #endregion
     }
     #endregion
 
@@ -343,6 +360,7 @@ namespace EdlWPF
         private int _usergroupid;
         private int _userprofileid;
         private int _suserid;
+        private bool _iscustom;
         public int UserID
         {
             get { return _userid; }
@@ -374,6 +392,11 @@ namespace EdlWPF
             get { return _suserid; }
             set { _suserid = value; RaisePropertyChanged("SUserID"); }
         }
+        public bool IsCustom
+        {
+            get { return _iscustom; }
+            set { _iscustom = value; RaisePropertyChanged("IsCustom"); }
+        }
         #endregion
 
         public Edl256.FullObservableCollection<dgPermission> Permissions = new Edl256.FullObservableCollection<dgPermission>();
@@ -386,17 +409,20 @@ namespace EdlWPF
 
         private void Permissions_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            IsCustom = false;
             foreach (dgPermission item in Permissions)
             {
                 dgPermission group = PermissionGroups.Where(x => x.MenuID == item.MenuID).First();
-                bool IsCustom = false;
+                bool isCustom = false;
                 if (item.IsVisible != group.IsVisible || item.IsEnabled != group.IsEnabled ||
-                    item.UserLevelID != group.UserLevelID || item.TemplateID != group.TemplateID ||
+                    ((item.UserLevelID != group.UserLevelID || item.TemplateID != group.TemplateID) & item.IsVisible) ||
                     item.IsEnabledQ != group.IsEnabledQ || item.IsEnabledR != group.IsEnabledR ||
                     item.IsEnabledI != group.IsEnabledI || item.IsEnabledU != group.IsEnabledU ||
                     item.IsEnabledD != group.IsEnabledD || item.IsEnabledS != group.IsEnabledS)
-                    IsCustom = true;
-                item.IsCustom = IsCustom;
+                    isCustom = true;
+                item.IsCustom = isCustom;
+                Permissions.Where(x => x.MenuID == item.MenuID).Update(x => x.IsCustom = item.IsCustom);
+                if (item.IsCustom) IsCustom = true; 
             }
         }
 

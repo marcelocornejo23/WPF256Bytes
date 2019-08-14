@@ -47,7 +47,8 @@ GO
 
 Create Procedure [dbo].[uspGetRegsPermissionGroups] 
 	(
-		@UserGroupID int,@UserProfileID int,
+		@UserGroupID int,
+		@UserProfileID int,@SUserProfileID int,
 		@PadID int,@UserLog varchar(20)
 	)
 As
@@ -56,10 +57,10 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
-			a.MenuID,MenuName=a.Header,a.OrdNum,
+			a.MenuID,MenuName=a.Header,a.OrdNum,a.Note,
 			UserGroupID=@UserGroupID,
 			UserProfileID=@UserProfileID,
-			UserLevelID=isnull(c.UserLevelID,0),
+			UserLevelID=isnull(c.UserLevelID,3),
 			UserLevelName=isnull(d.Name,''),
 			IsVisible=ISNULL(c.IsVisible,0),	
 			IsEnabled=ISNULL(c.IsEnabled,0),
@@ -71,14 +72,13 @@ Begin
 			IsEnabledI=ISNULL(c.IsEnabledI,0),	
 			IsEnabledU=ISNULL(c.IsEnabledU,0),	
 			IsEnabledD=ISNULL(c.IsEnabledD,0),	
-			IsEnabledS=ISNULL(c.IsEnabledS,0),
-			IsExist=isnull(c.IsEnabled,0)
+			IsEnabledS=ISNULL(c.IsEnabledS,0)
 			From [dbo].[Menu] a
 			Left Outer Join [dbo].[PadMenu] b On a.PadID=b.PadID
 			Left Outer Join [dbo].[PermissionGroups] c On a.MenuID=c.MenuID
 				and c.UserGroupID=@UserGroupID
-				and c.UserProfileID=@UserProfileID
-			Left Outer Join [dbo].[UserLevels] d On c.UserLevelID=d.UserLevelID
+				and c.UserProfileID=@SUserProfileID
+			Left Outer Join [dbo].[UserLevels] d On isnull(c.UserLevelID,3)=d.UserLevelID
 			Left Outer Join [dbo].[Templates] e On e.TemplateID=c.TemplateID
 			Where a.PadID=@PadID or @PadID=0
 		Set @Flag=@@Rowcount
@@ -108,12 +108,14 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete a From [dbo].[PermissionGroups] a
-				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
-				With (UserGroupID int,UserProfileID int,MenuID int,IsVisible bit) b
-				On a.UserGroupID=b.UserGroupID and a.UserProfileID=b.UserProfileID
+			Delete a From [dbo].[PermissionGroups] a,
+				(Select UserGroupID,UserProfileID,MenuID
+					From OpenXml (@iDoc,@XmlPath,2)
+						With (UserGroupID int,UserProfileID int,MenuID int,IsVisible bit)
+					Where IsVisible=0) b
+				Where a.UserGroupID=b.UserGroupID 
+					and a.UserProfileID=b.UserProfileID
 					and a.MenuID=b.MenuID
-				Where b.IsVisible=0
 
 			Update [dbo].[PermissionGroups]
 				Set IsVisible=z.IsVisible,IsEnabled=z.IsEnabled,

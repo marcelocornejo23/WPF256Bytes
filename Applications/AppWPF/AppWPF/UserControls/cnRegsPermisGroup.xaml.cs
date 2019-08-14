@@ -74,7 +74,7 @@ namespace AppWPF
                 EdlWPF.rgPermissionGroup obj = (EdlWPF.rgPermissionGroup)_oEntContext;
                 if (obj.UserGroupID == 0 || obj.SUserProfileID == 0)
                 {
-                    Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UN GRUPO Y SU NIVEL DE ACCESO");
+                    Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UN GRUPO Y EL PERFIL DE USUARIO");
                     return;
                 }
                 dtgParent.ItemsSource = "";
@@ -177,32 +177,36 @@ namespace AppWPF
                                     i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
                                 });
                             break;
-                        case 2:
+                        case 3:
                             _oEntCollection.ToList().ForEach(i => i.IsVisible = Enabled);
                             break;
-                        case 3:
+                        case 4:
                             _oEntCollection.ToList().ForEach(i => i.IsEnabled = Enabled);
                             break;
-                        case 4:
+                        case 5:
                             _oEntCollection.ToList().ForEach(i => i.IsShortCut = Enabled);
                             break;
                         case 6:
-                            _oEntCollection.ToList().ForEach(i => i.IsEnabledQ = Enabled);
-                            break;
-                        case 7:
-                            _oEntCollection.ToList().ForEach(i => i.IsEnabledR = Enabled);
+                            _oEntCollection.ToList().ForEach(i => i.UserLevelID = Enabled ? 1 : 3);
+                            _oEntCollection.ToList().ForEach(i => i.UserLevelName = Enabled ? "ALTO" : "BASICO");
                             break;
                         case 8:
-                            _oEntCollection.ToList().ForEach(i => i.IsEnabledI = Enabled);
+                            _oEntCollection.ToList().ForEach(i => i.IsEnabledQ = Enabled);
                             break;
                         case 9:
-                            _oEntCollection.ToList().ForEach(i => i.IsEnabledU = Enabled);
+                            _oEntCollection.ToList().ForEach(i => i.IsEnabledR = Enabled);
                             break;
                         case 10:
-                            _oEntCollection.ToList().ForEach(i => i.IsEnabledD = Enabled);
+                            _oEntCollection.ToList().ForEach(i => i.IsEnabledI = Enabled);
                             break;
                         case 11:
+                            _oEntCollection.ToList().ForEach(i => i.IsEnabledU = Enabled);
+                            break;
+                        case 12:
                             _oEntCollection.ToList().ForEach(i => i.IsEnabledS = Enabled);
+                            break;
+                        case 13:
+                            _oEntCollection.ToList().ForEach(i => i.IsEnabledD = Enabled);
                             break;
                     }
                 }
@@ -211,41 +215,47 @@ namespace AppWPF
                     int PadID = _oEntCollection[dtgParent.SelectedIndex].PadID;
                     switch (IndexCol)
                     {
-                        case 2:
+                        case 3:
                             _oEntCollection.Where(w => w.PadID == PadID).ToList().
                                 ForEach(i => i.IsVisible = Enabled);
                             break;
-                        case 3:
+                        case 4:
                             _oEntCollection.Where(w => w.PadID == PadID).ToList().
                                 ForEach(i => i.IsEnabled = Enabled);
                             break;
-                        case 4:
+                        case 5:
                             _oEntCollection.Where(w => w.PadID == PadID).ToList().
                                 ForEach(i => i.IsShortCut = Enabled);
                             break;
                         case 6:
-                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
-                                ForEach(i => i.IsEnabledQ = Enabled);
-                            break;
-                        case 7:
-                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
-                                ForEach(i => i.IsEnabledR = Enabled);
+                            _oEntCollection.Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.UserLevelID = Enabled ? 1 : 3);
+                            _oEntCollection.Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.UserLevelName = Enabled ? "ALTO" : "BASICO");
                             break;
                         case 8:
                             _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
-                                ForEach(i => i.IsEnabledI = Enabled);
+                                ForEach(i => i.IsEnabledQ = Enabled);
                             break;
                         case 9:
                             _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
-                                ForEach(i => i.IsEnabledU = Enabled);
+                                ForEach(i => i.IsEnabledR = Enabled);
                             break;
                         case 10:
                             _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
-                                ForEach(i => i.IsEnabledD = Enabled);
+                                ForEach(i => i.IsEnabledI = Enabled);
                             break;
                         case 11:
                             _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.IsEnabledU = Enabled);
+                            break;
+                        case 12:
+                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
                                 ForEach(i => i.IsEnabledS = Enabled);
+                            break;
+                        case 13:
+                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
+                                ForEach(i => i.IsEnabledD = Enabled);
                             break;
                     }
                 }
@@ -312,5 +322,10 @@ namespace AppWPF
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlWPF.rgPermissionGroup obj = (EdlWPF.rgPermissionGroup)_oEntContext;
+        }
     }
 }

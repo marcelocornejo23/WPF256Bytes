@@ -17,7 +17,7 @@ namespace DalWPF
         }
 
         #region GetData
-        public DataTable GetData(int UserGroupID, int UserProfileID, int PadID, string UserLog)
+        public DataTable GetData(int UserGroupID, int UserProfileID, int SUserProfileID, int PadID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -28,6 +28,7 @@ namespace DalWPF
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@UserGroupID", SqlDbType.Int).Value = UserGroupID;
                 oCmd.Parameters.Add("@UserProfileID", SqlDbType.Int).Value = UserProfileID;
+                oCmd.Parameters.Add("@SUserProfileID", SqlDbType.Int).Value = SUserProfileID;
                 oCmd.Parameters.Add("@PadID", SqlDbType.Int).Value = PadID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
@@ -106,7 +107,7 @@ namespace DalWPF
         }
 
         #region GetData
-        public DataTable GetData(int UserID, int PadID, string UserLog)
+        public DataTable GetData(int UserID, int SUserID, int PadID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -116,6 +117,7 @@ namespace DalWPF
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
+                oCmd.Parameters.Add("@SUserID", SqlDbType.Int).Value = SUserID;
                 oCmd.Parameters.Add("@PadID", SqlDbType.Int).Value = PadID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try

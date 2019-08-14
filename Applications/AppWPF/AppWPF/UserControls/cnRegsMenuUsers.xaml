@@ -60,7 +60,7 @@
             </DataGrid.Columns>
         </cc:ccDataGrid>
         <cc:ccDataGrid x:Name="dtgShortCut" Grid.Row="2" Margin="400,0,10,0"
-            Width="480" Height="490" CanUserAddRows="False"
+            Width="452" Height="490" CanUserAddRows="False"
             HorizontalAlignment="Right" RowHeight="24"
             MouseDoubleClick="dtgShortCut_MouseDoubleClick"
             MouseRightButtonUp="dtgShortCut_MouseRightButtonUp"                        
@@ -75,9 +75,6 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridCheckBoxColumn Binding="{Binding IsOpen}" 
                     Header="ABR" Width="30" IsReadOnly="False"/>                
-                <DataGridTextColumn Binding="{Binding OrderUs, ValidatesOnExceptions=True, StringFormat ='{}{00:00}'}"
-                    Header="ORD" Width="30" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>
     </Grid>

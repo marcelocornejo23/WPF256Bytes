@@ -54,7 +54,7 @@ GO
 
 Create Procedure [dbo].[uspGetRegsPermissions] 
 	(
-		@UserID int,
+		@UserID int,@SUserID int,
 		@PadID int,@UserLog varchar(20)
 	)
 As
@@ -66,11 +66,11 @@ Begin
 		Select @UserGroupID=UserGroupID,@UserProfileID=UserProfileID
 			From [dbo].[Users] Where UserID=@UserID
 		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
-			a.MenuID,MenuName=a.Header,a.OrdNum,
+			a.MenuID,MenuName=a.Header,a.OrdNum,a.Note,
 			UserID=@UserID,
 			UserGroupID=0,
 			UserProfileID=0,
-			UserLevelID=isnull(c.UserLevelID,0),
+			UserLevelID=isnull(c.UserLevelID,3),
 			UserLevelName=isnull(d.Name,''),
 			IsVisible=ISNULL(c.IsVisible,0),	
 			IsEnabled=ISNULL(c.IsEnabled,0),
@@ -87,15 +87,15 @@ Begin
 			From [dbo].[Menu] a
 			Left Outer Join [dbo].[PadMenu] b On a.PadID=b.PadID
 			Left Outer Join [dbo].[Permissions] c On a.MenuID=c.MenuID
-				and c.UserID=@UserID
-			Left Outer Join [dbo].[UserLevels] d On c.UserLevelID=d.UserLevelID
+				and c.UserID=@SUserID
+			Left Outer Join [dbo].[UserLevels] d On isnull(c.UserLevelID,3)=d.UserLevelID
 			Left Outer Join [dbo].[Templates] e On e.TemplateID=c.TemplateID
 			Left Outer Join [dbo].[MenuUsers] f On a.MenuID=f.MenuID
-				and f.UserID=@UserID
+				and f.UserID=@SUserID
 			Where a.PadID=@PadID or @PadID=0
 		Union
 		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
-			a.MenuID,MenuName=a.Header,a.OrdNum,
+			a.MenuID,MenuName=a.Header,a.OrdNum,a.Note,
 			UserID=0,
 			UserGroupID=@UserGroupID,
 			UserProfileID=@UserProfileID,
@@ -133,7 +133,6 @@ End
 Return @Flag
 GO
 
-
 Create Procedure [dbo].[uspUpdRegsPermissions]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
@@ -149,39 +148,41 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete a From [dbo].[Permissions] a
-				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
-				With (UserID int,MenuID int,IsVisible bit) b
-				On a.UserID=b.UserID and a.MenuID=b.MenuID
-				Where b.IsVisible=0
+			Delete a From [dbo].[Permissions] a,
+				(Select UserID,MenuID
+					From OpenXml (@iDoc,@XmlPath,2)
+						With (UserID int,MenuID int,IsVisible bit)
+					Where IsVisible=0) b
+				Where a.UserID=b.UserID and a.MenuID=b.MenuID
 
 			Update [dbo].[Permissions]
 				Set IsVisible=z.IsVisible,IsEnabled=z.IsEnabled,
 					UserLevelID=z.UserLevelID,TemplateID=z.TemplateID,
 					IsEnabledQ=z.IsEnabledQ,IsEnabledR=z.IsEnabledR,
 					IsEnabledI=z.IsEnabledI,IsEnabledU=z.IsEnabledU,
-					IsEnabledD=z.IsEnabledD,IsEnabledS=z.IsEnabledS
+					IsEnabledD=z.IsEnabledD,IsEnabledS=z.IsEnabledS,
+					IsCustom=z.IsCustom
 				From [dbo].[Permissions] y,
-				(Select UserID,MenuID,IsVisible,IsEnabled,UserLevelID,TemplateID,
+				(Select UserID,MenuID,IsVisible,IsEnabled,UserLevelID,TemplateID,IsCustom,
 					IsEnabledQ,IsEnabledR,IsEnabledI,IsEnabledU,IsEnabledD,IsEnabledS
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (UserID int,MenuID int,IsVisible bit,IsEnabled bit,
+					With (UserID int,MenuID int,IsVisible bit,IsEnabled bit,IsCustom bit,
 						UserLevelID int,TemplateID int,IsEnabledQ bit,IsEnabledR bit,
 						IsEnabledI bit,IsEnabledU bit,IsEnabledD bit,IsEnabledS bit)) z
 				Where y.UserID=z.UserID and y.MenuID=z.MenuID
 
 			Insert Into [dbo].[Permissions]
-				(UserID,MenuID,IsVisible,IsEnabled,UserLevelID,TemplateID,
+				(UserID,MenuID,IsVisible,IsEnabled,UserLevelID,TemplateID,IsCustom,
 					IsEnabledQ,IsEnabledR,IsEnabledI,IsEnabledU,IsEnabledD,IsEnabledS)
-				Select x.UserID,x.MenuID,x.IsVisible,x.IsEnabled,x.UserLevelID,x.TemplateID,
+				Select x.UserID,x.MenuID,x.IsVisible,x.IsEnabled,x.UserLevelID,x.TemplateID,x.IsCustom,
 					x.IsEnabledQ,x.IsEnabledR,x.IsEnabledI,x.IsEnabledU,x.IsEnabledD,x.IsEnabledS
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (UserID int,MenuID int,IsVisible bit,IsEnabled bit,
+					With (UserID int,MenuID int,IsVisible bit,IsEnabled bit,IsCustom bit,
 						UserLevelID int,TemplateID int,IsEnabledQ bit,IsEnabledR bit,
 						IsEnabledI bit,IsEnabledU bit,IsEnabledD bit,IsEnabledS bit) x
 					Left Outer Join [dbo].[Permissions] y On y.UserID=x.UserID
 						and y.MenuID=x.MenuID
-					Where y.MenuID is null
+					Where y.MenuID is null and x.IsVisible=1
 
 			Insert Into [dbo].[MenuUsers]
 				(UserID,MenuID,OrdNum,IsOpen)
@@ -209,3 +210,4 @@ Begin
 End
 Return @Flag
 GO
+
