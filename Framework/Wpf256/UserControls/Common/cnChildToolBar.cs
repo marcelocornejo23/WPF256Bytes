@@ -167,10 +167,10 @@ namespace Wpf256
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            if (_TemplateID != 0)
+            if (TemplateID != 0)
             {
                 Brl256.brTemplates oBr = new Brl256.brTemplates();
-                _oCtrCollection = oBr.GetTemplate(_TemplateID);
+                _oCtrCollection = oBr.GetTemplate(TemplateID);
             }
             SetControls();
             SetDataGrid();

@@ -192,46 +192,6 @@ namespace Bdl256
         }
         #endregion
 
-        #region GetData
-        public DataTable GetData(int UserGroupID, int UserLevelID, int PadID, string UserLog)
-        {
-            DataTable dt = new DataTable();
-            try
-            {
-                SqlConnection oCon = new SqlConnection(bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand(spGetData, oCon);
-                oCmd.CommandTimeout = bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@UserGroupID", SqlDbType.Int).Value = UserGroupID;
-                oCmd.Parameters.Add("@UserLevelID", SqlDbType.Int).Value = UserLevelID;
-                oCmd.Parameters.Add("@PadID", SqlDbType.Int).Value = PadID;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
-                {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return dt;
-        }
-        #endregion
-
         #region UpdData
         public int UpdData(string XmlPath, string XmlCollection, string UserLog)
         {
