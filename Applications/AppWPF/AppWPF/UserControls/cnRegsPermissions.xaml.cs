@@ -321,6 +321,7 @@ namespace AppWPF
         }
         #endregion
 
+        #region SetDefaultPermissions
         private void IsCustom_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             EdlWPF.rgPermission obj = (EdlWPF.rgPermission)_oEntContext;
@@ -340,6 +341,41 @@ namespace AppWPF
                 }
             }
         }
+        #endregion
+
+        #region CheckIsCustom
+        private void dgCboUserLevels_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            CheckIsCustom();
+        }
+        private void dgCboTemplates_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            CheckIsCustom();
+        }
+
+        private void CheckIsCustom()
+        {
+            int i = dtgParent.SelectedIndex;
+            if (i > -1)
+            {
+                EdlWPF.rgPermission obj = (EdlWPF.rgPermission)_oEntContext;
+                EdlWPF.dgPermission item = (EdlWPF.dgPermission)obj.PermissionGroups[i];
+                if (_oEntCollection[i].IsVisible != item.IsVisible ||
+                    _oEntCollection[i].IsEnabled != item.IsEnabled ||
+                    _oEntCollection[i].IsEnabledQ != item.IsEnabledQ ||
+                    _oEntCollection[i].IsEnabledR != item.IsEnabledR ||
+                    _oEntCollection[i].IsEnabledI != item.IsEnabledI ||
+                    _oEntCollection[i].IsEnabledU != item.IsEnabledU ||
+                    _oEntCollection[i].IsEnabledS != item.IsEnabledS ||
+                    _oEntCollection[i].IsEnabledD != item.IsEnabledD ||
+                    _oEntCollection[i].UserLevelID != item.UserLevelID ||
+                    _oEntCollection[i].TemplateID != item.TemplateID)
+                    _oEntCollection[i].IsCustom = true;
+                else
+                    _oEntCollection[i].IsCustom = false;
+            }
+        }
+        #endregion
 
         public override void Debug()
         {
