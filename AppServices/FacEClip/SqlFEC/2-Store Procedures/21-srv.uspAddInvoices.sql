@@ -69,14 +69,14 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [256DRO].[gen].[Documents]
 				(Doc,YDocDate,EntityID)
-				Select x.Doc+x.DocLet+Right('00000'+Convert(varchar(5),x.DocPto),5)+
+				Select x.Doc+x.DocLet+Right('0000'+Convert(varchar(4),x.DocPto),4)+
 					Right('00000000'+Convert(varchar(8),DocNum),8),
 					substring(convert(char(4),datepart(year,x.DocDate)),3,2),0
 					From OpenXml (@iDoc,@XmlPathInvoices,2) 
 					With (Doc char(2),DocLet char(1),DocPto int,DocNum int,
 						DocDate datetime,Cai varchar(14),Repeat bit) x
 					Left Outer Join [256DRO].[gen].[Documents] z On  x.Doc+x.DocLet+
-						Right('00000'+Convert(varchar(5),x.DocPto),5)+
+						Right('0000'+Convert(varchar(4),x.DocPto),4)+
 						Right('00000000'+Convert(varchar(8),x.DocNum),8)=z.Doc
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate
 					Where z.DocID Is Null and rtrim(x.Cai)<>'' and x.Repeat=0
@@ -107,7 +107,7 @@ Begin
 						NoteHeader varchar(250),NoteFooter varchar(250),Concepto int,
 						CreUser varchar(20),CreDate datetime,TmpPto int,TmpNum int,Repeat bit) x
 					Left Outer Join [256DRO].[gen].[Documents] z On  x.Doc+x.DocLet+
-						Right('00000'+Convert(varchar(5),x.DocPto),5)+
+						Right('0000'+Convert(varchar(4),x.DocPto),4)+
 						Right('00000000'+Convert(varchar(8),x.DocNum),8)=z.Doc
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate
 					Left Outer Join [256DRO].[sal].[Invoices] y On z.DocID=y.DocID
@@ -124,7 +124,7 @@ Begin
 					With (DocLet char(1),Doc char(2),DocPto int,DocNum int,
 						DocDate smalldatetime,AmountPay money,AmountPan money) x
 					Left Outer Join  [256DRO].[gen].[Documents] z On  x.Doc+x.DocLet+
-						Right('00000'+Convert(varchar(5),x.DocPto),5)+
+						Right('0000'+Convert(varchar(4),x.DocPto),4)+
 						Right('00000000'+Convert(varchar(8),x.DocNum),8)=z.Doc
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate) z
 				Where y.DocID=z.DocID
@@ -304,6 +304,8 @@ Begin
 End
 Return @Flag
 GO
+
+
 
 
 
