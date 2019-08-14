@@ -26,7 +26,7 @@ Begin
 						and a.UserProfileID=b.UserProfileID
 				Left Outer Join [dbo].[Permissions] c On a.MenuID=c.MenuID
 					and b.UserID=c.UserID
-				Where c.MenuID is not null and a.IsVisible=1
+				Where c.MenuID is null and a.IsVisible=1
 
 		Update [dbo].[Permissions]
 			Set IsVisible=z.IsVisible,IsEnabled=z.IsEnabled,
@@ -44,8 +44,7 @@ Begin
 						and a.UserProfileID=b.UserProfileID
 				Left Outer Join [dbo].[Permissions] c On a.MenuID=c.MenuID
 					and b.UserID=c.UserID
-				Where c.MenuID is not null and a.IsVisible=1
-					and c.IsCustom=0) z
+				Where a.IsVisible=1	and c.IsCustom=0) z
 			Where y.UserID=z.UserID and y.MenuID=z.MenuID
 
 		Update [dbo].[Permissions]
@@ -60,7 +59,7 @@ Begin
 						and a.UserProfileID=b.UserProfileID
 				Left Outer Join [dbo].[Permissions] c On a.MenuID=c.MenuID
 					and b.UserID=c.UserID
-				Where c.MenuID is not null and a.IsVisible=1
+				Where a.IsVisible=1
 					and c.IsCustom=1
 					and a.IsVisible=c.IsVisible
 					and a.IsEnabled=c.IsEnabled
@@ -85,7 +84,7 @@ Begin
 					and b.UserID=c.UserID
 				Left Outer Join [dbo].[Menu] d On a.MenuID=d.MenuID
 				Left Outer Join [dbo].[PadMenu] e On d.PadID=e.PadID
-				Where c.MenuID is not null 
+				Where c.MenuID is null 
 					and a.IsVisible=1				
 					and a.IsShortCut=1
 	End Try
@@ -102,6 +101,18 @@ Create Trigger [dbo].[fuPermissionGroups] On [dbo].[PermissionGroups] For Update
 Begin
 	Set NoCount On
 	Begin Try
+		Delete a From [dbo].[Permissions] a,
+			(Select b.UserID,a.MenuID
+				From Deleted a
+				Left Outer Join [dbo].[Users] b 
+					On a.UserGroupID=b.UserGroupID 
+						and a.UserProfileID=b.UserProfileID
+				Left Outer Join [dbo].[Permissions] c On a.MenuID=c.MenuID
+					and b.UserID=c.UserID
+				Where c.MenuID is not null 
+					and c.IsCustom=0) b
+			Where a.UserID=b.UserID and a.MenuID=b.MenuID
+
 		Update [dbo].[Permissions]
 			Set IsVisible=z.IsVisible,IsEnabled=z.IsEnabled,
 				UserLevelID=z.UserLevelID,TemplateID=z.TemplateID,
@@ -118,8 +129,7 @@ Begin
 						and a.UserProfileID=b.UserProfileID
 				Left Outer Join [dbo].[Permissions] c On a.MenuID=c.MenuID
 					and b.UserID=c.UserID
-				Where c.MenuID is not null and a.IsVisible=1
-					and c.IsCustom=0) z
+				Where a.IsVisible=1	and c.IsCustom=0) z
 			Where y.UserID=z.UserID and y.MenuID=z.MenuID
 
 		Update [dbo].[Permissions]
@@ -147,6 +157,21 @@ Begin
 					and a.IsEnabledD=c.IsEnabledD
 					and a.IsEnabledS=c.IsEnabledS) z
 			Where y.UserID=z.UserID and y.MenuID=z.MenuID
+
+		Insert Into [dbo].[Permissions]
+			(UserID,MenuID,IsVisible,IsEnabled,
+				UserLevelID,TemplateID,IsEnabledQ,IsEnabledR,
+				IsEnabledI,IsEnabledU,IsEnabledD,IsEnabledS)
+			Select b.UserID,a.MenuID,a.IsVisible,a.IsEnabled,
+				a.UserLevelID,a.TemplateID,a.IsEnabledQ,a.IsEnabledR,
+				a.IsEnabledI,a.IsEnabledU,a.IsEnabledD,a.IsEnabledS
+				From Inserted a
+				Left Outer Join [dbo].[Users] b 
+					On a.UserGroupID=b.UserGroupID 
+						and a.UserProfileID=b.UserProfileID
+				Left Outer Join [dbo].[Permissions] c On a.MenuID=c.MenuID
+					and b.UserID=c.UserID
+				Where c.MenuID is null and a.IsVisible=1
 
 		Insert Into [dbo].[MenuUsers]
 			(UserID,MenuID,OrdNum)
