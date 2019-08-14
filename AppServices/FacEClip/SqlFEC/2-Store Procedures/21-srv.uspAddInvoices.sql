@@ -90,7 +90,7 @@ Begin
 					AmountOTri,AmountPIva,AmountPMun,TmpPto,TmpNum,Printed)
 				Select z.DocID,x.InvTypeID,x.FacTypeID,x.DocTypeID,x.DocLet,x.Doc,x.DocPto,x.DocNum,x.Trans,
 					x.CustomerID,case when w.CustPayID<>0 then w.CustPayID else x.CustomerID end,
-					x.SPersonID,x.PayTypeID,x.DocDate,x.ExpDate,x.FinDate,
+					isnull(x.SPersonID,0),x.PayTypeID,x.DocDate,x.ExpDate,x.FinDate,
 					x.Concepto,x.Amount,x.AmountPIBr,x.DiscFinc,x.Cai,x.CaiExp,
 					x.Note,x.NoteHeader,x.NoteFooter,x.CreUser,CreDate=getdate(),
 					IvaTasas=0,AmountGrav=0,AmountIFac=0,AmountIInt=0,
@@ -132,7 +132,7 @@ Begin
 			Set Identity_Insert [256DRO].[sal].[Customers] On
 			Insert Into [256DRO].[sal].[Customers]
 				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,PayTypeID,SPersonID,CustTypeID,CityID)
-				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID,x.SPersonID,0,0
+				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID,isnull(x.SPersonID,0),0,0
 				From OpenXml (@iDoc,@XmlPathCustomers,2) 
 					With (CustomerID int,Name varchar(50),AddressStreet varchar(200),
 						CityName varchar(30),IvaID int,Cuit char(11),PayTypeID int,SPersonID int) x
@@ -304,5 +304,6 @@ Begin
 End
 Return @Flag
 GO
+
 
 
