@@ -118,9 +118,6 @@
     <None Include="9-Data\dbo.dtUsers.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="6-Views\dbo.vPermissionGroups.sql" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="6-Views\dbo.vPermissions.sql" />
   </ItemGroup>
   <ItemGroup>

@@ -10,17 +10,16 @@ namespace BrlWPF
     public class brRegsMenuUsers
     {
         #region GetData
-        public int GetData(List<EdlWPF.dgMenuUser> oCollection, int UserGroupID, int UserID, string UserLog)
+        public int GetData(List<EdlWPF.dgMenuUser> oCollection, int UserID, string UserLog)
         {
             try
             {
                 List<EdlWPF.dgMenuUser> oEntities = new List<EdlWPF.dgMenuUser>();
                 DalWPF.daMenuUsers oDal = new DalWPF.daMenuUsers();
-                DataTable dt = oDal.GetData(UserGroupID, UserID, UserLog);
+                DataTable dt = oDal.GetData(UserID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.dgMenuUser oEntity = new EdlWPF.dgMenuUser();
-                    oEntity.UserGroupID = Bdl256.fnHelper.ConvertToInt32(dr["UserGroupID"]);
                     oEntity.UserID = Bdl256.fnHelper.ConvertToInt32(dr["UserID"]);
                     oEntity.PadID = Bdl256.fnHelper.ConvertToInt32(dr["PadID"]);
                     oEntity.PadOrdNum = Bdl256.fnHelper.ConvertToInt32(dr["PadOrdNum"]);

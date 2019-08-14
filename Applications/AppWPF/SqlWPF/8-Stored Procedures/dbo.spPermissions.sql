@@ -12,26 +12,37 @@ GO
 Create Procedure [dbo].[uspRepPermissions]
 (
 	@UserID int,
-	@UserGroupID tinyint,@UserLevelID tinyint,
-	@PadID Tinyint,
-	@UserLog varchar(20)
+	@UserGroupID tinyint,@UserProfileID tinyint,
+	@PadID Tinyint,@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
-		Select b.UserName,b.UserGroupName,b.UserLevelName,
-			a.PadName,a.PadOrdNum,a.MenuName,a.OrdNum,
-			TemplateName=isnull(c.Name,''),
-			a.IsShortCut,a.IsVisible,a.IsEnabled,
-			a.IsEnabledQ,a.IsEnabledR,a.IsEnabledU,a.IsEnabledD,a.IsEnabledS
-			From [dbo].[vPermissions] a
-			Left Outer Join [dbo].[vUsers] b On a.UserID=b.UserID
-			Left Outer Join [dbo].[Templates] c On a.TemplateID=c.TemplateID
+		Select a.UserID,UserName=isnull(f.UserName,''),
+			f.UserGroupID,UserGroupName=isnull(g.Name,''),
+			f.UserProfileID,UserProfileName=isnull(h.Name,''),
+			a.MenuID,MenuName=b.Header,b.OrdNum,b.Note,
+			PadName=isnull(c.Name,''),PadOrdNum=isnull(c.OrdNum,0),
+			UserLevelID=a.UserLevelID,UserLevelName=isnull(d.Name,''),
+			TemplateID=a.TemplateID,TemplateName=isnull(e.Name,''),
+			a.IsVisible,a.IsEnabled,a.IsCustom,
+			IsShortCut=case when i.MenuID=null then 0 else 1 end,
+			a.IsEnabledQ,a.IsEnabledR,a.IsEnabledI,
+			a.IsEnabledU,a.IsEnabledD,a.IsEnabledS
+			From [dbo].[Permissions] a
+			Left Outer Join [dbo].[Menu] b On a.MenuID=b.MenuID
+			Left Outer Join [dbo].[PadMenu] c On b.PadID=c.PadID
+			Left Outer Join [dbo].[UserLevels] d On a.UserLevelID=d.UserLevelID
+			Left Outer Join [dbo].[Templates] e On a.TemplateID=e.TemplateID
+			Left Outer Join [dbo].[Users] f On a.UserID=f.UserID
+			Left Outer Join [dbo].[UserGroups] g On f.UserGroupID=g.UserGroupID
+			Left Outer Join [dbo].[UserProfiles] h On f.UserProfileID=h.UserProfileID
+			Left Outer Join [dbo].[MenuUsers] i On a.UserID=i.UserID
+				and a.MenuID=i.MenuID
 			Where (a.UserID=@UserID or @UserID=0)
-				and (b.UserGroupID=@UserGroupID or @UserGroupID=0)
-				and (b.UserLevelID=@UserLevelID or @UserLevelID=0)
-				and (a.PadID=@PadID OR @PadID=0)
-				and a.IsExist=1
+				and (f.UserGroupID=@UserGroupID or @UserGroupID=0)
+				and (f.UserProfileID=@UserProfileID or @UserProfileID=0)
+				and (b.PadID=@PadID OR @PadID=0)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -43,23 +54,73 @@ GO
 
 Create Procedure [dbo].[uspGetRegsPermissions] 
 	(
-		@Condition varchar(200),@UserLog varchar(20)
+		@UserID int,
+		@PadID int,@UserLog varchar(20)
 	)
 As
 Begin
 	Set Nocount On
 	Declare @Flag int
 	Begin Try
-		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
-		Set @Source='[dbo].[vPermissions]'
-		Set @Columns='userid,padid,padname,padordnum,menuid,menuname,ordnum,
-			isshortcut,templateid,templatename,userlevelid,userlevelname,
-			isvisible,isenabled,isenabledq,isenabledr,isenabledi,isenabledu,
-			isenabledd,isenableds'
-		If len(@Condition)>0
-			Set @Condition=' Where '+@Condition
-		Set @Sql='Select '+@Columns+' From '+@Source+@Condition
-		Exec(@Sql)
+		Declare @UserGroupID int,@UserProfileID int
+		Select @UserGroupID=UserGroupID,@UserProfileID=UserProfileID
+			From [dbo].[Users] Where UserID=@UserID
+		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
+			a.MenuID,MenuName=a.Header,a.OrdNum,
+			UserID=@UserID,
+			UserGroupID=0,
+			UserProfileID=0,
+			UserLevelID=isnull(c.UserLevelID,0),
+			UserLevelName=isnull(d.Name,''),
+			IsVisible=ISNULL(c.IsVisible,0),	
+			IsEnabled=ISNULL(c.IsEnabled,0),
+			IsShortCut=case when f.MenuID is null then 0 else 1 end,
+			TemplateID=ISNULL(c.TemplateID,0),
+			TemplateName=ISNULL(e.Name,''),
+			IsEnabledQ=ISNULL(c.IsEnabledQ,0),	
+			IsEnabledR=ISNULL(c.IsEnabledR,0),	
+			IsEnabledI=ISNULL(c.IsEnabledI,0),	
+			IsEnabledU=ISNULL(c.IsEnabledU,0),	
+			IsEnabledD=ISNULL(c.IsEnabledD,0),	
+			IsEnabledS=ISNULL(c.IsEnabledS,0),
+			IsCustom=isnull(c.IsCustom,0)
+			From [dbo].[Menu] a
+			Left Outer Join [dbo].[PadMenu] b On a.PadID=b.PadID
+			Left Outer Join [dbo].[Permissions] c On a.MenuID=c.MenuID
+				and c.UserID=@UserID
+			Left Outer Join [dbo].[UserLevels] d On c.UserLevelID=d.UserLevelID
+			Left Outer Join [dbo].[Templates] e On e.TemplateID=c.TemplateID
+			Left Outer Join [dbo].[MenuUsers] f On a.MenuID=f.MenuID
+				and f.UserID=@UserID
+			Where a.PadID=@PadID or @PadID=0
+		Union
+		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
+			a.MenuID,MenuName=a.Header,a.OrdNum,
+			UserID=0,
+			UserGroupID=@UserGroupID,
+			UserProfileID=@UserProfileID,
+			UserLevelID=isnull(c.UserLevelID,0),
+			UserLevelName=isnull(d.Name,''),
+			IsVisible=ISNULL(c.IsVisible,0),	
+			IsEnabled=ISNULL(c.IsEnabled,0),
+			IsShortCut=ISNULL(c.IsShortCut,0),
+			TemplateID=ISNULL(c.TemplateID,0),
+			TemplateName=ISNULL(e.Name,''),
+			IsEnabledQ=ISNULL(c.IsEnabledQ,0),	
+			IsEnabledR=ISNULL(c.IsEnabledR,0),	
+			IsEnabledI=ISNULL(c.IsEnabledI,0),	
+			IsEnabledU=ISNULL(c.IsEnabledU,0),	
+			IsEnabledD=ISNULL(c.IsEnabledD,0),	
+			IsEnabledS=ISNULL(c.IsEnabledS,0),
+			IsCustom=0
+			From [dbo].[Menu] a
+			Left Outer Join [dbo].[PadMenu] b On a.PadID=b.PadID
+			Left Outer Join [dbo].[PermissionGroups] c On a.MenuID=c.MenuID
+				and c.UserGroupID=@UserGroupID
+				and c.UserProfileID=@UserProfileID
+			Left Outer Join [dbo].[UserLevels] d On c.UserLevelID=d.UserLevelID
+			Left Outer Join [dbo].[Templates] e On e.TemplateID=c.TemplateID
+			Where a.PadID=@PadID or @PadID=0
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -71,6 +132,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Procedure [dbo].[uspUpdRegsPermissions]
 (
@@ -87,30 +149,51 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [dbo].[Permissions]
-				Where UserID in (Select UserID 
-				From OpenXml (@iDoc,@XmlPath,2) 
-					With (UserID int))
-				and MenuID in (Select MenuID From [dbo].[Menu]
-				Where PadID in (Select PadID From OpenXml (@iDoc,@XmlPath,2)
-					With (PadID int) Group By PadID))
-			Insert Into [dbo].[Permissions]
-				(UserID,MenuID,IsVisible,IsEnabled,UserLevelID,TemplateID,
-					IsEnabledQ,IsEnabledR,IsEnabledI,IsEnabledU,IsEnabledD,IsEnabledS)
-				Select UserID,MenuID,IsVisible,IsEnabled,UserLevelID,TemplateID,
+			Delete a From [dbo].[Permissions] a
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
+				With (UserID int,MenuID int,IsVisible bit) b
+				On a.UserID=b.UserID and a.MenuID=b.MenuID
+				Where b.IsVisible=0
+
+			Update [dbo].[Permissions]
+				Set IsVisible=z.IsVisible,IsEnabled=z.IsEnabled,
+					UserLevelID=z.UserLevelID,TemplateID=z.TemplateID,
+					IsEnabledQ=z.IsEnabledQ,IsEnabledR=z.IsEnabledR,
+					IsEnabledI=z.IsEnabledI,IsEnabledU=z.IsEnabledU,
+					IsEnabledD=z.IsEnabledD,IsEnabledS=z.IsEnabledS
+				From [dbo].[Permissions] y,
+				(Select UserID,MenuID,IsVisible,IsEnabled,UserLevelID,TemplateID,
 					IsEnabledQ,IsEnabledR,IsEnabledI,IsEnabledU,IsEnabledD,IsEnabledS
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (UserID int,MenuID int,IsVisible bit,IsEnabled bit,
 						UserLevelID int,TemplateID int,IsEnabledQ bit,IsEnabledR bit,
-						IsEnabledI bit,IsEnabledU bit,IsEnabledD bit,IsEnabledS bit)
-			Insert Into [dbo].[MenuUsers]
-				(UserID,UserGroupID,MenuID,OrdNum,IsOpen)
-				Select a.UserID,0,a.MenuID,99,0
+						IsEnabledI bit,IsEnabledU bit,IsEnabledD bit,IsEnabledS bit)) z
+				Where y.UserID=z.UserID and y.MenuID=z.MenuID
+
+			Insert Into [dbo].[Permissions]
+				(UserID,MenuID,IsVisible,IsEnabled,UserLevelID,TemplateID,
+					IsEnabledQ,IsEnabledR,IsEnabledI,IsEnabledU,IsEnabledD,IsEnabledS)
+				Select x.UserID,x.MenuID,x.IsVisible,x.IsEnabled,x.UserLevelID,x.TemplateID,
+					x.IsEnabledQ,x.IsEnabledR,x.IsEnabledI,x.IsEnabledU,x.IsEnabledD,x.IsEnabledS
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (UserID int,MenuID int,IsShortCut bit) a
+					With (UserID int,MenuID int,IsVisible bit,IsEnabled bit,
+						UserLevelID int,TemplateID int,IsEnabledQ bit,IsEnabledR bit,
+						IsEnabledI bit,IsEnabledU bit,IsEnabledD bit,IsEnabledS bit) x
+					Left Outer Join [dbo].[Permissions] y On y.UserID=x.UserID
+						and y.MenuID=x.MenuID
+					Where y.MenuID is null
+
+			Insert Into [dbo].[MenuUsers]
+				(UserID,MenuID,OrdNum,IsOpen)
+				Select a.UserID,a.MenuID,(d.OrdNum*1000)+c.OrdNum,0
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (UserID int,MenuID int,IsVisible bit,IsShortCut bit) a
 					Left Outer Join [dbo].[MenuUsers] b On a.UserID=b.UserID
 						and a.MenuID=b.MenuID
-					Where a.IsShortCut=1 and b.UserID is null
+					Left Outer Join [dbo].[Menu] c On a.MenuID=c.MenuID
+					Left Outer Join [dbo].[PadMenu] d On c.PadID=d.PadID
+					Where a.IsVisible=1 and a.IsShortCut=1 
+						and b.UserID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

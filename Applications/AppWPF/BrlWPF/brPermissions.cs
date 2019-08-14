@@ -10,20 +10,18 @@ namespace BrlWPF
     public class brRegsPermissionGroups
     {
         #region GetData
-        public int GetData(List<EdlWPF.dgPermissionGroup> oCollection,int UserGroupID, int UserLevelID, int PadID, string UserLog)
+        public void GetData(EdlWPF.rgPermissionGroup oPermission, string UserLog)
         {
             try
             {
-                string Condition = "UserGroupID=" + UserGroupID.ToString() + " and UserLevelID=" + UserLevelID.ToString();
-                Condition = Condition + (PadID == 0 ? "" : " and PadID=" + PadID.ToString());
                 List<EdlWPF.dgPermissionGroup> oEntities = new List<EdlWPF.dgPermissionGroup>();
                 DalWPF.daPermissionGroups oDal = new DalWPF.daPermissionGroups();
-                DataTable dt = oDal.GetData(UserGroupID, UserLevelID, PadID, UserLog);
+                DataTable dt = oDal.GetData(oPermission.UserGroupID, oPermission.SUserProfileID, oPermission.PadID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.dgPermissionGroup oEntity = new EdlWPF.dgPermissionGroup();
                     oEntity.UserGroupID = Bdl256.fnHelper.ConvertToInt32(dr["UserGroupID"]);
-                    oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
+                    oEntity.UserProfileID = Bdl256.fnHelper.ConvertToInt32(dr["UserProfileID"]);
                     oEntity.PadID = Bdl256.fnHelper.ConvertToInt32(dr["PadID"]);
                     oEntity.PadOrdNum = Bdl256.fnHelper.ConvertToInt32(dr["PadOrdNum"]);
                     oEntity.PadName = dr["PadName"].ToString().Trim();
@@ -31,6 +29,8 @@ namespace BrlWPF
                     oEntity.MenuName = dr["MenuName"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.IsShortCut = Bdl256.fnHelper.ConvertToBool(dr["IsShortCut"]);
+                    oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
+                    oEntity.UserLevelName = dr["UserLevelName"].ToString().Trim();
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                     oEntity.TemplateName = dr["TemplateName"].ToString().Trim();
                     oEntity.IsVisible = Bdl256.fnHelper.ConvertToBool(dr["IsVisible"]);
@@ -43,17 +43,17 @@ namespace BrlWPF
                     oEntity.IsEnabledS = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledS"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
+                oPermission.Permissions.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
                 int padid = 0;
                 int alternationindex = 1;
-                for (int i = 0; i < oCollection.Count; i++)
+                for (int i = 0; i < oPermission.Permissions.Count; i++)
                 {
-                    if (oCollection[i].PadID != padid)
+                    if (oPermission.Permissions[i].PadID != padid)
                     {
-                        padid = oCollection[i].PadID;
+                        padid = oPermission.Permissions[i].PadID;
                         alternationindex = alternationindex == 0 ? 1 : 0;
                     }
-                    oCollection[i].AlternationIndex = alternationindex;
+                    oPermission.Permissions[i].AlternationIndex = alternationindex;
                 }
                 oEntities = null;
             }
@@ -61,7 +61,6 @@ namespace BrlWPF
             {
                 throw ex;
             }
-            return oCollection.Count;
         }
         #endregion
 
@@ -124,19 +123,19 @@ namespace BrlWPF
     public class brRegsPermissions
     {
         #region GetData
-        public int GetData(List<EdlWPF.dgPermission> oCollection, int PadID, int UserID, string UserLog)
+        public void GetData(EdlWPF.rgPermission oPermission, string UserLog)
         {
             try
             {
-                string Condition = "UserID=" + UserID.ToString();
-                Condition = Condition + (PadID == 0 ? "" : " and PadID=" + PadID.ToString());
                 List<EdlWPF.dgPermission> oEntities = new List<EdlWPF.dgPermission>();
                 DalWPF.daPermissions oDal = new DalWPF.daPermissions();
-                DataTable dt = oDal.GetData(Condition, UserLog);
+                DataTable dt = oDal.GetData(oPermission.SUserID, oPermission.PadID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.dgPermission oEntity = new EdlWPF.dgPermission();
                     oEntity.UserID = Bdl256.fnHelper.ConvertToInt32(dr["UserID"]);
+                    oEntity.UserGroupID = Bdl256.fnHelper.ConvertToInt32(dr["UserGroupID"]);
+                    oEntity.UserProfileID = Bdl256.fnHelper.ConvertToInt32(dr["UserProfileID"]);
                     oEntity.PadID = Bdl256.fnHelper.ConvertToInt32(dr["PadID"]);
                     oEntity.PadOrdNum = Bdl256.fnHelper.ConvertToInt32(dr["PadOrdNum"]);
                     oEntity.PadName = dr["PadName"].ToString().Trim();
@@ -144,31 +143,41 @@ namespace BrlWPF
                     oEntity.MenuName = dr["MenuName"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.IsShortCut = Bdl256.fnHelper.ConvertToBool(dr["IsShortCut"]);
+                    oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
+                    oEntity.UserLevelName = dr["UserLevelName"].ToString().Trim();
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                     oEntity.TemplateName = dr["TemplateName"].ToString().Trim();
                     oEntity.IsVisible = Bdl256.fnHelper.ConvertToBool(dr["IsVisible"]);
                     oEntity.IsEnabled = Bdl256.fnHelper.ConvertToBool(dr["IsEnabled"]);
-                    oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
-                    oEntity.UserLevelName = dr["UserLevelName"].ToString().Trim();
                     oEntity.IsEnabledQ = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledQ"]);
                     oEntity.IsEnabledR = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledR"]);
                     oEntity.IsEnabledI = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledI"]);
                     oEntity.IsEnabledU = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledU"]);
                     oEntity.IsEnabledD = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledD"]);
                     oEntity.IsEnabledS = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledS"]);
-                    oEntities.Add(oEntity);
+                    oEntity.IsCustom = Bdl256.fnHelper.ConvertToBool(dr["IsCustom"]);
+                    if (oEntity.UserID == 0)
+                    {
+                        oPermission.PermissionGroups.Add(oEntity);
+                    }
+                    else
+                    {
+                        oPermission.UserGroupID = oEntity.UserGroupID;
+                        oPermission.UserProfileID = oEntity.UserProfileID;
+                        oEntities.Add(oEntity);
+                    }
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
+                oPermission.Permissions.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
                 int padid = 0;
                 int alternationindex = 1;
-                for (int i = 0; i < oCollection.Count; i++)
+                for (int i = 0; i < oPermission.Permissions.Count; i++)
                 {
-                    if (oCollection[i].PadID != padid)
+                    if (oPermission.Permissions[i].PadID != padid)
                     {
-                        padid = oCollection[i].PadID;
+                        padid = oPermission.Permissions[i].PadID;
                         alternationindex = alternationindex == 0 ? 1 : 0;
                     }
-                    oCollection[i].AlternationIndex = alternationindex;
+                    oPermission.Permissions[i].AlternationIndex = alternationindex;
                 }
                 oEntities = null;
             }
@@ -176,7 +185,6 @@ namespace BrlWPF
             {
                 throw ex;
             }
-            return oCollection.Count;
         }
         #endregion
 

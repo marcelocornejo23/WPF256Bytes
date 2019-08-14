@@ -9,7 +9,7 @@ namespace EdlWPF
     public class cmPermission : Edl256.cmBaseINPC
     {
         private int _userid;
-        private int _userlevelid;
+        private int _userprofileid;
         private int _usergroupid;
         private int _padid;
         private string _padname;
@@ -20,6 +20,7 @@ namespace EdlWPF
         private bool _isshortcut;
         private bool _isvisible;
         private bool _isenabled;
+        private int _userlevelid;
         private int _templateid;
         private bool _isenabledq;
         private bool _isenabledr;
@@ -30,6 +31,7 @@ namespace EdlWPF
 
         public string UserName;
         public string UserGroupName;
+        public string UserProfileName;
         public string UserLevelName;
         public string TemplateName;
         public int UserID
@@ -37,10 +39,10 @@ namespace EdlWPF
             get { return _userid; }
             set { _userid = value; RaisePropertyChanged("UserID"); }
         }
-        public int UserLevelID
+        public int UserProfileID
         {
-            get { return _userlevelid; }
-            set { _userlevelid = value; RaisePropertyChanged("UserLevelID"); }
+            get { return _userprofileid; }
+            set { _userprofileid = value; RaisePropertyChanged("UserProfileID"); }
         }
         public int UserGroupID
         {
@@ -86,6 +88,11 @@ namespace EdlWPF
         {
             get { return _isvisible; }
             set { _isvisible = value; RaisePropertyChanged("IsVisible"); }
+        }
+        public int UserLevelID
+        {
+            get { return _userlevelid; }
+            set { _userlevelid = value; RaisePropertyChanged("UserLevelID"); }
         }
         public int TemplateID
         {
@@ -134,6 +141,8 @@ namespace EdlWPF
     public class dgPermission : Edl256.dgRow
     {
         private int _userid;
+        private int _usergroupid;
+        private int _userprofileid;
         private int _padid;
         private string _padname;
         private int _padordnum;
@@ -153,6 +162,8 @@ namespace EdlWPF
         private bool _isenabledu;
         private bool _isenabledd;
         private bool _isenableds;
+        private string _note;
+        private bool _iscustom;
 
         #region Validation Unique
         public int UserID
@@ -186,6 +197,16 @@ namespace EdlWPF
         }
         #endregion
 
+        public int UserGroupID
+        {
+            get { return _usergroupid; }
+            set { _usergroupid = value; RaisePropertyChanged("UserGroupID"); }
+        }
+        public int UserProfileID
+        {
+            get { return _userprofileid; }
+            set { _userprofileid = value; RaisePropertyChanged("UserProfileID"); }
+        }
         public string MenuName
         {
             get { return _menuname; }
@@ -277,6 +298,40 @@ namespace EdlWPF
             get { return _isenableds; }
             set { _isenableds = value; RaisePropertyChanged("IsEnabledS"); }
         }
+        public string Note
+        {
+            get { return _note; }
+            set
+            {
+                _note = value;
+                RaisePropertyChanged("Note");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                return !String.IsNullOrEmpty(Note) ? "gray" : "";
+            }
+        }
+        public bool IsCustom
+        {
+            get { return _iscustom; }
+            set
+            {
+                _iscustom = value;
+                RaisePropertyChanged("IsCustom");
+                RaisePropertyChanged("Flag2");
+            }
+        }
+        public string Flag2
+        {
+            get
+            {
+                return IsCustom ? "red" : "";
+            }
+        }
     }
     #endregion
 
@@ -286,7 +341,7 @@ namespace EdlWPF
         private int _userid;
         private int _padid;
         private int _usergroupid;
-        private int _userlevelid;
+        private int _userprofileid;
         private int _suserid;
         public int UserID
         {
@@ -304,10 +359,10 @@ namespace EdlWPF
             get { return _usergroupid; }
             set { _usergroupid = value; RaisePropertyChanged("UserGroupID"); }
         }
-        public int UserLevelID
+        public int UserProfileID
         {
-            get { return _userlevelid; }
-            set { _userlevelid = value;  RaisePropertyChanged("UserLevelID");  }
+            get { return _userprofileid; }
+            set { _userprofileid = value;  RaisePropertyChanged("UserProfileID");  }
         }
         public int PadID
         {
@@ -322,11 +377,34 @@ namespace EdlWPF
         #endregion
 
         public Edl256.FullObservableCollection<dgPermission> Permissions = new Edl256.FullObservableCollection<dgPermission>();
+        public Edl256.FullObservableCollection<dgPermission> PermissionGroups = new Edl256.FullObservableCollection<dgPermission>();
+
+        public rgPermission()
+        {
+            Permissions.CollectionChanged += Permissions_CollectionChanged;
+        }
+
+        private void Permissions_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            foreach (dgPermission item in Permissions)
+            {
+                dgPermission group = PermissionGroups.Where(x => x.MenuID == item.MenuID).First();
+                bool IsCustom = false;
+                if (item.IsVisible != group.IsVisible || item.IsEnabled != group.IsEnabled ||
+                    item.UserLevelID != group.UserLevelID || item.TemplateID != group.TemplateID ||
+                    item.IsEnabledQ != group.IsEnabledQ || item.IsEnabledR != group.IsEnabledR ||
+                    item.IsEnabledI != group.IsEnabledI || item.IsEnabledU != group.IsEnabledU ||
+                    item.IsEnabledD != group.IsEnabledD || item.IsEnabledS != group.IsEnabledS)
+                    IsCustom = true;
+                item.IsCustom = IsCustom;
+            }
+        }
 
         #region ResetList
         public override void ResetList()
         {
             if (Permissions != null) Permissions.Clear();
+            if (PermissionGroups != null) PermissionGroups.Clear();
         }
         #endregion
     }
@@ -337,7 +415,7 @@ namespace EdlWPF
     {
         public int UserID { get; set; }
         public int UserGroupID { get; set; }
-        public int UserLevelID { get; set; }
+        public int UserProfileID { get; set; }
         public int PadID { get; set; }
     }
     #endregion

@@ -15,16 +15,10 @@
             <RowDefinition Height="10px"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <my:ccCboUserGroups Grid.Row="0" x:Name="UserGroupID" 
-            Key="Grupo:" cntTabOrder="5" 
-            valWidth="200" lblWidth="40"
-            cntMargin="10,0,0,0" 
-            valQueryWidth="100" valBinding="True"
-            Style="{DynamicResource RbvComboBoxStyle}"/>        
-        <my:ccCboUsers Grid.Row="0" x:Name="UserID" 
+        <my:ccCboUsersLevel Grid.Row="0" x:Name="UserID" 
             Key="Usuario:" cntTabOrder="5" 
             valWidth="200" lblWidth="50"
-            cntMargin="260,0,0,0" cboActiveOnly="true"
+            cntMargin="10,0,0,0" cboActiveOnly="true"
             valQueryWidth="100" valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnBegin"  

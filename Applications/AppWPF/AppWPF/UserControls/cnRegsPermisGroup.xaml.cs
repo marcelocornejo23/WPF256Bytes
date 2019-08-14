@@ -52,9 +52,9 @@ namespace AppWPF
             {
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
                 UserGroupID.IsEnabled = true;
-                UserLevelID.IsEnabled = true;
+                UserProfileID.IsEnabled = true;
                 PadID.IsEnabled = true;
-                SUserLevelID.IsEnabled = true;
+                SUserProfileID.IsEnabled = true;
                 dtgParent.IsEnabled = false;
                 dtgParent.ItemsSource = "";
                 _oEntCollection.Clear();
@@ -72,7 +72,7 @@ namespace AppWPF
             try
             {
                 EdlWPF.rgPermissionGroup obj = (EdlWPF.rgPermissionGroup)_oEntContext;
-                if (obj.UserGroupID == 0 || obj.UserLevelID == 0)
+                if (obj.UserGroupID == 0 || obj.SUserProfileID == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UN GRUPO Y SU NIVEL DE ACCESO");
                     return;
@@ -80,12 +80,8 @@ namespace AppWPF
                 dtgParent.ItemsSource = "";
                 _oEntCollection.Clear();
                 BrlWPF.brRegsPermissionGroups oBiz = new BrlWPF.brRegsPermissionGroups();
-                oBiz.GetData(_oEntCollection, obj.UserGroupID, obj.SUserLevelID, obj.PadID, Wpf256.bcApplication._UserLog);
-                _oEntCollection.ToList().
-                    ForEach(i =>
-                    {
-                        i.UserLevelID = obj.UserLevelID;
-                    });
+                oBiz.GetData(obj, Wpf256.bcApplication._UserLog);
+                _oEntCollection.AddRange(obj.Permissions);
                 _collectionView = new ListCollectionView(_oEntCollection);
                 _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("PadName"));
                 dtgParent.ItemsSource = _collectionView;
@@ -94,9 +90,9 @@ namespace AppWPF
                 else
                 {
                     UserGroupID.IsEnabled = false;
-                    UserLevelID.IsEnabled = false;
+                    UserProfileID.IsEnabled = false;
                     PadID.IsEnabled = false;
-                    SUserLevelID.IsEnabled = false;
+                    SUserProfileID.IsEnabled = false;
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)
                     {

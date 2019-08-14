@@ -211,6 +211,7 @@ CREATE TABLE [dbo].[Menu](
 	[UserControl] [varchar](50) NOT NULL,
 	[Icon] [varchar](500) NOT NULL,
 	[Parameter] [varchar](20) NOT NULL default(''),
+	[Note] [varchar](50) NOT NULL default(''),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
@@ -944,6 +945,38 @@ ALTER TABLE [dbo].[UserLevels] ADD CONSTRAINT [DF_dbo.UserLevels_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'UserProfiles' AND TABLE_SCHEMA = 'dbo')
+    DROP TABLE  [dbo].[UserProfiles]
+GO
+
+CREATE TABLE [dbo].[UserProfiles](
+	[UserProfileID] [tinyint] IDENTITY(1,1) NOT NULL,
+	[Name] [char](30) NOT NULL,
+	[UpdUser] [dbo].[UpdUser],
+	[UpdDate] [dbo].[UpdDate],
+	[CreUser] [dbo].[CreUser],
+	[CreDate] [dbo].[CreDate],
+	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
+ CONSTRAINT [PK_dbo.UserProfile] PRIMARY KEY CLUSTERED 
+(	[UserProfileID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY],
+ CONSTRAINT [UQ_dbo.UserProfile] UNIQUE NONCLUSTERED 
+(	[rowguid] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY],
+ CONSTRAINT [UX_dbo.UserProfile] UNIQUE NONCLUSTERED 
+(	[Name] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [dbo].[UserProfiles] ADD CONSTRAINT [DF_dbo.UserProfiles_rowguid]  
+	DEFAULT (newid()) FOR [rowguid]
+GO
+
 
 IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_dboUsers_ID_PERIOD_COLUMNS' 
     AND object_id = OBJECT_ID('[his].[dboUsers]'))
@@ -971,7 +1004,7 @@ CREATE TABLE [dbo].[Users](
 	[Active] [bit] NOT NULL default (1),
 	[Enabled] [bit] NOT NULL default (1),
 	[UserGroupID] [tinyint] NOT NULL default (0),
-	[UserLevelID] [tinyint] NOT NULL default (0),
+	[UserProfileID] [tinyint] NOT NULL default (0),
 	[ThemeID] [int] NOT NULL default (0),
 	[EMail] [varchar](50) NOT NULL default (''),
 	[Resolution] [varchar](15) NOT NULL default(''),
@@ -1941,3 +1974,122 @@ GO
 
 
 
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspGetFileTypesMenu]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspGetFileTypesMenu]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspGetKeyBindings]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspGetKeyBindings]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspGetMenuFly]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspGetMenuFly]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspGetMenuTop]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspGetMenuTop]
+GO	
+
+Create Procedure [dbo].[uspGetMenuFly]
+	(@UserName Char(20))
+As
+Begin
+	Declare @Active bit,@UserID int,@OpenMenu bit,@UserGroupID tinyint
+	Select @Active=Active,@UserID=UserID,@OpenMenu=OpenMenu,
+		@UserGroupID=UserGroupID
+		From [dbo].[Users]
+		Where RTRIM(UserName)=RTRIM(@UserName)
+	Declare @DefaultActive bit=
+		case when @UserGroupID=1 then 1 else 0 end,
+			@DefaultLevel tinyint=
+		case when @UserGroupID=1 then 1 else 3 end
+	If @Active=1
+		Select OpenMenu=@OpenMenu,a.MenuID,a.PadOrdNum,a.PadName,a.OrdNum,a.SubMenu,a.Header,
+			a.AssemblyName,a.ParentControl,a.UserControl,a.Icon,a.Parameter,
+			IsEnabled=case when a.MenuID=0 then 1 else isnull(b.IsEnabled,@DefaultActive) end,
+			UserLevelID=isnull(b.UserLevelID,@DefaultLevel),
+			TemplateID=isnull(b.TemplateID,0),
+			IsEnabledQ=isnull(b.IsEnabledQ,@DefaultActive),
+			IsEnabledR=isnull(b.IsEnabledR,@DefaultActive),
+			IsEnabledI=isnull(b.IsEnabledI,@DefaultActive),
+			IsEnabledU=isnull(b.IsEnabledU,@DefaultActive),
+			IsEnabledD=isnull(b.IsEnabledD,@DefaultActive),
+			IsEnabledS=isnull(b.IsEnabledS,@DefaultActive),
+			Attachments=case when (Select COUNT(MenuID) From [dbo].[FileTypesMenu] Where MenuID=a.MenuID)>0 then 1 else 0 end
+			From [dbo].[vPadMenu] a
+			Left Outer Join [dbo].[Permissions] b On a.MenuID=b.MenuID 
+				and b.UserID=@UserID
+			Left Outer Join [dbo].[vPadPermissions] c On a.PadID=c.PadID
+				and c.UserID=@UserID
+			Where ((b.UserID=@UserID and b.IsVisible=1) or @UserGroupID=1)
+				OR (a.MenuID=0 and c.PadID is not null)
+End
+GO
+
+Create Procedure [dbo].[uspGetMenuTop]
+	(@UserName Char(20))
+As
+Begin
+	Declare @Active bit,@UserID int,@UserGroupID tinyint
+	Select @Active=Active,@UserID=UserID,@UserGroupID=UserGroupID
+		From [dbo].[Users]
+		Where RTRIM(UserName)=RTRIM(@UserName)
+	Declare @DefaultActive bit=
+		case when @UserGroupID=1 then 1 else 0 end,
+			@DefaultLevel tinyint=
+		case when @UserGroupID=1 then 1 else 3 end
+	If @Active=1
+		Select a.MenuID,a.SubMenu,a.Header,d.OrdNum,PadName=isnull(e.Name,''),
+			a.AssemblyName,a.ParentControl,a.UserControl,a.Icon,a.Parameter,
+			IsEnabled=isnull(b.IsEnabled,@DefaultActive),
+			UserLevelID=isnull(b.UserLevelID,@DefaultLevel),
+			TemplateID=isnull(b.TemplateID,0),
+			IsEnabledQ=isnull(b.IsEnabledQ,@DefaultActive),
+			IsEnabledR=isnull(b.IsEnabledR,@DefaultActive),
+			IsEnabledI=isnull(b.IsEnabledI,@DefaultActive),
+			IsEnabledU=isnull(b.IsEnabledU,@DefaultActive),
+			IsEnabledD=isnull(b.IsEnabledD,@DefaultActive),
+			IsEnabledS=isnull(b.IsEnabledS,@DefaultActive),
+			Attachments=case when (Select COUNT(MenuID) From [dbo].[FileTypesMenu] Where MenuID=a.MenuID)>0 then 1 else 0 end,
+			IsOpen=isnull(d.IsOpen,0)
+			From [dbo].[Menu] a
+			Left Outer Join [dbo].[Permissions] b On a.MenuID=b.MenuID 
+				and b.UserID=@UserID
+			Left Outer Join [dbo].[ufnMenuUsers](@UserID) d On a.MenuID=d.MenuID
+			Left Outer Join [dbo].[PadMenu] e On a.PadID=e.PadID
+			Where d.MenuID is not null 
+				and b.IsVisible=1
+				and d.OrdNum is not null
+End
+GO
+
+Create Procedure [dbo].[uspGetKeyBindings]
+	(@UserName Char(20))
+As
+Begin
+	Declare @UserID int
+	Select @UserID=UserID From [dbo].[Users]
+		Where RTRIM(UserName)=RTRIM(@UserName)
+	Select UserID,KeyGesture,[WriteText]
+		From [dbo].[ufnKeyBindings](@UserID) 
+End
+GO
+
+Create Procedure [dbo].[uspGetFileTypesMenu]
+	(@UserName Char(20))
+As
+Begin
+	Declare @UserID int,@UserGroupID tinyint
+	Select @UserID=UserID,@UserGroupID=UserGroupID
+		From [dbo].[Users]
+		Where RTRIM(UserName)=RTRIM(@UserName)
+	Select a.MenuID,y.FileTypeID,z.Name
+		From [dbo].[vPadMenu] a
+		Left Outer Join [dbo].[Permissions] b On a.MenuID=b.MenuID 
+			and b.UserID=@UserID
+		Left Outer Join [dbo].[vPadPermissions] c On a.PadID=c.PadID
+			and c.UserID=@UserID
+		Left Outer Join [dbo].[FileTypesMenu] y On a.MenuID=y.MenuID
+		Left Outer Join [dbo].[FileTypes] z On y.FileTypeID=z.FileTypeID
+		Where (((b.UserID=@UserID and b.IsVisible=1) or @UserGroupID=1)
+		    or (a.MenuID=0 and c.PadID is not null)) and y.MenuID Is Not Null
+End
+GO

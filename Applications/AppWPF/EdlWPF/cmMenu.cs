@@ -20,6 +20,7 @@ namespace EdlWPF
         private string _usercontrol;
         private string _icon;
         private string _parameter;
+        private string _note;
         private int _ordnum;
         public int PadID
         {
@@ -76,6 +77,11 @@ namespace EdlWPF
             get { return _parameter; }
             set { _parameter = value; RaisePropertyChanged("Parameter"); }
         }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
         public int OrdNum
         {
             get { return _ordnum; }
@@ -96,6 +102,8 @@ namespace EdlWPF
         public string ParentControl { get; set; }
         public string Icon { get; set; }
         public int OrdNum { get; set; }
+
+        public string Note { get; set; }
 
         private string _submenu = "";
         public string SubMenu

@@ -49,7 +49,7 @@ namespace AppWPF
                 {
                     case 0:
                         BrlWPF.brRegsPermissions oBiz0 = new BrlWPF.brRegsPermissions();
-                        List<EdlWPF.cmPermission> oCol0=oBiz0.RepData(obj.UserID, obj.UserGroupID, obj.UserLevelID,
+                        List<EdlWPF.cmPermission> oCol0=oBiz0.RepData(obj.UserID, obj.UserGroupID, obj.UserProfileID,
                             obj.PadID, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserLevelID).ThenBy(x => x.UserName).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
                         Reports.dsRepUtilidades.dtPermissionsDataTable dt0 = new Reports.dsRepUtilidades.dtPermissionsDataTable();
@@ -75,7 +75,7 @@ namespace AppWPF
                         break;
                     case 1:
                         BrlWPF.brRegsPermissionGroups oBiz1 = new BrlWPF.brRegsPermissionGroups();
-                        List<EdlWPF.cmPermission> oCol1=oBiz1.RepData(obj.UserGroupID, obj.UserLevelID,
+                        List<EdlWPF.cmPermission> oCol1=oBiz1.RepData(obj.UserGroupID, obj.UserProfileID,
                             obj.PadID, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserLevelID).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
                         Reports.dsRepUtilidades.dtPermissionGroupsDataTable dt1 = new Reports.dsRepUtilidades.dtPermissionGroupsDataTable();

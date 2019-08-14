@@ -7,12 +7,6 @@ namespace EdlWPF
 {
     public class cmMenuUser : Edl256.cmBaseINPC
     {
-        private int _usergroupid;
-        public int UserGroupID
-        {
-            get { return _usergroupid; }
-            set { _usergroupid = value; RaisePropertyChanged("UserGroupID"); }
-        }
         private int _userid;
         public int UserID
         {
@@ -22,7 +16,6 @@ namespace EdlWPF
     }
     public class dgMenuUser : Edl256.dgRow
     {
-        private int _usergroupid;
         private int _userid;
         private int _padid;
         private string _padname;
@@ -34,16 +27,6 @@ namespace EdlWPF
         private int _orderus;
         private bool _isopen;
 
-        public int UserGroupID
-        {
-            get { return _usergroupid; }
-            set
-            {
-                _usergroupid = value;
-                RaisePropertyChanged("UserGroupID");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
         public int UserID
         {
             get { return _userid; }
@@ -71,7 +54,7 @@ namespace EdlWPF
         {
             get
             {
-                return UserGroupID.ToString() + "*" + UserID.ToString() + "*" + MenuID.ToString();
+                return UserID.ToString() + "*" + MenuID.ToString();
             }
         }
         #endregion

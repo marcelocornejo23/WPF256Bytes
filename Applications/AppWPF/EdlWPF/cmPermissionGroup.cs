@@ -9,7 +9,7 @@ namespace EdlWPF
     public class dgPermissionGroup : Edl256.dgRow
     {
         private int _usergroupid;
-        private int _userlevelid;
+        private int _userprofileid;
         private int _padid;
         private string _padname;
         private int _padordnum;
@@ -19,6 +19,7 @@ namespace EdlWPF
         private bool _isshortcut;
         private bool _isvisible;
         private bool _isenabled;
+        private int _userlevelid;
         private string _userlevelname;
         private int _templateid;
         private string _templatename;
@@ -28,6 +29,7 @@ namespace EdlWPF
         private bool _isenabledu;
         private bool _isenabledd;
         private bool _isenableds;
+        private string _note;
 
         #region Validation Unique
         public int UserGroupID
@@ -40,13 +42,13 @@ namespace EdlWPF
                 RaisePropertyChanged("UniqueID");
             }
         }
-        public int UserLevelID
+        public int UserProfileID
         {
-            get { return _userlevelid; }
+            get { return _userprofileid; }
             set
             {
-                _userlevelid = value;
-                RaisePropertyChanged("UserLevelID");
+                _userprofileid = value;
+                RaisePropertyChanged("UserProfileID");
                 RaisePropertyChanged("UniqueID");
             }
         }
@@ -66,7 +68,7 @@ namespace EdlWPF
         {
             get
             {
-                return UserGroupID.ToString() + "*" + UserLevelID.ToString() + "*" + MenuID.ToString();
+                return UserGroupID.ToString() + "*" + UserProfileID.ToString() + "*" + MenuID.ToString();
             }
         }
         #endregion
@@ -110,6 +112,11 @@ namespace EdlWPF
         {
             get { return _isenabled; }
             set { _isenabled = value; RaisePropertyChanged("IsEnabled"); }
+        }
+        public int UserLevelID
+        {
+            get { return _userlevelid; }
+            set { _userlevelid = value; RaisePropertyChanged("UserLevelID"); }
         }
         public string UserLevelName
         {
@@ -157,6 +164,23 @@ namespace EdlWPF
             get { return _isenableds; }
             set { _isenableds = value; RaisePropertyChanged("IsEnabledS"); }
         }
+        public string Note
+        {
+            get { return _note; }
+            set
+            {
+                _note = value;
+                RaisePropertyChanged("Note");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                return !String.IsNullOrEmpty(Note) ? "gray" : "";
+            }
+        }
     }
     #endregion
 
@@ -164,23 +188,23 @@ namespace EdlWPF
     {
         #region Properties
         private int _usergroupid;
-        private int _userlevelid;
+        private int _userprofileid;
         private int _padid;
-        private int _suserlevelid;
+        private int _suserprofileid;
         public int UserGroupID
         {
             get { return _usergroupid; }
             set { _usergroupid = value; RaisePropertyChanged("UserGroupID"); }
         }
-        public int UserLevelID
+        public int UserProfileID
         {
-            get { return _userlevelid; }
+            get { return _userprofileid; }
             set
             {
-                _userlevelid = value;
-                _suserlevelid = _userlevelid;
-                RaisePropertyChanged("UserLevelID");
-                RaisePropertyChanged("SUserLevelID");
+                _userprofileid = value;
+                _suserprofileid = _userprofileid;
+                RaisePropertyChanged("UserProfileID");
+                RaisePropertyChanged("SUserProfileID");
             }
         }
         public int PadID
@@ -188,10 +212,10 @@ namespace EdlWPF
             get { return _padid; }
             set { _padid = value; RaisePropertyChanged("PadID"); }
         }
-        public int SUserLevelID
+        public int SUserProfileID
         {
-            get { return _suserlevelid; }
-            set { _suserlevelid = value; RaisePropertyChanged("SUserLevelID"); }
+            get { return _suserprofileid; }
+            set { _suserprofileid = value; RaisePropertyChanged("SUserProfileID"); }
         }
         #endregion
 

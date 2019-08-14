@@ -22,7 +22,7 @@ namespace DalWPF
         }
 
         #region RepData
-        public DataTable RepData(int Filter, int UserGroupID, int UserLevelID, string UserLog)
+        public DataTable RepData(int Filter, int UserGroupID, int UserProfileID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -33,7 +33,7 @@ namespace DalWPF
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
                 oCmd.Parameters.Add("@UserGroupID", SqlDbType.TinyInt).Value = UserGroupID;
-                oCmd.Parameters.Add("@UserLevelID", SqlDbType.TinyInt).Value = UserLevelID;
+                oCmd.Parameters.Add("@UserProfileID", SqlDbType.TinyInt).Value = UserProfileID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

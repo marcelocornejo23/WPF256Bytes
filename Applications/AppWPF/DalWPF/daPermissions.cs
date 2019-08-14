@@ -16,8 +16,48 @@ namespace DalWPF
             spUpdData = "[dbo].[uspUpdRegsPermissionGroups]";
         }
 
+        #region GetData
+        public DataTable GetData(int UserGroupID, int UserProfileID, int PadID, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand(spGetData, oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@UserGroupID", SqlDbType.Int).Value = UserGroupID;
+                oCmd.Parameters.Add("@UserProfileID", SqlDbType.Int).Value = UserProfileID;
+                oCmd.Parameters.Add("@PadID", SqlDbType.Int).Value = PadID;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
         #region RepData
-        public DataTable RepData(int UserGroupID, int UserLevelID,
+        public DataTable RepData(int UserGroupID, int UserProfileID,
             int PadID, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -28,7 +68,7 @@ namespace DalWPF
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@UserGroupID", SqlDbType.TinyInt).Value = UserGroupID;
-                oCmd.Parameters.Add("@UserLevelID", SqlDbType.TinyInt).Value = UserLevelID;
+                oCmd.Parameters.Add("@UserProfileID", SqlDbType.TinyInt).Value = UserProfileID;
                 oCmd.Parameters.Add("@PadID", SqlDbType.TinyInt).Value = PadID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
@@ -64,8 +104,48 @@ namespace DalWPF
             spGetData = "[dbo].[uspGetRegsPermissions]";
             spUpdData = "[dbo].[uspUpdRegsPermissions]";
         }
+
+        #region GetData
+        public DataTable GetData(int UserID, int PadID, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand(spGetData, oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
+                oCmd.Parameters.Add("@PadID", SqlDbType.Int).Value = PadID;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
         #region RepData
-        public DataTable RepData(int UserID, int UserGroupID, int UserLevelID,
+        public DataTable RepData(int UserID, int UserGroupID, int UserProfileID,
             int PadID, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -77,7 +157,7 @@ namespace DalWPF
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@UserID", SqlDbType.TinyInt).Value = UserID;
                 oCmd.Parameters.Add("@UserGroupID", SqlDbType.TinyInt).Value = UserGroupID;
-                oCmd.Parameters.Add("@UserLevelID", SqlDbType.TinyInt).Value = UserLevelID;
+                oCmd.Parameters.Add("@UserProfileID", SqlDbType.TinyInt).Value = UserProfileID;
                 oCmd.Parameters.Add("@PadID", SqlDbType.TinyInt).Value = PadID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try

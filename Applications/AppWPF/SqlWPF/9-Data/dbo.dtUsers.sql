@@ -7,9 +7,13 @@ GO
 
 Delete From dbo.MenuUsers
 Insert Into dbo.MenuUsers 
-	(UserID,MenuID,OrdNum,IsOpen,UserGroupID)
-	Select 0,MenuID,OrdNum,0,0
+	(UserID,MenuID,OrdNum,IsOpen)
+	Select 1,MenuID,OrdNum,0
 		From dbo.Menu Where PadID in (1,2)
+Insert Into dbo.MenuUsers 
+	(UserID,MenuID,OrdNum,IsOpen)
+	Select 2,MenuID,OrdNum,0
+		From dbo.Menu Where PadID=2
 GO
 
 Delete From dbo.Permissions

@@ -21,8 +21,8 @@
             cntMargin="10,0,0,0" 
             valQueryWidth="100" valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboUserLevels Grid.Row="0" x:Name="UserLevelID" 
-            Key="Nivel:" cntTabOrder="5" 
+        <my:ccCboUserProfiles Grid.Row="0" x:Name="UserProfileID" 
+            Key="Perfil:" cntTabOrder="5" 
             valWidth="200" lblWidth="40"
             cntMargin="255,0,0,0" 
             valQueryWidth="100" valBinding="True"
@@ -39,8 +39,8 @@
             Click="btnBegin_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
 
-        <my:ccCboUserLevels Grid.Row="1" x:Name="SUserLevelID" 
-            Key="Nivel:" cntTabOrder="5" 
+        <my:ccCboUserProfiles Grid.Row="1" x:Name="SUserProfileID" 
+            Key="Perfil:" cntTabOrder="5" 
             valWidth="200" lblWidth="40"
             cntMargin="255,0,0,0" 
             valQueryWidth="100" valBinding="True"
@@ -68,12 +68,31 @@
                 <DataGridTextColumn Binding="{Binding MenuName}" x:Name="MENU"
                     Header="MENU" Width="235" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header="O" Width="8" 
+                    Binding="{Binding Flag}" IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlagStyle}"/>
                 <DataGridCheckBoxColumn Binding="{Binding IsVisible}" 
                     Header="VIS" Width="30" IsReadOnly="False"/>
                 <DataGridCheckBoxColumn Binding="{Binding IsEnabled}" 
                     Header="HAB" Width="30" IsReadOnly="False"/>
                 <DataGridCheckBoxColumn Binding="{Binding IsShortCut}" 
                     Header="ACC" Width="30" IsReadOnly="False"/>
+                <cc:dgTemplateColumn Header="NIVEL" Width="92">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding UserLevelName}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <my:dgCboUserLevels Style="{DynamicResource ComboBoxGridStyle}"  
+                                IsReadOnly="True" cboParentName="UserLevelName"
+                                SelectedValue="{Binding Path=UserLevelID, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>                
                 <cc:dgTemplateColumn Header="TEMPLATE" Width="150">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -98,10 +117,10 @@
                     Header="ALT" Width="30" IsReadOnly="False"/>
                     <DataGridCheckBoxColumn Binding="{Binding IsEnabledU}" 
                     Header="MOD" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding IsEnabledD}" 
-                    Header="ELI" Width="30" IsReadOnly="False"/>
                     <DataGridCheckBoxColumn Binding="{Binding IsEnabledS}" 
                     Header="EST" Width="30" IsReadOnly="False"/>
+                <DataGridCheckBoxColumn Binding="{Binding IsEnabledD}" 
+                    Header="ELI" Width="30" IsReadOnly="False"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>
     </Grid>

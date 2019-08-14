@@ -23,7 +23,7 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
             Content="BUSCAR" ToolTip="Buscar"         
-            Width="70" Margin="980,0,10,0" 
+            Width="70" Margin="1180,0,10,0" 
             Click="btnBegin_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
 
@@ -155,8 +155,16 @@
                         <Binding Path="Parameter" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                         </Binding>
                     </DataGridTextColumn.Binding>
-                </DataGridTextColumn>                
-                 <cc:dgTemplateColumn Header="ORD" Width="25">
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="OBSERVACIONES" Width="200"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                    <DataGridTextColumn.Binding>
+                        <Binding Path="Note" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                        </Binding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
+                <cc:dgTemplateColumn Header="ORD" Width="25">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding OrdNum, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>

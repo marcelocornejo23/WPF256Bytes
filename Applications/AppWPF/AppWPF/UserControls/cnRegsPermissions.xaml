@@ -28,30 +28,31 @@
             valQueryWidth="100" valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
 
-        <my:ccCboUserGroups Grid.Row="1" x:Name="UserGroupID" 
+        <my:ccCboUserGroups Grid.Row="0" x:Name="UserGroupID" 
             Key="Grupo:" cntTabOrder="5" 
             valWidth="200" lblWidth="50"
-            cntMargin="10,0,0,0" 
+            cntMargin="190,0,0,0" 
             valQueryWidth="100" valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboUserLevels Grid.Row="1" x:Name="UserLevelID" 
-            Key="Nivel:" cntTabOrder="5" 
+        <my:ccCboUserProfiles Grid.Row="1" x:Name="UserProfileID" 
+            Key="Perfil:" cntTabOrder="5" 
             valWidth="190" lblWidth="40"
             cntMargin="255,0,0,0" 
             valQueryWidth="100" valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboUsers Grid.Row="1" x:Name="SUserID" 
-            Key="Usuario:" cntTabOrder="5" 
-            valWidth="200" lblWidth="50"
-            cntMargin="600,0,0,0" cboActiveOnly="true"
-            valQueryWidth="100" valBinding="True"
-            Style="{DynamicResource RbvComboBoxStyle}"/>        
-
         <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
             Content="BUSCAR" ToolTip="Buscar"         
             Width="70" Margin="885,0,10,0" 
             Click="btnBegin_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
+        
+        <my:ccCboUsers Grid.Row="1" x:Name="SUserID" 
+            Key="Usuario:" cntTabOrder="5" 
+            valWidth="200" lblWidth="50"
+            cntMargin="10,0,0,0" cboActiveOnly="true"
+            valQueryWidth="100" valBinding="True"
+            Style="{DynamicResource RbvComboBoxStyle}"/>        
+
         <cc:ccDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,10,10,0"
             Width="940" Height="490" CanUserAddRows="False"
             MouseDoubleClick="dtgParent_MouseDoubleClick"
@@ -74,13 +75,16 @@
                 <DataGridTextColumn Binding="{Binding MenuName}" 
                     Header="MENU" Width="260" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header="O" Width="8" 
+                    Binding="{Binding Flag}" IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlagStyle}"/>                
                 <DataGridCheckBoxColumn Binding="{Binding IsVisible}" 
                     Header="VIS" Width="30" IsReadOnly="False"/>
                 <DataGridCheckBoxColumn Binding="{Binding IsEnabled}" 
                     Header="HAB" Width="30" IsReadOnly="False"/>
                 <DataGridCheckBoxColumn Binding="{Binding IsShortCut}" 
                     Header="ACC" Width="30" />
-                <cc:dgTemplateColumn Header="NIVEL" Width="100">
+                <cc:dgTemplateColumn Header="NIVEL" Width="84">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding UserLevelName}" 
@@ -120,10 +124,13 @@
                     Header="ALT" Width="30" IsReadOnly="False"/>
                 <DataGridCheckBoxColumn Binding="{Binding IsEnabledU}" 
                     Header="MOD" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsEnabledD}" 
-                    Header="ELI" Width="30" IsReadOnly="False"/>
                 <DataGridCheckBoxColumn Binding="{Binding IsEnabledS}" 
                     Header="EST" Width="30" IsReadOnly="False"/>
+                <DataGridCheckBoxColumn Binding="{Binding IsEnabledD}" 
+                    Header="ELI" Width="30" IsReadOnly="False"/>
+                <DataGridTextColumn Header="P" Width="8" 
+                    Binding="{Binding Flag2}" IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlag2Style}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>
     </Grid>

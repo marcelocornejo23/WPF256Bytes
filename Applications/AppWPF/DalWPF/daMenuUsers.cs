@@ -17,7 +17,7 @@ namespace DalWPF
         }
 
         #region GetData
-        public DataTable GetData(int UserGroupID, int UserID, string UserLog)
+        public DataTable GetData(int UserID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -26,7 +26,6 @@ namespace DalWPF
                 SqlCommand oCmd = new SqlCommand(spGetData, oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("UserGroupID", SqlDbType.Int).Value = UserGroupID;
                 oCmd.Parameters.Add("UserID", SqlDbType.Int).Value = UserID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
