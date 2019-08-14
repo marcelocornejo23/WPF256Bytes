@@ -138,7 +138,7 @@ Begin
 						CityName varchar(30),IvaID int,Cuit char(11),PayTypeID int,SPersonID int) x
 				Left Outer Join [256DRO].[sal].[Customers] y On x.CustomerID=y.CustomerID
 				Where y.CustomerID Is Null
-				Group By x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID
+				Group By x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID,x.SPersonID
 			Set Identity_Insert [256DRO].[sal].[Customers] Off
 
 			Insert Into [256DRO].[sal].[InvDesDetail]	
