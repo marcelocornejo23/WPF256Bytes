@@ -2,6 +2,8 @@
 	DROP VIEW [dbo].[vPadMenu]
 IF EXISTS(SELECT 1 from sys.views where name='vPadPermissions' and type='v')
 	DROP VIEW [dbo].[vPadPermissions]
+IF EXISTS(SELECT 1 from sys.views where name='vSubMenuPermissions' and type='v')
+	DROP VIEW [dbo].[vSubMenuPermissions]
 GO
 
 Create View [dbo].[vPadMenu]
@@ -32,4 +34,13 @@ Select a.PadID,b.UserID
 	Left Outer Join [dbo].[Permissions] b On a.MenuID=b.MenuID
 	Where b.IsEnabled=1
 	Group By a.PadID,b.UserID
+GO
+
+Create View [dbo].[vSubMenuPermissions]
+As
+Select a.PadID,a.SubMenu,b.UserID
+	From [dbo].[Menu] a
+	Left Outer Join [dbo].[Permissions] b On a.MenuID=b.MenuID
+	Where b.IsEnabled=1 and a.SubMenu<>''
+	Group By a.PadID,a.SubMenu,b.UserID
 GO
