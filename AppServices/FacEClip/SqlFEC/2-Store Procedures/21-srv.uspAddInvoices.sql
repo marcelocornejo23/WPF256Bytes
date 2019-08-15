@@ -88,7 +88,10 @@ Begin
 					Note,NoteHeader,NoteFooter,CreUser,CreDate,IvaTasas,
 					AmountGrav,AmountIFac,AmountIInt,AmountIva,AmountNGra,
 					AmountOTri,AmountPIva,AmountPMun,TmpPto,TmpNum,Printed)
-				Select z.DocID,x.InvTypeID,x.FacTypeID,x.DocTypeID,x.DocLet,x.Doc,x.DocPto,x.DocNum,x.Trans,
+				Select z.DocID,case when w.InvTypeID is null then x.InvTypeID else w.InvTypeID end,
+					case when w.InvTypeID is null then x.FacTypeID else 
+						case when w.InvTypeID=1 then 1 else 4 end end,
+					x.DocTypeID,x.DocLet,x.Doc,x.DocPto,x.DocNum,x.Trans,
 					x.CustomerID,case when w.CustPayID<>0 then w.CustPayID else x.CustomerID end,
 					isnull(x.SPersonID,0),x.PayTypeID,x.DocDate,x.ExpDate,x.FinDate,
 					x.Concepto,x.Amount,x.AmountPIBr,x.DiscFinc,x.Cai,x.CaiExp,
@@ -304,7 +307,6 @@ Begin
 End
 Return @Flag
 GO
-
 
 
 
