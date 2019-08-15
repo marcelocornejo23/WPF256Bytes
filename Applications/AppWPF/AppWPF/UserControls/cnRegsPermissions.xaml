@@ -88,7 +88,6 @@
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>
                             <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
-                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
@@ -97,7 +96,6 @@
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>
                             <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
-                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
@@ -106,7 +104,6 @@
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>
                             <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
-                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
@@ -150,7 +147,6 @@
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>
                             <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
-                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
@@ -159,7 +155,6 @@
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>
                             <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
-                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
@@ -168,7 +163,6 @@
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>
                             <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
-                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
@@ -177,7 +171,6 @@
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>
                             <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
-                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
@@ -186,7 +179,6 @@
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>
                             <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
-                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
@@ -195,7 +187,6 @@
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>
                             <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
-                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>

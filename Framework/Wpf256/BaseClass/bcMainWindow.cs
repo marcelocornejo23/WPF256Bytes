@@ -65,7 +65,7 @@ namespace Wpf256
             }
             catch { }
             Title = System.Configuration.ConfigurationManager.AppSettings["appname"] +
-                (String.IsNullOrEmpty(AppVersion) ? "" : " (Version:" + AppVersion.Replace("1.1.1.", "") + ")");
+                (String.IsNullOrEmpty(AppVersion) ? "" : " (Version: " + AppVersion.Replace("1.1.1.", "") + ")");
             Tag = System.Configuration.ConfigurationManager.AppSettings["companyname"];
             GetThemeByUser(bcApplication.GetEnviromentUser());
         }

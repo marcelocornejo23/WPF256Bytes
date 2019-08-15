@@ -318,14 +318,16 @@ namespace AppWPF
                     }
                 }
             }
+            EdlWPF.rgPermission obj = (EdlWPF.rgPermission)_oEntContext;
+            obj.CheckIsCustom();
         }
         #endregion
 
         #region SetDefaultPermissions
-        private void IsCustom_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        private void IsCustom_ValueChanged(object sender, RoutedEventArgs e)
         {
             EdlWPF.rgPermission obj = (EdlWPF.rgPermission)_oEntContext;
-            if(!obj.IsCustom)
+            if (!obj.IsCustom)
             {
                 if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA APLICAR LOS PERMISOS POR DEFECTO") == MessageBoxResult.Yes)
                 {
@@ -334,7 +336,7 @@ namespace AppWPF
                     obj.Permissions.Update(x => x.UserID = obj.UserID);
                     dtgParent.ItemsSource = "";
                     _oEntCollection.Clear();
-                    _oEntCollection.AddRange(obj.Permissions);
+                    _oEntCollection.AddRange(obj.Permissions.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
                     _collectionView = new ListCollectionView(_oEntCollection);
                     _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("PadName"));
                     dtgParent.ItemsSource = _collectionView;
@@ -344,6 +346,10 @@ namespace AppWPF
         #endregion
 
         #region CheckIsCustom
+        private void CheckBox_Events(object sender, RoutedEventArgs e)
+        {
+            CheckIsCustom();
+        }
         private void dgCboUserLevels_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             CheckIsCustom();
@@ -352,7 +358,6 @@ namespace AppWPF
         {
             CheckIsCustom();
         }
-
         private void CheckIsCustom()
         {
             int i = dtgParent.SelectedIndex;
@@ -373,6 +378,7 @@ namespace AppWPF
                     _oEntCollection[i].IsCustom = true;
                 else
                     _oEntCollection[i].IsCustom = false;
+                obj.CheckIsCustom();
             }
         }
         #endregion
