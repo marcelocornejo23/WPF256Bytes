@@ -44,10 +44,23 @@ GO
 
 
 Create Procedure [acc].[uspGetInscGciasTypes]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select GciaTypeID,Name
-		From [acc].[InscGciasTypes]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select GciaTypeID,Name
+			From [acc].[InscGciasTypes]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 
