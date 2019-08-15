@@ -99,7 +99,7 @@ Begin
 			UserID=0,
 			UserGroupID=@UserGroupID,
 			UserProfileID=@UserProfileID,
-			UserLevelID=isnull(c.UserLevelID,0),
+			UserLevelID=isnull(c.UserLevelID,3),
 			UserLevelName=isnull(d.Name,''),
 			IsVisible=ISNULL(c.IsVisible,0),	
 			IsEnabled=ISNULL(c.IsEnabled,0),
