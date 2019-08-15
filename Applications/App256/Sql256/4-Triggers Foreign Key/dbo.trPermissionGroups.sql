@@ -74,8 +74,8 @@ Begin
 			Where y.UserID=z.UserID and y.MenuID=z.MenuID
 
 		Insert Into [dbo].[MenuUsers]
-			(UserID,MenuID,OrdNum)
-			Select b.UserID,a.MenuID,(e.OrdNum*1000)+d.OrdNum
+			(UserID,MenuID,OrdNum,IsOpen)
+			Select b.UserID,a.MenuID,(e.OrdNum*1000)+d.OrdNum,0
 				From Inserted a		
 				Left Outer Join [dbo].[Users] b 
 					On a.UserGroupID=b.UserGroupID 
@@ -174,8 +174,8 @@ Begin
 				Where c.MenuID is null and a.IsVisible=1
 
 		Insert Into [dbo].[MenuUsers]
-			(UserID,MenuID,OrdNum)
-			Select b.UserID,a.MenuID,(e.OrdNum*1000)+d.OrdNum
+			(UserID,MenuID,OrdNum,IsOpen)
+			Select b.UserID,a.MenuID,(e.OrdNum*1000)+d.OrdNum,0
 				From Inserted a		
 				Left Outer Join [dbo].[Users] b 
 					On a.UserGroupID=b.UserGroupID 
@@ -184,7 +184,7 @@ Begin
 					and b.UserID=c.UserID
 				Left Outer Join [dbo].[Menu] d On a.MenuID=d.MenuID
 				Left Outer Join [dbo].[PadMenu] e On d.PadID=e.PadID
-				Where c.MenuID is not null 
+				Where c.MenuID is null 
 					and a.IsVisible=1				
 					and a.IsShortCut=1
 	End Try

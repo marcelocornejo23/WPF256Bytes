@@ -142,7 +142,7 @@ namespace Wpf256
                 {
                     if(!ShowErr)
                         CustomControls.TaskDialog.ShowWarning("PROCESO FINALIZADO CON ERRORES");
-                    ucr.btnEnabled(true, false, ErrMsg);
+                    ucr.btnEnabled(true, true, ErrMsg);
                 }
             }
         }
