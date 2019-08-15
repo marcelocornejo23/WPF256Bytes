@@ -26,8 +26,8 @@ Begin
 						and a.UserProfileID=b.UserProfileID
 				Where b.MenuID is not null and b.IsVisible=1	
 		Insert Into [dbo].[MenuUsers]
-			(UserID,MenuID,OrdNum)
-			Select a.UserID,b.MenuID,(d.OrdNum*1000)+c.OrdNum
+			(UserID,MenuID,OrdNum,IsOpen)
+			Select a.UserID,b.MenuID,(d.OrdNum*1000)+c.OrdNum,0
 				From Inserted a
 				Left Outer Join [dbo].[PermissionGroups] b 
 					On a.UserGroupID=b.UserGroupID 
@@ -107,8 +107,8 @@ Begin
 							and c.MenuID is null and b.IsVisible=1		
 
 				Insert Into [dbo].[MenuUsers]
-					(UserID,MenuID,OrdNum)
-					Select i.UserID,b.MenuID,(p.OrdNum*1000)+c.OrdNum
+					(UserID,MenuID,OrdNum,IsOpen)
+					Select i.UserID,b.MenuID,(p.OrdNum*1000)+c.OrdNum,0
 						From Inserted i
 						Left Outer Join Deleted d On i.UserID=d.UserID
 						Left Outer Join [dbo].[PermissionGroups] b 
@@ -116,7 +116,10 @@ Begin
 								and i.UserProfileID=b.UserProfileID
 						Left Outer Join [dbo].[Menu] c On b.MenuID=c.MenuID
 						Left Outer Join [dbo].[PadMenu] p On c.PadID=p.PadID
+						Left Outer Join [dbo].[MenuUsers] z On i.UserID=z.UserID
+							and b.MenuID=z.MenuID
 						Where i.UserProfileID<>d.UserProfileID
+							and z.MenuID is null
 							and b.IsShortCut=1 and b.IsVisible=1	
 			End
 	End Try

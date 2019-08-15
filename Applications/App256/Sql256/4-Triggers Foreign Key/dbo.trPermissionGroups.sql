@@ -26,7 +26,8 @@ Begin
 						and a.UserProfileID=b.UserProfileID
 				Left Outer Join [dbo].[Permissions] c On a.MenuID=c.MenuID
 					and b.UserID=c.UserID
-				Where c.MenuID is null and a.IsVisible=1
+				Where b.UserID is not null
+					and c.MenuID is null and a.IsVisible=1
 
 		Update [dbo].[Permissions]
 			Set IsVisible=z.IsVisible,IsEnabled=z.IsEnabled,
@@ -84,7 +85,8 @@ Begin
 					and b.UserID=c.UserID
 				Left Outer Join [dbo].[Menu] d On a.MenuID=d.MenuID
 				Left Outer Join [dbo].[PadMenu] e On d.PadID=e.PadID
-				Where c.MenuID is null 
+				Where b.UserID is not null
+					and c.MenuID is null 
 					and a.IsVisible=1				
 					and a.IsShortCut=1
 	End Try
