@@ -8,6 +8,7 @@ namespace Edl256
 {
     public class edMenu
     {
+        public int UserID { get; set; }
         public int PadOrdNum { get; set; }
         public string PadName { get; set; }
         public int MenuID { get; set; }

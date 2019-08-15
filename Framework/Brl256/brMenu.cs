@@ -63,6 +63,7 @@ namespace Brl256
                 foreach (DataRow dr in dt.Rows)
                 {
                     Edl256.edMenu oEntity = new Edl256.edMenu();
+                    oEntity.UserID = Bdl256.fnHelper.ConvertToInt32(dr["UserID"]);
                     oEntity.PadOrdNum = Bdl256.fnHelper.ConvertToInt32(dr["PadOrdNum"]);
                     oEntity.PadName = dr["PadName"].ToString().Trim();
                     oEntity.MenuID = Bdl256.fnHelper.ConvertToInt32(dr["MenuID"]);

@@ -23,8 +23,8 @@ namespace Wpf256
         #region Properties
         public static bool Testing = false;
         public static bool IsLoadMenu = false;
+        public static int _UserLogID = 0;
         public static string _UserLog = "";
-        public static int _UserLogGroupID = 0;
         public static string _Theme = "";
         public static string _ComputerName = "";
         public static string _PDFPrinterInstalled = null;

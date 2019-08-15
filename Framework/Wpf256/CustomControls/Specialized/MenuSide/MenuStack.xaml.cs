@@ -47,7 +47,11 @@ namespace Wpf256.CustomControls
 
             Brl256.brMenu oBrl = new Brl256.brMenu();
             oEntities = oBrl.GetMenuFly(bcApplication._UserLog);
-            if (oEntities.Count > 0) OpenMenu = oEntities[0].OpenMenu;
+            if (oEntities.Count > 0)
+            {
+                bcApplication._UserLogID = oEntities[0].UserID;
+                OpenMenu = oEntities[0].OpenMenu;
+            }
             MenuSide men = FindMenuSide(this);
             if (men != null)
             {

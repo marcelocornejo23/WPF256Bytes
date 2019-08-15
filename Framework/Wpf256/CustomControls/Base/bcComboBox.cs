@@ -87,7 +87,6 @@ namespace Wpf256.CustomControls
             add { AddHandler(ValueChangedEvent, value); }
             remove { RemoveHandler(ValueChangedEvent, value); }
         }
-
         #endregion
 
         public bcComboBox()

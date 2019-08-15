@@ -26,7 +26,7 @@ Begin
 			@DefaultLevel tinyint=
 		case when @UserGroupID=1 then 1 else 3 end
 	If @Active=1
-		Select OpenMenu=@OpenMenu,a.MenuID,a.PadOrdNum,a.PadName,a.OrdNum,a.SubMenu,a.Header,
+		Select UserID=@Userid,OpenMenu=@OpenMenu,a.MenuID,a.PadOrdNum,a.PadName,a.OrdNum,a.SubMenu,a.Header,
 			a.AssemblyName,a.ParentControl,a.UserControl,a.Icon,a.Parameter,
 			IsEnabled=case when a.MenuID=0 then 1 else isnull(b.IsEnabled,@DefaultActive) end,
 			UserLevelID=isnull(b.UserLevelID,@DefaultLevel),
