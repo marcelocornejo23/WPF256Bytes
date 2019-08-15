@@ -160,6 +160,7 @@ namespace BrlWPF
                     oEntity.IsEnabledD = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledD"]);
                     oEntity.IsEnabledS = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledS"]);
                     oEntity.IsCustom = Bdl256.fnHelper.ConvertToBool(dr["IsCustom"]);
+                    oEntity.ToolTip = oEntity.Note;
                     if (oEntity.UserID == 0)
                     {
                         oPermission.PermissionGroups.Add(oEntity);

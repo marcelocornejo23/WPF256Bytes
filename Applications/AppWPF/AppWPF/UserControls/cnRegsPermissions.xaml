@@ -55,7 +55,7 @@
         <cc:ccLblCheckBox Grid.Row="1" x:Name="IsCustom" 
             Key="Accesos Personalizados:" lblWidth="120"
             cntMargin="725,0,10,0" valBinding="True" 
-            MouseDoubleClick="IsCustom_MouseDoubleClick"   
+            ValueChanged="IsCustom_ValueChanged"
             Style="{DynamicResource wpfActiveStyle}"/>
 
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,10,10,0"
@@ -82,13 +82,34 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="O" Width="8" 
                     Binding="{Binding Flag}" IsReadOnly="True"
-                    CellStyle="{StaticResource DataGridFlagStyle}"/>                
-                <DataGridCheckBoxColumn Binding="{Binding IsVisible}" 
-                    Header="VIS" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsEnabled}" 
-                    Header="HAB" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsShortCut}" 
-                    Header="ACC" Width="30" />
+                    CellStyle="{StaticResource DataGridFlagStyle}"/>
+                <DataGridCheckBoxColumn Header="VIS" Width="30" IsReadOnly="False"
+                     Binding="{Binding IsVisible, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="HAB" Width="30" IsReadOnly="False"
+                     Binding="{Binding IsEnabled, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="ACC" Width="30" IsReadOnly="False"
+                     Binding="{Binding IsShortCut, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
                 <cc:dgTemplateColumn Header="NIVEL" Width="84">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -124,18 +145,60 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding IsEnabledQ}" 
-                    Header="CON" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsEnabledR}" 
-                    Header="REP" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsEnabledI}" 
-                    Header="ALT" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsEnabledU}" 
-                    Header="MOD" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsEnabledS}" 
-                    Header="EST" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsEnabledD}" 
-                    Header="ELI" Width="30" IsReadOnly="False"/>
+                <DataGridCheckBoxColumn Header="CON" Width="30" IsReadOnly="False"
+                     Binding="{Binding IsEnabledQ, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="REP" Width="30" IsReadOnly="False"
+                     Binding="{Binding IsEnabledR, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="ALT" Width="30" IsReadOnly="False"
+                     Binding="{Binding IsEnabledI, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="MOD" Width="30" IsReadOnly="False"
+                     Binding="{Binding IsEnabledU, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="EST" Width="30" IsReadOnly="False"
+                     Binding="{Binding IsEnabledS, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="ELI" Width="30" IsReadOnly="False"
+                     Binding="{Binding IsEnabledD, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
                 <DataGridTextColumn Header="P" Width="8" 
                     Binding="{Binding Flag2}" IsReadOnly="True"
                     CellStyle="{StaticResource DataGridFlag2Style}"/>

@@ -66,8 +66,6 @@ namespace AppWPF
                 if (val != null)
                 {
                     val.MaxItemsCollection = 1000;
-                    int selindex = -1;
-                    int index = -1;
                     foreach (EdlWPF.enUser oEntity in SortedList)
                     {
                         if (UserLevelID == 1 || oEntity.UserName.ToString() == Wpf256.bcApplication._UserLog)
@@ -78,13 +76,8 @@ namespace AppWPF
                                 Name = oEntity.UserName.ToString(),
                                 Active = oEntity.Active,
                             });
-                            index++;
                         }
-                        if (oEntity.UserName.ToString() == Wpf256.bcApplication._UserLog)
-                            selindex = index;
                     }
-                    val.SelectedIndex = selindex;
-                    val.IsEnabled = index > 0 ? true : false;
                 }
             }
             catch (Exception exCmd)

@@ -409,6 +409,11 @@ namespace EdlWPF
 
         private void Permissions_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            CheckIsCustom();
+        }
+
+        public void CheckIsCustom()
+        {
             IsCustom = false;
             foreach (dgPermission item in Permissions)
             {
@@ -422,7 +427,7 @@ namespace EdlWPF
                     isCustom = true;
                 item.IsCustom = isCustom;
                 Permissions.Where(x => x.MenuID == item.MenuID).Update(x => x.IsCustom = item.IsCustom);
-                if (item.IsCustom) IsCustom = true; 
+                if (item.IsCustom) IsCustom = true;
             }
         }
 

@@ -44,6 +44,8 @@ namespace AppWPF
             try
             {
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                EdlWPF.cmMenuUser obj = (EdlWPF.cmMenuUser)_oEntContext;
+                obj.UserID = Wpf256.bcApplication._UserLogID;
                 UserID.IsEnabled = true;
                 dtgParent.IsEnabled = false;
                 dtgParent.ItemsSource = "";
