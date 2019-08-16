@@ -11,17 +11,38 @@
         <Grid VerticalAlignment="Top">
             <Grid.RowDefinitions>
                 <RowDefinition Height="10px"/>
-                <RowDefinition Height="50px"/>
-                <RowDefinition Height="30px"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="10px"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>                
             </Grid.RowDefinitions>
-            <Grid Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Left">
-                <cc:ccCboThemes x:Name="cboThemes" cboMaxItemsCollection="50"
-                    Style="{DynamicResource wpfThemeStyle}"
-                    cntMargin="10,0,10,0" lblForeground="White" 
-                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            </Grid>
+            <cc:ccCboThemes Grid.Row="1" x:Name="cboThemes" 
+                cboMaxItemsCollection="50"
+                Style="{DynamicResource wpfThemeStyle}"
+                cntMargin="10,0,10,0" lblForeground="White" 
+                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <cc:ccLblCheckBox Grid.Row="2" x:Name="OpenMenu" 
+                Key="Desplegar Menu:" lblWidth="80"
+                cntMargin="60,10,10,0" lblForeground="White" 
+                valBinding="True"      
+                Style="{DynamicResource wpfActiveStyle}"/>
+            <cc:ccLblSpinner Grid.Row="3" x:Name="FormZoom" 
+                Key="Zoom:" 
+                cntMargin="55,10,10,0" lblForeground="White" 
+                lblWidth="50" valBinding="True"
+                valWidth="30" txtMaxLength="3"
+                cntMinValue="70" cntMaxValue="200" cntInterval="10"
+                txtStringFormatEnabled="###" 
+                txtStringFormatDisabled="000;;###"
+                Style="{DynamicResource LbvSpinnerStyle}"/>            
+            <cc:ccCboResolutions Grid.Row="4" x:Name="Resolution" 
+                Key="Resolucion:"          
+                lblWidth="60" valBinding="true"
+                cntMargin="10,10,10,0" lblForeground="White" 
+                Style="{DynamicResource wpfScreenResolutionsStyle}"/>            
         </Grid>
     </Grid>
 </UserControl>

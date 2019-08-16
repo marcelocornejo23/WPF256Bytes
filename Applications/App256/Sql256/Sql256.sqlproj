@@ -87,7 +87,7 @@
     <None Include="T-Temporal Tables\05-Triggers.sql" />
     <None Include="T-Temporal Tables\06-Testing.sql" />
     <None Include="z-Deploy\256ZZZ.04.tb.sql" />
-    <None Include="2-Tables\dbo.KeyBindings.sql" />
+    <None Include="2-Tables\dbo.tbKeyBindings.sql" />
     <None Include="7-Functions\dbo.fnMenuUsers.sql" />
     <None Include="7-Functions\dbo.fnKeyBindings.sql" />
     <None Include="9-Data\tmp.Documents.sql" />
