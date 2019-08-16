@@ -35,7 +35,7 @@
                     EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                 </DataGridTextColumn>
-                <DataGridTextColumn Header="TEXTO" Width="460"
+                <DataGridTextColumn Header="TEXTO" Width="455"
                     Binding="{Binding WriteText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                     EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">

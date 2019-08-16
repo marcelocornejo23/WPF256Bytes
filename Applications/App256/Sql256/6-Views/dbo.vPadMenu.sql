@@ -41,6 +41,6 @@ As
 Select a.PadID,a.SubMenu,b.UserID
 	From [dbo].[Menu] a
 	Left Outer Join [dbo].[Permissions] b On a.MenuID=b.MenuID
-	Where b.IsEnabled=1 and a.SubMenu<>'' and a.AssemblyName<>'Wpf256'
+	Where b.IsEnabled=1 and a.SubMenu<>'' 
 	Group By a.PadID,a.SubMenu,b.UserID
 GO

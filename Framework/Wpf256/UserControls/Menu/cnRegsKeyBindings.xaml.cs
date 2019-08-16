@@ -45,6 +45,8 @@ namespace Wpf256
             try
             {
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                Edl256.cmMenuUser obj = (Edl256.cmMenuUser)_oEntContext;
+                obj.UserID = Wpf256.bcApplication._UserLogID;
                 _oEntCollection.Clear();
                 UserID.IsEnabled = true;
                 dtgParent.IsEnabled = false;

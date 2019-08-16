@@ -234,7 +234,7 @@ namespace Wpf256.CustomControls
                             cnChild.FormID = FormID;
                             cnChild.TemplateID = 0;
                             cnChild.MenuParameter = "";
-                            cnChild.UserLevelID = bcApplication._oPermissions.Where(x => x.MenuID == _MenuID).Select(x => x.UserLevelID).First();
+                            cnChild.UserLevelID = bcApplication._UserLogID == 1 ? 1 : 3;
                             DockPanel stp = (DockPanel)ucChildWindow.FindName("dkpContainer");
                             if (stp != null)
                             {
