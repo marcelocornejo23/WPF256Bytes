@@ -36,6 +36,7 @@ namespace Wpf256
             dtgParent.ItemsSource = _oEntCollection;
             dtgParent._Action = Wpf256.Forms.Action.Insert;
             Init();
+            Search();
         }
         #endregion
 
@@ -48,6 +49,7 @@ namespace Wpf256
                 Edl256.cmMenuUser obj = (Edl256.cmMenuUser)_oEntContext;
                 obj.UserID = Wpf256.bcApplication._oUserLog.UserID;
                 _oEntCollection.Clear();
+                btnBegin.IsEnabled = true;
                 UserID.IsEnabled = true;
                 dtgParent.IsEnabled = false;
             }
@@ -59,13 +61,14 @@ namespace Wpf256
         #endregion
 
         #region btnBegin
-        private void btnBegin_Click(object sender, RoutedEventArgs e)
+        private void Search()
         {
             try
             {
                 Edl256.cmMenuUser obj = (Edl256.cmMenuUser)_oEntContext;
                 Brl256.brRegsKeyBindings oBiz = new Brl256.brRegsKeyBindings();
                 oBiz.GetData(_oEntCollection, obj.UserID, Wpf256.bcApplication._UserLog);
+                btnBegin.IsEnabled = false;
                 UserID.IsEnabled = false;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
@@ -81,6 +84,11 @@ namespace Wpf256
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 Init();
             }
+        }
+
+        private void btnBegin_Click(object sender, RoutedEventArgs e)
+        {
+            Search();
         }
         #endregion
 

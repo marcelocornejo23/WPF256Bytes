@@ -55,6 +55,7 @@ namespace AppWPF
                 UserProfileID.IsEnabled = true;
                 PadID.IsEnabled = true;
                 SUserProfileID.IsEnabled = true;
+                btnBegin.IsEnabled = true;
                 dtgParent.IsEnabled = false;
                 dtgParent.ItemsSource = "";
                 _oEntCollection.Clear();
@@ -89,6 +90,7 @@ namespace AppWPF
                     Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVO NINGUN RESULTADO", "DEBE INGRESAR LOS PARAMETROS DE BUSQUEDA");
                 else
                 {
+                    btnBegin.IsEnabled = false;
                     UserGroupID.IsEnabled = false;
                     UserProfileID.IsEnabled = false;
                     PadID.IsEnabled = false;

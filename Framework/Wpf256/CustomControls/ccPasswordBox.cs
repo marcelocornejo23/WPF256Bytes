@@ -30,8 +30,9 @@ namespace Wpf256.CustomControls
             PasswordBox pas = GetTemplateChild("pas") as PasswordBox;
             if (pas != null)
             {
-                pas.PasswordChanged += new RoutedEventHandler(txtPasswordbox_PasswordChanged);
-                pas.LostFocus += new RoutedEventHandler(txtPasswordbox_LostFocus);
+                pas.PasswordChanged += new RoutedEventHandler(PasswordBox_PasswordChanged);
+                pas.LostFocus += new RoutedEventHandler(PasswordBox_LostFocus);
+                pas.MouseDoubleClick += new MouseButtonEventHandler(PasswordBox_MouseDoubleClick);
             }
             Button btn = GetTemplateChild("btn") as Button;
             if (btn != null)
@@ -82,7 +83,22 @@ namespace Wpf256.CustomControls
             pas.Focus();
         }
 
-        private void txtPasswordbox_PasswordChanged(System.Object sender, System.Windows.RoutedEventArgs e)
+        private void PasswordBox_MouseDoubleClick(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                PasswordBox pas = GetTemplateChild("pas") as PasswordBox;
+                if(pas!=null)
+                {
+                    pas.Password = "";
+                }
+            }
+            catch (Exception ex)
+            {
+                string toto = ex.Message;
+            }
+        }
+        private void PasswordBox_PasswordChanged(System.Object sender, System.Windows.RoutedEventArgs e)
         {
             Button btn = GetTemplateChild("btn") as Button;
             PasswordBox pas = GetTemplateChild("pas") as PasswordBox;
@@ -96,7 +112,7 @@ namespace Wpf256.CustomControls
             }
             Value = pas.Password.ToString();
         }
-        private void txtPasswordbox_LostFocus(System.Object sender, System.Windows.RoutedEventArgs e)
+        private void PasswordBox_LostFocus(System.Object sender, System.Windows.RoutedEventArgs e)
         {
             if(!String.IsNullOrWhiteSpace(Value.ToString()))
             {

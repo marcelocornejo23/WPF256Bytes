@@ -35,6 +35,7 @@ namespace Wpf256
         {
             DataContext = _oEntContext;
             Init();
+            Search();
         }
         #endregion
 
@@ -46,6 +47,7 @@ namespace Wpf256
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
                 Edl256.cmMenuUser obj = (Edl256.cmMenuUser)_oEntContext;
                 obj.UserID = Wpf256.bcApplication._oUserLog.UserID;
+                btnBegin.IsEnabled = true;
                 UserID.IsEnabled = true;
                 dtgParent.IsEnabled = false;
                 dtgParent.ItemsSource = "";
@@ -60,7 +62,7 @@ namespace Wpf256
         #endregion
 
         #region btnBegin
-        private void btnBegin_Click(object sender, RoutedEventArgs e)
+        private void Search()
         {
             try
             {
@@ -79,6 +81,7 @@ namespace Wpf256
                     Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVO NINGUN RESULTADO", "VERIFIQUE LOS PARAMETROS DE BUSQUEDA");
                 else
                 {
+                    btnBegin.IsEnabled = false;
                     UserID.IsEnabled = false;
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)
@@ -97,6 +100,10 @@ namespace Wpf256
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 Init();
             }
+        }
+        private void btnBegin_Click(object sender, RoutedEventArgs e)
+        {
+            Search();
         }
         #endregion
 

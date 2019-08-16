@@ -51,6 +51,7 @@ namespace AppWPF
             try
             {
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                btnBegin.IsEnabled = true;
                 UserID.IsEnabled = true;
                 UserGroupID.IsEnabled = false;
                 UserProfileID.IsEnabled = false;
@@ -89,6 +90,7 @@ namespace AppWPF
                     Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVO NINGUN RESULTADO", "DEBE INGRESAR LOS PARAMETROS DE BUSQUEDA");
                 else
                 {
+                    btnBegin.IsEnabled = false;
                     PadID.IsEnabled = false;
                     UserID.IsEnabled = false;
                     SUserID.IsEnabled = false;
