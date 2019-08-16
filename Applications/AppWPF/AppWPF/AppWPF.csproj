@@ -177,14 +177,8 @@
     <Compile Include="UserControls\cnRegsPrinters.xaml.cs">
       <DependentUpon>cnRegsPrinters.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRegsKeyBindings.xaml.cs">
-      <DependentUpon>cnRegsKeyBindings.xaml</DependentUpon>
-    </Compile>
     <Compile Include="UserControls\cnRegsComputers.xaml.cs">
       <DependentUpon>cnRegsComputers.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\cnRegsMenuUsers.xaml.cs">
-      <DependentUpon>cnRegsMenuUsers.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\cnRegsPermisGroup.xaml.cs">
       <DependentUpon>cnRegsPermisGroup.xaml</DependentUpon>
@@ -283,17 +277,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnRegsKeyBindings.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="UserControls\cnRegsComputers.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
-    </Page>
-    <Page Include="UserControls\cnRegsMenuUsers.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\cnRegsPermisGroup.xaml">
       <Generator>MSBuild:Compile</Generator>

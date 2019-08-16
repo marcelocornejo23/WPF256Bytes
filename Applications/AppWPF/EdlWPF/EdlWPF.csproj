@@ -46,9 +46,7 @@
   <ItemGroup>
     <Compile Include="cmAssemblyMenu.cs" />
     <Compile Include="cmComputers.cs" />
-    <Compile Include="cmKeyBindings.cs" />
     <Compile Include="cmMenu.cs" />
-    <Compile Include="cmMenuUser.cs" />
     <Compile Include="cmPadMenu.cs" />
     <Compile Include="cmPaperSizes.cs" />
     <Compile Include="cmPaperTypes.cs" />

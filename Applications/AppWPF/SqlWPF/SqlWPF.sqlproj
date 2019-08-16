@@ -81,7 +81,6 @@
     <None Include="z-Deploy\256WPF.03-vi.sql" />
     <None Include="z-Deploy\256WPF.04-sp.sql" />
     <None Include="z-Deploy\256WPF.05-dt.sql" />
-    <None Include="8-Stored Procedures\dbo.spKeyBindings.sql" />
     <None Include="z-Deploy\256WPF.06-tt.sql" />
     <None Include="8-Stored Procedures\dbo.spParameters.sql" />
     <None Include="z-Deploy\256WPF.09-sp.sql" />
@@ -110,9 +109,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spTemplates.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="8-Stored Procedures\dbo.spMenuUsers.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="9-Data\dbo.dtUsers.sql" />

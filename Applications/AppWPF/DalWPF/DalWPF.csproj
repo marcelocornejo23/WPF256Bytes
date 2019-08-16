@@ -46,9 +46,7 @@
   <ItemGroup>
     <Compile Include="daAssemblyMenu.cs" />
     <Compile Include="daComputers.cs" />
-    <Compile Include="daKeyBindings.cs" />
     <Compile Include="daMenu.cs" />
-    <Compile Include="daMenuUsers.cs" />
     <Compile Include="daPadMenu.cs" />
     <Compile Include="daPaperSizes.cs" />
     <Compile Include="daPaperTypes.cs" />

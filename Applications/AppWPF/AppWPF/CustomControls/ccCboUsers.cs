@@ -48,50 +48,6 @@ namespace AppWPF
         }
         #endregion
     }
-
-    public class ccCboUsersLevel : Wpf256.CustomControls.ccLblComboBox
-    {
-        #region GetList
-        public override void GetList(object sender, RoutedEventArgs e)
-        {
-            BrlWPF.brUsers oBrl = new BrlWPF.brUsers();
-            try
-            {
-                int UserLevelID = 0;
-                ucParent = Wpf256.ControlsHelper.FindParentcnChildForm(this);
-                if (ucParent != null) UserLevelID = ucParent.UserLevelID;
-                List<EdlWPF.enUser> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.Where(x => x.Active).OrderBy(x => x.UserName);
-                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-                if (val != null)
-                {
-                    val.MaxItemsCollection = 1000;
-                    foreach (EdlWPF.enUser oEntity in SortedList)
-                    {
-                        if (UserLevelID == 1 || oEntity.UserName.ToString() == Wpf256.bcApplication._UserLog)
-                        {
-                            val._oItems.Add(new Edl256.edComboBox()
-                            {
-                                IdInt = oEntity.UserID,
-                                Name = oEntity.UserName.ToString(),
-                                Active = oEntity.Active,
-                            });
-                        }
-                    }
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-            }
-            finally
-            {
-                oBrl = null;
-            }
-        }
-        #endregion
-    }
-
     public class dgCboUsers : Wpf256.CustomControls.dgComboBox
     {
         #region GetList
