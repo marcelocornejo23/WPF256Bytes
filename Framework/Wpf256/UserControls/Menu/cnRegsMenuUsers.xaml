@@ -46,13 +46,15 @@
                     Header="PAD" Width="150" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding MenuName}" 
-                    Header="MENU" Width="235" IsReadOnly="True"
+                    Header="MENU" Width="232" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTemplateColumn Header="ACC" IsReadOnly="True" Width="30">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <CheckBox IsChecked="{Binding IsShortCut, Mode=TwoWay, 
-                                UpdateSourceTrigger=PropertyChanged}" Click="dtgParent_IsShortCutClick" />
+                                UpdateSourceTrigger=PropertyChanged}"
+                                HorizontalAlignment="Center"
+                               Click="dtgParent_IsShortCutClick" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
