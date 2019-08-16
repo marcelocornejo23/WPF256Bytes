@@ -17,21 +17,20 @@ namespace Edl256
     #endregion
 
     #region cmUser
-    public class cmUser : Edl256.cmCRUD
+    public class cmUser : Edl256.cmBaseINPC
     {
         private int _userid;
         private string _username;
-        private bool? _active;
-        private bool? _enabled;
+        private bool _active;
+        private bool _enabled;
         private bool? _openmenu;
         private int _userprofileid;
         private int _usergroupid;
         private int _themeid;
+        private string _themeskin;
         private string _email;
         private string _resolution;
         private int _formzoom;
-        private string _userprofilename;
-        private string _usergroupname;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int UserID
@@ -44,28 +43,15 @@ namespace Edl256
             get { return _username; }
             set { _username = value; RaisePropertyChanged("UserName"); }
         }
-        public bool? Active
+        public bool Active
         {
             get { return _active; }
             set { _active = value; RaisePropertyChanged("Active"); }
         }
-        public bool? Enabled
+        public bool Enabled
         {
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
-        }
-        public string Flag
-        {
-            get
-            {
-                string retval = "";
-                if (!(bool)_enabled) retval = "darkslategray";
-                else
-                {
-                    if (_active != true) retval = "gray";
-                }
-                return retval;
-            }
         }
         public bool? OpenMenu
         {
@@ -77,25 +63,20 @@ namespace Edl256
             get { return _userprofileid; }
             set { _userprofileid = value; RaisePropertyChanged("UserProfileID"); }
         }
-        public string UserProfileName
-        {
-            get { return _userprofilename; }
-            set { _userprofilename = value; RaisePropertyChanged("UserProfileName"); }
-        }
         public int UserGroupID
         {
             get { return _usergroupid; }
             set { _usergroupid = value; RaisePropertyChanged("UserGroupID"); }
         }
-        public string UserGroupName
-        {
-            get { return _usergroupname; }
-            set { _usergroupname = value; RaisePropertyChanged("UserGroupName"); }
-        }
         public int ThemeID
         {
             get { return _themeid; }
             set { _themeid = value; RaisePropertyChanged("ThemeID"); }
+        }
+        public string ThemeSkin
+        {
+            get { return _themeskin; }
+            set { _themeskin = value; RaisePropertyChanged("ThemeSkin"); }
         }
         public string Email
         {

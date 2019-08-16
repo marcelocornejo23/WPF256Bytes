@@ -23,11 +23,11 @@ namespace Wpf256
         #region Properties
         public static bool Testing = false;
         public static bool IsLoadMenu = false;
-        public static int _UserLogID = 0;
         public static string _UserLog = "";
         public static string _Theme = "";
         public static string _ComputerName = "";
         public static string _PDFPrinterInstalled = null;
+        public static Edl256.cmUser _oUserLog = new Edl256.cmUser();
         public static List<Edl256.edPermission> _oPermissions = new List<Edl256.edPermission>();
         public static List<Edl256.enKeyBinding> _oKeyBindings = new List<Edl256.enKeyBinding>();
         public static List<Edl256.edFileTypeMe> _oFileTypesMe = new List<Edl256.edFileTypeMe>();
@@ -50,8 +50,6 @@ namespace Wpf256
         public static List<Edl256.edScreenResolution> AllResolutions = new List<Edl256.edScreenResolution>();
         public static List<Edl256.edScreenResolution> ScreenResolutions = new List<Edl256.edScreenResolution>();
         public static int ScreenResolutionIndex = 0;
-        public static string UserResolution;
-        public static int UserFormZoom;
         public static double ReportHeaderColumnHeight = 220;
         public static double ReportTotalColumnHeight = 250;
         public static System.Drawing.Color ReportHeaderColumnBackColor = System.Drawing.Color.DimGray;

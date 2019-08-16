@@ -171,7 +171,7 @@ namespace Wpf256.CustomControls
             {
                 Slider sli = GetTemplateChild("sli") as Slider;
                 if(sli!=null)
-                    sli.Value = bcApplication.UserFormZoom;
+                    sli.Value = bcApplication._oUserLog.FormZoom;
                 for (int i = 0; i < Con.Children.Count; i++)
                 {
                     Wpf256.MdiChild mdiChild = Con.Children[i];

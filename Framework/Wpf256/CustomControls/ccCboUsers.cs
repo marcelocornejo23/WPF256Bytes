@@ -27,7 +27,7 @@ namespace Wpf256.CustomControls
                     val.MaxItemsCollection = 1000;
                     foreach (Edl256.edUser oEntity in SortedList)
                     {
-                        if (Wpf256.bcApplication._UserLogID==1 || oEntity.UserName.ToString() == Wpf256.bcApplication._UserLog)
+                        if (Wpf256.bcApplication._oUserLog.UserID==1 || oEntity.UserName.ToString() == Wpf256.bcApplication._UserLog)
                         {
                             val._oItems.Add(new Edl256.edComboBox()
                             {

@@ -30,12 +30,12 @@ namespace Wpf256
                         {
                             Win.SetScreenLogin = true;
                             bcApplication.ScreenResolutionIndex = 0;
-                            if (bcApplication.UserResolution != "")
+                            if (bcApplication._oUserLog.Resolution != "")
                             {
                                 // si esta disponible aplica la resolucion seleccionada por el usuario
                                 for (int i = 0; i < bcApplication.ScreenResolutions.Count; i++)
                                 {
-                                    if (bcApplication.UserResolution == bcApplication.ScreenResolutions[i].Name)
+                                    if (bcApplication._oUserLog.Resolution == bcApplication.ScreenResolutions[i].Name)
                                     {
                                         bcApplication.ScreenResolutionIndex = i;
                                         break;
@@ -44,9 +44,9 @@ namespace Wpf256
                                 // si no esta disponible aplica la resolucion mas aproximada
                                 if (bcApplication.ScreenResolutionIndex == 0)
                                 {
-                                    double UserWinWidth = Convert.ToDouble(bcApplication.UserResolution.Substring(0, bcApplication.UserResolution.IndexOf("X") - 1));
-                                    double UserWinHeight = Convert.ToDouble(bcApplication.UserResolution.Substring(bcApplication.UserResolution.IndexOf("X") + 1,
-                                        bcApplication.UserResolution.Length - bcApplication.UserResolution.IndexOf("X") - 1));
+                                    double UserWinWidth = Convert.ToDouble(bcApplication._oUserLog.Resolution.Substring(0, bcApplication._oUserLog.Resolution.IndexOf("X") - 1));
+                                    double UserWinHeight = Convert.ToDouble(bcApplication._oUserLog.Resolution.Substring(bcApplication._oUserLog.Resolution.IndexOf("X") + 1,
+                                        bcApplication._oUserLog.Resolution.Length - bcApplication._oUserLog.Resolution.IndexOf("X") - 1));
                                     for (int i = 0; i < bcApplication.ScreenResolutions.Count; i++)
                                     {
                                         if (UserWinWidth >= bcApplication.ScreenResolutions[i].WinWidth & UserWinHeight >= bcApplication.ScreenResolutions[i].WinHeight)

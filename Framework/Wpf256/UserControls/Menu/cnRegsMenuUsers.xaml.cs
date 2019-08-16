@@ -45,7 +45,7 @@ namespace Wpf256
             {
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
                 Edl256.cmMenuUser obj = (Edl256.cmMenuUser)_oEntContext;
-                obj.UserID = Wpf256.bcApplication._UserLogID;
+                obj.UserID = Wpf256.bcApplication._oUserLog.UserID;
                 UserID.IsEnabled = true;
                 dtgParent.IsEnabled = false;
                 dtgParent.ItemsSource = "";

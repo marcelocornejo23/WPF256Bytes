@@ -147,9 +147,9 @@ namespace Wpf256
             {
                 string RetVal = oBrl.GetThemeByUser(UserLog).Trim();
                 themeXamlFileName = (RetVal.IndexOf("*") > 0 ? RetVal.Substring(0, RetVal.IndexOf("*") - 1) : "").Trim();
-                bcApplication.UserResolution = RetVal.IndexOf("*") + 1 != RetVal.LastIndexOf("*") ?
+                bcApplication._oUserLog.Resolution = RetVal.IndexOf("*") + 1 != RetVal.LastIndexOf("*") ?
                     RetVal.Substring(RetVal.IndexOf("*") + 1, RetVal.LastIndexOf("*") - RetVal.IndexOf("*") - 1) : "";
-                bcApplication.UserFormZoom = BaseHelper.ConvertToInt32(RetVal.Substring(RetVal.LastIndexOf("*") + 1, 3));
+                bcApplication._oUserLog.FormZoom = BaseHelper.ConvertToInt32(RetVal.Substring(RetVal.LastIndexOf("*") + 1, 3));
             }
             catch
             {
@@ -168,6 +168,36 @@ namespace Wpf256
             ResourceDictionary them = new ResourceDictionary();
             them.Source = new Uri(@"/Wpf256;component/Themes/ThemeBase.xaml", UriKind.Relative);
             Application.Current.Resources.MergedDictionaries[1] = them;
+        }
+        #endregion
+
+        #region GetUser
+        private void GetUser(string UserLog)
+        {
+            string themeXamlFileName = @"";
+            Brl256.brUsers oBrl = new Brl256.brUsers();
+            try
+            {
+                bcApplication._oUserLog = oBrl.GetData(UserLog);
+                themeXamlFileName = bcApplication._oUserLog.ThemeSkin;
+                if (themeXamlFileName.Length == 0)
+                    themeXamlFileName = System.Configuration.ConfigurationManager.AppSettings["apptheme"];
+                ResourceDictionary skin = new ResourceDictionary();
+                skin.Source = new Uri(@"/Wpf256;component/Themes/Skins/" + themeXamlFileName + ".xaml", UriKind.Relative);
+                Application.Current.Resources.MergedDictionaries[0] = skin;
+                bcApplication._Theme = themeXamlFileName;
+                ResourceDictionary them = new ResourceDictionary();
+                them.Source = new Uri(@"/Wpf256;component/Themes/ThemeBase.xaml", UriKind.Relative);
+                Application.Current.Resources.MergedDictionaries[1] = them;
+            }
+            catch (Exception exCmd)
+            {
+                throw exCmd;
+            }
+            finally
+            {
+                oBrl = null;
+            }
         }
         #endregion
 
@@ -271,7 +301,12 @@ namespace Wpf256
                     {
                         if (bcApplication._Login == false)
                         {
-                            GetThemeByUser(bcApplication._UserLog);
+                            GetUser(bcApplication._UserLog);
+                            if (!bcApplication._oUserLog.Enabled || !bcApplication._oUserLog.Active)
+                            {
+                                Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE USUARIO SE ENCUENTRA DESHABILITADO PARA INGRESAR A ESTE SISTEMA");
+                                this.Close();
+                            }
                             bcApplication._Login = true;
                             ScreenHelper.SetWindowResolution(this);
                         }

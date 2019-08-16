@@ -49,7 +49,7 @@ namespace Wpf256.CustomControls
             oEntities = oBrl.GetMenuFly(bcApplication._UserLog);
             if (oEntities.Count > 0)
             {
-                bcApplication._UserLogID = oEntities[0].UserID;
+                bcApplication._oUserLog.UserID = oEntities[0].UserID;
                 OpenMenu = oEntities[0].OpenMenu;
             }
             MenuSide men = FindMenuSide(this);
