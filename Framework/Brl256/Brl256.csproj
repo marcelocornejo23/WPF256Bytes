@@ -51,11 +51,14 @@
   <ItemGroup>
     <Compile Include="brFiles.cs" />
     <Compile Include="brHelper.cs" />
+    <Compile Include="brKeyBindings.cs" />
     <Compile Include="brMenu.cs" />
+    <Compile Include="brMenuUsers.cs" />
     <Compile Include="brPrinterTrays.cs" />
     <Compile Include="brProcess.cs" />
     <Compile Include="brTemplates.cs" />
     <Compile Include="brThemes.cs" />
+    <Compile Include="brUsers.cs" />
     <Compile Include="iINPC.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

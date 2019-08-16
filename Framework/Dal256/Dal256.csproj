@@ -45,11 +45,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="daFiles.cs" />
+    <Compile Include="daKeyBindings.cs" />
     <Compile Include="daMenu.cs" />
+    <Compile Include="daMenuUsers.cs" />
     <Compile Include="daPrinterTrays.cs" />
     <Compile Include="daProcess.cs" />
     <Compile Include="daTemplates.cs" />
     <Compile Include="daThemes.cs" />
+    <Compile Include="daUsers.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

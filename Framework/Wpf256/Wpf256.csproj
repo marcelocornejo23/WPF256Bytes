@@ -119,6 +119,7 @@
     <Compile Include="CustomControls\ccCboFileTypes.cs" />
     <Compile Include="CustomControls\ccCboPrinterTrays.cs" />
     <Compile Include="CustomControls\ccCboScreenResolutions.cs" />
+    <Compile Include="CustomControls\ccCboUsers.cs" />
     <Compile Include="CustomControls\Common\ccBase.cs" />
     <Compile Include="CustomControls\Common\ccBtnPanelGrid.cs" />
     <Compile Include="CustomControls\Common\ccCommon.cs" />
@@ -156,6 +157,12 @@
     </Compile>
     <Compile Include="UserControls\Docs\ucDocDet.cs" />
     <Compile Include="UserControls\Docs\ucDocExp.cs" />
+    <Compile Include="UserControls\Menu\cnRegsKeyBindings.xaml.cs">
+      <DependentUpon>cnRegsKeyBindings.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Menu\cnRegsMenuUsers.xaml.cs">
+      <DependentUpon>cnRegsMenuUsers.xaml</DependentUpon>
+    </Compile>
     <Compile Include="WinLogin.xaml.cs">
       <DependentUpon>WinLogin.xaml</DependentUpon>
     </Compile>
@@ -511,6 +518,14 @@
     <Page Include="KeyBindings.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Menu\cnRegsKeyBindings.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Menu\cnRegsMenuUsers.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="WinLogin.xaml">
       <SubType>Designer</SubType>

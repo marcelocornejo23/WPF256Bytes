@@ -2,9 +2,6 @@
 	OBJECT_ID(N'[dbo].[uspGetFileTypesMenu]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetFileTypesMenu]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspGetKeyBindings]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspGetKeyBindings]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspGetMenuFly]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetMenuFly]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -45,7 +42,7 @@ Begin
 				and c.UserID=@UserID
 			Left Outer Join [dbo].[vSubMenuPermissions] d On a.PadID=d.PadID
 				and a.Header=d.SubMenu and d.UserID=@UserID and a.Icon='SubMenu'
-			Where case 
+			Where case when a.AssemblyName='Wpf256' then 0
 				when a.Icon='SubMenu' and d.PadID is not null then 1
 				when a.Icon<>'SubMenu' and
 					(((b.UserID=@UserID and b.IsVisible=1) or @UserGroupID=1)

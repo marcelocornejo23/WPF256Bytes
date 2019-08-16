@@ -54,6 +54,8 @@
     <Compile Include="Class1.cs" />
     <Compile Include="Class2.cs" />
     <Compile Include="cmBaseINPC.cs" />
+    <Compile Include="cmKeyBindings.cs" />
+    <Compile Include="cmMenuUser.cs" />
     <Compile Include="edFile.cs" />
     <Compile Include="edMenu.cs" />
     <Compile Include="edPermission.cs" />

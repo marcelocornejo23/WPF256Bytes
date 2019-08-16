@@ -40,7 +40,7 @@
                             <ColumnDefinition Width="23px"/>
                             <ColumnDefinition Width="23px"/>
                             <ColumnDefinition Width="23px"/>
-                            <ColumnDefinition Width="53px"/>
+                            <ColumnDefinition Width="68px"/>
                             <ColumnDefinition Width="22px"/>
                         </Grid.ColumnDefinitions>
                         <ui:ccBtnWindowCascade x:Name="btnWindowCascade" 

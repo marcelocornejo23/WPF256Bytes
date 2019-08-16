@@ -12,21 +12,14 @@ Returns Table
 As
 Return
 (	
-	Select UserGroupID,UserID,KeyGesture,[WriteText]
-		From [dbo].[KeyBindings]
-		Where UserID=@UserID
+	Select a.UserID,a.KeyGesture,[WriteText]
+		From [dbo].[KeyBindings] a
+		Where a.UserID=@UserID
 	Union
-	Select UserGroupID,UserID,KeyGesture,[WriteText]
-		From [dbo].[KeyBindings]
-		Where UserID=0 and UserGroupID=(Select UserGroupID From [dbo].[Users] Where UserID=@UserID)
-			and KeyGesture Not In (Select KeyGesture From [dbo].[KeyBindings] Where UserID=@UserID)
-	Union
-	Select UserGroupID,UserID,KeyGesture,[WriteText]
-		From [dbo].[KeyBindings]
-		Where UserID=0 and UserGroupID=0
-			and KeyGesture Not In (Select KeyGesture From [dbo].[KeyBindings] Where UserID=@UserID)
-			and KeyGesture Not In (Select KeyGesture From [dbo].[KeyBindings]	Where UserID=0 
-				and UserGroupID=(Select UserGroupID From [dbo].[Users] Where UserID=@UserID)
-				and KeyGesture Not In (Select KeyGesture From [dbo].[KeyBindings] Where UserID=@UserID))
+	Select b.UserID,b.KeyGesture,b.[WriteText]
+		From [dbo].[KeyBindings] b
+		Left Outer Join [dbo].[KeyBindings] c On c.UserID=@UserID and b.KeyGesture=c.KeyGesture
+		Where b.UserID in (Select UserID From [dbo].[Users] Where UserGroupID=(Select UserGroupID From [dbo].[Users] Where UserID=@UserID) and UserID<>@UserID)
+			and c.KeyGesture is null
 )
 GO

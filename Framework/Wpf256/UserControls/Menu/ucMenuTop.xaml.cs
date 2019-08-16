@@ -121,7 +121,7 @@ namespace Wpf256
                             Con.Children.Add(new Wpf256.MdiForm
                             {
                                 FormID = FormID,
-                                Title = MenuHeader.Replace("Reportes de ",""),
+                                Title = MenuHeader.Replace("Reportes de ", ""),
                                 Content = ucChildWindow,
                                 Width = double.NaN,    //hace que la ventana tenga propiedad width AUTO
                                 Height = double.NaN,   //hace que la ventana tenga propiedad height AUTO     

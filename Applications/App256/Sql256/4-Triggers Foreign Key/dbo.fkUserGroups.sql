@@ -22,12 +22,6 @@ Begin
 	Begin Try
 		Delete From [dbo].[PermissionGroups]
 			Where UserGroupID In (Select UserGroupID From Deleted)
-		Delete From [dbo].[MenuUsers] 
-			Where UserGroupID In (Select UserGroupID From Deleted)
-				and UserID=0
-		Delete From [dbo].[KeyBindings] 
-			Where UserGroupID In (Select UserGroupID From Deleted)
-				and UserID=0
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

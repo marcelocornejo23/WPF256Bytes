@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
+             xmlns:ui="clr-namespace:Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid Background="{DynamicResource ThemeBackgroundColor}" x:Name="grdMain" 
@@ -42,7 +43,31 @@
                 Key="Resolucion:"          
                 lblWidth="60" valBinding="true"
                 cntMargin="10,10,10,0" lblForeground="White" 
-                Style="{DynamicResource wpfScreenResolutionsStyle}"/>            
+                Style="{DynamicResource wpfScreenResolutionsStyle}"/>
+
+            <Grid Grid.Row="5" Margin="0,10,0,0"
+                 VerticalAlignment="Center" HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="06px"/>
+                    <ColumnDefinition Width="23px"/>
+                    <ColumnDefinition Width="23px"/>
+                    <ColumnDefinition Width="23px"/>
+                    <ColumnDefinition Width="66px"/>
+                    <ColumnDefinition Width="22px"/>
+                </Grid.ColumnDefinitions>
+                <ui:ccBtnShortCut x:Name="btnShortCut" 
+                    Grid.Column="1" IconName="iconDefault"
+                    ToolTip="Accesos Directos"                   
+                    Style="{DynamicResource winToolBarStyle}"/>
+                <ui:ccBtnKeyBinding x:Name="btnKeyboard" 
+                    Grid.Column="2" IconName="iconKeyboard"
+                    ToolTip="Combinaciones de Teclas"                      
+                    Style="{DynamicResource winToolBarStyle}"/>
+                <ui:ccBtnSaveProfile x:Name="btnSave" 
+                    Grid.Column="5" IconName="iconSave"
+                    ToolTip="Grabar Perfil"                    
+                    Style="{DynamicResource winToolBarStyle}"/>
+            </Grid>
         </Grid>
     </Grid>
 </UserControl>

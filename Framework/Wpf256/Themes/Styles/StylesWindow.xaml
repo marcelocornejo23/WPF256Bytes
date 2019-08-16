@@ -317,7 +317,8 @@
                             </Button>
                             <Button x:Name="btnKeys" Style="{DynamicResource btnKeysStyle}" Click="KeysWindow" 
                                     HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,1,0"/>
-                            <TextBlock x:Name="CompanyName"  Foreground="{DynamicResource TextBrush}" Margin="5, 0, 5, 0" Text="{TemplateBinding Tag}" 
+                            <TextBlock x:Name="CompanyName"  Foreground="{DynamicResource TextBrush}" 
+                                   Margin="5, 0, 5, 0" Text="{TemplateBinding Tag}" 
                                    HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Normal"/>
                             <cc:ccCboScreenResolutions x:Name="cboScreenResolutions" 
                                 Style="{DynamicResource wpfScreenResolutionsStyle}"/>

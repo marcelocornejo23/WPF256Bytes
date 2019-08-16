@@ -102,6 +102,8 @@
     <None Include="0-Data Base\Afip.sql" />
     <None Include="2-Tables\dbo.tbUserProfiles.sql" />
     <None Include="4-Triggers Foreign Key\dbo.trPermissions.sql" />
+    <None Include="8-Stored Procedures\dbo.spKeyBindings.sql" />
+    <None Include="8-Stored Procedures\dbo.spMenuUsers.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spProcess.sql" />

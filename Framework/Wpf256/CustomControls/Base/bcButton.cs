@@ -187,4 +187,77 @@ namespace Wpf256.CustomControls
         }
         #endregion
     }
+
+    #region btnMenu
+    public class bcBtnMenu : bcBtnPath
+    {
+        public int _MenuID = 0;
+        public string _Assembly = "";
+        public string _ParentControl = "";
+        public string _UserControl = "";
+        public string _PadMenu = "";
+        public bcBtnMenu()
+        {
+            Click += OnClick;
+            Loaded += OnLoaded;
+        }
+
+        #region Events
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            base.SetPath(IconName, PathStyle);
+        }
+
+        private void OnClick(object sender, RoutedEventArgs e)
+        {
+            Wpf256.bcMainWindow Win = Window.GetWindow(this) as Wpf256.bcMainWindow;
+            if (Win != null)
+            {
+                var Men = (Wpf256.ucMenuTop)Win.FindName("ucMainMenu");
+                if (Men != null)
+                {
+                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                    if (Con != null)
+                    {
+                        string MenuHeader = this.ToolTip.ToString();
+                        Type type = Type.GetType("Wpf256." + _ParentControl + ",Wpf256");
+                        Type ctrl = Type.GetType(_Assembly + "." + _UserControl + "," + _Assembly);
+                        string FormID = _ParentControl + _UserControl + (bcApplication._OpenForms + 1).ToString();
+                        Wpf256.bcChildWindow ucChildWindow = (Wpf256.bcChildWindow)Activator.CreateInstance(type, true);
+                        ucChildWindow.FormID = FormID;
+                        ucChildWindow._MenuID = _MenuID;
+                        ucChildWindow.Title = MenuHeader;
+                        if (ctrl != null)
+                        {
+                            Wpf256.cnChildForm cnChild = (Wpf256.cnChildForm)Activator.CreateInstance(ctrl);
+                            cnChild.MenuID = _MenuID;
+                            cnChild.FormID = FormID;
+                            cnChild.TemplateID = 0;
+                            cnChild.MenuParameter = "";
+                            cnChild.UserLevelID = bcApplication._oPermissions.Where(x => x.MenuID == _MenuID).Select(x => x.UserLevelID).First();
+                            DockPanel stp = (DockPanel)ucChildWindow.FindName("dkpContainer");
+                            if (stp != null)
+                            {
+                                stp.Children.Add(cnChild);
+                            }
+                        }
+                        Con.Children.Add(new Wpf256.MdiForm
+                        {
+                            FormID = FormID,
+                            Title = MenuHeader,
+                            Content = ucChildWindow,
+                            Width = double.NaN,
+                            Height = double.NaN,
+                            Resizable = false,
+                            MaximizeBox = false,
+                            IconName = IconName,
+                            HelpKeywordIndex = _PadMenu + "_" + MenuHeader,
+                        });
+                    }
+                }
+            }
+        }
+        #endregion
+    }
+    #endregion
 }
