@@ -234,6 +234,7 @@ namespace Wpf256.CustomControls
             if (val != null)
             {
                 val.PreviewKeyDown += TextBox_PreviewKeyDown;
+                val.MouseDoubleClick+= DecreaseRepeat_Click;
             }
             System.Windows.Controls.Primitives.RepeatButton btn = this.Template.FindName("DecreaseRepeat", this) as System.Windows.Controls.Primitives.RepeatButton;
             if (btn != null)

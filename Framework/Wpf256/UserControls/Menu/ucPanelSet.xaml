@@ -37,7 +37,7 @@
                 valWidth="30" txtMaxLength="3"
                 cntMinValue="70" cntMaxValue="200" cntInterval="10"
                 txtStringFormatEnabled="###" 
-                txtStringFormatDisabled="000;;###"
+                txtStringFormatDisabled="###"
                 Style="{DynamicResource LbvSpinnerStyle}"/>            
             <cc:ccCboResolutions Grid.Row="4" x:Name="Resolution" 
                 Key="Resolucion:"          
