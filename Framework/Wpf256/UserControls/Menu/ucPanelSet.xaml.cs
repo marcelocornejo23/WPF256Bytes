@@ -23,6 +23,7 @@ namespace Wpf256
             grdMain.Height = bcApplication.MenuFlyHeight;
             grdMain.Width = bcApplication.MenuFlyWidthL - 10;
             cboThemes.valWidth = bcApplication.MenuFlyWidthL - 30;
+            DataContext = bcApplication._oUserLog;
         }
     }
 
@@ -71,18 +72,18 @@ namespace Wpf256
 
         private void OnClick(object sender, RoutedEventArgs e)
         {
-            Wpf256.bcMainWindow Win = Window.GetWindow(this) as Wpf256.bcMainWindow;
-            if (Win != null)
+            try
             {
-                var Men = (Wpf256.ucMenuTop)Win.FindName("ucMainMenu");
-                if (Men != null)
+                if (CustomControls.TaskDialog.ShowNoYes("DESEA ACTUALIZAR SU PERFIL") == MessageBoxResult.Yes)
                 {
-                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
-                    if (Con != null)
-                    {
-                        Con.MdiLayout = Wpf256.MdiLayout.Cascade;
-                    }
+                    Brl256.brUsers oBiz = new Brl256.brUsers();
+                    Edl256.cmUser obj = (Edl256.cmUser)DataContext;
+                    oBiz.UpdData(obj, bcApplication._UserLog);
                 }
+            }
+            catch (Exception ex)
+            {
+                CustomControls.TaskDialog.ShowException(ex);
             }
         }
         #endregion

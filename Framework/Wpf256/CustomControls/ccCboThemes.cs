@@ -63,6 +63,8 @@ namespace Wpf256.CustomControls
             if (e.AddedItems.Count > 0)
             {
                 Edl256.edComboBox selectedItem = (Edl256.edComboBox)e.AddedItems[0];
+                Edl256.cmUser obj = (Edl256.cmUser)DataContext;
+                obj.ThemeID = (int)selectedItem.IdInt;
                 themeXamlFileName = (string)selectedItem.ValStr0.Trim();
                 bcApplication._Theme = themeXamlFileName;
                 ResourceDictionary skin = new ResourceDictionary();

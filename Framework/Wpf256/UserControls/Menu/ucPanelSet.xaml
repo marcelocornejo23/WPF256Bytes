@@ -21,7 +21,7 @@
                 <RowDefinition Height="Auto"/>                
             </Grid.RowDefinitions>
             <cc:ccCboThemes Grid.Row="1" x:Name="cboThemes" 
-                cboMaxItemsCollection="50"
+                cboMaxItemsCollection="50" valBinding="True"
                 Style="{DynamicResource wpfThemeStyle}"
                 cntMargin="10,0,10,0" lblForeground="White" 
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
