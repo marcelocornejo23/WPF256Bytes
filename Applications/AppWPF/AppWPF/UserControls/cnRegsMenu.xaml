@@ -23,13 +23,13 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
             Content="BUSCAR" ToolTip="Buscar"         
-            Width="70" Margin="1185,0,10,0" 
+            Width="70" Margin="1225,0,10,0" 
             Click="btnBegin_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
 
 
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
-            Width="1247" Height="480" CanUserAddRows="False"
+            Width="1287" Height="480" CanUserAddRows="False"
             UniqueErrorMsg="NO PUEDE REPETIRSE LOS NOMBRES DE LOS USERCONTROLS"
             RowStyle="{DynamicResource DatagridRowEditAlternatingStyle}"
             DataGridRowDelete="dtgParent_DataGridRowDelete"
@@ -126,7 +126,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridTextColumn Header="USERCONTROL" Width="140"
+                <DataGridTextColumn Header="USERCONTROL" Width="180"
                     EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                     <DataGridTextColumn.Binding>

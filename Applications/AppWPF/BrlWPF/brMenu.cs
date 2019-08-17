@@ -35,16 +35,20 @@ namespace BrlWPF
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
+                oCollection.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.SubMenu).ThenBy(x => x.OrdNum));
                 int padid = 0;
                 int alternationindex = 1;
+                int ordnum = 0;
                 for (int i = 0; i < oCollection.Count; i++)
                 {
                     if(oCollection[i].PadID!=padid)
                     {
                         padid = oCollection[i].PadID;
                         alternationindex = alternationindex == 0 ? 1 : 0;
+                        ordnum = 0;
                     }
+                    ordnum++;
+                    oCollection[i].OrdNum = ordnum;
                     oCollection[i].AlternationIndex = alternationindex;
                 }
                 oEntities = null;
@@ -58,8 +62,8 @@ namespace BrlWPF
         #endregion
 
         #region UpdData
-        //public int UpdData(Edl256.FullObservableCollection<EdlWPF.dgMenu> oCollection, string UserLog)
-        public int UpdData(List<EdlWPF.dgMenu> oCollection, string UserLog)
+        public int UpdData(Edl256.FullObservableCollection<EdlWPF.dgMenu> oCollection, string UserLog)
+        //public int UpdData(List<EdlWPF.dgMenu> oCollection, string UserLog)
         {
             int Flag = -1;
             try
