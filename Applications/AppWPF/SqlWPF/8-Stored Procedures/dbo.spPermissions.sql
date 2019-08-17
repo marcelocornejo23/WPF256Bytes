@@ -21,7 +21,7 @@ Begin
 		Select a.UserID,UserName=isnull(f.UserName,''),
 			f.UserGroupID,UserGroupName=isnull(g.Name,''),
 			f.UserProfileID,UserProfileName=isnull(h.Name,''),
-			a.MenuID,MenuName=b.Header,b.OrdNum,b.Note,
+			b.SubMenu,a.MenuID,MenuName=b.Header,b.OrdNum,b.Note,
 			PadName=isnull(c.Name,''),PadOrdNum=isnull(c.OrdNum,0),
 			UserLevelID=a.UserLevelID,UserLevelName=isnull(d.Name,''),
 			TemplateID=a.TemplateID,TemplateName=isnull(e.Name,''),
@@ -66,7 +66,7 @@ Begin
 		Select @UserGroupID=UserGroupID,@UserProfileID=UserProfileID
 			From [dbo].[Users] Where UserID=@UserID
 		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
-			a.MenuID,MenuName=a.Header,a.OrdNum,a.Note,
+			a.SubMenu,a.MenuID,MenuName=a.Header,a.OrdNum,a.Note,
 			UserID=@UserID,
 			UserGroupID=0,
 			UserProfileID=0,
@@ -95,7 +95,7 @@ Begin
 			Where a.PadID=@PadID or @PadID=0
 		Union
 		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
-			a.MenuID,MenuName=a.Header,a.OrdNum,a.Note,
+			a.SubMenu,a.MenuID,MenuName=a.Header,a.OrdNum,a.Note,
 			UserID=0,
 			UserGroupID=@UserGroupID,
 			UserProfileID=@UserProfileID,

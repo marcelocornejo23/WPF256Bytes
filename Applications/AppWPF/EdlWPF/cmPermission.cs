@@ -14,6 +14,7 @@ namespace EdlWPF
         private int _padid;
         private string _padname;
         private int _padordnum;
+        private string _submenu;
         private int _menuid;
         private string _menuname;
         private int _ordnum;
@@ -63,6 +64,11 @@ namespace EdlWPF
         {
             get { return _padordnum; }
             set { _padordnum = value; RaisePropertyChanged("PadOrdNum"); }
+        }
+        public string SubMenu
+        {
+            get { return _submenu; }
+            set { _submenu = value; RaisePropertyChanged("PadName"); }
         }
         public int MenuID
         {
@@ -146,6 +152,7 @@ namespace EdlWPF
         private int _padid;
         private string _padname;
         private int _padordnum;
+        private string _submenu;
         private int _menuid;
         private string _menuname;
         private int _ordnum;
@@ -242,6 +249,11 @@ namespace EdlWPF
         {
             get { return _padordnum; }
             set { _padordnum = value; RaisePropertyChanged("PadOrdNum"); }
+        }
+        public string SubMenu
+        {
+            get { return _submenu; }
+            set { _submenu = value; RaisePropertyChanged("PadName"); }
         }
         public int OrdNum
         {

@@ -19,7 +19,7 @@ Begin
 	Begin Try
 		Select a.UserGroupID,UserGroupName=isnull(f.Name,''),
 			a.UserProfileID,UserProfileName=isnull(g.Name,''),
-			a.MenuID,MenuName=b.Header,b.OrdNum,b.Note,
+			b.SubMenu,a.MenuID,MenuName=b.Header,b.OrdNum,b.Note,
 			PadName=isnull(c.Name,''),PadOrdNum=isnull(c.OrdNum,0),
 			UserLevelID=a.UserLevelID,UserLevelName=isnull(d.Name,''),
 			TemplateID=a.TemplateID,TemplateName=isnull(e.Name,''),
@@ -57,7 +57,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
-			a.MenuID,MenuName=a.Header,a.OrdNum,a.Note,
+			a.SubMenu,a.MenuID,MenuName=a.Header,a.OrdNum,a.Note,
 			UserGroupID=@UserGroupID,
 			UserProfileID=@UserProfileID,
 			UserLevelID=isnull(c.UserLevelID,3),

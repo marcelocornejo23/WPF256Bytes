@@ -27,6 +27,7 @@ namespace BrlWPF
                     oEntity.PadOrdNum = Bdl256.fnHelper.ConvertToInt32(dr["PadOrdNum"]);
                     oEntity.PadName = dr["PadName"].ToString().Trim();
                     oEntity.MenuID = Bdl256.fnHelper.ConvertToInt32(dr["MenuID"]);
+                    oEntity.SubMenu = dr["SubMenu"].ToString().Trim();
                     oEntity.MenuName = dr["MenuName"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.IsShortCut = Bdl256.fnHelper.ConvertToBool(dr["IsShortCut"]);
@@ -45,7 +46,7 @@ namespace BrlWPF
                     oEntity.IsEnabledS = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledS"]);
                     oEntities.Add(oEntity);
                 }
-                oPermission.Permissions.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
+                oPermission.Permissions.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.SubMenu).ThenBy(x => x.OrdNum));
                 int padid = 0;
                 int alternationindex = 1;
                 for (int i = 0; i < oPermission.Permissions.Count; i++)
@@ -101,6 +102,7 @@ namespace BrlWPF
                     oEntity.PadName = dr["PadName"].ToString().Trim();
                     oEntity.PadOrdNum = Bdl256.fnHelper.ConvertToInt32(dr["PadOrdNum"]);
                     oEntity.MenuName = dr["MenuName"].ToString().Trim();
+                    oEntity.SubMenu = dr["SubMenu"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.TemplateName = dr["TemplateName"].ToString().Trim();
                     oEntity.IsShortCut = Bdl256.fnHelper.ConvertToBool(dr["IsShortCut"]);
@@ -142,6 +144,7 @@ namespace BrlWPF
                     oEntity.PadID = Bdl256.fnHelper.ConvertToInt32(dr["PadID"]);
                     oEntity.PadOrdNum = Bdl256.fnHelper.ConvertToInt32(dr["PadOrdNum"]);
                     oEntity.PadName = dr["PadName"].ToString().Trim();
+                    oEntity.SubMenu = dr["SubMenu"].ToString().Trim();
                     oEntity.MenuID = Bdl256.fnHelper.ConvertToInt32(dr["MenuID"]);
                     oEntity.MenuName = dr["MenuName"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
@@ -172,7 +175,7 @@ namespace BrlWPF
                         oEntities.Add(oEntity);
                     }
                 }
-                oPermission.Permissions.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
+                oPermission.Permissions.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.SubMenu).ThenBy(x => x.OrdNum));
                 int padid = 0;
                 int alternationindex = 1;
                 for (int i = 0; i < oPermission.Permissions.Count; i++)
@@ -229,6 +232,7 @@ namespace BrlWPF
                     oEntity.UserLevelName = dr["UserLevelName"].ToString().Trim();
                     oEntity.PadName = dr["PadName"].ToString().Trim();
                     oEntity.PadOrdNum = Bdl256.fnHelper.ConvertToInt32(dr["PadOrdNum"]);
+                    oEntity.SubMenu = dr["SubMenu"].ToString().Trim();
                     oEntity.MenuName = dr["MenuName"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.TemplateName = dr["TemplateName"].ToString().Trim();
