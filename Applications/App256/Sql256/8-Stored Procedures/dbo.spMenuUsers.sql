@@ -17,7 +17,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select b.PadID,PadName=c.name,PadOrdNum=c.OrdNum,
-			a.MenuID,MenuName=b.Header,b.OrdNum,
+			b.SubMenuID,a.MenuID,MenuName=b.Header,b.OrdNum,
 			a.UserID,UserGroupID=0,
 			IsShortCut=case when d.MenuID is null then 0 else 1 end,
 			OrderUs=case when d.MenuID is null then 0 else d.OrdNum end,
