@@ -103,13 +103,18 @@ namespace EdlWPF
         public string Icon { get; set; }
         public int OrdNum { get; set; }
 
-        public string Note { get; set; }
-
         private string _submenu = "";
         public string SubMenu
         {
             get { return _submenu; }
             set { _submenu = value; RaisePropertyChanged("SubMenu"); }
+        }
+
+        private string _note = "";
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
         }
 
         #region Validation Unique

@@ -58,7 +58,8 @@ namespace BrlWPF
         #endregion
 
         #region UpdData
-        public int UpdData(Edl256.FullObservableCollection<EdlWPF.dgMenu> oCollection, string UserLog)
+        //public int UpdData(Edl256.FullObservableCollection<EdlWPF.dgMenu> oCollection, string UserLog)
+        public int UpdData(List<EdlWPF.dgMenu> oCollection, string UserLog)
         {
             int Flag = -1;
             try

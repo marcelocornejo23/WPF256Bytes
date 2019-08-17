@@ -19,19 +19,20 @@ namespace AppWPF
 {
     public partial class cnRegsMenu : Wpf256.cnRegs
     {
+        public List<EdlWPF.dgMenu> _oEntCollection = new List<EdlWPF.dgMenu>();
+        private ListCollectionView _collectionView;
         public cnRegsMenu()
         {
             _oEntContext = new EdlWPF.rgMenu();
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlWPF.rgMenu obj = (EdlWPF.rgMenu)_oEntContext;
-            dtgParent.ItemsSource = obj.Detail;
         }
 
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             dtgParent._Action = Wpf256.Forms.Action.Insert;
+            DataContext = _oEntContext;
             Init();
         }
         #endregion
@@ -45,6 +46,8 @@ namespace AppWPF
                 PadID.IsEnabled = true;
                 dtgParent.CanUserAddRows = false;
                 btnBegin.IsEnabled = true;
+                dtgParent.IsEnabled = false;
+                dtgParent.ItemsSource = "";
             }
             catch (Exception exCmd)
             {
@@ -59,12 +62,20 @@ namespace AppWPF
             try
             {
                 btnBegin.IsEnabled = false;
-                dtgParent.CanUserAddRows = true;
                 PadID.IsEnabled = false;
                 EdlWPF.rgMenu obj = (EdlWPF.rgMenu)_oEntContext;
                 obj.ResetList();
                 BrlWPF.brRegsMenu oBiz = new BrlWPF.brRegsMenu();
                 oBiz.GetData(obj.Detail, obj.PadID, Wpf256.bcApplication._UserLog);
+
+                dtgParent.ItemsSource = "";
+                _oEntCollection.Clear();
+                _oEntCollection.AddRange(obj.Detail);
+                _collectionView = new ListCollectionView(_oEntCollection);
+                _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("PadName"));
+                dtgParent.ItemsSource = _collectionView;
+                //dtgParent.CanUserAddRows = true;
+
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -73,6 +84,7 @@ namespace AppWPF
                 }
                 if (obj.Detail.Count > 0)
                 {
+                    dtgParent.IsEnabled = true;
                     dtgParent.SelectedIndex = 0;
                     DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 1);
                     if (FirstCell != null) FirstCell.Focus();
@@ -94,11 +106,12 @@ namespace AppWPF
             {
                 EdlWPF.rgMenu obj = (EdlWPF.rgMenu)_oEntContext;
                 pgbBegin(10);
-                if (!obj.Detail[obj.Detail.Count - 1].IsValid)
-                    obj.Detail.RemoveAt(obj.Detail.Count - 1);
-                pgbUpdate(5);
+                //if (!obj.Detail[obj.Detail.Count - 1].IsValid)
+                //    obj.Detail.RemoveAt(obj.Detail.Count - 1);
+                //pgbUpdate(5);
                 BrlWPF.brRegsMenu oBiz = new BrlWPF.brRegsMenu();
-                int Flag = oBiz.UpdData(obj.Detail, Wpf256.bcApplication._UserLog);
+                //int Flag = oBiz.UpdData(obj.Detail, Wpf256.bcApplication._UserLog);
+                int Flag = oBiz.UpdData(_oEntCollection, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
             catch (Exception exCmd)
