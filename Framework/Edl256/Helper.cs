@@ -17,6 +17,61 @@ namespace Edl256
 {
     public class Helper
     {
+        #region DateFunction
+        public static DateTime FirstDayOfMonth(DateTime value)
+        {
+            return new DateTime(value.Year, value.Month, 1);
+        }
+        public static DateTime LastDayOfMonth(DateTime value)
+        {
+            return value.Date.AddDays(DateTime.DaysInMonth(value.Year, value.Month) - value.Day);
+        }
+        public static string GetMonthShortName(int Month)
+        {
+            string RetVal = "";
+            switch(Month)
+            {
+                case 1:
+                    RetVal = "ENE";
+                    break;
+                case 2:
+                    RetVal = "FEB";
+                    break;
+                case 3:
+                    RetVal = "MAR";
+                    break;
+                case 4:
+                    RetVal = "ABR";
+                    break;
+                case 5:
+                    RetVal = "MAY";
+                    break;
+                case 6:
+                    RetVal = "JUN";
+                    break;
+                case 7:
+                    RetVal = "JUL";
+                    break;
+                case 8:
+                    RetVal = "AGO";
+                    break;
+                case 9:
+                    RetVal = "SEP";
+                    break;
+                case 10:
+                    RetVal = "OCT";
+                    break;
+                case 11:
+                    RetVal = "NOV";
+                    break;
+                case 12:
+                    RetVal = "DIC";
+                    break;
+            }
+            return RetVal;
+        }
+        #endregion
+
         #region StrZero
         public static string StrZero(int i, int Lenght)
         {

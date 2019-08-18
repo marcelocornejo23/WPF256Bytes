@@ -1,0 +1,132 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace AppERP
+{
+    public partial class cnRegsSAccountControl : Wpf256.cnRegs
+    {
+        private Wpf256.ecDataGridColumn ColDecFormat = new Wpf256.ecDataGridColumn()
+        {
+            classname = "DataGridTextColumn",
+            alignment = TextAlignment.Right,
+            stringformat = "0:0,0.00;-0,0.00;#",
+            width = 100
+        };
+        private Wpf256.ecDataGridColumn ColIntFormat = new Wpf256.ecDataGridColumn()
+        {
+            classname = "DataGridTextColumn",
+            alignment = TextAlignment.Right,
+            stringformat = "0:0,0.00;-0,0.00;#",
+            width = 100
+        };
+
+        public cnRegsSAccountControl()
+        {
+            _oEntContext = new EdlERP.Deudores.cmAccountControl();
+            Loaded += OnLoaded;
+            InitializeComponent();
+        }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            DataContext = _oEntContext;
+            EdlERP.Deudores.cmAccountControl obj = (EdlERP.Deudores.cmAccountControl)_oEntContext;
+            dtgVentas.ItemsSource = obj.Ventas;
+            dtgCobranzas.ItemsSource = obj.Cobranzas;
+            dtgPlazos.ItemsSource = obj.Plazos;
+            //dtgPendientes.ItemsSource = obj.Pendientes;
+            //dtgCheques.ItemsSource = obj.Cheques;
+            Init();
+        }
+        #endregion
+
+        #region Init
+        public override void Init()
+        {
+            try
+            {
+                Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                EdlERP.Deudores.cmAccountControl obj = (EdlERP.Deudores.cmAccountControl)_oEntContext;
+                obj.DateEnd = DateTime.Now;
+                obj.DateIni = Edl256.Helper.FirstDayOfMonth(obj.DateEnd.AddMonths(-11));
+                dtgHeader.SetMonth(obj.DateIni, ColDecFormat);
+                dtgVentas.SetMonth(obj.DateIni, ColDecFormat);
+                dtgCobranzas.SetMonth(obj.DateIni, ColDecFormat);
+                dtgPlazos.SetMonth(obj.DateIni, ColIntFormat);
+                CustomerID.IsEnabled = true;
+                DateIni.IsEnabled = true;
+                DateEnd.IsEnabled = true;
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region btnBegin
+        private void btnBegin_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                EdlERP.Deudores.cmAccountControl obj = (EdlERP.Deudores.cmAccountControl)_oEntContext;
+                dtgHeader.SetMonth(obj.DateIni, ColDecFormat);
+                dtgVentas.SetMonth(obj.DateIni, ColDecFormat);
+                dtgCobranzas.SetMonth(obj.DateIni, ColDecFormat);
+                dtgPlazos.SetMonth(obj.DateIni, ColIntFormat);
+                BrlERP.Deudores.brAccountManagement oBiz = new BrlERP.Deudores.brAccountManagement();
+                //oBiz.GetData(obj);
+                CustomerID.IsEnabled = false;
+                DateIni.IsEnabled = false;
+                DateEnd.IsEnabled = false;
+                Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                if (chw != null)
+                {
+                    Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                    ucr.btnEnabled(true, true);
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                Init();
+            }
+        }
+        #endregion
+
+        #region Process
+        public override string Process()
+        {
+            string RetVal = "";
+            try
+            {
+                pgbBegin(10);
+                BrlERP.Deudores.brAccountManagement oBiz = new BrlERP.Deudores.brAccountManagement();
+                int Flag = oBiz.UpdData(_oEntContext, Wpf256.bcApplication._UserLog);
+                pgbEnd();
+            }
+            catch (Exception exCmd)
+            {
+                throw (exCmd);
+            }
+            return RetVal;
+        }
+        #endregion
+    }
+}

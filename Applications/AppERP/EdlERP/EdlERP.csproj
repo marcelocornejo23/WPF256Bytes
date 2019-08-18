@@ -58,6 +58,7 @@
     <Compile Include="Comprobantes\enDocPrinted.cs" />
     <Compile Include="Contabilidad\cmParGanancias.cs" />
     <Compile Include="Contabilidad\cmRegEntry.cs" />
+    <Compile Include="Deudores\cmSAccountControl.cs" />
     <Compile Include="Deudores\cmSDocPayments.cs" />
     <Compile Include="Deudores\cmSubAccounts.cs" />
     <Compile Include="General\cmUserAccess.cs" />
@@ -139,6 +140,7 @@
     <Compile Include="General\cmRegions.cs" />
     <Compile Include="General\cmStdDocs.cs" />
     <Compile Include="General\cmVarParams.cs" />
+    <Compile Include="General\cmAccountControl.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

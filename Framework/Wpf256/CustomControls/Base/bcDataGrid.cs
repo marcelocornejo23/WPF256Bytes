@@ -84,7 +84,7 @@ namespace Wpf256.CustomControls
         #region Build
         public void Build(List<ecDataGridColumn> oCollection)
         {
-            double dtgWidth = _BarVerticalWidth;
+            double dtgWidth = VerticalScrollBarVisibility == ScrollBarVisibility.Visible ? _BarVerticalWidth : 0;
             if (oCollection != null)
             {
                 foreach (var item in oCollection.OrderBy(x => x.ordnum).ToList())
@@ -153,7 +153,7 @@ namespace Wpf256.CustomControls
                         dtgWidth = dtgWidth + colwidth;
                     }
                 }
-                this.Width = dtgWidth + this.RowHeaderWidth + 25;
+                this.Width = dtgWidth + this.RowHeaderWidth + (VerticalScrollBarVisibility == ScrollBarVisibility.Visible ? 25 : 0);
             }
         }
         #endregion
@@ -286,6 +286,34 @@ namespace Wpf256.CustomControls
             _Action = FormAction;
             IsReadOnlyChanged();
             SetValidationRules();
+        }
+        #endregion
+    }
+
+    public class cmDataGrid : bcDataGrid
+    {
+        #region SetMonth
+        public void SetMonth(DateTime DateIni, ecDataGridColumn ColFormat)
+        {
+            List<ecDataGridColumn> oCollection = new List<ecDataGridColumn>();
+            int Month = DateIni.Month;
+            for (int i = 1; i < 13; i++)
+            {
+                string MontShortName = Edl256.Helper.GetMonthShortName(Month);
+                oCollection.Add(new ecDataGridColumn()
+                {
+                    ordnum = i,
+                    name = ColFormat.name + MontShortName.Substring(0, 1) + MontShortName.Substring(1, 2).ToLower(),
+                    header = MontShortName,
+                    classname = ColFormat.classname,
+                    alignment = ColFormat.alignment,
+                    width = ColFormat.width
+                });
+                Month++;
+                if (Month == 13) Month = 1;
+            }
+            Columns.Clear();
+            Build(oCollection);
         }
         #endregion
     }
@@ -837,7 +865,7 @@ namespace Wpf256.CustomControls
                             bool IsExistNewRow = false;
                             foreach (FrameworkElement fe in ControlsHelper.FindVisualChildren<FrameworkElement>(this))
                             {
-                                if(fe.Tag!=null)
+                                if (fe.Tag != null)
                                 {
                                     if (fe.Tag.ToString() == "NewRow" & fe.IsVisible)
                                     {

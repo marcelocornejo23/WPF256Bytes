@@ -237,9 +237,9 @@ namespace Wpf256
                     index--;
                 }
             }
-            var SortedList = _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrderUs).ToList();
-            dtgShortCut.ItemsSource = SortedList;
-            dtgShortCut.SelectedIndex = index;
+            //var SortedList = _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrderUs).ToList();
+            //dtgShortCut.ItemsSource = SortedList;
+            //dtgShortCut.SelectedIndex = index;
         }
         #endregion
     }
