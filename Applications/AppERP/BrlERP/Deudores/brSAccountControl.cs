@@ -16,9 +16,9 @@ namespace BrlERP.Deudores
             {
                 GetDataInv(obj.Ventas, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
                 GetDataPay(obj.Cobranzas, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
-                GetDataExp(obj.Plazos, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
                 GetDataPen(obj.Pendientes, obj.CustomerID, UserLog);
                 GetDataChe(obj.Cheques, obj.CustomerID, UserLog);
+                GetDataExp(obj.Imputaciones, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
             }
             catch (Exception ex)
             {
@@ -102,34 +102,46 @@ namespace BrlERP.Deudores
         #endregion
 
         #region GetDataExp
-        private void GetDataExp(Edl256.FullObservableCollection<EdlERP.General.dgMensual> oCollection,
+        private void GetDataExp(List<EdlERP.General.dgPaymentExp> oCollection,
             int CustomerID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             try
             {
+                #region GetDataDoc
                 DalERP.Deudores.daAccountControl oDal = new DalERP.Deudores.daAccountControl();
-                DataTable dt = oDal.GetDataExp(CustomerID,
+                DataTable dt0 = oDal.GetDataDoc(CustomerID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
-                foreach (DataRow dr in dt.Rows)
+                List<EdlERP.General.enPaymentDoc> oColDoc = new List<EdlERP.General.enPaymentDoc>();
+                foreach (DataRow dr0 in dt0.Rows)
                 {
-                    EdlERP.General.dgMensual oEntity = new EdlERP.General.dgMensual();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
-                    oEntity.EntityName = dr["CustomerName"].ToString().Trim();
-                    oEntity.ENE = Bdl256.fnHelper.ConvertToDecimal(dr["ENE"]);
-                    oEntity.FEB = Bdl256.fnHelper.ConvertToDecimal(dr["FEB"]);
-                    oEntity.MAR = Bdl256.fnHelper.ConvertToDecimal(dr["MAR"]);
-                    oEntity.ABR = Bdl256.fnHelper.ConvertToDecimal(dr["ABR"]);
-                    oEntity.MAY = Bdl256.fnHelper.ConvertToDecimal(dr["MAY"]);
-                    oEntity.JUN = Bdl256.fnHelper.ConvertToDecimal(dr["JUN"]);
-                    oEntity.JUL = Bdl256.fnHelper.ConvertToDecimal(dr["JUL"]);
-                    oEntity.AGO = Bdl256.fnHelper.ConvertToDecimal(dr["AGO"]);
-                    oEntity.SEP = Bdl256.fnHelper.ConvertToDecimal(dr["SEP"]);
-                    oEntity.OCT = Bdl256.fnHelper.ConvertToDecimal(dr["OCT"]);
-                    oEntity.NOV = Bdl256.fnHelper.ConvertToDecimal(dr["NOV"]);
-                    oEntity.DIC = Bdl256.fnHelper.ConvertToDecimal(dr["DIC"]);
-                    oCollection.Add(oEntity);
+                    EdlERP.General.enPaymentDoc oEntity = new EdlERP.General.enPaymentDoc();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr0["DocID"]);
+                    oEntity.PayDate = Bdl256.fnHelper.ConvertToDateTime(dr0["PayDate"]);
+                    oEntity.PayNum = Bdl256.fnHelper.ConvertToInt32(dr0["PayNum"]);
+                    oEntity.DocInv = dr0["DocInv"].ToString().Trim();
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr0["DocDate"]);
+                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr0["ExpDate"]);
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr0["Amount"]);
+                    oColDoc.Add(oEntity);
                 }
+                #endregion
+
+                #region GetDataVal
+                DataTable dt1 = oDal.GetDataVal(CustomerID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                List<EdlERP.General.enPaymentVal> oColVal = new List<EdlERP.General.enPaymentVal>();
+                foreach (DataRow dr1 in dt1.Rows)
+                {
+                    EdlERP.General.enPaymentVal oEntity = new EdlERP.General.enPaymentVal();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr1["DocID"]);
+                    oEntity.DocVal = dr1["DocVal"].ToString().Trim();
+                    oEntity.ValDate = Bdl256.fnHelper.ConvertToDateTime(dr1["ValDate"]);
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr1["Amount"]);
+                    oColVal.Add(oEntity);
+                }
+                #endregion
             }
             catch (Exception ex)
             {

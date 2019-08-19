@@ -408,8 +408,8 @@ namespace EdlERP.General
     }
     #endregion
 
-    #region enPaymentInv
-    public class enPaymentInv
+    #region enPaymentDoc
+    public class enPaymentDoc
     {
         public int DocID { get; set; }
         public DateTime PayDate { get; set; }
@@ -557,11 +557,12 @@ namespace EdlERP.General
         #endregion
 
         #region Docs
-        public Edl256.FullObservableCollection<dgPendientes> Pendientes = new Edl256.FullObservableCollection<dgPendientes>();
-        public Edl256.FullObservableCollection<dgCheques> Cheques = new Edl256.FullObservableCollection<dgCheques>();
         public Edl256.FullObservableCollection<dgMensual> Ventas = new Edl256.FullObservableCollection<dgMensual>();
         public Edl256.FullObservableCollection<dgMensual> Cobranzas = new Edl256.FullObservableCollection<dgMensual>();
         public Edl256.FullObservableCollection<dgMensual> Plazos = new Edl256.FullObservableCollection<dgMensual>();
+        public List<dgPaymentExp> Imputaciones = new List<dgPaymentExp>();
+        public Edl256.FullObservableCollection<dgPendientes> Pendientes = new Edl256.FullObservableCollection<dgPendientes>();
+        public Edl256.FullObservableCollection<dgCheques> Cheques = new Edl256.FullObservableCollection<dgCheques>();
         public cmAccountControl()
         {
             Pendientes.CollectionChanged += Pendientes_CollectionChanged;
@@ -612,6 +613,10 @@ namespace EdlERP.General
         #region ResetList
         public override void ResetList()
         {
+            if (Ventas != null) Ventas.Clear();
+            if (Cobranzas != null) Cobranzas.Clear();
+            if (Plazos != null) Plazos.Clear();
+            if (Imputaciones != null) Imputaciones.Clear();
             if (Pendientes != null) Pendientes.Clear();
             if (Cheques != null) Cheques.Clear();
         }
