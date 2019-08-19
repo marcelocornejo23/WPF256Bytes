@@ -413,6 +413,7 @@ namespace EdlERP.General
     {
         public int DocID { get; set; }
         public DateTime PayDate { get; set; }
+        public int PayNum { get; set; }
         public string DocInv { get; set; }
         public DateTime DocDate{ get; set; }
         public DateTime ExpDate { get; set; }
@@ -430,17 +431,85 @@ namespace EdlERP.General
     }
     #endregion
 
-    #region enPaymentExp
-    public class enPaymentExp
+    #region dgPaymentExp
+    public class dgPaymentExp: Edl256.dgRow
     {
-        public int DocID { get; set; }
-        public DateTime PayDate { get; set; }
-        public string DocInv { get; set; }
-        public DateTime DocDate { get; set; }
-        public DateTime ExpDate { get; set; }
-        public string DocVal { get; set; }
-        public DateTime ValDate { get; set; }
-        public decimal Amount { get; set; }
+        private DateTime _paydate;
+        private int _paynum;
+        private string _docinv;
+        private DateTime _docdate;
+        private DateTime _expdate;
+        private string _docval;
+        private DateTime _valdate;
+        private decimal _amount;
+
+        #region Properties
+        public DateTime PayDate
+        {
+            get { return _paydate; }
+            set { _paydate = value; RaisePropertyChanged("PayDate"); }
+        }
+        public int PayNum
+        {
+            get { return _paynum; }
+            set { _paynum = value; RaisePropertyChanged("PayNum"); }
+        }
+        public string DocInv
+        {
+            get { return _docinv; }
+            set { _docinv = value; RaisePropertyChanged("DocInv"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set
+            {
+                _docdate = value;
+                RaisePropertyChanged("DocDate");
+                RaisePropertyChanged("DaysExp");
+                RaisePropertyChanged("DaysPay");
+            }
+        }
+        public DateTime ExpDate
+        {
+            get { return _expdate; }
+            set
+            {
+                _expdate = value;
+                RaisePropertyChanged("ExpDate");
+                RaisePropertyChanged("DaysExp");
+            }
+        }
+
+        public int DaysExp
+        {
+            get { return Convert.ToInt32((ExpDate - DocDate).TotalDays); }
+        }
+        public DateTime ValDate
+        {
+            get { return _valdate; }
+            set
+            {
+                _valdate = value;
+                RaisePropertyChanged("ValDate");
+                RaisePropertyChanged("DaysPay");
+            }
+        }
+        public int DaysPay
+        {
+            get { return Convert.ToInt32((ValDate - DocDate).TotalDays); }
+        }
+        public string DocVal
+        {
+            get { return _docval; }
+            set { _docval = value; RaisePropertyChanged("DocVal"); }
+        }
+        public decimal Amount
+        {
+            get { return _amount; }
+            set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        #endregion
     }
     #endregion
 
