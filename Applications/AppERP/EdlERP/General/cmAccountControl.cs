@@ -408,6 +408,42 @@ namespace EdlERP.General
     }
     #endregion
 
+    #region enPaymentInv
+    public class enPaymentInv
+    {
+        public int DocID { get; set; }
+        public DateTime PayDate { get; set; }
+        public string DocInv { get; set; }
+        public DateTime DocDate{ get; set; }
+        public DateTime ExpDate { get; set; }
+        public decimal Amount { get; set; }
+    }
+    #endregion
+
+    #region enPaymentVal
+    public class enPaymentVal
+    {
+        public int DocID { get; set; }
+        public string DocVal { get; set; }
+        public DateTime ValDate { get; set; }
+        public decimal Amount { get; set; }
+    }
+    #endregion
+
+    #region enPaymentExp
+    public class enPaymentExp
+    {
+        public int DocID { get; set; }
+        public DateTime PayDate { get; set; }
+        public string DocInv { get; set; }
+        public DateTime DocDate { get; set; }
+        public DateTime ExpDate { get; set; }
+        public string DocVal { get; set; }
+        public DateTime ValDate { get; set; }
+        public decimal Amount { get; set; }
+    }
+    #endregion
+
     #region cmAccountControl
     public class cmAccountControl : Edl256.cmRegs
     {

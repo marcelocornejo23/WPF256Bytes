@@ -235,7 +235,7 @@
                 </Grid.RowDefinitions>
                 <cc:bcTextBlock Grid.Row="0" x:Name="txt" 
                     Background="Black" Foreground="White"
-                    Text="C O M P R O B A N T E S" Width="788" 
+                    Text="C O M P R O B A N T E S   P E N D I E N T E S" Width="788" 
                     TextAlignment="Center" Height="15" 
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>

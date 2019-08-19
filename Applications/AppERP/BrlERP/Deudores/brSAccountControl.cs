@@ -16,7 +16,7 @@ namespace BrlERP.Deudores
             {
                 GetDataInv(obj.Ventas, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
                 GetDataPay(obj.Cobranzas, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
-                //GetDataExp(obj.Plazos, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
+                GetDataExp(obj.Plazos, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
                 GetDataPen(obj.Pendientes, obj.CustomerID, UserLog);
                 GetDataChe(obj.Cheques, obj.CustomerID, UserLog);
             }

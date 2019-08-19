@@ -153,7 +153,7 @@ namespace AppERP
             {
                 pgbBegin(10);
                 BrlERP.Deudores.brAccountControl oBiz = new BrlERP.Deudores.brAccountControl();
-                int Flag = oBiz.UpdData(_oEntContext, Wpf256.bcApplication._UserLog);
+                //int Flag = oBiz.UpdData(_oEntContext, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
             catch (Exception exCmd)
