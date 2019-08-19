@@ -29,7 +29,12 @@ namespace Wpf256
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             base.ucLoaded(sender, e);
-            pgbProcess.Width = this.ActualWidth - 180;
+            if (!_oPermission.IsEnabledI)
+            {
+                btnProcess.Visibility = Visibility.Collapsed;
+                btnCancel.Content = "FINALIZAR";
+            }
+            pgbProcess.Width = this.ActualWidth - (btnCancel.Content.ToString() == "FINALIZAR" ? 110 : 180);
             pgbProcess.OriginalWidth = pgbProcess.Width;
             Init();
         }
@@ -57,13 +62,25 @@ namespace Wpf256
         #region btnCancel
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
-            if (CustomControls.TaskDialog.ShowNoYes("DESEA CANCELAR ESTE PROCESO") == MessageBoxResult.Yes)
+            if (btnCancel.Content.ToString() == "FINALIZAR")
             {
                 Init();
                 foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
                 {
                     cnp.Init();
                     break;
+                }
+            }
+            else
+            {
+                if (CustomControls.TaskDialog.ShowNoYes("DESEA CANCELAR ESTE PROCESO") == MessageBoxResult.Yes)
+                {
+                    Init();
+                    foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
+                    {
+                        cnp.Init();
+                        break;
+                    }
                 }
             }
         }
@@ -100,7 +117,7 @@ namespace Wpf256
             }
             if (IsValid)
             {
-                if (CustomControls.TaskDialog.ShowNoYes("DESEA EJECUTAR ESE PROCESO", ValidBegin) == MessageBoxResult.Yes)
+                if (CustomControls.TaskDialog.ShowNoYes("DESEA EJECUTAR ESE PROCESO") == MessageBoxResult.Yes)
                 {
                     string RetVal = "";
                     try
@@ -122,7 +139,7 @@ namespace Wpf256
         #endregion
 
         #region btnEnabled
-        public void btnEnabled(bool canEnabled, bool proEnabled, string ErrMsg="")
+        public void btnEnabled(bool canEnabled, bool proEnabled, string ErrMsg = "")
         {
             btnCancel.IsEnabled = canEnabled;
             btnProcess.IsEnabled = proEnabled;

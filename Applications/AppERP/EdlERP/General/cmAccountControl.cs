@@ -13,18 +13,18 @@ namespace EdlERP.General
     {
         private int _entityid;
         private string _entityname;
-        private decimal _amountene;
-        private decimal _amountfeb;
-        private decimal _amountmar;
-        private decimal _amountabr;
-        private decimal _amountmay;
-        private decimal _amountjun;
-        private decimal _amountjul;
-        private decimal _amountago;
-        private decimal _amountsep;
-        private decimal _amountoct;
-        private decimal _amountnov;
-        private decimal _amountdic;
+        private decimal _ene;
+        private decimal _feb;
+        private decimal _mar;
+        private decimal _abr;
+        private decimal _may;
+        private decimal _jun;
+        private decimal _jul;
+        private decimal _ago;
+        private decimal _sep;
+        private decimal _oct;
+        private decimal _nov;
+        private decimal _dic;
 
         #region Properties
         public int EntityID
@@ -37,132 +37,140 @@ namespace EdlERP.General
             get { return _entityname; }
             set { _entityname = value; RaisePropertyChanged("EntityName"); }
         }
-        public decimal AmountEne
+        public decimal ENE
         {
-            get { return _amountene; }
+            get { return _ene; }
             set
             {
-                _amountene = value;
-                RaisePropertyChanged("AmountEne");
-                RaisePropertyChanged("AmountTot");
+                _ene = value;
+                RaisePropertyChanged("ENE");
+                RaisePropertyChanged("TOT");
             }
         }
-        public decimal AmountFeb
+        public decimal FEB
         {
-            get { return _amountfeb; }
+            get { return _feb; }
             set
             {
-                _amountfeb = value;
-                RaisePropertyChanged("AmountFeb");
-                RaisePropertyChanged("AmountTot");
+                _feb = value;
+                RaisePropertyChanged("FEB");
+                RaisePropertyChanged("TOT");
             }
         }
-        public decimal AmountMar
+        public decimal MAR
         {
-            get { return _amountmar; }
+            get { return _mar; }
             set
             {
-                _amountmar = value;
-                RaisePropertyChanged("AmountMar");
-                RaisePropertyChanged("AmountTot");
+                _mar = value;
+                RaisePropertyChanged("MAR");
+                RaisePropertyChanged("TOT");
             }
         }
-        public decimal AmountAbr
+        public decimal ABR
         {
-            get { return _amountabr; }
+            get { return _abr; }
             set
             {
-                _amountabr = value;
-                RaisePropertyChanged("AmountAbr");
-                RaisePropertyChanged("AmountTot");
+                _abr = value;
+                RaisePropertyChanged("ABR");
+                RaisePropertyChanged("TOT");
             }
         }
-        public decimal AmountMay
+        public decimal MAY
         {
-            get { return _amountmay; }
+            get { return _may; }
             set
             {
-                _amountmay = value;
-                RaisePropertyChanged("AmountMay");
-                RaisePropertyChanged("AmountTot");
+                _may = value;
+                RaisePropertyChanged("MAY");
+                RaisePropertyChanged("TOT");
             }
         }
-        public decimal AmountJun
+        public decimal JUN
         {
-            get { return _amountjun; }
+            get { return _jun; }
             set
             {
-                _amountjun = value;
-                RaisePropertyChanged("AmountJun");
-                RaisePropertyChanged("AmountTot");
+                _jun = value;
+                RaisePropertyChanged("JUN");
+                RaisePropertyChanged("TOT");
             }
         }
-        public decimal AmountJul
+        public decimal JUL
         {
-            get { return _amountjul; }
+            get { return _jul; }
             set
             {
-                _amountjul = value;
-                RaisePropertyChanged("AmountJul");
-                RaisePropertyChanged("AmountTot");
+                _jul = value;
+                RaisePropertyChanged("JUL");
+                RaisePropertyChanged("TOT");
             }
         }
-        public decimal AmountAgo
+        public decimal AGO
         {
-            get { return _amountago; }
+            get { return _ago; }
             set
             {
-                _amountago = value;
-                RaisePropertyChanged("AmountAgo");
-                RaisePropertyChanged("AmountTot");
+                _ago = value;
+                RaisePropertyChanged("AGO");
+                RaisePropertyChanged("TOT");
             }
         }
-        public decimal AmountSep
+        public decimal SEP
         {
-            get { return _amountsep; }
+            get { return _sep; }
             set
             {
-                _amountsep = value;
-                RaisePropertyChanged("AmountSep");
-                RaisePropertyChanged("AmountTot");
+                _sep = value;
+                RaisePropertyChanged("SEP");
+                RaisePropertyChanged("TOT");
             }
         }
-        public decimal AmountOct
+        public decimal OCT
         {
-            get { return _amountoct; }
+            get { return _oct; }
             set
             {
-                _amountoct = value;
-                RaisePropertyChanged("AmountOct");
-                RaisePropertyChanged("AmountTot");
+                _oct = value;
+                RaisePropertyChanged("OCT");
+                RaisePropertyChanged("TOT");
             }
         }
-        public decimal AmountNov
+        public decimal NOV
         {
-            get { return _amountnov; }
+            get { return _nov; }
             set
             {
-                _amountnov = value;
-                RaisePropertyChanged("AmountNov");
-                RaisePropertyChanged("AmountTot");
+                _nov = value;
+                RaisePropertyChanged("NOV");
+                RaisePropertyChanged("TOT");
             }
         }
-        public decimal AmountDic
+        public decimal DIC
         {
-            get { return _amountdic; }
+            get { return _dic; }
             set
             {
-                _amountdic = value;
-                RaisePropertyChanged("AmountDic");
-                RaisePropertyChanged("AmountTot");
+                _dic = value;
+                RaisePropertyChanged("DIC");
+                RaisePropertyChanged("TOT");
             }
         }
-        public decimal AmountTot
+        public decimal TOT
         {
             get
             {
-                return AmountEne + AmountFeb + AmountMar + AmountAbr + AmountMay + AmountJun +
-                  AmountJul + AmountAgo + AmountSep + AmountOct + AmountNov + AmountDic;
+                return (ENE + FEB + MAR + ABR + MAY + JUN +
+                  JUL + AGO + SEP + OCT + NOV + DIC) / 12;
+            }
+        }
+        public decimal TOT
+        {
+            get
+            {
+                return ENE + FEB + MAR + ABR + MAY + JUN +
+                  JUL + AGO + SEP + OCT + NOV + DIC;
             }
         }
         #endregion
@@ -395,17 +403,41 @@ namespace EdlERP.General
     {
         private DateTime _dateini;
         private DateTime _dateend;
+        private int _daysexp;
+        private string _note;
 
         #region Properties
         public DateTime DateIni
         {
             get { return _dateini; }
-            set { _dateini = value; RaisePropertyChanged("DateIni"); }
+            set
+            {
+                _dateini = value;
+                _dateend = _dateend != _dateini.AddDays(364) ? Edl256.Helper.LastDayOfMonth(_dateini.AddDays(364)) : _dateend;
+                RaisePropertyChanged("DateIni");
+                RaisePropertyChanged("DateEnd");
+            }
         }
         public DateTime DateEnd
         {
             get { return _dateend; }
-            set { _dateend = value; RaisePropertyChanged("DateEnd"); }
+            set
+            {
+                _dateend = value;
+                _dateini = _dateini != _dateend.AddDays(-365) ? Edl256.Helper.FirstDayOfMonth(_dateini.AddDays(-365)) : _dateini;
+                RaisePropertyChanged("DateEnd");
+                RaisePropertyChanged("DateIni");
+            }
+        }
+        public int DaysExp
+        {
+            get { return _daysexp; }
+            set { _daysexp = value; RaisePropertyChanged("DaysExp"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
         }
         #endregion
 

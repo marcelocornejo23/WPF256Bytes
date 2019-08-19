@@ -30,7 +30,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <my:ccCboCustomers Grid.Row="0" x:Name="CustomerID" 
+                <my:ccCboRegCustomers Grid.Row="0" x:Name="CustomerID" 
                     Key="Cliente:" cntTabOrder="1" 
                     valBinding="true" cntIsRequired="true"
                     valWidth="330" lbl1Width="73" cntMargin="-30,0,0,0"

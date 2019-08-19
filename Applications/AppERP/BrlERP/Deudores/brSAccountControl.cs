@@ -1,0 +1,220 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BrlERP.Deudores
+{
+    public class brAccountControl
+    {
+        #region GetData
+        public void GetData(EdlERP.Deudores.cmAccountControl obj, string UserLog)
+        {
+            try
+            {
+                GetDataInv(obj.Ventas, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
+                GetDataPay(obj.Cobranzas, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
+                //GetDataExp(obj.Plazos, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
+                GetDataPen(obj.Pendientes, obj.CustomerID, UserLog);
+                GetDataChe(obj.Cheques, obj.CustomerID, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetDataInv
+        private void GetDataInv(Edl256.FullObservableCollection<EdlERP.General.dgMensual> oCollection,
+            int CustomerID, DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            try
+            {
+                DalERP.Deudores.daAccountControl oDal = new DalERP.Deudores.daAccountControl();
+                DataTable dt = oDal.GetDataInv(CustomerID, 
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.General.dgMensual oEntity = new EdlERP.General.dgMensual();
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.EntityName = dr["CustomerName"].ToString().Trim();
+                    oEntity.ENE = Bdl256.fnHelper.ConvertToDecimal(dr["ENE"]);
+                    oEntity.FEB = Bdl256.fnHelper.ConvertToDecimal(dr["FEB"]);
+                    oEntity.MAR = Bdl256.fnHelper.ConvertToDecimal(dr["MAR"]);
+                    oEntity.ABR = Bdl256.fnHelper.ConvertToDecimal(dr["ABR"]);
+                    oEntity.MAY = Bdl256.fnHelper.ConvertToDecimal(dr["MAY"]);
+                    oEntity.JUN = Bdl256.fnHelper.ConvertToDecimal(dr["JUN"]);
+                    oEntity.JUL = Bdl256.fnHelper.ConvertToDecimal(dr["JUL"]);
+                    oEntity.AGO = Bdl256.fnHelper.ConvertToDecimal(dr["AGO"]);
+                    oEntity.SEP = Bdl256.fnHelper.ConvertToDecimal(dr["SEP"]);
+                    oEntity.OCT = Bdl256.fnHelper.ConvertToDecimal(dr["OCT"]);
+                    oEntity.NOV = Bdl256.fnHelper.ConvertToDecimal(dr["NOV"]);
+                    oEntity.DIC = Bdl256.fnHelper.ConvertToDecimal(dr["DIC"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetDataPay
+        private void GetDataPay(Edl256.FullObservableCollection<EdlERP.General.dgMensual> oCollection,
+            int CustomerID, DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            try
+            {
+                DalERP.Deudores.daAccountControl oDal = new DalERP.Deudores.daAccountControl();
+                DataTable dt = oDal.GetDataPay(CustomerID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.General.dgMensual oEntity = new EdlERP.General.dgMensual();
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.EntityName = dr["CustomerName"].ToString().Trim();
+                    oEntity.ENE = Bdl256.fnHelper.ConvertToDecimal(dr["ENE"]);
+                    oEntity.FEB = Bdl256.fnHelper.ConvertToDecimal(dr["FEB"]);
+                    oEntity.MAR = Bdl256.fnHelper.ConvertToDecimal(dr["MAR"]);
+                    oEntity.ABR = Bdl256.fnHelper.ConvertToDecimal(dr["ABR"]);
+                    oEntity.MAY = Bdl256.fnHelper.ConvertToDecimal(dr["MAY"]);
+                    oEntity.JUN = Bdl256.fnHelper.ConvertToDecimal(dr["JUN"]);
+                    oEntity.JUL = Bdl256.fnHelper.ConvertToDecimal(dr["JUL"]);
+                    oEntity.AGO = Bdl256.fnHelper.ConvertToDecimal(dr["AGO"]);
+                    oEntity.SEP = Bdl256.fnHelper.ConvertToDecimal(dr["SEP"]);
+                    oEntity.OCT = Bdl256.fnHelper.ConvertToDecimal(dr["OCT"]);
+                    oEntity.NOV = Bdl256.fnHelper.ConvertToDecimal(dr["NOV"]);
+                    oEntity.DIC = Bdl256.fnHelper.ConvertToDecimal(dr["DIC"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetDataExp
+        private void GetDataExp(Edl256.FullObservableCollection<EdlERP.General.dgMensual> oCollection,
+            int CustomerID, DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            try
+            {
+                DalERP.Deudores.daAccountControl oDal = new DalERP.Deudores.daAccountControl();
+                DataTable dt = oDal.GetDataExp(CustomerID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.General.dgMensual oEntity = new EdlERP.General.dgMensual();
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.EntityName = dr["CustomerName"].ToString().Trim();
+                    oEntity.ENE = Bdl256.fnHelper.ConvertToDecimal(dr["ENE"]);
+                    oEntity.FEB = Bdl256.fnHelper.ConvertToDecimal(dr["FEB"]);
+                    oEntity.MAR = Bdl256.fnHelper.ConvertToDecimal(dr["MAR"]);
+                    oEntity.ABR = Bdl256.fnHelper.ConvertToDecimal(dr["ABR"]);
+                    oEntity.MAY = Bdl256.fnHelper.ConvertToDecimal(dr["MAY"]);
+                    oEntity.JUN = Bdl256.fnHelper.ConvertToDecimal(dr["JUN"]);
+                    oEntity.JUL = Bdl256.fnHelper.ConvertToDecimal(dr["JUL"]);
+                    oEntity.AGO = Bdl256.fnHelper.ConvertToDecimal(dr["AGO"]);
+                    oEntity.SEP = Bdl256.fnHelper.ConvertToDecimal(dr["SEP"]);
+                    oEntity.OCT = Bdl256.fnHelper.ConvertToDecimal(dr["OCT"]);
+                    oEntity.NOV = Bdl256.fnHelper.ConvertToDecimal(dr["NOV"]);
+                    oEntity.DIC = Bdl256.fnHelper.ConvertToDecimal(dr["DIC"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetDataPen
+        private void GetDataPen(Edl256.FullObservableCollection<EdlERP.General.dgPendientes> oCollection,
+            int CustomerID, string UserLog)
+        {
+            try
+            {
+                DalERP.Deudores.daAccountControl oDal = new DalERP.Deudores.daAccountControl();
+                DataTable dt = oDal.GetDataPen(CustomerID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.General.dgPendientes oEntity = new EdlERP.General.dgPendientes();
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.EntityName = dr["CustomerName"].ToString().Trim();
+                    oEntity.Doc = dr["Doc"].ToString().Trim();
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    oEntity.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FinDate"]);
+                    oEntity.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
+                    oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
+                    oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
+                    oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetDataChe
+        private void GetDataChe(Edl256.FullObservableCollection<EdlERP.General.dgCheques> oCollection,
+            int CustomerID, string UserLog)
+        {
+            try
+            {
+                DalERP.Deudores.daAccountControl oDal = new DalERP.Deudores.daAccountControl();
+                DataTable dt = oDal.GetDataChe(CustomerID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.General.dgCheques oEntity = new EdlERP.General.dgCheques();
+                    oEntity.BankID = Convert.ToInt32(dr["BankID"].ToString());
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
+                    oEntity.Amount = Convert.ToDecimal(dr["Amount"].ToString());
+                    oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
+                    oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region UpdData
+        public int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                DalERP.Deudores.daAccountControl oDal = new DalERP.Deudores.daAccountControl();
+                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(oEntity);
+                string XmlPath = oEntity.GetType().Name;
+                Flag = oDal.UpdData(XmlPath, XmlEntity, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Flag;
+        }
+        #endregion
+    }
+}

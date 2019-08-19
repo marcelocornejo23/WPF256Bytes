@@ -303,7 +303,7 @@ namespace Wpf256.CustomControls
                 oCollection.Add(new ecDataGridColumn()
                 {
                     ordnum = i,
-                    name = ColFormat.name + MontShortName.Substring(0, 1) + MontShortName.Substring(1, 2).ToLower(),
+                    name = MontShortName,
                     header = MontShortName,
                     classname = ColFormat.classname,
                     alignment = ColFormat.alignment,

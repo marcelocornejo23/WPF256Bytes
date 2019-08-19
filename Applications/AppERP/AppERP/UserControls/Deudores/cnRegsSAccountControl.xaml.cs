@@ -20,6 +20,7 @@ namespace AppERP
 {
     public partial class cnRegsSAccountControl : Wpf256.cnRegs
     {
+        #region ColFormat
         private Wpf256.ecDataGridColumn ColDecFormat = new Wpf256.ecDataGridColumn()
         {
             classname = "DataGridTextColumn",
@@ -34,6 +35,7 @@ namespace AppERP
             stringformat = "0:0,0.00;-0,0.00;#",
             width = 100
         };
+        #endregion
 
         public cnRegsSAccountControl()
         {
@@ -50,8 +52,8 @@ namespace AppERP
             dtgVentas.ItemsSource = obj.Ventas;
             dtgCobranzas.ItemsSource = obj.Cobranzas;
             dtgPlazos.ItemsSource = obj.Plazos;
-            //dtgPendientes.ItemsSource = obj.Pendientes;
-            //dtgCheques.ItemsSource = obj.Cheques;
+            dtgPendientes.ItemsSource = obj.Pendientes;
+            dtgCheques.ItemsSource = obj.Cheques;
             Init();
         }
         #endregion
@@ -61,6 +63,7 @@ namespace AppERP
         {
             try
             {
+                btnBegin.IsEnabled = false;
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
                 EdlERP.Deudores.cmAccountControl obj = (EdlERP.Deudores.cmAccountControl)_oEntContext;
                 obj.DateEnd = DateTime.Now;
@@ -72,6 +75,18 @@ namespace AppERP
                 CustomerID.IsEnabled = true;
                 DateIni.IsEnabled = true;
                 DateEnd.IsEnabled = true;
+                Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                if (chw != null)
+                {
+                    if (chw._oPermission.IsEnabledI)
+                    {
+                        DaysExp.IsEnabled = true;
+                        LimCredDay.IsEnabled = true;
+                        LimCredInv.IsEnabled = true;
+                        LimCredVal.IsEnabled = true;
+                        Note.IsEnabled = true;
+                    }
+                }
             }
             catch (Exception exCmd)
             {
@@ -80,21 +95,42 @@ namespace AppERP
         }
         #endregion
 
+        #region GetEntity
+        public override void GetEntity(Edl256.cmBaseINPC oEntity)
+        {
+            EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
+            EdlERP.Deudores.cmAccountControl obj = (EdlERP.Deudores.cmAccountControl)_oEntContext;
+            obj.Entity = oCustomer;
+            obj.DaysExp = oCustomer.DaysExp;
+            obj.LimCredDay = oCustomer.LimCredDay;
+            obj.LimCredInv = oCustomer.LimCredInv;
+            obj.LimCredVal = oCustomer.LimCredVal;
+            obj.Note = oCustomer.Note;
+            btnBegin.IsEnabled = obj.CustomerID == 0 ? false : true;
+        }
+        #endregion
+
         #region btnBegin
         private void btnBegin_Click(object sender, RoutedEventArgs e)
         {
             try
             {
+                btnBegin.IsEnabled = false;
                 EdlERP.Deudores.cmAccountControl obj = (EdlERP.Deudores.cmAccountControl)_oEntContext;
                 dtgHeader.SetMonth(obj.DateIni, ColDecFormat);
                 dtgVentas.SetMonth(obj.DateIni, ColDecFormat);
                 dtgCobranzas.SetMonth(obj.DateIni, ColDecFormat);
                 dtgPlazos.SetMonth(obj.DateIni, ColIntFormat);
-                BrlERP.Deudores.brAccountManagement oBiz = new BrlERP.Deudores.brAccountManagement();
-                //oBiz.GetData(obj);
+                BrlERP.Deudores.brAccountControl oBiz = new BrlERP.Deudores.brAccountControl();
+                oBiz.GetData(obj, Wpf256.bcApplication._UserLog);
                 CustomerID.IsEnabled = false;
                 DateIni.IsEnabled = false;
                 DateEnd.IsEnabled = false;
+                DaysExp.IsEnabled = false;
+                LimCredDay.IsEnabled = false;
+                LimCredInv.IsEnabled = false;
+                LimCredVal.IsEnabled = false;
+                Note.IsEnabled = true;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -117,7 +153,7 @@ namespace AppERP
             try
             {
                 pgbBegin(10);
-                BrlERP.Deudores.brAccountManagement oBiz = new BrlERP.Deudores.brAccountManagement();
+                BrlERP.Deudores.brAccountControl oBiz = new BrlERP.Deudores.brAccountControl();
                 int Flag = oBiz.UpdData(_oEntContext, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
