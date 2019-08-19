@@ -418,6 +418,7 @@ namespace EdlERP.General
         public DateTime DocDate{ get; set; }
         public DateTime ExpDate { get; set; }
         public decimal Amount { get; set; }
+        public decimal Imputado { get; set; }
     }
     #endregion
 
@@ -428,6 +429,7 @@ namespace EdlERP.General
         public string DocVal { get; set; }
         public DateTime ValDate { get; set; }
         public decimal Amount { get; set; }
+        public decimal Imputado { get; set; }
     }
     #endregion
 

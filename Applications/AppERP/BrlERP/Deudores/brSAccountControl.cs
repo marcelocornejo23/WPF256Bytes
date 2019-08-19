@@ -142,6 +142,35 @@ namespace BrlERP.Deudores
                     oColVal.Add(oEntity);
                 }
                 #endregion
+
+                #region Imputaciones
+                List<EdlERP.General.dgPaymentExp> oImputaciones = new List<EdlERP.General.dgPaymentExp>();
+                foreach (EdlERP.General.enPaymentDoc item in oColDoc.OrderBy(x=>x.ExpDate))
+                {
+                    decimal valor = 0;
+                    foreach (var vals in oColVal.Where(x=>x.DocID==item.DocID & x.Amount>x.Imputado).OrderBy(x=>x.ValDate))
+                    {
+                        valor = item.Amount - item.Imputado <= vals.Amount - vals.Imputado ? item.Amount - item.Imputado : vals.Amount - vals.Imputado;
+                        item.Imputado += valor;
+                        vals.Imputado += valor;
+                        oImputaciones.Add(new EdlERP.General.dgPaymentExp() {
+                            PayDate=item.PayDate,
+                            PayNum=item.PayNum,
+                            DocInv=item.DocInv,
+                            DocDate=item.DocDate,
+                            ExpDate=item.ExpDate,
+                            DocVal=vals.DocVal,
+                            ValDate=vals.ValDate,
+                            Amount=valor
+                        });
+                        if(item.Amount==item.Imputado)
+                        {
+                            break;
+                        }
+                    }
+                }
+                oCollection.AddRange(oImputaciones.OrderBy(x => x.PayDate).ThenBy(x => x.PayNum).ThenBy(x => x.ExpDate).ToList());
+                #endregion
             }
             catch (Exception ex)
             {
