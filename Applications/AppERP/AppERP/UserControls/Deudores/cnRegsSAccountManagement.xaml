@@ -26,7 +26,7 @@
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding CreUser}" 
                         Header="USUARIO" Width="130" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                        
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding Flag}" 
                         Header="E" Width="15" IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
@@ -114,10 +114,10 @@
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding ExpDays, StringFormat={}{0:0;;#}}" 
                         Header="DIAS" Width="40" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>                    
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
                         Header="FECFAC" Width="55" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Doc}" 
                         Header="COMPROBANTE" Width="110" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>

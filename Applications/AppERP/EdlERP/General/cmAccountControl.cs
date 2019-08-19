@@ -165,7 +165,7 @@ namespace EdlERP.General
                   JUL + AGO + SEP + OCT + NOV + DIC) / 12;
             }
         }
-        public decimal TOT
+        public decimal PRO
         {
             get
             {
@@ -190,6 +190,7 @@ namespace EdlERP.General
         private decimal _amountdoc;
         private decimal _amountpay;
         private decimal _amountpan;
+        private decimal _amountdeu;
 
         #region Properties
         public int EntityID
@@ -209,7 +210,7 @@ namespace EdlERP.General
             {
                 _doc = value;
                 RaisePropertyChanged("Doc");
-                RaisePropertyChanged("Flag");
+                RaisePropertyChanged("Flag2");
             }
         }
         public DateTime ExpDate
@@ -254,6 +255,7 @@ namespace EdlERP.General
             {
                 _amountpay = value;
                 RaisePropertyChanged("AmountPay");
+                RaisePropertyChanged("AmountPar");
                 RaisePropertyChanged("AmountSal");
             }
         }
@@ -264,10 +266,19 @@ namespace EdlERP.General
             {
                 _amountpan = value;
                 RaisePropertyChanged("AmountPan");
+                RaisePropertyChanged("AmountPar");
                 RaisePropertyChanged("AmountSal");
             }
         }
-
+        public decimal AmountDeu
+        {
+            get { return _amountdeu; }
+            set { _amountdeu = value; RaisePropertyChanged("AmountDeu"); }
+        }
+        public decimal AmountPar
+        {
+            get { return AmountPay + AmountPan; }
+        }
         public decimal AmountSal
         {
             get { return AmountDoc - AmountPay - AmountPan; }
@@ -279,7 +290,7 @@ namespace EdlERP.General
                 return (AmountDoc - AmountPay - AmountPan) - Math.Round((AmountDoc - AmountPay - AmountPan) * DiscFinc / 100, 2);
             }
         }
-        public string Flag
+        public string Flag2
         {
             get
             {
@@ -306,9 +317,7 @@ namespace EdlERP.General
     #region dgCheques
     public class dgCheques : Edl256.dgRow
     {
-        private string _bankcityid;
         private int _bankid;
-        private int _cityid;
         private string _checknum;
         private DateTime _checkdate;
         private decimal _amount;
@@ -323,20 +332,10 @@ namespace EdlERP.General
             get { return _bankid; }
             set { _bankid = value; RaisePropertyChanged("BankID"); }
         }
-        public int CityID
-        {
-            get { return _cityid; }
-            set { _cityid = value; RaisePropertyChanged("CityID"); }
-        }
         public string CheckNum
         {
             get { return _checknum; }
             set { _checknum = value; RaisePropertyChanged("CheckNum"); }
-        }
-        public string BankCityID
-        {
-            get { return _bankcityid; }
-            set { _bankcityid = value; RaisePropertyChanged("BankCityID"); }
         }
         public string BankName
         {
@@ -356,7 +355,18 @@ namespace EdlERP.General
         public bool Own
         {
             get { return _own; }
-            set { _own = value; RaisePropertyChanged("Own"); }
+            set
+            {
+                _own = value;
+                RaisePropertyChanged("Own");
+            }
+        }
+        public string FlagOwn
+        {
+            get
+            {
+                return _own ? "X" : "";
+            }
         }
         public string CityName
         {
@@ -462,7 +472,8 @@ namespace EdlERP.General
         }
         private void Cheques_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumAmountChe");
+            RaisePropertyChanged("SumChecTTot");
+            RaisePropertyChanged("QtyChecTTot");
         }
         #endregion
 
@@ -471,9 +482,9 @@ namespace EdlERP.General
         {
             get { return Pendientes.Select(x => x.AmountDoc).Sum(); }
         }
-        public decimal SumAmountPay
+        public decimal SumAmountPar
         {
-            get { return Pendientes.Select(x => x.AmountPay).Sum(); }
+            get { return Pendientes.Select(x => x.AmountPar).Sum(); }
         }
         public decimal SumAmountSal
         {
@@ -483,9 +494,13 @@ namespace EdlERP.General
         {
             get { return Pendientes.Select(x => x.AmountFin).Sum(); }
         }
-        public decimal SumAmountChe
+        public decimal SumChecTTot
         {
             get { return Cheques.Select(x => x.Amount).Sum(); }
+        }
+        public decimal QtyChecTTot
+        {
+            get { return Cheques.Count(); }
         }
         #endregion
 

@@ -1,0 +1,203 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetRegsAccountControlInv]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetRegsAccountControlInv]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetRegsAccountControlPay]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetRegsAccountControlPay]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetRegsAccountControlExp]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetRegsAccountControlExp]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetRegsAccountControlPen]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetRegsAccountControlPen]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetRegsAccountControlChe]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetRegsAccountControlChe]
+GO
+
+Create Procedure [sal].[uspGetRegsAccountControlInv]
+(
+	@CustomerID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select CustomerID,CustomerName,
+			ENE=case when [01] is null then 0 else [01] end,
+			FEB=case when [02] is null then 0 else [02] end,
+			MAR=case when [03] is null then 0 else [03] end,
+			ABR=case when [04] is null then 0 else [04] end,
+			MAY=case when [05] is null then 0 else [05] end,
+			JUN=case when [06] is null then 0 else [06] end,
+			JUL=case when [07] is null then 0 else [07] end,
+			AGO=case when [08] is null then 0 else [08] end,
+			SEP=case when [09] is null then 0 else [09] end,
+			OCT=case when [10] is null then 0 else [10] end,
+			NOV=case when [11] is null then 0 else [11] end,
+			DIC=case when [12] is null then 0 else [12] end
+			From (
+			Select a.CustomerID,CustomerName=isnull(b.Name,''),
+				MesNum=DATEPART(MONTH,a.DocDate),
+				Amount=sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
+				From [sal].[Invoices] a
+				Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+				    and (@CustomerID=a.CustomerID 
+					or a.CustomerID in (Select CustomerID From [sal].[Customers] Where CustPayID=@CustomerID))
+					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
+				Group By a.CustomerID,b.Name,a.DocDate
+					) v PIVOT (Sum(Amount) For MesNum
+					In ([01],[02],[03],[04],[05],[06],
+					[07],[08],[09],[10],[11],[12])) as PT
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [sal].[uspGetRegsAccountControlPay]
+(
+	@CustomerID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select CustomerID,CustomerName,
+			ENE=case when [01] is null then 0 else [01] end,
+			FEB=case when [02] is null then 0 else [02] end,
+			MAR=case when [03] is null then 0 else [03] end,
+			ABR=case when [04] is null then 0 else [04] end,
+			MAY=case when [05] is null then 0 else [05] end,
+			JUN=case when [06] is null then 0 else [06] end,
+			JUL=case when [07] is null then 0 else [07] end,
+			AGO=case when [08] is null then 0 else [08] end,
+			SEP=case when [09] is null then 0 else [09] end,
+			OCT=case when [10] is null then 0 else [10] end,
+			NOV=case when [11] is null then 0 else [11] end,
+			DIC=case when [12] is null then 0 else [12] end
+			From (
+			Select a.CustomerID,CustomerName=isnull(b.Name,''),
+				MesNum=DATEPART(MONTH,a.DocDate),Amount=sum(a.Amount)
+				From [sal].[Payments] a
+				Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+				    and (@CustomerID=a.CustomerID)
+					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
+				Group By a.CustomerID,b.Name,a.DocDate
+					) v PIVOT (Sum(Amount) For MesNum
+					In ([01],[02],[03],[04],[05],[06],
+					[07],[08],[09],[10],[11],[12])) as PT
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [sal].[uspGetRegsAccountControlPen]
+(
+	@CustomerID int,@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
+			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
+			DiscFinc=isnull(b.DiscFinc,0),
+			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
+		From [sal].[Accounts] a
+		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
+		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Where a.CustomerID=@CustomerID
+			and substring(a.Doc,3,1)<>'X'
+			and substring(a.Doc,1,2) In ('FC','ND')
+			and a.AmountDoc<>a.AmountPay+a.AmountPan
+		Union
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
+			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
+			DiscFinc=isnull(b.DiscFinc,0),
+			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
+		From [sal].[Accounts] a
+		Left Outer Join [sal].[Invoices] b On b.Doc='NC' and a.DocID=b.DocID
+		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Where a.CustomerID=@CustomerID
+			and substring(a.Doc,3,1)<>'X'
+			and substring(a.Doc,1,2)='NC'
+			and a.AmountDoc<>a.AmountPay+a.AmountPan
+		Union
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
+			FinDate=a.ExpDate,DiscFinc=0,
+			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
+		From [sal].[Accounts] a
+		Left Outer Join [sal].[AdjustmentsAcc] b On a.DocID=b.DocID
+		Left Outer Join [sal].[Customers] c On a.CustomerID=c.CustomerID
+		Where a.CustomerID=@CustomerID
+			and substring(a.Doc,3,1)='X' 
+			and substring(a.Doc,1,2) In ('FC','ND')
+			and a.AmountDoc<>a.AmountPay+a.AmountPan
+		Union
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
+			FinDate=a.ExpDate,DiscFinc=0,
+			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
+		From [sal].[Accounts] a
+		Left Outer Join [sal].[AdjustmentsAcc] b On b.Doc='NC' and a.DocID=b.DocID
+		Left Outer Join [sal].[Customers] c On a.CustomerID=c.CustomerID
+		Where a.CustomerID=@CustomerID
+			and substring(a.Doc,3,1)='X'
+			and substring(a.Doc,1,2)='NC'
+			and a.AmountDoc<>a.AmountPay+a.AmountPan
+		Union
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
+			FinDate='19000101',	DiscFinc=0,
+			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
+		From [sal].[Accounts] a
+		Left Outer Join [sal].[Payments] b On a.DocID=b.DocID
+		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Where a.CustomerID=@CustomerID
+			and substring(a.Doc,1,2)='RE'
+			and a.AmountDoc<>a.AmountPay+a.AmountPan
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [sal].[uspGetRegsAccountControlChe]
+(
+	@CustomerID int,@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
+			a.CheckDate,a.CheckNum,a.Amount,a.Own
+			From [fin].[vCheckTBook] a
+			Left Outer Join [sal].[Payments] b On a.DocIDI=b.DocID
+			Where substring(a.DocI,1,2)='RE'
+				and b.CustomerID=@CustomerID
+				and a.DocIDO=0 and a.StdID=''
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO

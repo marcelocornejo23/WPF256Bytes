@@ -690,8 +690,6 @@
         </Setter>
     </Style>
 
-
-
     <Style x:Key="LbvTextBlockTitStyle" TargetType="{x:Type cc:ccLblTextBlock}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="valWidth" Value="0"/>

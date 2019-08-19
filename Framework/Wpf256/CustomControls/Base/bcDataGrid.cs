@@ -307,6 +307,7 @@ namespace Wpf256.CustomControls
                     header = MontShortName,
                     classname = ColFormat.classname,
                     alignment = ColFormat.alignment,
+                    stringformat = ColFormat.stringformat,
                     width = ColFormat.width
                 });
                 Month++;

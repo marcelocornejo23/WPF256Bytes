@@ -282,6 +282,7 @@
     <None Include="7-Functions\fin.ufnGetUserRestrictions.sql" />
     <None Include="z-Deploy\256ERP.02-wpfsp.sql" />
     <None Include="8-Stored Procedures\yyy\doc.spGetListNOseUsan.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spAccountControl.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

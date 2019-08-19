@@ -25,18 +25,17 @@ namespace AppERP
         {
             classname = "DataGridTextColumn",
             alignment = TextAlignment.Right,
-            stringformat = "0:0,0.00;-0,0.00;#",
+            stringformat = "###,###,###.00;;#",
             width = 100
         };
         private Wpf256.ecDataGridColumn ColIntFormat = new Wpf256.ecDataGridColumn()
         {
             classname = "DataGridTextColumn",
             alignment = TextAlignment.Right,
-            stringformat = "0:0,0.00;-0,0.00;#",
+            stringformat = "0;;#",
             width = 100
         };
         #endregion
-
         public cnRegsSAccountControl()
         {
             _oEntContext = new EdlERP.Deudores.cmAccountControl();

@@ -146,11 +146,12 @@ namespace BrlERP.Deudores
             {
                 DalERP.Deudores.daAccountControl oDal = new DalERP.Deudores.daAccountControl();
                 DataTable dt = oDal.GetDataPen(CustomerID, UserLog);
+                decimal AmountDeu = 0;
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.General.dgPendientes oEntity = new EdlERP.General.dgPendientes();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
-                    oEntity.EntityName = dr["CustomerName"].ToString().Trim();
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                    oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
@@ -159,6 +160,8 @@ namespace BrlERP.Deudores
                     oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                     oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
+                    AmountDeu += oEntity.AmountFin;
+                    oEntity.AmountDeu = AmountDeu;
                     oCollection.Add(oEntity);
                 }
             }
@@ -185,7 +188,6 @@ namespace BrlERP.Deudores
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.Amount = Convert.ToDecimal(dr["Amount"].ToString());
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
-                    oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
                     oCollection.Add(oEntity);
