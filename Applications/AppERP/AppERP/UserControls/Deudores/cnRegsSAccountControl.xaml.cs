@@ -26,14 +26,14 @@ namespace AppERP
             classname = "DataGridTextColumn",
             alignment = TextAlignment.Right,
             stringformat = "###,###,###.00;;#",
-            width = 100
+            width = 99
         };
         private Wpf256.ecDataGridColumn ColIntFormat = new Wpf256.ecDataGridColumn()
         {
             classname = "DataGridTextColumn",
             alignment = TextAlignment.Right,
             stringformat = "0;;#",
-            width = 100
+            width = 99
         };
         #endregion
         public cnRegsSAccountControl()
@@ -125,11 +125,11 @@ namespace AppERP
                 CustomerID.IsEnabled = false;
                 DateIni.IsEnabled = false;
                 DateEnd.IsEnabled = false;
-                DaysExp.IsEnabled = false;
-                LimCredDay.IsEnabled = false;
-                LimCredInv.IsEnabled = false;
-                LimCredVal.IsEnabled = false;
-                Note.IsEnabled = true;
+                //DaysExp.IsEnabled = false;
+                //LimCredDay.IsEnabled = false;
+                //LimCredInv.IsEnabled = false;
+                //LimCredVal.IsEnabled = false;
+                //Note.IsEnabled = true;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -163,5 +163,37 @@ namespace AppERP
             return RetVal;
         }
         #endregion
+
+        private void dtgPlazos_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridCell)
+            {
+                DataGridCell cell = dep as DataGridCell;
+                int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
+                foreach (Wpf256.CustomControls.ccPopupExpander ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccPopupExpander>(this))
+                {
+                    if (ctrl.Name == "PopImputaciones")
+                    {
+                        EdlERP.Deudores.cmAccountControl obj = (EdlERP.Deudores.cmAccountControl)_oEntContext;
+                        obj.SelMonth = Edl256.Helper.GetMonthNumber(dtgHeader.Columns[IndexCol].Header.ToString());
+                        if (obj.SelMonth != 0)
+                        {
+                            ctrl.Visibility = Visibility.Visible;
+                            foreach (Wpf256.ucPopTit pop in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.ucPopTit>(ctrl))
+                            {
+                                pop.Expand();
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }

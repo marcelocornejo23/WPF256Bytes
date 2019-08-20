@@ -19,6 +19,7 @@ namespace BrlERP.Deudores
                 GetDataPen(obj.Pendientes, obj.CustomerID, UserLog);
                 GetDataChe(obj.Cheques, obj.CustomerID, UserLog);
                 GetDataExp(obj.Imputaciones, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
+                obj.Plazos.Add(new EdlERP.General.dgMensual());
             }
             catch (Exception ex)
             {
@@ -119,6 +120,7 @@ namespace BrlERP.Deudores
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr0["DocID"]);
                     oEntity.PayDate = Bdl256.fnHelper.ConvertToDateTime(dr0["PayDate"]);
                     oEntity.PayNum = Bdl256.fnHelper.ConvertToInt32(dr0["PayNum"]);
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr0["CustomerID"]);
                     oEntity.DocInv = dr0["DocInv"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr0["DocDate"]);
                     oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr0["ExpDate"]);
@@ -156,6 +158,7 @@ namespace BrlERP.Deudores
                         oImputaciones.Add(new EdlERP.General.dgPaymentExp() {
                             PayDate=item.PayDate,
                             PayNum=item.PayNum,
+                            EntityID=item.EntityID,
                             DocInv=item.DocInv,
                             DocDate=item.DocDate,
                             ExpDate=item.ExpDate,

@@ -292,6 +292,37 @@ namespace Wpf256.CustomControls
 
     public class cmDataGrid : bcDataGrid
     {
+        #region Properties
+        public static DependencyProperty cntIncludeTotalProperty =
+            DependencyProperty.Register("cntIncludeTotal", typeof(bool), typeof(cmDataGrid), new UIPropertyMetadata(false));
+        public bool cntIncludeTotal
+        {
+            get { return (bool)base.GetValue(cntIncludeTotalProperty); }
+            set { SetValue(cntIncludeTotalProperty, value); }
+        }
+        public static DependencyProperty cntZeroTotalProperty =
+            DependencyProperty.Register("cntZeroTotal", typeof(bool), typeof(cmDataGrid), new UIPropertyMetadata(false));
+        public bool cntZeroTotal
+        {
+            get { return (bool)base.GetValue(cntZeroTotalProperty); }
+            set { SetValue(cntZeroTotalProperty, value); }
+        }
+        public static DependencyProperty cntIncludeAverageProperty =
+            DependencyProperty.Register("cntIncludeAverage", typeof(bool), typeof(cmDataGrid), new UIPropertyMetadata(false));
+        public bool cntIncludeAverage
+        {
+            get { return (bool)base.GetValue(cntIncludeAverageProperty); }
+            set { SetValue(cntIncludeAverageProperty, value); }
+        }
+        public static DependencyProperty cntZeroAverageProperty =
+            DependencyProperty.Register("cntZeroAverage", typeof(bool), typeof(cmDataGrid), new UIPropertyMetadata(false));
+        public bool cntZeroAverage
+        {
+            get { return (bool)base.GetValue(cntZeroAverageProperty); }
+            set { SetValue(cntZeroAverageProperty, value); }
+        }
+        #endregion
+
         #region SetMonth
         public void SetMonth(DateTime DateIni, ecDataGridColumn ColFormat)
         {
@@ -312,6 +343,32 @@ namespace Wpf256.CustomControls
                 });
                 Month++;
                 if (Month == 13) Month = 1;
+            }
+            if (cntIncludeTotal)
+            {
+                oCollection.Add(new ecDataGridColumn()
+                {
+                    ordnum = 13,
+                    name = !cntZeroTotal ? "TOT" : "ZERO",
+                    header = "TOT",
+                    classname = ColFormat.classname,
+                    alignment = ColFormat.alignment,
+                    stringformat = ColFormat.stringformat,
+                    width = ColFormat.width
+                });
+            }
+            if (cntIncludeAverage)
+            {
+                oCollection.Add(new ecDataGridColumn()
+                {
+                    ordnum = 14,
+                    name = "PRO",
+                    header = !cntZeroAverage ? "PRO" : "ZERO",
+                    classname = ColFormat.classname,
+                    alignment = ColFormat.alignment,
+                    stringformat = ColFormat.stringformat,
+                    width = ColFormat.width
+                });
             }
             Columns.Clear();
             Build(oCollection);

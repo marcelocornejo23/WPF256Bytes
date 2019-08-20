@@ -70,6 +70,50 @@ namespace Edl256
             }
             return RetVal;
         }
+        public static int GetMonthNumber(string Month)
+        {
+            int RetVal = 0;
+            switch (Month)
+            {
+                case "ENE":
+                    RetVal = 1;
+                    break;
+                case "FEB":
+                    RetVal = 2;
+                    break;
+                case "MAR":
+                    RetVal = 3;
+                    break;
+                case "ABR":
+                    RetVal = 4;
+                    break;
+                case "MAY":
+                    RetVal = 5;
+                    break;
+                case "JUN":
+                    RetVal = 6;
+                    break;
+                case "JUL":
+                    RetVal = 7;
+                    break;
+                case "AGO":
+                    RetVal = 8;
+                    break;
+                case "SEP":
+                    RetVal = 9;
+                    break;
+                case "OCT":
+                    RetVal = 10;
+                    break;
+                case "NOV":
+                    RetVal = 11;
+                    break;
+                case "DIC":
+                    RetVal = 12;
+                    break;
+            }
+            return RetVal;
+        }
         #endregion
 
         #region StrZero

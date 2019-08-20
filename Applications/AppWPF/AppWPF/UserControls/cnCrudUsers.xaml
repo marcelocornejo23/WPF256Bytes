@@ -36,7 +36,7 @@
         <cc:ccLblCheckBox Grid.Row="1" x:Name="OpenMenu" 
                 Key="Desplegar Menu:" lblWidth="80"
                 cntMargin="210,0,10,0"
-                valBinding="True"      
+                valBinding="True" cntIsGridQuery="False"     
                 Style="{DynamicResource wpfActiveStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="UserName" 
                 Key="Nombre:" cntTabOrder="3"

@@ -62,7 +62,7 @@ namespace Wpf256
         }
         public void Expand()
         {
-                if (popupStackPanel == null)
+            if (popupStackPanel == null)
             {
                 StackPanel stk = ControlsHelper.FindParentStackPanel(this);
                 if (stk != null)
@@ -140,7 +140,7 @@ namespace Wpf256
                 StackPanel stk = ControlsHelper.FindParentStackPanel(this);
                 if (stk != null)
                 {
-                    double sFactor = txt.ActualWidth / txt.OriginalWidth ;
+                    double sFactor = txt.ActualWidth / txt.OriginalWidth;
                     stk.Background = Brushes.WhiteSmoke;
                     //stk.Background = Brushes.Yellow;
                     stk.Width = txt.ActualWidth + btn.ActualWidth;

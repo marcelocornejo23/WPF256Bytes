@@ -25,6 +25,7 @@ namespace EdlERP.General
         private decimal _oct;
         private decimal _nov;
         private decimal _dic;
+        private decimal _zero;
 
         #region Properties
         public int EntityID
@@ -157,20 +158,25 @@ namespace EdlERP.General
                 RaisePropertyChanged("TOT");
             }
         }
+        public decimal ZERO
+        {
+            get { return _zero; }
+            set { _zero = value; RaisePropertyChanged("ZERO"); }
+        }
         public decimal TOT
         {
             get
             {
-                return (ENE + FEB + MAR + ABR + MAY + JUN +
-                  JUL + AGO + SEP + OCT + NOV + DIC) / 12;
+                return ENE + FEB + MAR + ABR + MAY + JUN +
+                  JUL + AGO + SEP + OCT + NOV + DIC;
             }
         }
         public decimal PRO
         {
             get
             {
-                return ENE + FEB + MAR + ABR + MAY + JUN +
-                  JUL + AGO + SEP + OCT + NOV + DIC;
+                return (ENE + FEB + MAR + ABR + MAY + JUN +
+                  JUL + AGO + SEP + OCT + NOV + DIC) / 12;
             }
         }
         #endregion
@@ -414,6 +420,7 @@ namespace EdlERP.General
         public int DocID { get; set; }
         public DateTime PayDate { get; set; }
         public int PayNum { get; set; }
+        public int EntityID { get; set; }
         public string DocInv { get; set; }
         public DateTime DocDate{ get; set; }
         public DateTime ExpDate { get; set; }
@@ -438,6 +445,7 @@ namespace EdlERP.General
     {
         private DateTime _paydate;
         private int _paynum;
+        private int _entityid;
         private string _docinv;
         private DateTime _docdate;
         private DateTime _expdate;
@@ -455,6 +463,11 @@ namespace EdlERP.General
         {
             get { return _paynum; }
             set { _paynum = value; RaisePropertyChanged("PayNum"); }
+        }
+        public int EntityID
+        {
+            get { return _entityid; }
+            set { _entityid = value; RaisePropertyChanged("EntityID"); }
         }
         public string DocInv
         {
@@ -497,7 +510,7 @@ namespace EdlERP.General
                 RaisePropertyChanged("DaysPay");
             }
         }
-        public int DaysPay
+        public int DaysVal
         {
             get { return Convert.ToInt32((ValDate - DocDate).TotalDays); }
         }
@@ -518,6 +531,8 @@ namespace EdlERP.General
     #region cmAccountControl
     public class cmAccountControl : Edl256.cmRegs
     {
+        public int SelMonth;
+
         private DateTime _dateini;
         private DateTime _dateend;
         private int _daysexp;
