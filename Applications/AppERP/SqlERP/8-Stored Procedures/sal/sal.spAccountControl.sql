@@ -5,14 +5,17 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sal].[uspGetRegsAccountControlPay]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetRegsAccountControlPay]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetRegsAccountControlExp]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetRegsAccountControlExp]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetRegsAccountControlPen]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetRegsAccountControlPen]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetRegsAccountControlChe]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetRegsAccountControlChe]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetRegsAccountControlDoc]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetRegsAccountControlDoc]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetRegsAccountControlVal]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetRegsAccountControlVal]
 GO
 
 Create Procedure [sal].[uspGetRegsAccountControlInv]
@@ -193,6 +196,92 @@ Begin
 			Where substring(a.DocI,1,2)='RE'
 				and b.CustomerID=@CustomerID
 				and a.DocIDO=0 and a.StdID=''
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [sal].[uspGetRegsAccountControlDoc]
+(
+	@CustomerID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.DocID,PayDate=a.DocDate,PayNum=a.DocNum,
+			DocInv=b.DocD,c.DocDate,c.ExpDate,c.Amount,c.CustomerID
+		From [sal].[Payments] a
+		Left Outer Join [sal].[AccRel] b On a.DocID=b.DocID 
+			and substring(b.DocC,1,2)='RE'
+			and substring(b.DocD,3,1)<>'X'
+		Left Outer Join [sal].[Invoices] c On b.DocIDD=c.DocID
+		Where a.CustomerID=@CustomerID
+			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+			and a.Amount>0 and c.DocID is not null
+		Union
+		Select a.DocID,PayDate=a.DocDate,PayNum=a.DocNum,
+			DocInv=b.DocD,c.DocDate,ExpDate=c.DocDate,c.Amount,c.CustomerID
+		From [sal].[Payments] a
+		Left Outer Join [sal].[AccRel] b On a.DocID=b.DocID 
+			and substring(b.DocC,1,2)='RE'
+			and substring(b.DocD,3,1)='X'
+		Left Outer Join [sal].[AdjustmentsAcc] c On b.DocIDD=c.DocID
+		Where a.CustomerID=@CustomerID
+			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+			and a.Amount>0 and c.DocID is not null
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [sal].[uspGetRegsAccountControlVal]
+(
+	@CustomerID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.DocID,DocVal='CHEQUE-'+d.CheckNum,ValDate=d.CheckDate,d.Amount
+		From [sal].[Payments] a
+		Left Outer Join [fin].[CheckTBook] d On a.DocID=d.DocIDI
+		Where a.CustomerID=@CustomerID
+			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+			and a.Amount>0 and d.DocIDI is not null
+		Union
+		Select a.DocID,DocVal='EFECTIVO',ValDate=d.DocDate,d.Amount
+		From [sal].[Payments] a
+		Left Outer Join [fin].[CashBook] d On a.DocID=d.DocID
+		Where a.CustomerID=@CustomerID
+			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+			and a.Amount>0 and d.DocID is not null
+		Union
+		Select a.DocID,DocVal='TRANSFER'+case when d.Note<>'' then '-'+d.Note else '' end,
+			ValDate=d.DocDate,d.Amount
+		From [sal].[Payments] a
+		Left Outer Join [fin].[TransTBook] d On a.DocID=d.DocIDO
+		Where a.CustomerID=@CustomerID
+			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+			and a.Amount>0 and d.DocIDO is not null
+		Union
+		Select a.DocID,DocVal=isnull(e.ShortName,'IMPUESTO'),ValDate=a.DocDate,Amount=d.AmountTax
+		From [sal].[Payments] a
+		Left Outer Join [acc].[TaxBook] d On a.DocID=d.DocID
+		Left Outer Join [acc].[Taxes] e On d.TaxID=e.TaxID
+		Where a.CustomerID=@CustomerID
+			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+			and a.Amount>0 and d.DocID is not null
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

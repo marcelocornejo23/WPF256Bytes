@@ -32,9 +32,7 @@ namespace AppERP
                 if (obj != null)
                 {
                     this.DataContext = obj;
-                    List<EdlERP.General.dgPaymentExp> oCollection = new List<EdlERP.General.dgPaymentExp>();
-                    oCollection.AddRange(obj.Imputaciones.Where(x => x.PayDate.Month == obj.SelMonth).OrderBy(x => x.PayDate).ThenBy(x => x.PayNum).ThenBy(x => x.ExpDate));
-                    dtgImputaciones.ItemsSource = oCollection;
+                    dtgImputaciones.ItemsSource = obj.ImputacionMensual;
                 }
             }
         }

@@ -531,14 +531,28 @@ namespace EdlERP.General
     #region cmAccountControl
     public class cmAccountControl : Edl256.cmRegs
     {
-        public int SelMonth;
 
+        private int _selmonth;
         private DateTime _dateini;
         private DateTime _dateend;
         private int _daysexp;
         private string _note;
 
         #region Properties
+        public int SelMonth
+        {
+            get { return _selmonth; }
+            set
+            {
+                _selmonth = value;
+                RaisePropertyChanged("SelMonth");
+                if(_selmonth!=0 & Imputaciones!=null)
+                {
+                    ImputacionMensual.Clear();
+                    ImputacionMensual.AddRange(Imputaciones.Where(x => x.PayDate.Month == SelMonth).OrderBy(x => x.PayDate).ThenBy(x => x.PayNum).ThenBy(x => x.ExpDate));
+                }
+            }
+        }
         public DateTime DateIni
         {
             get { return _dateini; }
@@ -577,6 +591,7 @@ namespace EdlERP.General
         public Edl256.FullObservableCollection<dgMensual> Ventas = new Edl256.FullObservableCollection<dgMensual>();
         public Edl256.FullObservableCollection<dgMensual> Cobranzas = new Edl256.FullObservableCollection<dgMensual>();
         public Edl256.FullObservableCollection<dgMensual> Plazos = new Edl256.FullObservableCollection<dgMensual>();
+        public Edl256.FullObservableCollection<dgPaymentExp> ImputacionMensual = new Edl256.FullObservableCollection<dgPaymentExp>();
         public List<dgPaymentExp> Imputaciones = new List<dgPaymentExp>();
         public Edl256.FullObservableCollection<dgPendientes> Pendientes = new Edl256.FullObservableCollection<dgPendientes>();
         public Edl256.FullObservableCollection<dgCheques> Cheques = new Edl256.FullObservableCollection<dgCheques>();
@@ -584,6 +599,7 @@ namespace EdlERP.General
         {
             Pendientes.CollectionChanged += Pendientes_CollectionChanged;
             Cheques.CollectionChanged += Cheques_CollectionChanged;
+            ImputacionMensual.CollectionChanged += ImputacionMensual_CollectionChanged;
         }
 
         private void Pendientes_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -594,6 +610,11 @@ namespace EdlERP.General
             RaisePropertyChanged("SumAmountFin");
         }
         private void Cheques_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumChecTTot");
+            RaisePropertyChanged("QtyChecTTot");
+        }
+        private void ImputacionMensual_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumChecTTot");
             RaisePropertyChanged("QtyChecTTot");
@@ -624,6 +645,14 @@ namespace EdlERP.General
         public decimal QtyChecTTot
         {
             get { return Cheques.Count(); }
+        }
+        public decimal QtyDaysExp
+        {
+            get { return ImputacionMensual.Select(x => x.DaysExp).Sum()/ImputacionMensual.Count(); }
+        }
+        public decimal QtyDaysVal
+        {
+            get { return ImputacionMensual.Select(x => x.DaysVal).Sum() / ImputacionMensual.Count(); }
         }
         #endregion
 

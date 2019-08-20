@@ -15,7 +15,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccDataGrid Grid.Row="1" x:Name="dtgImputaciones" 
-                    Width="790" Height="380" 
+                    Width="790" Height="360" 
                     CanUserAddRows="False" IsReadOnly="True"
                     Style="{DynamicResource DataGridBaseStyle}">
             <DataGrid.Columns>
@@ -38,7 +38,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DaysExp, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
@@ -62,11 +62,19 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DaysVal, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>                
             </DataGrid.Columns>
         </cc:ccDataGrid>
+        <cc:ccLblTextBlock Grid.Row="2" x:Name="QtyDaysExp"
+            valWidth="50" cntMargin="332,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"             
+            Style="{DynamicResource LbvDGTotCenterStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="2" x:Name="QtyDaysVal"
+            valWidth="50" cntMargin="720,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"             
+            Style="{DynamicResource LbvDGTotCenterStyle}"/>        
     </Grid>
 </ui:cnPopup>
