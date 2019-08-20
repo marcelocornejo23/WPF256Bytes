@@ -35,6 +35,11 @@ namespace AppERP
             stringformat = "0;;#",
             width = 99
         };
+        private Wpf256.ecDataGridColumn ColFlaFormat = new Wpf256.ecDataGridColumn()
+        {
+            classname = "DataGridTextColumn",
+            width = 99
+        };
         #endregion
         public cnRegsSAccountControl()
         {
@@ -48,8 +53,8 @@ namespace AppERP
         {
             DataContext = _oEntContext;
             EdlERP.Deudores.cmAccountControl obj = (EdlERP.Deudores.cmAccountControl)_oEntContext;
-            dtgVentas.ItemsSource = obj.Ventas;
-            dtgCobranzas.ItemsSource = obj.Cobranzas;
+            dtgFacturas.ItemsSource = obj.Facturas;
+            dtgPagos.ItemsSource = obj.Pagos;
             dtgPlazos.ItemsSource = obj.Plazos;
             dtgPendientes.ItemsSource = obj.Pendientes;
             dtgCheques.ItemsSource = obj.Cheques;
@@ -68,8 +73,8 @@ namespace AppERP
                 obj.DateEnd = DateTime.Now;
                 obj.DateIni = Edl256.Helper.FirstDayOfMonth(obj.DateEnd.AddMonths(-11));
                 dtgHeader.SetMonth(obj.DateIni, ColDecFormat);
-                dtgVentas.SetMonth(obj.DateIni, ColDecFormat);
-                dtgCobranzas.SetMonth(obj.DateIni, ColDecFormat);
+                dtgFacturas.SetMonth(obj.DateIni, ColDecFormat);
+                dtgPagos.SetMonth(obj.DateIni, ColDecFormat);
                 dtgPlazos.SetMonth(obj.DateIni, ColIntFormat);
                 CustomerID.IsEnabled = true;
                 DateIni.IsEnabled = true;
@@ -117,8 +122,8 @@ namespace AppERP
                 btnBegin.IsEnabled = false;
                 EdlERP.Deudores.cmAccountControl obj = (EdlERP.Deudores.cmAccountControl)_oEntContext;
                 dtgHeader.SetMonth(obj.DateIni, ColDecFormat);
-                dtgVentas.SetMonth(obj.DateIni, ColDecFormat);
-                dtgCobranzas.SetMonth(obj.DateIni, ColDecFormat);
+                dtgFacturas.SetMonth(obj.DateIni, ColDecFormat);
+                dtgPagos.SetMonth(obj.DateIni, ColDecFormat);
                 dtgPlazos.SetMonth(obj.DateIni, ColIntFormat);
                 BrlERP.Deudores.brAccountControl oBiz = new BrlERP.Deudores.brAccountControl();
                 oBiz.GetData(obj, Wpf256.bcApplication._UserLog);

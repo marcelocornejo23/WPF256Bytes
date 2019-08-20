@@ -121,7 +121,7 @@
                 Grid.Row="0" lblWidth="1388" lblFontSize="8"
                 lblForeground="White" lblBackground="Black"
                 Style="{DynamicResource LbvTextBlockTitStyle}"/>
-            <cc:cmDataGrid x:Name="dtgVentas" Grid.Row="1" 
+            <cc:cmDataGrid x:Name="dtgFacturas" Grid.Row="1" 
                 Height="20" HeadersVisibility="None"
                 VerticalScrollBarVisibility="Hidden"
                 HorizontalScrollBarVisibility="Hidden"
@@ -140,7 +140,7 @@
                 Grid.Row="0" lblWidth="1388" lblFontSize="8"
                 lblForeground="White" lblBackground="Black"
                 Style="{DynamicResource LbvTextBlockTitStyle}"/>
-            <cc:cmDataGrid x:Name="dtgCobranzas" Grid.Row="1" 
+            <cc:cmDataGrid x:Name="dtgPagos" Grid.Row="1" 
                 Height="20" HeadersVisibility="None"
                 VerticalScrollBarVisibility="Hidden"
                 HorizontalScrollBarVisibility="Hidden"

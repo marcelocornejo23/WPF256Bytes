@@ -143,6 +143,7 @@ namespace Wpf256.CustomControls
                             colwidth = 55;
                             stylename = "DataGridAlignToCenterCellStyle";
                         }
+                        stylename = !String.IsNullOrEmpty(item.stylename) ? item.stylename : stylename;
                         oCol.Width = colwidth;
                         oCol.CellStyle = this.FindResource(stylename) as Style;
                         Binding myBinding = new Binding();
@@ -324,7 +325,7 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region SetMonth
-        public void SetMonth(DateTime DateIni, ecDataGridColumn ColFormat)
+        public void SetMonth(DateTime DateIni, ecDataGridColumn ColFormat, bool Flag = false)
         {
             List<ecDataGridColumn> oCollection = new List<ecDataGridColumn>();
             int Month = DateIni.Month;
@@ -334,12 +335,13 @@ namespace Wpf256.CustomControls
                 oCollection.Add(new ecDataGridColumn()
                 {
                     ordnum = i,
-                    name = MontShortName,
+                    name = Flag ? "Flag" + MontShortName : MontShortName,
                     header = MontShortName,
                     classname = ColFormat.classname,
                     alignment = ColFormat.alignment,
                     stringformat = ColFormat.stringformat,
-                    width = ColFormat.width
+                    width = ColFormat.width,
+                    stylename = Flag ? "Flag" + MontShortName : ColFormat.stylename
                 });
                 Month++;
                 if (Month == 13) Month = 1;
@@ -349,12 +351,13 @@ namespace Wpf256.CustomControls
                 oCollection.Add(new ecDataGridColumn()
                 {
                     ordnum = 13,
-                    name = !cntZeroTotal ? "TOT" : "ZERO",
+                    name = Flag ? "FlagTOT" : !cntZeroTotal ? "TOT" : "ZERO",
                     header = "TOT",
                     classname = ColFormat.classname,
                     alignment = ColFormat.alignment,
                     stringformat = ColFormat.stringformat,
-                    width = ColFormat.width
+                    width = ColFormat.width,
+                    stylename = Flag ? "FlagTOT" : ColFormat.stylename
                 });
             }
             if (cntIncludeAverage)
@@ -362,12 +365,13 @@ namespace Wpf256.CustomControls
                 oCollection.Add(new ecDataGridColumn()
                 {
                     ordnum = 14,
-                    name = "PRO",
-                    header = !cntZeroAverage ? "PRO" : "ZERO",
+                    name = Flag ? "FlagPRO" : !cntZeroAverage ? "PRO" : "ZERO",
+                    header = "PRO",
                     classname = ColFormat.classname,
                     alignment = ColFormat.alignment,
                     stringformat = ColFormat.stringformat,
-                    width = ColFormat.width
+                    width = ColFormat.width,
+                    stylename = Flag ? "FlagPRO" : ColFormat.stylename
                 });
             }
             Columns.Clear();

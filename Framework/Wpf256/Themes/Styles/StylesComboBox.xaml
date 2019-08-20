@@ -645,7 +645,7 @@
         <Setter Property="Tag" Value="{Binding IsHeader}"/>
         <Setter Property="Foreground" Value="Black"/>
         <Setter Property="TabIndex" Value="{Binding ElementName=cbo, Path=SelectedIndex, UpdateSourceTrigger=PropertyChanged}"/>
-        <Setter Property="Template">
+        <Setter Property="Template"> 
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ComboBoxItem}">
                     <Border Name="templateBorder" Padding="2" SnapsToDevicePixels="true">

@@ -774,6 +774,7 @@ namespace Wpf256
         public TextAlignment alignment;
         public string stringformat;
         public double width;
+        public string stylename;
     }
     #endregion
 

@@ -14,12 +14,47 @@ namespace BrlERP.Deudores
         {
             try
             {
-                GetDataInv(obj.Ventas, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
-                GetDataPay(obj.Cobranzas, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
+                GetDataInv(obj.Facturas, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
+                GetDataPay(obj.Pagos, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
                 GetDataPen(obj.Pendientes, obj.CustomerID, UserLog);
                 GetDataChe(obj.Cheques, obj.CustomerID, UserLog);
-                GetDataExp(obj.Imputaciones, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
-                obj.Plazos.Add(new EdlERP.General.dgMensual());
+
+                EdlERP.General.dgMensual oPlazos = new EdlERP.General.dgMensual()
+                {
+                    ENE = obj.Imputaciones.Where(x => x.PayDate.Month == 01).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 01).Sum(x => x.DaysExp) / obj.Imputaciones.Where(x => x.PayDate.Month == 01).Count(),
+                    FEB = obj.Imputaciones.Where(x => x.PayDate.Month == 02).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 02).Sum(x => x.DaysExp) / obj.Imputaciones.Where(x => x.PayDate.Month == 02).Count(),
+                    MAR = obj.Imputaciones.Where(x => x.PayDate.Month == 03).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 03).Sum(x => x.DaysExp) / obj.Imputaciones.Where(x => x.PayDate.Month == 03).Count(),
+                    ABR = obj.Imputaciones.Where(x => x.PayDate.Month == 04).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 04).Sum(x => x.DaysExp) / obj.Imputaciones.Where(x => x.PayDate.Month == 04).Count(),
+                    MAY = obj.Imputaciones.Where(x => x.PayDate.Month == 05).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 05).Sum(x => x.DaysExp) / obj.Imputaciones.Where(x => x.PayDate.Month == 05).Count(),
+                    JUN = obj.Imputaciones.Where(x => x.PayDate.Month == 06).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 06).Sum(x => x.DaysExp) / obj.Imputaciones.Where(x => x.PayDate.Month == 06).Count(),
+                    JUL = obj.Imputaciones.Where(x => x.PayDate.Month == 07).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 07).Sum(x => x.DaysExp) / obj.Imputaciones.Where(x => x.PayDate.Month == 07).Count(),
+                    AGO = obj.Imputaciones.Where(x => x.PayDate.Month == 08).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 08).Sum(x => x.DaysExp) / obj.Imputaciones.Where(x => x.PayDate.Month == 08).Count(),
+                    SEP = obj.Imputaciones.Where(x => x.PayDate.Month == 09).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 09).Sum(x => x.DaysExp) / obj.Imputaciones.Where(x => x.PayDate.Month == 09).Count(),
+                    OCT = obj.Imputaciones.Where(x => x.PayDate.Month == 10).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 10).Sum(x => x.DaysExp) / obj.Imputaciones.Where(x => x.PayDate.Month == 10).Count(),
+                    NOV = obj.Imputaciones.Where(x => x.PayDate.Month == 11).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 11).Sum(x => x.DaysExp) / obj.Imputaciones.Where(x => x.PayDate.Month == 11).Count(),
+                    DIC = obj.Imputaciones.Where(x => x.PayDate.Month == 12).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 12).Sum(x => x.DaysExp) / obj.Imputaciones.Where(x => x.PayDate.Month == 12).Count()
+                };
+
+                EdlERP.General.dgMensual oPagos = new EdlERP.General.dgMensual()
+                {
+                    ENE = obj.Imputaciones.Where(x => x.PayDate.Month == 01).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 01).Sum(x => x.DaysVal) / obj.Imputaciones.Where(x => x.PayDate.Month == 01).Count(),
+                    FEB = obj.Imputaciones.Where(x => x.PayDate.Month == 02).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 02).Sum(x => x.DaysVal) / obj.Imputaciones.Where(x => x.PayDate.Month == 02).Count(),
+                    MAR = obj.Imputaciones.Where(x => x.PayDate.Month == 03).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 03).Sum(x => x.DaysVal) / obj.Imputaciones.Where(x => x.PayDate.Month == 03).Count(),
+                    ABR = obj.Imputaciones.Where(x => x.PayDate.Month == 04).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 04).Sum(x => x.DaysVal) / obj.Imputaciones.Where(x => x.PayDate.Month == 04).Count(),
+                    MAY = obj.Imputaciones.Where(x => x.PayDate.Month == 05).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 05).Sum(x => x.DaysVal) / obj.Imputaciones.Where(x => x.PayDate.Month == 05).Count(),
+                    JUN = obj.Imputaciones.Where(x => x.PayDate.Month == 06).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 06).Sum(x => x.DaysVal) / obj.Imputaciones.Where(x => x.PayDate.Month == 06).Count(),
+                    JUL = obj.Imputaciones.Where(x => x.PayDate.Month == 07).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 07).Sum(x => x.DaysVal) / obj.Imputaciones.Where(x => x.PayDate.Month == 07).Count(),
+                    AGO = obj.Imputaciones.Where(x => x.PayDate.Month == 08).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 08).Sum(x => x.DaysVal) / obj.Imputaciones.Where(x => x.PayDate.Month == 08).Count(),
+                    SEP = obj.Imputaciones.Where(x => x.PayDate.Month == 09).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 09).Sum(x => x.DaysVal) / obj.Imputaciones.Where(x => x.PayDate.Month == 09).Count(),
+                    OCT = obj.Imputaciones.Where(x => x.PayDate.Month == 10).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 10).Sum(x => x.DaysVal) / obj.Imputaciones.Where(x => x.PayDate.Month == 10).Count(),
+                    NOV = obj.Imputaciones.Where(x => x.PayDate.Month == 11).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 11).Sum(x => x.DaysVal) / obj.Imputaciones.Where(x => x.PayDate.Month == 11).Count(),
+                    DIC = obj.Imputaciones.Where(x => x.PayDate.Month == 12).Any() ? 0 : obj.Imputaciones.Where(x => x.PayDate.Month == 12).Sum(x => x.DaysVal) / obj.Imputaciones.Where(x => x.PayDate.Month == 12).Count()
+                };
+
+                obj.Plazos.Add(oPagos);
+
+                //var result = obj.Imputaciones.GroupBy(x => x.PayDate.Month, (key, values) => new { Mes = key, Plazo = values.Sum(x => x.DaysVal) / values.Count() }).ToList();
+
             }
             catch (Exception ex)
             {
@@ -35,7 +70,7 @@ namespace BrlERP.Deudores
             try
             {
                 DalERP.Deudores.daAccountControl oDal = new DalERP.Deudores.daAccountControl();
-                DataTable dt = oDal.GetDataInv(CustomerID, 
+                DataTable dt = oDal.GetDataInv(CustomerID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -147,26 +182,27 @@ namespace BrlERP.Deudores
 
                 #region Imputaciones
                 List<EdlERP.General.dgPaymentExp> oImputaciones = new List<EdlERP.General.dgPaymentExp>();
-                foreach (EdlERP.General.enPaymentDoc item in oColDoc.OrderBy(x=>x.ExpDate))
+                foreach (EdlERP.General.enPaymentDoc item in oColDoc.OrderBy(x => x.ExpDate))
                 {
                     decimal valor = 0;
-                    foreach (var vals in oColVal.Where(x=>x.DocID==item.DocID & x.Amount>x.Imputado).OrderBy(x=>x.ValDate))
+                    foreach (var vals in oColVal.Where(x => x.DocID == item.DocID & x.Amount > x.Imputado).OrderBy(x => x.ValDate))
                     {
                         valor = item.Amount - item.Imputado <= vals.Amount - vals.Imputado ? item.Amount - item.Imputado : vals.Amount - vals.Imputado;
                         item.Imputado += valor;
                         vals.Imputado += valor;
-                        oImputaciones.Add(new EdlERP.General.dgPaymentExp() {
-                            PayDate=item.PayDate,
-                            PayNum=item.PayNum,
-                            EntityID=item.EntityID,
-                            DocInv=item.DocInv,
-                            DocDate=item.DocDate,
-                            ExpDate=item.ExpDate,
-                            DocVal=vals.DocVal,
-                            ValDate=vals.ValDate,
-                            Amount=valor
+                        oImputaciones.Add(new EdlERP.General.dgPaymentExp()
+                        {
+                            PayDate = item.PayDate,
+                            PayNum = item.PayNum,
+                            EntityID = item.EntityID,
+                            DocInv = item.DocInv,
+                            DocDate = item.DocDate,
+                            ExpDate = item.ExpDate,
+                            DocVal = vals.DocVal,
+                            ValDate = vals.ValDate,
+                            Amount = valor
                         });
-                        if(item.Amount==item.Imputado)
+                        if (item.Amount == item.Imputado)
                         {
                             break;
                         }

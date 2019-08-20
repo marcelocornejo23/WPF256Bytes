@@ -8,6 +8,100 @@ using System.Threading.Tasks;
 
 namespace EdlERP.General
 {
+    #region dgMenFlag
+    public class dgMenFlag : Edl256.dgRow
+    {
+        private string _flagene;
+        private string _flagfeb;
+        private string _flagmar;
+        private string _flagabr;
+        private string _flagmay;
+        private string _flagjun;
+        private string _flagjul;
+        private string _flagago;
+        private string _flagsep;
+        private string _flagoct;
+        private string _flagnov;
+        private string _flagdic;
+        private string _flagtot;
+        private string _flagpro;
+
+        #region Properties
+        public string FlagENE
+        {
+            get { return _flagene; }
+            set { _flagene = value; RaisePropertyChanged("FlagENE"); }
+        }
+        public string FlagFEB
+        {
+            get { return _flagfeb; }
+            set { _flagfeb = value; RaisePropertyChanged("FlagFEB"); }
+        }
+        public string FlagMAR
+        {
+            get { return _flagmar; }
+            set { _flagmar = value; RaisePropertyChanged("FlagMAR"); }
+        }
+        public string FlagABR
+        {
+            get { return _flagabr; }
+            set { _flagabr = value; RaisePropertyChanged("FlagABR"); }
+        }
+        public string FlagMAY
+        {
+            get { return _flagmay; }
+            set { _flagmay = value; RaisePropertyChanged("FlagMAY"); }
+        }
+        public string FlagJUN
+        {
+            get { return _flagjun; }
+            set { _flagjun = value; RaisePropertyChanged("FlagJUN"); }
+        }
+
+        public string FlagJUL
+        {
+            get { return _flagjul; }
+            set { _flagjul = value; RaisePropertyChanged("FlagJUL"); }
+        }
+        public string FlagAGO
+        {
+            get { return _flagago; }
+            set { _flagago = value; RaisePropertyChanged("FlagAGO"); }
+        }
+        public string FlagSEP
+        {
+            get { return _flagsep; }
+            set { _flagsep = value; RaisePropertyChanged("FlagSEP"); }
+        }
+        public string FlagOCT
+        {
+            get { return _flagoct; }
+            set { _flagoct = value; RaisePropertyChanged("FlagOCT"); }
+        }
+        public string FlagNOV
+        {
+            get { return _flagnov; }
+            set { _flagnov = value; RaisePropertyChanged("FlagNOV"); }
+        }
+        public string FlagDIC
+        {
+            get { return _flagdic; }
+            set { _flagdic = value; RaisePropertyChanged("FlagDIC"); }
+        }
+        public string FlagTOT
+        {
+            get { return _flagtot; }
+            set { _flagtot = value; RaisePropertyChanged("FlagTOT"); }
+        }
+        public string FlagPRO
+        {
+            get { return _flagpro; }
+            set { _flagpro = value; RaisePropertyChanged("FlagPRO"); }
+        }
+        #endregion
+    }
+    #endregion
+
     #region dgMensual
     public class dgMensual : Edl256.dgRow
     {
@@ -422,7 +516,7 @@ namespace EdlERP.General
         public int PayNum { get; set; }
         public int EntityID { get; set; }
         public string DocInv { get; set; }
-        public DateTime DocDate{ get; set; }
+        public DateTime DocDate { get; set; }
         public DateTime ExpDate { get; set; }
         public decimal Amount { get; set; }
         public decimal Imputado { get; set; }
@@ -441,7 +535,7 @@ namespace EdlERP.General
     #endregion
 
     #region dgPaymentExp
-    public class dgPaymentExp: Edl256.dgRow
+    public class dgPaymentExp : Edl256.dgRow
     {
         private DateTime _paydate;
         private int _paynum;
@@ -546,7 +640,7 @@ namespace EdlERP.General
             {
                 _selmonth = value;
                 RaisePropertyChanged("SelMonth");
-                if(_selmonth!=0 & Imputaciones!=null)
+                if (_selmonth != 0 & Imputaciones != null)
                 {
                     ImputacionMensual.Clear();
                     ImputacionMensual.AddRange(Imputaciones.Where(x => x.PayDate.Month == SelMonth).OrderBy(x => x.PayDate).ThenBy(x => x.PayNum).ThenBy(x => x.ExpDate));
@@ -588,8 +682,8 @@ namespace EdlERP.General
         #endregion
 
         #region Docs
-        public Edl256.FullObservableCollection<dgMensual> Ventas = new Edl256.FullObservableCollection<dgMensual>();
-        public Edl256.FullObservableCollection<dgMensual> Cobranzas = new Edl256.FullObservableCollection<dgMensual>();
+        public Edl256.FullObservableCollection<dgMensual> Facturas = new Edl256.FullObservableCollection<dgMensual>();
+        public Edl256.FullObservableCollection<dgMensual> Pagos = new Edl256.FullObservableCollection<dgMensual>();
         public Edl256.FullObservableCollection<dgMensual> Plazos = new Edl256.FullObservableCollection<dgMensual>();
         public Edl256.FullObservableCollection<dgPaymentExp> ImputacionMensual = new Edl256.FullObservableCollection<dgPaymentExp>();
         public List<dgPaymentExp> Imputaciones = new List<dgPaymentExp>();
@@ -642,25 +736,25 @@ namespace EdlERP.General
         {
             get { return Cheques.Select(x => x.Amount).Sum(); }
         }
-        public decimal QtyChecTTot
+        public int QtyChecTTot
         {
             get { return Cheques.Count(); }
         }
         public decimal QtyDaysExp
         {
-            get { return ImputacionMensual.Select(x => x.DaysExp).Sum()/ImputacionMensual.Count(); }
+            get { return ImputacionMensual.Count() == 0 ? 0 : ImputacionMensual.Select(x => x.DaysExp).Sum() / ImputacionMensual.Count(); }
         }
         public decimal QtyDaysVal
         {
-            get { return ImputacionMensual.Select(x => x.DaysVal).Sum() / ImputacionMensual.Count(); }
+            get { return ImputacionMensual.Count() == 0 ? 0 : ImputacionMensual.Select(x => x.DaysVal).Sum() / ImputacionMensual.Count(); }
         }
         #endregion
 
         #region ResetList
         public override void ResetList()
         {
-            if (Ventas != null) Ventas.Clear();
-            if (Cobranzas != null) Cobranzas.Clear();
+            if (Facturas != null) Facturas.Clear();
+            if (Pagos != null) Pagos.Clear();
             if (Plazos != null) Plazos.Clear();
             if (Imputaciones != null) Imputaciones.Clear();
             if (Pendientes != null) Pendientes.Clear();
