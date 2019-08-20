@@ -171,7 +171,7 @@
             </cc:cmDataGrid>
         </Grid>
 
-        <Grid Grid.Row="5" Margin="10,0,10,0">
+        <Grid Grid.Row="5" Margin="10,0,12,0">
             <cc:ccPopupExpander  x:Name="PopImputaciones"
                 BarTitle="  D E T A L L E   D E   C O B R A N Z A S"   
                 CntChild="AppERP.cnRegsSAccPayControl,AppERP"         
