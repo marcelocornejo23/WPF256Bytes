@@ -29,7 +29,7 @@ namespace Wpf256
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             base.ucLoaded(sender, e);
-            if (!_oPermission.IsEnabledI)
+            if (_oPermission!=null && !_oPermission.IsEnabledI)
             {
                 btnProcess.Visibility = Visibility.Collapsed;
                 btnCancel.Content = "FINALIZAR";

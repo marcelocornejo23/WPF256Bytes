@@ -268,7 +268,7 @@ Begin
 			and a.Amount>0 and d.DocID is not null
 		Union
 		Select a.DocID,DocVal='TRANSFER'+case when d.Note<>'' then '-'+d.Note else '' end,
-			ValDate=d.DocDate,d.Amount
+			ValDate=d.BankDate,d.Amount
 		From [sal].[Payments] a
 		Left Outer Join [fin].[TransTBook] d On a.DocID=d.DocIDO
 		Where a.CustomerID=@CustomerID
