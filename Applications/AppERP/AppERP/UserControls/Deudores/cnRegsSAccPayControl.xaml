@@ -15,12 +15,12 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccDataGrid Grid.Row="1" x:Name="dtgImputaciones" 
-                    Width="790" Height="360" 
+                    Width="830" Height="360" 
                     CanUserAddRows="False" IsReadOnly="True"
                     Style="{DynamicResource DataGridBaseStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding PayDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FEC.REC" Width="55" IsReadOnly="True"
+                        Header="FEC.REC" Width="60" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding PayNum, StringFormat='{}{0:00000000;;#}'}"
                         Header="RECIBO" Width="60" IsReadOnly="True"  
@@ -32,9 +32,9 @@
                         Header="COMPROBANTE" Width="122" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FEC.FAC" Width="55" IsReadOnly="True"
+                        Header="FEC.FAC" Width="60" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="PLAZO" Width="50">
+                <cc:dgTemplateColumn Header="PLAZO" Width="40">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DaysExp, StringFormat={}{0:0;;#}}" 
@@ -43,37 +43,48 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FEC.VTO" Width="55" IsReadOnly="True"
+                        Header="FEC.VTO" Width="60" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding DocVal}" 
-                        Header="VALOR" Width="122" IsReadOnly="True"
+                        Header="VALOR" Width="121" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="IMPORTE" Width="106">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Amount, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding ValDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FEC.VAL" Width="55" IsReadOnly="True"
+                        Header="FEC.VAL" Width="60" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="PAGO" Width="50">
+                <cc:dgTemplateColumn Header="PAGO" Width="40">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DaysVal, StringFormat={}{0:0;;#}}" 
                                     Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
-                </cc:dgTemplateColumn>                
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="IMPORTE" Width="99">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Amount, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="DESVIO" Width="40">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DaysExd, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridTextColumn Header="E" Width="8" 
+                    Binding="{Binding Flag}" IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="QtyDaysExp"
-            valWidth="50" cntMargin="332,0,0,0" valBinding="True"
+            valWidth="40" cntMargin="342,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"             
             Style="{DynamicResource LbvDGTotCenterStyle}"/>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="QtyDaysVal"
-            valWidth="50" cntMargin="720,0,0,0" valBinding="True"
+            valWidth="40" cntMargin="762,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"             
             Style="{DynamicResource LbvDGTotCenterStyle}"/>        
     </Grid>

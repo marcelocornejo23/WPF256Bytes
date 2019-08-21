@@ -186,6 +186,77 @@
         <Setter Property="IsTabStop" Value="False"/>
         <Setter Property="Background" Value="{Binding Flag2}"/>
         <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagENE">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagENE}"/>
+        <Setter Property="Foreground" Value="{Binding FlagENE}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagFEB">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagFEB}"/>
+        <Setter Property="Foreground" Value="{Binding FlagFEB}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagMAR">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagMAR}"/>
+        <Setter Property="Foreground" Value="{Binding FlagMAR}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagABR">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagABR}"/>
+        <Setter Property="Foreground" Value="{Binding FlagABR}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagMAY">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagMAY}"/>
+        <Setter Property="Foreground" Value="{Binding FlagMAY}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagJUN">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagJUN}"/>
+        <Setter Property="Foreground" Value="{Binding FlagJUN}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagJUL">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagJUL}"/>
+        <Setter Property="Foreground" Value="{Binding FlagJUL}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagAGO">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagAGO}"/>
+        <Setter Property="Foreground" Value="{Binding FlagAGO}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagSEP">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagSEP}"/>
+        <Setter Property="Foreground" Value="{Binding FlagSEP}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagOCT">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagOCT}"/>
+        <Setter Property="Foreground" Value="{Binding FlagOCT}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagNOV">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagNOV}"/>
+        <Setter Property="Foreground" Value="{Binding FlagNOV}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagDIC">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagDIC}"/>
+        <Setter Property="Foreground" Value="{Binding FlagDIC}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagTOT">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagTOT}"/>
+        <Setter Property="Foreground" Value="{Binding FlagTOT}"/>
+    </Style>
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagPRO">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagPRO}"/>
+        <Setter Property="Foreground" Value="{Binding FlagPRO}"/>
     </Style>    
 
     <!--<Style TargetType="DataGridCell" x:Key="DataGridFlag2Style">

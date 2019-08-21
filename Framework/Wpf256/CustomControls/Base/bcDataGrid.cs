@@ -341,7 +341,7 @@ namespace Wpf256.CustomControls
                     alignment = ColFormat.alignment,
                     stringformat = ColFormat.stringformat,
                     width = ColFormat.width,
-                    stylename = Flag ? "Flag" + MontShortName : ColFormat.stylename
+                    stylename = Flag ? "DataGridFlag" + MontShortName : ColFormat.stylename
                 });
                 Month++;
                 if (Month == 13) Month = 1;
@@ -357,7 +357,7 @@ namespace Wpf256.CustomControls
                     alignment = ColFormat.alignment,
                     stringformat = ColFormat.stringformat,
                     width = ColFormat.width,
-                    stylename = Flag ? "FlagTOT" : ColFormat.stylename
+                    stylename = Flag ? "DataGridFlagTOT" : ColFormat.stylename
                 });
             }
             if (cntIncludeAverage)
@@ -371,7 +371,7 @@ namespace Wpf256.CustomControls
                     alignment = ColFormat.alignment,
                     stringformat = ColFormat.stringformat,
                     width = ColFormat.width,
-                    stylename = Flag ? "FlagPRO" : ColFormat.stylename
+                    stylename = Flag ? "DataGridFlagPRO" : ColFormat.stylename
                 });
             }
             Columns.Clear();

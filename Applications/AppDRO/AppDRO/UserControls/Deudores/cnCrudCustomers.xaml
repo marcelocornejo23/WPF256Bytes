@@ -578,7 +578,7 @@
                         valBinding="True" cntMargin="120,0,0,0"     
                         Style="{DynamicResource wpfAmount2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="10" x:Name="LimCredDay" 
-                        cntTabOrder="4" Key="Vencidos (Dias):" 
+                        cntTabOrder="4" Key="Tolerancia (Dias):" 
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>

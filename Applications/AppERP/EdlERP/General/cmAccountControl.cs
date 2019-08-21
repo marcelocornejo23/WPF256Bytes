@@ -57,7 +57,6 @@ namespace EdlERP.General
             get { return _flagjun; }
             set { _flagjun = value; RaisePropertyChanged("FlagJUN"); }
         }
-
         public string FlagJUL
         {
             get { return _flagjul; }
@@ -280,6 +279,8 @@ namespace EdlERP.General
     #region dgPendientes
     public class dgPendientes : Edl256.dgRow
     {
+        public int LimCredDay;
+
         private int _entityid;
         private string _entityname;
         private string _doc;
@@ -313,15 +314,68 @@ namespace EdlERP.General
                 RaisePropertyChanged("Flag2");
             }
         }
-        public DateTime ExpDate
-        {
-            get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
-        }
         public DateTime DocDate
         {
             get { return _docdate; }
-            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+            set
+            {
+                _docdate = value;
+                RaisePropertyChanged("DocDate");
+                RaisePropertyChanged("DaysExp");
+                RaisePropertyChanged("DaysVal");
+                RaisePropertyChanged("DaysExd");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public DateTime ExpDate
+        {
+            get { return _expdate; }
+            set
+            {
+                _expdate = value;
+                RaisePropertyChanged("ExpDate");
+                RaisePropertyChanged("DaysExp");
+                RaisePropertyChanged("DaysExd");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int DaysExp
+        {
+            get
+            {
+                return Convert.ToInt32((ExpDate - DocDate).TotalDays);
+            }
+        }
+        public int DaysVal
+        {
+            get { return Convert.ToInt32((DateTime.Now - DocDate).TotalDays); }
+        }
+        public int DaysExd
+        {
+            get
+            {
+                int RetVal = 0;
+                if (Doc.Substring(0, 2) == "FC" || Doc.Substring(0, 2) == "ND")
+                {
+                    RetVal = Convert.ToInt32((DateTime.Now - DocDate).TotalDays) - Convert.ToInt32((ExpDate - DocDate).TotalDays);
+                    RetVal = RetVal < 0 ? 0 : RetVal;
+                }
+                return RetVal;
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                string RetVal = "";
+                if (Doc.Substring(0, 2) == "FC" || Doc.Substring(0, 2) == "ND")
+                {
+                    int plazo = Convert.ToInt32((ExpDate - DocDate).TotalDays);
+                    int pagos = Convert.ToInt32((DateTime.Now - DocDate).TotalDays);
+                    RetVal = pagos <= plazo ? "" : pagos <= plazo + LimCredDay ? "yellow" : "red";
+                }
+                return RetVal;
+            }
         }
         public DateTime FinDate
         {
@@ -537,6 +591,8 @@ namespace EdlERP.General
     #region dgPaymentExp
     public class dgPaymentExp : Edl256.dgRow
     {
+        public int LimCredDay;
+
         private DateTime _paydate;
         private int _paynum;
         private int _entityid;
@@ -618,6 +674,33 @@ namespace EdlERP.General
             get { return _amount; }
             set { _amount = value; RaisePropertyChanged("Amount"); }
         }
+        public int DaysExd
+        {
+            get
+            {
+                int RetVal = 0;
+                if (DocInv.Substring(0, 2) == "FC" || DocInv.Substring(0, 2) == "ND")
+                {
+                    RetVal = Convert.ToInt32((ValDate - DocDate).TotalDays) - Convert.ToInt32((ExpDate - DocDate).TotalDays);
+                    RetVal = RetVal < 0 ? 0 : RetVal;
+                }
+                return RetVal;
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                string RetVal = "";
+                if (DocInv.Substring(0, 2) == "FC" || DocInv.Substring(0, 2) == "ND")
+                {
+                    int plazo = Convert.ToInt32((ExpDate - DocDate).TotalDays);
+                    int pagos = Convert.ToInt32((ValDate - DocDate).TotalDays);
+                    RetVal = pagos <= plazo ? "" : pagos <= plazo + LimCredDay ? "yellow" : "red";
+                }
+                return RetVal;
+            }
+        }
         #endregion
     }
     #endregion
@@ -685,6 +768,7 @@ namespace EdlERP.General
         public Edl256.FullObservableCollection<dgMensual> Facturas = new Edl256.FullObservableCollection<dgMensual>();
         public Edl256.FullObservableCollection<dgMensual> Pagos = new Edl256.FullObservableCollection<dgMensual>();
         public Edl256.FullObservableCollection<dgMensual> Plazos = new Edl256.FullObservableCollection<dgMensual>();
+        public Edl256.FullObservableCollection<dgMenFlag> Comparativa = new Edl256.FullObservableCollection<dgMenFlag>();
         public Edl256.FullObservableCollection<dgPaymentExp> ImputacionMensual = new Edl256.FullObservableCollection<dgPaymentExp>();
         public List<dgPaymentExp> Imputaciones = new List<dgPaymentExp>();
         public Edl256.FullObservableCollection<dgPendientes> Pendientes = new Edl256.FullObservableCollection<dgPendientes>();
@@ -756,6 +840,7 @@ namespace EdlERP.General
             if (Facturas != null) Facturas.Clear();
             if (Pagos != null) Pagos.Clear();
             if (Plazos != null) Plazos.Clear();
+            if (Comparativa != null) Comparativa.Clear();
             if (Imputaciones != null) Imputaciones.Clear();
             if (Pendientes != null) Pendientes.Clear();
             if (Cheques != null) Cheques.Clear();

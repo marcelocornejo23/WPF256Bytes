@@ -58,6 +58,7 @@ namespace AppERP
             dtgPlazos.ItemsSource = obj.Plazos;
             dtgPendientes.ItemsSource = obj.Pendientes;
             dtgCheques.ItemsSource = obj.Cheques;
+            dtgComparativa.ItemsSource = obj.Comparativa;
             Init();
         }
         #endregion
@@ -76,6 +77,7 @@ namespace AppERP
                 dtgFacturas.SetMonth(obj.DateIni, ColDecFormat);
                 dtgPagos.SetMonth(obj.DateIni, ColDecFormat);
                 dtgPlazos.SetMonth(obj.DateIni, ColIntFormat);
+                dtgComparativa.SetMonth(obj.DateIni, ColFlaFormat, true);
                 CustomerID.IsEnabled = true;
                 DateIni.IsEnabled = true;
                 DateEnd.IsEnabled = true;
@@ -130,11 +132,6 @@ namespace AppERP
                 CustomerID.IsEnabled = false;
                 DateIni.IsEnabled = false;
                 DateEnd.IsEnabled = false;
-                //DaysExp.IsEnabled = false;
-                //LimCredDay.IsEnabled = false;
-                //LimCredInv.IsEnabled = false;
-                //LimCredVal.IsEnabled = false;
-                //Note.IsEnabled = true;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -169,6 +166,7 @@ namespace AppERP
         }
         #endregion
 
+        #region ImputacionMensual
         private void dtgPlazos_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             DependencyObject dep = (DependencyObject)e.OriginalSource;
@@ -188,7 +186,7 @@ namespace AppERP
                     {
                         EdlERP.Deudores.cmAccountControl obj = (EdlERP.Deudores.cmAccountControl)_oEntContext;
                         obj.SelMonth = Edl256.Helper.GetMonthNumber(dtgHeader.Columns[IndexCol].Header.ToString());
-                        if (obj.SelMonth != 0)
+                        if (obj.SelMonth != 0 & obj.ImputacionMensual.Count() > 0)
                         {
                             ctrl.Visibility = Visibility.Visible;
                             foreach (Wpf256.ucPopTit pop in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.ucPopTit>(ctrl))
@@ -200,5 +198,6 @@ namespace AppERP
                 }
             }
         }
+        #endregion
     }
 }
