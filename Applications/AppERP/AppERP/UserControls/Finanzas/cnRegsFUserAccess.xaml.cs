@@ -99,9 +99,6 @@ namespace AppERP
             {
                 EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
                 pgbBegin(10);
-                if (!obj.Detail[obj.Detail.Count - 1].IsValid)
-                    obj.Detail.RemoveAt(obj.Detail.Count - 1);
-                pgbUpdate(5);
                 BrlERP.Finanzas.brRegsUserAccess oBiz = new BrlERP.Finanzas.brRegsUserAccess();
                 oBiz.UpdData(obj, Wpf256.bcApplication._UserLog);
                 pgbEnd();
