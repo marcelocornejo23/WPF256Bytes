@@ -145,7 +145,7 @@
                 VerticalScrollBarVisibility="Hidden"
                 HorizontalScrollBarVisibility="Hidden"
                 cntIncludeTotal="True" cntIncludeAverage="True"
-                CanUserAddRows="False" IsReadOnly="True"
+                CanUserAddRows="False" IsReadOnly="True" 
                 Style="{DynamicResource DataGridBaseStyle}">
             </cc:cmDataGrid>
         </Grid>
@@ -166,7 +166,7 @@
                 HorizontalScrollBarVisibility="Hidden"
                 CanUserAddRows="False" IsReadOnly="True"
                 cntIncludeTotal="True" cntIncludeAverage="True" 
-                cntZeroTotal="True"
+                cntZeroTotal="True" SelectionUnit="Cell"
                 MouseDoubleClick="dtgPlazos_MouseDoubleClick"
                 Style="{DynamicResource DataGridBaseStyle}">
             </cc:cmDataGrid>

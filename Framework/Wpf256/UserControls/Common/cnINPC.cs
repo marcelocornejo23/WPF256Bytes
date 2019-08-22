@@ -295,6 +295,7 @@ namespace Wpf256
                     if (windowRefresh)
                         ChildWindowRefresh();
                     SetParameters();
+                    ItemDetailClear();
                     ItemDetailShow();
                     Flag = true;
                 }

@@ -110,10 +110,23 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [sto].[uspGetWareHouses]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select WareHID,Name,OrdNum
-		From [sto].[WareHouses]
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select WareHID,Name,OrdNum
+			From [sto].[WareHouses]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

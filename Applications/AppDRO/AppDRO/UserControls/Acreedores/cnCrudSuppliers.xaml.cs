@@ -243,6 +243,11 @@ namespace AppDRO
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
+        }
     }
 }
 
