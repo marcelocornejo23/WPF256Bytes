@@ -1272,7 +1272,11 @@ namespace AppERP.Reports.Acreedores {
             
             private global::System.Data.DataColumn columnPagado;
             
+            private global::System.Data.DataColumn columnDeudaFin;
+            
             private global::System.Data.DataColumn columnDeuda;
+            
+            private global::System.Data.DataColumn columnAcumulado;
             
             private global::System.Data.DataColumn columnGrupo;
             
@@ -1407,9 +1411,25 @@ namespace AppERP.Reports.Acreedores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DeudaFinColumn {
+                get {
+                    return this.columnDeudaFin;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn DeudaColumn {
                 get {
                     return this.columnDeuda;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn AcumuladoColumn {
+                get {
+                    return this.columnAcumulado;
                 }
             }
             
@@ -1458,7 +1478,23 @@ namespace AppERP.Reports.Acreedores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtAccountsPenRow AdddtAccountsPenRow(System.DateTime Fecha, string Comprobante, string Observaciones, System.DateTime FecVto, int DiasVto, string Codigo, string RazonSocial, string Localidad, string Provincia, string SubCuenta, decimal Importe, decimal Pagado, decimal Deuda, string Grupo) {
+            public dtAccountsPenRow AdddtAccountsPenRow(
+                        System.DateTime Fecha, 
+                        string Comprobante, 
+                        string Observaciones, 
+                        System.DateTime FecVto, 
+                        int DiasVto, 
+                        string Codigo, 
+                        string RazonSocial, 
+                        string Localidad, 
+                        string Provincia, 
+                        string SubCuenta, 
+                        decimal Importe, 
+                        decimal Pagado, 
+                        decimal DeudaFin, 
+                        decimal Deuda, 
+                        decimal Acumulado, 
+                        string Grupo) {
                 dtAccountsPenRow rowdtAccountsPenRow = ((dtAccountsPenRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Fecha,
@@ -1473,7 +1509,9 @@ namespace AppERP.Reports.Acreedores {
                         SubCuenta,
                         Importe,
                         Pagado,
+                        DeudaFin,
                         Deuda,
+                        Acumulado,
                         Grupo};
                 rowdtAccountsPenRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtAccountsPenRow);
@@ -1509,7 +1547,9 @@ namespace AppERP.Reports.Acreedores {
                 this.columnSubCuenta = base.Columns["SubCuenta"];
                 this.columnImporte = base.Columns["Importe"];
                 this.columnPagado = base.Columns["Pagado"];
+                this.columnDeudaFin = base.Columns["DeudaFin"];
                 this.columnDeuda = base.Columns["Deuda"];
+                this.columnAcumulado = base.Columns["Acumulado"];
                 this.columnGrupo = base.Columns["Grupo"];
             }
             
@@ -1540,8 +1580,12 @@ namespace AppERP.Reports.Acreedores {
                 base.Columns.Add(this.columnImporte);
                 this.columnPagado = new global::System.Data.DataColumn("Pagado", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnPagado);
+                this.columnDeudaFin = new global::System.Data.DataColumn("DeudaFin", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDeudaFin);
                 this.columnDeuda = new global::System.Data.DataColumn("Deuda", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDeuda);
+                this.columnAcumulado = new global::System.Data.DataColumn("Acumulado", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnAcumulado);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
                 this.columnComprobante.MaxLength = 15;
@@ -3644,6 +3688,22 @@ namespace AppERP.Reports.Acreedores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal DeudaFin {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtAccountsPen.DeudaFinColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DeudaFin\' in table \'dtAccountsPen\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtAccountsPen.DeudaFinColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public decimal Deuda {
                 get {
                     try {
@@ -3655,6 +3715,22 @@ namespace AppERP.Reports.Acreedores {
                 }
                 set {
                     this[this.tabledtAccountsPen.DeudaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal Acumulado {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtAccountsPen.AcumuladoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Acumulado\' in table \'dtAccountsPen\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtAccountsPen.AcumuladoColumn] = value;
                 }
             }
             
@@ -3820,6 +3896,18 @@ namespace AppERP.Reports.Acreedores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDeudaFinNull() {
+                return this.IsNull(this.tabledtAccountsPen.DeudaFinColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDeudaFinNull() {
+                this[this.tabledtAccountsPen.DeudaFinColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsDeudaNull() {
                 return this.IsNull(this.tabledtAccountsPen.DeudaColumn);
             }
@@ -3828,6 +3916,18 @@ namespace AppERP.Reports.Acreedores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetDeudaNull() {
                 this[this.tabledtAccountsPen.DeudaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsAcumuladoNull() {
+                return this.IsNull(this.tabledtAccountsPen.AcumuladoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetAcumuladoNull() {
+                this[this.tabledtAccountsPen.AcumuladoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

@@ -76,6 +76,8 @@ namespace AppERP
             {
                 EdlERP.Acreedores.rfAccount obj = (EdlERP.Acreedores.rfAccount)_oEntContext;
                 BrlERP.Acreedores.brRepAccounts oBiz = new BrlERP.Acreedores.brRepAccounts();
+                int EntityID = 0;
+                decimal AmountSum = 0;
                 switch (obj.Report)
                 {
                     case 1:
@@ -106,6 +108,12 @@ namespace AppERP
                                     grupo = item.ProvinceName;
                                     break;
                             }
+                            if (EntityID != item.SupplierID)
+                            {
+                                EntityID = item.SupplierID;
+                                AmountSum = 0;
+                            }
+                            AmountSum += item.AmountDeu;
                             dt0.AdddtAccountsPenRow(item.DocDate,
                                 item.Doc,
                                 item.Note,
@@ -118,7 +126,9 @@ namespace AppERP
                                 item.SubAccount,
                                 item.AmountDoc,
                                 item.AmountPay,
+                                item.AmountFin,
                                 item.AmountDeu,
+                                AmountSum,
                                 grupo);
                         }
                         oCF.Clear();
@@ -154,6 +164,12 @@ namespace AppERP
                                     grupo = item.ProvinceName;
                                     break;
                             }
+                            if (EntityID != item.SupplierID)
+                            {
+                                EntityID = item.SupplierID;
+                                AmountSum = 0;
+                            }
+                            AmountSum += item.AmountDeu;
                             dt1.AdddtAccountsPenRow(item.DocDate,
                                 item.Doc,
                                 item.Note,
@@ -166,7 +182,9 @@ namespace AppERP
                                 item.SubAccount,
                                 item.AmountDoc,
                                 item.AmountPay,
+                                item.AmountFin,
                                 item.AmountDeu,
+                                AmountSum,
                                 grupo);
                         }
                         oCF.Clear();
@@ -189,8 +207,6 @@ namespace AppERP
                                 break;
                         }
                         Reports.Acreedores.dsRepAcreedores.dtAccountsBalDataTable dt3 = new Reports.Acreedores.dsRepAcreedores.dtAccountsBalDataTable();
-                        int EntityID = 0;
-                        decimal Saldo = 0;
                         foreach (EdlERP.Acreedores.rpAccountBal item in SortedList3)
                         {
                             string grupo = "";
@@ -206,9 +222,9 @@ namespace AppERP
                             if (item.SupplierID != EntityID)
                             {
                                 EntityID = item.SupplierID;
-                                Saldo = 0;
+                                AmountSum = 0;
                             }
-                            Saldo = Saldo + item.AmountDeb - item.AmountHab;
+                            AmountSum += item.AmountDeb - item.AmountHab;
                             dt3.AdddtAccountsBalRow(item.DocDate,
                                 item.Doc,
                                 item.Note,
@@ -220,7 +236,7 @@ namespace AppERP
                                 item.SubAccount,
                                 item.AmountDeb,
                                 item.AmountHab,
-                                Saldo,
+                                AmountSum,
                                 grupo);
                         }
                         oCF.Clear();

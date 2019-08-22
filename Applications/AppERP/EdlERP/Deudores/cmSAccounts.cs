@@ -150,6 +150,7 @@ namespace EdlERP.Deudores
         public string ProvinceName { get; set; }
         public decimal AmountDoc { get; set; }
         public decimal AmountPay { get; set; }
+        public decimal AmountFin { get; set; }
         public decimal AmountDeu { get; set; }
     }
     #endregion

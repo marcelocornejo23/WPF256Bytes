@@ -40,6 +40,7 @@ namespace BrlERP.Deudores
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
+                    oEntity.AmountFin = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeu"]);
                     oEntity.AmountDeu = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeu"]);
                     oCollection.Add(oEntity);
                 }
