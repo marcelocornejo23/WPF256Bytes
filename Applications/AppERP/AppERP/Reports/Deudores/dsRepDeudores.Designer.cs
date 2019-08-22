@@ -1266,6 +1266,8 @@ namespace AppERP.Reports.Deudores {
             
             private global::System.Data.DataColumn columnProvincia;
             
+            private global::System.Data.DataColumn columnCodCuenta;
+            
             private global::System.Data.DataColumn columnSubCuenta;
             
             private global::System.Data.DataColumn columnImporte;
@@ -1387,6 +1389,14 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CodCuentaColumn {
+                get {
+                    return this.columnCodCuenta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn SubCuentaColumn {
                 get {
                     return this.columnSubCuenta;
@@ -1488,6 +1498,7 @@ namespace AppERP.Reports.Deudores {
                         string RazonSocial, 
                         string Localidad, 
                         string Provincia, 
+                        int CodCuenta, 
                         string SubCuenta, 
                         decimal Importe, 
                         decimal Pagado, 
@@ -1506,6 +1517,7 @@ namespace AppERP.Reports.Deudores {
                         RazonSocial,
                         Localidad,
                         Provincia,
+                        CodCuenta,
                         SubCuenta,
                         Importe,
                         Pagado,
@@ -1544,6 +1556,7 @@ namespace AppERP.Reports.Deudores {
                 this.columnRazonSocial = base.Columns["RazonSocial"];
                 this.columnLocalidad = base.Columns["Localidad"];
                 this.columnProvincia = base.Columns["Provincia"];
+                this.columnCodCuenta = base.Columns["CodCuenta"];
                 this.columnSubCuenta = base.Columns["SubCuenta"];
                 this.columnImporte = base.Columns["Importe"];
                 this.columnPagado = base.Columns["Pagado"];
@@ -1574,6 +1587,8 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnLocalidad);
                 this.columnProvincia = new global::System.Data.DataColumn("Provincia", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnProvincia);
+                this.columnCodCuenta = new global::System.Data.DataColumn("CodCuenta", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodCuenta);
                 this.columnSubCuenta = new global::System.Data.DataColumn("SubCuenta", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnSubCuenta);
                 this.columnImporte = new global::System.Data.DataColumn("Importe", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -1745,6 +1760,8 @@ namespace AppERP.Reports.Deudores {
             
             private global::System.Data.DataColumn columnProvincia;
             
+            private global::System.Data.DataColumn columnCodCuenta;
+            
             private global::System.Data.DataColumn columnSubCuenta;
             
             private global::System.Data.DataColumn columnDebe;
@@ -1854,6 +1871,14 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CodCuentaColumn {
+                get {
+                    return this.columnCodCuenta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn SubCuentaColumn {
                 get {
                     return this.columnSubCuenta;
@@ -1929,7 +1954,7 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtAccountsBalRow AdddtAccountsBalRow(System.DateTime Fecha, string Comprobante, string Observaciones, System.DateTime FecVto, string Codigo, string RazonSocial, string Localidad, string Provincia, string SubCuenta, decimal Debe, decimal Haber, decimal Saldo, string Grupo) {
+            public dtAccountsBalRow AdddtAccountsBalRow(System.DateTime Fecha, string Comprobante, string Observaciones, System.DateTime FecVto, string Codigo, string RazonSocial, string Localidad, string Provincia, int CodCuenta, string SubCuenta, decimal Debe, decimal Haber, decimal Saldo, string Grupo) {
                 dtAccountsBalRow rowdtAccountsBalRow = ((dtAccountsBalRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Fecha,
@@ -1940,6 +1965,7 @@ namespace AppERP.Reports.Deudores {
                         RazonSocial,
                         Localidad,
                         Provincia,
+                        CodCuenta,
                         SubCuenta,
                         Debe,
                         Haber,
@@ -1975,6 +2001,7 @@ namespace AppERP.Reports.Deudores {
                 this.columnRazonSocial = base.Columns["RazonSocial"];
                 this.columnLocalidad = base.Columns["Localidad"];
                 this.columnProvincia = base.Columns["Provincia"];
+                this.columnCodCuenta = base.Columns["CodCuenta"];
                 this.columnSubCuenta = base.Columns["SubCuenta"];
                 this.columnDebe = base.Columns["Debe"];
                 this.columnHaber = base.Columns["Haber"];
@@ -2001,6 +2028,8 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnLocalidad);
                 this.columnProvincia = new global::System.Data.DataColumn("Provincia", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnProvincia);
+                this.columnCodCuenta = new global::System.Data.DataColumn("CodCuenta", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodCuenta);
                 this.columnSubCuenta = new global::System.Data.DataColumn("SubCuenta", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnSubCuenta);
                 this.columnDebe = new global::System.Data.DataColumn("Debe", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -3640,6 +3669,22 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int CodCuenta {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtAccountsPen.CodCuentaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodCuenta\' in table \'dtAccountsPen\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtAccountsPen.CodCuentaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string SubCuenta {
                 get {
                     try {
@@ -3856,6 +3901,18 @@ namespace AppERP.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetProvinciaNull() {
                 this[this.tabledtAccountsPen.ProvinciaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCodCuentaNull() {
+                return this.IsNull(this.tabledtAccountsPen.CodCuentaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCodCuentaNull() {
+                this[this.tabledtAccountsPen.CodCuentaColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4087,6 +4144,22 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int CodCuenta {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtAccountsBal.CodCuentaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodCuenta\' in table \'dtAccountsBal\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtAccountsBal.CodCuentaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string SubCuenta {
                 get {
                     try {
@@ -4259,6 +4332,18 @@ namespace AppERP.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetProvinciaNull() {
                 this[this.tabledtAccountsBal.ProvinciaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCodCuentaNull() {
+                return this.IsNull(this.tabledtAccountsBal.CodCuentaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCodCuentaNull() {
+                this[this.tabledtAccountsBal.CodCuentaColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

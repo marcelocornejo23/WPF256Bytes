@@ -143,6 +143,7 @@ namespace EdlERP.Deudores
         public string Note { get; set; }
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }
+        public int CustInvID { get; set; }
         public string SubAccount { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
@@ -150,6 +151,7 @@ namespace EdlERP.Deudores
         public string ProvinceName { get; set; }
         public decimal AmountDoc { get; set; }
         public decimal AmountPay { get; set; }
+        public decimal DiscFinc { get; set; }
         public decimal AmountFin { get; set; }
         public decimal AmountDeu { get; set; }
     }
@@ -164,6 +166,7 @@ namespace EdlERP.Deudores
         public DateTime ExpDate { get; set; }
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }
+        public int CustInvID { get; set; }
         public string SubAccount { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }

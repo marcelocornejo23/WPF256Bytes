@@ -32,6 +32,7 @@ namespace BrlDRO.Deudores
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.CustInvID = Bdl256.fnHelper.ConvertToInt32(dr["CustInvID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.SubAccount = dr["SubAccount"].ToString().Trim();
                     oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
@@ -42,6 +43,8 @@ namespace BrlDRO.Deudores
                     oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                     oEntity.AmountDeu = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeu"]);
+                    oEntity.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
+                    oEntity.AmountFin = oEntity.AmountDeu - Math.Round(oEntity.AmountDeu * oEntity.DiscFinc / 100, 2);
                     oCollection.Add(oEntity);
                 }
             }

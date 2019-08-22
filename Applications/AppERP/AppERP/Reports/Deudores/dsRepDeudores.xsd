@@ -214,6 +214,7 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
+              <xs:element name="CodCuenta" msprop:Generator_ColumnVarNameInTable="columnCodCuenta" msprop:Generator_ColumnPropNameInRow="CodCuenta" msprop:Generator_ColumnPropNameInTable="CodCuentaColumn" msprop:Generator_UserColumnName="CodCuenta" type="xs:int" minOccurs="0" />
               <xs:element name="SubCuenta" msprop:Generator_ColumnVarNameInTable="columnSubCuenta" msprop:Generator_ColumnPropNameInRow="SubCuenta" msprop:Generator_ColumnPropNameInTable="SubCuentaColumn" msprop:Generator_UserColumnName="SubCuenta" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
@@ -283,6 +284,7 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
+              <xs:element name="CodCuenta" msprop:Generator_ColumnVarNameInTable="columnCodCuenta" msprop:Generator_ColumnPropNameInRow="CodCuenta" msprop:Generator_ColumnPropNameInTable="CodCuentaColumn" msprop:Generator_UserColumnName="CodCuenta" type="xs:int" minOccurs="0" />
               <xs:element name="SubCuenta" msprop:Generator_ColumnVarNameInTable="columnSubCuenta" msprop:Generator_ColumnPropNameInRow="SubCuenta" msprop:Generator_ColumnPropNameInTable="SubCuentaColumn" msprop:Generator_UserColumnName="SubCuenta" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">

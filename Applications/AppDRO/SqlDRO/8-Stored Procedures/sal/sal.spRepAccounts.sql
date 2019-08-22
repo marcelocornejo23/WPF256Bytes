@@ -38,6 +38,7 @@ Begin
 				then a.AmountDoc-a.AmountPay-a.AmountPan 
 				else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end,
 			a.CustomerID,CustomerName=isnull(b.Name,''),
+			CustInvID=x.CustomerID,x.DiscFinc,
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
@@ -47,9 +48,8 @@ Begin
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Invoices] x On a.DocID=x.DocID
-			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
-				and x.CustomerID=y.CustPayID
-			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
+			Left Outer Join [sal].[Customers] z On x.CustomerID=z.CustomerID
+				and x.CustomerID<>a.CustomerID
 			Left Outer Join [sal].[SalesPersons] w On x.SPersonID=w.SPersonID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)<>'X'
@@ -71,6 +71,7 @@ Begin
 				then a.AmountDoc-a.AmountPay-a.AmountPan 
 				else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end,
 			a.CustomerID,CustomerName=isnull(b.Name,''),
+			CustInvID=x.CustomerID,DiscFinc=0,
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
@@ -80,9 +81,8 @@ Begin
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
-			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
-				and x.CustomerID=y.CustPayID
-			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
+			Left Outer Join [sal].[Customers] z On x.CustomerID=z.CustomerID
+				and x.CustomerID<>a.CustomerID
 			Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)='X'
@@ -99,18 +99,16 @@ Begin
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,
 			a.CustomerID,CustomerName=isnull(b.Name,''),
+			CustInvID=x.CustomerID,DiscFinc=0,
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			SubAccount='',CustTypeName=isnull(d.Name,''),
 			SPersonID=b.SPersonID,SPersonName=isnull(w.Name,'')
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Payments] x On a.DocID=x.DocID
-			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
-				and x.CustPayID=y.CustPayID
-			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
 			Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='RE'
@@ -151,6 +149,7 @@ Begin
 				then a.AmountDoc-a.AmountPay-a.AmountPan 
 				else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end,
 			a.CustomerID,CustomerName=isnull(b.Name,''),
+			CustInvID=x.CustomerID,x.DiscFinc,
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
@@ -160,9 +159,8 @@ Begin
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Invoices] x On a.DocID=x.DocID
-			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
-				and x.CustomerID=y.CustPayID
-			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
+			Left Outer Join [sal].[Customers] z On x.CustomerID=z.CustomerID
+				and x.CustomerID<>a.CustomerID
 			Left Outer Join [sal].[SalesPersons] w On x.SPersonID=w.SPersonID
 			Where a.ExpDate>=@DateIni and a.ExpDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)<>'X'
@@ -184,6 +182,7 @@ Begin
 				then a.AmountDoc-a.AmountPay-a.AmountPan 
 				else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end,
 			a.CustomerID,CustomerName=isnull(b.Name,''),
+			CustInvID=x.CustomerID,DiscFinc=0,
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
@@ -193,9 +192,8 @@ Begin
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
-			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
-				and x.CustomerID=y.CustPayID
-			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
+			Left Outer Join [sal].[Customers] z On x.CustomerID=z.CustomerID
+				and x.CustomerID<>a.CustomerID
 			Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
 			Where a.ExpDate>=@DateIni and a.ExpDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)='X'
@@ -212,18 +210,16 @@ Begin
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,
 			a.CustomerID,CustomerName=isnull(b.Name,''),
+			CustInvID=x.CustomerID,DiscFinc=0,
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			SubAccount='',CustTypeName=isnull(d.Name,''),
 			SPersonID=b.SPersonID,SPersonName=isnull(w.Name,'')
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Payments] x On a.DocID=x.DocID
-			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
-				and x.CustPayID=y.CustPayID
-			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
 			Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='RE'
