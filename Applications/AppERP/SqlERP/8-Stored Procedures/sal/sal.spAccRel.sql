@@ -154,7 +154,7 @@ Begin
 			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan,
 			b.AmountPIbr,b.AmountPMun,b.AmountIva,
 			b.AmountPIva,b.AmountIInt,b.AmountOTri
-
+		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			Note=isnull(b.Note,''),FinDate=a.ExpDate,DiscFinc=0,AmountTax=0,

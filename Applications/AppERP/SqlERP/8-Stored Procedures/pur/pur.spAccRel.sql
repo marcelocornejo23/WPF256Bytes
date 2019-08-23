@@ -159,7 +159,6 @@ Begin
 			b.AmountPIbr,b.AmountPMun,b.AmountPIva,b.AmountIInt,b.AmountOTri,
 			b.AmountIva,b.AmountIFac,c.GciaIvaE,c.GciaIvaM
 		Union
-
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=isnull(c.SupplierID,0),EntityName=isnull(c.Name,''),Note=isnull(b.Note,''),
 			AmountTax=0,AmountIvc=0,
@@ -191,7 +190,6 @@ Begin
 			c.SupplierID,c.Name,b.Note,
 			a.AmountDoc,a.AmountPay,a.AmountPan
 		Union
-
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),Note=isnull(b.Note,''),
 			AmountTax=0,AmountIvc=0,
