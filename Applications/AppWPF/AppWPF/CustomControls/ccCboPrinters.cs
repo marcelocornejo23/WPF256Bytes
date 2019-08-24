@@ -20,10 +20,11 @@ namespace AppWPF
             try
             {
                 List<EdlWPF.enPrinter> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.PrinterID).ToList();
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
+                    val.MaxItemsCollection = 1000;
                     foreach (EdlWPF.enPrinter oEntity in SortedList)
                     {
                         val._oItems.Add(new Edl256.edComboBox()
@@ -54,8 +55,9 @@ namespace AppWPF
             BrlWPF.brPrinters oBrl = new BrlWPF.brPrinters();
             try
             {
+                cboMaxItemsCollection = 1000;
                 List<EdlWPF.enPrinter> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.PrinterID).ToList();
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlWPF.enPrinter oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()

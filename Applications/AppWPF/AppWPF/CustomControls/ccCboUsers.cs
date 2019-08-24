@@ -56,6 +56,7 @@ namespace AppWPF
             BrlWPF.brUsers oBrl = new BrlWPF.brUsers();
             try
             {
+                cboMaxItemsCollection = 1000;
                 List<EdlWPF.enUser> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.UserName).ToList();
                 foreach (EdlWPF.enUser oEntity in SortedList)

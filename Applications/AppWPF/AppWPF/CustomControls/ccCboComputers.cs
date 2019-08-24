@@ -20,10 +20,11 @@ namespace AppWPF
             try
             {
                 List<EdlWPF.enComputer> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.ComputerID).ToList();
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
+                    val.MaxItemsCollection = 1000;
                     foreach (EdlWPF.enComputer oEntity in SortedList)
                     {
                         val._oItems.Add(new Edl256.edComboBox()
@@ -54,8 +55,9 @@ namespace AppWPF
             BrlWPF.brComputers oBrl = new BrlWPF.brComputers();
             try
             {
+                cboMaxItemsCollection = 1000;
                 List<EdlWPF.enComputer> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.ComputerID).ToList();
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlWPF.enComputer oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
