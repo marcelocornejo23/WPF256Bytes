@@ -68,16 +68,20 @@ Begin
 				End
 		End
 	Select PrintTrayID,PrinterName,Location,IsDefault=1,
-		PrinterTrayName=case when @PrintServer='' then '' else
-			'\\'+@PrintServer+'\' end+PrinterName,
+		PrinterTrayName=case 
+		    when LocalPrinter<>'' then '\\'+LocalPrinter+'\' 
+			when @PrintServer<>'' then '\\'+@PrintServer+'\' 
+			else '' end+PrinterName,
 		OrdNum=case when rtrim(@ComputerLocation)=rtrim(Location)
 			then 0 else 1 end
 		From [dbo].[vPrinterTrays]
 		Where PrintTrayID=@PrintTrayID and Active=1
 	Union
 	Select PrintTrayID,PrinterName,Location,IsDefault=0,
-		PrinterTrayName=case when @PrintServer='' then '' else
-			'\\'+@PrintServer+'\' end+PrinterName,
+		PrinterTrayName=case 
+		    when LocalPrinter<>'' then '\\'+LocalPrinter+'\' 
+			when @PrintServer<>'' then '\\'+@PrintServer+'\' 
+			else '' end+PrinterName,
 		OrdNum=case when rtrim(@ComputerLocation)=rtrim(Location)
 			then 0 else 1 end
 		From [dbo].[vPrinterTrays]

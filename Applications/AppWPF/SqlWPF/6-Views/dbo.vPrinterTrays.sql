@@ -11,10 +11,11 @@ As
 		PrintFormName=isnull(c.Name,''),PaperSize=isnull(d.Name,''),
 		PaperType=isnull(e.Name,''),Orientation=isnull(c.Orientation,''),
 		BothSides=isnull(c.BothSides,''),PagesPerSheet=isnull(PagesPerSheet,0),
-		Location=isnull(b.Location,'')
+		Location=isnull(b.Location,''),LocalPrinter=isnull(f.Name,'')
 		From [dbo].[PrinterTrays] a
 		Left Outer Join [dbo].[Printers] b On a.PrinterID=b.PrinterID
 		Left Outer Join [dbo].[PrintForms] c on a.PrintFormID=c.PrintFormID
 		Left Outer Join [dbo].[PaperSizes] d On c.PaperSizeID=d.PaperSizeID
 		Left Outer Join [dbo].[PaperTypes] e On c.PaperTypeID=e.PaperTypeID
+		Left Outer Join [dbo].[Computers] f On b.ComputerID=f.ComputerID
 GO

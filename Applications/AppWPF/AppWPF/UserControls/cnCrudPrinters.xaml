@@ -32,6 +32,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>                        
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="PrinterID" 
                             valWidth="25" txtMaxLength="2"
@@ -76,10 +77,14 @@
                             Key="Ubicacion:" valBinding="True" 
                             valWidth="200" txtMaxLength="50"
                             Style="{DynamicResource LbvTextBoxStyle}"/>
+                        <wpf:ccCboComputers Grid.Row="9" x:Name="ComputerID" 
+                            Key="Impresora Local:" valBinding="true" 
+                            Style="{DynamicResource LbvComboBoxStyle}"/>                    
 
-                        <cc:ceDataGrid x:Name="dtgPrinterTrays" Grid.Row="9" 
+                        <cc:ceDataGrid x:Name="dtgPrinterTrays" Grid.Row="10" 
                             Margin="10,10,10,10" Width="705" Height="100"
                             CanUserAddRows="False" CanUserDeleteRows="False"
+                            cntIsRequired="False"
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Tray, ValidatesOnExceptions=True, StringFormat ='{}{00:00}'}"

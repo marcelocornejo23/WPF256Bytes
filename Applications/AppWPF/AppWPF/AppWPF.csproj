@@ -109,6 +109,7 @@
     <Compile Include="CustomControls\ccCboPaperSizes.cs" />
     <Compile Include="CustomControls\ccCboPadMenu.cs" />
     <Compile Include="CustomControls\ccCboPaperTypes.cs" />
+    <Compile Include="CustomControls\ccCboComputers.cs" />
     <Compile Include="CustomControls\ccCboPrinters.cs" />
     <Compile Include="CustomControls\ccCboPrinterTrays.cs" />
     <Compile Include="CustomControls\ccCboPrintForms.cs" />

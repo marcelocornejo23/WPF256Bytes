@@ -83,14 +83,15 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [dbo].[Printers]
 				(Name,Description,Active,Trays,Maintenance,MacAddress,
-					Location,IPAddress,Driver,CreUser)
+					Location,IPAddress,Driver,ComputerID,CreUser)
 				Select Name,Description,Active,Trays,Maintenance,MacAddress,
-					Location,IPAddress,Driver,@UserLog
+					Location,IPAddress,Driver,ComputerID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(20),Description varchar(100),
 						Active bit,Trays tinyint,IPAddress char(15),
 						Maintenance bit,MacAddress char(12),
-						Location varchar(50),Driver varchar(50))
+						Location varchar(50),Driver varchar(50),
+						ComputerID int)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -132,7 +133,7 @@ Begin
 				Set Name=x.Name,Description=x.Description,
 					Active=x.Active,Trays=x.Trays,
 					Maintenance=x.Maintenance,MacAddress=x.MacAddress,
-					IPAddress=x.IPAddress,
+					IPAddress=x.IPAddress,ComputerID=x.ComputerID,
 					Location=x.Location,Driver=x.Driver,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [dbo].[Printers] a,
@@ -140,7 +141,7 @@ Begin
 					With (PrinterID int,Name varchar(20),
 						Description varchar(100),Active bit,IPAddress char(15),
 						Trays tinyint,Maintenance bit,MacAddress char(12),
-						Location varchar(50),Driver varchar(50)) x
+						Location varchar(50),Driver varchar(50),ComputerID int) x
 				Where a.PrinterID=x.PrinterID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select PrinterID 
@@ -244,7 +245,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
 		Set @Source='[dbo].[Printers]'
 		Set @Columns='Printerid,name,description,active,enabled,trays,maintenance,macaddress,
-			location,ipaddress,driver,upduser,upddate,creuser,credate' 
+			location,ipaddress,driver,computerid,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

@@ -91,6 +91,7 @@ namespace BrlWPF
                     oEntity.MacAddress = dr["MacAddress"].ToString().Trim();
                     oEntity.Location = dr["Location"].ToString().Trim();
                     oEntity.Driver = dr["Driver"].ToString().Trim();
+                    oEntity.ComputerID = Bdl256.fnHelper.ConvertToInt32(dr["ComputerID"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

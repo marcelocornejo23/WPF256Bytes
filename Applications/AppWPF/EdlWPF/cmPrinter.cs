@@ -15,6 +15,7 @@ namespace EdlWPF
         public string IPAddress { get; set; }
         public bool Active { get; set; }
         public bool Maintenance { get; set; }
+        public int ComputerID { get; set; }
     }
     #endregion
 
@@ -32,6 +33,7 @@ namespace EdlWPF
         private string _macaddress;
         private string _location;
         private string _driver;
+        private int _computerid;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int PrinterID
@@ -101,6 +103,11 @@ namespace EdlWPF
         {
             get { return _location; }
             set { _location = value; RaisePropertyChanged("Location"); }
+        }
+        public int ComputerID
+        {
+            get { return _computerid; }
+            set { _computerid = value; RaisePropertyChanged("ComputerID"); }
         }
     }
     #endregion
