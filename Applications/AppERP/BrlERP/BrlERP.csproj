@@ -59,6 +59,7 @@
     <Compile Include="Acreedores\brPRepAccounts.cs" />
     <Compile Include="Acreedores\brPRepInvoices.cs" />
     <Compile Include="Acreedores\brPRepPayments.cs" />
+    <Compile Include="Acreedores\brPAccountControl.cs" />
     <Compile Include="Acreedores\brSubAccounts.cs" />
     <Compile Include="Acreedores\brSupplierGroups.cs" />
     <Compile Include="Acreedores\brSuppliers.cs" />

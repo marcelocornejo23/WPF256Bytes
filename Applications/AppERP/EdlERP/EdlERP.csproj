@@ -50,6 +50,7 @@
     <Compile Include="Acreedores\cmPDocInvDocs.cs" />
     <Compile Include="Acreedores\cmPPayments.cs" />
     <Compile Include="Acreedores\cmPDocPayments.cs" />
+    <Compile Include="Acreedores\cmPAccountControl.cs" />
     <Compile Include="Acreedores\cmSubAccounts.cs" />
     <Compile Include="Acreedores\cmSupplierGroups.cs" />
     <Compile Include="Contabilidad\enDocRetencion.cs" />

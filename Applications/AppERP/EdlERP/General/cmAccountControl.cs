@@ -669,6 +669,15 @@ namespace EdlERP.General
             get { return _docval; }
             set { _docval = value; RaisePropertyChanged("DocVal"); }
         }
+        public bool IsValPay
+        {
+            get
+            {
+                return _docval.Contains("CHEQUE") ||
+                    _docval.Contains("EFECTIVO") ||
+                    _docval.Contains("TRANSFER") ? true : false;
+            }
+        }
         public decimal Amount
         {
             get { return _amount; }

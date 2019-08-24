@@ -55,6 +55,7 @@
     <Compile Include="Acreedores\daPRepInvoices.cs" />
     <Compile Include="Acreedores\daPRepPayments.cs" />
     <Compile Include="Acreedores\daPUserAccess.cs" />
+    <Compile Include="Acreedores\daPAccountControl.cs" />
     <Compile Include="Acreedores\daSubAccounts.cs" />
     <Compile Include="Acreedores\daSupplierGroups.cs" />
     <Compile Include="Acreedores\daSuppliers.cs" />

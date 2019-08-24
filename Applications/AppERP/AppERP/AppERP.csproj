@@ -486,6 +486,12 @@
     <Compile Include="UserControls\Acreedores\cnRegsPUserAccess.xaml.cs">
       <DependentUpon>cnRegsPUserAccess.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Acreedores\cnRegsPAccountControl.xaml.cs">
+      <DependentUpon>cnRegsPAccountControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Acreedores\cnRegsPAccPayControl.xaml.cs">
+      <DependentUpon>cnRegsPAccPayControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Acreedores\cnRegSupplier.xaml.cs">
       <DependentUpon>cnRegSupplier.xaml</DependentUpon>
     </Compile>
@@ -896,6 +902,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Acreedores\cnRegsPUserAccess.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Acreedores\cnRegsPAccountControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Acreedores\cnRegsPAccPayControl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
