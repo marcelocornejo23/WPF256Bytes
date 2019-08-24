@@ -34,6 +34,12 @@ Return
 				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='TIPOS DE VENTAS' 
 					and a.InvTypeID=b.EntityID
+				Where b.UnLocked=0
+			Union
+			Select InvTypeID From [sal].[InvTypes] a
+				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+					and b.GroupName='TIPOS DE VENTAS' 
+					and a.InvTypeID=b.EntityID
 					and b.UnLocked=1
 				Left Outer Join [sal].[UserAccess] c On c.UserName=@UserLog
 					and c.GroupName='TIPOS DE VENTAS' 
@@ -42,6 +48,12 @@ Return
 		Union
 		Select Distinct CustomerID From [sal].[Customers] Where CustTypeID In 
 			(Select CustTypeID From [sal].[CustomerTypes] a
+				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+					and b.GroupName='TIPOS DE CLIENTES' 
+					and a.CustTypeID=b.EntityID
+				Where b.UnLocked=0
+			Union
+			Select CustTypeID From [sal].[CustomerTypes] a
 				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='TIPOS DE CLIENTES' 
 					and a.CustTypeID=b.EntityID
@@ -56,6 +68,12 @@ Return
 				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='REPRESENTANTES COMERCIALES' 
 					and a.SPersonID=b.EntityID
+				Where b.UnLocked=0
+			Union
+			Select SPersonID From [sal].[SalesPersons] a
+				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+					and b.GroupName='REPRESENTANTES COMERCIALES' 
+					and a.SPersonID=b.EntityID
 					and b.UnLocked=1
 				Left Outer Join [sal].[UserAccess] c On c.UserName=@UserLog
 					and c.GroupName='REPRESENTANTES COMERCIALES' 
@@ -67,6 +85,12 @@ Return
 				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='AGENTES DE VENTA' 
 					and a.UserID=b.EntityID
+				Where b.UnLocked=0
+			Union
+			Select UserID From [sal].[SalesManagers] a
+				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+					and b.GroupName='AGENTES DE VENTA' 
+					and a.UserID=b.EntityID
 					and b.UnLocked=1
 				Left Outer Join [sal].[UserAccess] c On c.UserName=@UserLog
 					and c.GroupName='AGENTES DE VENTA' 
@@ -75,6 +99,12 @@ Return
 		Union
 		Select Distinct CustomerID From [sal].[Customers] Where SPersonID In 
 			(Select UserID From [sal].[AccountsManagers] a
+				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+					and b.GroupName='AGENTES DE CUENTA' 
+					and a.UserID=b.EntityID
+				Where b.UnLocked=0
+			Union
+			Select UserID From [sal].[AccountsManagers] a
 				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='AGENTES DE CUENTA' 
 					and a.UserID=b.EntityID
@@ -114,6 +144,12 @@ Return
 			Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 				and b.GroupName='TIPOS DE CLIENTES' 
 				and a.CustTypeID=b.EntityID
+			Where b.UnLocked=0
+		Union
+		Select CustTypeID From [sal].[CustomerTypes] a
+			Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+				and b.GroupName='TIPOS DE CLIENTES' 
+				and a.CustTypeID=b.EntityID
 				and b.UnLocked=1
 			Left Outer Join [sal].[UserAccess] c On c.UserName=@UserLog
 				and c.GroupName='TIPOS DE CLIENTES' 
@@ -133,6 +169,12 @@ Return
 (	Select SPersonID From 
 	(
 		(Select SPersonID From [sal].[SalesPersons] a
+			Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+				and b.GroupName='REPRESENTANTES COMERCIALES' 
+				and a.SPersonID=b.EntityID
+			Where b.UnLocked=0
+		Union
+		Select SPersonID From [sal].[SalesPersons] a
 			Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 				and b.GroupName='REPRESENTANTES COMERCIALES' 
 				and a.SPersonID=b.EntityID
@@ -158,6 +200,12 @@ Return
 			Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 				and b.GroupName='AGENTES DE VENTA' 
 				and a.UserID=b.EntityID
+			Where b.UnLocked=0
+		Union
+		Select UserID From [sal].[SalesManagers] a
+			Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+				and b.GroupName='AGENTES DE VENTA' 
+				and a.UserID=b.EntityID
 				and b.UnLocked=1
 			Left Outer Join [sal].[UserAccess] c On c.UserName=@UserLog
 				and c.GroupName='AGENTES DE VENTA' 
@@ -177,6 +225,12 @@ Return
 (	Select UserID From 
 	(
 		(Select UserID From [sal].[AccountsManagers] a
+			Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+				and b.GroupName='AGENTES DE CUENTA' 
+				and a.UserID=b.EntityID
+			Where b.UnLocked=0
+		Union
+		Select UserID From [sal].[AccountsManagers] a
 			Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 				and b.GroupName='AGENTES DE CUENTA' 
 				and a.UserID=b.EntityID

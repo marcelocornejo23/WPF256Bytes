@@ -26,6 +26,12 @@ Return
 				Left Outer Join [pur].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='TIPOS DE COMPRAS' 
 					and a.InvTypeID=b.EntityID
+				Where b.UnLocked=0
+			Union
+			Select InvTypeID From [pur].[InvTypes] a
+				Left Outer Join [pur].[UserAccess] b On b.UserName=@UserLog
+					and b.GroupName='TIPOS DE COMPRAS' 
+					and a.InvTypeID=b.EntityID
 					and b.UnLocked=1
 				Left Outer Join [pur].[UserAccess] c On c.UserName=@UserLog
 					and c.GroupName='TIPOS DE COMPRAS' 
@@ -34,6 +40,12 @@ Return
 		Union
 		Select Distinct SupplierID From [pur].[Suppliers] Where SuppTypeID In 
 			(Select SuppTypeID From [pur].[SupplierTypes] a
+				Left Outer Join [pur].[UserAccess] b On b.UserName=@UserLog
+					and b.GroupName='TIPOS DE PROVEEDORES' 
+					and a.SuppTypeID=b.EntityID
+				Where b.UnLocked=0
+			Union
+			Select SuppTypeID From [pur].[SupplierTypes] a
 				Left Outer Join [pur].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='TIPOS DE PROVEEDORES' 
 					and a.SuppTypeID=b.EntityID
@@ -73,6 +85,12 @@ Return
 			Left Outer Join [pur].[UserAccess] b On b.UserName=@UserLog
 				and b.GroupName='TIPOS DE PROVEEDORES' 
 				and a.SuppTypeID=b.EntityID
+			Where b.UnLocked=0
+		Union
+		Select SuppTypeID From [pur].[SupplierTypes] a
+			Left Outer Join [pur].[UserAccess] b On b.UserName=@UserLog
+				and b.GroupName='TIPOS DE PROVEEDORES' 
+				and a.SuppTypeID=b.EntityID
 				and b.UnLocked=1
 			Left Outer Join [pur].[UserAccess] c On c.UserName=@UserLog
 				and c.GroupName='TIPOS DE PROVEEDORES' 
@@ -92,6 +110,12 @@ Return
 (	Select InvTypeID From 
 	(
 		(Select InvTypeID From [pur].[InvTypes] a
+			Left Outer Join [pur].[UserAccess] b On b.UserName=@UserLog
+				and b.GroupName='TIPOS DE COMPRAS' 
+				and a.InvTypeID=b.EntityID
+			Where b.UnLocked=0
+		Union
+		Select InvTypeID From [pur].[InvTypes] a
 			Left Outer Join [pur].[UserAccess] b On b.UserName=@UserLog
 				and b.GroupName='TIPOS DE COMPRAS' 
 				and a.InvTypeID=b.EntityID
