@@ -26,6 +26,12 @@ Return
 				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='TIPOS DE CLIENTES' 
 					and a.CustTypeID=b.EntityID
+				Where b.UnLocked=0
+			Union
+			Select CustTypeID From [sal].[CustomerTypes] a
+				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+					and b.GroupName='TIPOS DE CLIENTES' 
+					and a.CustTypeID=b.EntityID
 					and b.UnLocked=1
 				Left Outer Join [sal].[UserAccess] c On c.UserName=@UserLog
 					and c.GroupName='TIPOS DE CLIENTES' 
@@ -59,6 +65,12 @@ Return
 (	Select CustTypeID From 
 	(
 		(Select CustTypeID From [sal].[CustomerTypes] a
+				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
+					and b.GroupName='TIPOS DE CLIENTES' 
+					and a.CustTypeID=b.EntityID
+				Where b.UnLocked=0
+		Union
+		Select CustTypeID From [sal].[CustomerTypes] a
 			Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 				and b.GroupName='TIPOS DE CLIENTES' 
 				and a.CustTypeID=b.EntityID
