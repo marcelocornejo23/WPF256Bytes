@@ -39,7 +39,7 @@ namespace AppDRO
         #region IniReport
         public override void IniReport()
         {
-            EdlDRO.Deudores.rfAccount obj = (EdlDRO.Deudores.rfAccount)_oEntContext;
+            Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
             obj.DateIni = DateTime.ParseExact("19980101", "yyyyMMdd", null);
             obj.DateEnd = DateTime.Now;
         }
