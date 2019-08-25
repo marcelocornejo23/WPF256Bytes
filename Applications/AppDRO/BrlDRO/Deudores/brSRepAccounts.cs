@@ -75,6 +75,7 @@ namespace BrlDRO.Deudores
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
+                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.SubAccount = dr["SubAccount"].ToString().Trim();

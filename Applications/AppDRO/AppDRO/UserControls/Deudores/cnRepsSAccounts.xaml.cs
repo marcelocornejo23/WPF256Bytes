@@ -36,12 +36,19 @@ namespace AppDRO
             InitializeComponent();
         }
 
-        #region SelReport
-        public override void SelReport(Wpf256.ucReps FormRep)
+        #region IniReport
+        public override void IniReport()
         {
             EdlDRO.Deudores.rfAccount obj = (EdlDRO.Deudores.rfAccount)_oEntContext;
             obj.DateIni = DateTime.ParseExact("19980101", "yyyyMMdd", null);
             obj.DateEnd = DateTime.Now;
+        }
+        #endregion
+
+        #region SelReport
+        public override void SelReport(Wpf256.ucReps FormRep)
+        {
+            EdlDRO.Deudores.rfAccount obj = (EdlDRO.Deudores.rfAccount)_oEntContext;
             bool GroupIsEnabled = obj.Report == 4 ? true : false;
             bool OrderIsEnabled = obj.Report == 4 ? false : true;
             DateIni.IsEnabled = obj.Report == 4 ? false : true;
@@ -139,6 +146,9 @@ namespace AppDRO
                                 grupo);
                         }
                         oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new AppDRO.Reports.Deudores.rpSAccountExp(), dt0, oCF);
                         break;
                     #endregion
@@ -202,6 +212,9 @@ namespace AppDRO
                                 grupo);
                         }
                         oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new AppDRO.Reports.Deudores.rpSAccountPen(), dt1, oCF);
                         break;
                     #endregion
@@ -261,6 +274,8 @@ namespace AppDRO
                                 grupo);
                         }
                         oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new AppERP.Reports.Deudores.rpSAccountBal(), dt3, oCF);
                         break;
                     #endregion
@@ -285,6 +300,7 @@ namespace AppDRO
                             dt4.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID, item.EntityName, item.EntityDet, item.Total, decimals);
                         }
                         oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new AppERP.Reports.Estadisticas.rpSttSumm(), dt4, oCF);
                         break;
                         #endregion
