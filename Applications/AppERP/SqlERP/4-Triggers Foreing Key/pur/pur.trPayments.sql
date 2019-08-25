@@ -171,6 +171,13 @@ Begin
 						(Select i.docid From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID
 							Where i.StdID='A' and d.StdID<>'A')
+					Update [pur].[Payments]
+						Set Amount=0,AmountVar=0
+						From [pur].[Payments]
+						Where DocID In 
+						(Select i.docid From Inserted i
+							Left Outer Join Deleted d On i.DocID=d.DocID
+							Where i.StdID='A' and d.StdID<>'A')
 					Update [acc].[RetGanancias]
 						Set StdID='A'
 						From [acc].[RetGanancias]

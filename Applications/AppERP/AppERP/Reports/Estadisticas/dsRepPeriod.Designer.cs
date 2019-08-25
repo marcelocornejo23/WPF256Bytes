@@ -3559,10 +3559,11 @@ namespace AppERP.Reports.Estadisticas {
                 base.Columns.Add(this.columnTotal);
                 this.columnDecimals = new global::System.Data.DataColumn("Decimals", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDecimals);
+                this.columnParentID.MaxLength = 5;
                 this.columnParentName.MaxLength = 100;
+                this.columnEntityID.MaxLength = 5;
                 this.columnEntityName.MaxLength = 100;
                 this.columnEntityDet.MaxLength = 30;
-                this.columnTotal.Caption = "ENE";
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

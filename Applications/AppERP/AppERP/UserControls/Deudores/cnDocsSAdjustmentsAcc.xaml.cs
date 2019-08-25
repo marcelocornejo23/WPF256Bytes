@@ -41,7 +41,7 @@ namespace AppERP
                 def.DocLet = par.DocNums[0].DocLet;
                 def.DocPto = par.DocNums[0].DocPto;
                 def.DocNum = par.DocNums[0].DocNum;
-                def.Doc = "FC";
+                def.Doc = "NC";
                 def.DocDate = DateTime.Now;
                _oNewContext = def;
             }

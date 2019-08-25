@@ -177,8 +177,8 @@ Begin
 	Begin Try
 		Select Doc='SALDO ANTERIOR',Note='',
 			DocDate=dateadd(dd,-1,@DateIni),ExpDate=dateadd(dd,-1,@DateIni),
-			AmountDeb=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else 0 end),
-			AmountHab=sum(case when substring(a.Doc,1,2) in ('FC','ND') then 0 else a.AmountDoc end),
+			AmountDeb=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end),
+			AmountHab=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end),
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
@@ -202,8 +202,8 @@ Begin
 				then a.AmountDoc else a.AmountDoc*-1 end)>0
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else 0 end,
-			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then 0 else a.AmountDoc end,
+			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end,
+			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
@@ -217,14 +217,36 @@ Begin
 				and x.SupplierID=y.SuppPayID
 			Left Outer Join [pur].[Suppliers] z On y.SuppPayID=z.SupplierID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
-				and substring(a.Doc,1,2)<>'OP'
+				and substring(a.Doc,1,2)<>'OP' and substring(a.Doc,3,1)<>'X'
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			AmountDeb=0,AmountHab=a.AmountDoc,
+			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end,
+			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
+			a.SupplierID,SupplierName=isnull(b.Name,''),
+			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			ProvinceName=isnull(c.ProvinceName,''),
+			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
+			From [pur].[Accounts] a
+			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
+			Left Outer Join [pur].[AdjustmentsAcc] x On a.DocID=x.DocID
+			Left Outer Join [pur].[SubAccounts] y On a.SupplierID=y.SupplierID
+				and x.SupplierID=y.SuppPayID
+			Left Outer Join [pur].[Suppliers] z On y.SuppPayID=z.SupplierID
+			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+				and substring(a.Doc,1,2)<>'OP' and substring(a.Doc,3,1)='X'
+				and (@SupplierID=0 or @SupplierID=a.SupplierID)
+				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
+				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
+		Union
+		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
+			AmountDeb=a.AmountPan,AmountHab=a.AmountDoc,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),

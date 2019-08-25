@@ -191,13 +191,15 @@ namespace Wpf256
         public static string DecimalFormat(decimal Value, int MaxLength, int DecLength)
         {
             string result = "";
+            string point = DecLength == 0 ? "" : ".";
+            MaxLength = DecLength == 0 ? MaxLength : MaxLength - 1;
             decimal ent = Math.Truncate(Value);
-            decimal dec = Math.Truncate((Value - ent) * 100);
-            int declength = dec.ToString().Length;
+            int pot = Convert.ToInt32(Math.Pow(10, DecLength));
+            int dec = Convert.ToInt32((Value - ent) * pot);
+            dec = dec < 0 ? dec * -1 : dec;
             string Ent = LSpace(ent.ToString().Trim(), MaxLength - DecLength);
-            string Dec = declength > DecLength ? dec.ToString().Substring(0, DecLength) :
-                dec.ToString().Trim() + StrZero(0, DecLength - declength);
-            result = Ent + Dec;
+            string Dec = DecLength == 0 ? "" : StrZero(dec, DecLength);
+            result = Ent + point + Dec;
             return result;
         }
 

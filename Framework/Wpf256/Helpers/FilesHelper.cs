@@ -49,10 +49,10 @@ namespace Wpf256
             }
         }
 
-        public static string ZipFolder(string SourceFolder, string TargetFolder, 
-            string FileName, string Extension="ZIP", 
+        public static string ZipFolder(string SourceFolder, string TargetFolder,
+            string FileName, string Extension = "ZIP",
             string DateFolderType = "", string DateFileType = "",
-            bool ClearFolder=false)
+            bool ClearFolder = false)
         {
             string pathFile = "";
             try
@@ -148,7 +148,7 @@ namespace Wpf256
                 {
                     File.Delete(FilePath);
                 }
-              }
+            }
             catch (Exception ex)
             {
                 throw ex;
@@ -217,7 +217,7 @@ namespace Wpf256
                         BaseHelper.DateToDD(Date) + "\\";
                     break;
             }
-            if (PathFolder.Substring(PathFolder.Length - 2, 2)!="\\")
+            if (PathFolder.Substring(PathFolder.Length - 2, 2) != "\\")
             {
                 PathFolder = PathFolder + "\\";
             }
@@ -280,7 +280,7 @@ namespace Wpf256
             bool WriteHeader = false, bool WriteSchema = false,
             bool FixColumnLength = true, string Separator = "")
         {
-            string[] RetVal = new string[WriteSchema?2:1];
+            string[] RetVal = new string[WriteSchema ? 2 : 1];
             StreamWriter sw = null;
             try
             {
@@ -299,11 +299,35 @@ namespace Wpf256
                             if (dt.Columns[j].Caption == cf[k].Caption)
                             {
                                 colFormat.MaxLength = cf[k].MaxLength;
-                                colFormat.DecimalPrecision = cf[k].DecimalPrecision;
+                                colFormat.DecimalPrecision = cf[k].Format == "I" ? 0 : cf[k].DecimalPrecision;
                                 colFormat.Format = cf[k].Format;
                                 colFormat.Note = cf[k].Note;
                                 break;
                             }
+                        }
+                    }
+                    if (colFormat.MaxLength < 0)
+                    {
+                        switch (colFormat.DataType.ToString().Replace("System.", ""))
+                        {
+                            case "DateTime":
+                                // si quisiera mostrar un datetime con las horas deberia especficicarlo
+                                // al estar por defecto determinado que se muestre dd/mm/yy evita que
+                                // deba definir el formato mas habitual para este tipo de datos
+                                colFormat.Format = "D";
+                                colFormat.MaxLength = 8;
+                                break;
+                            case "Int16":
+                            case "Int32":
+                            case "Int64":
+                                colFormat.DecimalPrecision = 0;
+                                colFormat.MaxLength = 5;
+                                break;
+                            case "Decimal":
+                                colFormat.Format = "N";
+                                colFormat.MaxLength = 15;
+                                colFormat.DecimalPrecision = 2;
+                                break;
                         }
                     }
                     sf.Add(colFormat);
@@ -331,7 +355,12 @@ namespace Wpf256
                     {
                         string ColumnName = dt.Columns[i].ColumnName;
                         string DataType = dt.Columns[i].DataType.ToString().ToUpper().Replace("SYSTEM.", "").Replace("DECIMAL", "NUMERIC");
-                        int MaxLength = sf.Where(x => x.Caption == ColumnName).First().MaxLength;
+                        int MaxLength = 0;
+                        try
+                        {
+                            MaxLength = sf.Where(x => x.Caption == ColumnName).First().MaxLength;
+                        }
+                        catch { }
                         if (MaxLength > 0)
                         {
                             string Format = "";
@@ -391,7 +420,7 @@ namespace Wpf256
                         if (FixColumnLength)
                         {
                             MaxLength = sf.Where(x => x.Caption == ColumnName).First().MaxLength;
-                            if(MaxLength!=8000)
+                            if (MaxLength != 8000 && MaxLength > 0)
                                 ColumnName = BaseHelper.RSpace(ColumnName, MaxLength);
                         }
                         string separator = i == dt.Columns.Count - 1 ? "" : Separator;
@@ -407,29 +436,32 @@ namespace Wpf256
                     {
                         string ColumnValue = array[i].ToString();
                         int MaxLength = sf[i].MaxLength;
-                        string Format = sf[i].Format;
-                        switch (Format)
-                        {
-                            case "N":
-                                ColumnValue = BaseHelper.DecimalFormat(BaseHelper.ConvertToDecimal(ColumnValue), MaxLength, sf[i].DecimalPrecision);
-                                break;
-                            case "Z":
-                                ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), MaxLength);
-                                break;
-                            case "D":
-                                ColumnValue = ColumnValue.Substring(0, 6) + ColumnValue.Substring(8, 2);
-                                break;
-                            case "T":
-                                ColumnValue = ColumnValue.Substring(0, 6) + ColumnValue.Substring(8, 2) +
-                                    ColumnValue.Substring(10, 9);
-                                break;
-                        }
-                        if (FixColumnLength & MaxLength!=8000)
-                            ColumnValue = Format == "N" ? BaseHelper.LSpace(ColumnValue, MaxLength) :
-                                BaseHelper.RSpace(ColumnValue, MaxLength);
-                        string separator = i == array.Length - 1 ? "" : Separator;
                         if (MaxLength > 0)
+                        {
+                            string Format = sf[i].Format;
+                            switch (Format)
+                            {
+                                case "N":
+                                case "I":
+                                    ColumnValue = BaseHelper.DecimalFormat(BaseHelper.ConvertToDecimal(ColumnValue), MaxLength, sf[i].DecimalPrecision);
+                                    break;
+                                case "Z":
+                                    ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), MaxLength, true);
+                                    break;
+                                case "D":
+                                    ColumnValue = ColumnValue.Substring(0, 6) + ColumnValue.Substring(8, 2);
+                                    break;
+                                case "T":
+                                    ColumnValue = ColumnValue.Substring(0, 6) + ColumnValue.Substring(8, 2) +
+                                        ColumnValue.Substring(10, 9);
+                                    break;
+                            }
+                            if (FixColumnLength & MaxLength != 8000)
+                                ColumnValue = Format == "N" ? BaseHelper.LSpace(ColumnValue, MaxLength) :
+                                    BaseHelper.RSpace(ColumnValue, MaxLength);
+                            string separator = i == array.Length - 1 ? "" : Separator;
                             sw.Write(ColumnValue + separator);
+                        }
                     }
                     sw.WriteLine();
                 }

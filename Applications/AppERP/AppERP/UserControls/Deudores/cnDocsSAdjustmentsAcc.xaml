@@ -50,7 +50,7 @@
                 cntIsEnabled="False"
                 cntIsGridQuery="true" cntIsRequired="True"           
                 Style="{DynamicResource genDocLetStyle}"/>
-            <local:ccCboDocs Grid.Row="0" x:Name="Doc" 
+            <local:ccCboDocsAdj Grid.Row="0" x:Name="Doc" 
                 cntTabOrder="2" valBinding="True"
                 cntMargin="155,0,0,0"
                 cntIsGridQuery="true" cntIsRequired="True"                  

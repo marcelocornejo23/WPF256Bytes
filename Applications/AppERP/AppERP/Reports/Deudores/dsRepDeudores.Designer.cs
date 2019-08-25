@@ -2047,7 +2047,6 @@ namespace AppERP.Reports.Deudores {
                 this.columnLocalidad.MaxLength = 30;
                 this.columnProvincia.MaxLength = 2;
                 this.columnSubCuenta.MaxLength = 50;
-                this.columnDebe.Caption = "Importe";
                 this.columnGrupo.MaxLength = 50;
             }
             

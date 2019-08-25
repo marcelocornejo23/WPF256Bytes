@@ -1315,7 +1315,7 @@ namespace AppERP.Reports.Finanzas {
                 this.columnTipo.MaxLength = 30;
                 this.columnComprobante.MaxLength = 15;
                 this.columnEntidadID.MaxLength = 5;
-                this.columnEntidad.MaxLength = 50;
+                this.columnEntidad.MaxLength = 100;
                 this.columnNote.MaxLength = 250;
                 this.columnReceived.MaxLength = 250;
             }
@@ -1666,7 +1666,7 @@ namespace AppERP.Reports.Finanzas {
                 this.columnNumero.MaxLength = 8;
                 this.columnBanco.MaxLength = 70;
                 this.columnEntidadID.MaxLength = 5;
-                this.columnEntidad.MaxLength = 50;
+                this.columnEntidad.MaxLength = 100;
                 this.columnComprobante1.MaxLength = 15;
                 this.columnComprobante2.MaxLength = 15;
             }

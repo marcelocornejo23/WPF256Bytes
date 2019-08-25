@@ -257,7 +257,13 @@
         <xs:element name="Summary" msprop:Generator_TableClassName="SummaryDataTable" msprop:Generator_TableVarName="tableSummary" msprop:Generator_RowChangedName="SummaryRowChanged" msprop:Generator_TablePropName="Summary" msprop:Generator_RowDeletingName="SummaryRowDeleting" msprop:Generator_RowChangingName="SummaryRowChanging" msprop:Generator_RowEvHandlerName="SummaryRowChangeEventHandler" msprop:Generator_RowDeletedName="SummaryRowDeleted" msprop:Generator_RowClassName="SummaryRow" msprop:Generator_UserTableName="Summary" msprop:Generator_RowEvArgName="SummaryRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="ParentID" msprop:Generator_ColumnVarNameInTable="columnParentID" msprop:Generator_ColumnPropNameInRow="ParentID" msprop:Generator_ColumnPropNameInTable="ParentIDColumn" msprop:Generator_UserColumnName="ParentID" type="xs:string" minOccurs="0" />
+              <xs:element name="ParentID" msprop:Generator_ColumnVarNameInTable="columnParentID" msprop:Generator_ColumnPropNameInRow="ParentID" msprop:Generator_ColumnPropNameInTable="ParentIDColumn" msprop:Generator_UserColumnName="ParentID" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="5" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
               <xs:element name="ParentName" msprop:Generator_ColumnVarNameInTable="columnParentName" msprop:Generator_ColumnPropNameInRow="ParentName" msprop:Generator_ColumnPropNameInTable="ParentNameColumn" msprop:Generator_UserColumnName="ParentName" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
@@ -265,7 +271,13 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="EntityID" msprop:Generator_ColumnVarNameInTable="columnEntityID" msprop:Generator_ColumnPropNameInRow="EntityID" msprop:Generator_ColumnPropNameInTable="EntityIDColumn" msprop:Generator_UserColumnName="EntityID" type="xs:string" minOccurs="0" />
+              <xs:element name="EntityID" msprop:Generator_ColumnVarNameInTable="columnEntityID" msprop:Generator_ColumnPropNameInRow="EntityID" msprop:Generator_ColumnPropNameInTable="EntityIDColumn" msprop:Generator_UserColumnName="EntityID" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="5" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
               <xs:element name="EntityName" msprop:Generator_ColumnVarNameInTable="columnEntityName" msprop:Generator_ColumnPropNameInRow="EntityName" msprop:Generator_ColumnPropNameInTable="EntityNameColumn" msprop:Generator_UserColumnName="EntityName" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
@@ -280,7 +292,7 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="Total" msdata:Caption="ENE" msprop:Generator_ColumnVarNameInTable="columnTotal" msprop:Generator_ColumnPropNameInRow="Total" msprop:Generator_ColumnPropNameInTable="TotalColumn" msprop:Generator_UserColumnName="Total" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Total" msprop:Generator_ColumnVarNameInTable="columnTotal" msprop:Generator_ColumnPropNameInRow="Total" msprop:Generator_ColumnPropNameInTable="TotalColumn" msprop:Generator_UserColumnName="Total" type="xs:decimal" minOccurs="0" />
               <xs:element name="Decimals" msprop:Generator_ColumnVarNameInTable="columnDecimals" msprop:Generator_ColumnPropNameInRow="Decimals" msprop:Generator_ColumnPropNameInTable="DecimalsColumn" msprop:Generator_UserColumnName="Decimals" type="xs:int" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>

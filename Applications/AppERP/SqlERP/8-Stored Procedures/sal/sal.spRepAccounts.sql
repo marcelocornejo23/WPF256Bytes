@@ -177,8 +177,8 @@ Begin
 	Begin Try
 		Select Doc='SALDO ANTERIOR',Note='',
 			DocDate=dateadd(dd,-1,@DateIni),ExpDate=dateadd(dd,-1,@DateIni),
-			AmountDeb=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else 0 end),
-			AmountHab=sum(case when substring(a.Doc,1,2) in ('FC','ND') then 0 else a.AmountDoc end),
+			AmountDeb=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end),
+			AmountHab=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end),
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
@@ -202,8 +202,8 @@ Begin
 				then a.AmountDoc else a.AmountDoc*-1 end)>0
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else 0 end,
-			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then 0 else a.AmountDoc end,
+			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end,
+			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
@@ -217,14 +217,36 @@ Begin
 				and x.CustomerID=y.CustPayID
 			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
-				and substring(a.Doc,1,2)<>'RE'
+				and substring(a.Doc,1,2)<>'RE'and substring(a.Doc,3,1)<>'X'
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			AmountDeb=0,AmountHab=a.AmountDoc,
+			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end,
+			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
+			a.CustomerID,CustomerName=isnull(b.Name,''),
+			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			ProvinceName=isnull(c.ProvinceName,''),
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,'')
+			From [sal].[Accounts] a
+			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
+			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
+				and x.CustomerID=y.CustPayID
+			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
+			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+				and substring(a.Doc,1,2)<>'RE'and substring(a.Doc,3,1)='X'
+				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
+		Union
+		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
+			AmountDeb=a.AmountPan,AmountHab=a.AmountDoc,
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
