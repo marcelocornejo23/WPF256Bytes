@@ -27,12 +27,12 @@ CREATE TABLE [dbo].[PermissionGroups](
 	[IsEnabled] [bit] NOT NULL,
 	[TemplateID] [int] NOT NULL,
 	[IsShortCut] [bit] NOT NULL,
-	[IsEnabledQ] [bit] NOT NULL,
-	[IsEnabledR] [bit] NOT NULL,
-	[IsEnabledI] [bit] NOT NULL,
-	[IsEnabledU] [bit] NOT NULL,
-	[IsEnabledD] [bit] NOT NULL,
-	[IsEnabledS] [bit] NOT NULL,
+	[IsEnabledQ] [bit] NULL,
+	[IsEnabledR] [bit] NULL,
+	[IsEnabledI] [bit] NULL,
+	[IsEnabledU] [bit] NULL,
+	[IsEnabledD] [bit] NULL,
+	[IsEnabledS] [bit] NULL,
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
@@ -60,18 +60,7 @@ ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [TemplateID]
 GO
 ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsShortCut]
 GO
-ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsEnabledQ]
-GO
-ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsEnabledR]
-GO
-ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsEnabledI]
-GO
-ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsEnabledU]
-GO
-ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsEnabledD]
-GO
-ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsEnabledS]
-GO
+
 ALTER TABLE [dbo].[PermissionGroups] ADD  CONSTRAINT [DF_dbo.PermissionGroups_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO

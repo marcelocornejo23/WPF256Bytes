@@ -164,4 +164,7 @@
   <ItemGroup>
     <None Include="z-Deploy\256ZZZ.05.sp.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\dbo.tbAccessFilters.sql" />
+  </ItemGroup>
 </Project>
