@@ -1492,10 +1492,6 @@ namespace AppWPF.Reports {
             
             private global::System.Data.DataColumn columnMenu;
             
-            private global::System.Data.DataColumn columnPersonalizado;
-            
-            private global::System.Data.DataColumn columnFiltrado;
-            
             private global::System.Data.DataColumn columnTemplate;
             
             private global::System.Data.DataColumn columnAccesoDirecto;
@@ -1513,6 +1509,10 @@ namespace AppWPF.Reports {
             private global::System.Data.DataColumn columnEliminar;
             
             private global::System.Data.DataColumn columnEstado;
+            
+            private global::System.Data.DataColumn columnFiltrado;
+            
+            private global::System.Data.DataColumn columnPersonalizado;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
@@ -1584,22 +1584,6 @@ namespace AppWPF.Reports {
             public global::System.Data.DataColumn MenuColumn {
                 get {
                     return this.columnMenu;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn PersonalizadoColumn {
-                get {
-                    return this.columnPersonalizado;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn FiltradoColumn {
-                get {
-                    return this.columnFiltrado;
                 }
             }
             
@@ -1677,6 +1661,22 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn FiltradoColumn {
+                get {
+                    return this.columnFiltrado;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn PersonalizadoColumn {
+                get {
+                    return this.columnPersonalizado;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -1718,8 +1718,6 @@ namespace AppWPF.Reports {
                         string Nivel, 
                         string Modulo, 
                         string Menu, 
-                        string Personalizado, 
-                        string Filtrado, 
                         string Template, 
                         string AccesoDirecto, 
                         string Visible, 
@@ -1728,7 +1726,9 @@ namespace AppWPF.Reports {
                         string Reportes, 
                         string Modificar, 
                         string Eliminar, 
-                        string Estado) {
+                        string Estado, 
+                        string Filtrado, 
+                        string Personalizado) {
                 dtPermissionsRow rowdtPermissionsRow = ((dtPermissionsRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Usuario,
@@ -1736,8 +1736,6 @@ namespace AppWPF.Reports {
                         Nivel,
                         Modulo,
                         Menu,
-                        Personalizado,
-                        Filtrado,
                         Template,
                         AccesoDirecto,
                         Visible,
@@ -1746,7 +1744,9 @@ namespace AppWPF.Reports {
                         Reportes,
                         Modificar,
                         Eliminar,
-                        Estado};
+                        Estado,
+                        Filtrado,
+                        Personalizado};
                 rowdtPermissionsRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtPermissionsRow);
                 return rowdtPermissionsRow;
@@ -1774,8 +1774,6 @@ namespace AppWPF.Reports {
                 this.columnNivel = base.Columns["Nivel"];
                 this.columnModulo = base.Columns["Modulo"];
                 this.columnMenu = base.Columns["Menu"];
-                this.columnPersonalizado = base.Columns["Personalizado"];
-                this.columnFiltrado = base.Columns["Filtrado"];
                 this.columnTemplate = base.Columns["Template"];
                 this.columnAccesoDirecto = base.Columns["AccesoDirecto"];
                 this.columnVisible = base.Columns["Visible"];
@@ -1785,6 +1783,8 @@ namespace AppWPF.Reports {
                 this.columnModificar = base.Columns["Modificar"];
                 this.columnEliminar = base.Columns["Eliminar"];
                 this.columnEstado = base.Columns["Estado"];
+                this.columnFiltrado = base.Columns["Filtrado"];
+                this.columnPersonalizado = base.Columns["Personalizado"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1800,10 +1800,6 @@ namespace AppWPF.Reports {
                 base.Columns.Add(this.columnModulo);
                 this.columnMenu = new global::System.Data.DataColumn("Menu", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnMenu);
-                this.columnPersonalizado = new global::System.Data.DataColumn("Personalizado", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnPersonalizado);
-                this.columnFiltrado = new global::System.Data.DataColumn("Filtrado", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnFiltrado);
                 this.columnTemplate = new global::System.Data.DataColumn("Template", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTemplate);
                 this.columnAccesoDirecto = new global::System.Data.DataColumn("AccesoDirecto", typeof(string), null, global::System.Data.MappingType.Element);
@@ -1822,13 +1818,15 @@ namespace AppWPF.Reports {
                 base.Columns.Add(this.columnEliminar);
                 this.columnEstado = new global::System.Data.DataColumn("Estado", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEstado);
+                this.columnFiltrado = new global::System.Data.DataColumn("Filtrado", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFiltrado);
+                this.columnPersonalizado = new global::System.Data.DataColumn("Personalizado", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPersonalizado);
                 this.columnUsuario.MaxLength = 20;
                 this.columnGrupo.MaxLength = 30;
                 this.columnNivel.MaxLength = 30;
                 this.columnModulo.MaxLength = 30;
                 this.columnMenu.MaxLength = 50;
-                this.columnPersonalizado.MaxLength = 1;
-                this.columnFiltrado.MaxLength = 20;
                 this.columnTemplate.MaxLength = 30;
                 this.columnAccesoDirecto.MaxLength = 1;
                 this.columnVisible.MaxLength = 1;
@@ -1838,6 +1836,8 @@ namespace AppWPF.Reports {
                 this.columnModificar.MaxLength = 1;
                 this.columnEliminar.MaxLength = 1;
                 this.columnEstado.MaxLength = 1;
+                this.columnFiltrado.MaxLength = 1;
+                this.columnPersonalizado.MaxLength = 1;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3517,38 +3517,6 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string Personalizado {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtPermissions.PersonalizadoColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Personalizado\' in table \'dtPermissions\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtPermissions.PersonalizadoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string Filtrado {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtPermissions.FiltradoColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Filtrado\' in table \'dtPermissions\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtPermissions.FiltradoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string Template {
                 get {
                     try {
@@ -3693,6 +3661,38 @@ namespace AppWPF.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Filtrado {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPermissions.FiltradoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Filtrado\' in table \'dtPermissions\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPermissions.FiltradoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Personalizado {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPermissions.PersonalizadoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Personalizado\' in table \'dtPermissions\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPermissions.PersonalizadoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsUsuarioNull() {
                 return this.IsNull(this.tabledtPermissions.UsuarioColumn);
             }
@@ -3749,30 +3749,6 @@ namespace AppWPF.Reports {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetMenuNull() {
                 this[this.tabledtPermissions.MenuColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsPersonalizadoNull() {
-                return this.IsNull(this.tabledtPermissions.PersonalizadoColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetPersonalizadoNull() {
-                this[this.tabledtPermissions.PersonalizadoColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsFiltradoNull() {
-                return this.IsNull(this.tabledtPermissions.FiltradoColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetFiltradoNull() {
-                this[this.tabledtPermissions.FiltradoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3881,6 +3857,30 @@ namespace AppWPF.Reports {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEstadoNull() {
                 this[this.tabledtPermissions.EstadoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsFiltradoNull() {
+                return this.IsNull(this.tabledtPermissions.FiltradoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetFiltradoNull() {
+                this[this.tabledtPermissions.FiltradoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsPersonalizadoNull() {
+                return this.IsNull(this.tabledtPermissions.PersonalizadoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetPersonalizadoNull() {
+                this[this.tabledtPermissions.PersonalizadoColumn] = global::System.Convert.DBNull;
             }
         }
         

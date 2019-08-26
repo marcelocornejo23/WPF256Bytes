@@ -35,7 +35,7 @@ namespace EdlWPF
         public string UserProfileName;
         public string UserLevelName;
         public string TemplateName;
-        public string AccessFilterName;
+        public bool IsFilter;
         public bool IsCustom;
         public int UserID
         {
@@ -173,7 +173,7 @@ namespace EdlWPF
         private bool? _isenableds;
         private string _note;
         private bool _iscustom;
-        private string _accessfiltername;
+        private bool _isfilter;
         private string _parentcontrol;
 
         #region Validation Unique
@@ -258,11 +258,6 @@ namespace EdlWPF
         {
             get { return _submenu; }
             set { _submenu = value; RaisePropertyChanged("PadName"); }
-        }
-        public string AccessFilterName
-        {
-            get { return _accessfiltername; }
-            set { _accessfiltername = value; RaisePropertyChanged("AccessFilterName"); }
         }
         public string ParentControl
         {
@@ -399,6 +394,23 @@ namespace EdlWPF
                 return !String.IsNullOrEmpty(Note) ? "green" : "";
             }
         }
+        public bool IsFilter
+        {
+            get { return _isfilter; }
+            set
+            {
+                _isfilter = value;
+                RaisePropertyChanged("IsFilter");
+                RaisePropertyChanged("Flag2");
+            }
+        }
+        public string Flag2
+        {
+            get
+            {
+                return IsFilter ? "yellow" : "";
+            }
+        }
         public bool IsCustom
         {
             get { return _iscustom; }
@@ -406,10 +418,10 @@ namespace EdlWPF
             {
                 _iscustom = value;
                 RaisePropertyChanged("IsCustom");
-                RaisePropertyChanged("Flag2");
+                RaisePropertyChanged("Flag3");
             }
         }
-        public string Flag2
+        public string Flag3
         {
             get
             {
