@@ -104,7 +104,6 @@ namespace AppDRO
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.GlnActive),
                         oEnt.ATypeName, Grupo);
                 }
-                oCF.Clear();
                 FormRep.BuildReport(new Reports.Acreedores.rpSuppliers(), dt, oCF);
             }
             catch (Exception exCmd)

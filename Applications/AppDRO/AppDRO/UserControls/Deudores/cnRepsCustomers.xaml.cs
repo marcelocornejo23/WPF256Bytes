@@ -130,7 +130,6 @@ namespace AppDRO
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.GlnActive),
                         oEnt.ATypeName, Grupo);
                 }
-                oCF.Clear();
                 FormRep.BuildReport(new Reports.Deudores.rpCustomers(), dt, oCF);
             }
             catch (Exception exCmd)
@@ -139,6 +138,5 @@ namespace AppDRO
             }
         }
         #endregion
-
     }
 }

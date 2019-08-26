@@ -86,7 +86,6 @@ namespace AppDRO
                                 oEnt.ProductName, oEnt.Detail, oEnt.ExpDate, oEnt.StockName, 
                                 oEnt.WareHName, oEnt.Units, Grupo);
                         }
-                        oCF.Clear();
                         //FormRep.BuildReport(new Reports.Productos.rpStockExpsPro(), dt0, oCF);
                         break;
                     case 1:
@@ -137,7 +136,6 @@ namespace AppDRO
                                 oEnt.ProductName, oEnt.Detail, oEnt.ExpDate, oEnt.TraceCode, 
                                 oEnt.StockName, oEnt.WareHName, oEnt.Units, Grupo);
                         }
-                        oCF.Clear();
                         //FormRep.BuildReport(new Reports.Productos.rpStockExpsSer(), dt1, oCF);
                         break;
                 }

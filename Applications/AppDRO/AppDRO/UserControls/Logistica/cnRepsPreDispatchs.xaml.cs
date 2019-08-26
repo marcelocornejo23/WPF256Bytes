@@ -30,6 +30,8 @@ namespace AppDRO
             ReportTypes.Add(new Edl256.edReportType { Name = "PREDESPACHOS PENDIENTES" });
             InitializeComponent();
         }
+
+        #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
             try
@@ -67,7 +69,6 @@ namespace AppDRO
                                 oEnt.BoxDes,
                                 oEnt.BoxFal);
                         }
-                        oCF.Clear();
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Bultos", MaxLength = 3, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "BultosDespachados", MaxLength = 3, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "BultosFaltantes", MaxLength = 3, Format = "Z" });
@@ -111,7 +112,6 @@ namespace AppDRO
                                 oEnt.DocsCount,
                                 oEnt.Docs);
                         }
-                        oCF.Clear();
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DespachoFecha", MaxLength = 17, Format = "T" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "GuiaFecha", MaxLength = 8, Format = "D" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Bultos", MaxLength = 3, Format = "Z" });
@@ -127,6 +127,7 @@ namespace AppDRO
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
+        #endregion
 
         #region SelReport
         public override void SelReport(Wpf256.ucReps FormRep)

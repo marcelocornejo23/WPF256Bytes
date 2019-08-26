@@ -82,15 +82,14 @@ namespace AppDRO
                     dt.AdddtProductsRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                         oEnt.Name, oEnt.Detail,
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
-                        oEnt.BarCode,oEnt.Troquel,oEnt.Certificate,oEnt.Gtin,
-                        oEnt.CTempName,oEnt.LaboratoryName,oEnt.DrugName,
+                        oEnt.BarCode, oEnt.Troquel, oEnt.Certificate, oEnt.Gtin,
+                        oEnt.CTempName, oEnt.LaboratoryName, oEnt.DrugName,
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.Serialized),
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.Labelled),
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.SNTInf),
-                        Wpf256.BaseHelper.StrZero(oEnt.AlfaBetaID, 5),Grupo);
+                        Wpf256.BaseHelper.StrZero(oEnt.AlfaBetaID, 5), Grupo);
                 }
-                oCF.Clear();
-                //FormRep.BuildReport(new Reports.Productos.rpProducts(), dt, oCF);
+                //FormRep.BuildReport(new Reports.Productos.rpProducts(), dt, oCF);            
             }
             catch (Exception exCmd)
             {

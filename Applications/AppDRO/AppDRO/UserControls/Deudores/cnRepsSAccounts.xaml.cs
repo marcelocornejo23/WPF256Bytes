@@ -145,7 +145,6 @@ namespace AppDRO
                                 AmountSum,
                                 grupo);
                         }
-                        oCF.Clear();
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
@@ -211,7 +210,6 @@ namespace AppDRO
                                 AmountSum,
                                 grupo);
                         }
-                        oCF.Clear();
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
@@ -273,7 +271,6 @@ namespace AppDRO
                                 AmountSum,
                                 grupo);
                         }
-                        oCF.Clear();
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new AppERP.Reports.Deudores.rpSAccountBal(), dt3, oCF);
@@ -299,7 +296,6 @@ namespace AppDRO
                         {
                             dt4.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID, item.EntityName, item.EntityDet, item.Total, decimals);
                         }
-                        oCF.Clear();
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new AppERP.Reports.Estadisticas.rpSttSumm(), dt4, oCF);
                         break;

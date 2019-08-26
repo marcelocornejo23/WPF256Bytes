@@ -57,7 +57,6 @@ namespace AppDRO
                                 item.ProductName, item.Detail, item.ProductName.TrimEnd()+" "+item.Detail.TrimEnd(),
                                 item.lote, item.vencimiento,"");
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Trazabilidad.rpTransacInfDet(), dt0, oCF);
                         break;
                 }

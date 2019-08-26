@@ -159,7 +159,6 @@ namespace AppDRO
                                 Wpf256.BaseHelper.StrZero(oEnt.LogAgentID, 5), oEnt.LogAgentName,
                                 oEnt.UpdUser);
                         }
-                        oCF.Clear();
                         //FormRep.BuildReport(new Reports.Stock.rpStockMovProB(), dt10, oCF);
                         break;
                         #endregion
@@ -213,7 +212,6 @@ namespace AppDRO
                                         oEnt.ProductName, oEnt.Detail, oEnt.StockName,
                                         oEnt.WareHName, oEnt.Units, Grupo);
                                 }
-                                oCF.Clear();
                                 //if(obj.Detail==0)
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockUniWgPro(), dt, oCF);
                                 //else
@@ -266,7 +264,6 @@ namespace AppDRO
                                         oEnt.ProductName, oEnt.Detail, oEnt.ExpDate, oEnt.StockName,
                                         oEnt.WareHName, oEnt.Units, Grupo);
                                 }
-                                oCF.Clear();
                                 //if(obj.Detail==0)
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockUniWgExp(), dt, oCF);
                                 //else
@@ -319,7 +316,6 @@ namespace AppDRO
                                         oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.ExpDate, oEnt.StockName,
                                         oEnt.WareHName, oEnt.Units, Grupo);
                                 }
-                                oCF.Clear();
                                 //if(obj.Detail==0)
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockUniWgBat(), dt, oCF);
                                 //else
@@ -380,7 +376,6 @@ namespace AppDRO
                                         oEnt.TotUPrice, oEnt.TotDPrice, oEnt.TotLastCost, oEnt.TotAverageCost,
                                         Grupo);
                                 }
-                                oCF.Clear();
                                 //if(obj.Detail==0)
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockValWgPro(), dt, oCF);
                                 //else
@@ -436,7 +431,6 @@ namespace AppDRO
                                         oEnt.TotUPrice, oEnt.TotDPrice, oEnt.TotLastCost, oEnt.TotAverageCost,
                                         Grupo);
                                 }
-                                oCF.Clear();
                                 //if(obj.Detail==0)
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockValWgExp(), dt, oCF);
                                 //else
@@ -492,7 +486,6 @@ namespace AppDRO
                                         oEnt.TotUPrice, oEnt.TotDPrice, oEnt.TotLastCost, oEnt.TotAverageCost,
                                         Grupo);
                                 }
-                                oCF.Clear();
                                 //if(obj.Detail==0)
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockValWgBat(), dt, oCF);
                                 //else

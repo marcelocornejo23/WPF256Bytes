@@ -60,7 +60,6 @@ namespace AppDRO
                                 item.ProductName, item.Detail, item.ProductName.TrimEnd() + " " + item.Detail.TrimEnd(), 
                                 item.lote, item.vencimiento, item.ErrState);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Trazabilidad.rpTransacErrDet(), dt0, oCF);
                         break;
                     case 1:
@@ -72,7 +71,6 @@ namespace AppDRO
                         {
                             dt1.AdddtTransacErrSumRow(item.ErrState, item.ErrorID, item.Description, item.Doc, item.Series);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Trazabilidad.rpTransacErrSum(), dt1, oCF);
                         break;
                 }

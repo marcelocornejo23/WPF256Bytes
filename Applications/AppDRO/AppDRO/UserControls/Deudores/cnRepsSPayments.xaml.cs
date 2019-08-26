@@ -121,7 +121,6 @@ namespace AppDRO
                                 item.ProvinceID,
                                 item.Amount, grupo);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new AppERP.Reports.Deudores.rpSPaymentsDet(), dt0, oCF);
                         break;
                     #endregion
@@ -144,7 +143,7 @@ namespace AppDRO
                         {
                             dt1.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID, item.EntityName, item.EntityDet, item.Total, decimals);
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new AppERP.Reports.Estadisticas.rpSttSumm(), dt1, oCF);
                         break;
                     #endregion
@@ -196,7 +195,7 @@ namespace AppDRO
                                 item.MAY, item.JUN, item.JUL, item.AGO,
                                 item.SEP, item.OCT, item.NOV, item.DIC, Total, decimals);
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new AppERP.Reports.Estadisticas.rpSttMonthly(), dt2, oCF);
                         break;
                         #endregion

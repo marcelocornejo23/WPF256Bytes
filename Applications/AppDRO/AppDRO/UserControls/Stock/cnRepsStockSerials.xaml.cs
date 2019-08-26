@@ -159,7 +159,6 @@ namespace AppDRO
                                 oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.VtoDate,
                                 oEnt.TraceCode, oEnt.UnitItem, Grupo);
                         }
-                        oCF.Clear();
                         //FormRep.BuildReport(new Reports.Productos.rpStockSerialsAct(), dt0, oCF);
                         break;
                     case 1:
@@ -178,7 +177,6 @@ namespace AppDRO
                                 Wpf256.BaseHelper.StrZero(oEnt.LogAgentID, 5), oEnt.LogAgentName,
                                 oEnt.UpdUser);
                         }
-                        oCF.Clear();
                         //FormRep.BuildReport(new Reports.Products.rpStockSerialsTra(), dt1, oCF);
                         break;
                     case 2:
@@ -198,7 +196,6 @@ namespace AppDRO
                                Wpf256.BaseHelper.StrZero(oEnt.LogAgentID, 5), oEnt.LogAgentName,
                                oEnt.UpdUser);
                         }
-                        oCF.Clear();
                         //FormRep.BuildReport(new Reports.Productos.rpStockSerialsPro(), dt2, oCF);
                         break;
                 }

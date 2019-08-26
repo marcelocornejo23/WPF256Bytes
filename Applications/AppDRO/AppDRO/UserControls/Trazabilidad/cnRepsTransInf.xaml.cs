@@ -151,7 +151,6 @@ namespace AppDRO
                                 item.MAY, item.JUN, item.JUL, item.AGO,
                                 item.SEP, item.OCT, item.NOV, item.DIC, Total, decimals);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new AppERP.Reports.Estadisticas.rpSttMonthly(), dt5, oCF);
                         break;
                     #endregion
@@ -173,7 +172,6 @@ namespace AppDRO
                                 item.ProductName, item.Detail, item.ProductName.TrimEnd() + " " + item.Detail.TrimEnd(),
                                 item.lote, item.vencimiento,"");
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Trazabilidad.rpTransacPenDet(), dt, oCF);
                         #endregion
                         break;
@@ -203,7 +201,6 @@ namespace AppDRO
                         item.ProductName, item.Detail, item.ProductName.TrimEnd() + " " + item.Detail.TrimEnd(), 
                         item.lote, item.vencimiento,"");
                 }
-                oCF.Clear();
                 FormRep.BuildReport(new Reports.Trazabilidad.rpTransacInfDet(), dt, oCF);
             }
             catch (Exception exCmd)
