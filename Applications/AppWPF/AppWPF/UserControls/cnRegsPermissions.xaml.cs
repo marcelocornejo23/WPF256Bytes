@@ -384,7 +384,6 @@ namespace AppWPF
             }
         }
         #endregion
-
         public override void Debug()
         {
             EdlWPF.rgPermission obj = (EdlWPF.rgPermission)_oEntContext;

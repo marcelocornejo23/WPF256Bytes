@@ -278,7 +278,12 @@ namespace EdlWPF
         public bool IsVisible
         {
             get { return _isvisible; }
-            set { _isvisible = value; RaisePropertyChanged("IsVisible"); }
+            set
+            {
+                _isvisible = value;
+                RaisePropertyChanged("IsVisible");
+                RaisePropertyChanged("Flag2");
+            }
         }
         public bool IsEnabled
         {
@@ -517,7 +522,7 @@ namespace EdlWPF
                     item.IsEnabledD != group.IsEnabledD || item.IsEnabledS != group.IsEnabledS)
                     isCustom = true;
                 item.IsCustom = isCustom;
-                Permissions.Where(x => x.MenuID == item.MenuID).Update(x => x.IsCustom = item.IsCustom);
+                Permissions.Where(x => x.MenuID == item.MenuID).Update(x => x.IsCustom = item.IsCustom).Update(x=> x.IsVisible=item.IsVisible);
                 if (item.IsCustom) IsCustom = true;
             }
         }
