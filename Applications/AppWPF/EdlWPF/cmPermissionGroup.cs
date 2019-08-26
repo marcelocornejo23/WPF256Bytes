@@ -160,32 +160,74 @@ namespace EdlWPF
         public bool? IsEnabledQ
         {
             get { return _isenabledq; }
-            set { _isenabledq = value; RaisePropertyChanged("IsEnabledQ"); }
+            set
+            {
+                if (ParentControl == "ucCrud" || ParentControl == "ucDocs" || ParentControl == "ucRegs")
+                    _isenabledq = value;
+                else
+                    _isenabledq = null;
+                RaisePropertyChanged("IsEnabledQ");
+            }
         }
         public bool? IsEnabledR
         {
             get { return _isenabledr; }
-            set { _isenabledr = value; RaisePropertyChanged("IsEnabledR"); }
+            set
+            {
+                if (ParentControl == "ucCrud" || ParentControl == "ucDocs")
+                    _isenabledr = value;
+                else
+                    _isenabledr = null;
+                RaisePropertyChanged("IsEnabledR");
+            }
         }
         public bool? IsEnabledI
         {
             get { return _isenabledi; }
-            set { _isenabledi = value; RaisePropertyChanged("IsEnabledI"); }
+            set
+            {
+                if (ParentControl == "ucCrud" || ParentControl == "ucDocs" || ParentControl == "ucRegs")
+                    _isenabledi = value;
+                else
+                    _isenabledi = null;
+                RaisePropertyChanged("IsEnabledI");
+            }
         }
         public bool? IsEnabledU
         {
             get { return _isenabledu; }
-            set { _isenabledu = value; RaisePropertyChanged("IsEnabledU"); }
+            set
+            {
+                if (ParentControl == "ucCrud" || ParentControl == "ucDocs" || ParentControl == "ucRegs")
+                    _isenabledu = value;
+                else
+                    _isenabledu = null;
+                RaisePropertyChanged("IsEnabledU");
+            }
         }
         public bool? IsEnabledD
         {
             get { return _isenabledd; }
-            set { _isenabledd = value; RaisePropertyChanged("IsEnabledD"); }
+            set
+            {
+                if (ParentControl == "ucCrud" || ParentControl == "ucDocs" || ParentControl == "ucRegs")
+                    _isenabledd = value;
+                else
+                    _isenabledd = null;
+                RaisePropertyChanged("IsEnabledD");
+            }
         }
         public bool? IsEnabledS
         {
             get { return _isenableds; }
-            set { _isenableds = value; RaisePropertyChanged("IsEnabledS"); }
+            set
+            {
+                if (ParentControl == "ucCrud" || ParentControl == "ucDocs")
+                    _isenableds = value;
+                else
+                    _isenableds = null;
+                RaisePropertyChanged("IsEnabledS");
+            }
         }
         public string ParentControl
         {

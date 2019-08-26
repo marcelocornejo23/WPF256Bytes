@@ -241,6 +241,7 @@ namespace BrlWPF
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.TemplateName = dr["TemplateName"].ToString().Trim();
                     oEntity.AccessFilterName = dr["AccessFilterName"].ToString().Trim();
+                    oEntity.IsCustom = Bdl256.fnHelper.ConvertToBool(dr["IsCustom"]);
                     oEntity.IsShortCut = Bdl256.fnHelper.ConvertToBool(dr["IsShortCut"]);
                     oEntity.IsVisible = Bdl256.fnHelper.ConvertToBool(dr["IsVisible"]);
                     oEntity.IsEnabled = Bdl256.fnHelper.ConvertToBool(dr["IsEnabled"]);
