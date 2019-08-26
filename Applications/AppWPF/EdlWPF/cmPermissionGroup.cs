@@ -24,13 +24,14 @@ namespace EdlWPF
         private string _userlevelname;
         private int _templateid;
         private string _templatename;
-        private bool _isenabledq;
-        private bool _isenabledr;
-        private bool _isenabledi;
-        private bool _isenabledu;
-        private bool _isenabledd;
-        private bool _isenableds;
+        private bool? _isenabledq;
+        private bool? _isenabledr;
+        private bool? _isenabledi;
+        private bool? _isenabledu;
+        private bool? _isenabledd;
+        private bool? _isenableds;
         private string _note;
+        private string _parentcontrol;
 
         #region Validation Unique
         public int UserGroupID
@@ -156,35 +157,40 @@ namespace EdlWPF
             get { return _templatename; }
             set { _templatename = value; RaisePropertyChanged("TemplateName"); }
         }
-        public bool IsEnabledQ
+        public bool? IsEnabledQ
         {
             get { return _isenabledq; }
             set { _isenabledq = value; RaisePropertyChanged("IsEnabledQ"); }
         }
-        public bool IsEnabledR
+        public bool? IsEnabledR
         {
             get { return _isenabledr; }
             set { _isenabledr = value; RaisePropertyChanged("IsEnabledR"); }
         }
-        public bool IsEnabledI
+        public bool? IsEnabledI
         {
             get { return _isenabledi; }
             set { _isenabledi = value; RaisePropertyChanged("IsEnabledI"); }
         }
-        public bool IsEnabledU
+        public bool? IsEnabledU
         {
             get { return _isenabledu; }
             set { _isenabledu = value; RaisePropertyChanged("IsEnabledU"); }
         }
-        public bool IsEnabledD
+        public bool? IsEnabledD
         {
             get { return _isenabledd; }
             set { _isenabledd = value; RaisePropertyChanged("IsEnabledD"); }
         }
-        public bool IsEnabledS
+        public bool? IsEnabledS
         {
             get { return _isenableds; }
             set { _isenableds = value; RaisePropertyChanged("IsEnabledS"); }
+        }
+        public string ParentControl
+        {
+            get { return _parentcontrol; }
+            set { _parentcontrol = value; RaisePropertyChanged("ParentControl"); }
         }
         public string Note
         {

@@ -43,7 +43,6 @@ namespace AppWPF
         {
             try
             {
-                Wpf256.InpcHelper.ResetProperties(_oEntContext);
                 PadID.IsEnabled = true;
                 dtgParent.CanUserAddRows = false;
                 btnBegin.IsEnabled = true;
@@ -180,5 +179,10 @@ namespace AppWPF
             obj.Detail.RemoveAt(dtgParent.SelectedIndex);
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlWPF.rgMenu obj = (EdlWPF.rgMenu)_oEntContext;
+        }
     }
 }

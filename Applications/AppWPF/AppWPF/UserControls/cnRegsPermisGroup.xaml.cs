@@ -165,19 +165,31 @@ namespace AppWPF
                                 ForEach(i =>
                                 {
                                     i.IsVisible = Enabled; i.IsEnabled = Enabled;
-                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
-                                    i.IsEnabledI = Enabled; i.IsEnabledU = Enabled;
-                                    i.IsEnabledD = Enabled; i.IsEnabledS = Enabled;
                                     i.IsShortCut = !Enabled ? false : i.IsShortCut;
                                 });
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs").ToList().ForEach(i => i.IsEnabledQ = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs").ToList().ForEach(i => i.IsEnabledQ = null);
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs").ToList().ForEach(i => i.IsEnabledR = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs").ToList().ForEach(i => i.IsEnabledR = null);
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs").ToList().ForEach(i => i.IsEnabledI = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs").ToList().ForEach(i => i.IsEnabledI = null);
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs").ToList().ForEach(i => i.IsEnabledU = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs").ToList().ForEach(i => i.IsEnabledU = null);
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs").ToList().ForEach(i => i.IsEnabledS = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs").ToList().ForEach(i => i.IsEnabledS = null);
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs").ToList().ForEach(i => i.IsEnabledD = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs").ToList().ForEach(i => i.IsEnabledD = null);
                             break;
                         case 1:
                             _oEntCollection.ToList().
                                 ForEach(i =>
                                 {
                                     i.IsVisible = Enabled; i.IsEnabled = Enabled;
-                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
                                 });
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs").ToList().ForEach(i => i.IsEnabledQ = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs").ToList().ForEach(i => i.IsEnabledQ = null);
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs").ToList().ForEach(i => i.IsEnabledR = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs").ToList().ForEach(i => i.IsEnabledR = null);
                             break;
                         case 3:
                             _oEntCollection.ToList().ForEach(i => i.IsVisible = Enabled);
@@ -193,22 +205,28 @@ namespace AppWPF
                             _oEntCollection.ToList().ForEach(i => i.UserLevelName = Enabled ? "ALTO" : "BASICO");
                             break;
                         case 8:
-                            _oEntCollection.ToList().ForEach(i => i.IsEnabledQ = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs").ToList().ForEach(i => i.IsEnabledQ = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs").ToList().ForEach(i => i.IsEnabledQ = null);
                             break;
                         case 9:
-                            _oEntCollection.ToList().ForEach(i => i.IsEnabledR = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs").ToList().ForEach(i => i.IsEnabledR = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs").ToList().ForEach(i => i.IsEnabledR = null);
                             break;
                         case 10:
-                            _oEntCollection.ToList().ForEach(i => i.IsEnabledI = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs").ToList().ForEach(i => i.IsEnabledI = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs").ToList().ForEach(i => i.IsEnabledI = null);
                             break;
                         case 11:
-                            _oEntCollection.ToList().ForEach(i => i.IsEnabledU = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs").ToList().ForEach(i => i.IsEnabledU = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs").ToList().ForEach(i => i.IsEnabledU = null);
                             break;
                         case 12:
-                            _oEntCollection.ToList().ForEach(i => i.IsEnabledS = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs").ToList().ForEach(i => i.IsEnabledS = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs").ToList().ForEach(i => i.IsEnabledS = null);
                             break;
                         case 13:
-                            _oEntCollection.ToList().ForEach(i => i.IsEnabledD = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs").ToList().ForEach(i => i.IsEnabledD = Enabled);
+                            _oEntCollection.Where(i => i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs").ToList().ForEach(i => i.IsEnabledD = null);
                             break;
                     }
                 }
@@ -236,28 +254,28 @@ namespace AppWPF
                                 ForEach(i => i.UserLevelName = Enabled ? "ALTO" : "BASICO");
                             break;
                         case 8:
-                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
-                                ForEach(i => i.IsEnabledQ = Enabled);
+                            _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledQ = Enabled);
+                            _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledQ = null);
                             break;
                         case 9:
-                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
-                                ForEach(i => i.IsEnabledR = Enabled);
+                            _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs")).ToList().ForEach(i => i.IsEnabledR = Enabled);
+                            _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs")).ToList().ForEach(i => i.IsEnabledR = null);
                             break;
                         case 10:
-                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
-                                ForEach(i => i.IsEnabledI = Enabled);
+                            _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledI = Enabled);
+                            _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledI = null);
                             break;
                         case 11:
-                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
-                                ForEach(i => i.IsEnabledU = Enabled);
+                            _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledU = Enabled);
+                            _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledU = null);
                             break;
                         case 12:
-                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
-                                ForEach(i => i.IsEnabledS = Enabled);
+                            _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs")).ToList().ForEach(i => i.IsEnabledS = Enabled);
+                            _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs")).ToList().ForEach(i => i.IsEnabledS = null);
                             break;
                         case 13:
-                            _oEntCollection.ToList().Where(w => w.PadID == PadID).ToList().
-                                ForEach(i => i.IsEnabledD = Enabled);
+                            _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledD = Enabled);
+                            _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledD = null);
                             break;
                     }
                 }
@@ -280,11 +298,20 @@ namespace AppWPF
                                 ForEach(i =>
                                 {
                                     i.IsVisible = Enabled; i.IsEnabled = Enabled;
-                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
-                                    i.IsEnabledI = Enabled; i.IsEnabledU = Enabled;
-                                    i.IsEnabledD = Enabled; i.IsEnabledS = Enabled;
                                     i.IsShortCut = !Enabled ? false : i.IsShortCut;
                                 });
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledQ = Enabled);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledQ = null);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs")).ToList().ForEach(i => i.IsEnabledR = Enabled);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs")).ToList().ForEach(i => i.IsEnabledR = null);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledI = Enabled);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledI = null);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledU = Enabled);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledU = null);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs")).ToList().ForEach(i => i.IsEnabledS = Enabled);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs")).ToList().ForEach(i => i.IsEnabledS = null);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledD = Enabled);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledD = null);
                             }
                             else
                             {
@@ -292,11 +319,20 @@ namespace AppWPF
                                 ForEach(i =>
                                 {
                                     i.IsVisible = Enabled; i.IsEnabled = Enabled;
-                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
-                                    i.IsEnabledI = Enabled; i.IsEnabledU = Enabled;
-                                    i.IsEnabledD = Enabled; i.IsEnabledS = Enabled;
                                     i.IsShortCut = !Enabled ? false : i.IsShortCut;
                                 });
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledQ = Enabled);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledQ = null);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs")).ToList().ForEach(i => i.IsEnabledR = Enabled);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs")).ToList().ForEach(i => i.IsEnabledR = null);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledI = Enabled);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledI = null);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledU = Enabled);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledU = null);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs")).ToList().ForEach(i => i.IsEnabledS = Enabled);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs")).ToList().ForEach(i => i.IsEnabledS = null);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledD = Enabled);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledD = null);
                             }
                             break;
                         case 1:
@@ -306,8 +342,11 @@ namespace AppWPF
                                 ForEach(i =>
                                 {
                                     i.IsVisible = Enabled; i.IsEnabled = Enabled;
-                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
                                 });
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledQ = Enabled);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledQ = null);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs")).ToList().ForEach(i => i.IsEnabledR = Enabled);
+                                _oEntCollection.Where(i => i.PadID == PadID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs")).ToList().ForEach(i => i.IsEnabledR = null);
                             }
                             else
                             {
@@ -315,8 +354,11 @@ namespace AppWPF
                                 ForEach(i =>
                                 {
                                     i.IsVisible = Enabled; i.IsEnabled = Enabled;
-                                    i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
                                 });
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs" || i.ParentControl == "ucRegs")).ToList().ForEach(i => i.IsEnabledQ = Enabled);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs" & i.ParentControl != "ucRegs")).ToList().ForEach(i => i.IsEnabledQ = null);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl == "ucCrud" || i.ParentControl == "ucDocs")).ToList().ForEach(i => i.IsEnabledR = Enabled);
+                                _oEntCollection.Where(i => i.MenuID == MenuID & (i.ParentControl != "ucCrud" & i.ParentControl != "ucDocs")).ToList().ForEach(i => i.IsEnabledR = null);
                             }
                             break;
                     }

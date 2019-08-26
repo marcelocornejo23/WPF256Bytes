@@ -20,16 +20,16 @@
             valWidth="220" lblWidth="50"
             cntMargin="10,0,0,0" 
             valQueryWidth="100" valBinding="True"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
+            Style="{DynamicResource LbvComboBoxStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
             Content="BUSCAR" ToolTip="Buscar"         
-            Width="70" Margin="1225,0,10,0" 
+            Width="70" Margin="1325,0,10,0" 
             Click="btnBegin_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
 
 
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
-            Width="1287" Height="480" CanUserAddRows="False"
+            Width="1387" Height="480" CanUserAddRows="False"
             UniqueErrorMsg="NO PUEDE REPETIRSE LOS NOMBRES DE LOS USERCONTROLS"
             RowStyle="{DynamicResource DatagridRowEditAlternatingStyle}"
             DataGridRowDelete="dtgParent_DataGridRowDelete"
@@ -87,7 +87,25 @@
                         </Binding>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
-                
+
+                <cc:dgTemplateColumn Header="FILTRO" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding AccessFilterName}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <my:dgCboAccessFilters Style="{DynamicResource ComboBoxGridStyle}"  
+                                IsReadOnly="True" cboParentName="AccessFilterName"
+                                cboIsEnabledDoubleClickClearText="False"
+                                SelectedValue="{Binding Path=AccessFilterID, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+
                 <cc:dgTemplateColumn Header="ASSEMBLY" Width="70">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

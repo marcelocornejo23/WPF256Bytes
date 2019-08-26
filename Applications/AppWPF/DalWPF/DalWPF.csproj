@@ -47,6 +47,7 @@
     <Compile Include="daAssemblyMenu.cs" />
     <Compile Include="daComputers.cs" />
     <Compile Include="daMenu.cs" />
+    <Compile Include="daAccessFilters.cs" />
     <Compile Include="daPadMenu.cs" />
     <Compile Include="daPaperSizes.cs" />
     <Compile Include="daPaperTypes.cs" />

@@ -105,13 +105,16 @@ Insert Into dbo.Menu
 	Values (2,5,'Temas','AppWPF','ucCrud','cnCrudThemes','Film')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
-	Values (2,6,'Reporte Menu','AppWPF','ucReps','cnRepsMenu','Report')
+	Values (2,6,'Filtro de Accesos','AppWPF','ucRegs','cnRegsAccessFilter','KeyAccess')	
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
-	Values (2,7,'Procesos','AppWPF','ucCrud','cnCrudProcess','Crud')
+	Values (2,7,'Reporte Menu','AppWPF','ucReps','cnRepsMenu','Report')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
-	Values (2,8,'Servicios','AppWPF','ucProc','cnProcServices','Process')
+	Values (2,8,'Procesos','AppWPF','ucCrud','cnCrudProcess','Crud')
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
+	Values (2,9,'Servicios','AppWPF','ucProc','cnProcServices','Process')
 GO
 
 Delete From [dbo].[UserGroups]

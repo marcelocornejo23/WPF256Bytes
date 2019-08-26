@@ -47,7 +47,6 @@ namespace AppWPF
                         Wpf256.BaseHelper.BoolToString(oEnt.Active),
                         Wpf256.BaseHelper.BoolToString(oEnt.Maintenance));
                 }
-                oCF.Clear();
                 FormRep.BuildReport(new Reports.rpPrinters(), dt, oCF);
             }
             catch (Exception exCmd)

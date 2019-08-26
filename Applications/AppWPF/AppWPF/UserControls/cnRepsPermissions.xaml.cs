@@ -60,6 +60,8 @@ namespace AppWPF
                                 oEnt.UserLevelName,
                                 oEnt.PadName,
                                 oEnt.MenuName,
+                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsCustom),
+                                oEnt.AccessFilterName,
                                 oEnt.TemplateName,
                                 Wpf256.BaseHelper.BoolToString((bool)oEnt.IsShortCut),
                                 Wpf256.BaseHelper.BoolToString((bool)oEnt.IsVisible),
@@ -70,7 +72,6 @@ namespace AppWPF
                                 Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledD),
                                 Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledS));
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.rpPermissions(), dt0, oCF);
                         break;
                     case 1:
@@ -95,7 +96,6 @@ namespace AppWPF
                                 Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledD),
                                 Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledS));
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.rpPermissionGroups(), dt1, oCF);
                         break;
                 }

@@ -20,6 +20,8 @@ namespace EdlWPF
         private string _usercontrol;
         private string _icon;
         private string _parameter;
+        private int _accessfilterid;
+        private string _accessfiltername;
         private string _note;
         private int _ordnum;
         public int PadID
@@ -77,6 +79,16 @@ namespace EdlWPF
             get { return _parameter; }
             set { _parameter = value; RaisePropertyChanged("Parameter"); }
         }
+        public int AccessFilterID
+        {
+            get { return _accessfilterid; }
+            set { _accessfilterid = value; RaisePropertyChanged("AccessFilterID"); }
+        }
+        public string AccessFilterName
+        {
+            get { return _accessfiltername; }
+            set { _accessfiltername = value; RaisePropertyChanged("AccessFilterName"); }
+        }
         public string Note
         {
             get { return _note; }
@@ -110,6 +122,13 @@ namespace EdlWPF
             set { _submenu = value; RaisePropertyChanged("SubMenu"); }
         }
 
+        private int _accessfilterid = 0;
+        public int AccessFilterID
+        {
+            get { return _accessfilterid; }
+            set { _accessfilterid = value; RaisePropertyChanged("AccessFilterID"); }
+        }
+        public string AccessFilterName { get; set; }
         private string _note = "";
         public string Note
         {
@@ -200,7 +219,12 @@ namespace EdlWPF
     #region rfMenu
     public class rfMenu : Edl256.cmReps
     {
-        public int PadID { get; set; }
+        private int _padid;
+        public int PadID
+        {
+            get { return _padid; }
+            set { _padid = value; RaisePropertyChanged("PadID"); }
+        }
     }
     #endregion
 }

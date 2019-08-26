@@ -28,7 +28,7 @@ Begin
 			a.IsVisible,a.IsEnabled,a.IsCustom,
 			IsShortCut=case when i.MenuID=null then 0 else 1 end,
 			a.IsEnabledQ,a.IsEnabledR,a.IsEnabledI,
-			a.IsEnabledU,a.IsEnabledD,a.IsEnabledS
+			a.IsEnabledU,a.IsEnabledD,a.IsEnabledS,AccessFilterName=''
 			From [dbo].[Permissions] a
 			Left Outer Join [dbo].[Menu] b On a.MenuID=b.MenuID
 			Left Outer Join [dbo].[PadMenu] c On b.PadID=c.PadID
@@ -66,7 +66,8 @@ Begin
 		Select @UserGroupID=UserGroupID,@UserProfileID=UserProfileID
 			From [dbo].[Users] Where UserID=@UserID
 		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
-			a.SubMenu,a.MenuID,MenuName=a.Header,a.OrdNum,a.Note,
+			a.SubMenu,a.MenuID,MenuName=a.Header,a.OrdNum,
+			a.Note,a.ParentControl,AccessFilterName='',
 			UserID=@UserID,
 			UserGroupID=0,
 			UserProfileID=0,
@@ -77,12 +78,8 @@ Begin
 			IsShortCut=case when f.MenuID is null then 0 else 1 end,
 			TemplateID=ISNULL(c.TemplateID,0),
 			TemplateName=ISNULL(e.Name,''),
-			IsEnabledQ=ISNULL(c.IsEnabledQ,0),	
-			IsEnabledR=ISNULL(c.IsEnabledR,0),	
-			IsEnabledI=ISNULL(c.IsEnabledI,0),	
-			IsEnabledU=ISNULL(c.IsEnabledU,0),	
-			IsEnabledD=ISNULL(c.IsEnabledD,0),	
-			IsEnabledS=ISNULL(c.IsEnabledS,0),
+			c.IsEnabledQ,c.IsEnabledR,c.IsEnabledI,	
+			c.IsEnabledU,c.IsEnabledD,c.IsEnabledS,
 			IsCustom=isnull(c.IsCustom,0)
 			From [dbo].[Menu] a
 			Left Outer Join [dbo].[PadMenu] b On a.PadID=b.PadID
@@ -95,7 +92,8 @@ Begin
 			Where a.PadID=@PadID or @PadID=0
 		Union
 		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
-			a.SubMenu,a.MenuID,MenuName=a.Header,a.OrdNum,a.Note,
+			a.SubMenu,a.MenuID,MenuName=a.Header,a.OrdNum,
+			a.Note,a.ParentControl,AccessFilterName='',
 			UserID=0,
 			UserGroupID=@UserGroupID,
 			UserProfileID=@UserProfileID,
@@ -106,12 +104,8 @@ Begin
 			IsShortCut=ISNULL(c.IsShortCut,0),
 			TemplateID=ISNULL(c.TemplateID,0),
 			TemplateName=ISNULL(e.Name,''),
-			IsEnabledQ=ISNULL(c.IsEnabledQ,0),	
-			IsEnabledR=ISNULL(c.IsEnabledR,0),	
-			IsEnabledI=ISNULL(c.IsEnabledI,0),	
-			IsEnabledU=ISNULL(c.IsEnabledU,0),	
-			IsEnabledD=ISNULL(c.IsEnabledD,0),	
-			IsEnabledS=ISNULL(c.IsEnabledS,0),
+			c.IsEnabledQ,c.IsEnabledR,c.IsEnabledI,	
+			c.IsEnabledU,c.IsEnabledD,c.IsEnabledS,
 			IsCustom=0
 			From [dbo].[Menu] a
 			Left Outer Join [dbo].[PadMenu] b On a.PadID=b.PadID

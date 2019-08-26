@@ -29,7 +29,7 @@ namespace AppWPF
                         val._oItems.Add(new Edl256.edComboBox()
                         {
                             IdInt = oEntity.PadID,
-                            Name = oEntity.Name.ToString(),
+                            Name = oEntity.Name.ToString().ToUpper(),
                         });
                     }
                 }
@@ -61,7 +61,7 @@ namespace AppWPF
                     _oItems.Add(new Edl256.edComboBox()
                     {
                         IdInt = oEntity.PadID,
-                        Name = oEntity.Name.ToString(),
+                        Name = oEntity.Name.ToString().ToUpper(),
                     });
                 }
             }

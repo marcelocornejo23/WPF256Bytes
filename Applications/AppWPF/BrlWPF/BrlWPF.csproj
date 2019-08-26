@@ -47,6 +47,7 @@
     <Compile Include="brAssemblyMenu.cs" />
     <Compile Include="brComputers.cs" />
     <Compile Include="brMenu.cs" />
+    <Compile Include="brAccessFilters.cs" />
     <Compile Include="brPadMenu.cs" />
     <Compile Include="brPaperSizes.cs" />
     <Compile Include="brPaperTypes.cs" />

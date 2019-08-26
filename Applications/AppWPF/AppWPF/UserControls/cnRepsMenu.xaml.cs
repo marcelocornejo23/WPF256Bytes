@@ -48,9 +48,9 @@ namespace AppWPF
                         oEnt.ParentControl,
                         oEnt.UserControl,
                         oEnt.Icon,
-                        oEnt.Parameter);
+                        oEnt.Parameter,
+                        oEnt.AccessFilterName);
                 }
-                oCF.Clear();
                 FormRep.BuildReport(new Reports.rpMenu(), dt, oCF);
             }
             catch (Exception exCmd)

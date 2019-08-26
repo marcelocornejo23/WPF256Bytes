@@ -28,7 +28,6 @@ namespace AppWPF
             _oDefContext = def;
             _oEntContext = new Edl256.cmReps();
             ReportTypes.Add(new Edl256.edReportType { Name= "COMPUTADORAS", VerticalOrientation = false });
-            //ReportTypes.Add(new Edl256.edReportType { Name = "COMPUTADORAS INACTIVAS", VerticalOrientation = false, UserLevelID = 1 });
             ReportFilter = "ACTIVAS,INACTIVAS,TODAS";
             InitializeComponent();
         }
@@ -50,11 +49,6 @@ namespace AppWPF
                         Wpf256.BaseHelper.BoolToString(oEnt.Active),
                         Wpf256.BaseHelper.BoolToString(oEnt.Maintenance));
                 }
-                oCF.Clear();
-                //oCF.Add(new Edl256.dtColumnFormat { Caption = "Importe", MaxLength = 12, Format="N", DecimalPrecision = 3 ,Note="Importe Facturado"});
-                //oCF.Add(new Edl256.dtColumnFormat { Caption = "Entero", MaxLength = 6, Format="Z" });
-                //oCF.Add(new Edl256.dtColumnFormat { Caption = "Fecha", MaxLength=8, Format = "D" });
-                //oCF.Add(new Edl256.dtColumnFormat { Caption = "FechayHora", MaxLength=17, Format = "T" });
                 FormRep.BuildReport(new Reports.rpComputers(), dt, oCF);
             }
             catch (Exception exCmd)

@@ -27,7 +27,7 @@
                     Header="ID" Width="25" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridDisabledAlignToCenterCellStyle}"/>
 
-                <DataGridTextColumn Header="DESCRIPCION" Width="255"
+                <DataGridTextColumn Header="DESCRIPCION" Width="253"
                     Binding="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                     EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">

@@ -57,7 +57,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
-			a.SubMenu,a.MenuID,MenuName=a.Header,a.OrdNum,a.Note,
+			a.SubMenu,a.MenuID,MenuName=a.Header,a.OrdNum,
+			a.Note,a.ParentControl,
 			UserGroupID=@UserGroupID,
 			UserProfileID=@UserProfileID,
 			UserLevelID=isnull(c.UserLevelID,3),
@@ -67,12 +68,8 @@ Begin
 			IsShortCut=ISNULL(c.IsShortCut,0),
 			TemplateID=ISNULL(c.TemplateID,0),
 			TemplateName=ISNULL(e.Name,''),
-			IsEnabledQ=ISNULL(c.IsEnabledQ,0),	
-			IsEnabledR=ISNULL(c.IsEnabledR,0),	
-			IsEnabledI=ISNULL(c.IsEnabledI,0),	
-			IsEnabledU=ISNULL(c.IsEnabledU,0),	
-			IsEnabledD=ISNULL(c.IsEnabledD,0),	
-			IsEnabledS=ISNULL(c.IsEnabledS,0)
+			c.IsEnabledQ,c.IsEnabledR,c.IsEnabledI,	
+			c.IsEnabledU,c.IsEnabledD,c.IsEnabledS
 			From [dbo].[Menu] a
 			Left Outer Join [dbo].[PadMenu] b On a.PadID=b.PadID
 			Left Outer Join [dbo].[PermissionGroups] c On a.MenuID=c.MenuID

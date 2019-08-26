@@ -36,14 +36,15 @@ namespace BrlWPF
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                     oEntity.TemplateName = dr["TemplateName"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.ParentControl = dr["ParentControl"].ToString().Trim();
                     oEntity.IsVisible = Bdl256.fnHelper.ConvertToBool(dr["IsVisible"]);
                     oEntity.IsEnabled = Bdl256.fnHelper.ConvertToBool(dr["IsEnabled"]);
-                    oEntity.IsEnabledQ = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledQ"]);
-                    oEntity.IsEnabledR = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledR"]);
-                    oEntity.IsEnabledI = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledI"]);
-                    oEntity.IsEnabledU = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledU"]);
-                    oEntity.IsEnabledD = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledD"]);
-                    oEntity.IsEnabledS = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledS"]);
+                    oEntity.IsEnabledQ = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledQ"]);
+                    oEntity.IsEnabledR = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledR"]);
+                    oEntity.IsEnabledI = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledI"]);
+                    oEntity.IsEnabledU = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledU"]);
+                    oEntity.IsEnabledD = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledD"]);
+                    oEntity.IsEnabledS = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledS"]);
                     oEntities.Add(oEntity);
                 }
                 oPermission.Permissions.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.SubMenu).ThenBy(x => x.OrdNum));
@@ -126,6 +127,7 @@ namespace BrlWPF
     }
     public class brRegsPermissions
     {
+        
         #region GetData
         public void GetData(EdlWPF.rgPermission oPermission, string UserLog)
         {
@@ -154,14 +156,16 @@ namespace BrlWPF
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                     oEntity.TemplateName = dr["TemplateName"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.AccessFilterName = dr["AccessFilterName"].ToString().Trim();
+                    oEntity.ParentControl = dr["ParentControl"].ToString().Trim();
                     oEntity.IsVisible = Bdl256.fnHelper.ConvertToBool(dr["IsVisible"]);
                     oEntity.IsEnabled = Bdl256.fnHelper.ConvertToBool(dr["IsEnabled"]);
-                    oEntity.IsEnabledQ = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledQ"]);
-                    oEntity.IsEnabledR = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledR"]);
-                    oEntity.IsEnabledI = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledI"]);
-                    oEntity.IsEnabledU = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledU"]);
-                    oEntity.IsEnabledD = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledD"]);
-                    oEntity.IsEnabledS = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledS"]);
+                    oEntity.IsEnabledQ = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledQ"]);
+                    oEntity.IsEnabledR = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledR"]);
+                    oEntity.IsEnabledI = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledI"]);
+                    oEntity.IsEnabledU = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledU"]);
+                    oEntity.IsEnabledD = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledD"]);
+                    oEntity.IsEnabledS = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledS"]);
                     oEntity.IsCustom = Bdl256.fnHelper.ConvertToBool(dr["IsCustom"]);
                     oEntity.ToolTip = oEntity.Note;
                     if (oEntity.UserID == 0)
@@ -236,6 +240,7 @@ namespace BrlWPF
                     oEntity.MenuName = dr["MenuName"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.TemplateName = dr["TemplateName"].ToString().Trim();
+                    oEntity.AccessFilterName = dr["AccessFilterName"].ToString().Trim();
                     oEntity.IsShortCut = Bdl256.fnHelper.ConvertToBool(dr["IsShortCut"]);
                     oEntity.IsVisible = Bdl256.fnHelper.ConvertToBool(dr["IsVisible"]);
                     oEntity.IsEnabled = Bdl256.fnHelper.ConvertToBool(dr["IsEnabled"]);

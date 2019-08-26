@@ -35,6 +35,8 @@ namespace EdlWPF
         public string UserProfileName;
         public string UserLevelName;
         public string TemplateName;
+        public string AccessFilterName;
+        public bool IsCustom;
         public int UserID
         {
             get { return _userid; }
@@ -163,14 +165,16 @@ namespace EdlWPF
         private string _userlevelname;
         private int _templateid;
         private string _templatename;
-        private bool _isenabledq;
-        private bool _isenabledr;
-        private bool _isenabledi;
-        private bool _isenabledu;
-        private bool _isenabledd;
-        private bool _isenableds;
+        private bool? _isenabledq;
+        private bool? _isenabledr;
+        private bool? _isenabledi;
+        private bool? _isenabledu;
+        private bool? _isenabledd;
+        private bool? _isenableds;
         private string _note;
         private bool _iscustom;
+        private string _accessfiltername;
+        private string _parentcontrol;
 
         #region Validation Unique
         public int UserID
@@ -255,6 +259,16 @@ namespace EdlWPF
             get { return _submenu; }
             set { _submenu = value; RaisePropertyChanged("PadName"); }
         }
+        public string AccessFilterName
+        {
+            get { return _accessfiltername; }
+            set { _accessfiltername = value; RaisePropertyChanged("AccessFilterName"); }
+        }
+        public string ParentControl
+        {
+            get { return _parentcontrol; }
+            set { _parentcontrol = value; RaisePropertyChanged("ParentControl"); }
+        }
         public int OrdNum
         {
             get { return _ordnum; }
@@ -296,35 +310,77 @@ namespace EdlWPF
             get { return _templatename; }
             set { _templatename = value; RaisePropertyChanged("TemplateName"); }
         }
-        public bool IsEnabledQ
+        public bool? IsEnabledQ
         {
             get { return _isenabledq; }
-            set { _isenabledq = value; RaisePropertyChanged("IsEnabledQ"); }
+            set
+            {
+                if (ParentControl == "ucCrud" || ParentControl == "ucDocs" || ParentControl == "ucRegs")
+                    _isenabledq = value;
+                else
+                    _isenabledq = null;
+                RaisePropertyChanged("IsEnabledQ");
+            }
         }
-        public bool IsEnabledR
+        public bool? IsEnabledR
         {
             get { return _isenabledr; }
-            set { _isenabledr = value; RaisePropertyChanged("IsEnabledR"); }
+            set
+            {
+                if (ParentControl == "ucCrud" || ParentControl == "ucDocs")
+                    _isenabledr = value;
+                else
+                    _isenabledr = null;
+                RaisePropertyChanged("IsEnabledR");
+            }
         }
-        public bool IsEnabledI
+        public bool? IsEnabledI
         {
             get { return _isenabledi; }
-            set { _isenabledi = value; RaisePropertyChanged("IsEnabledI"); }
+            set
+            {
+                if (ParentControl == "ucCrud" || ParentControl == "ucDocs" || ParentControl == "ucRegs")
+                    _isenabledi = value;
+                else
+                    _isenabledi = null;
+                RaisePropertyChanged("IsEnabledI");
+            }
         }
-        public bool IsEnabledU
+        public bool? IsEnabledU
         {
             get { return _isenabledu; }
-            set { _isenabledu = value; RaisePropertyChanged("IsEnabledU"); }
+            set
+            {
+                if (ParentControl == "ucCrud" || ParentControl == "ucDocs" || ParentControl == "ucRegs")
+                    _isenabledu = value;
+                else
+                    _isenabledu = null;
+                RaisePropertyChanged("IsEnabledU");
+            }
         }
-        public bool IsEnabledD
+        public bool? IsEnabledD
         {
             get { return _isenabledd; }
-            set { _isenabledd = value; RaisePropertyChanged("IsEnabledD"); }
+            set
+            {
+                if (ParentControl == "ucCrud" || ParentControl == "ucDocs" || ParentControl == "ucRegs")
+                    _isenabledd = value;
+                else
+                    _isenabledd = null;
+                RaisePropertyChanged("IsEnabledD");
+            }
         }
-        public bool IsEnabledS
+        public bool? IsEnabledS
         {
             get { return _isenableds; }
-            set { _isenableds = value; RaisePropertyChanged("IsEnabledS"); }
+            set
+            {
+                if (ParentControl == "ucCrud" || ParentControl == "ucDocs")
+                    _isenableds = value;
+                else
+                    _isenableds = null;
+                RaisePropertyChanged("IsEnabledS");
+            }
         }
         public string Note
         {

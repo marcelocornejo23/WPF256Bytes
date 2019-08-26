@@ -20,7 +20,8 @@ Begin
 		Select PadID,PadName,PadOrdNum,
 			MenuID,SubMenu,Header,AssemblyName,
 			ParentControl,UserControl,Icon,
-			Parameter,OrdNum,Note
+			Parameter,OrdNum,Note,
+			AccessFilterID,AccessFilterName
 			From [dbo].[vMenu]
 			Where PadID=@PadID OR @PadID=0
 	End Try
@@ -45,7 +46,8 @@ Begin
 		Set @Source='[dbo].[vMenu]'
 		Set @Columns='padid,padname,padordnum,
 			menuid,submenu,header,assemblyname,parentcontrol,
-			usercontrol,icon,parameter,ordnum,note'
+			usercontrol,icon,parameter,ordnum,note,
+			accessfilterid,accessfiltername'
 		If len(@Condition)>0 and @Condition<>'0'
 			Set @Condition=' Where PadID='+@Condition
 		Set @Sql='Select '+@Columns+' From '+@Source+@Condition
@@ -87,25 +89,27 @@ Begin
 					ParentControl=x.ParentControl,
 					UserControl=x.UserControl,Note=x.Note,
 					Icon=x.Icon,Parameter=x.Parameter,OrdNum=x.OrdNum,
+					AccessFilterID=x.AccessFilterID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [dbo].[Menu] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (MenuID int,PadID int,SubMenu varchar(50),
 						Header varchar(50),AssemblyName varchar(50),
-						ParentControl varchar(50),
+						ParentControl varchar(50),AccessFilterID int,
 						UserControl varchar(50),Note varchar(250),
 						Icon varchar(50),Parameter varchar(20),OrdNum int) x
 				Where a.MenuID=x.MenuID	
 
 			Insert Into [dbo].[Menu]
 				(PadID,SubMenu,Header,AssemblyName,ParentControl,
-					UserControl,Icon,Parameter,OrdNum,Note)
+					UserControl,Icon,Parameter,OrdNum,Note,AccessFilterID)
 				Select x.PadID,x.SubMenu,x.Header,x.AssemblyName,
-					x.ParentControl,x.UserControl,x.Icon,x.Parameter,x.OrdNum,x.Note
+					x.ParentControl,x.UserControl,x.Icon,x.Parameter,
+					x.OrdNum,x.Note,x.AccessFilterID
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (MenuID int,PadID int,SubMenu varchar(50),
 						Header varchar(50),AssemblyName varchar(50),
-						ParentControl varchar(50),
+						ParentControl varchar(50),AccessFilterID int,
 						UserControl varchar(50),Note varchar(250),
 						Icon varchar(50),Parameter varchar(20),OrdNum int) x
 					Left Outer Join [dbo].[Menu] y On x.MenuID=y.MenuID

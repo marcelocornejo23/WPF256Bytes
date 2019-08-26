@@ -506,7 +506,7 @@ namespace Edl256
         private string _emailtoaddress = "";
         private string _emailsubject = "";
         private string _emailbody = "";
-        private DateTime _dateini = DateTime.Now;
+        private DateTime _dateini = DateTime.ParseExact("20010101", "yyyyMMdd", null);
         private DateTime _dateend = DateTime.Now;
         private bool _txtheader = true;
         private bool _txtschema = false;

@@ -42,7 +42,7 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
             Content="BUSCAR" ToolTip="Buscar"         
-            Width="70" Margin="885,0,10,0" 
+            Width="70" Margin="985,0,10,0" 
             Click="btnBegin_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
         
@@ -59,7 +59,7 @@
             Style="{DynamicResource wpfActiveStyle}"/>
 
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,10,10,0"
-            Width="938" Height="490" CanUserAddRows="False"
+            Width="1038" Height="490" CanUserAddRows="False"
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             MouseRightButtonUp="dtgParent_MouseRightButtonUp"   
             RowStyle="{DynamicResource DatagridRowAlternatingStyle}"
@@ -190,6 +190,9 @@
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
+                <DataGridTextColumn Binding="{Binding AccessFilterName}" 
+                    Header="FILTRO" Width="100" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="P" Width="8" 
                     Binding="{Binding Flag2}" IsReadOnly="True"
                     CellStyle="{StaticResource DataGridFlag2Style}"/>

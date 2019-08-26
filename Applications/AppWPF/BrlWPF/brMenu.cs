@@ -31,6 +31,8 @@ namespace BrlWPF
                     oEntity.UserControl = dr["UserControl"].ToString().Trim();
                     oEntity.Icon = dr["Icon"].ToString().Trim();
                     oEntity.Parameter = dr["Parameter"].ToString().Trim();
+                    oEntity.AccessFilterID = Bdl256.fnHelper.ConvertToInt32(dr["AccessFilterID"]);
+                    oEntity.AccessFilterName = dr["AccessFilterName"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntities.Add(oEntity);
@@ -102,6 +104,7 @@ namespace BrlWPF
                     oEntity.UserControl = dr["UserControl"].ToString().Trim();
                     oEntity.Icon = dr["Icon"].ToString().Trim();
                     oEntity.Parameter = dr["Parameter"].ToString().Trim();
+                    oEntity.AccessFilterName = dr["AccessFilterName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

@@ -52,7 +52,6 @@ namespace AppWPF
                         oEnt.UserGroupName,
                         oEnt.UserProfileName);
                 }
-                oCF.Clear();
                 FormRep.BuildReport(new Reports.rpUsers(), dt, oCF);
             }
             catch (Exception exCmd)

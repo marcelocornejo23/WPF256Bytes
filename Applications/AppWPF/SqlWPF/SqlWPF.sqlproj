@@ -132,4 +132,7 @@
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spUserProfiles.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\dbo.spAccessFilters.sql" />
+  </ItemGroup>
 </Project>

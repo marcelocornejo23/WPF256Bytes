@@ -21,7 +21,7 @@ using System.IO;
 
 namespace Wpf256
 {
-   public partial class ucReps : bcChildWindow
+    public partial class ucReps : bcChildWindow
     {
         private CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
         private DataTable oDT;
@@ -360,6 +360,8 @@ namespace Wpf256
             PrnTrays.UpdList(PrnForm);
             foreach (cnReps rep in ControlsHelper.FindVisualChildren<cnReps>(this))
             {
+                if (oCF != null)
+                    oCF.Clear();
                 rep.SelReport(this);
                 Orders.IsEnabled = rep.OrdersEnabled;
                 Detail.IsEnabled = rep.DetailEnabled;
