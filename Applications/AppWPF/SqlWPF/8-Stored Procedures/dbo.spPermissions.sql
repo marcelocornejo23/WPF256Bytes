@@ -25,7 +25,7 @@ Begin
 			PadName=isnull(c.Name,''),PadOrdNum=isnull(c.OrdNum,0),
 			UserLevelID=a.UserLevelID,UserLevelName=isnull(d.Name,''),
 			TemplateID=a.TemplateID,TemplateName=isnull(e.Name,''),
-			a.IsVisible,a.IsEnabled,a.IsCustom,IsFilter=0,
+			a.IsVisible,a.IsEnabled,a.IsCustom,IsFilter=isnull(z.IsFilter,0),
 			IsShortCut=case when i.MenuID=null then 0 else 1 end,
 			a.IsEnabledQ,a.IsEnabledR,a.IsEnabledI,
 			a.IsEnabledU,a.IsEnabledD,a.IsEnabledS
@@ -39,6 +39,8 @@ Begin
 			Left Outer Join [dbo].[UserProfiles] h On f.UserProfileID=h.UserProfileID
 			Left Outer Join [dbo].[MenuUsers] i On a.UserID=i.UserID
 				and a.MenuID=i.MenuID
+			Left Outer Join [dbo].[vUsersAccessFilters] z On a.UserID=z.UserID
+				and b.AccessFilterID=z.AccessFilterID
 			Where (a.UserID=@UserID or @UserID=0)
 				and (f.UserGroupID=@UserGroupID or @UserGroupID=0)
 				and (f.UserProfileID=@UserProfileID or @UserProfileID=0)
@@ -80,7 +82,7 @@ Begin
 			TemplateName=ISNULL(e.Name,''),
 			c.IsEnabledQ,c.IsEnabledR,c.IsEnabledI,	
 			c.IsEnabledU,c.IsEnabledD,c.IsEnabledS,
-			IsFilter=0,
+			IsFilter=isnull(z.IsFilter,0),
 			IsCustom=isnull(c.IsCustom,0)
 			From [dbo].[Menu] a
 			Left Outer Join [dbo].[PadMenu] b On a.PadID=b.PadID
@@ -90,6 +92,8 @@ Begin
 			Left Outer Join [dbo].[Templates] e On e.TemplateID=c.TemplateID
 			Left Outer Join [dbo].[MenuUsers] f On a.MenuID=f.MenuID
 				and f.UserID=@SUserID
+			Left Outer Join [dbo].[vUsersAccessFilters] z On c.UserID=z.UserID
+				and a.AccessFilterID=z.AccessFilterID
 			Where a.PadID=@PadID or @PadID=0
 		Union
 		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,

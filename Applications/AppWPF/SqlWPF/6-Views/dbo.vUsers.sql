@@ -13,3 +13,14 @@ As
 		Left Outer Join [dbo].[UserProfiles] b On a.UserProfileID=b.UserProfileID
 		Left Outer Join [dbo].[UserGroups] c On a.UserGroupID=c.UserGroupID
 GO
+
+IF EXISTS(SELECT 1 from sys.views where name='vUsersAccessFilters' and type='v')
+	DROP VIEW [dbo].[vUsersAccessFilters]
+GO
+
+Create View [dbo].[vUsersAccessFilters]
+As
+	Select a.UserID,AccessFilterID=0,IsFilter=0
+	From [dbo].[Users] a
+GO
+
