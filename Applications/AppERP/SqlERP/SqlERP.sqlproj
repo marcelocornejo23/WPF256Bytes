@@ -97,6 +97,7 @@
     <Folder Include="9-Afip" />
     <Folder Include="4-Triggers Foreing Key\fin" />
     <Folder Include="8-Stored Procedures\yyy" />
+    <Folder Include="6-Views\dbo" />
   </ItemGroup>
   <ItemGroup>
     <None Include="9-Data\00-Menu\02-MenuPad.sql" />
@@ -283,6 +284,7 @@
     <None Include="z-Deploy\256ERP.02-wpfsp.sql" />
     <None Include="8-Stored Procedures\yyy\doc.spGetListNOseUsan.sql" />
     <None Include="8-Stored Procedures\sal\sal.spAccountControl.sql" />
+    <None Include="6-Views\dbo\dbo.vUsersAccessFilters.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
