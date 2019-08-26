@@ -174,6 +174,7 @@ namespace EdlWPF
         private string _note;
         private bool _iscustom;
         private bool _isfilter;
+        private bool _menuisfilter;
         private string _parentcontrol;
 
         #region Validation Unique
@@ -394,6 +395,16 @@ namespace EdlWPF
                 return !String.IsNullOrEmpty(Note) ? "green" : "";
             }
         }
+        public bool MenuIsFilter
+        {
+            get { return _menuisfilter; }
+            set
+            {
+                _menuisfilter = value;
+                RaisePropertyChanged("MenuIsFilter");
+                RaisePropertyChanged("Flag2");
+            }
+        }
         public bool IsFilter
         {
             get { return _isfilter; }
@@ -408,7 +419,7 @@ namespace EdlWPF
         {
             get
             {
-                return IsFilter ? "yellow" : "";
+                return IsFilter || (MenuIsFilter & IsVisible) ? "yellow" : "";
             }
         }
         public bool IsCustom

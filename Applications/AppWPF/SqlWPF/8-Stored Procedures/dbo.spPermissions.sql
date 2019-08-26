@@ -82,7 +82,7 @@ Begin
 			TemplateName=ISNULL(e.Name,''),
 			c.IsEnabledQ,c.IsEnabledR,c.IsEnabledI,	
 			c.IsEnabledU,c.IsEnabledD,c.IsEnabledS,
-			IsFilter=isnull(z.IsFilter,0),
+			IsFilter=isnull(y.IsFilter,0),MenuIsFilter=isnull(z.IsFilter,0),
 			IsCustom=isnull(c.IsCustom,0)
 			From [dbo].[Menu] a
 			Left Outer Join [dbo].[PadMenu] b On a.PadID=b.PadID
@@ -92,7 +92,9 @@ Begin
 			Left Outer Join [dbo].[Templates] e On e.TemplateID=c.TemplateID
 			Left Outer Join [dbo].[MenuUsers] f On a.MenuID=f.MenuID
 				and f.UserID=@SUserID
-			Left Outer Join [dbo].[vUsersAccessFilters] z On c.UserID=z.UserID
+			Left Outer Join [dbo].[vUsersAccessFilters] y On c.UserID=y.UserID
+				and a.AccessFilterID=y.AccessFilterID
+			Left Outer Join [dbo].[vUsersAccessFilters] z On @SUserID=z.UserID
 				and a.AccessFilterID=z.AccessFilterID
 			Where a.PadID=@PadID or @PadID=0
 		Union
@@ -111,7 +113,7 @@ Begin
 			TemplateName=ISNULL(e.Name,''),
 			c.IsEnabledQ,c.IsEnabledR,c.IsEnabledI,	
 			c.IsEnabledU,c.IsEnabledD,c.IsEnabledS,
-			IsFilter=0,IsCustom=0
+			IsFilter=0,MenuIsFilter=0,IsCustom=0
 			From [dbo].[Menu] a
 			Left Outer Join [dbo].[PadMenu] b On a.PadID=b.PadID
 			Left Outer Join [dbo].[PermissionGroups] c On a.MenuID=c.MenuID

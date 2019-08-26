@@ -166,6 +166,7 @@ namespace BrlWPF
                     oEntity.IsEnabledD = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledD"]);
                     oEntity.IsEnabledS = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledS"]);
                     oEntity.IsFilter = Bdl256.fnHelper.ConvertToBool(dr["IsFilter"]);
+                    oEntity.MenuIsFilter = Bdl256.fnHelper.ConvertToBool(dr["MenuIsFilter"]);
                     oEntity.IsCustom = Bdl256.fnHelper.ConvertToBool(dr["IsCustom"]);
                     oEntity.ToolTip = oEntity.Note;
                     if (oEntity.UserID == 0)
