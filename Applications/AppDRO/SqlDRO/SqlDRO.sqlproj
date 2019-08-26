@@ -121,6 +121,7 @@
     <Folder Include="8-Stored Procedures\snt\erp" />
     <Folder Include="7-Functions\sal" />
     <Folder Include="8-Stored Procedures\zzz" />
+    <Folder Include="6-Views\dbo" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -240,6 +241,7 @@
     <None Include="8-Stored Procedures\sal\sal.spRepDocsInv.sql" />
     <None Include="7-Functions\sal\pur.ufnGetUserAccess.sql" />
     <None Include="7-Functions\sal\pur.ufnGetUserRestrictions.sql" />
+    <None Include="6-Views\dbo\dbo.vUsersAccessFilters.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
