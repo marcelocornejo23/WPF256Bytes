@@ -73,7 +73,6 @@ namespace AppERP
                                 item.AmountCre,
                                 Saldo);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpFAccountBal(), dt0, oCF);
                         break;
                         #endregion
@@ -96,7 +95,7 @@ namespace AppERP
                         {
                             dt1.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID, item.EntityName, item.EntityDet, item.Total, decimals);
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Estadisticas.rpSttSumm(), dt1, oCF);
                         break;
                         #endregion

@@ -44,7 +44,6 @@ namespace AppERP
                 {
                     dt.AdddtAccountsRow(oEnt.AccountID, Wpf256.BaseHelper.AccountFormat(oEnt.AccountID, oEnt.Name, oEnt.Entries));
                 }
-                oCF.Clear();
                 FormRep.BuildReport(new Reports.Contabilidad.rpAccounts(), dt, oCF);
             }
             catch (Exception exCmd)

@@ -777,8 +777,8 @@
     <Compile Include="UserControls\Finanzas\cnTotFAmountDoc.xaml.cs">
       <DependentUpon>cnTotFAmountDoc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnRepFDocs.xaml.cs">
-      <DependentUpon>cnRepFDocs.xaml</DependentUpon>
+    <Compile Include="UserControls\Finanzas\cnRepsDocsFin.xaml.cs">
+      <DependentUpon>cnRepsDocsFin.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Finanzas\cnRepsBankBook.xaml.cs">
       <DependentUpon>cnRepsBankBook.xaml</DependentUpon>
@@ -1293,7 +1293,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnRepFDocs.xaml">
+    <Page Include="UserControls\Finanzas\cnRepsDocsFin.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

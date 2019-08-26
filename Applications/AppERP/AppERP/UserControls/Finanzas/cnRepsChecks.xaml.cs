@@ -77,7 +77,8 @@ namespace AppERP
                                 item.EntityName,
                                 "", "");
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Comprobante1", MaxLength = 0, Format = "X" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Comprobante2", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckPend(), dt, oCF);
                         break;
                     #endregion
@@ -98,7 +99,6 @@ namespace AppERP
                                 item.DocI,
                                 item.DocO);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
@@ -120,7 +120,6 @@ namespace AppERP
                                 item.DocI,
                                 item.DocO);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
@@ -141,7 +140,6 @@ namespace AppERP
                                 item.DocI,
                                 item.DocO);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
@@ -162,7 +160,6 @@ namespace AppERP
                                 item.DocI,
                                 item.DocO);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
@@ -183,7 +180,7 @@ namespace AppERP
                                 item.DocI,
                                 "");
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Comprobante2", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
@@ -203,7 +200,7 @@ namespace AppERP
                                 item.DocI,
                                 "");
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Comprobante2", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
@@ -224,7 +221,6 @@ namespace AppERP
                                 item.DocI,
                                 item.DocO);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
@@ -245,7 +241,6 @@ namespace AppERP
                                 item.DocI,
                                 item.DocO);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                         #endregion

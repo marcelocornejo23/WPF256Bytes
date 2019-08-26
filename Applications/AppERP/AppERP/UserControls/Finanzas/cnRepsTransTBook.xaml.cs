@@ -63,7 +63,6 @@ namespace AppERP
                                 item.Amount,
                                 "","","",item.Note,item.Received);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpTransTPend(), dt0, oCF);
                         break;
                     #endregion
@@ -84,7 +83,6 @@ namespace AppERP
                                 Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
                                 item.CustomerName,"","");
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Finanzas.rpTransTBook(), dt1, oCF);
                         break;
                         #endregion

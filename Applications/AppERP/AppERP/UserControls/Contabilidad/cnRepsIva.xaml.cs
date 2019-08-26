@@ -41,7 +41,7 @@ namespace AppERP
             InitializeComponent();
         }
 
-
+        #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
             try
@@ -70,7 +70,6 @@ namespace AppERP
                                 item.AmountPMun, item.AmountPIBr,
                                 item.AmountPIva, item.Amount);
                         }
-                        oCF.Clear();
                         switch (obj.Report)
                         {
                             case 0:
@@ -109,7 +108,7 @@ namespace AppERP
                                 item.MAY, item.JUN, item.JUL, item.AGO,
                                 item.SEP, item.OCT, item.NOV, item.DIC, Total, decimals);
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Estadisticas.rpSttMonthly(), dt2, oCF);
                         break;
                     #endregion
@@ -124,7 +123,6 @@ namespace AppERP
                             dt6.AdddtIvaSiaRow(item.Periodo, item.Tipo, item.Concepto, item.TasaIva,
                                 item.Gravado, item.Iva, item.Facturado, item.Total, item.Saldo);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Contabilidad.rpIvaSia(), dt6, oCF);
                         break;
                     #endregion
@@ -150,7 +148,6 @@ namespace AppERP
                                 item.AmountPMun, item.AmountPIBr,
                                 item.AmountPIva, item.Amount);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Contabilidad.rpIvaIns(), dt7, oCF);
                         break;
                         #endregion
@@ -161,5 +158,6 @@ namespace AppERP
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
+        #endregion
     }
 }

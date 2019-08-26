@@ -95,7 +95,6 @@ namespace AppERP
                         oEnt.GciaInsc, oEnt.GciaTypeName,
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc), Grupo);
                 }
-                oCF.Clear();
                 FormRep.BuildReport(new Reports.Deudores.rpCustomers(), dt, oCF);
             }
             catch (Exception exCmd)

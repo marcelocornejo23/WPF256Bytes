@@ -120,7 +120,6 @@ namespace AppERP
                                 item.ProvinceID,
                                 item.Amount, grupo);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Acreedores.rpPInvoicesDet(), dt0, oCF);
                         break;
                     #endregion
@@ -143,7 +142,7 @@ namespace AppERP
                         {
                             dt1.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID, item.EntityName, item.EntityDet, item.Total, decimals);
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Estadisticas.rpSttSumm(), dt1, oCF);
                         break;
                     #endregion
@@ -193,7 +192,7 @@ namespace AppERP
                                 item.MAY, item.JUN, item.JUL, item.AGO,
                                 item.SEP, item.OCT, item.NOV, item.DIC, Total, decimals);
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Estadisticas.rpSttMonthly(), dt2, oCF);
                         break;
                         #endregion

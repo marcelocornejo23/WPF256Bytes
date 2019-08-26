@@ -132,16 +132,10 @@ namespace AppERP
                                 AmountSum,
                                 grupo);
                         }
-                        oCF.Clear();
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Fecha", MaxLength = 8, Format = "D" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "FecVto", MaxLength = 8, Format = "D" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 3, Format = "N" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = -1, Format = "" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Importe", MaxLength = 15, DecimalPrecision = 2, Format = "N" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Pagado", MaxLength = 15, DecimalPrecision = 2, Format = "N" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DeudaFin", MaxLength = 15, DecimalPrecision = 2, Format = "N" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Deuda", MaxLength = 15, DecimalPrecision = 2, Format = "N" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Acumulado", MaxLength = 15, DecimalPrecision = 2, Format = "N" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DeudaFin", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Deudores.rpSAccountExp(), dt0, oCF);
                         break;
                     #endregion
@@ -198,14 +192,10 @@ namespace AppERP
                                 AmountSum,
                                 grupo);
                         }
-                        oCF.Clear();
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 3, Format = "I" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Importe", MaxLength = 15, Format = "N" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Pagado", MaxLength = 15, Format = "N" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DeudaFin", MaxLength = 15, Format = "N" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Deuda", MaxLength = 15, Format = "N" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Acumulado", MaxLength = 15, Format = "N" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DeudaFin", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Deudores.rpSAccountPen(), dt1, oCF);
                         break;
                     #endregion
@@ -258,7 +248,8 @@ namespace AppERP
                                 AmountSum,
                                 grupo);
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Deudores.rpSAccountBal(), dt3, oCF);
                         break;
                     #endregion
@@ -282,7 +273,7 @@ namespace AppERP
                         {
                             dt4.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID, item.EntityName, item.EntityDet, item.Total, decimals);
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Estadisticas.rpSttSumm(), dt4, oCF);
                         break;
                         #endregion

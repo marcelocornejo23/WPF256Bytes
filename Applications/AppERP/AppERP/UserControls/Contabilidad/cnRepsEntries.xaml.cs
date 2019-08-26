@@ -83,7 +83,6 @@ namespace AppERP
                             dt0.AdddtSubdiarioResumenRow(item.SubDiaID, item.SubDiaName,
                                 item.AccountID, item.AccountName, item.AmountDeb, item.AmountHab);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Contabilidad.rpSubDiarioR(), dt0, oCF);
                         break;
                     #endregion
@@ -99,7 +98,6 @@ namespace AppERP
                                 item.EntDate, Wpf256.BaseHelper.StrZero(item.EntryID, 8), item.Description,
                                 item.AccountID, item.AccountName, item.AmountDeb, item.AmountHab);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Contabilidad.rpSubDiarioL(), dt1, oCF);
                         break;
                     #endregion
@@ -116,7 +114,6 @@ namespace AppERP
                                 item.SubDiaName, item.Description,
                                 item.AccountID, item.AccountName, item.Amount);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Contabilidad.rpCtasMayor(), dt2, oCF);
                         break;
                     #endregion
@@ -130,7 +127,6 @@ namespace AppERP
                         {
                             dt4.AdddtSaldosRow(item.AccountID, item.AccountName, item.AmountDeb, item.AmountHab, item.AmountSal);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Contabilidad.rpCtasSaldos(), dt4, oCF);
                         break;
                     #endregion
@@ -145,7 +141,6 @@ namespace AppERP
                             dt5.AdddtBalanceRow(item.AccountID, Wpf256.BaseHelper.AccountFormat(item.AccountID, item.AccountName), 
                                 item.AmountDeb, item.AmountHab);
                         }
-                        oCF.Clear();
                         FormRep.BuildReport(new Reports.Contabilidad.rpCtasBalance(), dt5, oCF);
                         break;
                         #endregion

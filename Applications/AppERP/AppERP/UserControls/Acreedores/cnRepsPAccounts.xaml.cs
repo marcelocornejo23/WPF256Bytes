@@ -40,8 +40,6 @@ namespace AppERP
         public override void SelReport(Wpf256.ucReps FormRep)
         {
             EdlERP.Acreedores.rfAccount obj = (EdlERP.Acreedores.rfAccount)_oEntContext;
-            obj.DateIni = DateTime.ParseExact("20010101", "yyyyMMdd", null);
-            obj.DateEnd = DateTime.Now;
             bool GroupIsEnabled = obj.Report == 4 ? true : false;
             bool OrderIsEnabled = obj.Report == 4 ? false : true;
             DateIni.IsEnabled = obj.Report == 4 ? false : true;
@@ -132,7 +130,10 @@ namespace AppERP
                                 AmountSum,
                                 grupo);
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DeudaFin", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Acreedores.rpPAccountExp(), dt0, oCF);
                         break;
                     #endregion
@@ -189,7 +190,10 @@ namespace AppERP
                                 AmountSum,
                                 grupo);
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DeudaFin", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Acreedores.rpPAccountPen(), dt1, oCF);
                         break;
                     #endregion
@@ -242,7 +246,8 @@ namespace AppERP
                                 AmountSum,
                                 grupo);
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Acreedores.rpPAccountBal(), dt3, oCF);
                         break;
                     #endregion
@@ -266,7 +271,7 @@ namespace AppERP
                         {
                             dt4.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID, item.EntityName, item.EntityDet, item.Total, decimals);
                         }
-                        oCF.Clear();
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Estadisticas.rpSttSumm(), dt4, oCF);
                         break;
                         #endregion

@@ -18,9 +18,9 @@ using System.Windows.Shapes;
 
 namespace AppERP
 {
-    public partial class cnRepsFDocs : Wpf256.cnReps
+    public partial class cnRepsDocsFin : Wpf256.cnReps
     {
-        public cnRepsFDocs()
+        public cnRepsDocsFin()
         {
             Edl256.cmReps def = new Edl256.cmReps();
             Wpf256.InpcHelper.ResetProperties(def);
@@ -55,7 +55,6 @@ namespace AppERP
                         item.Note,
                         item.Amount);
                 }
-                oCF.Clear();
                 switch(obj.Report)
                 {
                     case 0:

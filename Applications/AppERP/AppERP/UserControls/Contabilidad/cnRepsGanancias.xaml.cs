@@ -51,7 +51,6 @@ namespace AppERP
                 //        oEnt.CustomerGroupName,
                 //        oEnt.CustomerLevelName);
                 //}
-                //oCF.Clear();
                 //FormRep.BuildReport(new Reports.rfEntrys(), dt, oCF);
             }
             catch (Exception exCmd)
