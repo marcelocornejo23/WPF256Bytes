@@ -96,6 +96,7 @@
     <Compile Include="Deudores\daSRepInvoices.cs" />
     <Compile Include="Deudores\daSRepPayments.cs" />
     <Compile Include="Deudores\daSubAccounts.cs" />
+    <Compile Include="Deudores\daSGroupAccess.cs" />
     <Compile Include="Deudores\daSUserAccess.cs" />
     <Compile Include="Finanzas\daBankAccounts.cs" />
     <Compile Include="Finanzas\daBankAccountTypes.cs" />
