@@ -13,7 +13,7 @@ As
 Return
 (	
 	Select UserName=@UserName,GroupName='TIPOS DE VENTAS',
-		EntityID=a.InvTypeID,EntityName=a.Name,
+		EntityID=a.InvTypeID,EntityName=a.Name,b.IsCustom,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [sal].[InvTypes] a
@@ -21,7 +21,7 @@ Return
 			and b.UserName=@UserName and a.InvTypeID=b.EntityID
 	Union
 	Select UserName=@UserName,GroupName='TIPOS DE CLIENTES',
-		EntityID=a.CustTypeID,EntityName=a.Name,
+		EntityID=a.CustTypeID,EntityName=a.Name,b.IsCustom,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [sal].[CustomerTypes] a
@@ -29,7 +29,7 @@ Return
 			and b.UserName=@UserName and a.CustTypeID=b.EntityID
 	Union
 	Select UserName=@UserName,GroupName='REPRESENTANTES COMERCIALES',
-		EntityID=a.SPersonID,EntityName=a.Name,
+		EntityID=a.SPersonID,EntityName=a.Name,b.IsCustom,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [sal].[SalesPersons] a
@@ -37,7 +37,7 @@ Return
 			and b.UserName=@UserName and a.SPersonID=b.EntityID
 	Union
 	Select UserName=@UserName,GroupName='AGENTES DE VENTA',
-		EntityID=a.UserID,EntityName=C.UserName,
+		EntityID=a.UserID,EntityName=C.UserName,b.IsCustom,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [sal].[SalesManagers] a
@@ -46,7 +46,7 @@ Return
 		Left Outer Join [dbo].[Users] c On a.UserID=c.UserID
 	Union
 	Select UserName=@UserName,GroupName='AGENTES DE CUENTA',
-		EntityID=a.UserID,EntityName=c.UserName,
+		EntityID=a.UserID,EntityName=c.UserName,b.IsCustom,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [sal].[AccountsManagers] a
@@ -55,7 +55,7 @@ Return
 		Left Outer Join [dbo].[Users] c On a.UserID=c.UserID
 	Union
 	Select UserName=@UserName,GroupName='CLIENTES',
-		EntityID=a.CustomerID,EntityName=a.Name,
+		EntityID=a.CustomerID,EntityName=a.Name,b.IsCustom,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [sal].[Customers] a

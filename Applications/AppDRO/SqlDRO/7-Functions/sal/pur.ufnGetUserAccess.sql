@@ -13,7 +13,7 @@ As
 Return
 (	
 	Select UserName=@UserName,GroupName='TIPOS DE COMPRAS',
-		EntityID=a.InvTypeID,EntityName=a.Name,
+		EntityID=a.InvTypeID,EntityName=a.Name,b.IsCustom,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [pur].[InvTypes] a
@@ -21,7 +21,7 @@ Return
 			and b.UserName=@UserName and a.InvTypeID=b.EntityID
 	Union
 	Select UserName=@UserName,GroupName='TIPOS DE PROVEEDORES',
-		EntityID=a.SuppTypeID,EntityName=a.Name,
+		EntityID=a.SuppTypeID,EntityName=a.Name,b.IsCustom,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [pur].[SupplierTypes] a
@@ -29,7 +29,7 @@ Return
 			and b.UserName=@UserName and a.SuppTypeID=b.EntityID
 	Union
 	Select UserName=@UserName,GroupName='PROVEEDORES',
-		EntityID=a.SupplierID,EntityName=a.Name,
+		EntityID=a.SupplierID,EntityName=a.Name,b.IsCustom,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [pur].[Suppliers] a
