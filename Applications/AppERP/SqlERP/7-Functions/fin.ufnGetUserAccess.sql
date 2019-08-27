@@ -13,7 +13,7 @@ As
 Return
 (	
 	Select UserName=@UserName,GroupName='TIPOS DE CUENTAS',
-		EntityID=a.BTypeID,EntityName=a.Name,
+		EntityID=a.BTypeID,EntityName=a.Name,b.IsCustom,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [fin].[BankAccountTypes] a
@@ -22,7 +22,7 @@ Return
 	Union
 	Select UserName=@UserName,GroupName='CUENTAS BANCARIAS',
 		EntityID=a.BankID,EntityName=rtrim(a.Name)+' '+rtrim(d.Name)+' ('+rtrim(c.name)+')',
-		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
+		b.IsCustom,b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [fin].[BankAccounts] a
 		Left Outer Join [fin].[UserAccess] b On b.GroupName='CUENTAS BANCARIAS'
@@ -33,7 +33,7 @@ Return
 	Union
 	Select UserName=@UserName,GroupName='EFECTIVO',
 		EntityID=a.CashID,EntityName=rtrim(a.Name)+' ('+rtrim(c.name)+')',
-		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
+		b.IsCustom,b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [fin].[Cash] a
 		Left Outer Join [fin].[UserAccess] b On b.GroupName='EFECTIVO'

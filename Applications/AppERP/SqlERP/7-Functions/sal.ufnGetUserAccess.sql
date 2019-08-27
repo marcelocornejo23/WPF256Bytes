@@ -13,7 +13,7 @@ As
 Return
 (	
 	Select UserName=@UserName,GroupName='TIPOS DE CLIENTES',
-		EntityID=a.CustTypeID,EntityName=a.Name,
+		EntityID=a.CustTypeID,EntityName=a.Name,b.IsCustom,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [sal].[CustomerTypes] a
@@ -21,7 +21,7 @@ Return
 			and b.UserName=@UserName and a.CustTypeID=b.EntityID
 	Union
 	Select UserName=@UserName,GroupName='CLIENTES',
-		EntityID=a.CustomerID,EntityName=a.Name,
+		EntityID=a.CustomerID,EntityName=a.Name,b.IsCustom,
 		b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 		when b.UnLocked=1 then 0 else null end
 		From [sal].[Customers] a

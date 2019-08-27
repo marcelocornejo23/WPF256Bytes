@@ -758,4 +758,22 @@
   <ItemGroup>
     <None Include="8-Stored Procedures\pur\pur.spAccountControl.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="7-Functions\pur.ufnGetGroupAccess.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="7-Functions\fin.ufnGetGroupAccess.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="7-Functions\sal.ufnGetGroupAccess.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\sal\sal.spGroupAccess.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\pur\pur.spGroupAccess.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\fin\fin.spGroupAccess.sql" />
+  </ItemGroup>
 </Project>

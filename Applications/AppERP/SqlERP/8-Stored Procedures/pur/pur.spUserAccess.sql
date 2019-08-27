@@ -15,8 +15,15 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select UserName,GroupName,EntityID,EntityName,UnLocked,Locked
-			From [pur].[ufnGetUserAccess]((Select UserName From [dbo].[Users] Where UserID=Convert(int,@Condition)))
+		Declare @UserName varchar(20),@UserGroupID int,@UserProfileID int
+		Select @UserName=UserName,
+			@UserGroupID=UserGroupID,@UserProfileID=UserProfileID
+			From [dbo].[Users] Where UserID=Convert(int,@Condition)
+		Select UserName,GroupName,EntityID,EntityName,UnLocked,Locked,IsCustom
+			From [pur].[ufnGetUserAccess](@UserName)
+		Union
+		Select UserName='',GroupName,EntityID,EntityName,UnLocked,Locked,IsCustom=0
+			From [pur].[ufnGetGroupAccess](@UserProfileID,@UserProfileID)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

@@ -1,0 +1,60 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DalERP.Deudores
+{
+    public class daRegsGroupAccess : Bdl256.bdRegs
+    {
+        public daRegsGroupAccess()
+        {
+            spGetData = "[sal].[uspGetRegsGroupAccess]";
+            spUpdData = "[sal].[uspUpdRegsGroupAccess]";
+        }
+
+        #region GetData
+        public DataTable GetData(int UserGroupID, int UserProfileID, int SUserProfileID, int PadID, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand(spGetData, oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@UserGroupID", SqlDbType.Int).Value = UserGroupID;
+                oCmd.Parameters.Add("@UserProfileID", SqlDbType.Int).Value = UserProfileID;
+                oCmd.Parameters.Add("@SUserProfileID", SqlDbType.Int).Value = SUserProfileID;
+                oCmd.Parameters.Add("@PadID", SqlDbType.Int).Value = PadID;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+    }
+}

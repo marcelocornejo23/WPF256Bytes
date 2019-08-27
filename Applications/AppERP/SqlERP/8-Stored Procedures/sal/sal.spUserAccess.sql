@@ -4,9 +4,6 @@
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetRegsUserAccess]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetRegsUserAccess]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspUpdRegsUserAccess]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspUpdRegsUserAccess]
 GO
 
 Create Procedure [sal].[uspGetRegsUserAccess] 
@@ -18,8 +15,15 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select UserName,GroupName,EntityID,EntityName,UnLocked,Locked
-			From [sal].[ufnGetUserAccess]((Select UserName From [dbo].[Users] Where UserID=Convert(int,@Condition)))
+		Declare @UserName varchar(20),@UserGroupID int,@UserProfileID int
+		Select @UserName=UserName,
+			@UserGroupID=UserGroupID,@UserProfileID=UserProfileID
+			From [dbo].[Users] Where UserID=Convert(int,@Condition)
+		Select UserName,GroupName,EntityID,EntityName,UnLocked,Locked,IsCustom
+			From [sal].[ufnGetUserAccess](@UserName)
+		Union
+		Select UserName='',GroupName,EntityID,EntityName,UnLocked,Locked,IsCustom=0
+			From [sal].[ufnGetGroupAccess](@UserProfileID,@UserProfileID)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
