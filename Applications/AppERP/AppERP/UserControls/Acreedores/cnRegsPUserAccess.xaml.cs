@@ -34,7 +34,7 @@ namespace AppERP
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            ToolTip = Environment.NewLine +
+            btnSearch.ToolTip = Environment.NewLine +
                 "Doble Click Sobre los Titulos de la Grilla, Se Aplica a Todos los Items." + Environment.NewLine +
                 "Doble Click Sobre la Columna Tipo, Se Aplica a Todo el Grupo" + Environment.NewLine +
                 "Doble Click Sobre la Columna Codigo, Se Aplica al Renglon." + Environment.NewLine;

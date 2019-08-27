@@ -17,11 +17,41 @@ namespace BrlERP.Finanzas
                 Entity.ResetList();
                 Edl256.FullObservableCollection<EdlERP.dgUserAcces> oGroups = new Edl256.FullObservableCollection<EdlERP.dgUserAcces>();
                 Edl256.FullObservableCollection<EdlERP.dgUserAcces> oEntities = new Edl256.FullObservableCollection<EdlERP.dgUserAcces>();
+                Edl256.FullObservableCollection<EdlERP.dgUserAcces> oProfile = new Edl256.FullObservableCollection<EdlERP.dgUserAcces>();
                 DalERP.Finanzas.daRegsUserAccess oDal = new DalERP.Finanzas.daRegsUserAccess();
-                DataTable dt = oDal.GetData(Entity.UserID.ToString(), UserLog);
+                DataTable dt = oDal.GetData(Entity.UserID, Entity.SUserID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.dgUserAcces oEntity = new EdlERP.dgUserAcces();
+                    if (String.IsNullOrEmpty(dr["UserName"].ToString()))
+                    {
+                        EdlERP.dgUserAcces oEntity = new EdlERP.dgUserAcces();
+                        oEntity.UserName = dr["UserName"].ToString().Trim();
+                        oEntity.GroupName = dr["GroupName"].ToString().Trim();
+                        oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                        oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                        oEntity.Locked = Bdl256.fnHelper.ConvertToBoolean(dr["Locked"]);
+                        oEntity.UnLocked = Bdl256.fnHelper.ConvertToBoolean(dr["UnLocked"]);
+                        oProfile.Add(oEntity);
+                    }
+                }
+                Entity.Profile.AddRange(oProfile.OrderBy(x => x.EntityName));
+                string groupname = "";
+                int alternationindex = 1;
+                for (int i = 0; i < Entity.Profile.Count; i++)
+                {
+                    if (Entity.Profile[i].GroupName != groupname)
+                    {
+                        groupname = Entity.Profile[i].GroupName;
+                        alternationindex = alternationindex == 0 ? 1 : 0;
+                    }
+                    Entity.Profile[i].AlternationIndex = alternationindex;
+                }
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    if (!String.IsNullOrEmpty(dr["UserName"].ToString()))
+                    {
+                        EdlERP.dgUserAcces oEntity = new EdlERP.dgUserAcces();
                         oEntity.UserName = dr["UserName"].ToString().Trim();
                         oEntity.GroupName = dr["GroupName"].ToString().Trim();
                         oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
@@ -29,10 +59,11 @@ namespace BrlERP.Finanzas
                         oEntity.Locked = Bdl256.fnHelper.ConvertToBoolean(dr["Locked"]);
                         oEntity.UnLocked = Bdl256.fnHelper.ConvertToBoolean(dr["UnLocked"]);
                         oGroups.Add(oEntity);
+                    }
                 }
                 Entity.Groups.AddRange(oGroups.OrderBy(x => x.EntityName));
-                string groupname = "";
-                int alternationindex = 1;
+                groupname = "";
+                alternationindex = 1;
                 for (int i = 0; i < Entity.Groups.Count; i++)
                 {
                     if (Entity.Groups[i].GroupName != groupname)

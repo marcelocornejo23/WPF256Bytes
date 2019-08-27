@@ -468,6 +468,11 @@ namespace EdlWPF
                 RaisePropertyChanged("SUserID");
             }
         }
+        public int SUserID
+        {
+            get { return _suserid; }
+            set { _suserid = value; RaisePropertyChanged("SUserID"); }
+        }
         public int UserGroupID
         {
             get { return _usergroupid; }
@@ -482,11 +487,6 @@ namespace EdlWPF
         {
             get { return _padid; }
             set { _padid = value; RaisePropertyChanged("PadID"); }
-        }
-        public int SUserID
-        {
-            get { return _suserid; }
-            set { _suserid = value; RaisePropertyChanged("SUserID"); }
         }
         public bool IsCustom
         {

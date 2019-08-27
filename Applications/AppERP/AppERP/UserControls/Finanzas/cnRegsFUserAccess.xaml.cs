@@ -33,7 +33,7 @@ namespace AppERP
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            ToolTip = Environment.NewLine +
+            btnSearch.ToolTip = Environment.NewLine +
                 "Doble Click Sobre los Titulos de la Grilla, Se Aplica a Todos los Items." + Environment.NewLine +
                 "Doble Click Sobre la Columna Tipo, Se Aplica a Todo el Grupo" + Environment.NewLine +
                 "Doble Click Sobre la Columna Codigo, Se Aplica al Renglon." + Environment.NewLine;
@@ -163,6 +163,26 @@ namespace AppERP
         }
         #endregion
 
+        #region SetDefaultPermissions
+        private void IsCustom_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
+            if (!obj.IsCustom)
+            {
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA APLICAR LAS RESTRICCIONES POR DEFECTO") == MessageBoxResult.Yes)
+                {
+                    string UserName = obj.Groups[0].UserName;
+                    obj.Groups.Clear();
+                    obj.Groups.AddRange(obj.Profile);
+                    obj.Groups.Update(x => x.UserName = UserName);
+                    dtgGroups.ItemsSource = "";
+                    _collectionView = new ListCollectionView(obj.Groups);
+                    _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("GroupName"));
+                    dtgGroups.ItemsSource = _collectionView;
+                }
+            }
+        }
+        #endregion
         public override void Debug()
         {
             EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;

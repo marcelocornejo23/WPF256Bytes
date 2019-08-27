@@ -31,7 +31,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdRegsGroupAccess]
+Create Procedure [fin].[uspUpdRegsGroupAccess]
 (
 	@UserGroupID int,@UserProfileID int,
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
@@ -47,7 +47,7 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete a From [sal].[GroupAccess] a
+			Delete a From [fin].[GroupAccess] a
 				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
 					With (UserGroupID int,UserProfileID int,
 						GroupName varchar(30),EntityID int) x

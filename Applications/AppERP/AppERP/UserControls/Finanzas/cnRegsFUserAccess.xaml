@@ -18,17 +18,28 @@
         </Grid.RowDefinitions>
         <wpf:ccCboUsers Grid.Row="0" x:Name="UserID" 
             Key="Usuario:" cntTabOrder="5" 
-            valWidth="200" lblWidth="50"
+            valWidth="200" lblWidth="45"
             cntMargin="10,0,0,0" cboActiveOnly="true"
             valQueryWidth="100" valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
+        <wpf:ccCboUsers Grid.Row="0" x:Name="SUserID" 
+            Key="Usuario:" cntTabOrder="5" 
+            valWidth="200" lblWidth="50"
+            cntMargin="270,0,0,0" cboActiveOnly="true"
+            valQueryWidth="100" valBinding="True"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="0" x:Name="IsCustom" 
+            Key="Personalizado:" lblWidth="90"
+            cntMargin="520,0,10,0" valBinding="True" 
+            ValueChanged="IsCustom_ValueChanged"
+            Style="{DynamicResource wpfActiveStyle}"/>        
         <cc:ccButton Grid.Row="0" x:Name="btnSearch"  
             Content="BUSCAR" ToolTip="Buscar"         
-            Width="70" Margin="620,0,10,0" 
+            Width="70" Margin="635,0,10,0" 
             Click="btnSearch_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>        
         <cc:ccDataGrid x:Name="dtgGroups" Grid.Row="1" Margin="10,10,10,0"
-            Width="687" Height="500" CanUserAddRows="False" 
+            Width="697" Height="500" CanUserAddRows="False" 
             HorizontalAlignment="Left" RowHeight="24"       
             MouseDoubleClick="dtgGroups_MouseDoubleClick"
             RowStyle="{DynamicResource DatagridRowAlternatingStyle}"
@@ -57,7 +68,10 @@
                     Header="INC" Width="30" IsReadOnly="False"/>
                 <DataGridCheckBoxColumn Binding="{Binding Locked, 
                     UpdateSourceTrigger=PropertyChanged}" 
-                    Header="EXC" Width="30" IsReadOnly="False"/>                
+                    Header="EXC" Width="30" IsReadOnly="False"/>
+                <DataGridTextColumn Header="P" Width="10" 
+                    Binding="{Binding Flag3}" IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlag3Style}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>
     </Grid>

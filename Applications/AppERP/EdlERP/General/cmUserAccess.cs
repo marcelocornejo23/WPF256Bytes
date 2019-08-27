@@ -15,6 +15,7 @@ namespace EdlERP
         private string _entityname;
         private bool? _unlocked;
         private bool? _locked;
+        private bool _iscustom;
 
         #region Properties
         public string EntityName
@@ -42,6 +43,23 @@ namespace EdlERP
                 if (_locked != null) _unlocked = !_locked;
                 RaisePropertyChanged("Locked");
                 RaisePropertyChanged("UnLocked");
+            }
+        }
+        public bool IsCustom
+        {
+            get { return _iscustom; }
+            set
+            {
+                _iscustom = value;
+                RaisePropertyChanged("IsCustom");
+                RaisePropertyChanged("Flag3");
+            }
+        }
+        public string Flag3
+        {
+            get
+            {
+                return IsCustom ? "red" : "";
             }
         }
         #endregion
@@ -84,7 +102,7 @@ namespace EdlERP
             {
                 string RetVal = "";
                 if (_entityid != 0)
-                    RetVal=_entityid.ToString().PadLeft(5, '0');
+                    RetVal = _entityid.ToString().PadLeft(5, '0');
                 return RetVal;
             }
         }
@@ -104,16 +122,35 @@ namespace EdlERP
     {
         #region Properties
         private int _userid;
+        private int _suserid;
+        private bool _iscustom;
         public int UserID
         {
             get { return _userid; }
-            set { _userid = value; RaisePropertyChanged("UserID"); }
+            set
+            {
+                _userid = value;
+                _suserid = _userid;
+                RaisePropertyChanged("UserID");
+                RaisePropertyChanged("SUserID");
+            }
+        }
+        public int SUserID
+        {
+            get { return _suserid; }
+            set { _suserid = value; RaisePropertyChanged("SUserID"); }
+        }
+        public bool IsCustom
+        {
+            get { return _iscustom; }
+            set { _iscustom = value; RaisePropertyChanged("IsCustom"); }
         }
         #endregion
 
         public Edl256.FullObservableCollection<dgUserAcces> Groups = new Edl256.FullObservableCollection<dgUserAcces>();
         public Edl256.FullObservableCollection<dgUserAcces> Entities = new Edl256.FullObservableCollection<dgUserAcces>();
         public Edl256.FullObservableCollection<dgUserAcces> Detail = new Edl256.FullObservableCollection<dgUserAcces>();
+        public Edl256.FullObservableCollection<dgUserAcces> Profile = new Edl256.FullObservableCollection<dgUserAcces>();
 
         public rgUserAccess()
         {
@@ -123,25 +160,59 @@ namespace EdlERP
 
         private void Groups_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            CheckIsCustom();
             SetDetail();
         }
         private void Entities_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            CheckIsCustom();
             SetDetail();
         }
 
+        #region IsCustom
+        public void CheckIsCustom()
+        {
+            IsCustom = false;
+            foreach (dgUserAcces item in Groups)
+            {
+                dgUserAcces group = Profile.Where(x => x.GroupName == item.GroupName & x.EntityID == item.EntityID).First();
+                bool isCustom = false;
+                if (item.UnLocked != group.UnLocked || item.Locked != group.Locked)
+                    isCustom = true;
+                item.IsCustom = isCustom;
+                Groups.Where(x => x.GroupName == item.GroupName & x.EntityID == item.EntityID).Update(x => x.IsCustom = item.IsCustom);
+                if (item.IsCustom) IsCustom = true;
+            }
+            foreach (dgUserAcces item in Entities)
+            {
+                bool isCustom = true;
+                foreach (dgUserAcces prof in Profile.Where(x=>x.GroupName==item.GroupName & x.EntityID==item.EntityID))
+                {
+                    if (item.UnLocked == prof.UnLocked & item.Locked == prof.Locked)
+                        isCustom = false;
+                }
+                item.IsCustom = isCustom;
+                Entities.Where(x => x.GroupName == item.GroupName & x.EntityID == item.EntityID).Update(x => x.IsCustom = item.IsCustom);
+                if (item.IsCustom) IsCustom = true;
+            }
+        }
+        #endregion
+
+        #region SetDetail
         public void SetDetail()
         {
             Detail.Clear();
             Detail.AddRange(Groups.Where(x => x.UnLocked != null));
             Detail.AddRange(Entities.Where(x => x.UnLocked != null));
         }
+        #endregion
 
         #region ResetList
         public override void ResetList()
         {
             if (Groups != null) Groups.Clear();
             if (Entities != null) Entities.Clear();
+            if (Profile != null) Profile.Clear();
         }
         #endregion
     }
