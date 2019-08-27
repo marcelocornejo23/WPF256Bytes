@@ -17,9 +17,9 @@ namespace EdlWPF
         private int _menuid;
         private string _menuname;
         private int _ordnum;
-        private bool _isshortcut;
-        private bool _isvisible;
-        private bool _isenabled;
+        private bool? _isshortcut;
+        private bool? _isvisible;
+        private bool? _isenabled;
         private int _userlevelid;
         private string _userlevelname;
         private int _templateid;
@@ -121,17 +121,17 @@ namespace EdlWPF
             get { return _ordnum; }
             set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
         }
-        public bool IsShortCut
+        public bool? IsShortCut
         {
             get { return _isshortcut; }
             set { _isshortcut = value; RaisePropertyChanged("IsShortCut"); }
         }
-        public bool IsVisible
+        public bool? IsVisible
         {
             get { return _isvisible; }
             set { _isvisible = value; RaisePropertyChanged("IsVisible"); }
         }
-        public bool IsEnabled
+        public bool? IsEnabled
         {
             get { return _isenabled; }
             set { _isenabled = value; RaisePropertyChanged("IsEnabled"); }

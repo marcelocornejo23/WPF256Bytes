@@ -33,7 +33,7 @@ namespace AppWPF
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            ToolTip = Environment.NewLine +
+            btnBegin.ToolTip = Environment.NewLine +
                 "Seleccion Grupal, Ctrl + Doble Click Boton Izquierdo, Marca." + Environment.NewLine +
                 "Seleccion Grupal, Ctrl + Click Boton Derecho, Desmarca." + Environment.NewLine +
                 "Seleccion Sobre los Titulos de la Grilla, Se Aplica a Todo el Menu." + Environment.NewLine +

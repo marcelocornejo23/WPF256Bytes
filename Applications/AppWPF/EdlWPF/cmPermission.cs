@@ -158,9 +158,9 @@ namespace EdlWPF
         private int _menuid;
         private string _menuname;
         private int _ordnum;
-        private bool _isshortcut;
-        private bool _isvisible;
-        private bool _isenabled;
+        private bool? _isshortcut;
+        private bool? _isvisible;
+        private bool? _isenabled;
         private int _userlevelid;
         private string _userlevelname;
         private int _templateid;
@@ -270,12 +270,12 @@ namespace EdlWPF
             get { return _ordnum; }
             set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
         }
-        public bool IsShortCut
+        public bool? IsShortCut
         {
             get { return _isshortcut; }
             set { _isshortcut = value; RaisePropertyChanged("IsShortCut"); }
         }
-        public bool IsVisible
+        public bool? IsVisible
         {
             get { return _isvisible; }
             set
@@ -285,7 +285,7 @@ namespace EdlWPF
                 RaisePropertyChanged("Flag2");
             }
         }
-        public bool IsEnabled
+        public bool? IsEnabled
         {
             get { return _isenabled; }
             set { _isenabled = value; RaisePropertyChanged("IsEnabled"); }
@@ -424,7 +424,7 @@ namespace EdlWPF
         {
             get
             {
-                return IsFilter || (MenuIsFilter & IsVisible) ? "yellow" : "";
+                return IsFilter || (MenuIsFilter && IsVisible != null && (bool)IsVisible) ? "yellow" : "";
             }
         }
         public bool IsCustom
@@ -476,7 +476,7 @@ namespace EdlWPF
         public int UserProfileID
         {
             get { return _userprofileid; }
-            set { _userprofileid = value;  RaisePropertyChanged("UserProfileID");  }
+            set { _userprofileid = value; RaisePropertyChanged("UserProfileID"); }
         }
         public int PadID
         {
@@ -513,17 +513,20 @@ namespace EdlWPF
             IsCustom = false;
             foreach (dgPermission item in Permissions)
             {
-                dgPermission group = PermissionGroups.Where(x => x.MenuID == item.MenuID).First();
-                bool isCustom = false;
-                if (item.IsVisible != group.IsVisible || item.IsEnabled != group.IsEnabled ||
-                    ((item.UserLevelID != group.UserLevelID || item.TemplateID != group.TemplateID) & item.IsVisible) ||
-                    item.IsEnabledQ != group.IsEnabledQ || item.IsEnabledR != group.IsEnabledR ||
-                    item.IsEnabledI != group.IsEnabledI || item.IsEnabledU != group.IsEnabledU ||
-                    item.IsEnabledD != group.IsEnabledD || item.IsEnabledS != group.IsEnabledS)
-                    isCustom = true;
-                item.IsCustom = isCustom;
-                Permissions.Where(x => x.MenuID == item.MenuID).Update(x => x.IsCustom = item.IsCustom).Update(x=> x.IsVisible=item.IsVisible);
-                if (item.IsCustom) IsCustom = true;
+                if (item.IsVisible != null)
+                {
+                    dgPermission group = PermissionGroups.Where(x => x.MenuID == item.MenuID).First();
+                    bool isCustom = false;
+                    if (item.IsVisible != group.IsVisible || item.IsEnabled != group.IsEnabled ||
+                        ((item.UserLevelID != group.UserLevelID || item.TemplateID != group.TemplateID) & (bool)item.IsVisible) ||
+                        item.IsEnabledQ != group.IsEnabledQ || item.IsEnabledR != group.IsEnabledR ||
+                        item.IsEnabledI != group.IsEnabledI || item.IsEnabledU != group.IsEnabledU ||
+                        item.IsEnabledD != group.IsEnabledD || item.IsEnabledS != group.IsEnabledS)
+                        isCustom = true;
+                    item.IsCustom = isCustom;
+                    Permissions.Where(x => x.MenuID == item.MenuID).Update(x => x.IsCustom = item.IsCustom).Update(x => x.IsVisible = item.IsVisible);
+                    if (item.IsCustom) IsCustom = true;
+                }
             }
         }
 
