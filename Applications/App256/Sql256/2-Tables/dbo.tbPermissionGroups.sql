@@ -23,10 +23,10 @@ CREATE TABLE [dbo].[PermissionGroups](
 	[UserProfileID] [tinyint] NOT NULL,
 	[UserLevelID] [tinyint] NOT NULL,
 	[MenuID] [int] NOT NULL,
-	[IsVisible] [bit] NOT NULL,
-	[IsEnabled] [bit] NOT NULL,
+	[IsVisible] [bit] NULL,
+	[IsEnabled] [bit] NULL,
 	[TemplateID] [int] NOT NULL,
-	[IsShortCut] [bit] NOT NULL,
+	[IsShortCut] [bit] NULL,
 	[IsEnabledQ] [bit] NULL,
 	[IsEnabledR] [bit] NULL,
 	[IsEnabledI] [bit] NULL,
@@ -48,17 +48,11 @@ CREATE TABLE [dbo].[PermissionGroups](
 GO
 SET ANSI_PADDING OFF
 GO
-ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsVisible]
-GO
-ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsEnabled]
-GO
 ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [UserProfileID]
 GO
 ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [UserLevelID]
 GO
 ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [TemplateID]
-GO
-ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [IsShortCut]
 GO
 
 ALTER TABLE [dbo].[PermissionGroups] ADD  CONSTRAINT [DF_dbo.PermissionGroups_rowguid]  

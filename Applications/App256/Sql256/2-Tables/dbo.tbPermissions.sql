@@ -21,8 +21,8 @@ GO
 CREATE TABLE [dbo].[Permissions](
 	[UserID] [int] NOT NULL,
 	[MenuID] [int] NOT NULL,
-	[IsVisible] [bit] NOT NULL,
-	[IsEnabled] [bit] NOT NULL,
+	[IsVisible] [bit] NULL,
+	[IsEnabled] [bit] NULL,
 	[UserLevelID] [tinyint] NOT NULL,
 	[TemplateID] [int] NOT NULL,
 	[IsEnabledQ] [bit] NULL,
@@ -47,10 +47,6 @@ CREATE TABLE [dbo].[Permissions](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[Permissions] ADD  DEFAULT ((0)) FOR [IsVisible]
-GO
-ALTER TABLE [dbo].[Permissions] ADD  DEFAULT ((0)) FOR [IsEnabled]
-GO
 ALTER TABLE [dbo].[Permissions] ADD  DEFAULT ((5)) FOR [UserLevelID]
 GO
 ALTER TABLE [dbo].[Permissions] ADD  DEFAULT ((5)) FOR [TemplateID]
