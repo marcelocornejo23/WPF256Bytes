@@ -546,6 +546,9 @@
     <Compile Include="UserControls\Deudores\cnRegsSAccountControl.xaml.cs">
       <DependentUpon>cnRegsSAccountControl.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Deudores\cnRegsSGrpupAccess.xaml.cs">
+      <DependentUpon>cnRegsSGrpupAccess.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Deudores\cnRegsSUserAccess.xaml.cs">
       <DependentUpon>cnRegsSUserAccess.xaml</DependentUpon>
     </Compile>
@@ -982,6 +985,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Deudores\cnRegsSAccountControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRegsSGrpupAccess.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
