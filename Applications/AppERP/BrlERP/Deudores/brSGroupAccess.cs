@@ -72,7 +72,7 @@ namespace BrlERP.Deudores
         #endregion
 
         #region UpdData
-        public int UpdData(EdlERP.rgUserAccess oEntity, string UserLog)
+        public int UpdData(EdlERP.rgGroupAccess oEntity, string UserLog)
         {
             int Flag = -1;
             try
@@ -81,7 +81,7 @@ namespace BrlERP.Deudores
                 DalERP.Deudores.daRegsGroupAccess oDal = new DalERP.Deudores.daRegsGroupAccess();
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEntity.Detail);
                 string XmlPath = "ArrayOfdgGroupAcces/dgGroupAcces";
-                Flag = oDal.UpdData(oEntity.UserID, XmlPath, XmlCollection, UserLog);
+                Flag = oDal.UpdData(oEntity.UserGroupID, oEntity.UserProfileID, XmlPath, XmlCollection, UserLog);
             }
             catch (Exception ex)
             {

@@ -9,16 +9,17 @@ GO
 Create Procedure [pur].[uspGetRegsGroupAccess] 
 (
 	@UserGroupID int,@UserProfileID int,
-	@SUserProfileID int,@UserLog varchar(20)
+	@SUserGroupID int,@SUserProfileID int,
+	@UserLog varchar(20)
 )
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select UserGroupID,UserProfileID=@UserProfileID,
+		Select UserGroupID=@SUserGroupID,UserProfileID=@UserProfileID,
 			GroupName,EntityID,EntityName,UnLocked,Locked
-			From [pur].[ufnGetGroupAccess](@UserGroupID,@SUserProfileID)
+			From [pur].[ufnGetGroupAccess](@SUserGroupID,@SUserProfileID)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
