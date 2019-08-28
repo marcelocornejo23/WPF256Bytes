@@ -7,23 +7,25 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [fin].[uspGetRegsUserAccess] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
+(
+		@UserID int,@SUserID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Declare @UserName varchar(20),@UserGroupID int,@UserProfileID int
-		Select @UserName=UserName,
+		Declare @UserName varchar(20),@SUserName varchar(20),
+			@UserGroupID int,@UserProfileID int
+		Select @UserName=UserName From [dbo].[Users] Where UserID=@UserID
+		Select @SUserName=UserName,
 			@UserGroupID=UserGroupID,@UserProfileID=UserProfileID
-			From [dbo].[Users] Where UserID=Convert(int,@Condition)
-		Select UserName,GroupName,EntityID,EntityName,UnLocked,Locked,IsCustom
-			From [fin].[ufnGetUserAccess](@UserName)
+			From [dbo].[Users] Where UserID=@SUserID
+		Select UserName=@UserName,GroupName,EntityID,EntityName,UnLocked,Locked,IsCustom
+			From [fin].[ufnGetUserAccess](@SUserName)
 		Union
 		Select UserName='',GroupName,EntityID,EntityName,UnLocked,Locked,IsCustom=0
-			From [fin].[ufnGetGroupAccess](@UserProfileID,@UserProfileID)
+			From [fin].[ufnGetGroupAccess](@UserGroupID,@UserProfileID)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -65,23 +67,26 @@ Begin
 			Update [fin].[UserAccess]
 				Set UnLocked=case when x.UnLocked='True' then 1
 						when x.Locked='True' then 0 end,
+					IsCustom=x.IsCustom,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [fin].[UserAccess] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (UserName varchar(20),GroupName varchar(30),
-						EntityID int,UnLocked varchar(5),Locked varchar(5)) x
+						EntityID int,IsCustom bit,
+						UnLocked varchar(5),Locked varchar(5)) x
 				Where a.UserName=x.UserName
 					and a.GroupName=x.GroupName
 					and a.EntityID=x.EntityID
 
 			Insert Into [fin].[UserAccess]
-				(UserName,GroupName,EntityID,UnLocked,UpdUser)
-				Select x.UserName,x.GroupName,x.EntityID,
+				(UserName,GroupName,EntityID,IsCustom,UnLocked,UpdUser)
+				Select x.UserName,x.GroupName,x.EntityID,x.IsCustom,
 					UnLocked=case when x.UnLocked='True' then 1
 						when x.Locked='True' then 0 end,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (UserName varchar(20),GroupName varchar(30),
-						EntityID int,UnLocked varchar(5),Locked varchar(5)) x
+						EntityID int,IsCustom bit,
+						UnLocked varchar(5),Locked varchar(5)) x
 					Left Outer Join [fin].[UserAccess] y On x.UserName=y.UserName
 						and x.GroupName=y.GroupName
 						and x.EntityID=y.EntityID
