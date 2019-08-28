@@ -54,6 +54,7 @@
     <Compile Include="Acreedores\daPRepAccounts.cs" />
     <Compile Include="Acreedores\daPRepInvoices.cs" />
     <Compile Include="Acreedores\daPRepPayments.cs" />
+    <Compile Include="Acreedores\daPGroupAccess.cs" />
     <Compile Include="Acreedores\daPUserAccess.cs" />
     <Compile Include="Acreedores\daPAccountControl.cs" />
     <Compile Include="Acreedores\daSubAccounts.cs" />
@@ -112,6 +113,7 @@
     <Compile Include="Finanzas\daCheckTBook.cs" />
     <Compile Include="Finanzas\daCurrencies.cs" />
     <Compile Include="Finanzas\daDeposits.cs" />
+    <Compile Include="Finanzas\daFGroupAccess.cs" />
     <Compile Include="Finanzas\daFincBase.cs" />
     <Compile Include="Finanzas\daFUserAccess.cs" />
     <Compile Include="Finanzas\daPaymentsVarE.cs" />

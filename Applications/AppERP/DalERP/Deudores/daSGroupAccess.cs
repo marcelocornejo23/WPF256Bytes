@@ -17,7 +17,7 @@ namespace DalERP.Deudores
         }
 
         #region GetData
-        public DataTable GetData(int UserGroupID, int UserProfileID, int SUserProfileID, int PadID, string UserLog)
+        public DataTable GetData(int UserGroupID, int UserProfileID, int SUserGroupID, int SUserProfileID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -28,8 +28,8 @@ namespace DalERP.Deudores
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@UserGroupID", SqlDbType.Int).Value = UserGroupID;
                 oCmd.Parameters.Add("@UserProfileID", SqlDbType.Int).Value = UserProfileID;
+                oCmd.Parameters.Add("@SUserGroupID", SqlDbType.Int).Value = UserGroupID;
                 oCmd.Parameters.Add("@SUserProfileID", SqlDbType.Int).Value = SUserProfileID;
-                oCmd.Parameters.Add("@PadID", SqlDbType.Int).Value = PadID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

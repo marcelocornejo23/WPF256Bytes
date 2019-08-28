@@ -52,6 +52,9 @@ namespace AppERP
             {
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
                 UserID.IsEnabled = true;
+                SUserID.IsEnabled = true;
+                IsCustom.IsEnabled = true;
+                btnSearch.IsEnabled = true;
                 dtgParent.IsReadOnly = true;
             }
             catch (Exception exCmd)
@@ -80,6 +83,10 @@ namespace AppERP
                     _oEntCollection.Clear();
                     _oEntCollection.AddRange(obj.Entities);
                     obj.CheckIsCustom();
+                    UserID.IsEnabled = false;
+                    SUserID.IsEnabled = false;
+                    IsCustom.IsEnabled = false;
+                    btnSearch.IsEnabled = false;
                     dtgParent.IsReadOnly = false;
                     _collectionView = new ListCollectionView(obj.Groups);
                     _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("GroupName"));
@@ -132,12 +139,12 @@ namespace AppERP
             }
             if (dep == null)
                 return;
+            EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
             if (dep is DataGridColumnHeader)
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION GENERAL", "DESEA QUITAR LAS RESTRICCIONES DE TODOS LOS GRUPOS") == MessageBoxResult.Yes)
                 {
-                    EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
                     objEnt.Groups.Update(x => x.UnLocked = null);
                     objEnt.Groups.Update(x => x.Locked = null);
                 }
@@ -150,7 +157,6 @@ namespace AppERP
                     int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
                     if (IndexCol == 0 || IndexCol == 1)
                     {
-                        EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
                         EdlERP.dgUserAcces obj = (EdlERP.dgUserAcces)dtgGroups.Items[dtgGroups.SelectedIndex];
                         if (IndexCol == 0)
                         {
@@ -171,6 +177,7 @@ namespace AppERP
                     }
                 }
             }
+            objEnt.CheckIsCustom();
         }
         #endregion
 

@@ -49,6 +49,9 @@ namespace AppERP
             {
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
                 UserID.IsEnabled = true;
+                SUserID.IsEnabled = true;
+                IsCustom.IsEnabled = true;
+                btnSearch.IsEnabled = true;
             }
             catch (Exception exCmd)
             {
@@ -69,6 +72,10 @@ namespace AppERP
             {
                 try
                 {
+                    UserID.IsEnabled = false;
+                    SUserID.IsEnabled = false;
+                    IsCustom.IsEnabled = false;
+                    btnSearch.IsEnabled = false;
                     BrlERP.Finanzas.brRegsUserAccess oBiz = new BrlERP.Finanzas.brRegsUserAccess();
                     oBiz.GetData(obj, Wpf256.bcApplication._UserLog);
                     _oGrpCollection.Clear();
@@ -115,7 +122,7 @@ namespace AppERP
         #endregion
 
         #region dtgGroups_MouseDoubleClick
-        private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        private void dtgGroups_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             DependencyObject dep = (DependencyObject)e.OriginalSource;
             while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
@@ -128,26 +135,36 @@ namespace AppERP
             if (dep is DataGridColumnHeader)
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION GENERAL", "DESEA QUITAR LAS RESTRICCIONES DE TODA ESTA GRILLA") == MessageBoxResult.Yes)
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION GENERAL", "DESEA QUITAR LAS RESTRICCIONES DE TODOS LOS GRUPOS") == MessageBoxResult.Yes)
                 {
-                    objEnt.Entities.Update(x => x.UnLocked = null);
-                    objEnt.Entities.Update(x => x.Locked = null);
+                    objEnt.Groups.Update(x => x.UnLocked = null);
+                    objEnt.Groups.Update(x => x.Locked = null);
                 }
             }
             else
             {
                 if (dep is DataGridCell)
                 {
-
                     DataGridCell cell = dep as DataGridCell;
                     int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
-                    if (IndexCol == 1)
+                    if (IndexCol == 0 || IndexCol == 1)
                     {
-                        EdlERP.dgUserAcces obj = (EdlERP.dgUserAcces)dtgParent.Items[dtgParent.SelectedIndex];
-                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.EntityName, "DESEA QUITAR LAS RESTRICCIONES DE ESTE RENGLON") == MessageBoxResult.Yes)
+                        EdlERP.dgUserAcces obj = (EdlERP.dgUserAcces)dtgGroups.Items[dtgGroups.SelectedIndex];
+                        if (IndexCol == 0)
                         {
-                            objEnt.Entities.Where(x => x.EntityID == obj.EntityID).Update(x => x.UnLocked = null);
-                            objEnt.Entities.Where(x => x.EntityID == obj.EntityID).Update(x => x.Locked = null);
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("GRUPO " + obj.GroupName, "DESEA QUITAR LAS RESTRICCIONES DE ESTE GRUPO") == MessageBoxResult.Yes)
+                            {
+                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName).Update(x => x.UnLocked = null);
+                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName).Update(x => x.Locked = null);
+                            }
+                        }
+                        else
+                        {
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.EntityName, "DESEA QUITAR LAS RESTRICCIONES DE ESTE RENGLON") == MessageBoxResult.Yes)
+                            {
+                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName & x.EntityID == obj.EntityID).Update(x => x.UnLocked = null);
+                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName & x.EntityID == obj.EntityID).Update(x => x.Locked = null);
+                            }
                         }
                     }
                 }
