@@ -51,9 +51,10 @@ namespace AppERP
             try
             {
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
-                UserID.IsEnabled = true;
-                SUserID.IsEnabled = true;
-                IsCustom.IsEnabled = true;
+                UserGroupID.IsEnabled = true;
+                UserProfileID.IsEnabled = true;
+                SUserGroupID.IsEnabled = true;
+                SUserProfileID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsReadOnly = true;
             }
@@ -68,17 +69,18 @@ namespace AppERP
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             EdlERP.rgGroupAccess obj = (EdlERP.rgGroupAccess)_oEntContext;
-            if (obj.UserID == 0)
+            if (obj.UserGroupID == 0 || obj.UserProfileID == 0)
             {
-                Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UN USUARIO");
+                Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL GRUPO Y PERFIL");
             }
             else
             {
                 try
                 {
-                    UserID.IsEnabled = false;
-                    SUserID.IsEnabled = false;
-                    IsCustom.IsEnabled = false;
+                    UserGroupID.IsEnabled = false;
+                    UserProfileID.IsEnabled = false;
+                    SUserGroupID.IsEnabled = false;
+                    SUserProfileID.IsEnabled = false;
                     btnSearch.IsEnabled = false;
                     BrlERP.Deudores.brRegsGroupAccess oBiz = new BrlERP.Deudores.brRegsGroupAccess();
                     oBiz.GetData(obj, Wpf256.bcApplication._UserLog);
@@ -86,7 +88,6 @@ namespace AppERP
                     _oGrpCollection.AddRange(obj.Groups);
                     _oEntCollection.Clear();
                     _oEntCollection.AddRange(obj.Entities);
-                    obj.CheckIsCustom();
                     dtgParent.IsReadOnly = false;
                     _collectionView = new ListCollectionView(obj.Groups);
                     _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("GroupName"));
@@ -177,7 +178,6 @@ namespace AppERP
                     }
                 }
             }
-            objEnt.CheckIsCustom();
         }
         #endregion
 
@@ -227,7 +227,6 @@ namespace AppERP
                     }
                 }
             }
-            objEnt.CheckIsCustom();
         }
         #endregion
 
@@ -236,9 +235,10 @@ namespace AppERP
         {
             EdlERP.rgGroupAccess objEnt = (EdlERP.rgGroupAccess)_oEntContext;
             EdlERP.dgGroupAcces obj = (EdlERP.dgGroupAcces)dtgParent.Items[dtgParent.SelectedIndex];
-            if (String.IsNullOrEmpty(obj.UserName))
+            if (obj.UserGroupID==0)
             {
-                obj.UserName = objEnt.Groups[0].UserName;
+                obj.UserGroupID = objEnt.Groups[0].UserGroupID;
+                obj.UserProfileID = objEnt.Groups[0].UserProfileID;
                 obj.GroupName = "CLIENTES";
                 obj.UnLocked = false;
             }
