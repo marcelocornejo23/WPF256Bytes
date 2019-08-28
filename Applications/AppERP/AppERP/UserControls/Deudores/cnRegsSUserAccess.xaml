@@ -63,19 +63,29 @@
                 <DataGridTextColumn Binding="{Binding EntityName}" 
                     Header="DESCRIPCION" Width="340" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding UnLocked, 
-                    UpdateSourceTrigger=PropertyChanged}" 
-                    Header="INC" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding Locked, 
-                    UpdateSourceTrigger=PropertyChanged}" 
-                    Header="EXC" Width="30" IsReadOnly="False"/>
+                <DataGridCheckBoxColumn Header="INC" Width="30" IsReadOnly="False"
+                     Binding="{Binding UnLocked, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="EXC" Width="30" IsReadOnly="False"
+                     Binding="{Binding Locked, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
                 <DataGridTextColumn Header="P" Width="10" 
                     Binding="{Binding Flag3}" IsReadOnly="True"
                     CellStyle="{StaticResource DataGridFlag3Style}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,10,10,0"
-            Width="687" Height="200" cntIsRequired="False"
+            Width="697" Height="200" cntIsRequired="False"
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             DataGridCellValue="dtgParent_DataGridCellValue"
             DataGridRowDelete="dtgParent_DataGridRowDelete"
@@ -104,12 +114,25 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding UnLocked, 
-                    UpdateSourceTrigger=PropertyChanged}" 
-                    Header="INC" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding Locked, 
-                    UpdateSourceTrigger=PropertyChanged}" 
-                    Header="EXC" Width="30" IsReadOnly="False"/>
+                <DataGridCheckBoxColumn Header="INC" Width="30" IsReadOnly="False"
+                     Binding="{Binding UnLocked, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckEnt_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="EXC" Width="30" IsReadOnly="False"
+                     Binding="{Binding Locked, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckEnt_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridTextColumn Header="P" Width="10" 
+                    Binding="{Binding Flag3}" IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlag3Style}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
     </Grid>

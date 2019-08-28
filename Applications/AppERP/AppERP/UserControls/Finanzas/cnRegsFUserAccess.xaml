@@ -63,12 +63,22 @@
                 <DataGridTextColumn Binding="{Binding EntityName}" 
                     Header="DESCRIPCION" Width="340" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding UnLocked, 
-                    UpdateSourceTrigger=PropertyChanged}" 
-                    Header="INC" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding Locked, 
-                    UpdateSourceTrigger=PropertyChanged}" 
-                    Header="EXC" Width="30" IsReadOnly="False"/>
+                <DataGridCheckBoxColumn Header="INC" Width="30" IsReadOnly="False"
+                     Binding="{Binding UnLocked, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="EXC" Width="30" IsReadOnly="False"
+                     Binding="{Binding Locked, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
                 <DataGridTextColumn Header="P" Width="10" 
                     Binding="{Binding Flag3}" IsReadOnly="True"
                     CellStyle="{StaticResource DataGridFlag3Style}"/>

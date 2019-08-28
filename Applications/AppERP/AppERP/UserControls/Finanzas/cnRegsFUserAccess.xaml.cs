@@ -20,6 +20,7 @@ namespace AppERP
 {
     public partial class cnRegsFUserAccess : Wpf256.cnRegs
     {
+        public List<EdlERP.dgUserAcces> _oGrpCollection = new List<EdlERP.dgUserAcces>();
         private ListCollectionView _collectionView;
         public cnRegsFUserAccess()
         {
@@ -70,6 +71,8 @@ namespace AppERP
                 {
                     BrlERP.Finanzas.brRegsUserAccess oBiz = new BrlERP.Finanzas.brRegsUserAccess();
                     oBiz.GetData(obj, Wpf256.bcApplication._UserLog);
+                    _oGrpCollection.Clear();
+                    _oGrpCollection.AddRange(obj.Groups);
                     _collectionView = new ListCollectionView(obj.Groups);
                     _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("GroupName"));
                     dtgGroups.ItemsSource = _collectionView;
@@ -112,7 +115,7 @@ namespace AppERP
         #endregion
 
         #region dtgGroups_MouseDoubleClick
-        private void dtgGroups_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             DependencyObject dep = (DependencyObject)e.OriginalSource;
             while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
@@ -121,49 +124,39 @@ namespace AppERP
             }
             if (dep == null)
                 return;
+            EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
             if (dep is DataGridColumnHeader)
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION GENERAL", "DESEA QUITAR LAS RESTRICCIONES DE TODOS LOS GRUPOS") == MessageBoxResult.Yes)
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION GENERAL", "DESEA QUITAR LAS RESTRICCIONES DE TODA ESTA GRILLA") == MessageBoxResult.Yes)
                 {
-                    EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
-                    objEnt.Groups.Update(x => x.UnLocked = null);
-                    objEnt.Groups.Update(x => x.Locked = null);
+                    objEnt.Entities.Update(x => x.UnLocked = null);
+                    objEnt.Entities.Update(x => x.Locked = null);
                 }
             }
             else
             {
                 if (dep is DataGridCell)
                 {
+
                     DataGridCell cell = dep as DataGridCell;
                     int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
-                    if (IndexCol == 0 || IndexCol == 1)
+                    if (IndexCol == 1)
                     {
-                        EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
-                        EdlERP.dgUserAcces obj = (EdlERP.dgUserAcces)dtgGroups.Items[dtgGroups.SelectedIndex];
-                        if (IndexCol == 0)
+                        EdlERP.dgUserAcces obj = (EdlERP.dgUserAcces)dtgParent.Items[dtgParent.SelectedIndex];
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.EntityName, "DESEA QUITAR LAS RESTRICCIONES DE ESTE RENGLON") == MessageBoxResult.Yes)
                         {
-                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("GRUPO " + obj.GroupName, "DESEA QUITAR LAS RESTRICCIONES DE ESTE GRUPO") == MessageBoxResult.Yes)
-                            {
-                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName).Update(x => x.UnLocked = null);
-                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName).Update(x => x.Locked = null);
-                            }
-                        }
-                        else
-                        {
-                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.EntityName, "DESEA QUITAR LAS RESTRICCIONES DE ESTE RENGLON") == MessageBoxResult.Yes)
-                            {
-                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName & x.EntityID == obj.EntityID).Update(x => x.UnLocked = null);
-                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName & x.EntityID == obj.EntityID).Update(x => x.Locked = null);
-                            }
+                            objEnt.Entities.Where(x => x.EntityID == obj.EntityID).Update(x => x.UnLocked = null);
+                            objEnt.Entities.Where(x => x.EntityID == obj.EntityID).Update(x => x.Locked = null);
                         }
                     }
                 }
             }
+            objEnt.CheckIsCustom();
         }
         #endregion
 
-        #region SetDefaultPermissions
+        #region SetDefaultRestrictions
         private void IsCustom_ValueChanged(object sender, RoutedEventArgs e)
         {
             EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
@@ -180,6 +173,28 @@ namespace AppERP
                     _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("GroupName"));
                     dtgGroups.ItemsSource = _collectionView;
                 }
+            }
+        }
+        #endregion
+
+        #region CheckIsCustom
+        private void CheckBox_Events(object sender, RoutedEventArgs e)
+        {
+            CheckIsCustom();
+        }
+        private void CheckIsCustom()
+        {
+            int i = dtgGroups.SelectedIndex;
+            if (i > -1)
+            {
+                EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
+                EdlERP.dgUserAcces item = (EdlERP.dgUserAcces)obj.Profile.Where(x => x.GroupName == _oGrpCollection[i].GroupName & x.EntityID == _oGrpCollection[i].EntityID).First();
+                if (_oGrpCollection[i].UnLocked != item.UnLocked ||
+                    _oGrpCollection[i].Locked != item.Locked)
+                    _oGrpCollection[i].IsCustom = true;
+                else
+                    _oGrpCollection[i].IsCustom = false;
+                obj.CheckIsCustom();
             }
         }
         #endregion

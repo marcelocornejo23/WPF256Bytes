@@ -19,7 +19,7 @@ namespace BrlERP.Deudores
                 Edl256.FullObservableCollection<EdlERP.dgUserAcces> oEntities = new Edl256.FullObservableCollection<EdlERP.dgUserAcces>();
                 Edl256.FullObservableCollection<EdlERP.dgUserAcces> oProfile = new Edl256.FullObservableCollection<EdlERP.dgUserAcces>();
                 DalERP.Deudores.daRegsUserAccess oDal = new DalERP.Deudores.daRegsUserAccess();
-                DataTable dt = oDal.GetData(Entity.UserID.ToString(), UserLog);
+                DataTable dt = oDal.GetData(Entity.UserID, Entity.SUserID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     if (String.IsNullOrEmpty(dr["UserName"].ToString()))

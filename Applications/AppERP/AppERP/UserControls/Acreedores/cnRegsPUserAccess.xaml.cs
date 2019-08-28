@@ -20,6 +20,8 @@ namespace AppERP
 {
     public partial class cnRegsPUserAccess : Wpf256.cnRegs
     {
+        public List<EdlERP.dgUserAcces> _oGrpCollection = new List<EdlERP.dgUserAcces>();
+        public List<EdlERP.dgUserAcces> _oEntCollection = new List<EdlERP.dgUserAcces>();
         private ListCollectionView _collectionView;
         public cnRegsPUserAccess()
         {
@@ -73,6 +75,11 @@ namespace AppERP
                 {
                     BrlERP.Acreedores.brRegsUserAccess oBiz = new BrlERP.Acreedores.brRegsUserAccess();
                     oBiz.GetData(obj, Wpf256.bcApplication._UserLog);
+                    _oGrpCollection.Clear();
+                    _oGrpCollection.AddRange(obj.Groups);
+                    _oEntCollection.Clear();
+                    _oEntCollection.AddRange(obj.Entities);
+                    obj.CheckIsCustom();
                     dtgParent.IsReadOnly = false;
                     _collectionView = new ListCollectionView(obj.Groups);
                     _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("GroupName"));
@@ -185,12 +192,12 @@ namespace AppERP
             }
             if (dep == null)
                 return;
+            EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
             if (dep is DataGridColumnHeader)
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION GENERAL", "DESEA QUITAR LAS RESTRICCIONES DE TODA ESTA GRILLA") == MessageBoxResult.Yes)
                 {
-                    EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
                     objEnt.Entities.Update(x => x.UnLocked = null);
                     objEnt.Entities.Update(x => x.Locked = null);
                 }
@@ -204,7 +211,6 @@ namespace AppERP
                     int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
                     if (IndexCol == 1)
                     {
-                        EdlERP.rgUserAccess objEnt = (EdlERP.rgUserAccess)_oEntContext;
                         EdlERP.dgUserAcces obj = (EdlERP.dgUserAcces)dtgParent.Items[dtgParent.SelectedIndex];
                         if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.EntityName, "DESEA QUITAR LAS RESTRICCIONES DE ESTE RENGLON") == MessageBoxResult.Yes)
                         {
@@ -214,6 +220,7 @@ namespace AppERP
                     }
                 }
             }
+            objEnt.CheckIsCustom();
         }
         #endregion
 
@@ -227,6 +234,79 @@ namespace AppERP
                 obj.UserName = objEnt.Groups[0].UserName;
                 obj.GroupName = "PROVEEDORES";
                 obj.UnLocked = false;
+            }
+        }
+        #endregion
+
+        #region SetDefaultRestrictions
+        private void IsCustom_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
+            if (!obj.IsCustom)
+            {
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA APLICAR LAS RESTRICCIONES POR DEFECTO") == MessageBoxResult.Yes)
+                {
+                    string UserName = obj.Groups[0].UserName;
+                    obj.Groups.Clear();
+                    obj.Groups.AddRange(obj.Profile.Where(x => x.GroupName.Trim() != "PROVEEDORES"));
+                    obj.Groups.Update(x => x.UserName = UserName);
+                    dtgGroups.ItemsSource = "";
+                    _collectionView = new ListCollectionView(obj.Groups);
+                    _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("GroupName"));
+                    dtgGroups.ItemsSource = _collectionView;
+                    dtgParent.ItemsSource = "";
+                    obj.Entities.Clear();
+                    obj.Entities.AddRange(obj.Profile.Where(x => x.GroupName.Trim() == "PROVEEDORES").OrderBy(x => x.EntityName));
+                    dtgParent.ItemsSource = obj.Entities;
+                }
+            }
+        }
+        #endregion
+
+        #region CheckIsCustom
+        private void CheckBox_Events(object sender, RoutedEventArgs e)
+        {
+            CheckIsCustom();
+        }
+        private void CheckIsCustom()
+        {
+            int i = dtgGroups.SelectedIndex;
+            if (i > -1)
+            {
+                EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
+                EdlERP.dgUserAcces item = (EdlERP.dgUserAcces)obj.Profile.Where(x => x.GroupName == _oGrpCollection[i].GroupName & x.EntityID == _oGrpCollection[i].EntityID).First();
+                if (_oGrpCollection[i].UnLocked != item.UnLocked ||
+                    _oGrpCollection[i].Locked != item.Locked)
+                    _oGrpCollection[i].IsCustom = true;
+                else
+                    _oGrpCollection[i].IsCustom = false;
+                obj.CheckIsCustom();
+            }
+        }
+        #endregion
+
+        #region CheckEnCustom
+        private void CheckEnt_Events(object sender, RoutedEventArgs e)
+        {
+            CheckEnCustom();
+        }
+        private void CheckEnCustom()
+        {
+            int i = dtgParent.SelectedIndex;
+            if (i > -1)
+            {
+                EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
+                bool iscustom = true;
+                foreach (EdlERP.dgUserAcces item in obj.Profile.Where(x => x.GroupName == "PROVEEDORES" & x.EntityID == _oEntCollection[i].EntityID))
+                {
+                    if (_oEntCollection[i].UnLocked != item.UnLocked ||
+                        _oEntCollection[i].Locked != item.Locked)
+                        iscustom = true;
+                    else
+                        iscustom = false;
+                }
+                _oEntCollection[i].IsCustom = iscustom;
+                obj.CheckIsCustom();
             }
         }
         #endregion

@@ -165,7 +165,6 @@ namespace EdlERP
         }
         private void Entities_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            CheckIsCustom();
             SetDetail();
         }
 
@@ -183,10 +182,10 @@ namespace EdlERP
                 Groups.Where(x => x.GroupName == item.GroupName & x.EntityID == item.EntityID).Update(x => x.IsCustom = item.IsCustom);
                 if (item.IsCustom) IsCustom = true;
             }
-            foreach (dgUserAcces item in Entities)
+            foreach (dgUserAcces item in Entities.Where(x => !String.IsNullOrEmpty(x.GroupName) & x.EntityID != 0))
             {
                 bool isCustom = true;
-                foreach (dgUserAcces prof in Profile.Where(x=>x.GroupName==item.GroupName & x.EntityID==item.EntityID))
+                foreach (dgUserAcces prof in Profile.Where(x => x.GroupName == item.GroupName & x.EntityID == item.EntityID))
                 {
                     if (item.UnLocked == prof.UnLocked & item.Locked == prof.Locked)
                         isCustom = false;
@@ -195,6 +194,7 @@ namespace EdlERP
                 Entities.Where(x => x.GroupName == item.GroupName & x.EntityID == item.EntityID).Update(x => x.IsCustom = item.IsCustom);
                 if (item.IsCustom) IsCustom = true;
             }
+            if (Groups.Count() + Entities.Where(x => x.EntityID > 0).Count() != Profile.Count) IsCustom = true;
         }
         #endregion
 
