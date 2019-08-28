@@ -57,6 +57,7 @@ namespace AppWPF
                 UserProfileID.IsEnabled = false;
                 PadID.IsEnabled = true;
                 SUserID.IsEnabled = true;
+                IsCustom.IsEnabled = false;
                 dtgParent.IsEnabled = false;
                 dtgParent.ItemsSource = "";
             }
@@ -94,6 +95,7 @@ namespace AppWPF
                     PadID.IsEnabled = false;
                     UserID.IsEnabled = false;
                     SUserID.IsEnabled = false;
+                    IsCustom.IsEnabled = true;
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)
                     {

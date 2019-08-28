@@ -165,8 +165,8 @@ namespace BrlWPF
                     oEntity.IsEnabledU = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledU"]);
                     oEntity.IsEnabledD = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledD"]);
                     oEntity.IsEnabledS = Bdl256.fnHelper.ConvertToBoolean(dr["IsEnabledS"]);
-                    oEntity.IsFilter = Bdl256.fnHelper.ConvertToBool(dr["IsFilter"]);
-                    oEntity.MenuIsFilter = Bdl256.fnHelper.ConvertToBool(dr["MenuIsFilter"]);
+                    oEntity.IsFilter = Bdl256.fnHelper.ConvertToInt32(dr["IsFilter"]);
+                    oEntity.MenuIsFilter = Bdl256.fnHelper.ConvertToInt32(dr["MenuIsFilter"]);
                     oEntity.IsCustom = Bdl256.fnHelper.ConvertToBool(dr["IsCustom"]);
                     oEntity.ToolTip = oEntity.Note;
                     if (oEntity.UserID == 0)
@@ -242,7 +242,7 @@ namespace BrlWPF
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.TemplateName = dr["TemplateName"].ToString().Trim();
                     oEntity.IsCustom = Bdl256.fnHelper.ConvertToBool(dr["IsCustom"]);
-                    oEntity.IsFilter = Bdl256.fnHelper.ConvertToBool(dr["IsFilter"]);
+                    oEntity.IsFilter = Bdl256.fnHelper.ConvertToInt32(dr["IsFilter"]);
                     oEntity.IsShortCut = Bdl256.fnHelper.ConvertToBool(dr["IsShortCut"]);
                     oEntity.IsVisible = Bdl256.fnHelper.ConvertToBool(dr["IsVisible"]);
                     oEntity.IsEnabled = Bdl256.fnHelper.ConvertToBool(dr["IsEnabled"]);

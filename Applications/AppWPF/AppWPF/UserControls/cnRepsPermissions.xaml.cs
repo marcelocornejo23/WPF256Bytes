@@ -49,7 +49,7 @@ namespace AppWPF
                 {
                     case 0:
                         BrlWPF.brRegsPermissions oBiz0 = new BrlWPF.brRegsPermissions();
-                        List<EdlWPF.cmPermission> oCol0=oBiz0.RepData(obj.UserID, obj.UserGroupID, obj.UserProfileID,
+                        List<EdlWPF.cmPermission> oCol0 = oBiz0.RepData(obj.UserID, obj.UserGroupID, obj.UserProfileID,
                             obj.PadID, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserLevelID).ThenBy(x => x.UserName).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
                         Reports.dsRepUtilidades.dtPermissionsDataTable dt0 = new Reports.dsRepUtilidades.dtPermissionsDataTable();
@@ -69,14 +69,14 @@ namespace AppWPF
                                 Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledU),
                                 Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledD),
                                 Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledS),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsFilter),
+                                oEnt.IsFilter == 0 ? "" : oEnt.IsFilter.ToString(),
                                 Wpf256.BaseHelper.BoolToString((bool)oEnt.IsCustom));
                         }
                         FormRep.BuildReport(new Reports.rpPermissions(), dt0, oCF);
                         break;
                     case 1:
                         BrlWPF.brRegsPermissionGroups oBiz1 = new BrlWPF.brRegsPermissionGroups();
-                        List<EdlWPF.cmPermission> oCol1=oBiz1.RepData(obj.UserGroupID, obj.UserProfileID,
+                        List<EdlWPF.cmPermission> oCol1 = oBiz1.RepData(obj.UserGroupID, obj.UserProfileID,
                             obj.PadID, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserLevelID).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
                         Reports.dsRepUtilidades.dtPermissionGroupsDataTable dt1 = new Reports.dsRepUtilidades.dtPermissionGroupsDataTable();
@@ -107,4 +107,4 @@ namespace AppWPF
         }
         #endregion
     }
- }
+}
