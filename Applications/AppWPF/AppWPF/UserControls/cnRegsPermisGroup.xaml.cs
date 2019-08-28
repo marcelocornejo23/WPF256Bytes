@@ -54,6 +54,7 @@ namespace AppWPF
                 UserGroupID.IsEnabled = true;
                 UserProfileID.IsEnabled = true;
                 PadID.IsEnabled = true;
+                SUserGroupID.IsEnabled = true;
                 SUserProfileID.IsEnabled = true;
                 btnBegin.IsEnabled = true;
                 dtgParent.IsEnabled = false;
@@ -94,6 +95,7 @@ namespace AppWPF
                     UserGroupID.IsEnabled = false;
                     UserProfileID.IsEnabled = false;
                     PadID.IsEnabled = false;
+                    SUserGroupID.IsEnabled = false;
                     SUserProfileID.IsEnabled = false;
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)

@@ -47,8 +47,8 @@ GO
 
 Create Procedure [dbo].[uspGetRegsPermissionGroups] 
 	(
-		@UserGroupID int,
-		@UserProfileID int,@SUserProfileID int,
+		@UserGroupID int,@UserProfileID int,
+		@SUserGroupID int,@SUserProfileID int,
 		@PadID int,@UserLog varchar(20)
 	)
 As
@@ -71,7 +71,7 @@ Begin
 			From [dbo].[Menu] a
 			Left Outer Join [dbo].[PadMenu] b On a.PadID=b.PadID
 			Left Outer Join [dbo].[PermissionGroups] c On a.MenuID=c.MenuID
-				and c.UserGroupID=@UserGroupID
+				and c.UserGroupID=@SUserGroupID
 				and c.UserProfileID=@SUserProfileID
 			Left Outer Join [dbo].[UserLevels] d On isnull(c.UserLevelID,3)=d.UserLevelID
 			Left Outer Join [dbo].[Templates] e On e.TemplateID=c.TemplateID

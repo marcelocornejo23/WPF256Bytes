@@ -260,12 +260,24 @@ namespace EdlWPF
         #region Properties
         private int _usergroupid;
         private int _userprofileid;
-        private int _padid;
+        private int _susergroupid;
         private int _suserprofileid;
+        private int _padid;
         public int UserGroupID
         {
             get { return _usergroupid; }
-            set { _usergroupid = value; RaisePropertyChanged("UserGroupID"); }
+            set
+            {
+                _usergroupid = value;
+                _susergroupid = _usergroupid;
+                RaisePropertyChanged("UserGroupID");
+                RaisePropertyChanged("SUserGroupID");
+            }
+        }
+        public int SUserGroupID
+        {
+            get { return _susergroupid; }
+            set { _susergroupid = value; RaisePropertyChanged("SUserGroupID"); }
         }
         public int UserProfileID
         {
@@ -278,15 +290,16 @@ namespace EdlWPF
                 RaisePropertyChanged("SUserProfileID");
             }
         }
-        public int PadID
-        {
-            get { return _padid; }
-            set { _padid = value; RaisePropertyChanged("PadID"); }
-        }
         public int SUserProfileID
         {
             get { return _suserprofileid; }
             set { _suserprofileid = value; RaisePropertyChanged("SUserProfileID"); }
+        }
+
+        public int PadID
+        {
+            get { return _padid; }
+            set { _padid = value; RaisePropertyChanged("PadID"); }
         }
         #endregion
 

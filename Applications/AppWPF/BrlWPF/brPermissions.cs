@@ -16,8 +16,8 @@ namespace BrlWPF
             {
                 List<EdlWPF.dgPermissionGroup> oEntities = new List<EdlWPF.dgPermissionGroup>();
                 DalWPF.daPermissionGroups oDal = new DalWPF.daPermissionGroups();
-                DataTable dt = oDal.GetData(oPermission.UserGroupID, oPermission.UserProfileID, 
-                    oPermission.SUserProfileID, oPermission.PadID, UserLog);
+                DataTable dt = oDal.GetData(oPermission.UserGroupID, oPermission.UserProfileID,
+                    oPermission.SUserGroupID, oPermission.SUserProfileID, oPermission.PadID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.dgPermissionGroup oEntity = new EdlWPF.dgPermissionGroup();

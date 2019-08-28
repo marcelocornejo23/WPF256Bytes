@@ -39,6 +39,12 @@
             Click="btnBegin_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
 
+        <my:ccCboUserGroups Grid.Row="1" x:Name="SUserGroupID" 
+            Key="Grupo:" cntTabOrder="5" 
+            valWidth="200" lblWidth="40"
+            cntMargin="10,0,0,0" 
+            valQueryWidth="100" valBinding="True"
+            Style="{DynamicResource RbvComboBoxStyle}"/>        
         <my:ccCboUserProfiles Grid.Row="1" x:Name="SUserProfileID" 
             Key="Perfil:" cntTabOrder="5" 
             valWidth="200" lblWidth="40"
