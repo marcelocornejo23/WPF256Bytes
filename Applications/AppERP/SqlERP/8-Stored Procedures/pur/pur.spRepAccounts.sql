@@ -177,8 +177,8 @@ Begin
 	Begin Try
 		Select Doc='SALDO ANTERIOR',Note='',
 			DocDate=dateadd(dd,-1,@DateIni),ExpDate=dateadd(dd,-1,@DateIni),
-			AmountDeb=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end),
-			AmountHab=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end),
+			AmountHab=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end),
+			AmountDeb=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end),
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
@@ -202,8 +202,8 @@ Begin
 				then a.AmountDoc else a.AmountDoc*-1 end)>0
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end,
-			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
+			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end,
+			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
@@ -224,8 +224,8 @@ Begin
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end,
-			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
+			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end,
+			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),
@@ -246,7 +246,7 @@ Begin
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			AmountDeb=a.AmountPan,AmountHab=a.AmountDoc,
+			AmountHab=a.AmountPan,AmountDeb=a.AmountDoc,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
 			ProvinceName=isnull(c.ProvinceName,''),

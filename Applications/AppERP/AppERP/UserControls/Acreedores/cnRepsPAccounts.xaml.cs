@@ -29,7 +29,7 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES PENDIENTE FECHA DE EMISION" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES PENDIENTE FECHA DE VTO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES PENDIENTE HISTORICO" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES BALANCE GENERAL" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES RESUMEN CUENTA CORRIENTE" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES RESUMEN GENERAL" });
             ReportOrders = "PROVEEDOR,TIPO DE PROVEEDOR,PROVINCIA";
             ReportGroups = "PROVEEDOR,TIPO DE PROVEEDOR,PROVINCIA";

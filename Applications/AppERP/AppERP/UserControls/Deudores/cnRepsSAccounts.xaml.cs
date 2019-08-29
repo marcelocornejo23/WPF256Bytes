@@ -29,7 +29,7 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE FECHA DE EMISION" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE FECHA DE VTO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE HISTORICO" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES BALANCE GENERAL" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES RESUMEN CUENTA CORRIENTE" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES RESUMEN GENERAL" });
             ReportOrders = "CLIENTE,TIPO DE CLIENTE,PROVINCIA";
             ReportGroups = "CLIENTE,TIPO DE CLIENTE,PROVINCIA";
