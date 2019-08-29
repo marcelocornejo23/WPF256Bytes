@@ -53,7 +53,7 @@ namespace AppERP
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
                 UserID.IsEnabled = true;
                 SUserID.IsEnabled = true;
-                IsCustom.IsEnabled = true;
+                IsCustom.IsEnabled = false;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsReadOnly = true;
             }
@@ -78,7 +78,7 @@ namespace AppERP
                 {
                     UserID.IsEnabled = false;
                     SUserID.IsEnabled = false;
-                    IsCustom.IsEnabled = false;
+                    IsCustom.IsEnabled = true;
                     btnSearch.IsEnabled = false;
                     BrlERP.Deudores.brRegsUserAccess oBiz = new BrlERP.Deudores.brRegsUserAccess();
                     oBiz.GetData(obj, Wpf256.bcApplication._UserLog);
@@ -264,7 +264,9 @@ namespace AppERP
                     dtgParent.ItemsSource = "";
                     obj.Entities.Clear();
                     obj.Entities.AddRange(obj.Profile.Where(x => x.GroupName.Trim() == "CLIENTES").OrderBy(x=>x.EntityName));
+                    obj.Entities.Update(x => x.UserName = UserName);
                     dtgParent.ItemsSource = obj.Entities;
+                    obj.CheckIsCustom();
                 }
             }
         }

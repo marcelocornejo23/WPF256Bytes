@@ -53,7 +53,7 @@ namespace AppERP
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
                 UserID.IsEnabled = true;
                 SUserID.IsEnabled = true;
-                IsCustom.IsEnabled = true;
+                IsCustom.IsEnabled = false;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsReadOnly = true;
             }
@@ -85,7 +85,7 @@ namespace AppERP
                     obj.CheckIsCustom();
                     UserID.IsEnabled = false;
                     SUserID.IsEnabled = false;
-                    IsCustom.IsEnabled = false;
+                    IsCustom.IsEnabled = true;
                     btnSearch.IsEnabled = false;
                     dtgParent.IsReadOnly = false;
                     _collectionView = new ListCollectionView(obj.Groups);
@@ -264,7 +264,9 @@ namespace AppERP
                     dtgParent.ItemsSource = "";
                     obj.Entities.Clear();
                     obj.Entities.AddRange(obj.Profile.Where(x => x.GroupName.Trim() == "PROVEEDORES").OrderBy(x => x.EntityName));
+                    obj.Entities.Update(x => x.UserName = UserName);
                     dtgParent.ItemsSource = obj.Entities;
+                    obj.CheckIsCustom();
                 }
             }
         }

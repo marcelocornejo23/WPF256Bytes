@@ -80,7 +80,7 @@ namespace BrlERP.Acreedores
                 oEntity.SetDetail();
                 DalERP.Acreedores.daRegsGroupAccess oDal = new DalERP.Acreedores.daRegsGroupAccess();
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEntity.Detail);
-                string XmlPath = "ArrayOfdgGroupAcces/dgGroupAcces";
+                string XmlPath = "ArrayOfDgGroupAcces/dgGroupAcces";
                 Flag = oDal.UpdData(oEntity.UserGroupID, oEntity.UserProfileID, XmlPath, XmlCollection, UserLog);
             }
             catch (Exception ex)

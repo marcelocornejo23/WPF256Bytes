@@ -64,7 +64,7 @@ namespace DalERP.Acreedores
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand(spGetData, oCon);
+                SqlCommand oCmd = new SqlCommand(spUpdData, oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@UserGroupID", SqlDbType.Int).Value = UserGroupID;

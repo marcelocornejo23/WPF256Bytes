@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -165,6 +166,10 @@ namespace EdlERP
         }
         private void Entities_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            if(e.Action== NotifyCollectionChangedAction.Remove)
+            {
+                CheckIsCustom();
+            }
             SetDetail();
         }
 

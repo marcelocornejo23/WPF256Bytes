@@ -50,7 +50,7 @@ namespace AppERP
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
                 UserID.IsEnabled = true;
                 SUserID.IsEnabled = true;
-                IsCustom.IsEnabled = true;
+                IsCustom.IsEnabled = false;
                 btnSearch.IsEnabled = true;
             }
             catch (Exception exCmd)
@@ -74,7 +74,7 @@ namespace AppERP
                 {
                     UserID.IsEnabled = false;
                     SUserID.IsEnabled = false;
-                    IsCustom.IsEnabled = false;
+                    IsCustom.IsEnabled = true;
                     btnSearch.IsEnabled = false;
                     BrlERP.Finanzas.brRegsUserAccess oBiz = new BrlERP.Finanzas.brRegsUserAccess();
                     oBiz.GetData(obj, Wpf256.bcApplication._UserLog);
