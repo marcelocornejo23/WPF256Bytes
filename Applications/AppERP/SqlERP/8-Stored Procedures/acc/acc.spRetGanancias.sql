@@ -27,7 +27,9 @@ Begin
 		Select @AmountRetM=isnull(sum(b.AmountRet),0)
 			From [pur].[Payments] a
 			Left Outer Join [acc].[RetGanancias] b On a.DocID=b.DocID and b.StdID<>'A'
-			Where a.SupplierID=@EntityID
+			Where (a.SupplierID=@EntityID or a.SupplierID in 
+				(Select SuppPayID From [pur].[SubAccounts] Where SupplierID=
+					(Select SupplierID From [pur].[SubAccounts] Where SuppPayID=@EntityID)))
 				and a.DocDate>=@DateFirstCurrMonth
 				and a.DocDate<@DateFirstNextMonth
 				and a.DocID<>@DocID
@@ -43,7 +45,9 @@ Begin
 			Left Outer Join [pur].[AccRel] b On a.DocID=b.DocID 
 			Left Outer Join [pur].[Invoices] c On b.DocIDD=c.DocID
 			Left Outer Join [pur].[Suppliers] d On a.SupplierID=d.SupplierID
-			Where a.SupplierID=@EntityID
+			Where (a.SupplierID=@EntityID or a.SupplierID in 
+				(Select SuppPayID From [pur].[SubAccounts] Where SupplierID=
+					(Select SupplierID From [pur].[SubAccounts] Where SuppPayID=@EntityID)))
 				and a.DocDate>=@DateFirstCurrMonth
 				and a.DocDate<@DateFirstNextMonth
 				and a.DocID<>@DocID
