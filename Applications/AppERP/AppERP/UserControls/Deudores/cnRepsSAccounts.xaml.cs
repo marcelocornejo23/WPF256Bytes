@@ -123,7 +123,7 @@ namespace AppERP
                                 item.CustomerName,
                                 item.CityName,
                                 item.ProvinceID,
-                                item.CustInvID,
+                                Wpf256.BaseHelper.StrZero(item.CustInvID, 5, true),
                                 item.SubAccount,
                                 item.AmountDoc,
                                 item.AmountPay,
@@ -133,7 +133,6 @@ namespace AppERP
                                 grupo);
                         }
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DeudaFin", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Deudores.rpSAccountExp(), dt0, oCF);
@@ -183,7 +182,7 @@ namespace AppERP
                                 item.CustomerName,
                                 item.CityName,
                                 item.ProvinceID,
-                                item.CustInvID,
+                                Wpf256.BaseHelper.StrZero(item.CustInvID, 5, true),
                                 item.SubAccount,
                                 item.AmountDoc,
                                 item.AmountPay,
@@ -193,7 +192,6 @@ namespace AppERP
                                 grupo);
                         }
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DeudaFin", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Deudores.rpSAccountPen(), dt1, oCF);
@@ -241,14 +239,13 @@ namespace AppERP
                                 item.CustomerName,
                                 item.CityName,
                                 item.ProvinceID,
-                                item.CustInvID,
+                                Wpf256.BaseHelper.StrZero(item.CustInvID, 5, true),
                                 item.SubAccount,
                                 item.AmountDeb,
                                 item.AmountHab,
                                 AmountSum,
                                 grupo);
                         }
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new Reports.Deudores.rpSAccountBal(), dt3, oCF);
                         break;

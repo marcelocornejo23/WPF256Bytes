@@ -136,7 +136,7 @@ namespace AppDRO
                                 item.CustomerName,
                                 item.CityName,
                                 item.ProvinceID,
-                                item.CustInvID,
+                                Wpf256.BaseHelper.StrZero(item.CustInvID, 5, true),
                                 item.SubAccount,
                                 item.AmountDoc,
                                 item.AmountPay,
@@ -146,7 +146,6 @@ namespace AppDRO
                                 grupo);
                         }
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new AppDRO.Reports.Deudores.rpSAccountExp(), dt0, oCF);
                         break;
@@ -201,7 +200,7 @@ namespace AppDRO
                                 item.CustomerName,
                                 item.CityName,
                                 item.ProvinceID,
-                                item.CustInvID,
+                                Wpf256.BaseHelper.StrZero(item.CustInvID, 5, true),
                                 item.SubAccount,
                                 item.AmountDoc,
                                 item.AmountPay,
@@ -211,7 +210,6 @@ namespace AppDRO
                                 grupo);
                         }
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new AppDRO.Reports.Deudores.rpSAccountPen(), dt1, oCF);
                         break;
@@ -264,7 +262,7 @@ namespace AppDRO
                                 item.CustomerName,
                                 item.CityName,
                                 item.ProvinceID,
-                                item.CustInvID,
+                                Wpf256.BaseHelper.StrZero(item.CustInvID, 5, true),
                                 item.SubAccount,
                                 item.AmountDeb,
                                 item.AmountHab,

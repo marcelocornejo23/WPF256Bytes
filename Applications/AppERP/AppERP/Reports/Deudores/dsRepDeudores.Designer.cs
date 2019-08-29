@@ -1498,7 +1498,7 @@ namespace AppERP.Reports.Deudores {
                         string RazonSocial, 
                         string Localidad, 
                         string Provincia, 
-                        int CodCuenta, 
+                        string CodCuenta, 
                         string SubCuenta, 
                         decimal Importe, 
                         decimal Pagado, 
@@ -1587,7 +1587,7 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnLocalidad);
                 this.columnProvincia = new global::System.Data.DataColumn("Provincia", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnProvincia);
-                this.columnCodCuenta = new global::System.Data.DataColumn("CodCuenta", typeof(int), null, global::System.Data.MappingType.Element);
+                this.columnCodCuenta = new global::System.Data.DataColumn("CodCuenta", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCodCuenta);
                 this.columnSubCuenta = new global::System.Data.DataColumn("SubCuenta", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnSubCuenta);
@@ -1609,6 +1609,7 @@ namespace AppERP.Reports.Deudores {
                 this.columnRazonSocial.MaxLength = 50;
                 this.columnLocalidad.MaxLength = 30;
                 this.columnProvincia.MaxLength = 2;
+                this.columnCodCuenta.MaxLength = 5;
                 this.columnSubCuenta.MaxLength = 50;
                 this.columnGrupo.MaxLength = 50;
             }
@@ -1954,7 +1955,7 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtAccountsBalRow AdddtAccountsBalRow(System.DateTime Fecha, string Comprobante, string Observaciones, System.DateTime FecVto, string Codigo, string RazonSocial, string Localidad, string Provincia, int CodCuenta, string SubCuenta, decimal Debe, decimal Haber, decimal Saldo, string Grupo) {
+            public dtAccountsBalRow AdddtAccountsBalRow(System.DateTime Fecha, string Comprobante, string Observaciones, System.DateTime FecVto, string Codigo, string RazonSocial, string Localidad, string Provincia, string CodCuenta, string SubCuenta, decimal Debe, decimal Haber, decimal Saldo, string Grupo) {
                 dtAccountsBalRow rowdtAccountsBalRow = ((dtAccountsBalRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Fecha,
@@ -2028,7 +2029,7 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnLocalidad);
                 this.columnProvincia = new global::System.Data.DataColumn("Provincia", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnProvincia);
-                this.columnCodCuenta = new global::System.Data.DataColumn("CodCuenta", typeof(int), null, global::System.Data.MappingType.Element);
+                this.columnCodCuenta = new global::System.Data.DataColumn("CodCuenta", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCodCuenta);
                 this.columnSubCuenta = new global::System.Data.DataColumn("SubCuenta", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnSubCuenta);
@@ -2046,6 +2047,7 @@ namespace AppERP.Reports.Deudores {
                 this.columnRazonSocial.MaxLength = 50;
                 this.columnLocalidad.MaxLength = 30;
                 this.columnProvincia.MaxLength = 2;
+                this.columnCodCuenta.MaxLength = 5;
                 this.columnSubCuenta.MaxLength = 50;
                 this.columnGrupo.MaxLength = 50;
             }
@@ -3668,10 +3670,10 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int CodCuenta {
+            public string CodCuenta {
                 get {
                     try {
-                        return ((int)(this[this.tabledtAccountsPen.CodCuentaColumn]));
+                        return ((string)(this[this.tabledtAccountsPen.CodCuentaColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'CodCuenta\' in table \'dtAccountsPen\' is DBNull.", e);
@@ -4143,10 +4145,10 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int CodCuenta {
+            public string CodCuenta {
                 get {
                     try {
-                        return ((int)(this[this.tabledtAccountsBal.CodCuentaColumn]));
+                        return ((string)(this[this.tabledtAccountsBal.CodCuentaColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'CodCuenta\' in table \'dtAccountsBal\' is DBNull.", e);
