@@ -7,10 +7,12 @@ Create Trigger [sal].[fdCustomerGroups] On [sal].[CustomerGroups] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [sal].[CustomerGroupUser] Where CustGroupID In 
-			(Select CustGroupID From Deleted)
-		Delete From [sal].[CustomerGroupCust] Where CustGroupID In 
-			(Select CustGroupID From Deleted)
+		Delete From [sal].[CustomerGroupsDetail] Where GroupID In 
+			(Select GroupID From Deleted)
+		Delete From [sal].[CustomerGroupsUserAccess] Where GroupID In 
+			(Select GroupID From Deleted)
+		Delete From [sal].[CustomerGroupsProfileAccess] Where GroupID In 
+			(Select GroupID From Deleted)
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
