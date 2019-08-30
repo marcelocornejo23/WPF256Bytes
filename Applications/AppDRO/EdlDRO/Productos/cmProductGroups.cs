@@ -6,13 +6,6 @@ using System.Threading.Tasks;
 
 namespace EdlDRO
 {
-    #region enProductGroup
-    public class enProductGroup
-    {
-        public int ProdGroupID { get; set; }
-        public string Name { get; set; }
-    }
-    #endregion
 
     #region cmProductGroup
     public class cmProductGroup : Edl256.cmCRUD

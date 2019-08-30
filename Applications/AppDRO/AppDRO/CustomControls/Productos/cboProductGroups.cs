@@ -19,15 +19,15 @@ namespace AppDRO
             BrlDRO.brProductGroups oBrl = new BrlDRO.brProductGroups();
             try
             {
-                List<EdlDRO.enProductGroup> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                List<EdlERP.enEntityGroup> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlDRO.enProductGroup oEntity in oEntities.OrderBy(x => x.Name))
+                    foreach (EdlERP.enEntityGroup oEntity in oEntities.OrderBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.ProdGroupID,
+                            IdInt = oEntity.GroupID,
                             Name = oEntity.Name.ToString(),
                         });
                     }
