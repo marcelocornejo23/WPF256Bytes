@@ -362,6 +362,9 @@
     <Compile Include="UserControls\Deudores\cnRepsSPayments.xaml.cs">
       <DependentUpon>cnRepsSPayments.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Productos\cnRegsProdGroupsUserAcc.xaml.cs">
+      <DependentUpon>cnRegsProdGroupsUserAcc.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Vendedores\cnCrudSalesPersons.xaml.cs">
       <DependentUpon>cnCrudSalesPersons.xaml</DependentUpon>
     </Compile>
@@ -828,6 +831,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Deudores\cnRepsSPayments.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Productos\cnRegsProdGroupsUserAcc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

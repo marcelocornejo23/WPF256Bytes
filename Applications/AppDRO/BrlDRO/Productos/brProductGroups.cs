@@ -12,20 +12,20 @@ namespace BrlDRO
     public class brProductGroups
     {
         #region GetList
-        public List<EdlDRO.enProductGroup> GetList(string UserLog)
+        public List<EdlERP.enEntityGroup> GetList(string UserLog)
         {
-            List<EdlDRO.enProductGroup> oEntities = new List<EdlDRO.enProductGroup>();
+            List<EdlERP.enEntityGroup> oEntities = new List<EdlERP.enEntityGroup>();
             try
             {
-                //DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
-                //DataTable dt = oDal.GetList(UserLog);
-                //foreach (DataRow dr in dt.Rows)
-                //{
-                //    EdlDRO.enProductGroup oEntity = new EdlDRO.enProductGroup();
-                //    oEntity.ProdGroupID = Convert.ToInt32(dr["ProdGroupID"].ToString());
-                //    oEntity.Name = dr["Name"].ToString().Trim();
-                //    oEntities.Add(oEntity);
-                //}
+                DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enEntityGroup oEntity = new EdlERP.enEntityGroup();
+                    oEntity.GroupID = Convert.ToInt32(dr["GroupID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
             }
             catch (Exception ex)
             {

@@ -103,6 +103,7 @@
     <Compile Include="Productos\brProdSerials.cs" />
     <Compile Include="Productos\brProdPacks.cs" />
     <Compile Include="Productos\brProductGroups.cs" />
+    <Compile Include="Productos\brProductGroupsAccess.cs" />
     <Compile Include="Productos\brProducts.cs" />
     <Compile Include="Productos\brProductsFul.cs" />
     <Compile Include="Productos\brProductsInf.cs" />
