@@ -12,20 +12,20 @@ namespace BrlERP
     public class brCustomerGroups
     {
         #region GetList
-        public List<EdlERP.enCustomerGroup> GetList(string UserLog)
+        public List<EdlERP.enEntityGroup> GetList(string UserLog)
         {
-            List<EdlERP.enCustomerGroup> oEntities = new List<EdlERP.enCustomerGroup>();
+            List<EdlERP.enEntityGroup> oEntities = new List<EdlERP.enEntityGroup>();
             try
             {
-                //DalERP.daCustomerGroups oDal = new DalERP.daCustomerGroups();
-                //DataTable dt = oDal.GetList(UserLog);
-                //foreach (DataRow dr in dt.Rows)
-                //{
-                //    EdlERP.enCustomerGroup oEntity = new EdlERP.enCustomerGroup();
-                //    oEntity.CustGroupID = Convert.ToInt32(dr["CustGroupID"].ToString());
-                //    oEntity.Name = dr["Name"].ToString().Trim();
-                //    oEntities.Add(oEntity);
-                //}
+                DalERP.daCustomerGroups oDal = new DalERP.daCustomerGroups();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enEntityGroup oEntity = new EdlERP.enEntityGroup();
+                    oEntity.GroupID = Convert.ToInt32(dr["GroupID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
             }
             catch (Exception ex)
             {

@@ -285,7 +285,6 @@
     <None Include="8-Stored Procedures\yyy\doc.spGetListNOseUsan.sql" />
     <None Include="8-Stored Procedures\sal\sal.spAccountControl.sql" />
     <None Include="6-Views\dbo\dbo.vUsersAccessFilters.sql" />
-    <None Include="4-Triggers Foreing Key\pur\pur.trSupplierGroups.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -592,7 +591,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\sal\sal.tbCustomerGroups.sql" />
-    <None Include="4-Triggers Foreing Key\sal\sal.trCustomerGroups.sql" />
     <None Include="8-Stored Procedures\sal\sal.spCustomerGroups.sql" />
     <None Include="2-Tables\gen\gen.tbAmountGroups.sql" />
     <None Include="2-Tables\pur\pur.tbSupplierGroups.sql" />

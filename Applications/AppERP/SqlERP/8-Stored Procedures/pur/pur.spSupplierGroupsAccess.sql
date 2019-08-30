@@ -64,7 +64,7 @@ Begin
 			when b.UnLocked=1 then 0 else null end,
 			IsCustom=0
 			From [pur].[SupplierGroups] a
-			Left Outer Join [pur].[SupplierGroupsProfileAccess] b On a.GroupID=b.GroupID
+			Left Outer Join [pur].[SupplierGroupsProfAccess] b On a.GroupID=b.GroupID
 				and b.UserGroupID=@UserGroupID 
 				and b.UserProfileID=@UserProfileID
 		Set @Flag=@@Rowcount
@@ -147,14 +147,14 @@ Return @Flag
 GO
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdRegsSupplierGroupsProfileAccess]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdRegsSupplierGroupsProfileAccess]
+	OBJECT_ID(N'[pur].[uspUpdRegsSupplierGroupsProfAccess]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspUpdRegsSupplierGroupsProfAccess]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetRegsSupplierGroupsProfileAccess]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetRegsSupplierGroupsProfileAccess]
+	OBJECT_ID(N'[pur].[uspGetRegsSupplierGroupsProfAccess]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetRegsSupplierGroupsProfAccess]
 GO
 
-Create Procedure [pur].[uspGetRegsSupplierGroupsProfileAccess] 
+Create Procedure [pur].[uspGetRegsSupplierGroupsProfAccess] 
 (
 	@UserGroupID int,@UserProfileID int,
 	@SUserGroupID int,@SUserProfileID int,
@@ -170,7 +170,7 @@ Begin
 			b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 			when b.UnLocked=1 then 0 else null end
 			From [pur].[SupplierGroups] a
-			Left Outer Join [pur].[SupplierGroupsProfileAccess] b On a.GroupID=b.GroupID
+			Left Outer Join [pur].[SupplierGroupsProfAccess] b On a.GroupID=b.GroupID
 				and b.UserGroupID=@SUserGroupID 
 				and b.UserProfileID=@SUserProfileID
 		Set @Flag=@@Rowcount
@@ -185,7 +185,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdRegsSupplierGroupsProfileAccess]
+Create Procedure [pur].[uspUpdRegsSupplierGroupsProfAccess]
 (
 	@UserGroupID int,@UserProfileID int,
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
@@ -201,7 +201,7 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete a From [pur].[SupplierGroupsProfileAccess] a
+			Delete a From [pur].[SupplierGroupsProfAccess] a
 				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
 					With (UserGroupID int,UserProfileID int,GroupID int) x
 					On a.UserGroupid=x.UserGroupID
@@ -211,11 +211,11 @@ Begin
 					and a.UserProfileID=@UserProfileID
 					and x.GroupID is null
 
-			Update [pur].[SupplierGroupsProfileAccess]
+			Update [pur].[SupplierGroupsProfAccess]
 				Set UnLocked=case when x.UnLocked='True' then 1
 						when x.Locked='True' then 0 end,
 					UpdUser=@UserLog,UpdDate=GETDATE()
-				From [pur].[SupplierGroupsProfileAccess] a,
+				From [pur].[SupplierGroupsProfAccess] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (UserGroupID int,UserProfileID int,
 						GroupID int,UnLocked varchar(5),Locked varchar(5)) x
@@ -223,7 +223,7 @@ Begin
 					and a.UserProfileID=x.UserProfileID
 					and a.GroupID=x.GroupID
 
-			Insert Into [pur].[SupplierGroupsProfileAccess]
+			Insert Into [pur].[SupplierGroupsProfAccess]
 				(UserGroupID,UserProfileID,GroupID,UnLocked,UpdUser)
 				Select x.UserGroupID,x.UserProfileID,x.GroupID,
 					UnLocked=case when x.UnLocked='True' then 1
@@ -231,7 +231,7 @@ Begin
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (UserGroupID int,UserProfileID int,
 						GroupID int,UnLocked varchar(5),Locked varchar(5)) x
-					Left Outer Join [pur].[SupplierGroupsProfileAccess] y On x.UserGroupID=y.UserGroupID
+					Left Outer Join [pur].[SupplierGroupsProfAccess] y On x.UserGroupID=y.UserGroupID
 						and x.UserProfileID=y.UserProfileID
 						and x.GroupID=y.GroupID
 					Where case 

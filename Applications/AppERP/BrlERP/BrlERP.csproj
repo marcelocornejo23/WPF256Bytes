@@ -48,6 +48,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Acreedores\brSupplierGroupsAccess.cs" />
     <Compile Include="Acreedores\brDocOPago.cs" />
     <Compile Include="Acreedores\brPAccountManagement.cs" />
     <Compile Include="Acreedores\brPAdmDocTypes.cs" />
@@ -72,6 +73,7 @@
     <Compile Include="Contabilidad\brRepEntries.cs" />
     <Compile Include="Contabilidad\brRepIva.cs" />
     <Compile Include="Deudores\brAfipFElect.cs" />
+    <Compile Include="Deudores\brCustomerGroupsAccess.cs" />
     <Compile Include="Deudores\brDocDebito.cs" />
     <Compile Include="Comprobantes\ComprobanteHelper.cs" />
     <Compile Include="Deudores\brDocFactura.cs" />

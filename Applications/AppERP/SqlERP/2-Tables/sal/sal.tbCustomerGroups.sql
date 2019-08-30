@@ -79,11 +79,11 @@ ALTER TABLE [sal].[CustomerGroupsUserAccess] ADD CONSTRAINT [DF_CustomerGroupsUs
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'CustomerGroupsProfileAccess' AND TABLE_SCHEMA = 'sal')
-    DROP TABLE  [sal].[CustomerGroupsProfileAccess]
+	WHERE TABLE_NAME = 'CustomerGroupsProfAccess' AND TABLE_SCHEMA = 'sal')
+    DROP TABLE  [sal].[CustomerGroupsProfAccess]
 GO
 
-CREATE TABLE [sal].[CustomerGroupsProfileAccess](
+CREATE TABLE [sal].[CustomerGroupsProfAccess](
 	[UserGroupID] [tinyint] NOT NULL,
 	[UserProfileID] [tinyint] NOT NULL,
 	[GroupID] [int] NOT NULL,
@@ -91,19 +91,43 @@ CREATE TABLE [sal].[CustomerGroupsProfileAccess](
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
- CONSTRAINT [PK_sal.CustomerGroupsProfileAccess] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_sal.CustomerGroupsProfAccess] PRIMARY KEY CLUSTERED 
 ([UserGroupID] ASC, [UserProfileID] ASC, [GroupID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.CustomerGroupsProfileAccess] UNIQUE NONCLUSTERED 
+ CONSTRAINT [UQ_sal.CustomerGroupsProfAccess] UNIQUE NONCLUSTERED 
 (	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [sal].[CustomerGroupsProfileAccess] ADD CONSTRAINT [DF_CustomerGroupsProfileAccess_rowguid]  
+ALTER TABLE [sal].[CustomerGroupsProfAccess] ADD CONSTRAINT [DF_CustomerGroupsProfAccess_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
 
+IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[sal].[fdCustomerGroups]'))
+	Drop Trigger [sal].[fdCustomerGroups]
+GO
+
+Create Trigger [sal].[fdCustomerGroups] On [sal].[CustomerGroups] For Delete As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Delete From [sal].[CustomerGroupsDetail] Where GroupID In 
+			(Select GroupID From Deleted)
+		Delete From [sal].[CustomerGroupsUserAccess] Where GroupID In 
+			(Select GroupID From Deleted)
+		Delete From [sal].[CustomerGroupsProfAccess] Where GroupID In 
+			(Select GroupID From Deleted)
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO

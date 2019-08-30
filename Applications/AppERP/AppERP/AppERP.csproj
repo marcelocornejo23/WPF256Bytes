@@ -483,6 +483,9 @@
     <Compile Include="UserControls\Acreedores\cnDocsPPayments.xaml.cs">
       <DependentUpon>cnDocsPPayments.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Acreedores\cnRegsSuppGroupsUserAcc.xaml.cs">
+      <DependentUpon>cnRegsSuppGroupsUserAcc.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Acreedores\cnRegsPUserAccess.xaml.cs">
       <DependentUpon>cnRegsPUserAccess.xaml</DependentUpon>
     </Compile>
@@ -494,9 +497,6 @@
     </Compile>
     <Compile Include="UserControls\Acreedores\cnRegsPGrpupAccess.xaml.cs">
       <DependentUpon>cnRegsPGrpupAccess.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\Acreedores\cnRegSupplier.xaml.cs">
-      <DependentUpon>cnRegSupplier.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Acreedores\cnEntSupplierDoc.xaml.cs">
       <DependentUpon>cnEntSupplierDoc.xaml</DependentUpon>
@@ -531,6 +531,9 @@
     <Compile Include="UserControls\Contabilidad\cnRegsParGanancias.xaml.cs">
       <DependentUpon>cnRegsParGanancias.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Deudores\cnRegsCustGroupsUserAcc.xaml.cs">
+      <DependentUpon>cnRegsCustGroupsUserAcc.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Deudores\cnRegsSAccPayControl.xaml.cs">
       <DependentUpon>cnRegsSAccPayControl.xaml</DependentUpon>
     </Compile>
@@ -539,9 +542,6 @@
     </Compile>
     <Compile Include="UserControls\Deudores\cnDocsSPayments.xaml.cs">
       <DependentUpon>cnDocsSPayments.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\Deudores\cnRegCustomer.xaml.cs">
-      <DependentUpon>cnRegCustomer.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Deudores\cnDocsSInvCheck.xaml.cs">
       <DependentUpon>cnDocsSInvCheck.xaml</DependentUpon>
@@ -641,9 +641,6 @@
     </Compile>
     <Compile Include="UserControls\Deudores\cnDocsSInvDes.xaml.cs">
       <DependentUpon>cnDocsSInvDes.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsCustomerGroups.xaml.cs">
-      <DependentUpon>cnRegsCustomerGroups.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Deudores\cnRegsSAccountManagement.xaml.cs">
       <DependentUpon>cnRegsSAccountManagement.xaml</DependentUpon>
@@ -910,6 +907,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="UserControls\Acreedores\cnRegsSuppGroupsUserAcc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="UserControls\Acreedores\cnRegsPUserAccess.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -923,10 +924,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Acreedores\cnRegsPGrpupAccess.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="UserControls\Acreedores\cnRegSupplier.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -974,6 +971,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="UserControls\Deudores\cnRegsCustGroupsUserAcc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="UserControls\Deudores\cnRegsSAccPayControl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -983,10 +984,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Deudores\cnDocsSPayments.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="UserControls\Deudores\cnRegCustomer.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1119,10 +1116,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\Deudores\cnDocsSInvDes.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="UserControls\Deudores\cnRegsCustomerGroups.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

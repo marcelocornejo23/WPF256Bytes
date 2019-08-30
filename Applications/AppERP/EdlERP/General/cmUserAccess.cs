@@ -173,7 +173,7 @@ namespace EdlERP
             SetDetail();
         }
 
-        #region IsCustom
+        #region CheckIsCustom
         public void CheckIsCustom()
         {
             IsCustom = false;

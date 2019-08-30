@@ -6,13 +6,6 @@ using System.Threading.Tasks;
 
 namespace EdlERP
 {
-    #region enCustomerGroup
-    public class enCustomerGroup
-    {
-        public int CustGroupID { get; set; }
-        public string Name { get; set; }
-    }
-    #endregion
 
     #region cmCustomerGroup
     public class cmCustomerGroup : Edl256.cmCRUD

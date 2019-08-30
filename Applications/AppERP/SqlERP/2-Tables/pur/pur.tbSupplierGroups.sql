@@ -79,11 +79,11 @@ ALTER TABLE [pur].[SupplierGroupsUserAccess] ADD CONSTRAINT [DF_SupplierGroupsUs
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'SupplierGroupsProfileAccess' AND TABLE_SCHEMA = 'pur')
-    DROP TABLE  [pur].[SupplierGroupsProfileAccess]
+	WHERE TABLE_NAME = 'SupplierGroupsProfAccess' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[SupplierGroupsProfAccess]
 GO
 
-CREATE TABLE [pur].[SupplierGroupsProfileAccess](
+CREATE TABLE [pur].[SupplierGroupsProfAccess](
 	[UserGroupID] [tinyint] NOT NULL,
 	[UserProfileID] [tinyint] NOT NULL,
 	[GroupID] [int] NOT NULL,
@@ -91,19 +91,43 @@ CREATE TABLE [pur].[SupplierGroupsProfileAccess](
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
- CONSTRAINT [PK_pur.SupplierGroupsProfileAccess] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_pur.SupplierGroupsProfAccess] PRIMARY KEY CLUSTERED 
 ([UserGroupID] ASC, [UserProfileID] ASC, [GroupID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.SupplierGroupsProfileAccess] UNIQUE NONCLUSTERED 
+ CONSTRAINT [UQ_pur.SupplierGroupsProfAccess] UNIQUE NONCLUSTERED 
 (	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [pur].[SupplierGroupsProfileAccess] ADD CONSTRAINT [DF_SupplierGroupsProfileAccess_rowguid]  
+ALTER TABLE [pur].[SupplierGroupsProfAccess] ADD CONSTRAINT [DF_SupplierGroupsProfAccess_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
 
+IF EXISTS (SELECT * FROM sys.triggers 
+	WHERE object_id = OBJECT_ID(N'[pur].[fdSupplierGroups]'))
+	Drop Trigger [pur].[fdSupplierGroups]
+GO
+
+Create Trigger [pur].[fdSupplierGroups] On [pur].[SupplierGroups] For Delete As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Delete From [pur].[SupplierGroupsDetail] Where GroupID In 
+			(Select GroupID From Deleted)
+		Delete From [pur].[SupplierGroupsUserAccess] Where GroupID In 
+			(Select GroupID From Deleted)
+		Delete From [pur].[SupplierGroupsProfAccess] Where GroupID In 
+			(Select GroupID From Deleted)
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO

@@ -6,14 +6,6 @@ using System.Threading.Tasks;
 
 namespace EdlERP
 {
-    #region enSupplierGroup
-    public class enSupplierGroup
-    {
-        public int SuppGroupID { get; set; }
-        public string Name { get; set; }
-    }
-    #endregion
-
     #region cmSupplierGroup
     public class cmSupplierGroup : Edl256.cmCRUD
     {
