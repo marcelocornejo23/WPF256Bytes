@@ -859,4 +859,7 @@
   <ItemGroup>
     <None Include="7-Functions\sal\sal.ufnGetGroupAccess.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\pro\pro.spProductGroupsAccess.sql" />
+  </ItemGroup>
 </Project>
