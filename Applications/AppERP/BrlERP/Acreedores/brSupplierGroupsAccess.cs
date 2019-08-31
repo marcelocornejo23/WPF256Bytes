@@ -76,7 +76,7 @@ namespace BrlERP.Acreedores
         #endregion
     }
 
-    public class brRegsSupplierGroupProfAcc
+    public class brRegsSupplierGroupsProfAcc
     {
         #region GetData
         public void GetData(EdlERP.rgEntityGroupProfAcc Entity, string UserLog)

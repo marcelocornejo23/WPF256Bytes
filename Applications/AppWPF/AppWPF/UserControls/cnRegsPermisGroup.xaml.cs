@@ -74,7 +74,7 @@ namespace AppWPF
             try
             {
                 EdlWPF.rgPermissionGroup obj = (EdlWPF.rgPermissionGroup)_oEntContext;
-                if (obj.UserGroupID == 0 || obj.SUserProfileID == 0)
+                if (obj.UserGroupID == 0 || obj.UserProfileID == 0 || obj.SUserGroupID == 0 || obj.SUserProfileID == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UN GRUPO Y EL PERFIL DE USUARIO");
                     return;

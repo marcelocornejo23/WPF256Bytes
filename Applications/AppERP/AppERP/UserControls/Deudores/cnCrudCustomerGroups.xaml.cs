@@ -27,13 +27,12 @@ namespace AppERP
             _oBrl = new BrlERP.brCrudCustomerGroups();
             InitializeComponent();
             EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)_oEntContext;
-            dtgInvTypes.ItemsSource = obj.InvTypes;
-            dtgCustomerTypes.ItemsSource = obj.CustomerTypes;
-            dtgPaymentTypes.ItemsSource = obj.PaymentTypes;
-            dtgProvinces.ItemsSource = obj.Provinces;
-            dtgCities.ItemsSource = obj.Cities;
-            dtgAmountGroups.ItemsSource = obj.AmountGroups;
-            dtgGroupLevelUsers.ItemsSource = obj.GroupLevelUsers;
+            //dtgInvTypes.ItemsSource = obj.InvTypes;
+            //dtgCustomerTypes.ItemsSource = obj.CustomerTypes;
+            //dtgPaymentTypes.ItemsSource = obj.PaymentTypes;
+            //dtgProvinces.ItemsSource = obj.Provinces;
+            //dtgCities.ItemsSource = obj.Cities;
+            //dtgAmountGroups.ItemsSource = obj.AmountGroups;
         }
 
         #region ItemDetails
@@ -53,18 +52,17 @@ namespace AppERP
         public override void ItemDetailShow()
         {
             EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)_oEntContext;
-            if (obj.CustGroupID != 0)
+            if (obj.GroupID != 0)
             {
                 BrlERP.brCrudCustomerGroups oBrl = new BrlERP.brCrudCustomerGroups();
                 try
                 {
-                    oBrl.GetInvTypes(obj.InvTypes, obj.CustGroupID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetCustomerTypes(obj.CustomerTypes, obj.CustGroupID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetPaymentTypes(obj.PaymentTypes, obj.CustGroupID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetProvinces(obj.Provinces, obj.CustGroupID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetCities(obj.Cities, obj.CustGroupID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetAmountGroups(obj.AmountGroups, obj.CustGroupID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetGroupLevelUsers(obj.GroupLevelUsers, obj.CustGroupID, Wpf256.bcApplication._UserLog);
+                    //oBrl.GetInvTypes(obj.InvTypes, obj.CustGroupID, Wpf256.bcApplication._UserLog);
+                    //oBrl.GetCustomerTypes(obj.CustomerTypes, obj.CustGroupID, Wpf256.bcApplication._UserLog);
+                    //oBrl.GetPaymentTypes(obj.PaymentTypes, obj.CustGroupID, Wpf256.bcApplication._UserLog);
+                    //oBrl.GetProvinces(obj.Provinces, obj.CustGroupID, Wpf256.bcApplication._UserLog);
+                    //oBrl.GetCities(obj.Cities, obj.CustGroupID, Wpf256.bcApplication._UserLog);
+                    //oBrl.GetAmountGroups(obj.AmountGroups, obj.CustGroupID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -110,56 +108,6 @@ namespace AppERP
                 }
             }
             return Flag;
-        }
-        #endregion
-
-        #region dtgRowDelete
-        private void dtgInvTypes_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)_oEntContext;
-            obj.InvTypes.RemoveAt(dtgInvTypes.SelectedIndex);
-            //if (obj.InvTypes.Count == 0)
-            //    obj.InvTypes.Add(new EdlERP.Deudores.dgInvType());
-        }
-
-        private void dtgCustomerTypes_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)_oEntContext;
-            obj.CustomerTypes.RemoveAt(dtgCustomerTypes.SelectedIndex);
-            //if (obj.CustomerTypes.Count == 0)
-            //    obj.CustomerTypes.Add(new EdlERP.dgCustomerType());
-        }
-
-        private void dtgPaymentTypes_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)_oEntContext;
-            obj.PaymentTypes.RemoveAt(dtgPaymentTypes.SelectedIndex);
-            //if (obj.PaymentTypes.Count == 0)
-            //    obj.PaymentTypes.Add(new EdlERP.dgPaymentType());
-        }
-
-        private void dtgProvinces_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)_oEntContext;
-            obj.Provinces.RemoveAt(dtgProvinces.SelectedIndex);
-            //if (obj.Provinces.Count == 0)
-            //    obj.Provinces.Add(new EdlERP.dgProvince());
-        }
-
-        private void dtgCities_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)_oEntContext;
-            obj.Cities.RemoveAt(dtgCities.SelectedIndex);
-            //if (obj.Cities.Count == 0)
-            //    obj.Cities.Add(new EdlERP.dgCities());
-        }
-
-        private void dtgGroupLevelUsers_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)_oEntContext;
-            obj.GroupLevelUsers.RemoveAt(dtgGroupLevelUsers.SelectedIndex);
-            //if (obj.GroupLevelUsers.Count == 0)
-            //    obj.GroupLevelUsers.Add(new Edl256.dgGroupLevelUser());
         }
         #endregion
     }

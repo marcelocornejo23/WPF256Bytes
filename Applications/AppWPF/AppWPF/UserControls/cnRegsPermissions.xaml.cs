@@ -74,7 +74,7 @@ namespace AppWPF
             try
             {
                 EdlWPF.rgPermission obj = (EdlWPF.rgPermission)_oEntContext;
-                if(obj.SUserID==0)
+                if (obj.UserID == 0 || obj.SUserID == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UN USUARIO");
                     return;

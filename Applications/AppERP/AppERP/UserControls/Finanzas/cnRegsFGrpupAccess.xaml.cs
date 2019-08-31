@@ -65,7 +65,7 @@ namespace AppERP
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             EdlERP.rgGroupAccess obj = (EdlERP.rgGroupAccess)_oEntContext;
-            if (obj.UserGroupID == 0 || obj.UserProfileID == 0)
+            if (obj.UserGroupID == 0 || obj.UserProfileID == 0 || obj.SUserGroupID == 0 || obj.SUserProfileID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL GRUPO Y PERFIL");
             }

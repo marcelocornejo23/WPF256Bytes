@@ -483,6 +483,9 @@
     <Compile Include="UserControls\Acreedores\cnDocsPPayments.xaml.cs">
       <DependentUpon>cnDocsPPayments.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Acreedores\cnRegsSuppGroupsProfAcc.xaml.cs">
+      <DependentUpon>cnRegsSuppGroupsProfAcc.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Acreedores\cnRegsSuppGroupsUserAcc.xaml.cs">
       <DependentUpon>cnRegsSuppGroupsUserAcc.xaml</DependentUpon>
     </Compile>
@@ -530,6 +533,9 @@
     </Compile>
     <Compile Include="UserControls\Contabilidad\cnRegsParGanancias.xaml.cs">
       <DependentUpon>cnRegsParGanancias.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRegsCustGroupsProfAcc.xaml.cs">
+      <DependentUpon>cnRegsCustGroupsProfAcc.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Deudores\cnRegsCustGroupsUserAcc.xaml.cs">
       <DependentUpon>cnRegsCustGroupsUserAcc.xaml</DependentUpon>
@@ -907,6 +913,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="UserControls\Acreedores\cnRegsSuppGroupsProfAcc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="UserControls\Acreedores\cnRegsSuppGroupsUserAcc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -968,6 +978,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\Contabilidad\cnRegsParGanancias.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRegsCustGroupsProfAcc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
