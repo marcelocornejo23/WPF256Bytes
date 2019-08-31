@@ -51,8 +51,8 @@ namespace BrlDRO
                 DataTable dt = _oDal.GetData(Condition, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.cmProductGroup oEntity = new EdlDRO.cmProductGroup();
-                    oEntity.ProdGroupID = Convert.ToInt32(dr["ProdGroupID"].ToString());
+                    EdlERP.cmEntityGroup oEntity = new EdlERP.cmEntityGroup();
+                    oEntity.GroupID = Convert.ToInt32(dr["GroupID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
@@ -200,36 +200,6 @@ namespace BrlDRO
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.AmountID));
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
-
-        #region GetGroupLevelUsers
-        public void GetGroupLevelUsers(Edl256.FullObservableCollection<Edl256.dgGroupLevelUser> oCollection, int EntityID, string UserLog)
-        {
-            DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
-            try
-            {
-                //Edl256.FullObservableCollection<Edl256.dgGroupLevelUser> oEntities = new Edl256.FullObservableCollection<Edl256.dgGroupLevelUser>();
-                //DataTable dt = oDal.GetGroupLevelUsers(EntityID, UserLog);
-                //foreach (DataRow dr in dt.Rows)
-                //{
-                //    Edl256.dgGroupLevelUser oEntity = new Edl256.dgGroupLevelUser();
-                //    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["ProdGroupID"]);
-                //    oEntity.UserGroupID = Bdl256.fnHelper.ConvertToInt32(dr["UserGroupID"]);
-                //    oEntity.UserGroupName = dr["UserGroupName"].ToString().Trim();
-                //    oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
-                //    oEntity.UserLevelName = dr["UserLevelName"].ToString().Trim();
-                //    oEntity.UserID = Bdl256.fnHelper.ConvertToInt32(dr["UserID"]);
-                //    oEntity.UserName = dr["UserName"].ToString().Trim();
-                //    oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
-                //    oEntities.Add(oEntity);
-                //}
-                //oCollection.AddRange(oEntities.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserLevelID).ThenBy(x => x.UserName));
             }
             catch (Exception ex)
             {
