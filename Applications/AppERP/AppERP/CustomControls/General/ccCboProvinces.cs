@@ -27,46 +27,11 @@ namespace AppERP
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdStr = oEntity.ProvinceID.ToString(),
+                            IdInt = oEntity.ProvinceID,
                             Name = oEntity.Name.ToString(),
                         });
                     }
-                    val.SelectedValuePath = "IdStr";
-                    val.DisplayMemberPath = "Name";
                 }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-            }
-            finally
-            {
-                oBrl = null;
-            }
-        }
-        #endregion
-    }
-
-    public class dgCboProvinces : Wpf256.CustomControls.dgComboBox
-    {
-        #region GetList
-        public override void GetList()
-        {
-            BrlERP.brProvinces oBrl = new BrlERP.brProvinces();
-            try
-            {
-                List<EdlERP.enProvince> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
-                foreach (EdlERP.enProvince oEntity in SortedList)
-                {
-                    _oItems.Add(new Edl256.edComboBox()
-                    {
-                        IdStr = oEntity.ProvinceID.ToString(),
-                        Name = oEntity.Name.ToString(),
-                    });
-                }
-                this.SelectedValuePath = "IdStr";
-                this.DisplayMemberPath = "Name";
             }
             catch (Exception exCmd)
             {

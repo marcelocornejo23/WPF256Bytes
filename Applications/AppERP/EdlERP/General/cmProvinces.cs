@@ -8,21 +8,24 @@ namespace EdlERP
     #region enProvince
     public class enProvince
     {
-        public string ProvinceID { get; set; }
+        public int ProvinceID { get; set; }
         public string Name { get; set; }
+        public string ProvCode { get; set; }
     }
     #endregion
 
     #region cmProvince
     public class cmProvince : Edl256.cmCRUD
     {
-        private string _provinceid;
+        private int _provinceid;
         private string _name;
+        private string _provcode;
+        private string _afipcode;
         private int _regionid;
         private string _regionname;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
-        public string ProvinceID
+        public int ProvinceID
         {
             get { return _provinceid; }
             set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
@@ -31,6 +34,16 @@ namespace EdlERP
         {
             get { return _name; }
             set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public string ProvCode
+        {
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
+        }
+        public string AfipCode
+        {
+            get { return _afipcode; }
+            set { _afipcode = value; RaisePropertyChanged("AfipCode"); }
         }
         public int RegionID
         {
@@ -48,7 +61,7 @@ namespace EdlERP
     #region dgProvince
     public class dgProvince : Edl256.dgRowCrud
     {
-        private string _provinceid;
+        private string _provcode;
         private string _provincename;
         private bool? _include;
 
@@ -75,13 +88,13 @@ namespace EdlERP
         #endregion
 
         #region Validation Unique
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
+            get { return _provcode; }
             set
             {
-                _provinceid = value;
-                RaisePropertyChanged("ProvinceID");
+                _provcode = value;
+                RaisePropertyChanged("ProvCode");
                 RaisePropertyChanged("UniqueID");
             }
         }
@@ -89,7 +102,7 @@ namespace EdlERP
         {
             get
             {
-                return ProvinceID.ToString();
+                return ProvCode.ToString();
             }
         }
         #endregion
@@ -100,8 +113,8 @@ namespace EdlERP
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "ProvinceID":
-                    if (ProvinceID == "")
+                case "ProvCode":
+                    if (ProvCode == "")
                         ErrorMsg = "DEBE SELECCIONARSE LA PROVINCIA";
                     break;
                 case "Include":

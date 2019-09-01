@@ -20,7 +20,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enProvince oEntity = new EdlERP.enProvince();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString();
+                    oEntity.ProvCode = dr["ProvCode"].ToString();
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
@@ -32,23 +32,6 @@ namespace BrlERP
             return oEntities;
         }
         #endregion
-
-        //#region UpdData
-        //public int UpdData(string XmlPath, string XmlEntity, string UserLog)
-        //{
-        //    int Flag = -1;
-        //    try
-        //    {
-        //        DalERP.daProvinces oDal = new DalERP.daProvinces();
-        //        Flag = oDal.UpdData(XmlPath, XmlEntity, UserLog);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        throw ex;
-        //    }
-        //    return Flag;
-        //}
-        //#endregion
     }
 
     public class brCrudProvinces : Brl256.brINPC
@@ -67,7 +50,9 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.cmProvince oEntity = new EdlERP.cmProvince();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString();
+                    oEntity.ProvinceID = Bdl256.fnHelper.ConvertToInt32(dr["ProvinceID"]);
+                    oEntity.ProvCode = dr["ProvCode"].ToString();
+                    oEntity.AfipCode = dr["AfipCode"].ToString();
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.RegionID = Bdl256.fnHelper.ConvertToInt32(dr["RegionID"]);
                     oEntity.RegionName = dr["RegionName"].ToString().Trim();

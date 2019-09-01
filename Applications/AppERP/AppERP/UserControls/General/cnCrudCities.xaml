@@ -48,6 +48,9 @@
                     valWidth="35" txtMaxLength="4" txtTextAlignment="Center"
                     txtStringFormatEnabled="####" txtStringFormatDisabled="0000;;####"     
                     valBinding="True"      
-                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="2" x:Name="PostalEnabled" 
+                    Key="Habilitado" cntMargin="275,0,10,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
     </Grid>
 </ui:cnCRUD>

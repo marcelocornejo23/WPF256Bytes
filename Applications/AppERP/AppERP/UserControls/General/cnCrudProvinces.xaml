@@ -16,27 +16,42 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="ProvinceID" 
-                    Key="ID:" cntTabOrder="1"
-                    cntIsGridQuery="true"     
-                    valWidth="25" 
-                    txtMaxLength="2"     
-                    txtCharacterCasing="Upper" 
-                    cntIsRequired="true"     
-                    valBinding="True" lblWidth="50" cntMargin="0,0,10,0"       
-                    Style="{DynamicResource LbvTextBoxStyle}"/>        
+            cntTabOrder="1" lblWidth="50" cntMargin="0,0,10,0" 
+            valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
+            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>        
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
-                    Key="Nombre:" cntTabOrder="2"
-                    cntIsGridQuery="true"     
-                    valWidth="150" txtCharacterCasing="Upper" 
-                    cntIsRequired="true"     
-                    valBinding="True" lblWidth="50" cntMargin="0,0,10,0"       
-                    Style="{DynamicResource LbvTextBoxStyle}"/>
-        <local:ccCboRegions Grid.Row="2" x:Name="RegionID" 
-                    Key="Region:" cntTabOrder="3"
-                    valBinding="true" cntIsRequired="true"
-                    cntIsGridQuery="true" lblWidth="50" cntMargin="0,0,10,0"                   
-                    Style="{DynamicResource LbvComboBoxStyle}"/>
+            Key="Nombre:" cntTabOrder="2"
+            cntIsGridQuery="true"     
+            valWidth="150" txtCharacterCasing="Upper" 
+            cntIsRequired="true"     
+            valBinding="True" lblWidth="50" cntMargin="0,0,10,0"       
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="ProvCode" 
+            Key="Codigo:" cntTabOrder="1"
+            cntIsGridQuery="true"     
+            valWidth="25" 
+            txtMaxLength="2"     
+            txtCharacterCasing="Upper" 
+            cntIsRequired="true"     
+            valBinding="True" lblWidth="50" cntMargin="0,0,10,0"       
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="AfipCode" 
+            Key="Afip:" cntTabOrder="1"
+            cntIsGridQuery="true"     
+            valWidth="30" 
+            txtMaxLength="2"     
+            txtCharacterCasing="Upper" 
+            cntIsRequired="true"     
+            valBinding="True" lblWidth="50" cntMargin="0,120,10,0"       
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <local:ccCboRegions Grid.Row="3" x:Name="RegionID" 
+            Key="Region:" cntTabOrder="3"
+            valBinding="true" cntIsRequired="true"
+            cntIsGridQuery="true" lblWidth="50" cntMargin="0,0,10,0"                   
+            Style="{DynamicResource LbvComboBoxStyle}"/>
     </Grid>
 </ui:cnCRUD>

@@ -128,7 +128,7 @@ Begin
 						(Select i.docid From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID
 							Where i.StdID='A' and d.StdID<>'A')
-					Delete From [sal].[AccRel] Where DocIDC In 
+					Delete From [sal].[AccRel] Where DocID In 
 						(Select i.docid From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID
 							Where i.StdID='A' and d.StdID<>'A')

@@ -22,7 +22,7 @@ namespace BrlERP
                     EdlERP.enCities oEntity = new EdlERP.enCities();
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString();
+                    oEntity.ProvCode = dr["ProvCode"].ToString();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString();
                     oEntity.PostalCode = dr["PostalCode"].ToString();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
@@ -56,9 +56,11 @@ namespace BrlERP
                     EdlERP.cmCities oEntity = new EdlERP.cmCities();
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString();
+                    oEntity.ProvinceID = Bdl256.fnHelper.ConvertToInt32(dr["ProvinceID"]);
+                    oEntity.ProvCode = dr["ProvCode"].ToString();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString();
                     oEntity.PostalCode = dr["PostalCode"].ToString();
+                    oEntity.PostalEnabled = Bdl256.fnHelper.ConvertToBool(dr["PostalEnabled"]);
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();

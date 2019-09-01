@@ -12,7 +12,7 @@ namespace EdlERP
         public string Name { get; set; }
         public bool Active { get; set; }
         public string PostalCode { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
         public string ProvinceName { get; set; }
     }
     #endregion
@@ -22,8 +22,10 @@ namespace EdlERP
     {
         private int _cityid;
         private string _name;
-        private string _provinceid;
+        private int _provinceid;
+        private string _provcode;
         private string _postalcode;
+        private bool _postalenabled;
         private bool? _active;
         private bool? _enabled;
         private string _provincename;
@@ -39,15 +41,25 @@ namespace EdlERP
             get { return _name; }
             set { _name = value; RaisePropertyChanged("Name"); }
         }
-        public string ProvinceID
+        public int ProvinceID
         {
             get { return _provinceid; }
             set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+        }
+        public string ProvCode
+        {
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
         public string PostalCode
         {
             get { return _postalcode; }
             set { _postalcode = value; RaisePropertyChanged("PostalCode"); }
+        }
+        public bool PostalEnabled
+        {
+            get { return _postalenabled; }
+            set { _postalenabled = value; RaisePropertyChanged("PostalEnabled"); }
         }
         public bool? Active
         {
@@ -85,7 +97,7 @@ namespace EdlERP
     {
         private int _cityid;
         private string _cityname;
-        private string _provinceid;
+        private string _provcode;
         private bool? _include;
 
         #region Properties
@@ -99,13 +111,13 @@ namespace EdlERP
                 RaisePropertyChanged("City");
             }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
+            get { return _provcode; }
             set
             {
-                _provinceid = value;
-                RaisePropertyChanged("ProvinceID");
+                _provcode = value;
+                RaisePropertyChanged("ProvCode");
                 RaisePropertyChanged("City");
             }
         }
@@ -115,8 +127,8 @@ namespace EdlERP
             get
             {
                 string _retval = "";
-                if (!String.IsNullOrEmpty(_cityname) & !String.IsNullOrEmpty(_provinceid))
-                    _retval = _cityname.Trim() + " (" + _provinceid + ")";
+                if (!String.IsNullOrEmpty(_cityname) & !String.IsNullOrEmpty(_provcode))
+                    _retval = _cityname.Trim() + " (" + _provcode + ")";
                 return _retval;
             }
         }

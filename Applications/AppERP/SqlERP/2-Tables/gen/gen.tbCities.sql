@@ -21,9 +21,10 @@ GO
 CREATE TABLE [gen].[Cities](
 	[CityID] [gen].[CityID] IDENTITY(1,1) NOT NULL,
 	[Name] [char](30) NOT NULL,
-	[ProvinceID] [gen].[ProvinceID] NOT NULL,
+	[ProvinceID] [tinyint] NOT NULL,
 	[PostalCode] [gen].[PostalCode] NOT NULL,
 	[Active] [dbo].[Active],
+	[Default] [bit] NOT NULL default (0),
 	[Enabled] [bit] NOT NULL default (1),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],

@@ -4,8 +4,9 @@
 GO
 
 CREATE TABLE [gen].[Provinces](
-	[ProvinceID]  [gen].[ProvinceID] NOT NULL,
-	[Name] [char](30) NOT NULL,
+	[ProvinceID] [tinyint] IDENTITY(1,1) NOT NULL,
+	[ProvCode] [char](2) NOT NULL,
+	[AfipCode] [char](3) NOT NULL,
 	[RegionID] [gen].[RegionID] NOT NULL,
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
