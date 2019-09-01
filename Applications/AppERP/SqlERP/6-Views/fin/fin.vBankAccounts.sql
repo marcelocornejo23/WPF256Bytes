@@ -8,7 +8,7 @@ As
 		a.AliasCbu,a.BankAccount,
 		a.currencyid,currencyname=isnull(b.name,''),
 		currency=isnull(b.currency,''),a.cityid,
-		ProvinceID=isnull(d.ProvinceID,''),
+		ProvCode=isnull(d.ProvCode,''),
 		ProvinceName=isnull(d.ProvinceName,''),
 		CityName=isnull(d.name,''),
 		CityPostalCode=isnull(d.PostalCode,''),

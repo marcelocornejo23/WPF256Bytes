@@ -27,7 +27,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select ProvinceID,Name
+		Select ProvinceID,Name,ProvCode
 			From [gen].[Provinces]
 	End Try
 	Begin Catch
@@ -56,13 +56,12 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [gen].[Provinces]
-				(ProvinceID,Name,RegionID,CreUser)
-				Select ProvinceID,Name,RegionID,@UserLog
+				(ProvCode,AfipCode,Name,RegionID,CreUser)
+				Select ProvCode,AfipCode,Name,RegionID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (ProvinceID char(2),Name char(30),RegionID tinyint)
-			Set @RetVal=(Select Top 1 ProvinceID
-					From OpenXml (@iDoc,@XmlPath,2) 
-					With (ProvinceID varchar(30)))
+					With (ProvCode char(2),AfipCode char(3),
+						Name char(30),RegionID tinyint)
+			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
@@ -94,11 +93,14 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [gen].[Provinces]
-				Set Name=x.Name,RegionID=x.RegionID,
+				Set ProvCode=x.ProvCode,AfipCode=x.AfipCode,
+					Name=x.Name,RegionID=x.RegionID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [gen].[Provinces] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (ProvinceID char(2),Name char(30),RegionID tinyint) x
+					With (ProvinceID int,
+						ProvCode char(2),AfipCode char(3),
+						Name char(30),RegionID tinyint) x
 				Where a.ProvinceID=x.ProvinceID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -159,7 +161,8 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[gen].[vProvinces]'
-		Set @Columns='provinceid,name,regionid,regionname,
+		Set @Columns='provinceid,provcode,afipcode,
+			name,regionid,regionname,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

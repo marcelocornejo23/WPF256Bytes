@@ -19,7 +19,7 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 GO
 
 CREATE TABLE [acc].[ParIngBrutos](
-	[ProvinceID] [gen].[ProvinceID] NOT NULL,
+	[ProvinceID] [tinyint] NOT NULL,
 	[AccVtaID] [acc].[AccountID] NOT NULL,
 	[TaxPerID] [acc].[TaxID] NOT NULL,
 	[TaxRetID] [acc].[TaxID] NOT NULL,

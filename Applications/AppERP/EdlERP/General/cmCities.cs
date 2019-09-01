@@ -25,7 +25,7 @@ namespace EdlERP
         private int _provinceid;
         private string _provcode;
         private string _postalcode;
-        private bool _postalenabled;
+        private bool _postalenabled=true;
         private bool? _active;
         private bool? _enabled;
         private string _provincename;

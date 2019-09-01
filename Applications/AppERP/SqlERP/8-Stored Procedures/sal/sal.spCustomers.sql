@@ -23,7 +23,7 @@ Begin
 	Begin Try
 		Set @SearchByID=IsNumeric(@SearchText)
 		If @SearchByID=0
-			Select a.CustomerID,a.Name,b.provinceid,
+			Select a.CustomerID,a.Name,b.provcode,
 				cityname=b.name,a.active,a.phone,a.cuit
 				From [sal].[Customers] a
 				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
@@ -33,7 +33,7 @@ Begin
 		Else
 			Begin
 				If Len(@SearchText)<6
-					Select a.CustomerID,a.Name,b.provinceid,
+					Select a.CustomerID,a.Name,b.provcode,
 						cityname=b.name,a.active,a.phone,a.cuit
 						From [sal].[Customers] a
 						Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
@@ -41,7 +41,7 @@ Begin
 							and a.Enabled=1
 							and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 				Else
-					Select a.CustomerID,a.Name,b.provinceid,
+					Select a.CustomerID,a.Name,b.provcode,
 						cityname=b.name,a.active,a.phone,a.cuit
 						From [sal].[Customers] a
 						Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
@@ -74,7 +74,7 @@ Begin
 		Set @Columns='CustomerID,name,active,enabled,admdoc,CustTypeID,paytypeid,daysexp,
 			daysfin,taxname,cuit,ivaid,gciatypeid,gciainsc,ingbtypeid,ingbinsc,
 			accdeuid,accacrid,addressstreet,addressnumber,addressfloor,addressnote,
-			postalcode,cityid,cityname,citypostalcode,provinceid,provincename,email,
+			postalcode,cityid,cityname,citypostalcode,provcode,provincename,email,
 			phone,fax,contact,schedule,note,upduser,upddate,creuser,credate,
 			accdeuname,accacrname,discount1,discount2,discfinc,ownchecks,
 			vacations,vacationsdateini,vacationsdateend,noteinv,custpayid,custpayname,
@@ -115,7 +115,7 @@ Begin
 			a.CustTypeID,CustTypeName=isnull(b.Name,'SIN ASIGNAR'),a.PostalCode,
 			a.PayTypeID,PayTypeName=isnull(c.Name,'SIN ASIGNAR'),a.DaysExp,a.DaysFin,a.CityID,
 			CityName=isnull(d.Name,'SIN ASIGNAR'),CityPostalCode=isnull(d.PostalCode,''),
-			ProvinceID=isnull(d.ProvinceID,''),ProvinceName=isnull(d.ProvinceName,'SIN ASIGNAR'),
+			ProvCode=isnull(d.ProvCode,''),ProvinceName=isnull(d.ProvinceName,'SIN ASIGNAR'),
 			a.IvaID,IvaName=isnull(e.Name,'SIN ASIGNAR'),a.Cuit,
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,'SIN ASIGNAR'),
 			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,'SIN ASIGNAR')

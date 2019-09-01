@@ -16,6 +16,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[gen].[uspGetCities]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [gen].[uspGetCities]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspGetCitiesPostal]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspGetCitiesPostal]
 GO
 
 Create Procedure [gen].[uspGetCities]
@@ -30,18 +33,18 @@ As
 Begin
 	Begin Try
 		If IsNumeric(@SearchText)=0
-			Select CityID,Name,ProvinceID,ProvinceName,PostalCode,Active
+			Select CityID,Name,ProvCode,ProvinceName,PostalCode,Active
 			From [gen].[vCities]
 			Where Substring(Name,1,len(@SearchText))=@SearchText
 				and Enabled=1
 		Else
 			If @SearchByID=1
-				Select CityID,Name,ProvinceID,ProvinceName,PostalCode,Active
+				Select CityID,Name,ProvCode,ProvinceName,PostalCode,Active
 				From [gen].[vCities]
 				Where Convert(int,@SearchText)=CityID
 					and Enabled=1
 			Else
-				Select CityID,Name,ProvinceID,ProvinceName,PostalCode,Active
+				Select CityID,Name,ProvCode,ProvinceName,PostalCode,Active
 				From [gen].[vCities]
 				Where len(@SearchText)=4 and
 					Substring(PostalCode,1,len(@SearchText))=@SearchText
@@ -55,6 +58,45 @@ Begin
 
 End	
 GO
+
+Create Procedure [gen].[uspGetCitiesPostal]
+	(
+		@SearchText varchar(100),@SearchByID bit,
+		@UserLog varchar(20)
+	)
+As
+--Exec gen.uspGetCities '982',1,'marcelo'
+--Exec gen.uspGetCities '7130',0,'marcelo'
+--Exec gen.uspGetCities 'L',0,'marcelo'
+Begin
+	Begin Try
+		If IsNumeric(@SearchText)=0
+			Select CityID,Name,ProvCode,ProvinceName,PostalCode,Active
+			From [gen].[vCities]
+			Where Substring(Name,1,len(@SearchText))=@SearchText
+				and Enabled=1
+		Else
+			If @SearchByID=1
+				Select CityID,Name,ProvCode,ProvinceName,PostalCode,Active
+				From [gen].[vCities]
+				Where Convert(int,@SearchText)=CityID
+					and Enabled=1
+			Else
+				Select CityID,Name,ProvCode,ProvinceName,PostalCode,Active
+				From [gen].[vCities]
+				Where len(@SearchText)=4 and
+					Substring(PostalCode,1,len(@SearchText))=@SearchText
+					and Enabled=1
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+
+End	
+GO
+
 
 Create Procedure [gen].[uspAddCrudCities]
 (
@@ -73,10 +115,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [gen].[Cities]
-				(Name,Active,ProvinceID,PostalCode,CreUser)
-				Select Name,Active,ProvinceID,PostalCode,@UserLog
+				(Name,Active,ProvinceID,PostalCode,PostalEnabled,CreUser)
+				Select Name,Active,ProvinceID,PostalCode,PostalEnabled,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),Active bit,ProvinceID char(2),PostalCode varchar(8))
+					With (Name char(30),Active bit,ProvinceID int,
+						PostalCode varchar(8),PostalEnabled bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -111,11 +154,13 @@ Begin
 			Update [gen].[Cities]
 				Set Name=x.Name,Active=x.Active,
 					ProvinceID=x.ProvinceID,PostalCode=x.PostalCode,
+					PostalEnabled=x.PostalEnabled,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [gen].[Cities] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CityID int,Name char(30),Active bit,
-					ProvinceID char(2),PostalCode varchar(8)) x
+					ProvinceID int,PostalCode varchar(8),
+					PostalEnabled bit) x
 				Where a.CityID=x.CityID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -212,7 +257,8 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[gen].[vCities]'
-		Set @Columns='CityID,name,active,enabled,provinceid,provincename,
+		Set @Columns='CityID,name,active,enabled,
+			provinceid,provcode,provincename,
 			postalcode,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

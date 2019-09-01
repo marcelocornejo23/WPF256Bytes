@@ -21,8 +21,8 @@ namespace EdlERP
     public class dgParIngBrutos : Edl256.dgRow
     {
         #region Validation Unique
-        private string _provinceid;
-        public string ProvinceID
+        private int _provinceid;
+        public int ProvinceID
         {
             get { return _provinceid; }
             set
@@ -36,7 +36,7 @@ namespace EdlERP
         {
             get
             {
-                return ProvinceID;
+                return ProvinceID.ToString();
             }
         }
         #endregion
@@ -140,7 +140,7 @@ namespace EdlERP
         public string SupplierName { get; set; }
         public string AddressStreet { get; set; }
         public string CityName { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
         public string Cuit { get; set; }
         public string IvaName { get; set; }
         public int TaxID { get; set; }

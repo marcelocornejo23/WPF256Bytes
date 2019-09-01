@@ -12,7 +12,7 @@ As
 		a.accdeuid,a.accacrid,a.cai,a.caiexp,a.bankid,a.bankaccount,a.cbu,
 		a.addressstreet,a.addressnumber,a.addressfloor,
 		a.addressnote,a.cityid,a.postalcode,
-		ProvinceID=isnull(b.ProvinceID,''),
+		ProvCode=isnull(b.ProvCode,''),
 		ProvinceName=isnull(b.ProvinceName,''),
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),

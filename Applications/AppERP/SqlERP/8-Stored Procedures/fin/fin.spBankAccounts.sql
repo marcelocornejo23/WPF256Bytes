@@ -74,7 +74,7 @@ Begin
 		Declare @Filter varchar(200)=' and BankID Not In (Select BankID From [fin].[ufnGetUserBankRestrictions]('''+@UserLog+'''))'
 		Set @Source='[fin].[vBankAccounts]'
 		Set @Columns='BankID,name,active,enabled,cityid,cityname,
-			citypostalcode,provinceid,provincename,bankaccount,
+			citypostalcode,provcode,provincename,bankaccount,
 			aliascbu,cbu,currencyid,currencyname,currency,
 			btypeid,btypename,accountid,accountname,
 			accpdebid,accpdebname,accpcreid,accpcrename,
@@ -342,7 +342,7 @@ Begin
 		Select a.BankID,BankName=a.Name,b.CityID,
 			CityName=isnull(b.Name,''),
 			PostalCode=isnull(b.PostalCode,''),
-			ProvinceID=isnull(b.ProvinceID,''),
+			ProvCode=isnull(c.ProvCode,''),
 			Currency=isnull(d.Currency,''),
 			AccountID=a.AccPDebID,AccountName=isnull(e.Name,'')
 			From [fin].[BankAccounts] a
@@ -376,7 +376,7 @@ Begin
 		Select a.BankID,BankName=a.Name,b.CityID,
 			CityName=isnull(b.Name,''),
 			PostalCode=isnull(b.PostalCode,''),
-			ProvinceID=isnull(b.ProvinceID,''),
+			ProvCode=isnull(c.ProvCode,''),
 			Currency=isnull(d.Currency,''),
 			AccountID=a.AccPDebID,AccountName=isnull(e.Name,'')
 			From [fin].[BankAccounts] a

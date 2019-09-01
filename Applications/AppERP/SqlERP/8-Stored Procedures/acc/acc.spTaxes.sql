@@ -59,7 +59,7 @@ Begin
 					With (Name char(40),ShortName varchar(20),
 					Active bit,General bit,TaxTypeID tinyint,
 					TaxGroupID tinyint,AccountID char(7),
-					ProvinceID char(2),Comprobante varchar(100))
+					ProvinceID int,Comprobante varchar(100))
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -105,7 +105,7 @@ Begin
 					With (TaxID int,Name char(40),ShortName varchar(20),
 					Active bit,General bit,TaxTypeID tinyint,
 					TaxGroupID tinyint,AccountID char(7),
-					ProvinceID char(2),Comprobante varchar(100)) x
+					ProvinceID int,Comprobante varchar(100)) x
 				Where a.TaxID=x.TaxID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

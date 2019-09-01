@@ -96,7 +96,6 @@
     <Folder Include="2-Tables\dbo" />
     <Folder Include="9-Afip" />
     <Folder Include="4-Triggers Foreing Key\fin" />
-    <Folder Include="8-Stored Procedures\yyy" />
     <Folder Include="6-Views\dbo" />
   </ItemGroup>
   <ItemGroup>
@@ -159,12 +158,8 @@
     <None Include="z-Deploy\256ERP.01-db.sql" />
     <None Include="z-Deploy\256ERP.02-tes.sql" />
     <None Include="z-Deploy\256ERP.02-wpf.sql" />
-    <None Include="z-Deploy\256ERP.04.tb.sql" />
     <None Include="z-Deploy\256ERP.03.df.sql" />
     <None Include="2-Tables\gen\gen.tbStdWFlows.sql" />
-    <None Include="z-Deploy\256ERP.06.vi.sql" />
-    <None Include="z-Deploy\256ERP.07.sp.sql" />
-    <None Include="z-Deploy\256ERP.05.tr.sql" />
     <None Include="2-Tables\gen\gen.tbStdDocs.sql" />
     <None Include="4-Triggers Foreing Key\gen\dbo.fkStdCauses.sql" />
     <None Include="4-Triggers Foreing Key\gen\dbo.fkStdWFlows.sql" />
@@ -196,7 +191,6 @@
     <None Include="2-Tables\fin\fin.tbBankStatements.sql" />
     <None Include="2-Tables\pur\pur.tbPayments.sql" />
     <None Include="2-Tables\sal\sal.tbPayments.sql" />
-    <None Include="z-Deploy\256ERP.03.tb.sql" />
     <None Include="9-Data\00-Menu\01-MenuWpf.sql" />
     <None Include="9-Data\99-Data\WS02.salInvoices.sql" />
     <None Include="9-Data\99-Data\WS02.purSuppliers.sql" />
@@ -621,9 +615,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="6-Views\qms\qms.vDetourDocs.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\256ERP.08.rp.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="6-Views\pur\pur.vAdmDocTypes.sql" />

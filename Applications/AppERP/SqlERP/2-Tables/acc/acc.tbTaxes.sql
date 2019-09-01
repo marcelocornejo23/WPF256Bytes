@@ -13,7 +13,7 @@ CREATE TABLE [acc].[Taxes](
 	[TaxTypeID] [acc].[TaxTypeID] NOT NULL,
 	[TaxGroupID] [acc].[TaxGroupID] NOT NULL,
 	[AccountID] [acc].[AccountID] NOT NULL,
-	[ProvinceID] [gen].[ProvinceID] NOT NULL,
+	[ProvinceID] [tinyint] NOT NULL DEFAULT(0),
 	[Comprobante] [varchar](100) NOT NULL DEFAULT(''),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],

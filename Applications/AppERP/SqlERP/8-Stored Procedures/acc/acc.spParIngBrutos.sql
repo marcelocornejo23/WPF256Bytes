@@ -104,7 +104,7 @@ Begin
 					x.Tasa1Ret,x.IMin1Ret,x.Tasa2Ret,x.IMin2Ret,
 					x.Adelanto,x.TasaAdel,x.CoefAdel
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (ProvinceID char(2),AccVtaID char(7),
+					With (ProvinceID int,AccVtaID char(7),
 						TaxPerID int,TaxRetID int,
 						AgentPer bit,AgentRet bit,
 						ExentPer bit,ExentRet bit,
