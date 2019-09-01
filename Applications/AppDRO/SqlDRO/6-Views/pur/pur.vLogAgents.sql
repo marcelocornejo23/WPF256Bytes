@@ -10,7 +10,7 @@ As
 			case when a.AddressFloor=0 then '' else ' Piso '+
 			Right('00'+Convert(varchar(2),a.AddressFloor),2) end,
 		a.AddressNote,a.CityID,a.PostalCode,
-		ProvinceID=isnull(b.ProvinceID,''),
+		ProvCode=isnull(b.ProvCode,''),
 		ProvinceName=isnull(b.ProvinceName,''),
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),

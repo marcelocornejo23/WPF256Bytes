@@ -12,7 +12,7 @@ As
 		accacrid=case when a.AccAcrID='' then (Select Top 1 AccVtaID From [acc].[ParIngBrutos] Where ProvinceID=b.ProvinceID) else a.AccAcrID end,
 		a.addressstreet,a.addressnumber,a.addressfloor,
 		a.addressnote,a.cityid,a.postalcode,
-		ProvinceID=isnull(b.ProvinceID,''),
+		ProvCode=isnull(b.ProvCode,''),
 		ProvinceName=isnull(b.ProvinceName,''),
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),

@@ -728,109 +728,10 @@
     <None Include="z-Deploy\256DRO.02.dbWpf.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="z-Deploy\256DRO.03.dbErp.sql" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="2-Tables\sto\sto.tbSerOrders.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\sto\sto.spSerOrders.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.1.dfAlf.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.1.dfGen.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.1.dfLog.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.1.dfPro.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.1.dfPur.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.1.dfSal.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.1.dfSnt.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.1.dfSto.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.2.tbAlf.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.2.tbDbo.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.2.tbLog.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.2.tbPro.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.2.tbPur.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.2.tbSal.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.2.tbSnt.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.2.tbSto.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.3.ckPro.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.4.trLog.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.4.trPro.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.4.trPur.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.4.trSal.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.4.trSto.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.5.in.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.6.view.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.7.fn.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.8.spAlf.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.8.spLog.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.8.spPro.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.8.spPur.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.8.spSal.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.8.spSnt.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\Borrar\256DRO.8.spSto.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="6-Views\snt\snt\snt.vDocuments.sql" />

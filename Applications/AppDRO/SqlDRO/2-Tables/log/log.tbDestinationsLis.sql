@@ -90,7 +90,7 @@ GO
 
 CREATE TABLE [log].[DestinationsExc](
 	[CarrierID] [log].[CarrierID] NOT NULL,
-	[ProvinceID] [gen].[ProvinceID] NOT NULL,
+	[ProvinceID] [tinyint] NOT NULL,
 	[CityID] [gen].[CityID] NOT NULL,
 	[LogType] [log].[LogType] NOT NULL,
 	[InvTypeID] [gen].[InvTypeID] NOT NULL,

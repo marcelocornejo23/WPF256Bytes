@@ -12,7 +12,7 @@ As
 		a.OwnCarrier,a.DirDispatch,a.DCarrierID,
 		a.AddressStreet,a.AddressNumber,a.AddressFloor,
 		a.CityID,a.PostalCode,a.SupplierID,
-		ProvinceID=isnull(b.ProvinceID,''),
+		ProvCode=isnull(b.ProvCode,''),
 		ProvinceName=isnull(b.ProvinceName,''),
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),
@@ -56,7 +56,7 @@ Create View [log].[vCarrierZonesDetail]
 As
 	Select a.CarrierID,a.CarrierZoneID,CarrierZoneName=a.Name,
 		a.Active,a.Enabled,a.ZonDefault,a.PickupTime,
-		ProvinceID=isnull(b.ProvinceID,''),
+		ProvCode=isnull(b.ProvCode,''),
 		CityID=isnull(b.CityID,0),
 		LogType=isnull(b.LogType,''),
 		LogAgentID=isnull(b.LogAgentID,0),

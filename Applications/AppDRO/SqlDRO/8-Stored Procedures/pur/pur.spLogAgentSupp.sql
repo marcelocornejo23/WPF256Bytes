@@ -96,7 +96,7 @@ Begin
 				CityID=isnull(b.CityID,0),
 				PostalCode=isnull(b.PostalCode,''),
 				CityName=isnull(b.CityName,''),
-				ProvinceID=isnull(b.ProvinceID,''),
+				ProvCode=isnull(b.ProvCode,''),
 				ProvinceName=isnull(b.ProvinceName,''),
 				CityPostalCode=isnull(b.CityPostalCode,''),b.Vacations
 				From [pur].[LogAgentSupp] a
