@@ -11,7 +11,7 @@ As
 		a.docdate,a.expdate,a.regdate,a.recdate,a.findate,
 		a.Supplierid,a.SuppPayid,a.paytypeid,
 		SupplierName=isnull(b.Name,''),
-		ProvinceID=isnull(c.ProvinceID,''),
+		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
 		daysexp=case when a.recdate is not null and a.expdate is not null 
 			then datediff(dd,a.recdate,a.expdate) else 0 end,

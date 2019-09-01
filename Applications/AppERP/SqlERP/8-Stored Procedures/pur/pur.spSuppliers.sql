@@ -100,7 +100,7 @@ Create Procedure [pur].[uspRepSuppliers]
 	@Filter int,
 	@InvTypeID tinyint,@SuppGroupID tinyint,
 	@SuppTypeID tinyint,@PayTypeID tinyint,
-	@ProvinceID char(2),@CityID int,
+	@ProvinceID tinyint,@CityID int,
 	@IvaID int,@IngBTypeID tinyint,
 	@GciaTypeID tinyint,
 	@UserLog varchar(20)
@@ -139,7 +139,7 @@ Begin
 				and (@SuppTypeID=0 or @SuppTypeID=a.SuppTypeID or (@SuppTypeID=100 and b.Name Is Null))
 				and (@PayTypeID=0 or @PayTypeID=a.PayTypeID or (@PayTypeID=100 and c.Name Is Null))
 				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and d.Name Is Null))
-				and (@ProvinceID='' or @ProvinceID=d.ProvinceID or (@ProvinceID='ZZ' and d.Name Is Null))
+				and (@ProvinceID=0 or @ProvinceID=d.ProvinceID or (@ProvinceID=100 and d.Name Is Null))
 				and (@IvaID=0 or @IvaID=a.IvaID or (@IvaID=100 and f.Name Is Null))
 				and (@IngBTypeID=0 or @IngBTypeID=a.IngBTypeID or (@IngBTypeID=100 and f.Name Is Null))
 				and (@GciaTypeID=0 or @GciaTypeID=a.GciaTypeID or (@GciaTypeID=100 and g.Name Is Null))

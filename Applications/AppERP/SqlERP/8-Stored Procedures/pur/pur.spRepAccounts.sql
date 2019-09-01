@@ -20,7 +20,7 @@ Create Procedure [pur].[uspRepAccountsPen]
 (
 	@SupplierID int,
 	@SuppGroupID int,@SuppTypeID tinyint,
-	@ProvinceID char(2),
+	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -38,7 +38,7 @@ Begin
 				then a.AmountDoc-a.AmountPay-a.AmountPan 
 				else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
 			From [pur].[Accounts] a
@@ -54,7 +54,7 @@ Begin
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
@@ -63,7 +63,7 @@ Begin
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
 			From [pur].[Accounts] a
@@ -79,7 +79,7 @@ Begin
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -94,7 +94,7 @@ Create Procedure [pur].[uspRepAccountsExp]
 (
 	@SupplierID int,
 	@SuppGroupID int,@SuppTypeID tinyint,
-	@ProvinceID char(2),
+	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -112,7 +112,7 @@ Begin
 				then a.AmountDoc-a.AmountPay-a.AmountPan 
 				else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
 			From [pur].[Accounts] a
@@ -128,7 +128,7 @@ Begin
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
@@ -137,7 +137,7 @@ Begin
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
 			From [pur].[Accounts] a
@@ -153,7 +153,7 @@ Begin
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -168,7 +168,7 @@ Create Procedure [pur].[uspRepAccountsBal]
 (
 	@SupplierID int,
 	@SuppGroupID int,@SuppTypeID tinyint,
-	@ProvinceID char(2),
+	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -180,7 +180,7 @@ Begin
 			AmountHab=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end),
 			AmountDeb=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end),
 			a.SupplierID,SupplierName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
 			From [pur].[Accounts] a
@@ -194,10 +194,10 @@ Begin
 			Where a.DocDate<@DateIni
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,c.Name,
-				c.ProvinceName,c.ProvinceID,d.Name,z.Name
+				c.ProvinceName,c.ProvCode,d.Name,z.Name
 			Having sum(case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end)>0
 		Union
@@ -205,7 +205,7 @@ Begin
 			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end,
 			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
 			From [pur].[Accounts] a
@@ -220,14 +220,14 @@ Begin
 				and substring(a.Doc,1,2)<>'OP' and substring(a.Doc,3,1)<>'X'
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end,
 			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
 			From [pur].[Accounts] a
@@ -242,13 +242,13 @@ Begin
 				and substring(a.Doc,1,2)<>'OP' and substring(a.Doc,3,1)='X'
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
 			AmountHab=a.AmountPan,AmountDeb=a.AmountDoc,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
 			From [pur].[Accounts] a
@@ -263,7 +263,7 @@ Begin
 				and substring(a.Doc,1,2)='OP'
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -278,7 +278,7 @@ Create Function [pur].[ufnRepAccountsSum]
 (
 	@SupplierID int,
 	@SuppGroupID int,@SuppTypeID tinyint,
-	@ProvinceID char(2),@DateEnd char(8),
+	@ProvinceID tinyint,@DateEnd char(8),
 	@UserLog varchar(20)
 )
 Returns Table
@@ -286,7 +286,7 @@ As
 Return
 	(
 		Select a.SupplierID,SupplierName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),b.SuppTypeID,
 			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,''),
 			AmountSal=sum(case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -303,13 +303,13 @@ Return
 				and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,c.Name,b.SuppTypeID,
-				c.ProvinceName,c.ProvinceID,d.Name,z.Name
+				c.ProvinceName,c.ProvCode,d.Name,z.Name
 		Union
 		Select a.SupplierID,SupplierName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),b.SuppTypeID,
 			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,''),
 			AmountSal=sum((a.AmountDoc-a.AmountPay-a.AmountPan)*-1)
@@ -325,10 +325,10 @@ Return
 				and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,c.Name,b.SuppTypeID,
-				c.ProvinceName,c.ProvinceID,d.Name,z.Name
+				c.ProvinceName,c.ProvCode,d.Name,z.Name
 )
 GO
 
@@ -336,17 +336,17 @@ Create Procedure [pur].[uspRepAccountsSum]
 (
 	@SupplierID int,
 	@SuppGroupID int,@SuppTypeID tinyint,
-	@ProvinceID char(2),@DateEnd char(8),
+	@ProvinceID tinyint,@DateEnd char(8),
 	@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
-		Select SupplierID,SupplierName,CityName,ProvinceID,ProvinceName,
+		Select SupplierID,SupplierName,CityName,ProvCode,ProvinceName,
 			SubAccount,SuppTypeID,SuppTypeName,
 			AmountSal=sum(AmountSal)
 			From [pur].[ufnRepAccountsSum](@SupplierID,@SuppGroupID,@SuppTypeID,@ProvinceID,@DateEnd,@UserLog)
-			Group By SupplierID,SupplierName,CityName,ProvinceID,ProvinceName,
+			Group By SupplierID,SupplierName,CityName,ProvCode,ProvinceName,
 				SubAccount,SuppTypeID,SuppTypeName
 			Having sum(AmountSal)<>0
 	End Try

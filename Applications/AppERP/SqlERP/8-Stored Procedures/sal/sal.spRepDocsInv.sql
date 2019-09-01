@@ -17,7 +17,7 @@ Create Procedure [sal].[uspRepDocsInvHeaders]
 	@CustomerID int,
 	@InvTypeID tinyint,@CustGroupID tinyint,
 	@CustTypeID tinyint,@PayTypeID tinyint,
-	@ProvinceID char(2),@Doc char(2),
+	@ProvinceID tinyint,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -52,7 +52,7 @@ Begin
 				and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
 				and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
 				and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
-				and (@ProvinceID='' Or c.ProvinceID=@ProvinceID)
+				and (@ProvinceID=0 Or c.ProvinceID=@ProvinceID)
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -68,7 +68,7 @@ Create Procedure [sal].[uspRepDocsInvDesDetail]
 	@CustomerID int,
 	@InvTypeID tinyint,@CustGroupID tinyint,
 	@CustTypeID tinyint,@PayTypeID tinyint,
-	@ProvinceID char(2),@Doc char(2),
+	@ProvinceID tinyint,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -90,7 +90,7 @@ Begin
 					and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
 					and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
 					and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
-					and (@ProvinceID='' Or c.ProvinceID=@ProvinceID)
+					and (@ProvinceID=0 Or c.ProvinceID=@ProvinceID)
 					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog)))
 	End Try
 	Begin Catch
@@ -106,7 +106,7 @@ Create Procedure [sal].[uspRepDocsInvDesCheck]
 	@CustomerID int,
 	@InvTypeID tinyint,@CustGroupID tinyint,
 	@CustTypeID tinyint,@PayTypeID tinyint,
-	@ProvinceID char(2),@Doc char(2),
+	@ProvinceID tinyint,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -128,7 +128,7 @@ Begin
 					and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
 					and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
 					and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
-					and (@ProvinceID='' Or c.ProvinceID=@ProvinceID)
+					and (@ProvinceID=0 Or c.ProvinceID=@ProvinceID)
 					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog)))
 	End Try
 	Begin Catch
@@ -144,7 +144,7 @@ Create Procedure [sal].[uspRepDocsInvTaxBook]
 	@CustomerID int,
 	@InvTypeID tinyint,@CustGroupID tinyint,
 	@CustTypeID tinyint,@PayTypeID tinyint,
-	@ProvinceID char(2),@Doc char(2),
+	@ProvinceID tinyint,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -166,7 +166,7 @@ Begin
 					and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
 					and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
 					and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
-					and (@ProvinceID='' Or c.ProvinceID=@ProvinceID)
+					and (@ProvinceID=0 Or c.ProvinceID=@ProvinceID)
 					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog)))
 	End Try
 	Begin Catch

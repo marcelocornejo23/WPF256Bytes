@@ -15,7 +15,7 @@ As
 			then datediff(dd,a.docdate,a.findate) else 0 end,
 		a.customerid,a.custpayid,a.paytypeid,
 		CustomerName=isnull(b.Name,''),
-		ProvinceID=isnull(c.ProvinceID,''),
+		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
 		a.amount,a.amountgrav,a.amountngra,a.amountiva,a.ivatasas,
 		a.amountpiva,a.amountpibr,a.amountpmun,a.amountiint,

@@ -8,7 +8,7 @@ Create View [sal].[vAdjustmentsAcc]
 As
 	Select a.docid,a.doctyp,a.invtypeid,a.doclet,a.doc,a.docpto,a.docnum,a.docdate,
 		a.customerid,CustomerName=isnull(b.Name,''),
-		ProvinceID=isnull(c.ProvinceID,''),
+		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
 		a.amount,a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,a.note,
 		a.upduser,a.upddate,a.creuser,a.credate

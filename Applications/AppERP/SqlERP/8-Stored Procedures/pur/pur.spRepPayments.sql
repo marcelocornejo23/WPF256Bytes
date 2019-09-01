@@ -12,7 +12,7 @@ GO
 Create Procedure [pur].[uspRepPaymentsDet]
 (
 	@SupplierID int,@SuppGroupID tinyint,
-	@SuppTypeID tinyint,@ProvinceID char(2),
+	@SuppTypeID tinyint,@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -21,7 +21,7 @@ Begin
 	Begin Try
 		Select a.DocDate,a.DocLet,a.DocTyp,a.DocPto,a.DocNum,a.StdID,
 			Amount=a.Amount,a.SupplierID,SupplierName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),SuppTypeName=isnull(d.Name,'')
 			From [pur].[Payments] a
 			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
@@ -30,7 +30,7 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -44,7 +44,7 @@ GO
 Create Procedure [pur].[uspRepPaymentsSum]
 (
 	@SupplierID int,@SuppGroupID tinyint,
-	@SuppTypeID tinyint,@ProvinceID char(2),
+	@SuppTypeID tinyint,@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -53,7 +53,7 @@ Begin
 	Begin Try
 		Select a.SupplierID,SupplierName=isnull(b.Name,''),
 			b.SuppTypeID,SuppTypeName=isnull(d.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),Amount=sum(a.Amount)
 			From [pur].[Payments] a
 			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
@@ -62,7 +62,7 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,
 				b.SuppTypeID,d.Name,c.Name,c.ProvinceID,c.ProvinceName
@@ -78,7 +78,7 @@ GO
 Create Procedure [pur].[uspRepPaymentsMen]
 (
 	@SupplierID int,@SuppGroupID tinyint,
-	@SuppTypeID tinyint,@ProvinceID char(2),
+	@SuppTypeID tinyint,@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -103,7 +103,7 @@ Begin
 			From (
 			Select a.SupplierID,SupplierName=isnull(b.Name,''),
 				b.SuppTypeID,SuppTypeName=isnull(d.Name,''),
-				CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+				CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 				ProvinceName=isnull(c.ProvinceName,''),
 				MesNum=DATEPART(MONTH,a.DocDate),Amount=sum(a.Amount)
 				From [pur].[Payments] a
@@ -113,7 +113,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-					and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 				Group By a.SupplierID,b.Name,b.SuppTypeID,d.Name,
 					c.Name,c.ProvinceID,c.ProvinceName,a.DocDate

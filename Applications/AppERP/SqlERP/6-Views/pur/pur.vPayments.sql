@@ -8,7 +8,7 @@ Create View [pur].[vPayments]
 As
 	Select a.docid,a.doctyp,a.doclet,a.docpto,a.docnum,a.docdate,
 		a.Supplierid,a.SuppPayid,SupplierName=isnull(b.Name,''),
-		ProvinceID=isnull(c.ProvinceID,''),CityName=isnull(c.name,''),
+		ProvCode=isnull(c.ProvCode,''),CityName=isnull(c.name,''),
 		b.cuit,ivaname=isnull(d.Name,''),
 		postalcode=case when b.postalcode<>'' then b.postalcode
 			else c.postalcode end,c.provincename,

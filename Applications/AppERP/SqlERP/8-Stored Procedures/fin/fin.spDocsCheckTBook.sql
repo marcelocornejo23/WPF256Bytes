@@ -103,7 +103,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.TBankID,a.BankID,a.CityID,BankName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			a.CheckNum,a.CheckDate,a.Amount,a.Hsa,a.Own,
 			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 			a.CurrencyID,Currency=isnull(d.Currency,''),
@@ -147,7 +147,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.TBankID,a.BankID,a.CityID,BankName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			a.CheckNum,a.CheckDate,a.Amount,a.Hsa,a.Own,
 			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 			a.CurrencyID,Currency=isnull(d.Currency,''),
