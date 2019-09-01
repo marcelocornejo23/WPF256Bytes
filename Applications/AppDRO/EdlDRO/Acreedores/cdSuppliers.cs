@@ -213,7 +213,7 @@ namespace EdlDRO
         public int SuppTypeID { get; set; }
         public int PayTypeID { get; set; }
         public int CityID { get; set; }
-        public string ProvinceID { get; set; }
+        public int ProvinceID { get; set; }
         public int IvaID { get; set; }
         public int IngBTypeID { get; set; }
         public int GciaTypeID { get; set; }

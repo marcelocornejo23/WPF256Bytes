@@ -23,11 +23,11 @@ namespace EdlERP
         public int BankID { get; set; }
         public string BankName { get; set; }
         public string CityName { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
         public int EntityID { get; set; }
         public string EntityName { get; set; }
         public string EntityCityName { get; set; }
-        public string EntityProvinceID { get; set; }
+        public string EntityProvCode { get; set; }
         public string BankAccount { get; set; }
         public string BTypeName { get; set; }
         public decimal Amount { get; set; }

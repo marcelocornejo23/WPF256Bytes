@@ -12,7 +12,7 @@ namespace EdlDRO
         public string Name { get; set; }
         public bool Active { get; set; }
         public bool GlnActive { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
         public int CityID { get; set; }
         public string CityName { get; set; }
         public string PostalCode { get; set; }

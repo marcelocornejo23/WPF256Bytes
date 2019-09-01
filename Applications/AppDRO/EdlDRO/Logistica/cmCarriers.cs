@@ -15,7 +15,7 @@ namespace EdlDRO
         public string PostalCode { get; set; }
         public int CityID { get; set; }
         public string CityName { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
 
         private int _carrierid;
         private int _dcarrierid;

@@ -11,7 +11,7 @@ namespace EdlERP
         public int CustomerID { get; set; }
         public string Name { get; set; }
         public bool Active { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
         public string CityName { get; set; }
         public string Phone { get; set; }
     }
@@ -533,7 +533,7 @@ namespace EdlERP
         public int CustTypeID { get; set; }
         public int PayTypeID { get; set; }
         public int CityID { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
         public int IvaID { get; set; }
         public int IngBTypeID { get; set; }
         public int GciaTypeID { get; set; }

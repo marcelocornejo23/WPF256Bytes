@@ -132,7 +132,7 @@ namespace EdlERP
         public string SupplierName { get; set; }
         public string AddressStreet { get; set; }
         public string CityName { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
         public string Cuit { get; set; }
         public string IvaName { get; set; }
         public string GciaInsc { get; set; }

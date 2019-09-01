@@ -92,16 +92,9 @@ namespace EdlERP
                 RaisePropertyChanged("BankCityID");
             }
         }
-        ////public string BankCityID
-        ////{
-        ////    get
-        ////    {
-        ////        return BankID.ToString().Trim() + CityID.ToString().Trim();
-        ////    }
-        ////}
         public string BankName { get; set; }
         public string CityName { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
         public string PostalCode { get; set; }
         public int CurrencyID { get; set; }
         public string Currency { get; set; }

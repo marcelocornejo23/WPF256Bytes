@@ -11,7 +11,7 @@ namespace EdlERP.Acreedores
     {
         public int SupplierID { get; set; }
         public string SupplierName { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
         public string CityName { get; set; }
         public decimal Amount { get; set; }
      }

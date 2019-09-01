@@ -28,7 +28,7 @@ namespace EdlERP
         public string BTypeName { get; set; }
         public int Hsa  { get; set; }
         public string CityName { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
     }
     #endregion
 

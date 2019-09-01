@@ -9,7 +9,7 @@ namespace EdlERP
     #region rfIngBrutos
     public class rfIngBrutos : Edl256.cmReps
     {
-        public string ProvinceID { get; set; }
+        public int ProvinceID { get; set; }
     }
     #endregion
 }

@@ -38,7 +38,7 @@ GO
 
 CREATE TABLE [log].[CarrierZonesDetail](
 	[CarrierZoneID] [log].[CarrierZoneID] NOT NULL,
-	[ProvinceID] [gen].[ProvinceID] NOT NULL,
+	[ProvinceID] [tinyint] NOT NULL,
 	[CityID] [gen].[CityID] NOT NULL,
 	[LogType] [log].[LogType] NOT NULL,
 	[LogAgentID] [int] NOT NULL,

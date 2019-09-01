@@ -14,7 +14,7 @@ namespace EdlDRO.Deudores
         public int CustGroupID { get; set; }
         public int SPersonID { get; set; }
         public int CustTypeID { get; set; }
-        public string ProvinceID { get; set; }
+        public int ProvinceID { get; set; }
     }
     #endregion
 
@@ -34,7 +34,7 @@ namespace EdlDRO.Deudores
         public string SPersonName { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
         public string ProvinceName { get; set; }
         public decimal AmountDoc { get; set; }
         public decimal AmountPay { get; set; }
@@ -58,7 +58,7 @@ namespace EdlDRO.Deudores
         public string SPersonName { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
         public string ProvinceName { get; set; }
         public decimal AmountDeb { get; set; }
         public decimal AmountHab { get; set; }
@@ -75,7 +75,7 @@ namespace EdlDRO.Deudores
         public int CustTypeID { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
-        public string ProvinceID { get; set; }
+        public string ProvCode { get; set; }
         public string ProvinceName { get; set; }
         public decimal AmountSal { get; set; }
     }
