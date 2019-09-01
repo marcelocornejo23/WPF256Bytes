@@ -189,7 +189,7 @@ Create Procedure [sal].[uspGetRegsAccountControlChe]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,a.CityName,a.ProvinceID,
+		Select a.BankID,a.BankName,a.CityName,a.ProvCode,
 			a.CheckDate,a.CheckNum,a.Amount,a.Own
 			From [fin].[vCheckTBook] a
 			Left Outer Join [sal].[Payments] b On a.DocIDI=b.DocID

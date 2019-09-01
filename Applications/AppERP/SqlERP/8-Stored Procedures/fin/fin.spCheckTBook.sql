@@ -19,7 +19,7 @@ Begin
 		Set @Source='[fin].[vCheckTBook]'
 		Set @Columns='TBankID,bankid,bankname,checknum,checkdate,depodate,
 			amount,bankdate,docidb,hsa,own,docidi,doci,docido,doco,stdid,
-			cityid,city,cityname,provinceid,provincename,citypostalcode,
+			cityid,city,cityname,provcode,provincename,citypostalcode,
 			own,currency,currencyid,upduser,upddate,creuser,credate'
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

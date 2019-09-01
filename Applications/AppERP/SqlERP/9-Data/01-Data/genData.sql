@@ -40,53 +40,53 @@ GO
 Delete From gen.Provinces
 GO
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('CF','CAPITAL FEDERAL',4)
+	(ProvCode,Name,RegionID) Values ('CF','CAPITAL FEDERAL',4)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('JU','JUJUY',1)
+	(ProvCode,Name,RegionID) Values ('JU','JUJUY',1)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('SA','SALTA',1)
+	(ProvCode,Name,RegionID) Values ('SA','SALTA',1)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('LR','LA RIOJA',1)
+	(ProvCode,Name,RegionID) Values ('LR','LA RIOJA',1)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('TU','TUCUMAN',1)
+	(ProvCode,Name,RegionID) Values ('TU','TUCUMAN',1)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('CA','CATAMARCA',1)
+	(ProvCode,Name,RegionID) Values ('CA','CATAMARCA',1)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('SE','SANTIAGO DEL ESTERO',1)
+	(ProvCode,Name,RegionID) Values ('SE','SANTIAGO DEL ESTERO',1)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('FO','FORMOSA',2)
+	(ProvCode,Name,RegionID) Values ('FO','FORMOSA',2)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('CH','CHACO',2)
+	(ProvCode,Name,RegionID) Values ('CH','CHACO',2)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('MI','MISIONES',2)
+	(ProvCode,Name,RegionID) Values ('MI','MISIONES',2)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('CR','CORRIENTES',2)
+	(ProvCode,Name,RegionID) Values ('CR','CORRIENTES',2)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('ER','ENTRE RIOS',2)
+	(ProvCode,Name,RegionID) Values ('ER','ENTRE RIOS',2)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('SJ','SAN JUAN',3)
+	(ProvCode,Name,RegionID) Values ('SJ','SAN JUAN',3)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('SL','SAN LUIS',3)
+	(ProvCode,Name,RegionID) Values ('SL','SAN LUIS',3)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('ME','MENDOZA',3)
+	(ProvCode,Name,RegionID) Values ('ME','MENDOZA',3)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('CO','CORDOBA',4)
+	(ProvCode,Name,RegionID) Values ('CO','CORDOBA',4)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('SF','SANTA FE',4)
+	(ProvCode,Name,RegionID) Values ('SF','SANTA FE',4)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('BA','BUENOS AIRES',4)
+	(ProvCode,Name,RegionID) Values ('BA','BUENOS AIRES',4)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('LP','LA PAMPA',4)
+	(ProvCode,Name,RegionID) Values ('LP','LA PAMPA',4)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('NE','NEUQUEN',5)
+	(ProvCode,Name,RegionID) Values ('NE','NEUQUEN',5)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('RN','RIO NEGRO',5)
+	(ProvCode,Name,RegionID) Values ('RN','RIO NEGRO',5)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('CB','CHUBUT',5)
+	(ProvCode,Name,RegionID) Values ('CB','CHUBUT',5)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('SC','SANTA CRUZ',5)
+	(ProvCode,Name,RegionID) Values ('SC','SANTA CRUZ',5)
 Insert Into gen.Provinces
-	(ProvinceID,Name,RegionID) Values ('TR','TIERRA DEL FUEGO',5)
+	(ProvCode,Name,RegionID) Values ('TR','TIERRA DEL FUEGO',5)
 GO
 
 Delete From gen.AppDocs

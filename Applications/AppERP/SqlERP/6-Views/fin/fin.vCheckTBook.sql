@@ -8,7 +8,7 @@ As
 		a.checknum,a.checkdate,a.depodate,a.bankdate,a.docidb,
 		a.currencyid,d.currency,checktype='T',a.cityID,
 		CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
-		City=isnull(c.ProvCod,'')+' '+isnull(c.Name,''),
+		City=isnull(c.ProvCode,'')+' '+isnull(c.Name,''),
 		ProvinceName=isnull(c.ProvinceName,''),
 		CityPostalCode=isnull(c.PostalCode,''),
 		AccountID=d.AccountID,d.AccountName,a.hsa,a.own,

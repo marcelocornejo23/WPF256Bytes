@@ -19,7 +19,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.Item,a.TBankID,a.AmountExp,a.IvaTasa,a.IvaTasaID,
-			a.BankID,a.BankName,a.CityID,a.CityName,a.ProvinceID,
+			a.BankID,a.BankName,a.CityID,a.CityName,a.ProvCode,
 			a.CurrencyID,a.Currency,a.CheckNum,a.CheckDate,
 			a.Amount,IvaTasaName=isnull(b.Name,''),
 			CustomerID=isnull(f.CustomerID,0)

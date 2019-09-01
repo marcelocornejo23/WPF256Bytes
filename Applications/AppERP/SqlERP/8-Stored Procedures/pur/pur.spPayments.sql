@@ -17,7 +17,7 @@ Begin
 		Set @Source='[pur].[vDocPayments]'
 		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,
 			SupplierID,SuppPayID,Suppliername,
-			cityname,provinceid,provincename,cuit,ivaname,address,postalcode,
+			cityname,provcode,provincename,cuit,ivaname,address,postalcode,
 			amount,amountvar,note,
 			detourid,detour,complaintid,complaint,ticketid,ticket,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 

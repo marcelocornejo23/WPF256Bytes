@@ -86,7 +86,7 @@ As
 Begin
 	Begin Try
 		Select SupplierID,SupplierName,
-			CityName,ProvinceID,ProvinceName,
+			cityname,provcode,provincename,
 			SuppTypeID,SuppTypeName,
 			ENE=case when [01] is null then 0 else [01] end,
 			FEB=case when [02] is null then 0 else [02] end,

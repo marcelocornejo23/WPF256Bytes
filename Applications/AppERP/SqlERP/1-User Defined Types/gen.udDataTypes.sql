@@ -1,7 +1,6 @@
 CREATE TYPE [gen].[DocTyp] FROM [char](2) NOT NULL
 CREATE TYPE [gen].[AdmDocID] FROM [tinyint] NOT NULL
 CREATE TYPE [gen].[RegionID] FROM [tinyint] NOT NULL
-CREATE TYPE [gen].[ProvinceID] FROM [char](2) NOT NULL
 CREATE TYPE [gen].[CityID] FROM [int] NOT NULL
 CREATE TYPE [gen].[PostalCode] FROM [varchar](8) NULL
 CREATE TYPE [gen].[State] FROM [char](1) NOT NULL
