@@ -24,7 +24,7 @@ Begin
 	Begin Try
 		Set @SearchByID=IsNumeric(@SearchText)
 		If @SearchByID=0
-			Select a.SupplierID,a.Name,b.provinceid,
+			Select a.SupplierID,a.Name,b.provcode,
 				cityname=b.name,a.active,a.phone,a.cuit,a.gln
 				From [pur].[Suppliers] a
 				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
@@ -35,7 +35,7 @@ Begin
 		Else
 			Begin
 				If Len(@SearchText)<6
-					Select a.SupplierID,a.Name,b.provinceid,
+					Select a.SupplierID,a.Name,b.provcode,
 						cityname=b.name,a.active,a.phone,a.cuit,a.gln
 						From [pur].[Suppliers] a
 						Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
@@ -43,7 +43,7 @@ Begin
 							and a.Enabled=1
 							and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 				Else
-					Select a.SupplierID,a.Name,b.provinceid,
+					Select a.SupplierID,a.Name,b.provcode,
 						cityname=b.name,a.active,a.phone,a.cuit,a.gln
 						From [pur].[Suppliers] a
 						Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
@@ -80,7 +80,7 @@ Begin
 			ingbtypeid,ingbinsc,ingbexcini,ingbexcend,ingbexcper,accdeuid,
 			accacrid,cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
-			cityid,cityname,citypostalcode,provinceid,provincename,
+			cityid,cityname,citypostalcode,provcode,provincename,
 			schedule,note,upduser,upddate,creuser,credate,noteinv,supppayid,supppayname,
 			accdeuname,accacrname,discount1,discount2,discfinc,
 			vacations,VacationsDateIni,VacationsDateEnd,panelgroupid,
@@ -105,7 +105,7 @@ Create Procedure [pur].[uspRepSuppliers]
 	@InvTypeID tinyint,@SuppGroupID tinyint,
 	@SuppTypeID tinyint,@ATypeID tinyint,
 	@PayTypeID tinyint,
-	@ProvinceID char(2),@CityID int,
+	@ProvinceID int,@CityID int,
 	@IvaID int,@IngBTypeID tinyint,
 	@GciaTypeID tinyint,
 	@UserLog varchar(20)
@@ -121,7 +121,7 @@ Begin
 			a.SuppTypeID,SuppTypeName=isnull(b.Name,'SIN ASIGNAR'),a.PostalCode,
 			a.PayTypeID,PayTypeName=isnull(c.Name,'SIN ASIGNAR'),a.DaysExp,a.DaysFin,a.CityID,
 			CityName=isnull(d.Name,'SIN ASIGNAR'),CityPostalCode=isnull(d.PostalCode,''),
-			ProvinceID=isnull(d.ProvinceID,''),ProvinceName=isnull(d.ProvinceName,'SIN ASIGNAR'),
+			ProvCode=isnull(d.ProvCode,''),ProvinceName=isnull(d.ProvinceName,'SIN ASIGNAR'),
 			a.IvaID,IvaName=isnull(e.Name,'SIN ASIGNAR'),a.Cuit,
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,'SIN ASIGNAR'),
 			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,'SIN ASIGNAR'),
@@ -147,7 +147,7 @@ Begin
 				and (@ATypeID=0 or @ATypeID=a.ATypeID or (@ATypeID=100 and z.Name Is Null))
 				and (@PayTypeID=0 or @PayTypeID=a.PayTypeID or (@PayTypeID=100 and c.Name Is Null))
 				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and d.Name Is Null))
-				and (@ProvinceID='' or @ProvinceID=d.ProvinceID or (@ProvinceID='ZZ' and d.Name Is Null))
+				and (@ProvinceID=0 or @ProvinceID=d.ProvinceID or (@ProvinceID=100 and d.Name Is Null))
 				and (@IvaID=0 or @IvaID=a.IvaID or (@IvaID=100 and f.Name Is Null))
 				and (@IngBTypeID=0 or @IngBTypeID=a.IngBTypeID or (@IngBTypeID=100 and f.Name Is Null))
 				and (@GciaTypeID=0 or @GciaTypeID=a.GciaTypeID or (@GciaTypeID=100 and g.Name Is Null))

@@ -12,7 +12,7 @@ GO
 
 Create View [log].[vDestinationsLis]
 As
-	Select c.ProvinceID,c.ProvinceName,a.CityID,CityName=c.name,c.PostalCode,
+	Select c.ProvinceID,c.ProvCode,c.ProvinceName,a.CityID,CityName=c.name,c.PostalCode,
 		LogType='',InvTypeID=0,LogAgentID=0,a.OrdNum,
 		a.DestinationID,a.CarrierID,CarrierName=b.Name,
 		CarrierZoneID=case 
@@ -44,7 +44,7 @@ Create View [log].[vDestinationsExc]
 As
 Select a.CarrierID,a.Active,
 	ProvinceID=case 
-		when a.ProvinceID<>'' then a.ProvinceID 
+		when a.ProvinceID<>0 then a.ProvinceID 
 		when b.CarrierID is not null then b.ProvinceID 
 		when c.CarrierID is not null then c.ProvinceID 
 		when d.CarrierID is not null then d.ProvinceID 
@@ -66,7 +66,7 @@ GO
 
 Create View [log].[vDestinationsReg]
 As
-	Select c.ProvinceID,c.ProvinceName,a.CityID,CityName=c.name,c.PostalCode,
+	Select c.ProvinceID,c.ProvCode,c.ProvinceName,a.CityID,CityName=c.name,c.PostalCode,
 		OrdExc=case when g.CarrierID is not null then 2
 			When h.CarrierID is not null then 1 else 0 end,a.OrdNum,
 		a.DestinationID,a.CarrierID,CarrierName=b.Name,
@@ -104,7 +104,7 @@ GO
 
 Create View [log].[vDestinationsNot]
 As
-	Select b.ProvinceID,b.ProvinceName,b.CityID,b.CityName,
+	Select b.ProvCode,b.ProvinceName,b.CityID,b.CityName,
 		b.PostalCode,OrdExc=0,OrdNum=0,
 		DestinationID=0,CarrierID=0,CarrierName='',
 		DCarrierID=0,DCarrierName='',CarrierZoneID=0,CarrierZoneName='',
@@ -116,6 +116,6 @@ As
 		Left Outer Join [sal].[vLogAgents] b On a.LogAgentID=b.LogAgentID
 		Left Outer Join [log].[DestinationsLis] c On b.CityID=c.CityID
 		Where a.StdID=' ' and c.CityID Is Null
-		Group By b.CityID,b.CityName,b.ProvinceID,b.ProvinceName,b.PostalCode 	
+		Group By b.CityID,b.CityName,b.ProvCode,b.ProvinceName,b.PostalCode 	
 GO
 

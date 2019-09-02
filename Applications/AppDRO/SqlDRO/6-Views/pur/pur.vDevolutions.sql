@@ -12,7 +12,7 @@ Create View [pur].[vDevolutions]
 As
 	Select a.docid,a.doctyp,a.stockid,a.warehid,a.docdate,
 		a.Supplierid,SupplierName=isnull(b.Name,''),
-		ProvinceID=isnull(c.ProvinceID,''),
+		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
 		a.eventtypeid,a.logagentid,
 		a.doclet,a.docpto,a.docnum,a.cai,a.caiexp,

@@ -153,7 +153,7 @@ namespace AppDRO
                                     ColdType = PackBox.ColdType,
                                     EntityName = PackBox.EntityName,
                                     LogAgentName = PackBox.LogAgentName,
-                                    ProvinceID = PackBox.ProvinceID,
+                                    ProvCode = PackBox.ProvCode,
                                     CityName = PackBox.CityName,
                                     Priority = PackBox.Priority,
                                     DeliveryPayment = PackBox.DeliveryPayment,

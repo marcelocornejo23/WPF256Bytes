@@ -34,7 +34,7 @@ namespace AppDRO
                         ValStr0 = y.Name.ToString(),
                         ValStr1 = y.Gln.ToString(),
                         ValStr2 = y.CityName.ToString(),
-                        ValStr3 = y.ProvinceID.ToString(),
+                        ValStr3 = y.ProvCode.ToString(),
                         ValStr4 = y.ATypeName.ToString(),
                         ValStr5 = y.Address.ToString(),
                         ValStr6 = y.PostalCode.ToString(),
@@ -78,7 +78,7 @@ namespace AppDRO
                                 ValStr0 = oEntity.Name.ToString(),
                                 ValStr1 = oEntity.Gln.ToString(),
                                 ValStr2 = oEntity.CityName.ToString(),
-                                ValStr3 = oEntity.ProvinceID.ToString(),
+                                ValStr3 = oEntity.ProvCode.ToString(),
                                 ValStr4 = oEntity.ATypeName.ToString(),
                                 ValStr5 = oEntity.Address.ToString(),
                                 ValStr6 = oEntity.PostalCode.ToString(),
@@ -121,7 +121,7 @@ namespace AppDRO
                         Active = y.Active == false ? false : y.GlnActive,
                         ValStr0 = Wpf256.BaseHelper.StrZero(y.LogAgentID, 5),
                         ValStr1 = y.Name.ToString(),
-                        ValStr2 = y.ProvinceID.ToString(),
+                        ValStr2 = y.ProvCode.ToString(),
                         ValStr3 = y.CityName.ToString(),
                         ValStr4 = y.Gln.ToString(),
                         ValStr5 = y.ATypeName.ToString(),
@@ -166,7 +166,7 @@ namespace AppDRO
                                 Active = oEntity.Active == false ? false : oEntity.GlnActive,
                                 ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.LogAgentID, 5),
                                 ValStr1 = oEntity.Name.ToString(),
-                                ValStr2 = oEntity.ProvinceID.ToString(),
+                                ValStr2 = oEntity.ProvCode.ToString(),
                                 ValStr3 = oEntity.CityName.ToString(),
                                 ValStr4 = oEntity.Gln.ToString(),
                                 ValStr5 = oEntity.ATypeName.ToString(),
@@ -208,7 +208,7 @@ namespace AppDRO
                         ValStr0 = oEntity.Name.ToString(),
                         ValStr1 = oEntity.Gln.ToString(),
                         ValStr2 = oEntity.CityName.ToString(),
-                        ValStr3 = oEntity.ProvinceID.ToString(),
+                        ValStr3 = oEntity.ProvCode.ToString(),
                     });
                 }
             }
@@ -282,7 +282,7 @@ namespace AppDRO
                             ValStr0 = oEntity.Name.ToString(),
                             ValStr1 = oEntity.Gln.ToString(),
                             ValStr2 = oEntity.CityName.ToString(),
-                            ValStr3 = oEntity.ProvinceID.ToString(),
+                            ValStr3 = oEntity.ProvCode.ToString(),
                             ValStr4 = oEntity.ATypeName.ToString(),
                         });
                     }

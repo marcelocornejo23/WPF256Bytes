@@ -137,7 +137,7 @@ namespace AppDRO
             obj.PostalCode = CarrierID.oEntity.PostalCode;
             obj.CityID = CarrierID.oEntity.CityID;
             obj.CityName = CarrierID.oEntity.CityName;
-            obj.ProvinceID = CarrierID.oEntity.ProvinceID;
+            obj.ProvCode = CarrierID.oEntity.ProvCode;
             CarrierZoneID.UpdList(obj.LogAgentID, true);
             CarrierZoneID.IsEnabled = true;
             BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();

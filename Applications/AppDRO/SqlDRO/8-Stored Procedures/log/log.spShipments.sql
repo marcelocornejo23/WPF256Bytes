@@ -29,7 +29,7 @@ As
 Begin
 	Select b.ShipTypeID,b.PackID,b.Boxes,BoxDes=1,a.ShipID,
 		b.ColdType,b.EntityName,b.LogAgentName,
-		ProvinceID=isnull(c.ProvinceID,''),CityName=isnull(c.Name,''),
+		ProvCode=isnull(c.ProvCode,''),CityName=isnull(c.Name,''),
 		b.Priority,b.DeliveryPayment,b.NotDispatch,b.LargeVolume,b.ReEntry
 		From [log].[PackagesBoxes] a
 		Left Outer Join [log].[Packages] b On a.PackID=b.PackID
@@ -52,7 +52,7 @@ Begin
 			a.CarrierID,CarrierName=isnull(f.Name,''),
 			BoxDes=sum(case when b.ShipID=0 then 0 else 1 end),
 			a.ColdType,a.EntityName,a.LogAgentName,
-			ProvinceID=isnull(c.ProvinceID,''),CityName=isnull(c.Name,''),
+			ProvCode=isnull(c.ProvCode,''),CityName=isnull(c.Name,''),
 			a.Priority,a.DeliveryPayment,a.NotDispatch,a.LargeVolume,a.ReEntry,
 			RouteOrd=isnull(d.RouteOrd,0),
 			CarrierZoneID=case when d.CarrierZoneID is not null then d.CarrierZoneID 
@@ -71,7 +71,7 @@ Begin
 					and a.LogAgentID=d.LogAgentID 
 					and a.CityID=d.CityID and c.ProvinceID=d.ProvinceID) or 
 					(a.CityID=d.CityID and d.CityID<>0 and d.LogAgentID=0) or
-					(c.ProvinceID=d.ProvinceID and d.ProvinceID<>' ' 
+					(c.ProvinceID=d.ProvinceID and d.ProvinceID<>0
 						and d.CityID=0 and d.LogAgentID=0))
 			Left Outer Join [log].[CarrierZones] e On a.CarrierID=e.CarrierID
 				and e.ZonDefault=1 
@@ -85,7 +85,7 @@ Begin
 				and (a.State=' ' or a.State='P'))
 			Group By a.ShipTypeID,a.PackID,a.UpdDate,a.Boxes,a.CarrierID,
 				a.ColdType,a.EntityName,a.LogAgentName,a.LogAgentID,
-				c.ProvinceID,c.Name,a.Priority,a.DeliveryPayment,
+				c.ProvCode,c.Name,a.Priority,a.DeliveryPayment,
 				a.NotDispatch,a.LargeVolume,a.ReEntry,
 				d.RouteOrd,d.CarrierZoneID,e.CarrierZoneID,
 				f.Name,g.Name

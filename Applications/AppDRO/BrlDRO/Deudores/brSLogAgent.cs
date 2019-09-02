@@ -24,7 +24,7 @@ namespace BrlDRO
                     oEntity.Name = dr["LogAgentName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.Address = dr["Address"].ToString().Trim();
                     oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
@@ -63,7 +63,7 @@ namespace BrlDRO
                     oEntity.Name = dr["LogAgentName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.Address = dr["Address"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Gln = dr["Gln"].ToString().Trim();
@@ -106,7 +106,7 @@ namespace BrlDRO
                     oEntity.Name = dr["LogAgentName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityPostalCode = dr["CityPostalCode"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.AddressStreet = dr["AddressStreet"].ToString().Trim();

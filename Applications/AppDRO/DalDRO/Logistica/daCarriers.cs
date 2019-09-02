@@ -95,7 +95,7 @@ namespace DalDRO
         #endregion
 
         #region GetCarrierZone
-        public DataTable GetCarrierZone(int CarrierID, string ProvinceID, int CityID, 
+        public DataTable GetCarrierZone(int CarrierID, int ProvinceID,int CityID, 
             string LogType, int LogAgentID)
         {
             DataTable dt = new DataTable();
@@ -106,7 +106,7 @@ namespace DalDRO
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@CarrierID", SqlDbType.Int).Value = CarrierID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Char, 2).Value = ProvinceID;
+                oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
                 oCmd.Parameters.Add("@LogType", SqlDbType.Char, 1).Value = LogType;
                 oCmd.Parameters.Add("@LogAgentID", SqlDbType.Int).Value = LogAgentID;

@@ -11,7 +11,7 @@ GO
 Create View [sto].[vDestructions]
 As
 	Select a.*,SupplierName=isnull(b.Name,''),
-		ProvinceID=isnull(c.ProvinceID,''),
+		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,'')
 		From [sto].[Destructions] a
 		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID

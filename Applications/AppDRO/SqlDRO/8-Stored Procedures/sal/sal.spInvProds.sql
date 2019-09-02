@@ -19,7 +19,7 @@ Begin
 			trans,docdate,expdate,findate,daysexp,daysfin,
 			concepto,perserini,perserend,
 			CustomerID,CustPayID,paytypeid,customername,
-			cityname,provinceid,amount,amountgrav,amountngra,amountiva,ivatasas,
+			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
 			discount1,discount2,discfinc,cbtetipo,cai,caiexp,note,noteheader,notefooter,copies,
 			detourid,detour,complaintid,complaint,ticketid,ticket,stddocid,stddoc,

@@ -255,7 +255,7 @@ namespace AppDRO
                             oEnt.UpdDate,
                             oEnt.LogAgentName,
                             oEnt.EntityName,
-                            oEnt.ProvinceID,
+                            oEnt.ProvCode,
                             oEnt.CityName,
                             oEnt.PostalCode,
                             oEnt.Address,

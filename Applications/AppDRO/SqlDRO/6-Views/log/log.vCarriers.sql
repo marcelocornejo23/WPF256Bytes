@@ -56,7 +56,7 @@ Create View [log].[vCarrierZonesDetail]
 As
 	Select a.CarrierID,a.CarrierZoneID,CarrierZoneName=a.Name,
 		a.Active,a.Enabled,a.ZonDefault,a.PickupTime,
-		ProvCode=isnull(b.ProvCode,''),
+		ProvinceID=isnull(b.ProvinceID,0),
 		CityID=isnull(b.CityID,0),
 		LogType=isnull(b.LogType,''),
 		LogAgentID=isnull(b.LogAgentID,0),

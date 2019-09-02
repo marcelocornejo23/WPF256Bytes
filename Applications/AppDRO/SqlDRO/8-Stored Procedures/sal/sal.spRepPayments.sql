@@ -12,7 +12,7 @@ GO
 Create Procedure [sal].[uspRepPaymentsDet]
 (
 	@CustomerID int,@SPersonID int,@CustGroupID tinyint,
-	@CustTypeID tinyint,@ProvinceID char(2),
+	@CustTypeID tinyint,@ProvinceID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -22,7 +22,7 @@ Begin
 		Select a.DocDate,a.DocLet,a.DocTyp,a.DocPto,a.DocNum,a.StdID,a.Amount,
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			b.SPersonID,SPersonName=isnull(w.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),CustTypeName=isnull(d.Name,'')
 			From [sal].[Payments] a
 			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
@@ -33,7 +33,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-				and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -47,7 +47,7 @@ GO
 Create Procedure [sal].[uspRepPaymentsSum]
 (
 	@CustomerID int,@SPersonID int,@CustGroupID tinyint,
-	@CustTypeID tinyint,@ProvinceID char(2),
+	@CustTypeID tinyint,@ProvinceID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -57,7 +57,7 @@ Begin
 		Select a.CustomerID,CustomerName=isnull(b.Name,''),
 			b.SPersonID,SPersonName=isnull(w.Name,''),
 			b.CustTypeID,CustTypeName=isnull(d.Name,''),
-			CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),Amount=sum(a.Amount)
 			From [sal].[Payments] a
 			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
@@ -71,7 +71,7 @@ Begin
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,
 				b.SPersonID,w.Name,b.CustTypeID,d.Name,
-				c.Name,c.ProvinceID,c.ProvinceName
+				c.Name,c.ProvCode,c.ProvinceName
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -84,7 +84,7 @@ GO
 Create Procedure [sal].[uspRepPaymentsMen]
 (
 	@CustomerID int,@SPersonID int,@CustGroupID tinyint,
-	@CustTypeID tinyint,@ProvinceID char(2),
+	@CustTypeID tinyint,@ProvinceID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -92,7 +92,7 @@ As
 Begin
 	Begin Try
 		Select CustomerID,CustomerName,SPersonID,SPersonName,
-			CityName,ProvinceID,ProvinceName,
+			CityName,ProvCode,ProvinceName,
 			CustTypeID,CustTypeName,
 			ENE=case when [01] is null then 0 else [01] end,
 			FEB=case when [02] is null then 0 else [02] end,
@@ -110,7 +110,7 @@ Begin
 			Select a.CustomerID,CustomerName=isnull(b.Name,''),
 				b.SPersonID,SPersonName=isnull(w.Name,''),
 				b.CustTypeID,CustTypeName=isnull(d.Name,''),
-				CityName=isnull(c.Name,''),	ProvinceID=isnull(c.ProvinceID,''),
+				CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 				ProvinceName=isnull(c.ProvinceName,''),
 				MesNum=DATEPART(MONTH,a.DocDate),Amount=sum(a.Amount)
 				From [sal].[Payments] a
@@ -122,10 +122,10 @@ Begin
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-					and (@ProvinceID='' or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 				Group By a.CustomerID,b.Name,b.SPersonID,w.Name,
-					b.CustTypeID,d.Name,c.Name,c.ProvinceID,c.ProvinceName,a.DocDate
+					b.CustTypeID,d.Name,c.Name,c.ProvCode,c.ProvinceName,a.DocDate
 					) v PIVOT (Sum(Amount) For MesNum
 					In ([01],[02],[03],[04],[05],[06],
 					[07],[08],[09],[10],[11],[12])) as PT

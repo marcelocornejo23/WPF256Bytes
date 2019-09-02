@@ -11,7 +11,7 @@ Create Procedure [sal].[uspRepDocsInvDesProds]
 	@CustomerID int,
 	@InvTypeID tinyint,@CustGroupID tinyint,
 	@CustTypeID tinyint,@PayTypeID tinyint,
-	@ProvinceID char(2),@Doc char(2),
+	@ProvinceID int,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -53,7 +53,7 @@ Create Procedure [sal].[uspRepDocsInvHeaders]
 	@CustomerID int,
 	@InvTypeID tinyint,@CustGroupID tinyint,
 	@CustTypeID tinyint,@PayTypeID tinyint,
-	@ProvinceID char(2),@Doc char(2),
+	@ProvinceID int,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )

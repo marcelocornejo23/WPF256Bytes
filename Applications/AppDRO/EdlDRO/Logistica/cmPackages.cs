@@ -25,7 +25,8 @@ namespace EdlDRO
         private string _postalcode;
         private int _cityid;
         private string _cityname;
-        private string _provinceid;
+        private int _provinceid;
+        private string _provcode;
         private string _addressnote;
         private int _priority;
         private bool? _deliverypayment;
@@ -117,10 +118,15 @@ namespace EdlDRO
             get { return _cityname; }
             set { _cityname = value; RaisePropertyChanged("CityName"); }
         }
-        public string ProvinceID
+        public int ProvinceID
         {
             get { return _provinceid; }
             set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+        }
+        public string ProvCode
+        {
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
         public string AddressNote
         {
@@ -180,7 +186,7 @@ namespace EdlDRO
         private string _entityname;
         private string _logagentname;
         private string _cityname;
-        private string _provinceid;
+        private string _provcode;
         private int _priority;
         private bool _deliverypayment;
         private bool _notdispatch;
@@ -278,10 +284,10 @@ namespace EdlDRO
             get { return _cityname; }
             set { _cityname = value; RaisePropertyChanged("CityName"); }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
-            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
         public int Priority
         {

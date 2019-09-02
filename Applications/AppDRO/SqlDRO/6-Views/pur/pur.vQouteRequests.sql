@@ -12,7 +12,7 @@ As
 		a.Supplierid,a.LaboratoryID,a.Priority,
 		a.paytypeid,a.DaysExp,a.DaysFin,a.discfinc,a.DecPrice,
 		SupplierName=isnull(b.Name,''),
-		ProvinceID=isnull(c.ProvinceID,''),
+		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
 		LaboratoryName=isnull(d.name,''),
 		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,

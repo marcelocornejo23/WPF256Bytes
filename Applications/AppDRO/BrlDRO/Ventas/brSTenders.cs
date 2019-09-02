@@ -34,7 +34,7 @@ namespace BrlDRO.Ventas
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.IngDoc = dr["IngDoc"].ToString().Trim();
                     oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
                     oEntity.Note = dr["Note"].ToString().Trim();

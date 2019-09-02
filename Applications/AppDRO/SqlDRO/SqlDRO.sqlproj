@@ -111,7 +111,6 @@
     <Folder Include="2-Tables\sto\Varios" />
     <Folder Include="2-Tables\tmp" />
     <Folder Include="6-Views\alf" />
-    <Folder Include="z-Deploy\Borrar" />
     <Folder Include="9-Data\99-SNT" />
     <Folder Include="6-Views\snt\snt" />
     <Folder Include="6-Views\snt\erp" />

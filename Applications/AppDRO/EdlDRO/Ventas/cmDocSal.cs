@@ -14,7 +14,7 @@ namespace EdlDRO.Ventas
         private int _desid;
         private int _customerid;
         private string _customername;
-        private string _provinceid;
+        private string _provcode;
         private string _cityname;
         private int _custsttid;
         public int InvTypeID
@@ -42,10 +42,10 @@ namespace EdlDRO.Ventas
             get { return _customername; }
             set { _customername = value; RaisePropertyChanged("CustomerName"); }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
-            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
         public string CityName
         {

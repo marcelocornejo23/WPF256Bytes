@@ -137,44 +137,44 @@ GO
 Delete From acc.ParIngBrutos
 GO
 Insert Into acc.ParIngBrutos
-	(ProvinceID,TaxPerID,TaxRetID)
-	Select ProvinceID,0,0 From gen.Provinces
+	(ProvCode,TaxPerID,TaxRetID)
+	Select ProvCode,0,0 From gen.Provinces
 GO
-update acc.ParIngBrutos set AccVtaID='4210090' from acc.ParIngBrutos where ProvinceID='BA'
-update acc.ParIngBrutos set AccVtaID='4210010' from acc.ParIngBrutos where ProvinceID='CF'
-update acc.ParIngBrutos set AccVtaID='4210120' from acc.ParIngBrutos where ProvinceID='CA'
-update acc.ParIngBrutos set AccVtaID='4210040' from acc.ParIngBrutos where ProvinceID='CH'
-update acc.ParIngBrutos set AccVtaID='4210130' from acc.ParIngBrutos where ProvinceID='CB'
-update acc.ParIngBrutos set AccVtaID='4210020' from acc.ParIngBrutos where ProvinceID='CO'
-update acc.ParIngBrutos set AccVtaID='4210100' from acc.ParIngBrutos where ProvinceID='CR'
-update acc.ParIngBrutos set AccVtaID='4210080' from acc.ParIngBrutos where ProvinceID='ER'
-update acc.ParIngBrutos set AccVtaID='4210060' from acc.ParIngBrutos where ProvinceID='FO'
-update acc.ParIngBrutos set AccVtaID='4210140' from acc.ParIngBrutos where ProvinceID='JU'
-update acc.ParIngBrutos set AccVtaID='4210150' from acc.ParIngBrutos where ProvinceID='LP'
-update acc.ParIngBrutos set AccVtaID='4210160' from acc.ParIngBrutos where ProvinceID='LR'
-update acc.ParIngBrutos set AccVtaID='4210170' from acc.ParIngBrutos where ProvinceID='ME'
-update acc.ParIngBrutos set AccVtaID='4210050' from acc.ParIngBrutos where ProvinceID='MI'
-update acc.ParIngBrutos set AccVtaID='4210180' from acc.ParIngBrutos where ProvinceID='NE'
-update acc.ParIngBrutos set AccVtaID='4210070' from acc.ParIngBrutos where ProvinceID='RN'
-update acc.ParIngBrutos set AccVtaID='4210190' from acc.ParIngBrutos where ProvinceID='SA'
-update acc.ParIngBrutos set AccVtaID='4210200' from acc.ParIngBrutos where ProvinceID='SJ'
-update acc.ParIngBrutos set AccVtaID='4210210' from acc.ParIngBrutos where ProvinceID='SL'
-update acc.ParIngBrutos set AccVtaID='4210220' from acc.ParIngBrutos where ProvinceID='SC'	
-update acc.ParIngBrutos set AccVtaID='4210030' from acc.ParIngBrutos where ProvinceID='SF'
-update acc.ParIngBrutos set AccVtaID='4210240' from acc.ParIngBrutos where ProvinceID='SE'
-update acc.ParIngBrutos set AccVtaID='4210230' from acc.ParIngBrutos where ProvinceID='TR'
-update acc.ParIngBrutos set AccVtaID='4210110' from acc.ParIngBrutos where ProvinceID='TU'	
+update acc.ParIngBrutos set AccVtaID='4210090' from acc.ParIngBrutos where ProvCode='BA'
+update acc.ParIngBrutos set AccVtaID='4210010' from acc.ParIngBrutos where ProvCode='CF'
+update acc.ParIngBrutos set AccVtaID='4210120' from acc.ParIngBrutos where ProvCode='CA'
+update acc.ParIngBrutos set AccVtaID='4210040' from acc.ParIngBrutos where ProvCode='CH'
+update acc.ParIngBrutos set AccVtaID='4210130' from acc.ParIngBrutos where ProvCode='CB'
+update acc.ParIngBrutos set AccVtaID='4210020' from acc.ParIngBrutos where ProvCode='CO'
+update acc.ParIngBrutos set AccVtaID='4210100' from acc.ParIngBrutos where ProvCode='CR'
+update acc.ParIngBrutos set AccVtaID='4210080' from acc.ParIngBrutos where ProvCode='ER'
+update acc.ParIngBrutos set AccVtaID='4210060' from acc.ParIngBrutos where ProvCode='FO'
+update acc.ParIngBrutos set AccVtaID='4210140' from acc.ParIngBrutos where ProvCode='JU'
+update acc.ParIngBrutos set AccVtaID='4210150' from acc.ParIngBrutos where ProvCode='LP'
+update acc.ParIngBrutos set AccVtaID='4210160' from acc.ParIngBrutos where ProvCode='LR'
+update acc.ParIngBrutos set AccVtaID='4210170' from acc.ParIngBrutos where ProvCode='ME'
+update acc.ParIngBrutos set AccVtaID='4210050' from acc.ParIngBrutos where ProvCode='MI'
+update acc.ParIngBrutos set AccVtaID='4210180' from acc.ParIngBrutos where ProvCode='NE'
+update acc.ParIngBrutos set AccVtaID='4210070' from acc.ParIngBrutos where ProvCode='RN'
+update acc.ParIngBrutos set AccVtaID='4210190' from acc.ParIngBrutos where ProvCode='SA'
+update acc.ParIngBrutos set AccVtaID='4210200' from acc.ParIngBrutos where ProvCode='SJ'
+update acc.ParIngBrutos set AccVtaID='4210210' from acc.ParIngBrutos where ProvCode='SL'
+update acc.ParIngBrutos set AccVtaID='4210220' from acc.ParIngBrutos where ProvCode='SC'	
+update acc.ParIngBrutos set AccVtaID='4210030' from acc.ParIngBrutos where ProvCode='SF'
+update acc.ParIngBrutos set AccVtaID='4210240' from acc.ParIngBrutos where ProvCode='SE'
+update acc.ParIngBrutos set AccVtaID='4210230' from acc.ParIngBrutos where ProvCode='TR'
+update acc.ParIngBrutos set AccVtaID='4210110' from acc.ParIngBrutos where ProvCode='TU'	
 GO
 
 Update acc.ParIngBrutos set AgentPer=1,TaxPerID=3,AgentRet=1,TaxRetID=28,
 	Tasa1Per=0.5,IMin1Per=1000,Tasa2Per=2.5,IMin2Per=500,
 	Tasa1Ret=3,IMin1Ret=2000,Tasa2Ret=10,IMin2Ret=3000 
-	From acc.ParIngBrutos Where ProvinceID='SF'
+	From acc.ParIngBrutos Where ProvCode='SF'
 Update acc.ParIngBrutos set AgentPer=1,TaxPerID=4,AgentRet=1,TaxRetID=29,
 	Tasa1Per=2,IMin1Per=0,Tasa2Per=2.5,IMin2Per=0,
 	Tasa1Ret=5,IMin1Ret=0,Tasa2Ret=7,IMin2Ret=0 
-	From acc.ParIngBrutos Where ProvinceID='CF'	
+	From acc.ParIngBrutos Where ProvCode='CF'	
 Update acc.ParIngBrutos set AgentPer=1,TaxPerID=5,AgentRet=0,TaxRetID=0,
 	Tasa1Per=10,IMin1Per=0,Tasa2Per=14,IMin2Per=0
-	From acc.ParIngBrutos Where ProvinceID='ER'	
+	From acc.ParIngBrutos Where ProvCode='ER'	
 GO		

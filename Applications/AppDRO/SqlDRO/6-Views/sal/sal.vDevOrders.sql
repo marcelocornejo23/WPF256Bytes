@@ -12,7 +12,7 @@ As
 		a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,
 		CustomerName=isnull(b.Name,''),
-		ProvinceID=isnull(c.ProvinceID,''),
+		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),	DocLet=a.DevLet,
 		DocPto=case when a.DevLet='R' then d.DocPto else e.DocPto end,
 		DocNum=case when a.DevLet='R' then d.DocPto else e.DocNum end,

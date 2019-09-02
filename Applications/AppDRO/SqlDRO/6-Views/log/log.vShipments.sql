@@ -38,7 +38,7 @@ Select ShipID=a.PackID,ShipDate=a.UpdDate,c.ShipTypeID,
 	c.CarrierID,c.CarrierName,
 	d.CarrierZoneID,CarrierZoneName=isnull(e.Name,''),
 	c.NotDispatch,c.LogAgentName,c.EntityName,c.ReEntry,
-	c.ProvinceID,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
+	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
 	c.AddressNote,c.Note,b.Boxes,c.ColdType,c.Urgent,c.Priority,
 	c.DeliveryPayment,c.LargeVolume,c.ServiceTypeName,c.ServiceCode
 	From [log].[Packages] a
@@ -64,7 +64,7 @@ Select a.ShipID,ShipDate=a.UpdDate,
 	c.CarrierID,c.CarrierName,
 	a.CarrierZoneID,CarrierZoneName=isnull(f.Name,''),
 	c.NotDispatch,c.LogAgentName,c.EntityName,c.ReEntry,
-	c.ProvinceID,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
+	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
 	c.AddressNote,c.Note,b.Boxes,c.ColdType,c.Urgent,c.Priority,
 	c.DeliveryPayment,c.LargeVolume,c.ServiceTypeName,c.ServiceCode,
 	RouteOrd=ISNULL(e.RouteOrd,0)

@@ -43,7 +43,7 @@ Create Procedure [pur].[uspGetDevolutions]
 As
 Begin
 	Select docid,docdate,
-		supplierid,suppliername,cityname,provinceid,
+		supplierid,suppliername,CityName,ProvCode,
 		stdid,detour,complaint,ticket
 		From [pur].[vDocDevolutions]
 End	
@@ -53,7 +53,7 @@ Create Procedure [pur].[uspGetDevOrders]
 As
 Begin
 	Select docid,docdate,
-		supplierid,suppliername,cityname,provinceid,
+		supplierid,suppliername,CityName,ProvCode,
 		stdid,detour,complaint,ticket
 		From [pur].[vDocDevOrders]
 End	
@@ -120,7 +120,7 @@ Create Procedure [sto].[uspGetDestructions]
 As
 Begin
 	Select docid,docdate,
-		supplierid,suppliername,cityname,provinceid,
+		supplierid,suppliername,CityName,ProvCode,
 		stdid,detour,complaint,ticket
 		From [sto].[vDocDestructions]
 End	

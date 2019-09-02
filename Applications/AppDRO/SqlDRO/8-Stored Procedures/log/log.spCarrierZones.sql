@@ -46,7 +46,7 @@ GO
 Create Procedure [log].[uspGetCarrierZone]
 	(
 		@CarrierID int,
-		@ProvinceID char(2),@CityID int,
+		@ProvinceID int,@CityID int,
 		@LogType char(1),@LogAgentID int
 	)
 As
@@ -69,7 +69,7 @@ Begin
 					Set @CarrierZoneID=(Select a.CarrierZoneID
 						From [log].[CarrierZonesDetail]  a
 						Left Outer Join [log].[CarrierZones] b On a.CarrierZoneID=b.CarrierZoneID
-						Where a.ProvinceID=@ProvinceID and a.ProvinceID<>'  ' and a.LogAgentID=0
+						Where a.ProvinceID=@ProvinceID and a.ProvinceID<>0 and a.LogAgentID=0
 							and b.CarrierID=@CarrierID and b.Active=1 and b.Enabled=1)
 					If @CarrierZoneID is null
 						Set @CarrierZoneID=(Select Top 1 CarrierZoneID

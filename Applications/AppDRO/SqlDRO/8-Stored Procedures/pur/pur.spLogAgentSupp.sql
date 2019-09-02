@@ -33,7 +33,7 @@ Begin
 	Begin Try
 		Set @SearchByID=IsNumeric(@SearchText)
 		If @SearchByID=0
-			Select LogAgentID,LogAgentName,CityID,CityName,ProvinceID,
+			Select LogAgentID,LogAgentName,CityID,CityName,ProvCode,
 				Gln,GlnActive,Cuit,ATypeID,ATypeName,Active,
 				Address,AddressNote,
 				PostalCode=case when PostalCode='' then CityPostalCode else PostalCode end
@@ -43,14 +43,14 @@ Begin
 		Else
 			Begin
 				If Len(@SearchText)<6
-					Select LogAgentID,LogAgentName,CityID,CityName,ProvinceID,
+					Select LogAgentID,LogAgentName,CityID,CityName,ProvCode,
 						Gln,GlnActive,Cuit,ATypeID,ATypeName,Active,
 						Address,AddressNote,
 						PostalCode=case when PostalCode='' then CityPostalCode else PostalCode end
 						From [pur].[vLogAgents]
 						Where Convert(int,@SearchText)=LogAgentID
 				Else
-					Select LogAgentID,LogAgentName,CityID,CityName,ProvinceID,
+					Select LogAgentID,LogAgentName,CityID,CityName,ProvCode,
 						Gln,GlnActive,Cuit,ATypeID,ATypeName,Active,
 						Address,AddressNote,
 						PostalCode=case when PostalCode='' then CityPostalCode else PostalCode end
@@ -84,7 +84,7 @@ Begin
 				CityID=isnull(a.CityID,0),
 				PostalCode=isnull(a.PostalCode,''),
 				CityName=isnull(a.CityName,''),
-				ProvinceID=isnull(a.ProvinceID,''),
+				ProvCode=isnull(a.ProvCode,''),
 				ProvinceName=isnull(a.ProvinceName,''),
 				CityPostalCode=isnull(a.CityPostalCode,''),a.Vacations
 				From [pur].[vLogAgents] a
@@ -125,7 +125,7 @@ Begin
 	Begin Try
 		Select a.SupplierID,a.LogAgentID,LogAgentName=isnull(b.LogAgentName,''),
 			City=case when b.cityname is null then '' 
-				else b.ProvinceID+' '+rtrim(b.CityName) end,
+				else b.ProvCode+' '+rtrim(b.CityName) end,
 			Gln=isnull(b.Gln,''),a.Active,a.OrdNum
 			From [pur].[LogAgentSupp] a
 			Left Outer Join [pur].[vLogAgents] b On a.LogAgentID=b.LogAgentID
@@ -215,7 +215,7 @@ Begin
 		Set @Source='[pur].[vLogAgents]'
 		Set @Columns='LogAgentID,LogAgentName,active,enabled,cuit,ivaid,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
-			cityid,cityname,citypostalcode,provinceid,provincename,
+			cityid,cityname,citypostalcode,provcode,provincename,
 			vacations,atypeid,atypename,gln,glnactive' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

@@ -169,7 +169,7 @@ namespace AppDRO
             oEntity.PostalCode = EntityID == 0 ? "" : val._oItems[val.SelectedIndex].ValStr3.ToString();
             oEntity.CityID = EntityID == 0 ? 0 : Convert.ToInt32(val._oItems[val.SelectedIndex].ValStr4.ToString());
             oEntity.CityName = EntityID == 0 ? "" : val._oItems[val.SelectedIndex].ValStr5.ToString();
-            oEntity.ProvinceID = EntityID == 0 ? "" : val._oItems[val.SelectedIndex].ValStr6.ToString();
+            oEntity.ProvCode = EntityID == 0 ? "" : val._oItems[val.SelectedIndex].ValStr6.ToString();
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
@@ -198,7 +198,7 @@ namespace AppDRO
                                 ValStr3 = oEntity.PostalCode,
                                 ValStr4 = oEntity.CityID.ToString(),
                                 ValStr5 = oEntity.CityName,
-                                ValStr6 = oEntity.ProvinceID,
+                                ValStr6 = oEntity.ProvCode,
 
                             });
                         }

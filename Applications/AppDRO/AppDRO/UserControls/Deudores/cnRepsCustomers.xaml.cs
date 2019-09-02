@@ -121,7 +121,7 @@ namespace AppDRO
                     dt.AdddtCustomersRow(Wpf256.BaseHelper.StrZero(oEnt.CustomerID, 5),
                         oEnt.Name,
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
-                        oEnt.ProvinceID, oEnt.CityName,
+                        oEnt.ProvCode, oEnt.CityName,
                         oEnt.Cuit, oEnt.IvaName,
                         oEnt.IngBInsc, oEnt.IngBTypeName,
                         oEnt.GciaInsc, oEnt.GciaTypeName,

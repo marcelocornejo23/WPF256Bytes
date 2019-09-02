@@ -13,7 +13,7 @@ As
 		a.Supplierid,a.SuppPayID,a.LaboratoryID,a.LogAgentID,
 		a.CarrierID,a.EventTypeID,a.Priority,
 		SupplierName=isnull(b.Name,''),
-		ProvinceID=isnull(c.ProvinceID,''),
+		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
 		LaboratoryName=isnull(d.name,''),
 		a.Note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,

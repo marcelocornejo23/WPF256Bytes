@@ -34,6 +34,7 @@ namespace EdlDRO.Deudores
         public string SPersonName { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
+        public int ProvinceID { get; set; }
         public string ProvCode { get; set; }
         public string ProvinceName { get; set; }
         public decimal AmountDoc { get; set; }
@@ -58,6 +59,7 @@ namespace EdlDRO.Deudores
         public string SPersonName { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
+        public int ProvinceID { get; set; }
         public string ProvCode { get; set; }
         public string ProvinceName { get; set; }
         public decimal AmountDeb { get; set; }
@@ -75,6 +77,7 @@ namespace EdlDRO.Deudores
         public int CustTypeID { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
+        public int ProvinceID { get; set; }
         public string ProvCode { get; set; }
         public string ProvinceName { get; set; }
         public decimal AmountSal { get; set; }

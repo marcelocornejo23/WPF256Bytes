@@ -95,7 +95,7 @@ namespace AppDRO
                     dt.AdddtSuppliersRow(Wpf256.BaseHelper.StrZero(oEnt.SupplierID, 5),
                         oEnt.Name,
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
-                        oEnt.ProvinceID, oEnt.CityName,
+                        oEnt.ProvCode, oEnt.CityName,
                         oEnt.Cuit, oEnt.IvaName,
                         oEnt.IngBInsc, oEnt.IngBTypeName,
                         oEnt.GciaInsc, oEnt.GciaTypeName,

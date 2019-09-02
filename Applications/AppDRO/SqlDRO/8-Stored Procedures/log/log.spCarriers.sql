@@ -100,7 +100,7 @@ Begin
 		case when a.AddressFloor=0 then '' else ' Piso '+
 		Right('00'+Convert(varchar(2),a.AddressFloor),2) end,
 		a.CityID,a.PostalCode,
-		CityName=isnull(b.Name,''),ProvinceID=isnull(b.provinceid,'')
+		CityName=isnull(b.Name,''),ProvCode=isnull(b.provcode,'')
 		From [log].[Carriers] a
 		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 		Left Outer Join [log].[Carriers] c On a.DCarrierID=c.CarrierID
@@ -342,7 +342,7 @@ Begin
 		Set @Source='[log].[vCarriers]'
 		Set @Columns='CarrierID,name,shortname,active,enabled,postalcode,
 			dcarrierid,supplierid,addressstreet,addressnumber,addressfloor,phone,
-			cityid,cityname,citypostalcode,provinceid,provincename,
+			cityid,cityname,citypostalcode,provcode,provincename,
 			fax,email,contact,schedule,deliveryhour,deliverypayment,
 			pickuptime,pickuprequest,note,
 			shipfileemail,shipfileesp,shipfiletxt,shipfilexls,shipfilepdf,

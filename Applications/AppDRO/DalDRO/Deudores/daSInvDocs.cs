@@ -13,7 +13,7 @@ namespace DalDRO.Deudores
     {
         #region GetDocsHeaders
         public DataTable GetDocsHeaders(int CustomerID, int InvTypeID, int CustGroupID,
-            int CustTypeID, int PayTypeID, string ProvinceID, string Doc,
+            int CustTypeID, int PayTypeID, int ProvinceID,string Doc,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -28,7 +28,7 @@ namespace DalDRO.Deudores
                 oCmd.Parameters.Add("@CustGroupID", SqlDbType.Int).Value = CustGroupID;
                 oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
                 oCmd.Parameters.Add("@PayTypeID", SqlDbType.TinyInt).Value = PayTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Char, 2).Value = ProvinceID;
+                oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
@@ -61,7 +61,7 @@ namespace DalDRO.Deudores
 
         #region GetDocsDesDetail
         public DataTable GetDocsDesDetail(int CustomerID, int InvTypeID, int CustGroupID,
-            int CustTypeID, int PayTypeID, string ProvinceID, string Doc,
+            int CustTypeID, int PayTypeID, int ProvinceID,string Doc,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -76,7 +76,7 @@ namespace DalDRO.Deudores
                 oCmd.Parameters.Add("@CustGroupID", SqlDbType.Int).Value = CustGroupID;
                 oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
                 oCmd.Parameters.Add("@PayTypeID", SqlDbType.TinyInt).Value = PayTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Char, 2).Value = ProvinceID;
+                oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
@@ -109,7 +109,7 @@ namespace DalDRO.Deudores
 
         #region GetDocsTaxBook
         public DataTable GetDocsTaxBook(int CustomerID, int InvTypeID, int CustGroupID,
-            int CustTypeID, int PayTypeID, string ProvinceID, string Doc,
+            int CustTypeID, int PayTypeID, int ProvinceID,string Doc,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -124,7 +124,7 @@ namespace DalDRO.Deudores
                 oCmd.Parameters.Add("@CustGroupID", SqlDbType.Int).Value = CustGroupID;
                 oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
                 oCmd.Parameters.Add("@PayTypeID", SqlDbType.TinyInt).Value = PayTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Char, 2).Value = ProvinceID;
+                oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
@@ -157,7 +157,7 @@ namespace DalDRO.Deudores
 
         #region GetDocsDesCheck
         public DataTable GetDocsDesCheck(int CustomerID, int InvTypeID, int CustGroupID,
-            int CustTypeID, int PayTypeID, string ProvinceID, string Doc,
+            int CustTypeID, int PayTypeID, int ProvinceID, string Doc,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -172,7 +172,7 @@ namespace DalDRO.Deudores
                 oCmd.Parameters.Add("@CustGroupID", SqlDbType.Int).Value = CustGroupID;
                 oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
                 oCmd.Parameters.Add("@PayTypeID", SqlDbType.TinyInt).Value = PayTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Char, 2).Value = ProvinceID;
+                oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
@@ -205,7 +205,7 @@ namespace DalDRO.Deudores
 
         #region GetDocsDesProds
         public DataTable GetDocsDesProds(int CustomerID, int InvTypeID, int CustGroupID,
-            int CustTypeID, int PayTypeID, string ProvinceID, string Doc,
+            int CustTypeID, int PayTypeID, int ProvinceID,string Doc,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -220,7 +220,7 @@ namespace DalDRO.Deudores
                 oCmd.Parameters.Add("@CustGroupID", SqlDbType.Int).Value = CustGroupID;
                 oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
                 oCmd.Parameters.Add("@PayTypeID", SqlDbType.TinyInt).Value = PayTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Char, 2).Value = ProvinceID;
+                oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;

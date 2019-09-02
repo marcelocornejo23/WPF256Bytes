@@ -118,7 +118,7 @@ namespace AppDRO
                                 Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
                                 item.CustomerName,
                                 item.CityName,
-                                item.ProvinceID,
+                                item.ProvCode,
                                 item.Amount, grupo);
                         }
                         FormRep.BuildReport(new AppERP.Reports.Deudores.rpSPaymentsDet(), dt0, oCF);
@@ -171,7 +171,7 @@ namespace AppDRO
                             int ParentID = 0;
                             string ParentName = "";
                             int EntityID = item.CustomerID;
-                            string EntityName = item.CustomerName.Trim() + " " + item.ProvinceID + " " + item.CityName.Trim();
+                            string EntityName = item.CustomerName.Trim() + " " + item.ProvCode + " " + item.CityName.Trim();
                             string EntityDet = "";
                             decimal Total = item.ENE + item.FEB + item.MAR + item.ABR +
                                 item.MAY + item.JUN + item.JUL + item.AGO +

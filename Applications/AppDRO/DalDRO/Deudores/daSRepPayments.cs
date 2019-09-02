@@ -11,7 +11,7 @@ namespace DalDRO.Deudores
     {
         #region RepPayments
         public DataTable RepData(int Report, int CustomerID,
-            int SPersonID, int CustGroupID, int CustTypeID, string ProvinceID,
+            int SPersonID, int CustGroupID, int CustTypeID, int ProvinceID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -38,7 +38,7 @@ namespace DalDRO.Deudores
                 oCmd.Parameters.Add("@SPersonID", SqlDbType.TinyInt).Value = SPersonID;
                 oCmd.Parameters.Add("@CustGroupID", SqlDbType.Int).Value = CustGroupID;
                 oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Char, 2).Value = String.IsNullOrEmpty(ProvinceID) ? "" : ProvinceID;
+                oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

@@ -13,7 +13,7 @@ As
 	Select a.docid,a.doctyp,a.stockid,a.DocCauseID,a.DOrdTypeID,
 		a.docdate,a.Priority,a.ingdoc,a.ingid,a.warehid,
 		a.Supplierid,SupplierName=isnull(b.Name,''),
-		ProvinceID=isnull(c.ProvinceID,''),
+		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
 		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.upduser,a.upddate,a.creuser,a.credate

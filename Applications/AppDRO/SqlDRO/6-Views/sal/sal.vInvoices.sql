@@ -16,7 +16,7 @@ As
 		a.customerid,a.custpayid,a.paytypeid,
 		a.spersonid,a.persale,a.perpaid,
 		CustomerName=isnull(b.Name,''),
-		ProvinceID=isnull(c.ProvinceID,''),
+		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),a.Printed,
 		a.amount,a.amountgrav,a.amountngra,a.amountiva,a.ivatasas,
 		a.amountpiva,a.amountpibr,a.amountpmun,a.amountiint,

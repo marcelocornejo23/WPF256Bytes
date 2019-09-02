@@ -183,7 +183,7 @@ namespace EdlDRO
         private int _atypeid;
         private int _cityid;
         private string _postalcode;
-        private string _provinceid;
+        private string _provcode;
         private string _cityname;
         private string _citypostalcode;
         private string _addressstreet;
@@ -287,10 +287,10 @@ namespace EdlDRO
             get { return _postalcode; }
             set { _postalcode = value; RaisePropertyChanged("PostalCode"); }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
-            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
         public string CityName
         {

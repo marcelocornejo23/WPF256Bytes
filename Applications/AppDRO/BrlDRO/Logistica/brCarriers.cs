@@ -60,7 +60,7 @@ namespace BrlDRO
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }
@@ -74,7 +74,7 @@ namespace BrlDRO
 
         #region GetCarrierZone
         public void GetCarrierZone(EdlDRO.enCarrierZone oEntity, int CarrierID,
-            string ProvinceID, int CityID, string LogType, int LogAgentID)
+            int ProvinceID,int CityID, string LogType, int LogAgentID)
         {
             DalDRO.daCarriers oDal = new DalDRO.daCarriers();
             try
@@ -161,7 +161,7 @@ namespace BrlDRO
                     oEntity.AddressFloor = Bdl256.fnHelper.ConvertToInt32(dr["AddressFloor"]);
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.Email = dr["Email"].ToString().Trim();
