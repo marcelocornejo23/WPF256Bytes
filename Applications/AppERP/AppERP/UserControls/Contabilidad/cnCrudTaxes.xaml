@@ -52,7 +52,7 @@
         <local:ccCboTaxGroups Grid.Row="3" x:Name="TaxGroupID" 
                     Key="Grupo:" cntTabOrder="5" 
                     valBinding="true" lblWidth="85" cntMargin="0,0,0,0"
-                    valWidth="200"
+                    valWidth="245"
                     cntIsRequired="true"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
         <local:ccCboTaxTypes Grid.Row="4" x:Name="TaxTypeID" 

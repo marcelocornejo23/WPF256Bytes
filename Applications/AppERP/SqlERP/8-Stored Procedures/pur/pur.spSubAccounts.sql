@@ -19,14 +19,14 @@ Begin
 	Begin Try
 		Select a.SupplierID,a.SuppPayID,a.IsDefault,a.OrdNum,
 			SuppPayName=isnull(b.Name,''),CityName=isnull(b.CityName,''),
-			ProvinceID=isnull(b.ProvinceID,'')
+			ProvCode=isnull(b.ProvCode,'')
 			From [pur].[SubAccounts] a
 			Left Outer Join [pur].[vSuppliers] b On a.SuppPayID=b.SupplierID
 			Where a.SupplierID=@EntityID
 		Union
 		Select SupplierID=@EntityID,SuppPayID=@EntityID,
 			IsDefault=1,OrdNum=0,
-			SuppPayName=a.Name,a.CityName,a.ProvinceID
+			SuppPayName=a.Name,a.CityName,a.ProvCode
 			From [pur].[vSuppliers] a
 			Left Outer Join [pur].[SubAccounts] b On b.SupplierID=@EntityID
 			Where a.SupplierID=@EntityID and b.SupplierID Is Null
@@ -51,7 +51,7 @@ Begin
 	Begin Try
 		Select a.SupplierID,a.SuppPayID,a.IsDefault,a.OrdNum,
 			SuppPayName=isnull(b.Name,''),CityName=isnull(b.CityName,''),
-			ProvinceID=isnull(b.ProvinceID,'')
+			ProvCode=isnull(b.ProvCode,'')
 			From [pur].[SubAccounts] a
 			Left Outer Join [pur].[vSuppliers] b On a.SuppPayID=b.SupplierID
 			Where a.SupplierID=@EntityID

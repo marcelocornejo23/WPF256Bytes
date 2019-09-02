@@ -501,9 +501,11 @@ namespace Wpf256.CustomControls
                         if (Items.Count == 0) AddHeader();
                         Items.Add(oEntity);
                         if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id)
+                        {
                             IsFound = true;
-                        if (!IsFound)
-                            j++;
+                            break;
+                        }
+                        j++;
                     }
                     SetSelectedItems(IsFound ? j : -1);
                 }
@@ -849,9 +851,11 @@ namespace Wpf256.CustomControls
                                     oEntity.IsEnabled = (cnParent._Action == Wpf256.Forms.Action.Insert ||
                                         cnParent._Action == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
                                     if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id)
+                                    {
                                         IsFound = true;
-                                    if (!IsFound)
-                                        j++;
+                                        break;
+                                    }
+                                    j++;
                                 }
                                 SetSelectedItems(IsFound ? j : -1);
                             }

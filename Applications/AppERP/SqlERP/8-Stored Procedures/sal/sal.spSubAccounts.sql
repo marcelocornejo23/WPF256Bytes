@@ -19,14 +19,14 @@ Begin
 	Begin Try
 		Select a.CustomerID,a.CustPayID,a.IsDefault,a.OrdNum,
 			CustPayName=isnull(b.Name,''),CityName=isnull(b.CityName,''),
-			ProvinceID=isnull(b.ProvinceID,'')
+			ProvCode=isnull(b.ProvCode,'')
 			From [sal].[SubAccounts] a
 			Left Outer Join [sal].[vCustomers] b On a.CustPayID=b.CustomerID
 			Where a.CustomerID=@EntityID
 		Union
 		Select CustomerID=@EntityID,CustPayID=@EntityID,
 			IsDefault=1,OrdNum=0,
-			CustPayName=a.Name,a.CityName,a.ProvinceID
+			CustPayName=a.Name,a.CityName,a.ProvCode
 			From [sal].[vCustomers] a
 			Left Outer Join [sal].[SubAccounts] b On b.CustomerID=@EntityID
 			Where a.CustomerID=@EntityID and b.CustomerID Is Null
@@ -50,7 +50,7 @@ Begin
 	Begin Try
 		Select a.CustomerID,a.CustPayID,a.IsDefault,a.OrdNum,
 			CustPayName=isnull(b.Name,''),CityName=isnull(b.CityName,''),
-			ProvinceID=isnull(b.ProvinceID,'')
+			ProvCode=isnull(b.ProvCode,'')
 			From [sal].[SubAccounts] a
 			Left Outer Join [sal].[vCustomers] b On a.CustPayID=b.CustomerID
 			Where a.CustomerID=@EntityID

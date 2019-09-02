@@ -110,7 +110,7 @@ namespace BrlERP.Finanzas
                             BankName = valor.BankName,
                             City = "",
                             Numero = "",
-                            Fecha = valor.BankDate,
+                            Fecha = valor.DocDate,
                             Importe = valor.Amount
                         };
                         Comprobante.Valores.Add(val);
