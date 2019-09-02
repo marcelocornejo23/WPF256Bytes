@@ -8,7 +8,7 @@
              xmlns:local="clr-namespace:AppERP"          
              mc:Ignorable="d" 
              cntPrimaryKey="CurrencyID" cntEvalEnable="False"
-             cntQueryOrder="CurrencyID"
+             cntQueryOrder="CurrencyID" cntEmptyCondition="CurrencyID NOT IN (999)"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">

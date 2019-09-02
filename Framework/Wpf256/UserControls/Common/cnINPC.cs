@@ -319,6 +319,10 @@ namespace Wpf256
             try
             {
                 string Condition = Brl256.brHelper.GetCondition(_oEntContext);
+                if (String.IsNullOrWhiteSpace(Condition) & !String.IsNullOrEmpty(cntEmptyCondition))
+                {
+                    Condition = cntEmptyCondition;
+                }
                 if (String.IsNullOrWhiteSpace(Condition))
                     Wpf256.CustomControls.TaskDialog.Show("NO HA INGRESADO NINGUN PARAMETRO DE BUSQUEDA");
                 else

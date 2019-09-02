@@ -8,7 +8,7 @@
              xmlns:local="clr-namespace:AppERP"          
              mc:Ignorable="d" 
              cntPrimaryKey="GciaTypeID" cntEvalEnable="False"
-             cntQueryOrder="GciaTypeID"
+             cntQueryOrder="GciaTypeID" cntEmptyCondition="GciaTypeID NOT IN (999)"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">

@@ -8,7 +8,7 @@
              xmlns:local="clr-namespace:AppERP"          
              mc:Ignorable="d" 
              cntPrimaryKey="TaxGroupID" cntEvalEnable="False"
-             cntQueryOrder="TaxGroupID"
+             cntQueryOrder="TaxGroupID" cntEmptyCondition="TaxGroupID NOT IN (999)"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">

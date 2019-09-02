@@ -8,7 +8,7 @@
              xmlns:local="clr-namespace:AppERP"          
              mc:Ignorable="d" 
              cntAllowBtnState="True" cntAllowBtnAudit="True"         
-             cntPrimaryKey="FacTypeID"
+             cntPrimaryKey="FacTypeID" cntEmptyCondition="FacTypeID NOT IN (999)"
              cntQueryOrder="Name"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm" 

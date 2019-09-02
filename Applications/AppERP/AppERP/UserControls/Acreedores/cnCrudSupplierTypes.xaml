@@ -6,7 +6,7 @@
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:local="clr-namespace:AppERP"          
-             mc:Ignorable="d" 
+             mc:Ignorable="d" cntEmptyCondition="SuppTypeID NOT IN (999)"
              cntPrimaryKey="SuppTypeID" cntEvalEnable="False"     
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">

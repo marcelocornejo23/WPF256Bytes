@@ -9,7 +9,7 @@
              xmlns:local="clr-namespace:AppERP"          
              mc:Ignorable="d" 
              cntPrimaryKey="DocTyp" cntEvalEnable="False"
-             cntQueryOrder="Doc"           
+             cntQueryOrder="Doc"  cntEmptyCondition="DocTyp NOT IN ('ZZ')"        
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">

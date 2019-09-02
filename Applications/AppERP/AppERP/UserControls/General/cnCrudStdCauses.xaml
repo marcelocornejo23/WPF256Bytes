@@ -7,7 +7,7 @@
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:local="clr-namespace:AppERP"          
              mc:Ignorable="d" 
-             cntPrimaryKey="StdCauseID"
+             cntPrimaryKey="StdCauseID" cntEmptyCondition="StdCauseID NOT IN (9999)"
              cntQueryOrder="Name"       
              cntAllowBtnState="True"          
              d:DesignHeight="300" d:DesignWidth="300">

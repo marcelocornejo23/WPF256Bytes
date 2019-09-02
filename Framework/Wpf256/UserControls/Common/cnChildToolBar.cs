@@ -155,6 +155,14 @@ namespace Wpf256
             get { return (string)base.GetValue(cntQueryOrderProperty); }
             set { SetValue(cntQueryOrderProperty, value); }
         }
+
+        public static DependencyProperty cntEmptyConditionProperty =
+            DependencyProperty.Register("cntEmptyCondition", typeof(string), typeof(cnChildToolBar), new UIPropertyMetadata(""));
+        public string cntEmptyCondition
+        {
+            get { return (string)base.GetValue(cntEmptyConditionProperty); }
+            set { SetValue(cntEmptyConditionProperty, value); }
+        }
         #endregion
 
         public cnChildToolBar()
