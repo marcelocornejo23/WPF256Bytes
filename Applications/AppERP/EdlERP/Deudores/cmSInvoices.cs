@@ -32,7 +32,7 @@ namespace EdlERP.Deudores
         private DateTime _findate;
         private int _customerid;
         private string _customername;
-        private string _provinceid;
+        private string _provcode;
         private string _cityname;
         private int _custpayid;
         private int _paytypeid;
@@ -188,10 +188,10 @@ namespace EdlERP.Deudores
             set { _customername = value; RaisePropertyChanged("CustomerName"); }
         }
 
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
-            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
         public string CityName
         {

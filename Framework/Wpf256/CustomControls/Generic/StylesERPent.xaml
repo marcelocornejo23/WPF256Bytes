@@ -35,7 +35,7 @@
         <Setter Property="col1Width" Value="25"/>
         <Setter Property="col2Width" Value="40"/>
         <Setter Property="value0Path" Value="CityName"/>
-        <Setter Property="value1Path" Value="ProvinceID"/>
+        <Setter Property="value1Path" Value="ProvCode"/>
         <Setter Property="value2Path" Value="CityPostalCode"/>
         <Setter Property="value3Path" Value="ProvinceName"/>
         <Setter Property="ValQuery" Value="01XX"/>
@@ -63,7 +63,7 @@
         <Setter Property="col1Width" Value="25"/>
         <Setter Property="col2Width" Value="40"/>
         <Setter Property="value0Path" Value="CityName"/>
-        <Setter Property="value1Path" Value="ProvinceID"/>
+        <Setter Property="value1Path" Value="ProvCode"/>
         <Setter Property="value2Path" Value="CityPostalCode"/>
         <Setter Property="value3Path" Value="ProvinceName"/>
         <Setter Property="ValQuery" Value="01XX"/>
@@ -94,7 +94,7 @@
         <Setter Property="col1Width" Value="25"/>
         <Setter Property="col2Width" Value="40"/>
         <Setter Property="value0Path" Value="CityName"/>
-        <Setter Property="value1Path" Value="ProvinceID"/>
+        <Setter Property="value1Path" Value="ProvCode"/>
         <Setter Property="value2Path" Value="CityPostalCode"/>
         <Setter Property="value3Path" Value="ProvinceName"/>
         <Setter Property="ValQuery" Value="01XX"/>
@@ -145,7 +145,7 @@
         <Setter Property="col2Width" Value="25"/>
         <Setter Property="col3Width" Value="200"/>
         <Setter Property="value1Path" Value="name"/>
-        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value2Path" Value="ProvCode"/>
         <Setter Property="value3Path" Value="cityname"/>
     </Style>
     
@@ -181,7 +181,7 @@
         <Setter Property="col2Width" Value="25"/>
         <Setter Property="col3Width" Value="200"/>
         <Setter Property="value1Path" Value="name"/>
-        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value2Path" Value="ProvCode"/>
         <Setter Property="value3Path" Value="cityname"/>
     </Style>
 
@@ -197,7 +197,7 @@
         <Setter Property="col2Width" Value="25"/>
         <Setter Property="col3Width" Value="200"/>
         <Setter Property="value1Path" Value="name"/>
-        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value2Path" Value="ProvCode"/>
         <Setter Property="value3Path" Value="cityname"/>
     </Style>
 
@@ -213,7 +213,7 @@
         <Setter Property="col2Width" Value="25"/>
         <Setter Property="col3Width" Value="150"/>
         <Setter Property="value1Path" Value="name"/>
-        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value2Path" Value="ProvCode"/>
         <Setter Property="value3Path" Value="cityname"/>
     </Style>
 
@@ -263,7 +263,7 @@
         <Setter Property="col2Width" Value="25"/>
         <Setter Property="col3Width" Value="200"/>
         <Setter Property="value1Path" Value="name"/>
-        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value2Path" Value="ProvCode"/>
         <Setter Property="value3Path" Value="cityname"/>
     </Style>
 
@@ -293,7 +293,7 @@
         <Setter Property="col2Width" Value="25"/>
         <Setter Property="col3Width" Value="200"/>
         <Setter Property="value1Path" Value="name"/>
-        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value2Path" Value="ProvCode"/>
         <Setter Property="value3Path" Value="cityname"/>
     </Style>
 
@@ -314,7 +314,7 @@
         <Setter Property="col2Width" Value="25"/>
         <Setter Property="col3Width" Value="200"/>
         <Setter Property="value1Path" Value="name"/>
-        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value2Path" Value="ProvCode"/>
         <Setter Property="value3Path" Value="cityname"/>
     </Style>    
     

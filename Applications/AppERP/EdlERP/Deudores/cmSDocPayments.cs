@@ -211,9 +211,9 @@ namespace EdlERP.Deudores
             NCFinc.Address = oEntity.Address;
             NCFinc.CityName = oEntity.CityName;
             NCFinc.PostalCode = oEntity.PostalCode;
-            NCFinc.ProvinceID = oEntity.ProvinceID;
+            NCFinc.ProvCode = oEntity.ProvCode;
             NCFinc.ProvinceName = oEntity.ProvinceName;
-            NCFinc.ProvinceID = oEntity.ProvinceID;
+            NCFinc.ProvCode = oEntity.ProvCode;
             NCFinc.Gln = "";
             NCFinc.Note = "";
             NCFinc.NoteFooter = "";

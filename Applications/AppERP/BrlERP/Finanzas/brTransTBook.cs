@@ -71,7 +71,7 @@ namespace BrlERP
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oCollection.Add(oEntity);
                 }
             }

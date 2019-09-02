@@ -384,7 +384,7 @@ namespace BrlERP.Finanzas
                     oEntity.CheckType = dr["CheckType"].ToString().Trim();
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.Acre = Bdl256.fnHelper.ConvertToBool(dr["Acre"]);
@@ -455,7 +455,7 @@ namespace BrlERP.Finanzas
                     oEntity.AmountDebCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDebCre"]);
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.Acre = oEntity.AmountDebCre >= 0 ? true : false;
                     oEntity.Rech = oEntity.AmountDebCre <= 0 ? true : false;

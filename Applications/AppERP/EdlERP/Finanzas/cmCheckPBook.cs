@@ -23,7 +23,7 @@ namespace EdlERP
         private string _bankname;
         private string _cityname;
         private string _city;
-        private string _provinceid;
+        private string _provcode;
         private string _provincename;
         private string _citypostalcode;
         private int _cityid;
@@ -116,10 +116,10 @@ namespace EdlERP
             get { return _cityname; }
             set { _cityname = value; RaisePropertyChanged("CityName"); }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
-            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
         public string ProvinceName
         {

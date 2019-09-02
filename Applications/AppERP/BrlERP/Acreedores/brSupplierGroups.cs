@@ -161,7 +161,7 @@ namespace BrlERP
                 {
                     EdlERP.dgProvince oEntity = new EdlERP.dgProvince();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SuppGroupID"]);
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
                     oEntities.Add(oEntity);
@@ -189,7 +189,7 @@ namespace BrlERP
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SuppGroupID"]);
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
                     oEntities.Add(oEntity);
                 }

@@ -117,7 +117,7 @@ namespace AppERP
                                 Wpf256.BaseHelper.StrZero(item.SupplierID, 5),
                                 item.SupplierName,
                                 item.CityName,
-                                item.ProvinceID,
+                                item.ProvCode,
                                 item.Amount, grupo);
                         }
                         FormRep.BuildReport(new Reports.Acreedores.rpPInvoicesDet(), dt0, oCF);
@@ -170,7 +170,7 @@ namespace AppERP
                             int ParentID = 0;
                             string ParentName = "";
                             int EntityID = item.SupplierID;
-                            string EntityName = item.SupplierName.Trim()+" "+item.ProvinceID+" "+item.CityName.Trim();
+                            string EntityName = item.SupplierName.Trim()+" "+item.ProvCode+" "+item.CityName.Trim();
                             string EntityDet = "";
                             decimal Total = item.ENE + item.FEB + item.MAR + item.ABR +
                                 item.MAY + item.JUN + item.JUL + item.AGO +

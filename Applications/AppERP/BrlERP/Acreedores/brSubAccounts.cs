@@ -24,7 +24,7 @@ namespace BrlERP.Acreedores
                     oEntity.SuppPayID = Convert.ToInt32(dr["SuppPayID"].ToString());
                     oEntity.SuppPayName = dr["SuppPayName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.IsDefault = Bdl256.fnHelper.ConvertToBool(dr["IsDefault"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntities.Add(oEntity);

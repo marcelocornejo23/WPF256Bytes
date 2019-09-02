@@ -23,7 +23,7 @@ namespace BrlERP
                     EdlERP.enSupplier oEntity = new EdlERP.enSupplier();
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Phone = dr["Phone"].ToString().Trim();
@@ -40,16 +40,15 @@ namespace BrlERP
 
         #region RepData
         public List<EdlERP.rpSupplier> RepData(int Filter, int InvTypeID, int SuppGroupID,
-            int SuppTypeID, int PayTypeID, string ProvinceID, int CityID,
+            int SuppTypeID, int PayTypeID, int ProvinceID,int CityID,
             int IvaID, int IngBTypeID, int GciaTypeID, string UserLog)
         {
             List<EdlERP.rpSupplier> oEntities = new List<EdlERP.rpSupplier>();
             try
             {
-                string provinceid = String.IsNullOrEmpty(ProvinceID) ? "" : ProvinceID;
                 DalERP.daSuppliers oDal = new DalERP.daSuppliers();
                 DataTable dt = oDal.RepData(Filter, InvTypeID, SuppGroupID,
-                    SuppTypeID, PayTypeID, provinceid, CityID,
+                    SuppTypeID, PayTypeID, ProvinceID, CityID,
                     IvaID, IngBTypeID, GciaTypeID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -77,7 +76,7 @@ namespace BrlERP
                     oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.CityPostalCode = dr["CityPostalCode"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
@@ -167,7 +166,7 @@ namespace BrlERP
                     oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.CityPostalCode = dr["CityPostalCode"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
@@ -216,7 +215,7 @@ namespace BrlERP
                     oEntity.SuppPayID = Bdl256.fnHelper.ConvertToInt32(dr["SuppPayID"]);
                     oEntity.SuppPayName = dr["SuppPayName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.IsDefault = Bdl256.fnHelper.ConvertToBool(dr["IsDefault"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntities.Add(oEntity);
@@ -510,7 +509,7 @@ namespace BrlERP
                     oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.CityPostalCode = dr["CityPostalCode"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();

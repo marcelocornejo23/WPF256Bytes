@@ -33,7 +33,7 @@ namespace AppERP
                                 Name = oEntity.Name.ToString(),
                                 Active = oEntity.Active,
                                 ValStr0 = oEntity.Name,
-                                ValStr1 = oEntity.ProvinceID,
+                                ValStr1 = oEntity.ProvCode,
                                 ValStr2 = oEntity.PostalCode,
                                 ValStr3 = oEntity.ProvinceName,
                             });

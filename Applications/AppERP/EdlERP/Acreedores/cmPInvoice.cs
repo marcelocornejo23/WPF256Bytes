@@ -40,7 +40,7 @@ namespace EdlERP.Acreedores
         private DateTime _findate;
         private int _supplierid;
         private string _suppliername;
-        private string _provinceid;
+        private string _provcode;
         private string _cityname;
         private int _supppayid;
         private int _paytypeid;
@@ -189,10 +189,10 @@ namespace EdlERP.Acreedores
             get { return _suppliername; }
             set { _suppliername = value; RaisePropertyChanged("SupplierName"); }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
-            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
         public string CityName
         {

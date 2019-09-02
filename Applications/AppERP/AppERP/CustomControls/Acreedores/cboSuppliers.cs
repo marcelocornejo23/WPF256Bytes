@@ -33,7 +33,7 @@ namespace AppERP
                         Active = y.Active,
                         ValStr0 = Wpf256.BaseHelper.StrZero(y.SupplierID, 5),
                         ValStr1 = y.Name,
-                        ValStr2 = y.ProvinceID,
+                        ValStr2 = y.ProvCode,
                         ValStr3 = y.CityName,
                         ValStr4 = y.Phone
                     }).ToList());
@@ -75,7 +75,7 @@ namespace AppERP
                                 Active = oEntity.Active,
                                 ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.SupplierID, 5),
                                 ValStr1 = oEntity.Name,
-                                ValStr2 = oEntity.ProvinceID,
+                                ValStr2 = oEntity.ProvCode,
                                 ValStr3 = oEntity.CityName,
                                 ValStr4 = oEntity.Phone
                             });
@@ -114,7 +114,7 @@ namespace AppERP
                         Active = oEntity.Active,
                         ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.SupplierID, 5),
                         ValStr1 = oEntity.Name,
-                        ValStr2 = oEntity.ProvinceID,
+                        ValStr2 = oEntity.ProvCode,
                         ValStr3 = oEntity.CityName,
                     });
                 }

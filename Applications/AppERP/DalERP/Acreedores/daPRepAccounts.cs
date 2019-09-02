@@ -11,7 +11,7 @@ namespace DalERP.Acreedores
     {
         #region RepAccounts
         public DataTable RepData(int Report, int SupplierID,
-            int SuppGroupID, int SuppTypeID, string ProvinceID,
+            int SuppGroupID, int SuppTypeID, int ProvinceID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -41,7 +41,7 @@ namespace DalERP.Acreedores
                 oCmd.Parameters.Add("@SupplierID", SqlDbType.Int).Value = SupplierID;
                 oCmd.Parameters.Add("@SuppGroupID", SqlDbType.Int).Value = SuppGroupID;
                 oCmd.Parameters.Add("@SuppTypeID", SqlDbType.TinyInt).Value = SuppTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Char, 2).Value = String.IsNullOrEmpty(ProvinceID) ? "" : ProvinceID;
+                oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 if (Report != 4)
                     oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;

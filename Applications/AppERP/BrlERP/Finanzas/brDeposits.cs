@@ -84,7 +84,7 @@ namespace BrlERP.Finanzas
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.Currency = dr["Currency"].ToString().Trim();

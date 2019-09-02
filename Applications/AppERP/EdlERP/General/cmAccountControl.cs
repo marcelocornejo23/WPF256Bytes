@@ -477,7 +477,7 @@ namespace EdlERP.General
         private decimal _amount;
         private string _bankname;
         private string _cityname;
-        private string _provinceid;
+        private string _provcode;
         private bool _own;
 
         #region Properties
@@ -532,16 +532,17 @@ namespace EdlERP.General
                 RaisePropertyChanged("City");
             }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
+            get { return _provcode; }
             set
             {
-                _provinceid = value;
-                RaisePropertyChanged("ProvinceID");
+                _provcode = value;
+                RaisePropertyChanged("ProvCode");
                 RaisePropertyChanged("City");
             }
         }
+
         public string City
         {
             get
@@ -550,9 +551,9 @@ namespace EdlERP.General
                 if (!String.IsNullOrEmpty(CityName))
                 {
                     RetVal = CityName.Trim();
-                    if (!String.IsNullOrEmpty(ProvinceID))
+                    if (!String.IsNullOrEmpty(ProvCode))
                     {
-                        RetVal = RetVal + " (" + ProvinceID.Trim() + ")";
+                        RetVal = RetVal + " (" + ProvCode.Trim() + ")";
                     }
                 }
                 return RetVal;

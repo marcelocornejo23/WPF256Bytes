@@ -34,7 +34,7 @@ namespace AppERP
                             Name = oEntity.SuppPayName.ToString(),
                             ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.SuppPayID, 5),
                             ValStr1 = oEntity.SuppPayName,
-                            ValStr2 = oEntity.ProvinceID,
+                            ValStr2 = oEntity.ProvCode,
                             ValStr3 = oEntity.CityName,
                             ValLog1 = oEntity.IsDefault
                         });

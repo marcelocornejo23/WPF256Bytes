@@ -23,7 +23,7 @@ namespace EdlERP.Finanzas
         private int _hsa;
         private string _bankname;
         private string _cityname;
-        private string _provinceid;
+        private string _provcode;
         private string _accountid;
         private string _accountname;
         private bool _own;
@@ -75,16 +75,17 @@ namespace EdlERP.Finanzas
                 RaisePropertyChanged("City");
             }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
+            get { return _provcode; }
             set
             {
-                _provinceid = value;
-                RaisePropertyChanged("ProvinceID");
+                _provcode = value;
+                RaisePropertyChanged("ProvCode");
                 RaisePropertyChanged("City");
             }
         }
+
         public string City
         {
             get
@@ -93,9 +94,9 @@ namespace EdlERP.Finanzas
                 if (!String.IsNullOrEmpty(CityName))
                 {
                     RetVal = CityName.Trim();
-                    if (!String.IsNullOrEmpty(ProvinceID))
+                    if (!String.IsNullOrEmpty(ProvCode))
                     {
-                        RetVal = RetVal + " (" + ProvinceID.Trim() + ")";
+                        RetVal = RetVal + " (" + ProvCode.Trim() + ")";
                     }
                 }
                 return RetVal;
@@ -232,7 +233,7 @@ namespace EdlERP.Finanzas
         private int _hsa;
         private string _bankname;
         private string _cityname;
-        private string _provinceid;
+        private string _provcode;
         private string _accountid;
         private string _accountname;
 
@@ -272,16 +273,17 @@ namespace EdlERP.Finanzas
                 RaisePropertyChanged("City");
             }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
+            get { return _provcode; }
             set
             {
-                _provinceid = value;
-                RaisePropertyChanged("ProvinceID");
+                _provcode = value;
+                RaisePropertyChanged("ProvCode");
                 RaisePropertyChanged("City");
             }
         }
+
         public string City
         {
             get
@@ -290,14 +292,15 @@ namespace EdlERP.Finanzas
                 if (!String.IsNullOrEmpty(CityName))
                 {
                     RetVal = CityName.Trim();
-                    if (!String.IsNullOrEmpty(ProvinceID))
+                    if (!String.IsNullOrEmpty(ProvCode))
                     {
-                        RetVal = RetVal + " (" + ProvinceID.Trim() + ")";
+                        RetVal = RetVal + " (" + ProvCode.Trim() + ")";
                     }
                 }
                 return RetVal;
             }
         }
+
         public string AccountID
         {
             get { return _accountid; }
@@ -1531,7 +1534,7 @@ namespace EdlERP.Finanzas
         private string _cityname;
         private string _postalcode;
         private string _provincename;
-        private string _provinceid;
+        private string _provcode;
         #endregion
 
         #region Properties
@@ -1601,10 +1604,10 @@ namespace EdlERP.Finanzas
             get { return _provincename; }
             set { _provincename = value; RaisePropertyChanged("ProvinceName"); }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
-            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
         #endregion
 

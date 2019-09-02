@@ -322,7 +322,7 @@ namespace BrlERP.Acreedores
                     oEntity.Amount = Convert.ToDecimal(dr["Amount"].ToString());
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oCollection.Add(oEntity);
                 }
             }

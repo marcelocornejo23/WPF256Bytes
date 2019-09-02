@@ -12,7 +12,7 @@ namespace EdlERP.Acreedores
         private int _supppayid;
         private string _supppayname;
         private string _cityname;
-        private string _provinceid;
+        private string _provcode;
         private bool _isdefault;
         private int _ordnum;
         public int SupplierID
@@ -40,13 +40,13 @@ namespace EdlERP.Acreedores
                 RaisePropertyChanged("City");
             }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
+            get { return _provcode; }
             set
             {
-                _provinceid = value;
-                RaisePropertyChanged("ProvinceID");
+                _provcode = value;
+                RaisePropertyChanged("ProvCode");
                 RaisePropertyChanged("City");
             }
         }
@@ -56,8 +56,8 @@ namespace EdlERP.Acreedores
             get
             {
                 string _retval = "";
-                if (!String.IsNullOrEmpty(_cityname) & !String.IsNullOrEmpty(_provinceid))
-                    _retval = _cityname.Trim() + " (" + _provinceid + ")";
+                if (!String.IsNullOrEmpty(_cityname) & !String.IsNullOrEmpty(_provcode))
+                    _retval = _cityname.Trim() + " (" + _provcode + ")";
                 return _retval;
             }
         }
@@ -80,7 +80,7 @@ namespace EdlERP.Acreedores
         private int _supppayid;
         private string _supppayname;
         private string _cityname;
-        private string _provinceid;
+        private string _provcode;
         private bool? _isdefault;
         private int _ordnum;
 
@@ -100,13 +100,13 @@ namespace EdlERP.Acreedores
                 RaisePropertyChanged("City");
             }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
+            get { return _provcode; }
             set
             {
-                _provinceid = value;
-                RaisePropertyChanged("ProvinceID");
+                _provcode = value;
+                RaisePropertyChanged("ProvCode");
                 RaisePropertyChanged("City");
             }
         }
@@ -115,10 +115,16 @@ namespace EdlERP.Acreedores
         {
             get
             {
-                string _retval = "";
-                if (!String.IsNullOrEmpty(_cityname) & !String.IsNullOrEmpty(_provinceid))
-                    _retval = _cityname.Trim() + " (" + _provinceid + ")";
-                return _retval;
+                string RetVal = "";
+                if (!String.IsNullOrEmpty(CityName))
+                {
+                    RetVal = CityName.Trim();
+                    if (!String.IsNullOrEmpty(ProvCode))
+                    {
+                        RetVal = RetVal + " (" + ProvCode.Trim() + ")";
+                    }
+                }
+                return RetVal;
             }
         }
         public bool? IsDefault

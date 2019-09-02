@@ -58,7 +58,7 @@ namespace EdlERP
         private string _accptraname;
         private string _currencyname;
         private string _currency;
-        private string _provinceid;
+        private string _provcode;
         private string _provincename;
         private string _cityname;
         private string _citypostalcode;
@@ -193,10 +193,10 @@ namespace EdlERP
             get { return _currency; }
             set { _currency = value; RaisePropertyChanged("Currency"); }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
-            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
         public string ProvinceName
         {

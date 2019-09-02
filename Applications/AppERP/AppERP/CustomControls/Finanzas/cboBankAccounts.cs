@@ -237,7 +237,7 @@ namespace AppERP
                         ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.BankID, 3),
                         ValStr1 = oEntity.BankName.ToString(),
                         ValStr2 = oEntity.PostalCode.ToString(),
-                        ValStr3 = oEntity.ProvinceID.ToString(),
+                        ValStr3 = oEntity.ProvCode.ToString(),
                         ValStr4 = oEntity.CityName.ToString(),
                         ValStr5 = oEntity.Currency.ToString(),
                         ValStr6 = oEntity.AccountID.ToString(),
@@ -264,7 +264,7 @@ namespace AppERP
             obj.BankID = (int)oEntity.IdInt;
             obj.BankName = oEntity.ValStr1;
             obj.CityID = (int)oEntity.ValInt1;
-            obj.ProvinceID = oEntity.ValStr3;
+            obj.ProvCode = oEntity.ValStr3;
             obj.CityName = oEntity.ValStr4;
             obj.Currency = oEntity.ValStr5;
             obj.AccountID = oEntity.ValStr6;
@@ -303,7 +303,7 @@ namespace AppERP
                         ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.BankID, 3),
                         ValStr1 = oEntity.BankName.ToString(),
                         ValStr2 = oEntity.PostalCode.ToString(),
-                        ValStr3 = oEntity.ProvinceID.ToString(),
+                        ValStr3 = oEntity.ProvCode.ToString(),
                         ValStr4 = oEntity.CityName.ToString(),
                         ValStr5 = oEntity.Currency.ToString(),
                         ValStr6 = oEntity.AccountID.ToString(),

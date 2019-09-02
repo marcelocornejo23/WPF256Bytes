@@ -40,7 +40,7 @@ namespace BrlERP
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.CityPostalCode = dr["CityPostalCode"].ToString().Trim();
                     oEntity.City = dr["City"].ToString().Trim();

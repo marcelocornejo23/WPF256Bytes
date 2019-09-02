@@ -72,7 +72,7 @@
         <Setter Property="value0Path" Value="name"/>
         <Setter Property="value1Path" Value="gln"/>
         <Setter Property="value2Path" Value="cityname"/>
-        <Setter Property="value3Path" Value="provinceid"/>
+        <Setter Property="value3Path" Value="ProvCode"/>
     </Style>
 
     <Style x:Key="sntdgLogAgentStyle" TargetType="{x:Type cc:dgComboMul}" 
@@ -139,7 +139,7 @@
         <Setter Property="value0Path" Value="name"/>
         <Setter Property="value1Path" Value="gln"/>
         <Setter Property="value2Path" Value="cityname"/>
-        <Setter Property="value3Path" Value="provinceid"/>
+        <Setter Property="value3Path" Value="ProvCode"/>
     </Style>
 
     <Style x:Key="snvLogAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
@@ -180,7 +180,7 @@
         <Setter Property="value0Path" Value="name"/>
         <Setter Property="value1Path" Value="gln"/>
         <Setter Property="value2Path" Value="cityname"/>
-        <Setter Property="value3Path" Value="provinceid"/>
+        <Setter Property="value3Path" Value="ProvCode"/>
     </Style>
     
     <Style x:Key="genLogAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
@@ -221,7 +221,7 @@
         <Setter Property="col3Width" Value="200"/>
         <Setter Property="value0Path" Value="logagentid"/>        
         <Setter Property="value1Path" Value="name"/>
-        <Setter Property="value2Path" Value="provinceid"/>
+        <Setter Property="value2Path" Value="ProvCode"/>
         <Setter Property="value3Path" Value="cityname"/>
     </Style>
 

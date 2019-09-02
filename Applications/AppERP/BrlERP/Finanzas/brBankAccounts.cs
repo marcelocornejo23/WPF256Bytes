@@ -64,7 +64,7 @@ namespace BrlERP
                     oEntity.CurrencyID = Convert.ToInt32(dr["CurrencyID"].ToString());
                     oEntity.Hsa = Convert.ToInt32(dr["Hsa"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
                     oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.BTypeName = dr["BTypeName"].ToString().Trim();
@@ -107,7 +107,7 @@ namespace BrlERP
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.CityPostalCode = dr["CityPostalCode"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.BTypeID = Bdl256.fnHelper.ConvertToInt32(dr["BTypeID"]);
                     oEntity.BTypeName = dr["BTypeName"].ToString().Trim();
@@ -239,7 +239,7 @@ namespace BrlERP
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.CityPostalCode = dr["CityPostalCode"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.BTypeID = Bdl256.fnHelper.ConvertToInt32(dr["BTypeID"]);
                     oEntity.BTypeName = dr["BTypeName"].ToString().Trim();
@@ -318,7 +318,7 @@ namespace BrlERP
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.BankCityID = dr["BankID"].ToString().Trim() + dr["CityID"].ToString().Trim();
                     oEntity.Currency = dr["Currency"].ToString().Trim();
@@ -352,7 +352,7 @@ namespace BrlERP
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.BankCityID = dr["BankID"].ToString().Trim() + dr["CityID"].ToString().Trim();
                     oEntity.Currency = dr["Currency"].ToString().Trim();

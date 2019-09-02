@@ -43,7 +43,7 @@ namespace EdlERP
         private string _accacrname;
         private int _cityid;
         private string _postalcode;
-        private string _provinceid;
+        private string _provcode;
         private string _provincename;
         private string _cityname;
         private string _citypostalcode;
@@ -252,10 +252,10 @@ namespace EdlERP
             get { return _postalcode; }
             set { _postalcode = value; RaisePropertyChanged("PostalCode"); }
         }
-        public string ProvinceID
+        public string ProvCode
         {
-            get { return _provinceid; }
-            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
         public string ProvinceName
         {
@@ -533,6 +533,7 @@ namespace EdlERP
         public int CustTypeID { get; set; }
         public int PayTypeID { get; set; }
         public int CityID { get; set; }
+        public int ProvinceID { get; set; }
         public string ProvCode { get; set; }
         public int IvaID { get; set; }
         public int IngBTypeID { get; set; }
@@ -546,6 +547,7 @@ namespace EdlERP
         private string _custtypename;
         private string _ingbtypename;
         private string _gciatypename;
+        public int ProvinceID { get; set; }
         public string CustTypeName
         {
             get { return _custtypename; }

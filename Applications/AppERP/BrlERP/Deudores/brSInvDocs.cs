@@ -13,21 +13,20 @@ namespace BrlERP.Deudores
         #region RepData
         public EdlERP.Deudores.enFacturas RepData(
             int CustomerID, int InvTypeID, int CustGroupID,
-            int CustTypeID, int PayTypeID, string ProvinceID, string Doc,
+            int CustTypeID, int PayTypeID, int ProvinceID,string Doc,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             EdlERP.Deudores.enFacturas Comprobantes = new EdlERP.Deudores.enFacturas();
             try
             {
                 string doc = String.IsNullOrEmpty(Doc) ? "" : Doc;
-                string provinceid = String.IsNullOrEmpty(ProvinceID) ? "" : ProvinceID;
                 DalERP.Deudores.daInvDocs oDal = new DalERP.Deudores.daInvDocs();
                 int Rows = 0;
 
                 #region Headers
                 DataTable dtHeaders = oDal.GetDocsHeaders(
                     CustomerID, InvTypeID, CustGroupID,
-                    CustTypeID, PayTypeID, provinceid, doc,
+                    CustTypeID, PayTypeID, ProvinceID, doc,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 Rows = dtHeaders.Rows.Count;
@@ -93,7 +92,7 @@ namespace BrlERP.Deudores
                     #region Details
                     DataTable dtDetails = oDal.GetDocsDesDetail(
                         CustomerID, InvTypeID, CustGroupID,
-                        CustTypeID, PayTypeID, provinceid, doc,
+                        CustTypeID, PayTypeID, ProvinceID, doc,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                     foreach (DataRow dr in dtDetails.Rows)
@@ -112,7 +111,7 @@ namespace BrlERP.Deudores
                     #region Cheques
                     DataTable dtCheques = oDal.GetDocsDesCheck(
                         CustomerID, InvTypeID, CustGroupID,
-                        CustTypeID, PayTypeID, provinceid, doc,
+                        CustTypeID, PayTypeID, ProvinceID, doc,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                     foreach (DataRow dr in dtCheques.Rows)
@@ -133,7 +132,7 @@ namespace BrlERP.Deudores
                     #region TaxBook
                     DataTable dtTaxBook = oDal.GetDocsTaxBook(
                         CustomerID, InvTypeID, CustGroupID,
-                        CustTypeID, PayTypeID, provinceid, doc,
+                        CustTypeID, PayTypeID, ProvinceID, doc,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                     foreach (DataRow dr in dtTaxBook.Rows)

@@ -19,7 +19,7 @@ namespace EdlERP.Deudores
         private int _customerid;
         private string _bankname;
         private string _cityname;
-        private string _provinceid;
+        private string _provcode;
         private string _checknum;
         private DateTime _checkdate;
         private int _ivatasaid;
@@ -75,16 +75,18 @@ namespace EdlERP.Deudores
                 RaisePropertyChanged("City");
             }
         }
-        public string ProvinceID
+
+        public string ProvCode
         {
-            get { return _provinceid; }
+            get { return _provcode; }
             set
             {
-                _provinceid = value;
-                RaisePropertyChanged("ProvinceID");
+                _provcode = value;
+                RaisePropertyChanged("ProvCode");
                 RaisePropertyChanged("City");
             }
         }
+
         public string City
         {
             get
@@ -93,9 +95,9 @@ namespace EdlERP.Deudores
                 if (!String.IsNullOrEmpty(CityName))
                 {
                     RetVal = CityName.Trim();
-                    if (!String.IsNullOrEmpty(ProvinceID))
+                    if (!String.IsNullOrEmpty(ProvCode))
                     {
-                        RetVal = RetVal + " (" + ProvinceID.Trim() + ")";
+                        RetVal = RetVal + " (" + ProvCode.Trim() + ")";
                     }
                 }
                 return RetVal;

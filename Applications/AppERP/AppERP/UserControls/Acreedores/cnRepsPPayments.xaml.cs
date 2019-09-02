@@ -111,7 +111,7 @@ namespace AppERP
                                 Wpf256.BaseHelper.StrZero(item.SupplierID, 5),
                                 item.SupplierName,
                                 item.CityName,
-                                item.ProvinceID,
+                                item.ProvCode,
                                 item.Amount, grupo);
                         }
                         FormRep.BuildReport(new Reports.Acreedores.rpPPaymentsDet(), dt0, oCF);

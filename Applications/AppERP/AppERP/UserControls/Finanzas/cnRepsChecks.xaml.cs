@@ -110,7 +110,7 @@ namespace AppERP
                         foreach (EdlERP.rpCheckBook item in SortedList2)
                         {
                             string entityname = item.BankName.Trim() + "     " + item.BankAccount.Trim();
-                            string bankname = item.BankName.Trim() + "     " + item.ProvinceID + " " + item.CityName.Trim();
+                            string bankname = item.BankName.Trim() + "     " + item.ProvCode + " " + item.CityName.Trim();
                             dt.AdddtChecksRow(item.CheckDate,
                                 item.CheckNum,
                                 bankname,
@@ -130,7 +130,7 @@ namespace AppERP
                         var SortedList3 = oCol3.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList3)
                         {
-                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvinceID + " " + item.EntityCityName.Trim();
+                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvCode + " " + item.EntityCityName.Trim();
                             dt.AdddtChecksRow(item.CheckDate,
                                 item.CheckNum,
                                 item.BankName,
@@ -150,7 +150,7 @@ namespace AppERP
                         var SortedList4 = oCol4.OrderBy(x => x.DocI).ThenBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList4)
                         {
-                            string bankname = item.BankName.Trim() + "     " + item.ProvinceID + " " + item.CityName.Trim();
+                            string bankname = item.BankName.Trim() + "     " + item.ProvCode + " " + item.CityName.Trim();
                             dt.AdddtChecksRow(item.CheckDate,
                                 item.CheckNum,
                                 bankname,
@@ -170,7 +170,7 @@ namespace AppERP
                         var SortedList5 = oCol5.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList5)
                         {
-                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvinceID + " " + item.EntityCityName.Trim();
+                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvCode + " " + item.EntityCityName.Trim();
                             dt.AdddtChecksRow(item.CheckDate,
                                 item.CheckNum,
                                 item.BankName,
@@ -211,7 +211,7 @@ namespace AppERP
                         var SortedList7 = oCol7.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList7)
                         {
-                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvinceID + " " + item.EntityCityName.Trim();
+                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvCode + " " + item.EntityCityName.Trim();
                             dt.AdddtChecksRow(item.CheckDate,
                                 item.CheckNum,
                                 item.BankName,
@@ -231,7 +231,7 @@ namespace AppERP
                         var SortedList8 = oCol8.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList8)
                         {
-                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvinceID + " " + item.EntityCityName.Trim();
+                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvCode + " " + item.EntityCityName.Trim();
                             dt.AdddtChecksRow(item.CheckDate,
                                 item.CheckNum,
                                 item.BankName,

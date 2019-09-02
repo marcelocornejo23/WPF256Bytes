@@ -13,7 +13,7 @@ namespace BrlERP.Deudores
         #region RepAccountsPen
         public List<EdlERP.Deudores.rpAccountPen> RepAccountsPen(int RepType,
             int CustomerID, int CustGroupID, int CustTypeID, 
-            string ProvinceID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int ProvinceID,DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpAccountPen> oCollection = new List<EdlERP.Deudores.rpAccountPen>();
             try
@@ -35,7 +35,7 @@ namespace BrlERP.Deudores
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.SubAccount = dr["SubAccount"].ToString().Trim();
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
@@ -56,7 +56,7 @@ namespace BrlERP.Deudores
         #region RepAccountsBal
         public List<EdlERP.Deudores.rpAccountBal> RepAccountsBal(
             int CustomerID, int CustGroupID, int CustTypeID,
-            string ProvinceID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int ProvinceID,DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpAccountBal> oCollection = new List<EdlERP.Deudores.rpAccountBal>();
             try
@@ -77,7 +77,7 @@ namespace BrlERP.Deudores
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.SubAccount = dr["SubAccount"].ToString().Trim();
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.AmountDeb = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeb"]);
@@ -95,7 +95,7 @@ namespace BrlERP.Deudores
 
         #region RepAccountsSum
         public List<EdlERP.Deudores.rpAccountSum> RepAccountsSum(
-            int CustomerID, int CustGroupID, int CustTypeID, string ProvinceID, 
+            int CustomerID, int CustGroupID, int CustTypeID, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpAccountSum> oCollection = new List<EdlERP.Deudores.rpAccountSum>();
@@ -113,7 +113,7 @@ namespace BrlERP.Deudores
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.CustTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CustTypeID"]);
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
-                    oEntity.ProvinceID = dr["ProvinceID"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.AmountSal = Bdl256.fnHelper.ConvertToDecimal(dr["AmountSal"]);
