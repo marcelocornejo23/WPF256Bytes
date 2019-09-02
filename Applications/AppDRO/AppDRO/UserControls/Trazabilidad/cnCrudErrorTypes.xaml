@@ -8,7 +8,7 @@
              xmlns:local="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntPrimaryKey="ErrorID" cntEvalEnable="False"
-             cntQueryOrder="ErrorID"
+             cntQueryOrder="ErrorID" cntEmptyCondition="ErrorID NOT IN (99999)"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">

@@ -7,7 +7,7 @@
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:local="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
-             cntPrimaryKey="CostID"
+             cntPrimaryKey="CostID" cntEmptyCondition="CostID NOT IN (999)"
              cntQueryOrder="CostID" cntAllowBtnState="True"   
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"

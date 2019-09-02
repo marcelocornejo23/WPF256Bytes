@@ -8,7 +8,7 @@
              xmlns:erp="clr-namespace:AppERP;assembly=AppERP"   
              xmlns:local="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
-             cntPrimaryKey="CarrierID" 
+             cntPrimaryKey="CarrierID" cntEmptyCondition="CarrierID NOT IN (999)"
              cntQueryOrder="Name" cntAllowBtnState="True" cntAllowBtnAudit="True"  
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"

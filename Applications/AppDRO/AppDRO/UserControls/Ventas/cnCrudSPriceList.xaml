@@ -7,7 +7,7 @@
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:local="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
-             cntPrimaryKey="PListID"
+             cntPrimaryKey="PListID" cntEmptyCondition="PListID NOT IN (999)"
              cntQueryOrder="PListID" cntAllowBtnState="True"   
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
