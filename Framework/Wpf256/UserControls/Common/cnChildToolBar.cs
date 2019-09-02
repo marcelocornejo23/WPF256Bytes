@@ -232,8 +232,8 @@ namespace Wpf256
         public virtual void ItemReport() { }
         public virtual void SetPrinter() { }
         public virtual void SetEmail() { }
-        public virtual void ItemPrint(bool Preview, string OtherDocs=null) { }
-        public virtual Boolean ItemShow(int Index, bool Copy=true) { return false; }
+        public virtual void ItemPrint(bool Preview, string OtherDocs = null) { }
+        public virtual Boolean ItemShow(int Index, bool Copy = true) { return false; }
         public virtual void ItemDetailClear() { }
         public virtual void ItemDetailNew() { }
         public virtual void ItemDetailShow() { }
@@ -359,7 +359,7 @@ namespace Wpf256
                         else obj.name = ctr.Name;
                         if (AddColumn)
                         {
-                            obj.header = obj.name == "Active" || obj.name == "StdId" ? ctr.Key.Substring(0,1).ToUpper() :
+                            obj.header = obj.name == "Active" || obj.name == "StdId" ? ctr.Key.Substring(0, 1).ToUpper() :
                                 ctr.cntKeyQuery != "" ? ctr.cntKeyQuery.ToUpper() : ctr.Key.Substring(0, ctr.Key.Length - 1).ToUpper();
                             obj.classname = classname;
                             obj.stringformat = ctr.txtStringFormatDisabled;
@@ -447,7 +447,7 @@ namespace Wpf256
                         for (int i = 0; i < Con.Children.Count; i++)
                         {
                             Wpf256.MdiChild mdiChild = Con.Children[i];
-                            if (mdiChild is MdiFiles & mdiChild.FormID=="Files"+this.FormID)
+                            if (mdiChild is MdiFiles & mdiChild.FormID == "Files" + this.FormID)
                             {
                                 mdiChild.Focus();
                                 IsFileLoaded = true;
@@ -457,7 +457,7 @@ namespace Wpf256
                                     {
                                         ucFilesForm uff = (ucFilesForm)usr;
                                         uff.ParentID = PrimaryKey;
-                                                                                    break;
+                                        break;
                                     }
                                 }
                             }

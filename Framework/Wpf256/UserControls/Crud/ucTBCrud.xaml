@@ -53,8 +53,11 @@
                     ToolTip="Buscar [RePag]" IconName="iconSearch"                
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbQuery" 
-                    ToolTip="Consultar [AvPag]" IconName="iconQuery"                
+                    ToolTip="Consultar [AvPag]" IconName="iconQuery"
                     Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbQueryAll" 
+                    ToolTip="Consultar [AvPag]" IconName="iconTelescope"
+                    Style="{DynamicResource btnToolBarStyle}"/>                
                 <!--<my:ccBtnToolBar x:Name="tbRefresh"
                     ToolTip="Actualizar [Ctrl+F5]" IconName="iconRefresh"                
                     Style="{DynamicResource btnToolBarStyle}"/>-->

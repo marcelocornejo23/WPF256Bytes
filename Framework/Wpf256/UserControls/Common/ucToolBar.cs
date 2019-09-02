@@ -95,6 +95,7 @@ namespace Wpf256
             Visibility btnVisibilityDelete = Visibility.Visible;
             Visibility btnVisibilityApprove = Visibility.Visible;
             Visibility btnVisibilityFinalize = Visibility.Visible;
+            Visibility btnVisibilityQueryAll = Visibility.Visible;
             UserControl ucParentToolBar = ControlsHelper.FindParentUserControl(this);
             if (ucParentToolBar != null)
             {
@@ -129,6 +130,8 @@ namespace Wpf256
                             btnVisibilityApprove = Visibility.Collapsed;
                         if (cnChild.cntAllowBtnFinalize == false)
                             btnVisibilityFinalize = Visibility.Collapsed;
+                        if (String.IsNullOrEmpty(cnChild.cntEmptyCondition))
+                            btnVisibilityQueryAll = Visibility.Collapsed;
                     }
                 }
             }
@@ -205,6 +208,9 @@ namespace Wpf256
                     case "tbAttachment":
                         tbBtn.Visibility = btnVisibilityAttachment;
                         break;
+                    case "tbQueryAll":
+                        tbBtn.Visibility = btnVisibilityQueryAll;
+                        break;
                     default:
                         tbBtn.Visibility = Visibility.Visible;
                         break;
@@ -279,6 +285,10 @@ namespace Wpf256
                         break;
                     case "tbQuery":
                         if (FormAction == Wpf256.Forms.Action.Search)
+                            btnEnabled = true;
+                        break;
+                    case "tbQueryAll":
+                        if (FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Query)
                             btnEnabled = true;
                         break;
                     case "tbRefresh":
@@ -566,6 +576,19 @@ namespace Wpf256
                         SetBtnEnabled(cnChild.FormAction);
                         break;
                     case "tbQuery":
+                        cnChild.FormAction = Wpf256.Forms.Action.Query;
+                        _ItemCount = cnChild.ItemQuery();
+                        if (_ItemCount > 0)
+                        {
+                            _ItemIndex = 0;
+                            SetBtnEnabled(cnChild.FormAction);
+                            Flag = cnChild.ItemShow(_ItemIndex);
+                        }
+                        SetCtrEnabled(cnChild.FormAction, false);
+                        SetBtnEnabled(cnChild.FormAction);
+                        break;
+                    case "tbQueryAll":
+                        cnChild.QueryClose();
                         cnChild.FormAction = Wpf256.Forms.Action.Query;
                         _ItemCount = cnChild.ItemQuery();
                         if (_ItemCount > 0)
