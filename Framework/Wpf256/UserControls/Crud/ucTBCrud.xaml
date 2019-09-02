@@ -56,7 +56,7 @@
                     ToolTip="Consultar [AvPag]" IconName="iconQuery"
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbQueryAll" 
-                    ToolTip="Consultar [AvPag]" IconName="iconTelescope"
+                    ToolTip="Consultar Todos Los Registros" IconName="iconTelescope"
                     Style="{DynamicResource btnToolBarStyle}"/>                
                 <!--<my:ccBtnToolBar x:Name="tbRefresh"
                     ToolTip="Actualizar [Ctrl+F5]" IconName="iconRefresh"                

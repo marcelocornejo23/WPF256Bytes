@@ -288,7 +288,7 @@ namespace Wpf256
                             btnEnabled = true;
                         break;
                     case "tbQueryAll":
-                        if (FormAction == Wpf256.Forms.Action.Init || FormAction == Wpf256.Forms.Action.Query)
+                        if (FormAction == Wpf256.Forms.Action.Init)
                             btnEnabled = true;
                         break;
                     case "tbRefresh":
@@ -588,9 +588,9 @@ namespace Wpf256
                         SetBtnEnabled(cnChild.FormAction);
                         break;
                     case "tbQueryAll":
-                        cnChild.QueryClose();
+                        cnChild.ItemSearch();
                         cnChild.FormAction = Wpf256.Forms.Action.Query;
-                        _ItemCount = cnChild.ItemQuery();
+                         _ItemCount = cnChild.ItemQuery();
                         if (_ItemCount > 0)
                         {
                             _ItemIndex = 0;
