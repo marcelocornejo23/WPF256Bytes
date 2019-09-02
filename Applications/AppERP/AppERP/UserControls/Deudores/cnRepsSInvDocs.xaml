@@ -72,8 +72,7 @@
 
         <my:ccCboProvinces Grid.Row="8" x:Name="ProvinceID" 
             Key="Provincia:" valBinding="true" 
-            valWidth="250" cboUnClassifiedID="99"
-            cboSelectedValuePath="IdStr"
+            valWidth="250" 
             Style="{DynamicResource RbvComboBoxStyle}"/>
 
         <cc:ccLblCheckBox Grid.Row="9" x:Name="ImagePrn"

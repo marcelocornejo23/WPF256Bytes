@@ -40,7 +40,6 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboProvinces Grid.Row="5" x:Name="ProvinceID" 
             Key="Provincia:" valBinding="true" valWidth="250"
-            cboSelectedValuePath="IdStr"
             Style="{DynamicResource RbvComboBoxStyle}"/>
     </Grid>
 </ui:cnReps>

@@ -48,7 +48,6 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboProvinces Grid.Row="6" x:Name="ProvinceID" 
             Key="Provincia:" valBinding="true" valWidth="250"
-            cboSelectedValuePath="IdStr"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboDocs Grid.Row="7" x:Name="Doc" 
             Key="Comprobante:" valBinding="true" valWidth="250"

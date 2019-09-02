@@ -17,7 +17,6 @@
         </Grid.RowDefinitions>
         <my:ccCboProvinces Grid.Row="1" x:Name="ProvinceID" 
             Key="Provincia:" valBinding="true" valWidth="250"
-            cboSelectedValuePath="IdStr"
             Style="{DynamicResource RbvComboBoxStyle}"/>        
         <cc:ccLblDatePicker Grid.Row="2" x:Name="DateIni" 
             Key="Desde:" valBinding="True"

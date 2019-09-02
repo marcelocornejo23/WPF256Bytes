@@ -20,7 +20,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enProvince oEntity = new EdlERP.enProvince();
-                    oEntity.ProvCode = dr["ProvCode"].ToString();
+                    oEntity.ProvinceID = Bdl256.fnHelper.ConvertToInt32(dr["ProvinceID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
