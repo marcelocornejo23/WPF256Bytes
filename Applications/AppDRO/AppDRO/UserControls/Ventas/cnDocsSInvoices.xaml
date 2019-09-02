@@ -24,7 +24,7 @@
             Key="Cliente:" cntTabOrder="8" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="0" x:Name="ProvinceID" 
+        <cc:ccLblTextBox Grid.Row="0" x:Name="ProvCode" 
             Key="Pcia:" cntTabOrder="9" Visibility="Collapsed" 
             txtTextAlignment="Center"
             valWidth="25" valBinding="True" cntIsGridQuery="true" 

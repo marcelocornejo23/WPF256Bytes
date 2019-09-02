@@ -18,7 +18,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <cc:ccLblTextBox Grid.Row="0" x:Name="ProvinceID" 
+        <cc:ccLblTextBox Grid.Row="0" x:Name="ProvCode" 
             cntTabOrder="1" lblWidth="50" cntMargin="0,0,10,0" 
             valWidth="25" txtMaxLength="2"
             txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
@@ -30,7 +30,7 @@
             cntIsRequired="true"     
             valBinding="True" lblWidth="50" cntMargin="0,0,10,0"       
             Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="2" x:Name="ProvCode" 
+        <cc:ccLblTextBox Grid.Row="2" x:Name="ProvinceID" 
             Key="Codigo:" cntTabOrder="1"
             cntIsGridQuery="true"     
             valWidth="25" 
