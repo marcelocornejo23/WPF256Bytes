@@ -16,7 +16,7 @@ Begin
 		Declare @Filter varchar(200)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions]('''+@UserLog+'''))'
 		Set @Source='[sal].[vDocAdjustmentsAcc]'
 		Set @Columns='docid,doctyp,invtypeid,doclet,doc,docpto,docnum,docdate,customerid,
-			customername,cityname,provinceid,amount,
+			customername,cityname,provcode,amount,
 			detourid,detour,complaintid,complaint,ticketid,ticket,
 			stdid,stdcauseid,stdnote,stdwflowid,note,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter

@@ -18,7 +18,7 @@ Begin
 		Set @Columns='docid,doctyp,invtypeid,factypeid,doclet,doc,docpto,docnum,
 			trans,docdate,expdate,regdate,recdate,findate,daysexp,daysfin,
 			SupplierID,SuppPayID,paytypeid,Suppliername,
-			cityname,provinceid,amount,amountgrav,amountngra,amountiva,ivatasas,
+			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
 			discount1,discount2,discfinc,amountdiscf,dociddiscf,docdiscf,
 			purchaseorder,cai,caiexp,note,
