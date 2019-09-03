@@ -56,7 +56,7 @@ namespace DalDRO.Deudores
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetDocsInvoices]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetDocsInvClipper]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@Condition", SqlDbType.VarChar, 8000).Value = Condition;

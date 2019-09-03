@@ -1303,7 +1303,7 @@ namespace Wpf256
         {
             string RetVal = "";
             Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
-            if ((bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
+            if (obj.Closed !=null && (bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
             RetVal = obj.ValidLocked();
             return RetVal;
         }
