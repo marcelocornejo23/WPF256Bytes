@@ -17,7 +17,7 @@ namespace BrlERP
             List<EdlERP.enEntityGroup> oEntities = new List<EdlERP.enEntityGroup>();
             try
             {
-                DalERP.daCustomerGroups oDal = new DalERP.daCustomerGroups();
+                DalERP.daSupplierGroups oDal = new DalERP.daSupplierGroups();
                 DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {

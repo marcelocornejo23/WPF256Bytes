@@ -613,8 +613,9 @@ namespace AppERP
                 string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRetencion"];
                 Type type = Type.GetType(Reporte);
                 ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
+                string PrnDocCopie = obj.PrnDocCopie;
                 FormRep.BuildReport(Report, obj.RetDocNums[0].DocNum, dsSource,
-                    dsSort, String.IsNullOrEmpty(obj.PrnDocCopie) ? "" : obj.PrnDocCopie, true);
+                    dsSort, String.IsNullOrEmpty(PrnDocCopie) ? "" : PrnDocCopie, true);
             }
             catch (Exception exCmd)
             {

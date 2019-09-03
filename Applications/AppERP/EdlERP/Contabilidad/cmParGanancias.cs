@@ -158,6 +158,15 @@ namespace EdlERP
     {
         public int TaxID { get; set; }
         public int DocNum { get; set; }
+
+        #region SetPrinter
+        //public string PrintFormName;
+        //public bool PDFPrinter;
+        //public int Copies;
+        //public int CopDif;
+        //public string PrnTrayName { get; set; }
+        //public string PrnDocCopie { get; set; }
+        #endregion
     }
     #endregion
 }
