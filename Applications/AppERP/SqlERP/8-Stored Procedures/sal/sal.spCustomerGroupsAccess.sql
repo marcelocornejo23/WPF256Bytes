@@ -208,7 +208,7 @@ Begin
 					On a.UserGroupid=x.UserGroupID
 						and a.UserProfileID=x.UserProfileID
 						and a.GroupID=x.GroupID
-				Where a.UserGroupID=@UserProfileID
+				Where a.UserGroupID=@UserGroupID
 					and a.UserProfileID=@UserProfileID
 					and x.GroupID is null
 

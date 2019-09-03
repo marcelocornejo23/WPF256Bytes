@@ -56,7 +56,7 @@ Begin
 						and a.UserProfileID=x.UserProfileID
 						and a.GroupName=x.GroupName
 						and a.EntityID=x.EntityID
-				Where a.UserGroupID=@UserProfileID
+				Where a.UserGroupID=@UserGroupID
 					and a.UserProfileID=@UserProfileID
 					and x.EntityID is null
 

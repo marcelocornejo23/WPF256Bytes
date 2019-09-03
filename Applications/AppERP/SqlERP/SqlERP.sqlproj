@@ -278,6 +278,8 @@
     <None Include="z-Deploy\256ERP.02-wpfsp.sql" />
     <None Include="8-Stored Procedures\sal\sal.spAccountControl.sql" />
     <None Include="6-Views\dbo\dbo.vUsersAccessFilters.sql" />
+    <None Include="7-Functions\sal.ufnGetCustomerGroups.sql" />
+    <None Include="7-Functions\ufn.GetSupplierGroups.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
