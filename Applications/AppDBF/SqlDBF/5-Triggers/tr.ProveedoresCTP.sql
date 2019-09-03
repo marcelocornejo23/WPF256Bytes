@@ -15,6 +15,7 @@ Begin
 				substring(CONVERT(char(4),datepart(yyyy,a.Fec)),3,2),a.cod
 				From Inserted a
 				Left Outer Join [256DRO].[pur].[Invoices] b On a.Com=b.Doc
+					and a.cod=b.supplierid
 					and a.Suc=b.DocPto and a.Nro=b.DocNum
 				Left Outer Join [dbf].[proProBOS] c On a.cod=c.cod
 				Where ((a.imp>isnull(a.pag,0)+isnull(a.pan,0) 
@@ -27,7 +28,8 @@ Begin
 				Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 				AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
 				Discount1,Discount2,DiscFinc,Cai,CaiExp,Note,CreUser)
-			Select d.DocID,InvTypeID=99,FacTypeID=99,
+			Select d.DocID,InvTypeID=isnull(y.InvTypeID,1),
+				FacTypeID=(Select Top 1 FacTypeID From [256DRO].[pur].[FacTypes] Where InvTypeID=isnull(y.InvTypeID,1)),
 				DocLet=case when c.iva=0 then 'B' else 'C' end,
 				Doc=a.com,DocPto=a.suc,DocNum=a.nro,Trans=0,
 				SupplierID=a.cod,SuppPayID=a.cod,PayTypeID=1,
@@ -39,6 +41,7 @@ Begin
 				Note='',CreUser='CLIPPER'
 				From Inserted a
 				Left Outer Join [256DRO].[pur].[Invoices] b On a.Com=b.Doc
+					and a.cod=b.supplierid
 					and a.Suc=b.DocPto and a.Nro=b.DocNum
 				Left Outer Join [dbf].[proProBOS] c On a.cod=c.cod
 				Left Outer Join [256DRO].[gen].[Documents] d On d.Doc=
@@ -47,6 +50,7 @@ Begin
 					Right('00000000'+Convert(varchar(8),a.Nro),8)
 					and substring(CONVERT(char(4),datepart(yyyy,a.Fec)),3,2)=d.YDocDate
 					and a.cod=d.EntityID
+				Left Outer Join [256DRO].[pur].[Suppliers] y On a.cod=y.supplierid
 				Where ((a.imp>isnull(a.pag,0)+isnull(a.pan,0) 
 					and a.fec<'20180101') or a.fec>='20180101') 
 					and a.com<>'OP'
@@ -65,10 +69,10 @@ Begin
 
 		Set Identity_Insert [256DRO].[pur].[Suppliers] On
 		Insert Into [256DRO].[pur].[Suppliers]
-			(SupplierID,Name,TaxName,Active,Enabled,AdmDoc,SuppTypeID,PayTypeID,
+			(SupplierID,Name,TaxName,InvTypeID,Active,Enabled,AdmDoc,SuppTypeID,PayTypeID,
 				Cuit,IvaID,GciaTypeID,IngBTypeID,IngBInsc,AccDeuID,AccAcrID,
 				CityID,PostalCode,Email,BankID,BankAccount,CBU,CreUser,CreDate)
-			Select a.SupplierID,c.Nom,c.Nom,Active=1,Enabled=1,AmdDoc=0,
+			Select a.SupplierID,c.Nom,c.Nom,InvTypeID=1,Active=1,Enabled=1,AmdDoc=0,
 				SuppTypeID=0,PayTypeID=0,Cuit='',IvaID=0,GciaTypeID=0,
 				IngBTypeID=0,IngBInsc='',AccDeuID='',AccAcrID='',
 				CityID=0,PostalCode='',Email='',BankID=0,
