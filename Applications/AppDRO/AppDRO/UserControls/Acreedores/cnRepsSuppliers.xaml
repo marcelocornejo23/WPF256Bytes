@@ -44,8 +44,7 @@
                 Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboProvinces Grid.Row="6" x:Name="ProvinceID" 
                 Key="Provincia:" valBinding="true" 
-                valWidth="250" cboUnClassifiedID="99"
-                cboSelectedValuePath="IdStr"
+                valWidth="250" cboUnClassifiedID="100"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboCities Grid.Row="7" x:Name="CityID" 
            valBinding="true" valWidth="185" cboUnClassifiedID="100000"
