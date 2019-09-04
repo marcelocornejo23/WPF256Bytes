@@ -21,7 +21,7 @@ Begin
 			a.AmountPay,a.AmountRet,
 			d.DocDate,PayPto=d.DocPto,PayNum=d.DocNum,d.SupplierID,
 			SupplierName=e.Name,e.AddressStreet,e.Cuit,e.IngBInsc,
-			CityName=isnull(f.Name,''),ProvinceID=isnull(f.ProvinceID,''),
+			CityName=isnull(f.Name,''),ProvCode=isnull(f.ProvCode,''),
 			IvaName=isnull(g.Name,''),Comprobante=isnull(j.Comprobante,'')
 			From [acc].[RetIngBrutos] a
 			Left Outer Join [acc].[IngBrutosTypes] b On a.IngBTypeID=b.IngBTypeID

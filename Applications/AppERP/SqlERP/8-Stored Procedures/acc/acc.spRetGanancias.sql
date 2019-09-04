@@ -84,7 +84,7 @@ Begin
 			a.EscalaMontoFijo,a.AmountPayM,a.AmountPay,a.AmountRetM,a.AmountRet,
 			d.DocDate,PayPto=d.DocPto,PayNum=d.DocNum,d.SupplierID,
 			SupplierName=e.Name,e.AddressStreet,e.Cuit,e.GciaInsc,
-			CityName=isnull(f.Name,''),ProvinceID=isnull(f.ProvinceID,''),
+			CityName=isnull(f.Name,''),ProvCode=isnull(f.ProvCode,''),
 			IvaName=isnull(g.Name,''),Comprobante=isnull(h.Comprobante,'')
 			From [acc].[RetGanancias] a
 			Left Outer Join [acc].[InscGciasTypes] b On a.GciaTypeID=b.GciaTypeID

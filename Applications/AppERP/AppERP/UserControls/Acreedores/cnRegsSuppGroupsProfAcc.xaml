@@ -68,9 +68,9 @@
                 <DataGridTextColumn Binding="{Binding GroupName}" 
                     Header="DESCRIPCION" Width="350" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding UnLocked}" 
+                <DataGridCheckBoxColumn Binding="{Binding UnLocked, UpdateSourceTrigger=PropertyChanged}" 
                     Header="INC" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding Locked}" 
+                <DataGridCheckBoxColumn Binding="{Binding Locked, UpdateSourceTrigger=PropertyChanged}" 
                     Header="EXEC" Width="30" IsReadOnly="False"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>

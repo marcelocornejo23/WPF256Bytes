@@ -263,7 +263,7 @@ As
 Begin
 	Begin Try
 		Select a.BankID,BankName=a.Name,b.CityID,CityName=b.Name,
-			b.PostalCode,b.ProvinceID,d.Currency,d.AccountID,
+			b.PostalCode,ProvCode=isnull(c.ProvCode,''),d.Currency,d.AccountID,
 			AccountName=isnull(e.Name,''),d.CurrencyID
 			From [fin].[Banks] a
 			Left Outer Join [gen].[Cities] b On b.PostalCode=@PostalCode and b.Active=1

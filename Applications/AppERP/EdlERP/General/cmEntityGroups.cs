@@ -49,13 +49,12 @@ namespace EdlERP
     #region dgEntityGroup
     public class dgEntityGroup : Edl256.dgRow
     {
-        private int _groupid;
         private string _groupname;
         private int _entityid;
         private string _entityname;
-        private bool? _unlocked;
-        private bool? _locked;
-        private bool _iscustom;
+        private bool? _include;
+        private bool? _exclude;
+        public int OrdNum;
 
         #region Properties
         public string EntityName
@@ -63,58 +62,31 @@ namespace EdlERP
             get { return _entityname; }
             set { _entityname = value; RaisePropertyChanged("EntityName"); }
         }
-        public bool? UnLocked
+        public bool? Include
         {
-            get { return _unlocked; }
+            get { return _include; }
             set
             {
-                _unlocked = value;
-                if (_unlocked != null) _locked = !_unlocked;
-                RaisePropertyChanged("UnLocked");
-                RaisePropertyChanged("Locked");
+                _include = value;
+                if (_include != null) _exclude = !_include;
+                RaisePropertyChanged("Include");
+                RaisePropertyChanged("Exclude");
             }
         }
-        public bool? Locked
+        public bool? Exclude
         {
-            get { return _locked; }
+            get { return _exclude; }
             set
             {
-                _locked = value;
-                if (_locked != null) _unlocked = !_locked;
-                RaisePropertyChanged("Locked");
-                RaisePropertyChanged("UnLocked");
-            }
-        }
-        public bool IsCustom
-        {
-            get { return _iscustom; }
-            set
-            {
-                _iscustom = value;
-                RaisePropertyChanged("IsCustom");
-                RaisePropertyChanged("Flag3");
-            }
-        }
-        public string Flag3
-        {
-            get
-            {
-                return IsCustom ? "red" : "";
+                _exclude = value;
+                if (_exclude != null) _include = !_exclude;
+                RaisePropertyChanged("Exclude");
+                RaisePropertyChanged("Include");
             }
         }
         #endregion
 
         #region Validation Unique
-        public int GroupID
-        {
-            get { return _groupid; }
-            set
-            {
-                _groupid = value;
-                RaisePropertyChanged("GroupID");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
         public string GroupName
         {
             get { return _groupname; }
@@ -150,7 +122,7 @@ namespace EdlERP
         {
             get
             {
-                return GroupID.ToString() + "*" + GroupName.ToString() + "*" + EntityID.ToString();
+                return GroupName.ToString() + "*" + EntityID.ToString();
             }
         }
         #endregion
@@ -161,11 +133,38 @@ namespace EdlERP
     public class cmCrudEntityGroup: cmEntityGroup
     {
         public Edl256.FullObservableCollection<dgEntityGroup> Groups = new Edl256.FullObservableCollection<dgEntityGroup>();
+        public Edl256.FullObservableCollection<dgEntityGroup> Entities = new Edl256.FullObservableCollection<dgEntityGroup>();
+        public Edl256.FullObservableCollection<dgEntityGroup> Detail = new Edl256.FullObservableCollection<dgEntityGroup>();
+
+        public cmCrudEntityGroup()
+        {
+            Groups.CollectionChanged += Groups_CollectionChanged;
+            Entities.CollectionChanged += Entities_CollectionChanged;
+        }
+
+        private void Groups_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            SetDetail();
+        }
+        private void Entities_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            SetDetail();
+        }
+
+        #region SetDetail
+        public virtual void SetDetail()
+        {
+            Detail.Clear();
+            Detail.AddRange(Groups.Where(x => x.Include != null));
+            Detail.AddRange(Entities.Where(x => x.Include != null));
+        }
+        #endregion
 
         #region ResetList
         public override void ResetList()
         {
             if (Groups != null) Groups.Clear();
+            if (Entities != null) Entities.Clear();
         }
         #endregion
     }

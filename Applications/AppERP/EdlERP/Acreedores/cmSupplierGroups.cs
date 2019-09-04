@@ -7,24 +7,33 @@ using System.Threading.Tasks;
 namespace EdlERP
 {
     #region cmCrudSupplierGroup
-    public class cmCrudSupplierGroup : cmEntityGroup
+    public class cmCrudSupplierGroup : cmCrudEntityGroup
     {
-        public Edl256.FullObservableCollection<EdlERP.Acreedores.dgInvType> InvTypes = new Edl256.FullObservableCollection<EdlERP.Acreedores.dgInvType>();
-        public Edl256.FullObservableCollection<EdlERP.dgSupplierType> SupplierTypes = new Edl256.FullObservableCollection<EdlERP.dgSupplierType>();
-        public Edl256.FullObservableCollection<EdlERP.dgPaymentType> PaymentTypes = new Edl256.FullObservableCollection<EdlERP.dgPaymentType>();
-        public Edl256.FullObservableCollection<EdlERP.dgProvince> Provinces = new Edl256.FullObservableCollection<EdlERP.dgProvince>();
-        public Edl256.FullObservableCollection<EdlERP.dgCities> Cities = new Edl256.FullObservableCollection<EdlERP.dgCities>();
-        public Edl256.FullObservableCollection<EdlERP.dgAmountGroup> AmountGroups = new Edl256.FullObservableCollection<EdlERP.dgAmountGroup>();
+        public Edl256.FullObservableCollection<dgEntityGroup> Cities = new Edl256.FullObservableCollection<dgEntityGroup>();
+
+        public cmCrudSupplierGroup()
+        {
+            Cities.CollectionChanged += Cities_CollectionChanged;
+        }
+
+        private void Cities_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            SetDetail();
+        }
+
+        #region SetDetail
+        public override void SetDetail()
+        {
+            base.SetDetail();
+            Detail.AddRange(Cities.Where(x => x.Include != null));
+        }
+        #endregion
 
         #region ResetList
         public override void ResetList()
         {
-            if (InvTypes != null) InvTypes.Clear();
-            if (SupplierTypes != null) SupplierTypes.Clear();
-            if (PaymentTypes != null) PaymentTypes.Clear();
-            if (Provinces != null) Provinces.Clear();
+            base.ResetList();
             if (Cities != null) Cities.Clear();
-            if (AmountGroups != null) AmountGroups.Clear();
         }
         #endregion
     }

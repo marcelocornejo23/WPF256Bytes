@@ -71,24 +71,71 @@ namespace BrlERP
         }
         #endregion
 
-        #region GetInvTypes
-        public void GetInvTypes(Edl256.FullObservableCollection<EdlERP.Acreedores.dgInvType> oCollection, int EntityID, string UserLog)
+        #region GetDetail
+        public void GetDetail(EdlERP.cmCrudSupplierGroup Entity, string UserLog)
         {
-            DalERP.daSupplierGroups oDal = new DalERP.daSupplierGroups();
             try
             {
-                Edl256.FullObservableCollection<EdlERP.Acreedores.dgInvType> oEntities = new Edl256.FullObservableCollection<EdlERP.Acreedores.dgInvType>();
-                DataTable dt = oDal.GetInvTypes(EntityID, UserLog);
+                Entity.ResetList();
+                Edl256.FullObservableCollection<EdlERP.dgEntityGroup> oGroups = new Edl256.FullObservableCollection<EdlERP.dgEntityGroup>();
+                Edl256.FullObservableCollection<EdlERP.dgEntityGroup> oEntities = new Edl256.FullObservableCollection<EdlERP.dgEntityGroup>();
+                Edl256.FullObservableCollection<EdlERP.dgEntityGroup> oCities = new Edl256.FullObservableCollection<EdlERP.dgEntityGroup>();
+                DalERP.daSupplierGroups oDal = new DalERP.daSupplierGroups();
+                DataTable dt = oDal.GetDetail(Entity.GroupID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Acreedores.dgInvType oEntity = new EdlERP.Acreedores.dgInvType();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SuppGroupID"]);
-                    oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
-                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
-                    oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
-                    oEntities.Add(oEntity);
+                    EdlERP.dgEntityGroup oEntity = new EdlERP.dgEntityGroup();
+                    if (dr["GroupName"].ToString().Trim() != "PROVEEDORES" & dr["GroupName"].ToString().Trim() != "LOCALIDADES")
+                    {
+                        oEntity.GroupName = dr["GroupName"].ToString().Trim();
+                        oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                        oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                        oEntity.Exclude = Bdl256.fnHelper.ConvertToBoolean(dr["Exclude"]);
+                        oEntity.Include = Bdl256.fnHelper.ConvertToBoolean(dr["Include"]);
+                        oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
+                        oGroups.Add(oEntity);
+                    }
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.InvTypeID));
+                Entity.Groups.AddRange(oGroups.OrderBy(x => x.OrdNum).ThenBy(x => x.GroupName).ThenBy(x => x.EntityName));
+                string groupname = "";
+                int alternationindex = 1;
+                for (int i = 0; i < Entity.Groups.Count; i++)
+                {
+                    if (Entity.Groups[i].GroupName != groupname)
+                    {
+                        groupname = Entity.Groups[i].GroupName;
+                        alternationindex = alternationindex == 0 ? 1 : 0;
+                    }
+                    Entity.Groups[i].AlternationIndex = alternationindex;
+                }
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgEntityGroup oEntity = new EdlERP.dgEntityGroup();
+                    if (dr["GroupName"].ToString().Trim() == "PROVEEDORES")
+                    {
+                        oEntity.GroupName = dr["GroupName"].ToString().Trim();
+                        oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                        oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                        oEntity.Exclude = Bdl256.fnHelper.ConvertToBoolean(dr["Exclude"]);
+                        oEntity.Include = Bdl256.fnHelper.ConvertToBoolean(dr["Include"]);
+                        oEntities.Add(oEntity);
+                    }
+                }
+                Entity.Entities.AddRange(oEntities.OrderBy(x => x.EntityName));
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgEntityGroup oEntity = new EdlERP.dgEntityGroup();
+                    if (dr["GroupName"].ToString().Trim() == "LOCALIDADES")
+                    {
+                        oEntity.GroupName = dr["GroupName"].ToString().Trim();
+                        oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                        oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                        oEntity.Exclude = Bdl256.fnHelper.ConvertToBoolean(dr["Exclude"]);
+                        oEntity.Include = Bdl256.fnHelper.ConvertToBoolean(dr["Include"]);
+                        oCities.Add(oEntity);
+                    }
+                }
+                Entity.Cities.AddRange(oCities.OrderBy(x => x.EntityName));
             }
             catch (Exception ex)
             {
@@ -96,165 +143,29 @@ namespace BrlERP
             }
         }
         #endregion
-
-        #region GetSupplierTypes
-        public void GetSupplierTypes(Edl256.FullObservableCollection<EdlERP.dgSupplierType> oCollection, int EntityID, string UserLog)
-        {
-            DalERP.daSupplierGroups oDal = new DalERP.daSupplierGroups();
-            try
-            {
-                Edl256.FullObservableCollection<EdlERP.dgSupplierType> oEntities = new Edl256.FullObservableCollection<EdlERP.dgSupplierType>();
-                DataTable dt = oDal.GetSupplierTypes(EntityID, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.dgSupplierType oEntity = new EdlERP.dgSupplierType();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SuppGroupID"]);
-                    oEntity.SuppTypeID = Bdl256.fnHelper.ConvertToInt32(dr["SuppTypeID"]);
-                    oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
-                    oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
-                    oEntities.Add(oEntity);
-                }
-                oCollection.AddRange(oEntities.OrderBy(x => x.SuppTypeID));
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
-
-        #region GetPaymentTypes
-        public void GetPaymentTypes(Edl256.FullObservableCollection<EdlERP.dgPaymentType> oCollection, int EntityID, string UserLog)
-        {
-            DalERP.daSupplierGroups oDal = new DalERP.daSupplierGroups();
-            try
-            {
-                Edl256.FullObservableCollection<EdlERP.dgPaymentType> oEntities = new Edl256.FullObservableCollection<EdlERP.dgPaymentType>();
-                DataTable dt = oDal.GetPaymentTypes(EntityID, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.dgPaymentType oEntity = new EdlERP.dgPaymentType();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SuppGroupID"]);
-                    oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
-                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
-                    oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
-                    oEntities.Add(oEntity);
-                }
-                oCollection.AddRange(oEntities.OrderBy(x => x.PayTypeID));
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
-
-        #region GetProvinces
-        public void GetProvinces(Edl256.FullObservableCollection<EdlERP.dgProvince> oCollection, int EntityID, string UserLog)
-        {
-            DalERP.daSupplierGroups oDal = new DalERP.daSupplierGroups();
-            try
-            {
-                Edl256.FullObservableCollection<EdlERP.dgProvince> oEntities = new Edl256.FullObservableCollection<EdlERP.dgProvince>();
-                DataTable dt = oDal.GetProvinces(EntityID, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.dgProvince oEntity = new EdlERP.dgProvince();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SuppGroupID"]);
-                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
-                    oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
-                    oEntities.Add(oEntity);
-                }
-                oCollection.AddRange(oEntities.OrderBy(x => x.ProvinceName));
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
-
-        #region GetCities
-        public void GetCities(Edl256.FullObservableCollection<EdlERP.dgCities> oCollection, int EntityID, string UserLog)
-        {
-            DalERP.daSupplierGroups oDal = new DalERP.daSupplierGroups();
-            try
-            {
-                Edl256.FullObservableCollection<EdlERP.dgCities> oEntities = new Edl256.FullObservableCollection<EdlERP.dgCities>();
-                DataTable dt = oDal.GetCities(EntityID, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.dgCities oEntity = new EdlERP.dgCities();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SuppGroupID"]);
-                    oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
-                    oEntities.Add(oEntity);
-                }
-                oCollection.AddRange(oEntities.OrderBy(x => x.CityName));
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
-
-        #region GetAmountGroups
-        public void GetAmountGroups(Edl256.FullObservableCollection<EdlERP.dgAmountGroup> oCollection, int EntityID, string UserLog)
-        {
-            DalERP.daSupplierGroups oDal = new DalERP.daSupplierGroups();
-            try
-            {
-                Edl256.FullObservableCollection<EdlERP.dgAmountGroup> oEntities = new Edl256.FullObservableCollection<EdlERP.dgAmountGroup>();
-                DataTable dt = oDal.GetAmountGroups(EntityID, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.dgAmountGroup oEntity = new EdlERP.dgAmountGroup();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SuppGroupID"]);
-                    oEntity.AmountID = Bdl256.fnHelper.ConvertToInt32(dr["AmountID"]);
-                    oEntity.AmountName = dr["AmountName"].ToString().Trim();
-                    oEntity.AmountMin = Bdl256.fnHelper.ConvertToDecimal(dr["AmountMin"]);
-                    oEntity.AmountMax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountMax"]);
-                    oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
-                    oEntities.Add(oEntity);
-                }
-                oCollection.AddRange(oEntities.OrderBy(x => x.AmountID));
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
-
 
         #region AddData
         public new string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalERP.daSupplierGroups oDal = new DalERP.daSupplierGroups();
             string RetVal = "";
+            DalERP.daSupplierGroups oDal = new DalERP.daSupplierGroups();
             try
             {
-                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(oEntity);
+                EdlERP.cmCrudEntityGroup oEnt = (EdlERP.cmCrudEntityGroup)oEntity;
+                oEnt.SetDetail();
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathInvTypes = XmlPath + "/InvTypes/dgInvType";
-                string XmlPathSupplierTypes = XmlPath + "/SupplierTypes/dgSupplierType";
-                string XmlPathPaymentTypes = XmlPath + "/PaymentTypes/dgPaymentType";
-                string XmlPathProvinces = XmlPath + "/Provinces/dgProvince";
-                string XmlPathCities = XmlPath + "/Cities/dgCities";
-                string XmlPathAmountGroups = XmlPath + "/AmountGroups/dgAmountGroup";
-                string XmlPathGroupLevelUsers = XmlPath + "/GroupLevelUsers/dgGroupLevelUser";
+                string XmlPathGroupsDetail = XmlPath + "/Detail/dgEntityGroup";
                 RetVal = oDal.AddData(XmlPath, XmlEntity,
-                    XmlPathInvTypes, XmlPathSupplierTypes, XmlPathPaymentTypes,
-                    XmlPathProvinces, XmlPathCities, XmlPathAmountGroups,
-                    XmlPathGroupLevelUsers, UserLog);
+                    XmlPathGroupsDetail, UserLog);
             }
             catch (Exception ex)
             {
                 throw ex;
+            }
+            finally
+            {
+                oDal = null;
             }
             return RetVal;
         }
@@ -263,23 +174,17 @@ namespace BrlERP
         #region UpdData
         public new int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalERP.daSupplierGroups oDal = new DalERP.daSupplierGroups();
             int Flag = -1;
+            DalERP.daSupplierGroups oDal = new DalERP.daSupplierGroups();
             try
             {
-                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(oEntity);
+                EdlERP.cmCrudEntityGroup oEnt = (EdlERP.cmCrudEntityGroup)oEntity;
+                oEnt.SetDetail();
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathInvTypes = XmlPath + "/InvTypes/dgInvType";
-                string XmlPathSupplierTypes = XmlPath + "/SupplierTypes/dgSupplierType";
-                string XmlPathPaymentTypes = XmlPath + "/PaymentTypes/dgPaymentType";
-                string XmlPathProvinces = XmlPath + "/Provinces/dgProvince";
-                string XmlPathCities = XmlPath + "/Cities/dgCities";
-                string XmlPathAmountGroups = XmlPath + "/AmountGroups/dgAmountGroup";
-                string XmlPathGroupLevelUsers = XmlPath + "/GroupLevelUsers/dgGroupLevelUser";
+                string XmlPathGroupsDetail = XmlPath + "/Detail/dgEntityGroup";
                 Flag = oDal.UpdData(XmlPath, XmlEntity,
-                    XmlPathInvTypes, XmlPathSupplierTypes, XmlPathPaymentTypes,
-                    XmlPathProvinces, XmlPathCities, XmlPathAmountGroups,
-                    XmlPathGroupLevelUsers, UserLog);
+                    XmlPathGroupsDetail, UserLog);
             }
             catch (Exception ex)
             {
