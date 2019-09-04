@@ -65,7 +65,7 @@ namespace BrlDRO
                 oEntity.SetDetail();
                 DalDRO.daRegsProductGroupsUserAcc oDal = new DalDRO.daRegsProductGroupsUserAcc();
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEntity.Detail);
-                string XmlPath = "ArrayOfdgEntityGroupUserAcc/dgEntityGroupUserAcc";
+                string XmlPath = "ArrayOfDgEntityGroupUserAcc/dgEntityGroupUserAcc";
                 Flag = oDal.UpdData(oEntity.UserID, XmlPath, XmlCollection, UserLog);
             }
             catch (Exception ex)
@@ -117,7 +117,7 @@ namespace BrlDRO
                 oEntity.SetDetail();
                 DalDRO.daRegsProductGroupsProfAcc oDal = new DalDRO.daRegsProductGroupsProfAcc();
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEntity.Detail);
-                string XmlPath = "ArrayOfdgEntityGroupProfAcc/dgEntityGroupProfAcc";
+                string XmlPath = "ArrayOfDgEntityGroupProfAcc/dgEntityGroupProfAcc";
                 Flag = oDal.UpdData(oEntity.UserGroupID, oEntity.UserProfileID, XmlPath, XmlCollection, UserLog);
             }
             catch (Exception ex)

@@ -64,7 +64,7 @@ namespace BrlERP.Acreedores
                 oEntity.SetDetail();
                 DalERP.Acreedores.daRegsSupplierGroupsUserAcc oDal = new DalERP.Acreedores.daRegsSupplierGroupsUserAcc();
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEntity.Detail);
-                string XmlPath = "ArrayOfdgEntityGroupUserAcc/dgEntityGroupUserAcc";
+                string XmlPath = "ArrayOfDgEntityGroupUserAcc/dgEntityGroupUserAcc";
                 Flag = oDal.UpdData(oEntity.UserID, XmlPath, XmlCollection, UserLog);
             }
             catch (Exception ex)
@@ -116,7 +116,7 @@ namespace BrlERP.Acreedores
                 oEntity.SetDetail();
                 DalERP.Acreedores.daRegsSupplierGroupsProfAcc oDal = new DalERP.Acreedores.daRegsSupplierGroupsProfAcc();
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEntity.Detail);
-                string XmlPath = "ArrayOfdgEntityGroupProfAcc/dgEntityGroupProfAcc";
+                string XmlPath = "ArrayOfDgEntityGroupProfAcc/dgEntityGroupProfAcc";
                 Flag = oDal.UpdData(oEntity.UserGroupID, oEntity.UserProfileID, XmlPath, XmlCollection, UserLog);
             }
             catch (Exception ex)

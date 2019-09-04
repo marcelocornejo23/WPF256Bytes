@@ -180,11 +180,13 @@ namespace BrlERP
             {
                 EdlERP.cmCrudEntityGroup oEnt = (EdlERP.cmCrudEntityGroup)oEntity;
                 oEnt.SetDetail();
-                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
-                string XmlPath = oEntity.GetType().Name;
-                string XmlPathGroupsDetail = XmlPath + "/Detail/dgEntityGroup";
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEnt);
+                string XmlPath = oEnt.GetType().Name;
+                //string XmlPathGroupsDetail = XmlPath + "/Detail/dgEntityGroup";
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEnt.Detail);
+                string XmlPathGroupsDetail = "ArrayOfDgEntityGroup/dgEntityGroup";
                 Flag = oDal.UpdData(XmlPath, XmlEntity,
-                    XmlPathGroupsDetail, UserLog);
+                    XmlPathGroupsDetail, XmlCollection, UserLog);
             }
             catch (Exception ex)
             {
