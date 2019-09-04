@@ -71,135 +71,88 @@ namespace BrlDRO
         }
         #endregion
 
-        #region GetLaboratories
-        public void GetLaboratories(Edl256.FullObservableCollection<EdlDRO.AlfaBeta.dgLaboratory> oCollection, int EntityID, string UserLog)
+        #region GetDetail
+        public void GetDetail(EdlDRO.cmCrudProductGroup Entity, string UserLog)
         {
-            DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
             try
             {
-                Edl256.FullObservableCollection<EdlDRO.AlfaBeta.dgLaboratory> oEntities = new Edl256.FullObservableCollection<EdlDRO.AlfaBeta.dgLaboratory>();
-                DataTable dt = oDal.GetLaboratories(EntityID, UserLog);
+                Entity.ResetList();
+                Edl256.FullObservableCollection<EdlERP.dgEntityGroup> oGroups = new Edl256.FullObservableCollection<EdlERP.dgEntityGroup>();
+                Edl256.FullObservableCollection<EdlERP.dgEntityGroup> oEntities = new Edl256.FullObservableCollection<EdlERP.dgEntityGroup>();
+                Edl256.FullObservableCollection<EdlERP.dgEntityGroup> oLaboratories = new Edl256.FullObservableCollection<EdlERP.dgEntityGroup>();
+                Edl256.FullObservableCollection<EdlERP.dgEntityGroup> oDrugs = new Edl256.FullObservableCollection<EdlERP.dgEntityGroup>();
+                DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
+                DataTable dt = oDal.GetDetail(Entity.GroupID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.AlfaBeta.dgLaboratory oEntity = new EdlDRO.AlfaBeta.dgLaboratory();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["ProdGroupID"]);
-                    oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
-                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
-                    oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
-                    oEntities.Add(oEntity);
-                }
-                oCollection.AddRange(oEntities.OrderBy(x => x.LaboratoryName));
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
-
-        #region GetDrugs
-        public void GetDrugs(Edl256.FullObservableCollection<EdlDRO.AlfaBeta.dgDrug> oCollection, int EntityID, string UserLog)
-        {
-            DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
-            try
-            {
-                Edl256.FullObservableCollection<EdlDRO.AlfaBeta.dgDrug> oEntities = new Edl256.FullObservableCollection<EdlDRO.AlfaBeta.dgDrug>();
-                DataTable dt = oDal.GetDrugs(EntityID, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.AlfaBeta.dgDrug oEntity = new EdlDRO.AlfaBeta.dgDrug();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["ProdGroupID"]);
-                    oEntity.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);
-                    oEntity.DrugName = dr["DrugName"].ToString().Trim();
-                    oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
-                    oEntities.Add(oEntity);
-                }
-                oCollection.AddRange(oEntities.OrderBy(x => x.DrugName));
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
-
-        #region GetProductTypes
-        public void GetProductTypes(Edl256.FullObservableCollection<EdlDRO.dgProductType> oCollection, int EntityID, string UserLog)
-        {
-            DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
-            try
-            {
-                Edl256.FullObservableCollection<EdlDRO.dgProductType> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductType>();
-                DataTable dt = oDal.GetProductTypes(EntityID, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.dgProductType oEntity = new EdlDRO.dgProductType();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["ProdGroupID"]);
-                    oEntity.PTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PTypeID"]);
-                    oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
-                    oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
-                    oEntities.Add(oEntity);
-                }
-                oCollection.AddRange(oEntities.OrderBy(x => x.PTypeID));
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
-
-        #region GetConservationTemps
-        public void GetConservationTemps(Edl256.FullObservableCollection<EdlDRO.dgConservationTemp> oCollection, int EntityID, string UserLog)
-        {
-            DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
-            try
-            {
-                Edl256.FullObservableCollection<EdlDRO.dgConservationTemp> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgConservationTemp>();
-                DataTable dt = oDal.GetConservationTemps(EntityID, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.dgConservationTemp oEntity = new EdlDRO.dgConservationTemp();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["ProdGroupID"]);
-                    oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
-                    oEntity.CTempName = dr["CTempName"].ToString().Trim();
-                    oEntity.Include = Bdl256.fnHelper.ConvertToBool(dr["Include"]);
-                    oEntities.Add(oEntity);
-                }
-                oCollection.AddRange(oEntities.OrderBy(x => x.CTempName));
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
-
-
-        #region GetAmountGroups
-        public void GetAmountGroups(Edl256.FullObservableCollection<EdlERP.dgAmountGroup> oCollection, int EntityID, string UserLog)
-        {
-            DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
-            try
-            {
-                Edl256.FullObservableCollection<EdlERP.dgAmountGroup> oEntities = new Edl256.FullObservableCollection<EdlERP.dgAmountGroup>();
-                DataTable dt = oDal.GetAmountGroups(EntityID, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.dgAmountGroup oEntity = new EdlERP.dgAmountGroup();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["ProdGroupID"]);
-                    oEntity.AmountID = Bdl256.fnHelper.ConvertToInt32(dr["AmountID"]);
-                    oEntity.AmountName = dr["AmountName"].ToString().Trim();
-                    oEntity.AmountMin = Bdl256.fnHelper.ConvertToDecimal(dr["AmountMin"]);
-                    oEntity.AmountMax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountMax"]);
-                    try
+                    EdlERP.dgEntityGroup oEntity = new EdlERP.dgEntityGroup();
+                    if (dr["GroupName"].ToString().Trim() != "PRODUCTOS" 
+                        & dr["GroupName"].ToString().Trim() != "LABORATORIOS" 
+                        & dr["GroupName"].ToString().Trim() != "DROGAS")
                     {
-                        oEntity.Include = Convert.ToBoolean(dr["Include"]);
+                        oEntity.GroupName = dr["GroupName"].ToString().Trim();
+                        oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                        oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                        oEntity.Exclude = Bdl256.fnHelper.ConvertToBoolean(dr["Exclude"]);
+                        oEntity.Include = Bdl256.fnHelper.ConvertToBoolean(dr["Include"]);
+                        oGroups.Add(oEntity);
                     }
-                    catch { }
-                    oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.AmountID));
+                Entity.Groups.AddRange(oGroups.OrderBy(x => x.OrdNum).ThenBy(x => x.GroupName).ThenBy(x => x.EntityName));
+                string groupname = "";
+                int alternationindex = 1;
+                for (int i = 0; i < Entity.Groups.Count; i++)
+                {
+                    if (Entity.Groups[i].GroupName != groupname)
+                    {
+                        groupname = Entity.Groups[i].GroupName;
+                        alternationindex = alternationindex == 0 ? 1 : 0;
+                    }
+                    Entity.Groups[i].AlternationIndex = alternationindex;
+                }
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgEntityGroup oEntity = new EdlERP.dgEntityGroup();
+                    if (dr["GroupName"].ToString().Trim() == "PRODUCTOS")
+                    {
+                        oEntity.GroupName = dr["GroupName"].ToString().Trim();
+                        oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                        oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                        oEntity.Exclude = Bdl256.fnHelper.ConvertToBoolean(dr["Exclude"]);
+                        oEntity.Include = Bdl256.fnHelper.ConvertToBoolean(dr["Include"]);
+                        oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
+                        oEntities.Add(oEntity);
+                    }
+                }
+                Entity.Entities.AddRange(oEntities.OrderBy(x => x.EntityName));
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgEntityGroup oEntity = new EdlERP.dgEntityGroup();
+                    if (dr["GroupName"].ToString().Trim() == "LABORATORIOS")
+                    {
+                        oEntity.GroupName = dr["GroupName"].ToString().Trim();
+                        oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                        oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                        oEntity.Exclude = Bdl256.fnHelper.ConvertToBoolean(dr["Exclude"]);
+                        oEntity.Include = Bdl256.fnHelper.ConvertToBoolean(dr["Include"]);
+                        oLaboratories.Add(oEntity);
+                    }
+                }
+                Entity.Laboratories.AddRange(oLaboratories.OrderBy(x => x.EntityName));
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgEntityGroup oEntity = new EdlERP.dgEntityGroup();
+                    if (dr["GroupName"].ToString().Trim() == "DROGAS")
+                    {
+                        oEntity.GroupName = dr["GroupName"].ToString().Trim();
+                        oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                        oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                        oEntity.Exclude = Bdl256.fnHelper.ConvertToBoolean(dr["Exclude"]);
+                        oEntity.Include = Bdl256.fnHelper.ConvertToBoolean(dr["Include"]);
+                        oDrugs.Add(oEntity);
+                    }
+                }
+                Entity.Drugs.AddRange(oLaboratories.OrderBy(x => x.EntityName));
             }
             catch (Exception ex)
             {
@@ -211,26 +164,25 @@ namespace BrlDRO
         #region AddData
         public new string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
             string RetVal = "";
+            DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
             try
             {
+                EdlERP.cmCrudEntityGroup oEnt = (EdlERP.cmCrudEntityGroup)oEntity;
+                oEnt.SetDetail();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathLaboratorys = XmlPath + "/Laboratorys/dgLaboratory";
-                string XmlPathCustomerTypes = XmlPath + "/CustomerTypes/dgCustomerType";
-                string XmlPathPaymentTypes = XmlPath + "/PaymentTypes/dgPaymentType";
-                string XmlPathCTemps = XmlPath + "/CTemps/dgCTemp";
-                string XmlPathAmountGroups = XmlPath + "/AmountGroups/dgAmountGroup";
-                string XmlPathGroupLevelUsers = XmlPath + "/GroupLevelUsers/dgGroupLevelUser";
+                string XmlPathGroupsDetail = XmlPath + "/Detail/dgEntityGroup";
                 RetVal = oDal.AddData(XmlPath, XmlEntity,
-                    XmlPathLaboratorys, XmlPathCustomerTypes, XmlPathPaymentTypes,
-                    XmlPathCTemps, XmlPathAmountGroups,
-                    XmlPathGroupLevelUsers, UserLog);
+                    XmlPathGroupsDetail, UserLog);
             }
             catch (Exception ex)
             {
                 throw ex;
+            }
+            finally
+            {
+                oDal = null;
             }
             return RetVal;
         }
@@ -239,22 +191,17 @@ namespace BrlDRO
         #region UpdData
         public new int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
             int Flag = -1;
+            DalDRO.daProductGroups oDal = new DalDRO.daProductGroups();
             try
             {
+                EdlERP.cmCrudEntityGroup oEnt = (EdlERP.cmCrudEntityGroup)oEntity;
+                oEnt.SetDetail();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathLaboratorys = XmlPath + "/Laboratorys/dgLaboratory";
-                string XmlPathCustomerTypes = XmlPath + "/CustomerTypes/dgCustomerType";
-                string XmlPathPaymentTypes = XmlPath + "/PaymentTypes/dgPaymentType";
-                string XmlPathCTemps = XmlPath + "/CTemps/dgCTemp";
-                string XmlPathAmountGroups = XmlPath + "/AmountGroups/dgAmountGroup";
-                string XmlPathGroupLevelUsers = XmlPath + "/GroupLevelUsers/dgGroupLevelUser";
+                string XmlPathGroupsDetail = XmlPath + "/Detail/dgEntityGroup";
                 Flag = oDal.UpdData(XmlPath, XmlEntity,
-                    XmlPathLaboratorys, XmlPathCustomerTypes, XmlPathPaymentTypes,
-                    XmlPathCTemps, XmlPathAmountGroups,
-                    XmlPathGroupLevelUsers, UserLog);
+                    XmlPathGroupsDetail, UserLog);
             }
             catch (Exception ex)
             {

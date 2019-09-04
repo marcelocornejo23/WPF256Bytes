@@ -23,15 +23,15 @@ GO
 
 Create Procedure [pro].[uspGetCrudProductGroupsDetail] 
 (
-	@GroupID int,@UserLog varchar(20)
+	@EntityID int,@UserLog varchar(20)
 )
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select GroupID,GroupName,EntityID,EntityName,Include,Exclude
-			From [pro].[ufnGetProductGroupsDetail](@GroupID)
+		Select GroupName,EntityID,EntityName,Include,Exclude,OrdNum
+			From [pro].[ufnGetProductGroupsDetail](@EntityID)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -62,8 +62,8 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Delete a From [pro].[ProductGroupsDetail] a
 				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
-					With (GroupID int,GroupName varchar(30),EntityID int) x
-					On a.Groupid=x.GroupID
+					With (GroupName varchar(30),EntityID int) x
+					On a.Groupid=@EntityID
 						and a.GroupName=x.GroupName
 						and a.EntityID=x.EntityID
 				Where a.GroupID=@EntityID
@@ -75,21 +75,21 @@ Begin
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[ProductGroupsDetail] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (GroupID int,GroupName varchar(30),
-						EntityID int,Include varchar(5),Exclude varchar(5)) x
-				Where a.GroupID=x.GroupID
+					With (GroupName varchar(30),EntityID int,
+						Include varchar(5),Exclude varchar(5)) x
+				Where a.GroupID=@EntityID
 					and a.GroupName=x.GroupName
 					and a.EntityID=x.EntityID
 
 			Insert Into [pro].[ProductGroupsDetail]
 				(GroupID,GroupName,EntityID,Include,UpdUser)
-				Select x.GroupID,x.GroupName,x.EntityID,
+				Select @EntityID,x.GroupName,x.EntityID,
 					Include=case when x.Include='True' then 1
 						when x.Exclude='True' then 0 end,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (GroupID int,GroupName varchar(30),
-						EntityID int,Include varchar(5),Exclude varchar(5)) x
-					Left Outer Join [pro].[ProductGroupsDetail] y On x.GroupID=y.GroupID
+					With (GroupName varchar(30),EntityID int,
+						Include varchar(5),Exclude varchar(5)) x
+					Left Outer Join [pro].[ProductGroupsDetail] y On y.GroupID=@EntityID
 						and x.GroupName=y.GroupName
 						and x.EntityID=y.EntityID
 					Where case 

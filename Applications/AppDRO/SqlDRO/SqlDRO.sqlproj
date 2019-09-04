@@ -243,6 +243,7 @@
     <None Include="7-Functions\sal\pur.ufnGetUserRestrictions.sql" />
     <None Include="6-Views\dbo\dbo.vUsersAccessFilters.sql" />
     <None Include="7-Functions\pro\pro.ufnGetProductGroups.sql" />
+    <None Include="7-Functions\sal\sal.ufnGetCustomerGroups.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

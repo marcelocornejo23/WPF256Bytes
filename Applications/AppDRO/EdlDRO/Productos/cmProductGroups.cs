@@ -7,22 +7,41 @@ using System.Threading.Tasks;
 namespace EdlDRO
 {
     #region cmCrudProductGroup
-    public class cmCrudProductGroup : EdlERP.cmEntityGroup
+    public class cmCrudProductGroup : EdlERP.cmCrudEntityGroup
     {
-        public Edl256.FullObservableCollection<EdlDRO.AlfaBeta.dgLaboratory> Laboratories = new Edl256.FullObservableCollection<EdlDRO.AlfaBeta.dgLaboratory>();
-        public Edl256.FullObservableCollection<EdlDRO.AlfaBeta.dgDrug> Drugs = new Edl256.FullObservableCollection<EdlDRO.AlfaBeta.dgDrug>();
-        public Edl256.FullObservableCollection<EdlDRO.dgProductType> ProductTypes = new Edl256.FullObservableCollection<EdlDRO.dgProductType>();
-        public Edl256.FullObservableCollection<EdlDRO.dgConservationTemp> ConservationTemps = new Edl256.FullObservableCollection<EdlDRO.dgConservationTemp>();
-        public Edl256.FullObservableCollection<EdlERP.dgAmountGroup> AmountGroups = new Edl256.FullObservableCollection<EdlERP.dgAmountGroup>();
+        public Edl256.FullObservableCollection<EdlERP.dgEntityGroup> Laboratories = new Edl256.FullObservableCollection<EdlERP.dgEntityGroup>();
+        public Edl256.FullObservableCollection<EdlERP.dgEntityGroup> Drugs = new Edl256.FullObservableCollection<EdlERP.dgEntityGroup>();
+
+        public cmCrudProductGroup()
+        {
+            Laboratories.CollectionChanged += Laboratories_CollectionChanged;
+            Laboratories.CollectionChanged += Drugs_CollectionChanged;
+        }
+
+        private void Laboratories_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            SetDetail();
+        }
+        private void Drugs_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            SetDetail();
+        }
+
+        #region SetDetail
+        public override void SetDetail()
+        {
+            base.SetDetail();
+            Detail.AddRange(Laboratories.Where(x => x.Include != null));
+            Detail.AddRange(Drugs.Where(x => x.Include != null));
+        }
+        #endregion
 
         #region ResetList
         public override void ResetList()
         {
+            base.ResetList();
             if (Laboratories != null) Laboratories.Clear();
             if (Drugs != null) Drugs.Clear();
-            if (ProductTypes != null) ProductTypes.Clear();
-            if (ConservationTemps != null) ConservationTemps.Clear();
-            if (AmountGroups != null) AmountGroups.Clear();
         }
         #endregion
     }
