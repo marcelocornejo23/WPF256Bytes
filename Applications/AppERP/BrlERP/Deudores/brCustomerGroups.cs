@@ -182,11 +182,9 @@ namespace BrlERP
                 oEnt.SetDetail();
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEnt);
                 string XmlPath = oEnt.GetType().Name;
-                //string XmlPathGroupsDetail = XmlPath + "/Detail/dgEntityGroup";
-                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEnt.Detail);
-                string XmlPathGroupsDetail = "ArrayOfDgEntityGroup/dgEntityGroup";
+                string XmlPathGroupsDetail = XmlPath + "/Detail/dgEntityGroup";
                 Flag = oDal.UpdData(XmlPath, XmlEntity,
-                    XmlPathGroupsDetail, XmlCollection, UserLog);
+                    XmlPathGroupsDetail, UserLog);
             }
             catch (Exception ex)
             {

@@ -129,12 +129,25 @@ namespace EdlERP
     }
     #endregion
 
+    #region dgEntityGroup
+    public class dgEntityDetail
+    {
+        public string GroupName { get; set; }
+        public int EntityID { get; set; }
+        public string EntityName { get; set; }
+        public bool? Include { get; set; }
+        public bool? Exclude { get; set; }
+
+    }
+    #endregion
+
     #region cmCrudEntityGroup
     public class cmCrudEntityGroup: cmEntityGroup
     {
         public Edl256.FullObservableCollection<dgEntityGroup> Groups = new Edl256.FullObservableCollection<dgEntityGroup>();
         public Edl256.FullObservableCollection<dgEntityGroup> Entities = new Edl256.FullObservableCollection<dgEntityGroup>();
-        public Edl256.FullObservableCollection<dgEntityGroup> Detail = new Edl256.FullObservableCollection<dgEntityGroup>();
+        public List<dgEntityDetail> Detail = new List<dgEntityDetail>();
+        //public Edl256.FullObservableCollection<dgEntityGroup> Detail = new Edl256.FullObservableCollection<dgEntityGroup>();
 
         public cmCrudEntityGroup()
         {
@@ -155,7 +168,7 @@ namespace EdlERP
         public virtual void SetDetail()
         {
             Detail.Clear();
-            Detail.AddRange(Groups.Where(x => x.Include != null));
+            Detail.AddRange(Groups.Where(x => x.Include != null).ToList());
             Detail.AddRange(Entities.Where(x => x.Include != null));
         }
         #endregion

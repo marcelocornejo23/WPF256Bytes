@@ -108,7 +108,7 @@ namespace DalERP
 
         #region UpdData
         public int UpdData(string XmlPath, string XmlEntity,
-            string XmlPathGroupsDetail, string XmlCollection, string UserLog)
+            string XmlPathGroupsDetail, string UserLog)
         {
             int Flag = -1;
             try
@@ -120,7 +120,6 @@ namespace DalERP
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
                 oCmd.Parameters.Add("@XmlPathGroupsDetail", SqlDbType.VarChar).Value = XmlPathGroupsDetail;
-                oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

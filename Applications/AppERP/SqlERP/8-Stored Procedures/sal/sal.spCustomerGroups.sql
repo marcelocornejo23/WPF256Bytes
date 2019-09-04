@@ -237,7 +237,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[sal].[CustomerGroups]'
-		Set @Columns='GroupID,name,active,,upduser,upddate,creuser,credate' 
+		Set @Columns='GroupID,name,active,enabled,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
