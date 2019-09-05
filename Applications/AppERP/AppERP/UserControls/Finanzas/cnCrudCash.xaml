@@ -64,8 +64,8 @@
                 <DataGridTextColumn Binding="{Binding DocTypName}" 
                     Header="COMPROBANTE" Width="248" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding Active}" IsReadOnly="False"                  
-                    Header="ACT" Width="30"/>
+                <DataGridCheckBoxColumn Header="ACT" Width="30"
+                    Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>
     </Grid>

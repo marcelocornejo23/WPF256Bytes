@@ -77,11 +77,11 @@
                 <DataGridTextColumn Header="O" Width="8" 
                     Binding="{Binding Flag}" IsReadOnly="True"
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsVisible}" 
+                <DataGridCheckBoxColumn Binding="{Binding IsVisible, UpdateSourceTrigger=PropertyChanged}" 
                     Header="VIS" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsEnabled}" 
+                <DataGridCheckBoxColumn Binding="{Binding IsEnabled, UpdateSourceTrigger=PropertyChanged}" 
                     Header="HAB" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsShortCut}" 
+                <DataGridCheckBoxColumn Binding="{Binding IsShortCut, UpdateSourceTrigger=PropertyChanged}" 
                     Header="ACC" Width="30" IsReadOnly="False"/>
                 <cc:dgTemplateColumn Header="NIVEL" Width="92">
                     <DataGridTemplateColumn.CellTemplate>
@@ -116,17 +116,17 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                    <DataGridCheckBoxColumn Binding="{Binding IsEnabledQ}" 
+                <DataGridCheckBoxColumn Binding="{Binding IsEnabledQ, UpdateSourceTrigger=PropertyChanged}" 
                     Header="CON" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding IsEnabledR}" 
+                <DataGridCheckBoxColumn Binding="{Binding IsEnabledR, UpdateSourceTrigger=PropertyChanged}" 
                     Header="REP" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding IsEnabledI}" 
+                <DataGridCheckBoxColumn Binding="{Binding IsEnabledI, UpdateSourceTrigger=PropertyChanged}" 
                     Header="ALT" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding IsEnabledU}" 
+                <DataGridCheckBoxColumn Binding="{Binding IsEnabledU, UpdateSourceTrigger=PropertyChanged}" 
                     Header="MOD" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding IsEnabledS}" 
+                <DataGridCheckBoxColumn Binding="{Binding IsEnabledS, UpdateSourceTrigger=PropertyChanged}" 
                     Header="EST" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsEnabledD}" 
+                <DataGridCheckBoxColumn Binding="{Binding IsEnabledD, UpdateSourceTrigger=PropertyChanged}" 
                     Header="ELI" Width="30" IsReadOnly="False"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>

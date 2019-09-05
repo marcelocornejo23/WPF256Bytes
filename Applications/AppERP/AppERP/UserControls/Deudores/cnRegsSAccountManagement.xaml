@@ -136,7 +136,7 @@
                     <DataGridTextColumn Binding="{Binding AmountDeu, StringFormat={}{0:0,0.00;-0,0.00;#}}" 
                         Header="PENDIENTE" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridCheckBoxColumn Binding="{Binding Selected}" 
+                    <DataGridCheckBoxColumn Binding="{Binding Selected, UpdateSourceTrigger=PropertyChanged}" 
                         Header="SEL" Width="30" IsReadOnly="False"/>
                     <DataGridTextColumn Binding="{Binding Flag}" 
                         Header="E" Width="15" IsReadOnly="True"

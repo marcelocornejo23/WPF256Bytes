@@ -90,9 +90,9 @@
                             <DataGridTextColumn Binding="{Binding Tray, ValidatesOnExceptions=True, StringFormat ='{}{00:00}'}"
                                 Header="BAND" Width="30" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <DataGridCheckBoxColumn Binding="{Binding Active}" 
+                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
                                 Header="ACT" Width="30" IsReadOnly="False"/>
-                            <DataGridCheckBoxColumn Binding="{Binding IsPrivate}" 
+                            <DataGridCheckBoxColumn Binding="{Binding IsPrivate, UpdateSourceTrigger=PropertyChanged}" 
                                 Header="PRIV" Width="30" IsReadOnly="False"/>                            
                             <cc:dgTemplateColumn Header="FORMULARIO" Width="150" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>

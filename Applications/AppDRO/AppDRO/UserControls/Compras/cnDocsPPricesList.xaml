@@ -446,9 +446,9 @@
                             <DataGridTextColumn Binding="{Binding Note}" Visibility="Visible"
                                 Header="OBSERVACIONES" Width="200" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridCheckBoxColumn Binding="{Binding Discontinued}" Visibility="Hidden"
+                            <DataGridCheckBoxColumn Binding="{Binding Discontinued, UpdateSourceTrigger=PropertyChanged}" Visibility="Hidden"
                                 Header="DIS" Width="30" IsReadOnly="False"/>
-                            <DataGridCheckBoxColumn Binding="{Binding IvaExento}" Visibility="Hidden"
+                            <DataGridCheckBoxColumn Binding="{Binding IvaExento, UpdateSourceTrigger=PropertyChanged}" Visibility="Hidden"
                                 Header="IEX" Width="30" IsReadOnly="False"/>
                             <DataGridTextColumn Binding="{Binding DatVar1}" Visibility="Hidden" 
                                 Header="DATOS VARIOS 1" Width="200" IsReadOnly="True"
@@ -634,8 +634,8 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridCheckBoxColumn Binding="{Binding UpdPrice}" 
-                                Header="ACT" Width="30" IsReadOnly="False"/>
+                            <DataGridCheckBoxColumn Binding="{Binding UpdPrice, UpdateSourceTrigger=PropertyChanged}" 
+                                Header="ACT" Width="30"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>                    
                     <dro:ucDocViewsPPrice x:Name="DocViewP" Grid.Row="1"

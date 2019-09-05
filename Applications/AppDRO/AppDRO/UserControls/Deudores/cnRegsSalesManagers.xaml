@@ -39,7 +39,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding Active}" Header="ACT"
+                <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" Header="ACT"
                     IsReadOnly="False"  Width="40"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>

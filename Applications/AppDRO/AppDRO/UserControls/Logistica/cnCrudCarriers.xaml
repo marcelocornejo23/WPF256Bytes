@@ -164,7 +164,7 @@
                                 EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                             </DataGridTextColumn>
-                            <DataGridCheckBoxColumn Binding="{Binding Active}" 
+                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
                                 Header="ACT" Width="40" IsReadOnly="False"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>                    

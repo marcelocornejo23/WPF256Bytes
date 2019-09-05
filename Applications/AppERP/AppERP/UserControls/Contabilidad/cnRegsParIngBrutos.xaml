@@ -39,7 +39,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding AgentPer}"                   
+                <DataGridCheckBoxColumn Binding="{Binding AgentPer, UpdateSourceTrigger=PropertyChanged}"                   
                     Header="AGE PER" Width="30" IsReadOnly="False"/>
                 <cc:dgTemplateColumn Header="TASA INSC" Width="40">
                     <DataGridTemplateColumn.CellTemplate>
@@ -92,8 +92,8 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>                
-                <DataGridCheckBoxColumn Binding="{Binding AgentRet}"                   
+                </cc:dgTemplateColumn>
+                <DataGridCheckBoxColumn Binding="{Binding AgentRet, UpdateSourceTrigger=PropertyChanged}"                   
                     Header="AGE RET" Width="30" IsReadOnly="False"/>
                 <cc:dgTemplateColumn Header="TASA INSC" Width="40">
                     <DataGridTemplateColumn.CellTemplate>
@@ -147,9 +147,9 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding ExentPer}"                   
+                <DataGridCheckBoxColumn Binding="{Binding ExentPer, UpdateSourceTrigger=PropertyChanged}"                   
                     Header="EXE PER" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding ExentRet}"                   
+                <DataGridCheckBoxColumn Binding="{Binding ExentRet, UpdateSourceTrigger=PropertyChanged}"                   
                     Header="EXE RET" Width="30" IsReadOnly="False"/>
                 <cc:dgTemplateColumn Header="PERCEPCIONES PASIVO (FV)" 
                                      Width="240" IsReadOnly="False">
@@ -185,7 +185,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding Adelanto}"                   
+                <DataGridCheckBoxColumn Binding="{Binding Adelanto, UpdateSourceTrigger=PropertyChanged}"                   
                     Header="ADELANTO" Width="30" IsReadOnly="False"/>                
                 <cc:dgTemplateColumn Header="TASA" Width="40">
                     <DataGridTemplateColumn.CellTemplate>

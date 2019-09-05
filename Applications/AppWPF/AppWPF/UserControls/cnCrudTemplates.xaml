@@ -121,33 +121,33 @@
                         Header=" VAL WID" Width="30" 
                         EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridCheckBoxColumn Binding="{Binding ValBinding}" 
+                    <DataGridCheckBoxColumn Binding="{Binding ValBinding, UpdateSourceTrigger=PropertyChanged}" 
                         HeaderStyle="{DynamicResource DatagridColumnHeaderAlterWrapStyle}"  
                         Header="  VAL BIND" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding CntAddRow}" 
+                    <DataGridCheckBoxColumn Binding="{Binding CntAddRow, UpdateSourceTrigger=PropertyChanged}" 
                         HeaderStyle="{DynamicResource DatagridColumnHeaderAlterWrapStyle}"                                         
                         Header="ADD ROW" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding CntVerticalOrientation}" 
+                    <DataGridCheckBoxColumn Binding="{Binding CntVerticalOrientation, UpdateSourceTrigger=PropertyChanged}" 
                         HeaderStyle="{DynamicResource DatagridColumnHeaderAlterWrapStyle}"                                          
                         Header="VER ORI" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding CntIsRequired}" 
+                    <DataGridCheckBoxColumn Binding="{Binding CntIsRequired, UpdateSourceTrigger=PropertyChanged}" 
                         HeaderStyle="{DynamicResource DatagridColumnHeaderAlterWrapStyle}"                                          
                         Header="  IS REQ" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding CntIsGridQuery}" 
+                    <DataGridCheckBoxColumn Binding="{Binding CntIsGridQuery, UpdateSourceTrigger=PropertyChanged}" 
                         HeaderStyle="{DynamicResource DatagridColumnHeaderAlterWrapStyle}"                                          
                         Header="  IS QUE" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding CntIsReadOnly}" 
+                    <DataGridCheckBoxColumn Binding="{Binding CntIsReadOnly, UpdateSourceTrigger=PropertyChanged}" 
                         HeaderStyle="{DynamicResource DatagridColumnHeaderAlterWrapStyle}"  
                         Header="READ ONLY" Width="30" IsReadOnly="False"/>
-                    <DataGridTextColumn Binding="{Binding TxtMaxLength, ValidatesOnExceptions=True}" 
+                    <DataGridTextColumn Binding="{Binding TxtMaxLength, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" 
                         Header=" TXT  MAX" Width="30" 
                         EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding TxtStringFormatEnabled, ValidatesOnExceptions=True}" 
+                    <DataGridTextColumn Binding="{Binding TxtStringFormatEnabled, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" 
                         Header="  TXT  ENAB" Width="50" 
                         EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding TxtStringFormatDisabled, ValidatesOnExceptions=True}" 
+                    <DataGridTextColumn Binding="{Binding TxtStringFormatDisabled, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" 
                         Header="  TXT  DISAB" Width="50" 
                         EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
@@ -171,7 +171,7 @@
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
 
-                    <DataGridTextColumn Binding="{Binding CntTipNote, ValidatesOnExceptions=True}" 
+                    <DataGridTextColumn Binding="{Binding CntTipNote, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}" 
                         HeaderStyle="{DynamicResource DatagridColumnHeaderAlterWrapStyle}" 
                         Header="TIPNOTE" Width="200" 
                         EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"

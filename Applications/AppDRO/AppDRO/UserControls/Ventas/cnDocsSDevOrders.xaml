@@ -369,7 +369,7 @@
                             <DataGridTextColumn Binding="{Binding ExpDate}"
                                     Header="VTO" Width="40" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridCheckBoxColumn Binding="{Binding SntInf}"
+                            <DataGridCheckBoxColumn Binding="{Binding SntInf, UpdateSourceTrigger=PropertyChanged}"
                                     Header="SNT" Width="20"
                                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <cc:dgTemplateColumn Header="TRANSACCION" Width="80">

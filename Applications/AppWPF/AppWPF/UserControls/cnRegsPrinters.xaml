@@ -92,9 +92,9 @@
                         <Binding Path="MacAddress" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
-                <DataGridCheckBoxColumn Binding="{Binding Maintenance}" 
+                <DataGridCheckBoxColumn Binding="{Binding Maintenance, UpdateSourceTrigger=PropertyChanged}" 
                     Header="MAN" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding Active}" 
+                <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
                     Header="ACT" Width="30" IsReadOnly="False"/>                
             </DataGrid.Columns>
         </cc:ceDataGrid>

@@ -47,16 +47,16 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Name}" 
                     Header="COMPROBANTE" Width="250" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
-                <DataGridCheckBoxColumn Binding="{Binding StdD}" IsReadOnly="False"                  
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridCheckBoxColumn Binding="{Binding StdD, UpdateSourceTrigger=PropertyChanged}"                   
                     Header="REG" Width="30"/>
-                <DataGridCheckBoxColumn Binding="{Binding StdR}" IsReadOnly="False"                  
+                <DataGridCheckBoxColumn Binding="{Binding StdR, UpdateSourceTrigger=PropertyChanged}"                   
                     Header="RET" Width="30"/>
-                <DataGridCheckBoxColumn Binding="{Binding StdP}" IsReadOnly="False"                  
+                <DataGridCheckBoxColumn Binding="{Binding StdP, UpdateSourceTrigger=PropertyChanged}"                  
                     Header="PRO" Width="30"/>
-                <DataGridCheckBoxColumn Binding="{Binding StdC}" IsReadOnly="False"                  
+                <DataGridCheckBoxColumn Binding="{Binding StdC, UpdateSourceTrigger=PropertyChanged}"                 
                     Header="CAN" Width="30"/>
-                <DataGridCheckBoxColumn Binding="{Binding StdA}" IsReadOnly="False"                  
+                <DataGridCheckBoxColumn Binding="{Binding StdA, UpdateSourceTrigger=PropertyChanged}"                  
                     Header="ANU" Width="30"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>        

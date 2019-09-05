@@ -64,11 +64,11 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding GroupCode}"  
                     Header="CODIGO" Width="50" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
-                <DataGridTextColumn Binding="{Binding GroupName}" 
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding GroupName, UpdateSourceTrigger=PropertyChanged}" 
                     Header="DESCRIPCION" Width="350" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding UnLocked}" 
+                <DataGridCheckBoxColumn Binding="{Binding UnLocked, UpdateSourceTrigger=PropertyChanged}" 
                     Header="INC" Width="30" IsReadOnly="False"/>
                 <DataGridCheckBoxColumn Binding="{Binding Locked}" 
                     Header="EXEC" Width="30" IsReadOnly="False"/>

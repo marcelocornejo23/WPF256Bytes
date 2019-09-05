@@ -49,8 +49,8 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding LTypeName}"
                     Header="TIPO" Width="130" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
-                <DataGridCheckBoxColumn Binding="{Binding Active}" IsReadOnly="False"                    
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"                    
                     Header="ACT" Width="40"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>

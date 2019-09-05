@@ -229,11 +229,11 @@
                                             Header="PRESENTACION" Width="140" IsReadOnly="True"
                                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
 
-                            <DataGridCheckBoxColumn Binding="{Binding Serialized}" 
+                            <DataGridCheckBoxColumn Binding="{Binding Serialized, UpdateSourceTrigger=PropertyChanged}" 
                                         Header="SER" Width="20" IsReadOnly="True"/>
-                            <DataGridCheckBoxColumn Binding="{Binding Labelled}" 
+                            <DataGridCheckBoxColumn Binding="{Binding Labelled, UpdateSourceTrigger=PropertyChanged}" 
                                         Header="ETI" Width="20" IsReadOnly="True"/>
-                            <DataGridCheckBoxColumn Binding="{Binding SNTInf}" 
+                            <DataGridCheckBoxColumn Binding="{Binding SNTInf, UpdateSourceTrigger=PropertyChanged}" 
                                         Header="SNT" Width="20" IsReadOnly="True"/>
 
                             <cc:dgTemplateColumn Header="LOTE" Width="130" IsReadOnly="False">

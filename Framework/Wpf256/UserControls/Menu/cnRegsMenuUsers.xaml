@@ -74,7 +74,7 @@
                 <DataGridTextColumn Binding="{Binding MenuName}" 
                     Header="MENU" Width="235" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding IsOpen}" 
+                <DataGridCheckBoxColumn Binding="{Binding IsOpen, UpdateSourceTrigger=PropertyChanged}" 
                     Header="ABR" Width="30" IsReadOnly="False"/>                
             </DataGrid.Columns>
         </cc:ceDataGrid>

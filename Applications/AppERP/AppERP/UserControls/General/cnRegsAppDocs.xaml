@@ -125,15 +125,15 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
 
-                <DataGridCheckBoxColumn Binding="{Binding PDFPrinter}" 
+                <DataGridCheckBoxColumn Binding="{Binding PDFPrinter, UpdateSourceTrigger=PropertyChanged}" 
                     Header="PDF" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding PrintPreview}" 
+                <DataGridCheckBoxColumn Binding="{Binding PrintPreview, UpdateSourceTrigger=PropertyChanged}" 
                     Header="VIS" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding PrintAfterInsert}" 
+                <DataGridCheckBoxColumn Binding="{Binding PrintAfterInsert, UpdateSourceTrigger=PropertyChanged}" 
                     Header="IDN" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding PrintAfterEdit}" 
+                <DataGridCheckBoxColumn Binding="{Binding PrintAfterEdit, UpdateSourceTrigger=PropertyChanged}" 
                     Header="IDE" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding SendEMail}" 
+                <DataGridCheckBoxColumn Binding="{Binding SendEMail, UpdateSourceTrigger=PropertyChanged}" 
                     Header="NOT" Width="30" IsReadOnly="False"/>                
             </DataGrid.Columns>
         </cc:ccDataGrid>

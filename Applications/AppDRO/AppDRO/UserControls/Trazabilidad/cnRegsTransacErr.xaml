@@ -222,7 +222,7 @@
                     <DataGridTextColumn Binding="{Binding ErrMsg}" 
                             Header="MENSAJE DE ERROR" Width="338" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <DataGridCheckBoxColumn Binding="{Binding Process}" 
+                    <DataGridCheckBoxColumn Binding="{Binding Process, UpdateSourceTrigger=PropertyChanged}" 
                             Header="SEL" Width="30" IsReadOnly="False"/>
                     <DataGridTextColumn Header="E" Width="10" IsReadOnly="True"
                         Binding="{Binding Flag}" 

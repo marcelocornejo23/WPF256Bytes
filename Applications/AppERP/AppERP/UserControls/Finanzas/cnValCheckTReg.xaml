@@ -42,7 +42,7 @@
                 <DataGridTextColumn Binding="{Binding City}" 
                     Header="PLAZA" Width="54" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding Own}" 
+                <DataGridCheckBoxColumn Binding="{Binding Own, UpdateSourceTrigger=PropertyChanged}" 
                     Header="P" Width="20"  
                     CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}"/>                
                 <cc:dgTemplateColumn Header="NUMERO" Width="60">

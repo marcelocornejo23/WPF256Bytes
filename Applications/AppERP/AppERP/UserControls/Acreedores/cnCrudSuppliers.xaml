@@ -40,7 +40,7 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellEditingTemplate>
                         </cc:dgTemplateColumn>
-                        <DataGridCheckBoxColumn Binding="{Binding Active}" IsReadOnly="False" 
+                        <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="False" 
                             CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}"
                             Header="ACT" Width="30"/>
                     </DataGrid.Columns>
@@ -215,7 +215,7 @@
                             <DataGridTextColumn Binding="{Binding City}" 
                                 Header="LOCALIDAD" Width="183" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridCheckBoxColumn Binding="{Binding IsDefault}" IsReadOnly="False"                  
+                            <DataGridCheckBoxColumn Binding="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="False"                  
                                 Header="DEF" Width="30"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
@@ -310,9 +310,9 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridCheckBoxColumn Binding="{Binding Active}" 
+                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
                                 Header="ACT" Width="30" IsReadOnly="False"/>
-                            <DataGridCheckBoxColumn Binding="{Binding IsDefault}" IsReadOnly="False"                  
+                            <DataGridCheckBoxColumn Binding="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}"                 
                                 Header="DEF" Width="30"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
@@ -468,7 +468,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridCheckBoxColumn Binding="{Binding Active}" 
+                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
                                 Header="ACT" Width="40" IsReadOnly="False"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
@@ -532,7 +532,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgDatePickerColumn>
-                            <DataGridCheckBoxColumn Binding="{Binding Active}" 
+                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
                                 Header="INC" Width="30" IsReadOnly="False"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>

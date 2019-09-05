@@ -104,7 +104,7 @@
                 <DataGridTextColumn Binding="{Binding Name}" 
                     Header="DESCRIPCION DEL PROCESO" Width="300" IsReadOnly="False"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridCheckBoxColumn Binding="{Binding Active}" IsReadOnly="False"                  
+                <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"              
                     Header="ACT" Width="30"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>

@@ -99,13 +99,13 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding PrintCop1}" 
+                <DataGridCheckBoxColumn Binding="{Binding PrintCop1, UpdateSourceTrigger=PropertyChanged}" 
                     Header="O" Width="20"/>
-                <DataGridCheckBoxColumn Binding="{Binding PrintCop2}" 
+                <DataGridCheckBoxColumn Binding="{Binding PrintCop2, UpdateSourceTrigger=PropertyChanged}" 
                     Header="D" Width="20"/>
-                <DataGridCheckBoxColumn Binding="{Binding PrintCop3}"
+                <DataGridCheckBoxColumn Binding="{Binding PrintCop3, UpdateSourceTrigger=PropertyChanged}"
                     Header="T" Width="20"/>
-                <DataGridCheckBoxColumn Binding="{Binding PrintCop4}"
+                <DataGridCheckBoxColumn Binding="{Binding PrintCop4, UpdateSourceTrigger=PropertyChanged}"
                     Header="C" Width="20"/>                
             </DataGrid.Columns>
         </cc:ccDataGrid>
@@ -161,7 +161,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding Print}" 
+                <DataGridCheckBoxColumn Binding="{Binding Print, UpdateSourceTrigger=PropertyChanged}" 
                     Header="I" Width="20"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>

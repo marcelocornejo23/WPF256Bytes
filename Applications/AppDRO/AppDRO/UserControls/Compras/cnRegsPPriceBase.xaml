@@ -176,9 +176,9 @@
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridCheckBoxColumn Binding="{Binding Discontinued}" 
                        Header="DIS" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding TempLack}" 
+                    <DataGridCheckBoxColumn Binding="{Binding TempLack, UpdateSourceTrigger=PropertyChanged}" 
                         Header="FAL" Width="30" IsReadOnly="False"/>
-                    <DataGridTextColumn Binding="{Binding Flag}" 
+                    <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
                         Header="E" Width="8" IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>                    
                 </DataGrid.Columns>

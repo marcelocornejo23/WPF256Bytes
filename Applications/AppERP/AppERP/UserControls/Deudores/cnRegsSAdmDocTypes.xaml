@@ -54,8 +54,8 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding IsRequired}" 
-                    Header="REQ" Width="30" IsReadOnly="False"/>
+                <DataGridCheckBoxColumn Binding="{Binding IsRequired, UpdateSourceTrigger=PropertyChanged}" 
+                    Header="REQ" Width="30"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
     </Grid>

@@ -69,8 +69,8 @@
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Header="FECHA" Width="60"
                     Binding="{Binding UpdDate, StringFormat={}{0:dd/MM/yy}}" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
-                <DataGridCheckBoxColumn Binding="{Binding Process}" 
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridCheckBoxColumn Binding="{Binding Process, UpdateSourceTrigger=PropertyChanged}" 
                     Header="PRO" Width="30" IsReadOnly="False"/>
                 <DataGridTextColumn Binding="{Binding Flag}" 
                     Header="E" Width="10"
