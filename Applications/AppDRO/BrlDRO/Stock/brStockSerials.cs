@@ -12,7 +12,7 @@ namespace BrlDRO
         #region RepStockSerialsAct
         public List<EdlDRO.rpStockSerialAct> RepStockSerialsAct(int ProductID, int BatchID,
                 int StockID, int WareHID, int LaboratoryID, int DrugID,
-                int PTypeID, int CTempID, int ProdGroupID,
+                int PTypeID, int CTempID, int GroupID,
                 string UserLog)
         {
             List<EdlDRO.rpStockSerialAct> oEntities = new List<EdlDRO.rpStockSerialAct>();
@@ -20,7 +20,7 @@ namespace BrlDRO
             {
                 DalDRO.daStockSerials oDal = new DalDRO.daStockSerials();
                 DataTable dt = oDal.RepStockSerialsAct(ProductID, BatchID, StockID, WareHID,
-                    LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID, UserLog);
+                    LaboratoryID, DrugID, PTypeID, CTempID, GroupID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockSerialAct oEntity = new EdlDRO.rpStockSerialAct();

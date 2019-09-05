@@ -65,7 +65,7 @@ namespace AppDRO
                         DrugID.IsEnabled = true;
                         PTypeID.IsEnabled = true;
                         CTempID.IsEnabled = true;
-                        ProdGroupID.IsEnabled = true;
+                        GroupID.IsEnabled = true;
                         break;
                     case 1:
                         OrdersEnabled = false;
@@ -86,7 +86,7 @@ namespace AppDRO
                         DrugID.IsEnabled = false;
                         PTypeID.IsEnabled = false;
                         CTempID.IsEnabled = false;
-                        ProdGroupID.IsEnabled = false;
+                        GroupID.IsEnabled = false;
                         break;
                     case 2:
                         ProductID.Visibility = Visibility.Visible;
@@ -103,7 +103,7 @@ namespace AppDRO
                         DrugID.IsEnabled = true;
                         PTypeID.IsEnabled = true;
                         CTempID.IsEnabled = true;
-                        ProdGroupID.IsEnabled = true;
+                        GroupID.IsEnabled = true;
                         break;
                     default:
                         ProductID.Visibility = Visibility.Visible;
@@ -120,7 +120,7 @@ namespace AppDRO
                         DrugID.IsEnabled = true;
                         PTypeID.IsEnabled = true;
                         CTempID.IsEnabled = true;
-                        ProdGroupID.IsEnabled = true;
+                        GroupID.IsEnabled = true;
                         break;
                 }
             }
@@ -170,7 +170,7 @@ namespace AppDRO
                                 #region StockUniPro
                                 List<EdlDRO.rpStockUniPro> oCol0 = oBiz.RepStocksUniWPro(obj.Report, obj.Detail, obj.Filter,
                                     obj.ProductID, obj.BatchID, obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID,
-                                    obj.PTypeID, obj.CTempID, obj.ProdGroupID, obj.DateIni, obj.DateEnd,
+                                    obj.PTypeID, obj.CTempID, obj.GroupID, obj.DateIni, obj.DateEnd,
                                     Wpf256.bcApplication._UserLog);
                                 var SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
                                     ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
@@ -222,7 +222,7 @@ namespace AppDRO
                                 #region StockUniExp
                                 List<EdlDRO.rpStockUniExp> oCol1 = oBiz.RepStocksUniWExp(obj.Report, obj.Detail, obj.Filter,
                                     obj.ProductID, obj.BatchID, obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID,
-                                    obj.PTypeID, obj.CTempID, obj.ProdGroupID, obj.DateIni, obj.DateEnd,
+                                    obj.PTypeID, obj.CTempID, obj.GroupID, obj.DateIni, obj.DateEnd,
                                     Wpf256.bcApplication._UserLog);
                                 var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
                                     ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x=>x.ExpDate);
@@ -274,7 +274,7 @@ namespace AppDRO
                                 #region StockUniBat
                                 List<EdlDRO.rpStockUniBat> oCol2 = oBiz.RepStocksUniWBat(obj.Report, obj.Detail, obj.Filter,
                                     obj.ProductID, obj.BatchID, obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID,
-                                    obj.PTypeID, obj.CTempID, obj.ProdGroupID, obj.DateIni, obj.DateEnd,
+                                    obj.PTypeID, obj.CTempID, obj.GroupID, obj.DateIni, obj.DateEnd,
                                     Wpf256.bcApplication._UserLog);
                                 var SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
                                     ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
@@ -332,7 +332,7 @@ namespace AppDRO
                                 #region StockValPro
                                 List<EdlDRO.rpStockValPro> oCol0 = oBiz.RepStocksValWPro(obj.Report, obj.Detail, obj.Filter,
                                     obj.ProductID, obj.BatchID, obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID,
-                                    obj.PTypeID, obj.CTempID, obj.ProdGroupID, obj.DateIni, obj.DateEnd,
+                                    obj.PTypeID, obj.CTempID, obj.GroupID, obj.DateIni, obj.DateEnd,
                                     Wpf256.bcApplication._UserLog);
                                 var SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
                                     ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
@@ -386,7 +386,7 @@ namespace AppDRO
                                 #region StockValExp
                                 List<EdlDRO.rpStockValExp> oCol1 = oBiz.RepStocksValWExp(obj.Report, obj.Detail, obj.Filter,
                                     obj.ProductID, obj.BatchID, obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID,
-                                    obj.PTypeID, obj.CTempID, obj.ProdGroupID, obj.DateIni, obj.DateEnd,
+                                    obj.PTypeID, obj.CTempID, obj.GroupID, obj.DateIni, obj.DateEnd,
                                     Wpf256.bcApplication._UserLog);
                                 var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
                                     ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
@@ -441,7 +441,7 @@ namespace AppDRO
                                 #region StockValBat
                                 List<EdlDRO.rpStockValBat> oCol2 = oBiz.RepStocksValWBat(obj.Report, obj.Detail, obj.Filter,
                                     obj.ProductID, obj.BatchID, obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID,
-                                    obj.PTypeID, obj.CTempID, obj.ProdGroupID, obj.DateIni, obj.DateEnd,
+                                    obj.PTypeID, obj.CTempID, obj.GroupID, obj.DateIni, obj.DateEnd,
                                     Wpf256.bcApplication._UserLog);
                                 var SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
                                     ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);

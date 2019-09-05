@@ -14,7 +14,7 @@ namespace DalDRO
         public DataTable RepStockExpsPro(string ExpIni, string ExpEnd,
             int StockID, int WareHID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID, 
-            int ProdGroupID, int ProductID, string UserLog)
+            int GroupID, int ProductID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -31,7 +31,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
                 oCmd.Parameters.Add("@CTempID", SqlDbType.TinyInt).Value = CTempID;
-                oCmd.Parameters.Add("@ProdGroupID", SqlDbType.Int).Value = ProdGroupID;
+                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
@@ -64,7 +64,7 @@ namespace DalDRO
         public DataTable RepStockExpsSer(string ExpIni, string ExpEnd,
             int StockID, int WareHID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
-            int ProdGroupID, int ProductID, string UserLog)
+            int GroupID, int ProductID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -81,7 +81,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
                 oCmd.Parameters.Add("@CTempID", SqlDbType.TinyInt).Value = CTempID;
-                oCmd.Parameters.Add("@ProdGroupID", SqlDbType.Int).Value = ProdGroupID;
+                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try

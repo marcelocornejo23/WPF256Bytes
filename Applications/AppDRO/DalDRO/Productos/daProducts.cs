@@ -62,7 +62,7 @@ namespace DalDRO
 
         #region RepData
         public DataTable RepData(int Filter, int LaboratoryID, int DrugID, 
-            int PTypeID, int CTempID, int ProdGroupID, string UserLog)
+            int PTypeID, int CTempID, int GroupID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -76,7 +76,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
                 oCmd.Parameters.Add("@CTempID", SqlDbType.TinyInt).Value = CTempID;
-                oCmd.Parameters.Add("@ProdGroupID", SqlDbType.TinyInt).Value = ProdGroupID;
+                oCmd.Parameters.Add("@GroupID", SqlDbType.TinyInt).Value = GroupID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

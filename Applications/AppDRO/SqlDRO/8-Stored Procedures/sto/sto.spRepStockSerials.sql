@@ -299,7 +299,7 @@ Create Procedure [sto].[uspRepStockSerialsAct]
 	@StockID tinyint,@WareHID tinyint,
 	@LaboratoryID int,@DrugID int,
 	@PTypeID tinyint,@CTempID tinyint,
-	@ProdGroupID tinyint,
+	@GroupID tinyint,
 	@UserLog varchar(20)
 )
 As
@@ -332,6 +332,7 @@ Begin
 				and (@DrugID=0 or @DrugID=b.DrugID or (@DrugID=10000 and g.Name Is Null))
 				and (@PTypeID=0 or @PTypeID=b.PTypeID or (@PTypeID=100 and h.Name Is Null))
 				and (@CTempID=0 or @CTempID=b.CTempID or (@CTempID=100 and i.Name Is Null))
+				and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

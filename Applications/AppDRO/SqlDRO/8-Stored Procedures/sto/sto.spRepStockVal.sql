@@ -9,7 +9,7 @@ Create Procedure [sto].[uspRepStockValWgBat]
 	@StockID tinyint,@WareHID tinyint,
 	@LaboratoryID int,@DrugID int,
 	@PTypeID tinyint,@CTempID tinyint,
-	@ProdGroupID tinyint,
+	@GroupID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -43,6 +43,7 @@ Begin
 			and (@DrugID=0 or @DrugID=b.DrugID or (@DrugID=10000 and g.Name Is Null))
 			and (@PTypeID=0 or @PTypeID=b.PTypeID or (@PTypeID=100 and h.Name Is Null))
 			and (@CTempID=0 or @CTempID=b.CTempID or (@CTempID=100 and i.Name Is Null))
+			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
 		Group By a.StockID,a.ProductID,b.PPrice,b.UPrice,b.LastCost,b.AverageCost,
 			b.Name,b.Detail,c.Batch,c.ExpDate,d.Name,f.Name,g.Name,h.Name,i.Name
 		Having SUM(Quantity)>0 or @Filter=1
@@ -65,7 +66,7 @@ Create Procedure [sto].[uspRepStockValWhBat]
 	@StockID tinyint,@WareHID tinyint,
 	@LaboratoryID int,@DrugID int,
 	@PTypeID tinyint,@CTempID tinyint,
-	@ProdGroupID tinyint,
+	@GroupID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -101,6 +102,7 @@ Begin
 			and (@DrugID=0 or @DrugID=b.DrugID or (@DrugID=10000 and g.Name Is Null))
 			and (@PTypeID=0 or @PTypeID=b.PTypeID or (@PTypeID=100 and h.Name Is Null))
 			and (@CTempID=0 or @CTempID=b.CTempID or (@CTempID=100 and i.Name Is Null))
+			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
 		Group By a.StockID,a.WareHID,a.ProductID,b.PPrice,b.UPrice,b.LastCost,b.AverageCost,
 			b.Name,b.Detail,c.Batch,c.ExpDate,d.Name,e.Name,f.Name,g.Name,h.Name,i.Name
 		Having SUM(Quantity)>0 or @Filter=1
@@ -124,7 +126,7 @@ Create Procedure [sto].[uspRepStockValWgExp]
 	@StockID tinyint,@WareHID tinyint,
 	@LaboratoryID int,@DrugID int,
 	@PTypeID tinyint,@CTempID tinyint,
-	@ProdGroupID tinyint,
+	@GroupID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -157,6 +159,7 @@ Begin
 			and (@DrugID=0 or @DrugID=b.DrugID or (@DrugID=10000 and g.Name Is Null))
 			and (@PTypeID=0 or @PTypeID=b.PTypeID or (@PTypeID=100 and h.Name Is Null))
 			and (@CTempID=0 or @CTempID=b.CTempID or (@CTempID=100 and i.Name Is Null))
+			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
 		Group By a.StockID,a.ProductID,b.PPrice,b.UPrice,b.LastCost,b.AverageCost,
 			b.Name,b.Detail,c.ExpDate,d.Name,f.Name,g.Name,h.Name,i.Name
 		Having SUM(Quantity)>0 or @Filter=1
@@ -179,7 +182,7 @@ Create Procedure [sto].[uspRepStockValWhExp]
 	@StockID tinyint,@WareHID tinyint,
 	@LaboratoryID int,@DrugID int,
 	@PTypeID tinyint,@CTempID tinyint,
-	@ProdGroupID tinyint,
+	@GroupID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -214,6 +217,7 @@ Begin
 			and (@DrugID=0 or @DrugID=b.DrugID or (@DrugID=10000 and g.Name Is Null))
 			and (@PTypeID=0 or @PTypeID=b.PTypeID or (@PTypeID=100 and h.Name Is Null))
 			and (@CTempID=0 or @CTempID=b.CTempID or (@CTempID=100 and i.Name Is Null))
+			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
 		Group By a.StockID,a.WareHID,a.ProductID,b.PPrice,b.UPrice,b.LastCost,b.AverageCost,
 			b.Name,b.Detail,c.ExpDate,d.Name,e.Name,f.Name,g.Name,h.Name,i.Name
 		Having SUM(Quantity)>0 or @Filter=1
@@ -237,7 +241,7 @@ Create Procedure [sto].[uspRepStockValWgPro]
 	@StockID tinyint,@WareHID tinyint,
 	@LaboratoryID int,@DrugID int,
 	@PTypeID tinyint,@CTempID tinyint,
-	@ProdGroupID tinyint,
+	@GroupID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -269,6 +273,7 @@ Begin
 			and (@DrugID=0 or @DrugID=b.DrugID or (@DrugID=10000 and g.Name Is Null))
 			and (@PTypeID=0 or @PTypeID=b.PTypeID or (@PTypeID=100 and h.Name Is Null))
 			and (@CTempID=0 or @CTempID=b.CTempID or (@CTempID=100 and i.Name Is Null))
+			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
 		Group By a.StockID,a.ProductID,b.PPrice,b.UPrice,b.LastCost,b.AverageCost,
 			b.Name,b.Detail,d.Name,f.Name,g.Name,h.Name,i.Name
 		Having SUM(Quantity)>0 or @Filter=1
@@ -291,7 +296,7 @@ Create Procedure [sto].[uspRepStockValWhPro]
 	@StockID tinyint,@WareHID tinyint,
 	@LaboratoryID int,@DrugID int,
 	@PTypeID tinyint,@CTempID tinyint,
-	@ProdGroupID tinyint,
+	@GroupID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -325,6 +330,7 @@ Begin
 			and (@DrugID=0 or @DrugID=b.DrugID or (@DrugID=10000 and g.Name Is Null))
 			and (@PTypeID=0 or @PTypeID=b.PTypeID or (@PTypeID=100 and h.Name Is Null))
 			and (@CTempID=0 or @CTempID=b.CTempID or (@CTempID=100 and i.Name Is Null))
+			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
 		Group By a.StockID,a.WareHID,a.ProductID,b.PPrice,b.UPrice,b.LastCost,b.AverageCost,
 			b.Name,b.Detail,d.Name,e.Name,f.Name,g.Name,h.Name,i.Name
 		Having SUM(Quantity)>0 or @Filter=1

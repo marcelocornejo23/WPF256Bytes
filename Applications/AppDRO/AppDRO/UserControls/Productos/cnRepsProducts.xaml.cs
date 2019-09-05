@@ -40,7 +40,7 @@ namespace AppDRO
                 EdlDRO.rfProduct obj = (EdlDRO.rfProduct)_oEntContext;
                 BrlDRO.brProducts oBiz = new BrlDRO.brProducts();
                 List<EdlDRO.rpProduct> oCol = oBiz.RepData(obj.Filter, obj.LaboratoryID, obj.DrugID,
-                    obj.PTypeID, obj.CTempID, obj.ProdGroupID, Wpf256.bcApplication._UserLog);
+                    obj.PTypeID, obj.CTempID, obj.GroupID, Wpf256.bcApplication._UserLog);
                 var SortedList = oCol.OrderBy(x => x.Name).ThenBy(x => x.Detail);
                 switch (obj.Orders)
                 {

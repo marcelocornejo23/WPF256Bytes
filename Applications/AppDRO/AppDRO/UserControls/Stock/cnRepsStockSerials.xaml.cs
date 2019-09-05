@@ -58,7 +58,7 @@ namespace AppDRO
                         DrugID.IsEnabled = true;
                         PTypeID.IsEnabled = true;
                         CTempID.IsEnabled = true;
-                        ProdGroupID.IsEnabled = true;
+                        GroupID.IsEnabled = true;
                         break;
                     case 1:
                         OrdersEnabled = false;
@@ -77,7 +77,7 @@ namespace AppDRO
                         DrugID.IsEnabled = false;
                         PTypeID.IsEnabled = false;
                         CTempID.IsEnabled = false;
-                        ProdGroupID.IsEnabled = false;
+                        GroupID.IsEnabled = false;
                         break;
                     default:
                         OrdersEnabled = false;
@@ -96,7 +96,7 @@ namespace AppDRO
                         DrugID.IsEnabled = false;
                         PTypeID.IsEnabled = false;
                         CTempID.IsEnabled = false;
-                        ProdGroupID.IsEnabled = false;
+                        GroupID.IsEnabled = false;
                         break;
                 }
             }
@@ -119,7 +119,7 @@ namespace AppDRO
                     case 0:
                         List<EdlDRO.rpStockSerialAct> oCol0 = oBiz.RepStockSerialsAct(obj.ProductID, obj.BatchID,
                             obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID, obj.PTypeID,
-                            obj.CTempID, obj.ProdGroupID, Wpf256.bcApplication._UserLog);
+                            obj.CTempID, obj.GroupID, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.ProductName).ThenBy(x => x.TraceCode);
                         switch (obj.Orders)
                         {

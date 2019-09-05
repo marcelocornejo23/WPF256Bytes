@@ -19,7 +19,7 @@ CREATE TYPE [pro].[UnitFrac] FROM [int] NOT NULL
 CREATE TYPE [pro].[UnitPack] FROM [int] NOT NULL
 CREATE TYPE [pro].[UnitItem] FROM [int] NOT NULL
 CREATE TYPE [pro].[Fragile] FROM [bit] NOT NULL
-CREATE TYPE [pro].[ProdGroupID] FROM [tinyint] NOT NULL
+CREATE TYPE [pro].[GroupID] FROM [tinyint] NOT NULL
 GO
 
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[pro].[Troquel]' 

@@ -37,7 +37,7 @@
                 Key="Temperatura:" valBinding="true" 
                 valWidth="250" cboUnClassifiedID="100"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboProductGroups Grid.Row="5" x:Name="ProdGroupID" 
+        <my:ccCboProductGroups Grid.Row="5" x:Name="GroupID" 
                 Key="Grupo:" valBinding="true" valWidth="250"
                 cboMaxItemsCollection="99"
                 Style="{DynamicResource RbvComboBoxStyle}"/>        

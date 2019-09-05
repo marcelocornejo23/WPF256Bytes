@@ -12,7 +12,7 @@ namespace DalDRO
     {
         #region RepStockSerialsAct
         public DataTable RepStockSerialsAct(int ProductID, int BatchID, int StockID, int WareHID,
-                int LaboratoryID, int DrugID, int PTypeID, int CTempID, int ProdGroupID,
+                int LaboratoryID, int DrugID, int PTypeID, int CTempID, int GroupID,
                 string UserLog)
         {
             DataTable dt = new DataTable();
@@ -30,7 +30,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
                 oCmd.Parameters.Add("@CTempID", SqlDbType.TinyInt).Value = CTempID;
-                oCmd.Parameters.Add("@ProdGroupID", SqlDbType.Int).Value = ProdGroupID;
+                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

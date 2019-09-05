@@ -44,14 +44,14 @@ namespace BrlDRO
 
         #region RepData
         public List<EdlDRO.rpProduct> RepData(int Filter, int LaboratoryID, int DrugID,
-            int PTypeID, int CTempID, int ProdGroupID, string UserLog)
+            int PTypeID, int CTempID, int GroupID, string UserLog)
         {
             List<EdlDRO.rpProduct> oEntities = new List<EdlDRO.rpProduct>();
             try
             {
                 DalDRO.daProducts oDal = new DalDRO.daProducts();
                 DataTable dt = oDal.RepData(Filter, LaboratoryID, DrugID, 
-                    PTypeID, CTempID, ProdGroupID, UserLog);
+                    PTypeID, CTempID, GroupID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpProduct oEntity = new EdlDRO.rpProduct();

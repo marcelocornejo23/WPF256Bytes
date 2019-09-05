@@ -13,7 +13,7 @@ namespace BrlDRO
         public List<EdlDRO.rpStockUniPro> RepStocksUniWPro(int Report, int Detail, 
             int Filter, int ProductID, int BatchID, int StockID, int WareHID, 
             int LaboratoryID, int DrugID, int PTypeID, int CTempID, 
-            int ProdGroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.rpStockUniPro> oEntities = new List<EdlDRO.rpStockUniPro>();
             try
@@ -23,13 +23,13 @@ namespace BrlDRO
                 if(Detail==0)
                     dt= oDal.RepStockUniWgPro(Report, Filter, ProductID, 
                         BatchID, StockID, WareHID,
-                        LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID,
+                        LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 else
                     dt = oDal.RepStockUniWhPro(Report, Filter, ProductID,
                         BatchID, StockID, WareHID,
-                        LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID,
+                        LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -65,7 +65,7 @@ namespace BrlDRO
         public List<EdlDRO.rpStockUniExp> RepStocksUniWExp(int Report, int Detail,
             int Filter, int ProductID, int BatchID, int StockID, int WareHID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
-            int ProdGroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.rpStockUniExp> oEntities = new List<EdlDRO.rpStockUniExp>();
             try
@@ -75,13 +75,13 @@ namespace BrlDRO
                 if (Detail == 0)
                     dt = oDal.RepStockUniWgExp(Report, Filter, ProductID,
                         BatchID, StockID, WareHID,
-                        LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID,
+                        LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 else
                     dt = oDal.RepStockUniWhExp(Report, Filter, ProductID,
                         BatchID, StockID, WareHID,
-                        LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID,
+                        LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -118,7 +118,7 @@ namespace BrlDRO
         public List<EdlDRO.rpStockUniBat> RepStocksUniWBat(int Report, int Detail,
             int Filter, int ProductID, int BatchID, int StockID, int WareHID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
-            int ProdGroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.rpStockUniBat> oEntities = new List<EdlDRO.rpStockUniBat>();
             try
@@ -128,13 +128,13 @@ namespace BrlDRO
                 if (Detail == 0)
                     dt = oDal.RepStockUniWgBat(Report, Filter, ProductID,
                         BatchID, StockID, WareHID,
-                        LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID,
+                        LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 else
                     dt = oDal.RepStockUniWhBat(Report, Filter, ProductID,
                         BatchID, StockID, WareHID,
-                        LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID,
+                        LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -172,7 +172,7 @@ namespace BrlDRO
         public List<EdlDRO.rpStockValPro> RepStocksValWPro(int Report, int Detail,
             int Filter, int ProductID, int BatchID, int StockID, int WareHID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
-            int ProdGroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.rpStockValPro> oEntities = new List<EdlDRO.rpStockValPro>();
             try
@@ -182,13 +182,13 @@ namespace BrlDRO
                 if (Detail == 0)
                     dt = oDal.RepStockValWgPro(Report, Filter, ProductID,
                         BatchID, StockID, WareHID,
-                        LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID,
+                        LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 else
                     dt = oDal.RepStockValWhPro(Report, Filter, ProductID,
                         BatchID, StockID, WareHID,
-                        LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID,
+                        LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -229,7 +229,7 @@ namespace BrlDRO
         public List<EdlDRO.rpStockValExp> RepStocksValWExp(int Report, int Detail,
             int Filter, int ProductID, int BatchID, int StockID, int WareHID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
-            int ProdGroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.rpStockValExp> oEntities = new List<EdlDRO.rpStockValExp>();
             try
@@ -239,13 +239,13 @@ namespace BrlDRO
                 if (Detail == 0)
                     dt = oDal.RepStockValWgExp(Report, Filter, ProductID,
                         BatchID, StockID, WareHID,
-                        LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID,
+                        LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 else
                     dt = oDal.RepStockValWhExp(Report, Filter, ProductID,
                         BatchID, StockID, WareHID,
-                        LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID,
+                        LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -287,7 +287,7 @@ namespace BrlDRO
         public List<EdlDRO.rpStockValBat> RepStocksValWBat(int Report, int Detail,
             int Filter, int ProductID, int BatchID, int StockID, int WareHID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
-            int ProdGroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.rpStockValBat> oEntities = new List<EdlDRO.rpStockValBat>();
             try
@@ -297,13 +297,13 @@ namespace BrlDRO
                 if (Detail == 0)
                     dt = oDal.RepStockValWgBat(Report, Filter, ProductID,
                         BatchID, StockID, WareHID,
-                        LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID,
+                        LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 else
                     dt = oDal.RepStockValWhBat(Report, Filter, ProductID,
                         BatchID, StockID, WareHID,
-                        LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID,
+                        LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)

@@ -12,7 +12,7 @@ namespace BrlDRO
         #region RepStockExpsPro
         public List<EdlDRO.rpStockExpPro> RepStockÈxpsPro(DateTime DateIni, DateTime DateEnd,
                 int StockID, int WareHID, int LaboratoryID, int DrugID,
-                int PTypeID, int CTempID, int ProdGroupID, int ProductID,
+                int PTypeID, int CTempID, int GroupID, int ProductID,
                 string UserLog)
         {
             List<EdlDRO.rpStockExpPro> oEntities = new List<EdlDRO.rpStockExpPro>();
@@ -21,7 +21,7 @@ namespace BrlDRO
                 DalDRO.daStockExps oDal = new DalDRO.daStockExps();
                 DataTable dt = oDal.RepStockExpsPro(Bdl256.fnHelper.DateToYYMM(DateIni),
                     Bdl256.fnHelper.DateToYYMM(DateEnd), StockID, WareHID,
-                    LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID, ProductID, UserLog);
+                    LaboratoryID, DrugID, PTypeID, CTempID, GroupID, ProductID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockExpPro oEntity = new EdlDRO.rpStockExpPro();
@@ -52,7 +52,7 @@ namespace BrlDRO
         #region RepStockExpsSer
         public List<EdlDRO.rpStockExpSer> RepStockExpsSer(DateTime DateIni, DateTime DateEnd,
                 int StockID, int WareHID, int LaboratoryID, int DrugID,
-                int PTypeID, int CTempID, int ProdGroupID, int ProductID,
+                int PTypeID, int CTempID, int GroupID, int ProductID,
                 string UserLog)
         {
             List<EdlDRO.rpStockExpSer> oEntities = new List<EdlDRO.rpStockExpSer>();
@@ -61,7 +61,7 @@ namespace BrlDRO
                 DalDRO.daStockExps oDal = new DalDRO.daStockExps();
                 DataTable dt = oDal.RepStockExpsSer(Bdl256.fnHelper.DateToYYMM(DateIni),
                     Bdl256.fnHelper.DateToYYMM(DateEnd), StockID, WareHID,
-                    LaboratoryID, DrugID, PTypeID, CTempID, ProdGroupID, ProductID, UserLog);
+                    LaboratoryID, DrugID, PTypeID, CTempID, GroupID, ProductID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockExpSer oEntity = new EdlDRO.rpStockExpSer();
