@@ -174,6 +174,7 @@ namespace AppERP
                         0,
                         item.TotalPagado,
                         item.TotalCancelado,
+                        item.CajaEfectivo,
                         item.Anulado);
                     foreach (EdlERP.Finanzas.enOrdPagoCuentas cta in item.Cuentas)
                     {

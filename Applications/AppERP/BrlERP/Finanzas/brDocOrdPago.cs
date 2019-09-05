@@ -16,6 +16,16 @@ namespace BrlERP.Finanzas
             {
                 foreach (EdlERP.Finanzas.cmDocPaymentsVar item in Payments)
                 {
+                    string cajaEfectivo = "Efectivo:";
+                    foreach (EdlERP.Finanzas.dgCashsBook valor in item.CashsBook)
+                    {
+                        if(valor.Amount>0)
+                        {
+                            cajaEfectivo = valor.CashName.TrimEnd() + ":";
+                            break;
+                        }
+                    }
+
                     #region Header
                     EdlERP.Finanzas.enDocOrdPago Comprobante = new EdlERP.Finanzas.enDocOrdPago()
                     {
@@ -36,6 +46,7 @@ namespace BrlERP.Finanzas
                         ObservacionesCabecera = item.NoteHeader,
                         ObservacionesPie = item.NoteFooter,
                         TotalPagado = item.Amount,
+                        CajaEfectivo = cajaEfectivo,
                         Anulado = item.StdID == "A" ? true : false
                     };
                     BrlERP.Comprobantes.ComprobanteHelper.GetEmpresa(Comprobante);
@@ -122,7 +133,7 @@ namespace BrlERP.Finanzas
                             Tipo = "TRAN",
                             TBankID = valor.TBankID,
                             BankName = valor.BankName,
-                            City = "",
+                            City = valor.TTypeName,
                             Numero = "",
                             Fecha = valor.DocDate,
                             Importe = valor.Amount

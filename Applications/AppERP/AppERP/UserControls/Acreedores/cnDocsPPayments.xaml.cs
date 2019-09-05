@@ -245,6 +245,7 @@ namespace AppERP
                         item.TotalOtrosValores,
                         item.TotalPagado,
                         item.TotalCancelado,
+                        "Efectivo:",
                         item.Anulado);
                     foreach (EdlERP.Acreedores.enOPagoFacturas fac in item.Facturas)
                     {

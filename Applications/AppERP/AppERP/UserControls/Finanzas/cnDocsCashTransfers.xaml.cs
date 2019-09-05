@@ -198,6 +198,7 @@ namespace AppERP
                         0,
                         item.TotalDepositado,
                         0,
+                        item.CajaEfectivo,
                         item.Anulado);
                     foreach (EdlERP.Finanzas.enDepositoValores val in item.Valores)
                     {

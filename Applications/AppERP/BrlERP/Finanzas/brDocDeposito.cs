@@ -36,6 +36,7 @@ namespace BrlERP.Finanzas
                         ObservacionesCabecera = item.NoteHeader,
                         ObservacionesPie = item.NoteFooter,
                         TotalDepositado = item.Amount,
+                        CajaEfectivo = "Efectivo:",
                         Anulado = item.StdID == "A" ? true : false
                     };
                     BrlERP.Comprobantes.ComprobanteHelper.GetEmpresa(Comprobante);

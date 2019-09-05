@@ -110,6 +110,7 @@ namespace EdlERP.Deudores
         public decimal TotalOtrosValores { get; set; }
         public decimal TotalPagado { get; set; }
         public decimal TotalCancelado { get; set; }
+        public string CajaEfectivo { get; set; }
         public bool Anulado { get; set; }
     }
     #endregion

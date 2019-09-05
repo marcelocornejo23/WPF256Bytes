@@ -236,6 +236,7 @@ namespace AppERP
                         item.TotalOtrosValores,
                         item.TotalPagado,
                         item.TotalCancelado,
+                        item.CajaEfectivo,
                         item.Anulado);
                     foreach (EdlERP.Deudores.enReciboFacturas fac in item.Facturas)
                     {

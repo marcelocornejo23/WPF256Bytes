@@ -43,6 +43,7 @@ namespace BrlERP.Deudores
                         ObservacionesCabecera = item.NoteHeader,
                         ObservacionesPie = item.NoteFooter,
                         TotalPagado = item.Amount,
+                        CajaEfectivo="Efectivo:",
                         Anulado = item.StdID == "A" ? true : false
                     };
                     BrlERP.Comprobantes.ComprobanteHelper.GetEmpresa(Comprobante);

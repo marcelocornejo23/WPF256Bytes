@@ -76,6 +76,7 @@ namespace EdlERP.Finanzas
         public decimal TotalValores { get; set; }
         public decimal TotalEfectivo { get; set; }
         public decimal TotalDepositado { get; set; }
+        public string CajaEfectivo { get; set; }
         public bool Anulado { get; set; }
     }
     #endregion

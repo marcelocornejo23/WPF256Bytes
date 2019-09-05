@@ -216,6 +216,7 @@ namespace AppERP
                         item.Valores.Count(),
                         item.TotalDepositado,
                         0,
+                        "Efectivo:",
                         item.Anulado);
                     foreach (EdlERP.Finanzas.enDepositoValores val in item.Valores)
                     {

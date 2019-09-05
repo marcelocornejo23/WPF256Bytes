@@ -538,6 +538,8 @@ namespace AppERP.Reports.Deudores {
             
             private global::System.Data.DataColumn columnTotalCancelado;
             
+            private global::System.Data.DataColumn columnCajaEfectivo;
+            
             private global::System.Data.DataColumn columnAnulado;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -911,6 +913,14 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CajaEfectivoColumn {
+                get {
+                    return this.columnCajaEfectivo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn AnuladoColumn {
                 get {
                     return this.columnAnulado;
@@ -997,6 +1007,7 @@ namespace AppERP.Reports.Deudores {
                         decimal TotalOtrosValores, 
                         decimal TotalPagado, 
                         decimal TotalCancelado, 
+                        string CajaEfectivo, 
                         bool Anulado) {
                 dtComprobanteRow rowdtComprobanteRow = ((dtComprobanteRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
@@ -1042,6 +1053,7 @@ namespace AppERP.Reports.Deudores {
                         TotalOtrosValores,
                         TotalPagado,
                         TotalCancelado,
+                        CajaEfectivo,
                         Anulado};
                 rowdtComprobanteRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtComprobanteRow);
@@ -1107,6 +1119,7 @@ namespace AppERP.Reports.Deudores {
                 this.columnTotalOtrosValores = base.Columns["TotalOtrosValores"];
                 this.columnTotalPagado = base.Columns["TotalPagado"];
                 this.columnTotalCancelado = base.Columns["TotalCancelado"];
+                this.columnCajaEfectivo = base.Columns["CajaEfectivo"];
                 this.columnAnulado = base.Columns["Anulado"];
             }
             
@@ -1197,6 +1210,8 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnTotalPagado);
                 this.columnTotalCancelado = new global::System.Data.DataColumn("TotalCancelado", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTotalCancelado);
+                this.columnCajaEfectivo = new global::System.Data.DataColumn("CajaEfectivo", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCajaEfectivo);
                 this.columnAnulado = new global::System.Data.DataColumn("Anulado", typeof(bool), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnAnulado);
             }
@@ -3491,6 +3506,22 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string CajaEfectivo {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtComprobante.CajaEfectivoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CajaEfectivo\' in table \'dtComprobante\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.CajaEfectivoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool Anulado {
                 get {
                     try {
@@ -4007,6 +4038,18 @@ namespace AppERP.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetTotalCanceladoNull() {
                 this[this.tabledtComprobante.TotalCanceladoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCajaEfectivoNull() {
+                return this.IsNull(this.tabledtComprobante.CajaEfectivoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCajaEfectivoNull() {
+                this[this.tabledtComprobante.CajaEfectivoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
