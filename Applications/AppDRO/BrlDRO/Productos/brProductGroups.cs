@@ -152,7 +152,7 @@ namespace BrlDRO
                         oDrugs.Add(oEntity);
                     }
                 }
-                Entity.Drugs.AddRange(oLaboratories.OrderBy(x => x.EntityName));
+                Entity.Drugs.AddRange(oDrugs.OrderBy(x => x.EntityName));
             }
             catch (Exception ex)
             {

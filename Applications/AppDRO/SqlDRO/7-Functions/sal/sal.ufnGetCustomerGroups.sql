@@ -1,4 +1,49 @@
 ﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[sal].[ufnGetCustomerGroups]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION [sal].[ufnGetCustomerGroups]
+GO
+
+Create Function [sal].[ufnGetCustomerGroups]
+(
+	@GroupID int
+)
+Returns Table
+As
+Return
+(	
+	Select a.CustomerID From [sal].[Customers] a
+		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+		Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+			and ((z.GroupName='CLIENTES' and a.CustomerID=z.EntityID) or  
+				(z.GroupName='FORMAS DE PAGO' and a.PayTypeID=z.EntityID) or 
+				(z.GroupName='TIPOS DE CLIENTES' and a.CustTypeID=z.EntityID) or 
+				(z.GroupName='TIPOS DE VENTAS' and a.InvTypeID=z.EntityID) or 
+				(z.GroupName='REPRESENTANTES COMERCIALES' and a.SPersonID=z.EntityID) or 
+				(z.GroupName='AGENTES DE VENTA' and a.SManagerID=z.EntityID) or 
+				(z.GroupName='AGENTES DE CUENTA' and a.AManagerID=z.EntityID) or 
+				(z.GroupName='LOCALIDADES' and a.CityID=z.EntityID) or
+				(z.GroupName='PROVINCIAS' and b.ProvinceID=z.EntityID))
+			and z.Include=1
+		Where (z.Include Is Not Null OR (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and Include=1)=0)
+			and a.CustomerID Not In (Select a.CustomerID From [sal].[Customers] a
+				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and ((z.GroupName='CLIENTES' and a.CustomerID=z.EntityID) or  
+						(z.GroupName='FORMAS DE PAGO' and a.PayTypeID=z.EntityID) or 
+						(z.GroupName='TIPOS DE CLIENTES' and a.CustTypeID=z.EntityID) or 
+						(z.GroupName='TIPOS DE VENTAS' and a.InvTypeID=z.EntityID) or 
+						(z.GroupName='REPRESENTANTES COMERCIALES' and a.SPersonID=z.EntityID) or 
+						(z.GroupName='AGENTES DE VENTA' and a.SManagerID=z.EntityID) or 
+						(z.GroupName='AGENTES DE CUENTA' and a.AManagerID=z.EntityID) or 
+						(z.GroupName='LOCALIDADES' and a.CityID=z.EntityID) or
+						(z.GroupName='PROVINCIAS' and b.ProvinceID=z.EntityID))
+					and z.Include=0
+				Where z.Include Is Not Null)
+)
+GO
+
+IF EXISTS (SELECT * FROM sysobjects WHERE id = 
 	object_id(N'[sal].[ufnGetCustomerGroupsDetail]') 
     AND xtype IN (N'FN', N'IF', N'TF'))
     DROP FUNCTION [sal].[ufnGetCustomerGroupsDetail]

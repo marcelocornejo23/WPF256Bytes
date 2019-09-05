@@ -123,6 +123,57 @@ namespace AppDRO
         #endregion
     }
 
+    public class dgCboProdGroup : Wpf256.CustomControls.dgComboMul
+    {
+        #region GetList
+        public override void GetList()
+        {
+            BrlDRO.brProducts oBrl = new BrlDRO.brProducts();
+            try
+            {
+                List<EdlDRO.enProduct> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                foreach (EdlDRO.enProduct oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.ProductID,
+                        IdStr = oEntity.ProductID.ToString(),
+                        Name = oEntity.Name.ToString(),
+                        Active = oEntity.Active,
+                        ValStr0 = oEntity.ProductID.ToString(),
+                        ValStr1 = oEntity.Name.ToString(),
+                        ValStr2 = oEntity.Detail.ToString(),
+                        ValInt3 = oEntity.LaboratoryID,
+                        ValStr3 = oEntity.LaboratoryName.ToString(),
+                        ValInt4 = oEntity.DrugID,
+                        ValStr4 = oEntity.DrugName.ToString(),
+                        ValLog0 = oEntity.SNTInf,
+                        ValLog1 = oEntity.Serialized,
+                        ValLog2 = oEntity.Labelled,
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlERP.dgEntityGroup obj = (EdlERP.dgEntityGroup)dgParent.Items[dgParent.SelectedIndex];
+            obj.EntityName = oEntity.ValStr1.Trim()+" "+ oEntity.ValStr2.Trim();
+        }
+        #endregion
+    }
+
     public class ccCboRegProducts : ccCboProducts
     {
         #region ValueChanged

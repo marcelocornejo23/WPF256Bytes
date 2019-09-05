@@ -26,7 +26,7 @@ namespace DalDRO
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetCrudProductGroupsDetail]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pro].[uspGetCrudProductGroupsDetail]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;

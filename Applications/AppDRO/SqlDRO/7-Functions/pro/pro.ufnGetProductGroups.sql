@@ -1,4 +1,39 @@
 ﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[pro].[ufnGetProductGroups]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION [pro].[ufnGetProductGroups]
+GO
+
+Create Function [pro].[ufnGetProductGroups]
+(
+	@GroupID int
+)
+Returns Table
+As
+Return
+(	
+	Select a.ProductID From [pro].[Products] a
+		Left Outer Join [pro].[ProductGroupsDetail] z On z.GroupID=@GroupID
+			and ((z.GroupName='PRODUCTOS' and a.ProductID=z.EntityID) or  
+				(z.GroupName='TIPOS DE CONSERVACION' and a.CTempID=z.EntityID) or 
+				(z.GroupName='TIPOS DE PRODUCTOS' and a.PTypeID=z.EntityID) or 
+				(z.GroupName='LABORATORIOS' and a.LaboratoryID=z.EntityID) or
+				(z.GroupName='DROGAS' and a.DrugID=z.EntityID))
+			and z.Include=1
+		Where (z.Include Is Not Null OR (Select Count(EntityID) From [pro].[ProductGroupsDetail] Where GroupID=@GroupID and Include=1)=0)
+			and a.ProductID Not In (Select a.ProductID From [pro].[Products] a
+				Left Outer Join [pro].[ProductGroupsDetail] z On z.GroupID=@GroupID
+					and ((z.GroupName='PRODUCTOS' and a.ProductID=z.EntityID) or  
+						(z.GroupName='TIPOS DE CONSERVACION' and a.CTempID=z.EntityID) or 
+						(z.GroupName='TIPOS DE PRODUCTOS' and a.PTypeID=z.EntityID) or 
+						(z.GroupName='LABORATORIOS' and a.LaboratoryID=z.EntityID) or
+						(z.GroupName='DROGAS' and a.DrugID=z.EntityID))
+					and z.Include=0
+				Where z.Include Is Not Null)
+)
+GO
+
+IF EXISTS (SELECT * FROM sysobjects WHERE id = 
 	object_id(N'[pro].[ufnGetProductGroupsDetail]') 
     AND xtype IN (N'FN', N'IF', N'TF'))
     DROP FUNCTION [pro].[ufnGetProductGroupsDetail]
@@ -44,7 +79,7 @@ Return
 		b.Include,Exclude=case when b.Include=0 then 1 else null end
 		From [pro].[ProductTypes] a
 		Left Outer Join [pro].[ProductGroupsDetail] b On GroupID=@GroupID
-			and b.GroupName='TIPOS DE COMPRAS'
+			and b.GroupName='TIPOS DE PRODUCTOS'
 			and b.EntityID=a.PTypeID
 	Union
 	Select GroupName='TIPO DE CONSERVACION',OrdNum=2,

@@ -49,6 +49,38 @@ namespace AppDRO
         #endregion
     }
 
+    public class dgCboDrugGroups : Wpf256.CustomControls.dgComboBox
+    {
+        #region GetList
+        public override void GetList()
+        {
+            BrlDRO.AlfaBeta.brDrugs oBrl = new BrlDRO.AlfaBeta.brDrugs();
+            try
+            {
+                List<EdlDRO.AlfaBeta.enDrug> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                foreach (EdlDRO.AlfaBeta.enDrug oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.DrugID,
+                        Name = oEntity.Name.ToString(),
+                        Active = oEntity.Active == oEntity.Active,
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+
     public class dgCboDrugs : Wpf256.CustomControls.dgComboBox
     {
         #region RaiseValueChanged
