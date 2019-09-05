@@ -46,9 +46,8 @@ GO
 
 Create Procedure [sal].[uspUpdCrudCustomerGroupsDetail]
 (
-	@EntityID int,
-	@XmlPath varchar(50),@XmlCollection nvarchar(max),
-		@UserLog varchar(20)
+	@XmlPath varchar(100),@XmlCollection nvarchar(max),
+	@EntityID int,@UserLog varchar(20)
 )
 As
 Begin
@@ -76,13 +75,13 @@ Begin
 				From [sal].[CustomerGroupsDetail] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (GroupName varchar(30),EntityID int,
-						Include varchar(5),Exclude varchar(5)) x
+						[Include] varchar(5),Exclude varchar(5)) x
 				Where a.GroupID=@EntityID
 					and a.GroupName=x.GroupName
 					and a.EntityID=x.EntityID
 
 			Insert Into [sal].[CustomerGroupsDetail]
-				(GroupID,GroupName,EntityID,Include,UpdUser)
+				(GroupID,GroupName,EntityID,Include,UpdUser) 
 				Select @EntityID,x.GroupName,x.EntityID,
 					Include=case when x.Include='True' then 1
 						when x.Exclude='True' then 0 end,@UserLog
@@ -105,7 +104,7 @@ Begin
 		Set @Flag=-1
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorID int,@RaisError bit=0
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch

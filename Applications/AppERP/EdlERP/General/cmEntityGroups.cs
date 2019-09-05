@@ -126,18 +126,21 @@ namespace EdlERP
             }
         }
         #endregion
-    }
-    #endregion
 
-    #region dgEntityGroup
-    public class dgEntityDetail
-    {
-        public string GroupName { get; set; }
-        public int EntityID { get; set; }
-        public string EntityName { get; set; }
-        public bool? Include { get; set; }
-        public bool? Exclude { get; set; }
-
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "EntityName":
+                    if (String.IsNullOrEmpty(EntityName))
+                        ErrorMsg = "LA DESCRIPCION NO PUEDE QUEDAR VACIA";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
     }
     #endregion
 
@@ -146,8 +149,7 @@ namespace EdlERP
     {
         public Edl256.FullObservableCollection<dgEntityGroup> Groups = new Edl256.FullObservableCollection<dgEntityGroup>();
         public Edl256.FullObservableCollection<dgEntityGroup> Entities = new Edl256.FullObservableCollection<dgEntityGroup>();
-        public List<dgEntityDetail> Detail = new List<dgEntityDetail>();
-        //public Edl256.FullObservableCollection<dgEntityGroup> Detail = new Edl256.FullObservableCollection<dgEntityGroup>();
+        public Edl256.FullObservableCollection<dgEntityGroup> Detail = new Edl256.FullObservableCollection<dgEntityGroup>();
 
         public cmCrudEntityGroup()
         {
@@ -168,7 +170,7 @@ namespace EdlERP
         public virtual void SetDetail()
         {
             Detail.Clear();
-            Detail.AddRange(Groups.Where(x => x.Include != null).ToList());
+            Detail.AddRange(Groups.Where(x => x.Include != null));
             Detail.AddRange(Entities.Where(x => x.Include != null));
         }
         #endregion

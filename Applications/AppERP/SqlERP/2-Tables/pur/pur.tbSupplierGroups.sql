@@ -49,6 +49,9 @@ CREATE TABLE [pur].[SupplierGroupsDetail](
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
+ALTER TABLE [pur].[SupplierGroupsDetail] ADD CONSTRAINT [DF_SupplierGroupsDetail_rowguid]  
+	DEFAULT (newid()) FOR [rowguid]
+GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'SupplierGroupsUserAccess' AND TABLE_SCHEMA = 'pur')

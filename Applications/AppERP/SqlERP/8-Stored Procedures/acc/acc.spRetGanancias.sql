@@ -20,11 +20,12 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @DateFirstCurrMonth date,@DateFirstNextMonth date,
-			@AmountPayM money,@AmountRetM money
+			@AmountPayM money,@AmountRetM money,
+			@AmountPayMD money,@AmountPayMC money
 		Set @DateFirstCurrMonth=DATEADD(MONTH, DATEDIFF(MONTH, 0,@DocDate), 0)
 		Set @DateFirstNextMonth=dateadd(mm,1,@DateFirstCurrMonth)
 
-		Select @AmountRetM=isnull(sum(b.AmountRet),0)
+		Select @AmountPayM=isnull(sum(b.AmountPay),0),@AmountRetM=isnull(sum(b.AmountRet),0)
 			From [pur].[Payments] a
 			Left Outer Join [acc].[RetGanancias] b On a.DocID=b.DocID and b.StdID<>'A'
 			Where (a.SuppPayID=@EntityID or a.SuppPayID in 
@@ -34,23 +35,44 @@ Begin
 				and a.DocDate<@DateFirstNextMonth
 				and a.DocID<>@DocID
 				and a.StdID<>'A'
-
-		Select @AmountPayM=sum(isnull(c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri-
-			case when c.AmountIva>0 then c.AmountIva when c.AmountIFac>0 then c.AmountIFac else
-				round(((c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri)/(1+(d.GciaIvaE/100)))*d.GciaIvaE/100,2) end-
-			case when c.AmountIva+c.AmountIFac>0 then 0 else
-				round(((c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri)/(1+(d.GciaIvaM/100)))*d.GciaIvaM/100,2) end,0)*
-				(b.Amount*100/c.Amount)/100)
-			From [pur].[Payments] a
-			Left Outer Join [pur].[AccRel] b On a.DocID=b.DocID 
-			Left Outer Join [pur].[Invoices] c On b.DocIDD=c.DocID
-			Left Outer Join [pur].[Suppliers] d On a.SupplierID=d.SupplierID
-			Where (a.SuppPayID=@EntityID or a.SuppPayID in 
-				(Select SuppPayID From [pur].[SubAccounts] Where SupplierID=
-					(Select SupplierID From [pur].[SubAccounts] Where SuppPayID=@EntityID)))
-				and a.DocDate>=@DateFirstCurrMonth
-				and a.DocDate<@DateFirstNextMonth
-				and a.DocID<>@DocID
+		
+		If @AmountPayM=0
+			Begin
+				Select @AmountPayMD=sum(isnull(c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri-
+					case when c.AmountIva>0 then c.AmountIva when c.AmountIFac>0 then c.AmountIFac else
+						round(((c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri)/
+							(1+(case when d.GciaIvaM>0 then d.GciaIvaM else d.GciaIvaE end/100)))
+							*case when d.GciaIvaM>0 then d.GciaIvaM else d.GciaIvaE end/100,2) end,0)*
+						(b.Amount*100/c.Amount)/100)
+					From [pur].[Payments] a
+					Left Outer Join [pur].[AccRel] b On a.DocID=b.DocID 
+					Left Outer Join [pur].[Invoices] c On b.DocIDD=c.DocID
+					Left Outer Join [pur].[Suppliers] d On a.SupplierID=d.SupplierID
+					Where (a.SuppPayID=@EntityID or a.SuppPayID in 
+						(Select SuppPayID From [pur].[SubAccounts] Where SupplierID=
+							(Select SupplierID From [pur].[SubAccounts] Where SuppPayID=@EntityID)))
+						and a.DocDate>=@DateFirstCurrMonth
+						and a.DocDate<@DateFirstNextMonth
+						and a.DocID<>@DocID
+				Select @AmountPayMC=sum(isnull(c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri-
+					case when c.AmountIva>0 then c.AmountIva when c.AmountIFac>0 then c.AmountIFac else
+						round(((c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri)/
+							(1+(case when d.GciaIvaM>0 then d.GciaIvaM else d.GciaIvaE end/100)))
+							*case when d.GciaIvaM>0 then d.GciaIvaM else d.GciaIvaE end/100,2) end,0)*
+						(b.Amount*100/c.Amount)/100)
+					From [pur].[Payments] a
+					Left Outer Join [pur].[AccRel] b On a.DocID=b.DocID 
+					Left Outer Join [pur].[Invoices] c On b.DocIDC=c.DocID
+					Left Outer Join [pur].[Suppliers] d On a.SupplierID=d.SupplierID
+					Where (a.SuppPayID=@EntityID or a.SuppPayID in 
+						(Select SuppPayID From [pur].[SubAccounts] Where SupplierID=
+							(Select SupplierID From [pur].[SubAccounts] Where SuppPayID=@EntityID)))
+						and a.DocDate>=@DateFirstCurrMonth
+						and a.DocDate<@DateFirstNextMonth
+						and a.DocID<>b.DocIDC
+						and a.DocID<>@DocID
+				Set @AmountPayM=@AmountPayMD-@AmountPayMC
+			End
 
 		Select RetGciaID,GciaTypeID,GciaInscID,
 			MinimoNoImponible,MinimoRetencion,Tasa,EscalaMinimo,EscalaMaximo,EscalaMontoFijo,
@@ -67,7 +89,6 @@ Begin
 End
 Return @Flag
 GO
-
 
 Create Procedure [acc].[uspGetRetGanancias] 
 	(

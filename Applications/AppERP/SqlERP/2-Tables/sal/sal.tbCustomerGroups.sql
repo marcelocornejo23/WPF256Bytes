@@ -49,6 +49,9 @@ CREATE TABLE [sal].[CustomerGroupsDetail](
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
+ALTER TABLE [sal].[CustomerGroupsDetail] ADD CONSTRAINT [DF_CustomerGroupsDetail_rowguid]  
+	DEFAULT (newid()) FOR [rowguid]
+GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'CustomerGroupsUserAccess' AND TABLE_SCHEMA = 'sal')

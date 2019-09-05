@@ -108,6 +108,21 @@ namespace EdlERP
             }
         }
         #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "GroupName":
+                    if (String.IsNullOrEmpty(GroupName))
+                        ErrorMsg = "LA DESCRIPCION NO PUEDE QUEDAR VACIA";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
     }
     #endregion
 

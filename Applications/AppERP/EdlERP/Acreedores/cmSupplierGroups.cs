@@ -25,7 +25,7 @@ namespace EdlERP
         public override void SetDetail()
         {
             base.SetDetail();
-            Detail.AddRange(Cities.Where(x => x.Include != null));
+            //Detail.AddRange(Cities.Where(x => x.Include != null));
         }
         #endregion
 
