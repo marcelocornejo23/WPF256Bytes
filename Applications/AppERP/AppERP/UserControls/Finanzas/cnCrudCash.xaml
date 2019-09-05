@@ -47,7 +47,7 @@
             valBinding="true" 
             valWidth="200"
             cntIsRequired="true"
-            cntIsGridQuery="true"                 
+            cntIsGridQuery="true" valQueryWidth="80"             
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <local:ccCboAccounts Grid.Row="4" x:Name="AccountID" 
             Key="Cuenta Contable:" cntTabOrder="5"

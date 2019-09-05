@@ -500,12 +500,11 @@ namespace Wpf256.CustomControls
                             cnParent._Action == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
                         if (Items.Count == 0) AddHeader();
                         Items.Add(oEntity);
-                        if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id)
+                        if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id) IsFound = true;
+                        if(!IsFound)
                         {
-                            IsFound = true;
-                            break;
+                            j++;
                         }
-                        j++;
                     }
                     SetSelectedItems(IsFound ? j : -1);
                 }

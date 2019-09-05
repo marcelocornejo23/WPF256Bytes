@@ -610,7 +610,7 @@ namespace EdlERP.Finanzas
             {
                 _bankid = value;
                 RaisePropertyChanged("BankID");
-                RaisePropertyChanged("UniqueID");
+                //RaisePropertyChanged("UniqueID");
             }
         }
         public int TTypeID
@@ -620,16 +620,16 @@ namespace EdlERP.Finanzas
             {
                 _ttypeid = value;
                 RaisePropertyChanged("TTypeID");
-                RaisePropertyChanged("UniqueID");
+                //RaisePropertyChanged("UniqueID");
             }
         }
-        public override string UniqueID
-        {
-            get
-            {
-                return BankID.ToString() + TTypeID.ToString();
-            }
-        }
+        //public override string UniqueID
+        //{
+        //    get
+        //    {
+        //        return BankID.ToString() + TTypeID.ToString();
+        //    }
+        //}
         #endregion
 
         #region IDataErrorInfo

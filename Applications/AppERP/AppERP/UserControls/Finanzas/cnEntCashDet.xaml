@@ -39,7 +39,7 @@
         <erp:ccCboCurrencies Grid.Row="2" x:Name="CurrencyID" 
             Key="Moneda:" cntTabOrder="4"
             valBinding="true" 
-            valWidth="200"
+            valWidth="200" valQueryWidth="80"
             cntIsRequired="true"
             cntIsGridQuery="true"                 
             Style="{DynamicResource LbvComboBoxStyle}"/>
