@@ -7,9 +7,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [fin].[uspGetCrudCashDocs] 
-	(
+(
 		@EntityID int,@UserLog varchar(20)
-	)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On

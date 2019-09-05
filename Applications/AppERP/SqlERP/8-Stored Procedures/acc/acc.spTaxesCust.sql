@@ -50,9 +50,9 @@ Return @Flag
 GO
 
 Create Procedure [acc].[uspGetCrudTaxesCust] 
-	(
+(
 		@EntityID int,@UserLog varchar(20)
-	)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -116,7 +116,7 @@ Begin
 		Set @Flag=-1
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorID int,@RaisError bit=0
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
