@@ -23,6 +23,8 @@ Begin
 		', State ' + CONVERT(varchar(5), @ErrorState) + 
 		', Procedure ' + ISNULL(ERROR_PROCEDURE(), '-') + 
 		', Line ' + CONVERT(varchar(5), ERROR_LINE())	
+	-- RaisError=0 se usa en trigger y en stored que son llamados por otros
+	-- entonces envia el error hasta la capa superior
     If @RaisError=1 
 		Raiserror (@ErrorDetail,@ErrorSeverity,@ErrorState)		
 	Else 
