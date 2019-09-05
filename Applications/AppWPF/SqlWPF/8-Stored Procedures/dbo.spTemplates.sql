@@ -279,9 +279,9 @@ Return @Flag
 GO
 
 Create Procedure [dbo].[uspGetCrudTemplateDetails] 
-	(
+(
 		@EntityID int,@UserLog varchar(20)
-	)
+)
 As
 Begin
 	Set Nocount On
