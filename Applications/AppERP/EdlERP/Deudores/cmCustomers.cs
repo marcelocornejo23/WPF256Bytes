@@ -529,7 +529,7 @@ namespace EdlERP
     public class rfCustomer : Edl256.cmReps
     {
         public int InvTypeID { get; set; }
-        public int CustGroupID { get; set; }
+        public int GroupID { get; set; }
         public int CustTypeID { get; set; }
         public int PayTypeID { get; set; }
         public int CityID { get; set; }

@@ -26,7 +26,7 @@ namespace DalERP
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetCrudSupplierGroupsDetail]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetCrudSupplierGroupsDetail]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;

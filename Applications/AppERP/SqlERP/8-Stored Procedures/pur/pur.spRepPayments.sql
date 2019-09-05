@@ -11,7 +11,7 @@ GO
 
 Create Procedure [pur].[uspRepPaymentsDet]
 (
-	@SupplierID int,@SuppGroupID tinyint,
+	@SupplierID int,@GroupID tinyint,
 	@SuppTypeID tinyint,@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -31,6 +31,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -43,7 +44,7 @@ GO
 
 Create Procedure [pur].[uspRepPaymentsSum]
 (
-	@SupplierID int,@SuppGroupID tinyint,
+	@SupplierID int,@GroupID tinyint,
 	@SuppTypeID tinyint,@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -63,9 +64,10 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,
-				b.SuppTypeID,d.Name,c.Name,c.ProvinceID,c.ProvinceName
+				b.SuppTypeID,d.Name,c.Name,c.ProvCode,c.ProvinceName
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -77,7 +79,7 @@ GO
 
 Create Procedure [pur].[uspRepPaymentsMen]
 (
-	@SupplierID int,@SuppGroupID tinyint,
+	@SupplierID int,@GroupID tinyint,
 	@SuppTypeID tinyint,@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -114,9 +116,10 @@ Begin
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 				Group By a.SupplierID,b.Name,b.SuppTypeID,d.Name,
-					c.Name,c.ProvinceID,c.ProvinceName,a.DocDate
+					c.Name,c.ProvCode,c.ProvinceName,a.DocDate
 					) v PIVOT (Sum(Amount) For MesNum
 					In ([01],[02],[03],[04],[05],[06],
 					[07],[08],[09],[10],[11],[12])) as PT

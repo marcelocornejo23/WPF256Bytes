@@ -39,7 +39,7 @@ namespace BrlERP
         #endregion
 
         #region RepData
-        public List<EdlERP.rpSupplier> RepData(int Filter, int InvTypeID, int SuppGroupID,
+        public List<EdlERP.rpSupplier> RepData(int Filter, int InvTypeID, int GroupID,
             int SuppTypeID, int PayTypeID, int ProvinceID,int CityID,
             int IvaID, int IngBTypeID, int GciaTypeID, string UserLog)
         {
@@ -47,7 +47,7 @@ namespace BrlERP
             try
             {
                 DalERP.daSuppliers oDal = new DalERP.daSuppliers();
-                DataTable dt = oDal.RepData(Filter, InvTypeID, SuppGroupID,
+                DataTable dt = oDal.RepData(Filter, InvTypeID, GroupID,
                     SuppTypeID, PayTypeID, ProvinceID, CityID,
                     IvaID, IngBTypeID, GciaTypeID, UserLog);
                 foreach (DataRow dr in dt.Rows)

@@ -19,7 +19,7 @@ GO
 Create Procedure [pur].[uspRepAccountsPen]
 (
 	@SupplierID int,
-	@SuppGroupID int,@SuppTypeID tinyint,
+	@GroupID int,@SuppTypeID tinyint,
 	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -55,6 +55,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
@@ -80,6 +81,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -93,7 +95,7 @@ GO
 Create Procedure [pur].[uspRepAccountsExp]
 (
 	@SupplierID int,
-	@SuppGroupID int,@SuppTypeID tinyint,
+	@GroupID int,@SuppTypeID tinyint,
 	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -129,6 +131,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
@@ -154,6 +157,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -167,7 +171,7 @@ GO
 Create Procedure [pur].[uspRepAccountsBal]
 (
 	@SupplierID int,
-	@SuppGroupID int,@SuppTypeID tinyint,
+	@GroupID int,@SuppTypeID tinyint,
 	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -195,6 +199,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,c.Name,
 				c.ProvinceName,c.ProvCode,d.Name,z.Name
@@ -221,6 +226,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
@@ -243,6 +249,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
@@ -264,6 +271,7 @@ Begin
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -277,7 +285,7 @@ GO
 Create Function [pur].[ufnRepAccountsSum]
 (
 	@SupplierID int,
-	@SuppGroupID int,@SuppTypeID tinyint,
+	@GroupID int,@SuppTypeID tinyint,
 	@ProvinceID tinyint,@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -304,6 +312,7 @@ Return
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,c.Name,b.SuppTypeID,
 				c.ProvinceName,c.ProvCode,d.Name,z.Name
@@ -326,6 +335,7 @@ Return
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,c.Name,b.SuppTypeID,
 				c.ProvinceName,c.ProvCode,d.Name,z.Name
@@ -335,7 +345,7 @@ GO
 Create Procedure [pur].[uspRepAccountsSum]
 (
 	@SupplierID int,
-	@SuppGroupID int,@SuppTypeID tinyint,
+	@GroupID int,@SuppTypeID tinyint,
 	@ProvinceID tinyint,@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -345,7 +355,7 @@ Begin
 		Select SupplierID,SupplierName,CityName,ProvCode,ProvinceName,
 			SubAccount,SuppTypeID,SuppTypeName,
 			AmountSal=sum(AmountSal)
-			From [pur].[ufnRepAccountsSum](@SupplierID,@SuppGroupID,@SuppTypeID,@ProvinceID,@DateEnd,@UserLog)
+			From [pur].[ufnRepAccountsSum](@SupplierID,@GroupID,@SuppTypeID,@ProvinceID,@DateEnd,@UserLog)
 			Group By SupplierID,SupplierName,CityName,ProvCode,ProvinceName,
 				SubAccount,SuppTypeID,SuppTypeName
 			Having sum(AmountSal)<>0

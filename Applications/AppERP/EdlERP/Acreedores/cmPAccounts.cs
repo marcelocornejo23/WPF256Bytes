@@ -120,7 +120,7 @@ namespace EdlERP.Acreedores
     {
         public int SupplierID { get; set; }
         public int PayTypeID { get; set; }
-        public int SuppGroupID { get; set; }
+        public int GroupID { get; set; }
         public int SuppTypeID { get; set; }
         public int ProvinceID { get; set; }
     }

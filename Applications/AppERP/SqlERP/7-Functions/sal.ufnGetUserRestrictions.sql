@@ -13,9 +13,9 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
 GO
 
 Create Function [sal].[ufnGetUserCustRestrictions]
-	(
+(
 		@UserLog varchar(20)
-	)
+)
 Returns Table
 As
 Return
@@ -56,9 +56,9 @@ Return
 GO
 
 Create Function [sal].[ufnGetUserCTypRestrictions]
-	(
+(
 		@UserLog varchar(20)
-	)
+)
 Returns Table
 As
 Return

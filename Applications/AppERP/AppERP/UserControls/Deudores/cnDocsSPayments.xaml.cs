@@ -385,27 +385,34 @@ namespace AppERP
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
-            BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
-            try
+            if (obj.CustPayID == 0)
             {
-                oBrl.GetAccountsPen(obj.Invoices, obj.CustPayID, obj.DocID,
-                    obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                if (obj.Invoices.Count == 0)
-                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");
-                else
-                {
-                    EntityID.SetCtrEnabled(false);
-                    CustPayID.IsEnabled = false;
-                    DateIni.IsEnabled = false;
-                    DateEnd.IsEnabled = false;
-                    btnSearch.IsEnabled = false;
-                    dtgInvoices.IsEnabled = true;
-                    dtgInvoices.SelectedIndex = 0;
-                }
+                Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UNA CUENTA");
             }
-            catch (Exception exCmd)
+            else
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
+                try
+                {
+                    oBrl.GetAccountsPen(obj.Invoices, obj.CustPayID, obj.DocID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    if (obj.Invoices.Count == 0)
+                        Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");
+                    else
+                    {
+                        EntityID.SetCtrEnabled(false);
+                        CustPayID.IsEnabled = false;
+                        DateIni.IsEnabled = false;
+                        DateEnd.IsEnabled = false;
+                        btnSearch.IsEnabled = false;
+                        dtgInvoices.IsEnabled = true;
+                        dtgInvoices.SelectedIndex = 0;
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
             }
         }
         #endregion

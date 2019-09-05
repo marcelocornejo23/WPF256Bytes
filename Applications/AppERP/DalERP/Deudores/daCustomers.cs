@@ -395,7 +395,7 @@ namespace DalERP
         #endregion
 
         #region RepData
-        public DataTable RepData(int Filter, int InvTypeID, int CustGroupID,
+        public DataTable RepData(int Filter, int InvTypeID, int GroupID,
             int CustTypeID, int PayTypeID, int ProvinceID,int CityID,
             int IvaID, int IngBTypeID, int GciaTypeID, string UserLog)
         {
@@ -408,7 +408,7 @@ namespace DalERP
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
                 oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;
-                oCmd.Parameters.Add("@CustGroupID", SqlDbType.Int).Value = CustGroupID;
+                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
                 oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
                 oCmd.Parameters.Add("@PayTypeID", SqlDbType.TinyInt).Value = PayTypeID;
                 oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;

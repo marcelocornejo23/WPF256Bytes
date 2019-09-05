@@ -13,7 +13,7 @@ namespace BrlERP.Deudores
         #region RepInvoicesDet
         public List<EdlERP.Deudores.rpInvoiceDet> RepInvoicesDet(
             int CustomerID, int InvTypeID, int PayTypeID,
-            int CustGroupID, int CustTypeID, int ProvinceID,string Doc,
+            int GroupID, int CustTypeID, int ProvinceID,string Doc,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpInvoiceDet> oCollection = new List<EdlERP.Deudores.rpInvoiceDet>();
@@ -21,7 +21,7 @@ namespace BrlERP.Deudores
             {
                 DalERP.Deudores.daRepInvoices oDal = new DalERP.Deudores.daRepInvoices();
                 DataTable dt = oDal.RepData(1, CustomerID, InvTypeID, PayTypeID,
-                    CustGroupID, CustTypeID, ProvinceID, Doc,
+                    GroupID, CustTypeID, ProvinceID, Doc,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -54,7 +54,7 @@ namespace BrlERP.Deudores
         #region RepInvoicesSum
         public List<EdlERP.Deudores.rpInvoiceSum> RepInvoicesSum(
             int CustomerID, int InvTypeID, int PayTypeID,
-            int CustGroupID, int CustTypeID, int ProvinceID,string Doc,
+            int GroupID, int CustTypeID, int ProvinceID,string Doc,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpInvoiceSum> oCollection = new List<EdlERP.Deudores.rpInvoiceSum>();
@@ -62,7 +62,7 @@ namespace BrlERP.Deudores
             {
                 DalERP.Deudores.daRepInvoices oDal = new DalERP.Deudores.daRepInvoices();
                 DataTable dt = oDal.RepData(2, CustomerID, InvTypeID, PayTypeID,
-                    CustGroupID, CustTypeID, ProvinceID, Doc,
+                    GroupID, CustTypeID, ProvinceID, Doc,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -92,7 +92,7 @@ namespace BrlERP.Deudores
         #region RepInvoicesMen
         public List<EdlERP.Deudores.rpInvoiceMen> RepInvoicesMen(
             int CustomerID, int InvTypeID, int PayTypeID,
-            int CustGroupID, int CustTypeID, int ProvinceID,string Doc,
+            int GroupID, int CustTypeID, int ProvinceID,string Doc,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpInvoiceMen> oCollection = new List<EdlERP.Deudores.rpInvoiceMen>();
@@ -100,7 +100,7 @@ namespace BrlERP.Deudores
             {
                 DalERP.Deudores.daRepInvoices oDal = new DalERP.Deudores.daRepInvoices();
                 DataTable dt = oDal.RepData(3, CustomerID, InvTypeID, PayTypeID,
-                    CustGroupID, CustTypeID, ProvinceID, Doc,
+                    GroupID, CustTypeID, ProvinceID, Doc,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)

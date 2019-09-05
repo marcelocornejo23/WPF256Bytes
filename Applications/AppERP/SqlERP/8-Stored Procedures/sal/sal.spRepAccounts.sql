@@ -19,7 +19,7 @@ GO
 Create Procedure [sal].[uspRepAccountsPen]
 (
 	@CustomerID int,
-	@CustGroupID int,@CustTypeID tinyint,
+	@GroupID int,@CustTypeID tinyint,
 	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -55,6 +55,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
@@ -80,6 +81,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -93,7 +95,7 @@ GO
 Create Procedure [sal].[uspRepAccountsExp]
 (
 	@CustomerID int,
-	@CustGroupID int,@CustTypeID tinyint,
+	@GroupID int,@CustTypeID tinyint,
 	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -129,6 +131,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
@@ -154,6 +157,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -167,7 +171,7 @@ GO
 Create Procedure [sal].[uspRepAccountsBal]
 (
 	@CustomerID int,
-	@CustGroupID int,@CustTypeID tinyint,
+	@GroupID int,@CustTypeID tinyint,
 	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -195,6 +199,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,
 				c.ProvinceName,c.ProvCode,d.Name,z.Name
@@ -221,6 +226,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
@@ -243,6 +249,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
@@ -264,6 +271,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -277,7 +285,7 @@ GO
 Create Function [sal].[ufnRepAccountsSum]
 (
 	@CustomerID int,
-	@CustGroupID int,@CustTypeID tinyint,
+	@GroupID int,@CustTypeID tinyint,
 	@ProvinceID tinyint,@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -304,6 +312,7 @@ Return
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,b.CustTypeID,
 				c.ProvinceName,c.ProvCode,d.Name,z.Name
@@ -326,6 +335,7 @@ Return
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,b.CustTypeID,
 				c.ProvinceName,c.ProvCode,d.Name,z.Name
@@ -335,7 +345,7 @@ GO
 Create Procedure [sal].[uspRepAccountsSum]
 (
 	@CustomerID int,
-	@CustGroupID int,@CustTypeID tinyint,
+	@GroupID int,@CustTypeID tinyint,
 	@ProvinceID tinyint,@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -344,7 +354,7 @@ Begin
 	Begin Try
 		Select CustomerID,CustomerName,CityName,ProvCode,ProvinceName,
 			SubAccount,CustTypeID,CustTypeName,AmountSal=sum(AmountSal)
-			From [sal].[ufnRepAccountsSum](@CustomerID,@CustGroupID,@CustTypeID,@ProvinceID,@DateEnd,@UserLog)
+			From [sal].[ufnRepAccountsSum](@CustomerID,@GroupID,@CustTypeID,@ProvinceID,@DateEnd,@UserLog)
 			Group By CustomerID,CustomerName,CityName,ProvCode,ProvinceName,
 				SubAccount,CustTypeID,CustTypeName
 			Having sum(AmountSal)<>0

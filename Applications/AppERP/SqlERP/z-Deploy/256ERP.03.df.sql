@@ -137,12 +137,12 @@ GO
 
 CREATE TYPE [pur].[SupplierID] FROM [int] NOT NULL
 CREATE TYPE [pur].[SuppTypeID] FROM [tinyint] NOT NULL
-CREATE TYPE [pur].[SuppGroupID] FROM [tinyint] NOT NULL
+CREATE TYPE [pur].[GroupID] FROM [tinyint] NOT NULL
 GO
 
 CREATE TYPE [sal].[CustomerID] FROM [int] NOT NULL
 CREATE TYPE [sal].[CustTypeID] FROM [tinyint] NOT NULL
-CREATE TYPE [sal].[CustGroupID] FROM [tinyint] NOT NULL
+CREATE TYPE [sal].[GroupID] FROM [tinyint] NOT NULL
 GO
 
 CREATE TYPE [qms].[Complaint] FROM [char](1) NOT NULL

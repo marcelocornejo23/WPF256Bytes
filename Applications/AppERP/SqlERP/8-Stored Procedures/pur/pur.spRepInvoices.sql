@@ -13,7 +13,7 @@ Create Procedure [pur].[uspRepInvoicesDet]
 (
 	@SupplierID int,
 	@InvTypeID tinyint,@PayTypeID tinyint,
-	@SuppGroupID tinyint,@SuppTypeID tinyint,
+	@GroupID tinyint,@SuppTypeID tinyint,
 	@ProvinceID tinyint,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -37,6 +37,7 @@ Begin
 				and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and (rtrim(@Doc)='' or a.Doc=@Doc)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
@@ -52,7 +53,7 @@ Create Procedure [pur].[uspRepInvoicesSum]
 (
 	@SupplierID int,
 	@InvTypeID tinyint,@PayTypeID tinyint,
-	@SuppGroupID tinyint,@SuppTypeID tinyint,
+	@GroupID tinyint,@SuppTypeID tinyint,
 	@ProvinceID tinyint,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -76,6 +77,7 @@ Begin
 				and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=e.ProvinceID)
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and (rtrim(@Doc)='' or a.Doc=@Doc)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,a.InvTypeID,c.Name,
@@ -93,7 +95,7 @@ Create Procedure [pur].[uspRepInvoicesMen]
 (
 	@SupplierID int,
 	@InvTypeID tinyint,@PayTypeID tinyint,
-	@SuppGroupID tinyint,@SuppTypeID tinyint,
+	@GroupID tinyint,@SuppTypeID tinyint,
 	@ProvinceID tinyint,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -134,6 +136,7 @@ Begin
 					and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 					and (@ProvinceID=0 or @ProvinceID=e.ProvinceID)
+					and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 					and (rtrim(@Doc)='' or a.Doc=@Doc)
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 				Group By a.SupplierID,b.Name,a.InvTypeID,c.Name,

@@ -40,7 +40,7 @@
         <my:ccCboPaymentTypes Grid.Row="3" x:Name="PayTypeID" 
             Key="Forma de Pago:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboCustomerGroups Grid.Row="4" x:Name="CustGroupID" 
+        <my:ccCboCustomerGroups Grid.Row="4" x:Name="GroupID" 
             Key="Grupo:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>

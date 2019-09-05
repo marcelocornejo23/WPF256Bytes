@@ -175,9 +175,9 @@ Begin
 					With (GroupID int,Name char(30),Active bit) x
 				Where a.GroupID=x.GroupID	
 			Set @Flag=@@Rowcount
-			Exec sp_xml_removedocument @iDoc
 			Declare @EntityID int=(Select GroupID 
 				From OpenXml (@iDoc,@XmlPath,2) With (GroupID int))
+			Exec sp_xml_removedocument @iDoc
 			Exec [sal].[uspUpdCrudCustomerGroupsDetail] @XmlPathGroupsDetail,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try

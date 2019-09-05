@@ -456,6 +456,9 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="UserControls\Acreedores\cnCrudSupplierGroups.xaml.cs">
+      <DependentUpon>cnCrudSupplierGroups.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Acreedores\cnCrudPFacTypes.xaml.cs">
       <DependentUpon>cnCrudPFacTypes.xaml</DependentUpon>
     </Compile>
@@ -877,6 +880,10 @@
       <DependentUpon>Main.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="UserControls\Acreedores\cnCrudSupplierGroups.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="UserControls\Acreedores\cnCrudPFacTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

@@ -98,7 +98,7 @@ GO
 Create Procedure [pur].[uspRepSuppliers]
 (
 	@Filter int,
-	@InvTypeID tinyint,@SuppGroupID tinyint,
+	@InvTypeID tinyint,@GroupID tinyint,
 	@SuppTypeID tinyint,@PayTypeID tinyint,
 	@ProvinceID tinyint,@CityID int,
 	@IvaID int,@IngBTypeID tinyint,
@@ -143,6 +143,7 @@ Begin
 				and (@IvaID=0 or @IvaID=a.IvaID or (@IvaID=100 and f.Name Is Null))
 				and (@IngBTypeID=0 or @IngBTypeID=a.IngBTypeID or (@IngBTypeID=100 and f.Name Is Null))
 				and (@GciaTypeID=0 or @GciaTypeID=a.GciaTypeID or (@GciaTypeID=100 and g.Name Is Null))
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.Enabled=1
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 	End Try
@@ -397,7 +398,7 @@ Begin
 				From [pur].[Suppliers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,Name varchar(50),Active bit,
-						SuppGroupID tinyint,SuppTypeID tinyint,
+						GroupID tinyint,SuppTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),SuppPayID int,
 						IvaID tinyint,PayTypeID tinyint,GciaTypeID tinyint,
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,

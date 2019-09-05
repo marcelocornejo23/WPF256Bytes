@@ -39,7 +39,7 @@ namespace AppERP
             {
                 EdlERP.rfCustomer obj = (EdlERP.rfCustomer)_oEntContext;
                 BrlERP.brCustomers oBiz = new BrlERP.brCustomers();
-                List<EdlERP.rpCustomer> oCol = oBiz.RepData(obj.Filter, obj.IngBTypeID, obj.CustGroupID,
+                List<EdlERP.rpCustomer> oCol = oBiz.RepData(obj.Filter, obj.IngBTypeID, obj.GroupID,
                     obj.CustTypeID, obj.PayTypeID, obj.ProvinceID, obj.CityID,
                     obj.IvaID, obj.IngBTypeID, obj.GciaTypeID, Wpf256.bcApplication._UserLog);
                 var SortedList = oCol.OrderBy(x => x.Name);

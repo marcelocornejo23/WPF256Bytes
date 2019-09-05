@@ -13,7 +13,7 @@ Create Procedure [sal].[uspRepInvoicesDet]
 (
 	@CustomerID int,
 	@InvTypeID tinyint,@PayTypeID tinyint,
-	@CustGroupID tinyint,@CustTypeID tinyint,
+	@GroupID tinyint,@CustTypeID tinyint,
 	@ProvinceID tinyint,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -37,6 +37,7 @@ Begin
 				and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and (rtrim(@Doc)='' or a.Doc=@Doc)
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
@@ -52,7 +53,7 @@ Create Procedure [sal].[uspRepInvoicesSum]
 (
 	@CustomerID int,
 	@InvTypeID tinyint,@PayTypeID tinyint,
-	@CustGroupID tinyint,@CustTypeID tinyint,
+	@GroupID tinyint,@CustTypeID tinyint,
 	@ProvinceID tinyint,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -76,6 +77,7 @@ Begin
 				and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=e.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and (rtrim(@Doc)='' or a.Doc=@Doc)
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,a.InvTypeID,c.Name,
@@ -93,7 +95,7 @@ Create Procedure [sal].[uspRepInvoicesMen]
 (
 	@CustomerID int,
 	@InvTypeID tinyint,@PayTypeID tinyint,
-	@CustGroupID tinyint,@CustTypeID tinyint,
+	@GroupID tinyint,@CustTypeID tinyint,
 	@ProvinceID tinyint,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -134,6 +136,7 @@ Begin
 					and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID=0 or @ProvinceID=e.ProvinceID)
+					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 					and (rtrim(@Doc)='' or a.Doc=@Doc)
 					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 				Group By a.CustomerID,b.Name,a.InvTypeID,c.Name,

@@ -78,7 +78,7 @@ namespace AppERP
                     case 0:
                         #region PaymentDet
                         List<EdlERP.Deudores.rpPaymentDet> oCol0 = oBiz.RepPaymentsDet(obj.CustomerID,
-                            obj.CustGroupID, obj.CustTypeID, obj.ProvinceID,
+                            obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.DocDate).ThenBy(x => x.DocNum);
                         switch (obj.Orders)
@@ -121,7 +121,7 @@ namespace AppERP
                     case 1:
                         #region PaymentSum
                         List<EdlERP.Deudores.rpPaymentSum> oCol1 = oBiz.RepPaymentsSum(obj.CustomerID,
-                            obj.CustGroupID, obj.CustTypeID, obj.ProvinceID,
+                            obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.Select(x => new EdlERP.Estadisticas.rpSummary
                         {
@@ -144,7 +144,7 @@ namespace AppERP
                     case 2:
                         #region PaymentMen
                         List<EdlERP.Deudores.rpPaymentMen> oCol2 = oBiz.RepPaymentsMen(obj.CustomerID,
-                            obj.CustGroupID, obj.CustTypeID, obj.ProvinceID,
+                            obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList2 = oCol2.OrderBy(x => x.CustomerName);
                         switch (obj.Orders)

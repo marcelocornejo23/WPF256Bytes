@@ -256,4 +256,22 @@
         <Setter Property="value3Path" Value="vtodate"/>
     </Style>
 
+    <Style x:Key="prodgLaboratoriesStyle" TargetType="{x:Type cc:dgComboBox}" 
+        BasedOn="{StaticResource ComboBoxGridStyle}">
+        <Setter Property="cboMinLengthToSearch" Value="0"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=LaboratoryID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="cboParentName" Value=""/>
+    </Style>
+
+    <Style x:Key="prodgDrugsStyle" TargetType="{x:Type cc:dgComboBox}" 
+        BasedOn="{StaticResource ComboBoxGridStyle}">
+        <Setter Property="cboMinLengthToSearch" Value="0"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=DrugID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="cboParentName" Value=""/>
+    </Style>
+
 </ResourceDictionary>

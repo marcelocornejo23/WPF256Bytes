@@ -11,7 +11,7 @@ GO
 
 Create Procedure [sal].[uspRepPaymentsDet]
 (
-	@CustomerID int,@CustGroupID tinyint,
+	@CustomerID int,@GroupID tinyint,
 	@CustTypeID tinyint,@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -31,6 +31,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -43,7 +44,7 @@ GO
 
 Create Procedure [sal].[uspRepPaymentsSum]
 (
-	@CustomerID int,@CustGroupID tinyint,
+	@CustomerID int,@GroupID tinyint,
 	@CustTypeID tinyint,@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -62,6 +63,7 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,b.CustTypeID,
 				d.Name,c.Name,c.ProvCode,c.ProvinceName
@@ -76,7 +78,7 @@ GO
 
 Create Procedure [sal].[uspRepPaymentsMen]
 (
-	@CustomerID int,@CustGroupID tinyint,
+	@CustomerID int,@GroupID tinyint,
 	@CustTypeID tinyint,@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -113,6 +115,7 @@ Begin
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 				Group By a.CustomerID,b.Name,
 					b.CustTypeID,d.Name,c.Name,c.ProvCode,c.ProvinceName,a.DocDate

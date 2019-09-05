@@ -30,7 +30,7 @@
         <my:ccCboSuppliers Grid.Row="1" x:Name="SupplierID" 
             valBinding="true" 
             Style="{DynamicResource gerSupplierStyle}"/>
-        <my:ccCboSupplierGroups Grid.Row="3" x:Name="SuppGroupID" 
+        <my:ccCboSupplierGroups Grid.Row="3" x:Name="GroupID" 
             Key="Grupo:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>

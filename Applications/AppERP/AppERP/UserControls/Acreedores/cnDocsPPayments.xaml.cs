@@ -376,39 +376,46 @@ namespace AppERP
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
-            try
+            if (obj.SuppPayID == 0)
             {
-                if (FormAction == Wpf256.Forms.Action.Insert)
-                {
-                    oBrl.GetTaxes(obj.TaxesBook, obj.SuppPayID, obj.DocID, Wpf256.bcApplication._UserLog);
-                }
-                if (obj.EnabledRetGanancias)
-                {
-                    oBrl.GetParGanancias(obj.ParGanancias, obj.SuppPayID, obj.DocID, obj.DocDate, Wpf256.bcApplication._UserLog);
-                }
-                if (obj.EnabledRetIngBrutos)
-                {
-                    oBrl.GetParIngBrutos(obj.ParIngBrutos, obj.SuppPayID, Wpf256.bcApplication._UserLog);
-                }
-                oBrl.GetAccountsPen(obj.Invoices, obj.SuppPayID, obj.DocID,
-                    obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                if (obj.Invoices.Count == 0)
-                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");
-                else
-                {
-                    EntityID.SetCtrEnabled(false);
-                    SuppPayID.IsEnabled = false;
-                    DateIni.IsEnabled = false;
-                    DateEnd.IsEnabled = false;
-                    btnSearch.IsEnabled = false;
-                    dtgInvoices.IsEnabled = true;
-                    dtgInvoices.SelectedIndex = 0;
-                }
+                Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UNA CUENTA");
             }
-            catch (Exception exCmd)
+            else
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
+                try
+                {
+                    if (FormAction == Wpf256.Forms.Action.Insert)
+                    {
+                        oBrl.GetTaxes(obj.TaxesBook, obj.SuppPayID, obj.DocID, Wpf256.bcApplication._UserLog);
+                    }
+                    if (obj.EnabledRetGanancias)
+                    {
+                        oBrl.GetParGanancias(obj.ParGanancias, obj.SuppPayID, obj.DocID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                    }
+                    if (obj.EnabledRetIngBrutos)
+                    {
+                        oBrl.GetParIngBrutos(obj.ParIngBrutos, obj.SuppPayID, Wpf256.bcApplication._UserLog);
+                    }
+                    oBrl.GetAccountsPen(obj.Invoices, obj.SuppPayID, obj.DocID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    if (obj.Invoices.Count == 0)
+                        Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");
+                    else
+                    {
+                        EntityID.SetCtrEnabled(false);
+                        SuppPayID.IsEnabled = false;
+                        DateIni.IsEnabled = false;
+                        DateEnd.IsEnabled = false;
+                        btnSearch.IsEnabled = false;
+                        dtgInvoices.IsEnabled = true;
+                        dtgInvoices.SelectedIndex = 0;
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
             }
         }
         #endregion

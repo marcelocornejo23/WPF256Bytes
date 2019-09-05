@@ -12,7 +12,7 @@ namespace BrlERP.Deudores
     {
         #region RepAccountsPen
         public List<EdlERP.Deudores.rpAccountPen> RepAccountsPen(int RepType,
-            int CustomerID, int CustGroupID, int CustTypeID, 
+            int CustomerID, int GroupID, int CustTypeID, 
             int ProvinceID,DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpAccountPen> oCollection = new List<EdlERP.Deudores.rpAccountPen>();
@@ -20,7 +20,7 @@ namespace BrlERP.Deudores
             {
                 DalERP.Deudores.daRepAccounts oDal = new DalERP.Deudores.daRepAccounts();
                 DataTable dt = oDal.RepData(RepType, CustomerID, 
-                    CustGroupID, CustTypeID, ProvinceID, 
+                    GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -55,7 +55,7 @@ namespace BrlERP.Deudores
 
         #region RepAccountsBal
         public List<EdlERP.Deudores.rpAccountBal> RepAccountsBal(
-            int CustomerID, int CustGroupID, int CustTypeID,
+            int CustomerID, int GroupID, int CustTypeID,
             int ProvinceID,DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpAccountBal> oCollection = new List<EdlERP.Deudores.rpAccountBal>();
@@ -63,7 +63,7 @@ namespace BrlERP.Deudores
             {
                 DalERP.Deudores.daRepAccounts oDal = new DalERP.Deudores.daRepAccounts();
                 DataTable dt = oDal.RepData(3, CustomerID,
-                    CustGroupID, CustTypeID, ProvinceID,
+                    GroupID, CustTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -95,7 +95,7 @@ namespace BrlERP.Deudores
 
         #region RepAccountsSum
         public List<EdlERP.Deudores.rpAccountSum> RepAccountsSum(
-            int CustomerID, int CustGroupID, int CustTypeID, int ProvinceID,
+            int CustomerID, int GroupID, int CustTypeID, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpAccountSum> oCollection = new List<EdlERP.Deudores.rpAccountSum>();
@@ -103,7 +103,7 @@ namespace BrlERP.Deudores
             {
                 DalERP.Deudores.daRepAccounts oDal = new DalERP.Deudores.daRepAccounts();
                 DataTable dt = oDal.RepData(4, CustomerID, 
-                    CustGroupID, CustTypeID, ProvinceID, 
+                    GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)

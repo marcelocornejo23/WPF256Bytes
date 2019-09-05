@@ -81,7 +81,7 @@ namespace AppERP
                     case 1:
                         #region AccountExp
                         List<EdlERP.Acreedores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(0, obj.SupplierID,
-                            obj.SuppGroupID, obj.SuppTypeID, obj.ProvinceID,
+                            obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
                         switch (obj.Orders)
@@ -140,7 +140,7 @@ namespace AppERP
                     case 2:
                         #region AccountPen
                         List<EdlERP.Acreedores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(1, obj.SupplierID,
-                            obj.SuppGroupID, obj.SuppTypeID, obj.ProvinceID,
+                            obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                         switch (obj.Orders)
@@ -198,7 +198,7 @@ namespace AppERP
                     case 3:
                         #region AccountBal
                         List<EdlERP.Acreedores.rpAccountBal> oCol3 = oBiz.RepAccountsBal(obj.SupplierID,
-                            obj.SuppGroupID, obj.SuppTypeID, obj.ProvinceID,
+                            obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList3 = oCol3.OrderBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                         switch (obj.Orders)
@@ -252,7 +252,7 @@ namespace AppERP
                         #region AccountSum
                         int decimals = 2;
                         List<EdlERP.Acreedores.rpAccountSum> oCol4 = oBiz.RepAccountsSum(obj.SupplierID,
-                            obj.SuppGroupID, obj.SuppTypeID, obj.ProvinceID,
+                            obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList4 = oCol4.Select(x => new EdlERP.Estadisticas.rpSummary
                         {
