@@ -27,7 +27,7 @@
         <erp:ccCboPInvTypes Grid.Row="1" x:Name="InvTypeID" 
                 Key="Tipo de Compra:" valBinding="true" valWidth="250"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-        <erp:ccCboSupplierGroups Grid.Row="2" x:Name="SuppGroupID" 
+        <erp:ccCboSupplierGroups Grid.Row="2" x:Name="GroupID" 
                 Key="Grupo:" valBinding="true" valWidth="250"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboSupplierTypes Grid.Row="3" x:Name="SuppTypeID" 

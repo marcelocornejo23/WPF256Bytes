@@ -40,7 +40,7 @@ namespace AppDRO
             {
                 EdlDRO.rfCustomer obj = (EdlDRO.rfCustomer)_oEntContext;
                 BrlDRO.brCustomers oBiz = new BrlDRO.brCustomers();
-                List<EdlDRO.rpCustomer> oCol = oBiz.RepData(obj.Filter, obj.IngBTypeID, obj.CustGroupID,
+                List<EdlDRO.rpCustomer> oCol = oBiz.RepData(obj.Filter, obj.IngBTypeID, obj.GroupID,
                     obj.SPersonID, obj.SManagerID, obj.AManagerID, obj.PListID,
                     obj.CustTypeID, obj.ATypeID, obj.PayTypeID, obj.ProvinceID, obj.CityID,
                     obj.IvaID, obj.IngBTypeID, obj.GciaTypeID, Wpf256.bcApplication._UserLog);

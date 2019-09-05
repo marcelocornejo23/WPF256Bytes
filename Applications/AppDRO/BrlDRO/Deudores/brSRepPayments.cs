@@ -12,7 +12,7 @@ namespace BrlDRO.Deudores
     {
         #region RepPaymentsDet
         public List<EdlDRO.Deudores.rpPaymentDet> RepPaymentsDet(int CustomerID,
-            int SPersonID, int CustGroupID, int CustTypeID, int ProvinceID,
+            int SPersonID, int GroupID, int CustTypeID, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.Deudores.rpPaymentDet> oCollection = new List<EdlDRO.Deudores.rpPaymentDet>();
@@ -20,7 +20,7 @@ namespace BrlDRO.Deudores
             {
                 DalDRO.Deudores.daRepPayments oDal = new DalDRO.Deudores.daRepPayments();
                 DataTable dt = oDal.RepData(1, CustomerID, SPersonID,
-                    CustGroupID, CustTypeID, ProvinceID, 
+                    GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -53,7 +53,7 @@ namespace BrlDRO.Deudores
 
         #region RepPaymentsSum
         public List<EdlDRO.Deudores.rpPaymentSum> RepPaymentsSum(int CustomerID,
-            int SPersonID, int CustGroupID, int CustTypeID, int ProvinceID, 
+            int SPersonID, int GroupID, int CustTypeID, int ProvinceID, 
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.Deudores.rpPaymentSum> oCollection = new List<EdlDRO.Deudores.rpPaymentSum>();
@@ -61,7 +61,7 @@ namespace BrlDRO.Deudores
             {
                 DalDRO.Deudores.daRepPayments oDal = new DalDRO.Deudores.daRepPayments();
                 DataTable dt = oDal.RepData(2, CustomerID, SPersonID,
-                    CustGroupID, CustTypeID, ProvinceID, 
+                    GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -90,7 +90,7 @@ namespace BrlDRO.Deudores
 
         #region RepPaymentsMen
         public List<EdlDRO.Deudores.rpPaymentMen> RepPaymentsMen(int CustomerID,
-            int SPersonID, int CustGroupID, int CustTypeID, int ProvinceID, 
+            int SPersonID, int GroupID, int CustTypeID, int ProvinceID, 
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.Deudores.rpPaymentMen> oCollection = new List<EdlDRO.Deudores.rpPaymentMen>();
@@ -98,7 +98,7 @@ namespace BrlDRO.Deudores
             {
                 DalDRO.Deudores.daRepPayments oDal = new DalDRO.Deudores.daRepPayments();
                 DataTable dt = oDal.RepData(3, CustomerID, SPersonID,
-                    CustGroupID, CustTypeID, ProvinceID, 
+                    GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)

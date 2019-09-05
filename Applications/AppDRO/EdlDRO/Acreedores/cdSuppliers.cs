@@ -208,7 +208,7 @@ namespace EdlDRO
     public class rfSupplier : Edl256.cmReps
     {
         public int InvTypeID { get; set; }
-        public int SuppGroupID { get; set; }
+        public int GroupID { get; set; }
         public int ATypeID { get; set; }
         public int SuppTypeID { get; set; }
         public int PayTypeID { get; set; }

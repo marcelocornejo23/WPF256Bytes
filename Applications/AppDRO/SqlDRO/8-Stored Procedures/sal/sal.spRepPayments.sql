@@ -11,7 +11,7 @@ GO
 
 Create Procedure [sal].[uspRepPaymentsDet]
 (
-	@CustomerID int,@SPersonID int,@CustGroupID tinyint,
+	@CustomerID int,@SPersonID int,@GroupID tinyint,
 	@CustTypeID tinyint,@ProvinceID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -34,6 +34,7 @@ Begin
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 	End Try
 	Begin Catch
@@ -46,7 +47,7 @@ GO
 
 Create Procedure [sal].[uspRepPaymentsSum]
 (
-	@CustomerID int,@SPersonID int,@CustGroupID tinyint,
+	@CustomerID int,@SPersonID int,@GroupID tinyint,
 	@CustTypeID tinyint,@ProvinceID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -68,6 +69,7 @@ Begin
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,
 				b.SPersonID,w.Name,b.CustTypeID,d.Name,
@@ -83,7 +85,7 @@ GO
 
 Create Procedure [sal].[uspRepPaymentsMen]
 (
-	@CustomerID int,@SPersonID int,@CustGroupID tinyint,
+	@CustomerID int,@SPersonID int,@GroupID tinyint,
 	@CustTypeID tinyint,@ProvinceID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -123,6 +125,7 @@ Begin
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 				Group By a.CustomerID,b.Name,b.SPersonID,w.Name,
 					b.CustTypeID,d.Name,c.Name,c.ProvCode,c.ProvinceName,a.DocDate

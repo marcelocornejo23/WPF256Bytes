@@ -262,7 +262,7 @@ namespace EdlDRO
     public class rfCustomer : Edl256.cmReps
     {
         public int InvTypeID { get; set; }
-        public int CustGroupID { get; set; }
+        public int GroupID { get; set; }
         public int SPersonID { get; set; }
         public int SManagerID { get; set; }
         public int AManagerID { get; set; }

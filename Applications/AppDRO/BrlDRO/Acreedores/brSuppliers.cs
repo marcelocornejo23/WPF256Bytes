@@ -12,7 +12,7 @@ namespace BrlDRO
     public class brSuppliers
     {
         #region RepData
-        public List<EdlDRO.rpSupplier> RepData(int Filter, int InvTypeID, int SuppGroupID,
+        public List<EdlDRO.rpSupplier> RepData(int Filter, int InvTypeID, int GroupID,
             int SuppTypeID, int ATypeID, int PayTypeID, int ProvinceID, int CityID,
             int IvaID, int IngBTypeID, int GciaTypeID, string UserLog)
         {
@@ -20,7 +20,7 @@ namespace BrlDRO
             try
             {
                 DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
-                DataTable dt = oDal.RepData(Filter, InvTypeID, SuppGroupID,
+                DataTable dt = oDal.RepData(Filter, InvTypeID, GroupID,
                     SuppTypeID, ATypeID, PayTypeID, ProvinceID, CityID,
                     IvaID, IngBTypeID, GciaTypeID, UserLog);
                 foreach (DataRow dr in dt.Rows)

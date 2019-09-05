@@ -12,7 +12,7 @@ namespace EdlDRO.Deudores
         public int CustomerID { get; set; }
         public int InvTypeID { get; set; }
         public int SPersonID { get; set; }
-        public int CustGroupID { get; set; }
+        public int GroupID { get; set; }
         public int CustTypeID { get; set; }
         public int ProvinceID { get; set; }
     }

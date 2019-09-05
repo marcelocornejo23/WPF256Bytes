@@ -35,7 +35,7 @@
             Key="Vendedor:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99" 
             Style="{DynamicResource RbvComboBoxStyle}"/>        
-        <erp:ccCboCustomerGroups Grid.Row="5" x:Name="CustGroupID" 
+        <erp:ccCboCustomerGroups Grid.Row="5" x:Name="GroupID" 
             Key="Grupo:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>

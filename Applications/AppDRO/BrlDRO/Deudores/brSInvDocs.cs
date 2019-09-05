@@ -13,7 +13,7 @@ namespace BrlDRO.Deudores
     {
         #region RepData
         public EdlDRO.Deudores.enFacturas RepData(
-            int CustomerID, int InvTypeID, int CustGroupID,
+            int CustomerID, int InvTypeID, int GroupID,
             int CustTypeID, int PayTypeID, int ProvinceID, string Doc,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -26,7 +26,7 @@ namespace BrlDRO.Deudores
 
                 #region Headers
                 DataTable dtHeaders = oDal.GetDocsHeaders(
-                    CustomerID, InvTypeID, CustGroupID,
+                    CustomerID, InvTypeID, GroupID,
                     CustTypeID, PayTypeID, ProvinceID, doc,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -102,7 +102,7 @@ namespace BrlDRO.Deudores
                 {
                     #region Details
                     DataTable dtDetails = oDal.GetDocsDesDetail(
-                        CustomerID, InvTypeID, CustGroupID,
+                        CustomerID, InvTypeID, GroupID,
                         CustTypeID, PayTypeID, ProvinceID, doc,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -121,7 +121,7 @@ namespace BrlDRO.Deudores
 
                     #region Cheques
                     DataTable dtCheques = oDal.GetDocsDesCheck(
-                        CustomerID, InvTypeID, CustGroupID,
+                        CustomerID, InvTypeID, GroupID,
                         CustTypeID, PayTypeID, ProvinceID, doc,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -142,7 +142,7 @@ namespace BrlDRO.Deudores
 
                     #region Productos
                     DataTable dtProducts = oDal.GetDocsDesProds(
-                        CustomerID, InvTypeID, CustGroupID,
+                        CustomerID, InvTypeID, GroupID,
                         CustTypeID, PayTypeID, ProvinceID, doc,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -222,7 +222,7 @@ namespace BrlDRO.Deudores
 
                     #region TaxBook
                     DataTable dtTaxBook = oDal.GetDocsTaxBook(
-                        CustomerID, InvTypeID, CustGroupID,
+                        CustomerID, InvTypeID, GroupID,
                         CustTypeID, PayTypeID, ProvinceID, doc,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);

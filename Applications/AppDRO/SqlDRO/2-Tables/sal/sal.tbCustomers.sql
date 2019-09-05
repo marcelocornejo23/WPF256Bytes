@@ -24,7 +24,7 @@ CREATE TABLE [sal].[Customers](
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
 	[AdmDoc] [dbo].[Active] NOT NULL,
-	[CustGroupID] [sal].[CustGroupID] NOT NULL Default(0),
+	[GroupID] [sal].[GroupID] NOT NULL Default(0),
 	[CustTypeID] [sal].[CustTypeID] NOT NULL,
 	[PayTypeID] [acc].[PayTypeID] NOT NULL,
 	[DaysExp] [int] NOT NULL Default(0),

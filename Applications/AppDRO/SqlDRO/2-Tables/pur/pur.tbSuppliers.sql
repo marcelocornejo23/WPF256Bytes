@@ -24,7 +24,7 @@ CREATE TABLE [pur].[Suppliers](
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
 	[AdmDoc] [dbo].[Active] NOT NULL,
-	[SuppGroupID] [pur].[SuppGroupID] NOT NULL Default(0),
+	[GroupID] [pur].[GroupID] NOT NULL Default(0),
 	[SuppTypeID] [pur].[SuppTypeID] NOT NULL,
 	[PayTypeID] [acc].[PayTypeID] NOT NULL,
 	[DaysExp] [int] NOT NULL Default(0),

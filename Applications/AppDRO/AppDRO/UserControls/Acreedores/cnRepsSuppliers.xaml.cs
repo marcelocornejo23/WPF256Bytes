@@ -39,7 +39,7 @@ namespace AppDRO
             {
                 EdlDRO.rfSupplier obj = (EdlDRO.rfSupplier)_oEntContext;
                 BrlDRO.brSuppliers oBiz = new BrlDRO.brSuppliers();
-                List<EdlDRO.rpSupplier> oCol = oBiz.RepData(obj.Filter, obj.IngBTypeID, obj.SuppGroupID,
+                List<EdlDRO.rpSupplier> oCol = oBiz.RepData(obj.Filter, obj.IngBTypeID, obj.GroupID,
                     obj.SuppTypeID, obj.ATypeID, obj.PayTypeID, obj.ProvinceID, obj.CityID,
                     obj.IvaID, obj.IngBTypeID, obj.GciaTypeID, Wpf256.bcApplication._UserLog);
                 var SortedList = oCol.OrderBy(x => x.Name);

@@ -481,7 +481,7 @@ namespace DalDRO
         #endregion
 
         #region RepData
-        public DataTable RepData(int Filter, int InvTypeID, int CustGroupID,
+        public DataTable RepData(int Filter, int InvTypeID, int GroupID,
             int SPersonID, int SManagerID, int AManagerID, int PListID,
             int CustTypeID, int ATypeID, int PayTypeID, 
             int ProvinceID, int CityID,
@@ -496,7 +496,7 @@ namespace DalDRO
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
                 oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;
-                oCmd.Parameters.Add("@CustGroupID", SqlDbType.Int).Value = CustGroupID;
+                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
                 oCmd.Parameters.Add("@SPersonID", SqlDbType.TinyInt).Value = SPersonID;
                 oCmd.Parameters.Add("@SManagerID", SqlDbType.TinyInt).Value = SManagerID;
                 oCmd.Parameters.Add("@AManagerID", SqlDbType.TinyInt).Value = AManagerID;

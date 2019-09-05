@@ -11,7 +11,7 @@ namespace BrlDRO
     public class brCustomers
     {
         #region RepData
-        public List<EdlDRO.rpCustomer> RepData(int Filter, int InvTypeID, int CustGroupID,
+        public List<EdlDRO.rpCustomer> RepData(int Filter, int InvTypeID, int GroupID,
             int SPersonID, int SManagerID, int AManagerID, int PListID,
             int CustTypeID, int ATypeID, int PayTypeID, int ProvinceID, int CityID,
             int IvaID, int IngBTypeID, int GciaTypeID, string UserLog)
@@ -20,7 +20,7 @@ namespace BrlDRO
             try
             {
                 DalDRO.daCustomers oDal = new DalDRO.daCustomers();
-                DataTable dt = oDal.RepData(Filter, InvTypeID, CustGroupID,
+                DataTable dt = oDal.RepData(Filter, InvTypeID, GroupID,
                     SPersonID, SManagerID, AManagerID, PListID,
                     CustTypeID, ATypeID, PayTypeID, ProvinceID, CityID,
                     IvaID, IngBTypeID, GciaTypeID, UserLog);

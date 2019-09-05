@@ -90,7 +90,7 @@ namespace AppDRO
                     case 1:
                         #region AccountExp
                         List<EdlDRO.Deudores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(0, obj.CustomerID, obj.SPersonID,
-                            obj.CustGroupID, obj.CustTypeID, obj.ProvinceID,
+                            obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
                         switch (obj.Orders)
@@ -154,7 +154,7 @@ namespace AppDRO
                     case 2:
                         #region AccountPen
                         List<EdlDRO.Deudores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(1, obj.CustomerID, obj.SPersonID,
-                            obj.CustGroupID, obj.CustTypeID, obj.ProvinceID,
+                            obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.CustomerName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                         switch (obj.Orders)
@@ -217,7 +217,7 @@ namespace AppDRO
                     case 3:
                         #region AccountBal
                         List<EdlDRO.Deudores.rpAccountBal> oCol3 = oBiz.RepAccountsBal(obj.CustomerID, obj.SPersonID,
-                            obj.CustGroupID, obj.CustTypeID, obj.ProvinceID,
+                            obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList3 = oCol3.OrderBy(x => x.CustomerName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                         switch (obj.Orders)
@@ -278,7 +278,7 @@ namespace AppDRO
                         #region AccountSum
                         int decimals = 2;
                         List<EdlDRO.Deudores.rpAccountSum> oCol4 = oBiz.RepAccountsSum(obj.CustomerID, obj.SPersonID,
-                            obj.CustGroupID, obj.CustTypeID, obj.ProvinceID,
+                            obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList4 = oCol4.Select(x => new EdlERP.Estadisticas.rpSummary
                         {

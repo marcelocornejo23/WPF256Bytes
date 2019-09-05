@@ -33,7 +33,7 @@
         <erp:ccCboSInvTypes Grid.Row="1" x:Name="InvTypeID" 
             Key="Tipo de Venta:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <erp:ccCboCustomerGroups Grid.Row="2" x:Name="CustGroupID" 
+        <erp:ccCboCustomerGroups Grid.Row="2" x:Name="GroupID" 
             Key="Grupo:" valBinding="true" valWidth="250" 
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <dro:ccCboSalesPersons Grid.Row="3" x:Name="SPersonID" 
