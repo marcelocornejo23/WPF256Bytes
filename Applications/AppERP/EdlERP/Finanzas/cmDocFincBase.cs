@@ -603,6 +603,8 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region Validation Unique
+        //NO CONTROLA DUPLICADOS
+        //SE PUEDEN CARGAR DOS DEBITOS DE LA MISMA FECHA Y HASTA EL MISMO IMPORTE
         public int BankID
         {
             get { return _bankid; }
