@@ -25,9 +25,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [alf].[uspGetCrudPriceList] 
-	(
+(
 		@EntityID int
-	)
+)
 As
 Begin
 	Select a.PListID,a.Name,a.Active,a.ProcFile,
@@ -65,7 +65,7 @@ Begin
 	End Try
 	Begin Catch
 		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorID int,@RaisError bit=0
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch

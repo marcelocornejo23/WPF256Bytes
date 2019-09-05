@@ -44,9 +44,9 @@ End
 GO
 
 Create Procedure [pur].[uspGetFacTypeSupp] 
-	(
+(
 		@EntityID int,@UserLog varchar(20)
-	)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -90,8 +90,7 @@ GO
 Create Procedure [pur].[uspAddCrudFacTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@UserLog varchar(20),
-		@RetVal Varchar(100) output
+	@UserLog varchar(20),@RetVal Varchar(100) output
 )
 As
 Begin

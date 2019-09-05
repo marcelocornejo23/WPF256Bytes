@@ -44,9 +44,9 @@ End
 GO
 
 Create Procedure [sal].[uspGetFacTypeCust] 
-	(
+(
 		@EntityID int,@UserLog varchar(20)
-	)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
