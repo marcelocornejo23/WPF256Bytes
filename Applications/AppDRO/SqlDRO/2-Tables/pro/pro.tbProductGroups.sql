@@ -49,6 +49,9 @@ CREATE TABLE [pro].[ProductGroupsDetail](
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
+ALTER TABLE [pro].[ProductGroupsDetail] ADD CONSTRAINT [DF_ProductGroupsDetail_rowguid]  
+	DEFAULT (newid()) FOR [rowguid]
+GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'ProductGroupsUserAccess' AND TABLE_SCHEMA = 'pro')
