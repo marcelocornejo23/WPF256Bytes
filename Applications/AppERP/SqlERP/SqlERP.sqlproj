@@ -773,4 +773,7 @@
   <ItemGroup>
     <None Include="8-Stored Procedures\pur\pur.spSupplierGroupsAccess.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="4-Triggers Foreing Key\fin\fin.trTransPBook.sql" />
+  </ItemGroup>
 </Project>

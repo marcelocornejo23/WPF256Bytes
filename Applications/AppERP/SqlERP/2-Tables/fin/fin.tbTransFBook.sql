@@ -19,7 +19,7 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 GO
 
 CREATE TABLE [fin].[TransFBook](
-	[TBankID] [fin].[TBankID] IDENTITY(1,1) NOT NULL,
+	[TBankID] [fin].[TBankID] NOT NULL,
 	[BankID] [fin].[BankID] NOT NULL,
 	[TTypeID] [fin].[TTypeID] NOT NULL,
 	[BankDate] [date] NULL,

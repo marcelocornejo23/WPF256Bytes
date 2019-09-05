@@ -80,7 +80,7 @@ Begin
 			Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 			Left Outer Join [fin].[TransfTypes] c On a.TTypeID=c.TTypeID
 			Left Outer Join [fin].[BankTransfers] d On a.DocID=d.DocID
-			Where a.BankID=@BankID and a.DocDate<dateadd(dd,1,@Date)
+			Where d.BankID=@BankID and a.DocDate<dateadd(dd,1,@Date)
 				and a.BankDate Is Null
 		Set @Flag=@@Rowcount
 	End Try
