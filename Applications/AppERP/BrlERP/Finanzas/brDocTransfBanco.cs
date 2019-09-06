@@ -16,6 +16,16 @@ namespace BrlERP.Finanzas
             {
                 foreach (EdlERP.Finanzas.cmDocBankTransfer item in Deposits)
                 {
+                    string cajaEfectivo = "Efectivo:";
+                    foreach (EdlERP.Finanzas.dgCashsBook valor in item.CashsBook)
+                    {
+                        if (valor.Amount > 0)
+                        {
+                            cajaEfectivo = valor.CashName.TrimEnd() + ":";
+                            break;
+                        }
+                    }
+
                     #region Header
                     EdlERP.Finanzas.enDocDeposito Comprobante = new EdlERP.Finanzas.enDocDeposito()
                     {
@@ -36,6 +46,7 @@ namespace BrlERP.Finanzas
                         ObservacionesCabecera = item.NoteHeader,
                         ObservacionesPie = item.NoteFooter,
                         TotalDepositado = item.Amount,
+                        CajaEfectivo=cajaEfectivo,
                         Anulado = item.StdID == "A" ? true : false
                     };
                     BrlERP.Comprobantes.ComprobanteHelper.GetEmpresa(Comprobante);

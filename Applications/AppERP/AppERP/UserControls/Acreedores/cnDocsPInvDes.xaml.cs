@@ -174,11 +174,11 @@ namespace AppERP
             {
                 obj.ItemsList();
             }
+            obj.Taxes = _Taxes;
             if (_IvaTasas.Count > 0)
             {
                 obj.IvaTaxID = par.IvaTaxIDPur;
-                obj.Taxes = _Taxes;
-                int Item = 0;
+                 int Item = 0;
                 for (int i = 0; i < obj.Detail.Count; i++)
                 {
                     Item++;

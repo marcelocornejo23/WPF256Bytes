@@ -358,7 +358,6 @@ namespace EdlERP.General
                 if (Doc.Substring(0, 2) == "FC" || Doc.Substring(0, 2) == "ND")
                 {
                     RetVal = Convert.ToInt32((DateTime.Now - DocDate).TotalDays) - Convert.ToInt32((ExpDate - DocDate).TotalDays);
-                    RetVal = RetVal < 0 ? 0 : RetVal;
                 }
                 return RetVal;
             }
@@ -692,7 +691,6 @@ namespace EdlERP.General
                 if (DocInv.Substring(0, 2) == "FC" || DocInv.Substring(0, 2) == "ND")
                 {
                     RetVal = Convert.ToInt32((ValDate - DocDate).TotalDays) - Convert.ToInt32((ExpDate - DocDate).TotalDays);
-                    RetVal = RetVal < 0 ? 0 : RetVal;
                 }
                 return RetVal;
             }

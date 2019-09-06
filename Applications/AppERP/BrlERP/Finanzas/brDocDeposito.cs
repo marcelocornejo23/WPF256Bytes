@@ -16,6 +16,8 @@ namespace BrlERP.Finanzas
             {
                 foreach (EdlERP.Finanzas.cmDocDeposits item in Deposits)
                 {
+                    string cajaEfectivo = "Efectivo:";
+
                     #region Header
                     EdlERP.Finanzas.enDocDeposito Comprobante = new EdlERP.Finanzas.enDocDeposito()
                     {
@@ -36,7 +38,7 @@ namespace BrlERP.Finanzas
                         ObservacionesCabecera = item.NoteHeader,
                         ObservacionesPie = item.NoteFooter,
                         TotalDepositado = item.Amount,
-                        CajaEfectivo = "Efectivo:",
+                        CajaEfectivo = cajaEfectivo,
                         Anulado = item.StdID == "A" ? true : false
                     };
                     BrlERP.Comprobantes.ComprobanteHelper.GetEmpresa(Comprobante);
