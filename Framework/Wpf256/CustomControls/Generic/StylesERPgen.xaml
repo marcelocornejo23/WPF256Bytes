@@ -227,7 +227,7 @@
         BasedOn="{StaticResource LbvTextBoxStyle}">
         <Setter Property="Key" Value="Comprobante:"/>
         <Setter Property="lblWidth" Value="80"/>
-        <Setter Property="valWidth" Value="100"/>
+        <Setter Property="valWidth" Value="110"/>
     </Style>
 
     <Style x:Key="genDocLetStyle" TargetType="{x:Type cc:ccLblComboBox}" 

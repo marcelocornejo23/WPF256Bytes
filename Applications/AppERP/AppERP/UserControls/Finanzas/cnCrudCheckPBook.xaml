@@ -23,7 +23,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="BankName" 
             Key="Localidad:" cntTabOrder="1" Visibility="Collapsed" 
@@ -46,11 +47,6 @@
                     cntIsRequired="true"  cntIsGridQuery="True"
                     valBinding="True"      
                     Style="{DynamicResource wpfAmount2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="1" x:Name="Currency" 
-                    cntTabOrder="4" cntMargin="220,0,10,0"
-                    cntIsRequired="true" cntIsGridQuery="False"
-                    valBinding="True"      
-                    Style="{DynamicResource finCurrencyStyle}"/>
         <local:ccCboBankCtaCte Grid.Row="2" x:Name="BankID" 
                     Key="Banco:" cntTabOrder="1"
                     valBinding="true" 
@@ -62,44 +58,51 @@
                     valBinding="true" 
                     cntIsRequired="true" cntIsGridQuery="False"
                     Style="{DynamicResource genCities2Style}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="Doc" 
+        <local:ccCboCurrencies Grid.Row="4" x:Name="CurrencyID" 
+            Key="Moneda:" cntTabOrder="4"
+            valBinding="true" 
+            valWidth="200"
+            cntIsRequired="true"
+            cntIsGridQuery="true" valQueryWidth="80"             
+            Style="{DynamicResource LbvComboBoxStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="5" x:Name="Doc" 
                     cntTabOrder="7"
                     cntIsRequired="true" cntIsGridQuery="False" 
                     valBinding="True"      
                     Style="{DynamicResource genDocFullStyle}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="Hsa" 
+        <cc:ccLblTextBox Grid.Row="5" x:Name="Hsa" 
                     Key="Hs. Acred:" cntTabOrder="8"
                     cntIsGridQuery="False"     
                     valWidth="30" cntMargin="170,0,10,0"
-                    cntIsRequired="true" txtMaxLength="2"    
+                    txtMaxLength="2"    
                     txtStringFormatEnabled="###" txtStringFormatDisabled="000;;###"      
                     valBinding="True"   
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblDatePicker Grid.Row="5" x:Name="DepoDate" 
+        <cc:ccLblDatePicker Grid.Row="6" x:Name="DepoDate" 
                     Key="Fecha Deposito:" lblWidth="150" 
                     cntTabOrder="9" cntIsGridQuery="False"
                     valBinding="True"            
                     Style="{DynamicResource wpfDateStyle}"/>        
-        <cc:ccLblDatePicker Grid.Row="6" x:Name="BankDate" 
+        <cc:ccLblDatePicker Grid.Row="7" x:Name="BankDate" 
                     Key="Fecha Acreditacion:" 
                     cntTabOrder="10" lblWidth="150" 
                     valBinding="True" cntIsGridQuery="False"           
                     Style="{DynamicResource wpfDateStyle}"/>
-        <cc:ccLblTextBox Grid.Row="7" x:Name="TBankID" 
+        <cc:ccLblTextBox Grid.Row="8" x:Name="TBankID" 
                     cntTabOrder="11" cntIsGridQuery="False"
                     valWidth="60" txtMaxLength="8"
                     txtStringFormatEnabled="########" 
                     txtStringFormatDisabled="00000000;;########"     
                     Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
-        <cc:ccLblTextBox Grid.Row="7" x:Name="StdID" lblWidth="110"
+        <cc:ccLblTextBox Grid.Row="8" x:Name="StdID" lblWidth="110"
                     Key="Estado:" cntTabOrder="12"
                     cntIsGridQuery="true"     
                     valWidth="15" cntKeyQuery="E"
-                    cntIsRequired="true" txtMaxLength="1"    
+                    txtMaxLength="1"    
                     valBinding="True"      
                     cntMargin="175,0,10,0"     
                     Style="{DynamicResource LbvTextBoxStyle}"/>        
-        <cc:ccLblTextBox Grid.Row="8" x:Name="DocIDB" 
+        <cc:ccLblTextBox Grid.Row="9" x:Name="DocIDB" 
                     cntTabOrder="11" Key="Conciliacion:"
                     valWidth="60" txtMaxLength="8" cntIsGridQuery="False"
                     txtStringFormatEnabled="########" 
