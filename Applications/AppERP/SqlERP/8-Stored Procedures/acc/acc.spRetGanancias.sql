@@ -71,7 +71,7 @@ Begin
 						and a.DocDate<@DateFirstNextMonth
 						and a.DocID<>b.DocIDC
 						and a.DocID<>@DocID
-				Set @AmountPayM=@AmountPayMD-@AmountPayMC
+				Set @AmountPayM=isnull(@AmountPayMD,0)-isnull(@AmountPayMC,0)
 			End
 
 		Select RetGciaID,GciaTypeID,GciaInscID,

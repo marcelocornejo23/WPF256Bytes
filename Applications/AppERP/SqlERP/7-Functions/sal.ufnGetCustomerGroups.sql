@@ -32,8 +32,34 @@ Return
 						(z.GroupName='PROVINCIAS' and b.ProvinceID=z.EntityID))
 					and z.Include=0
 				Where z.Include Is Not Null)
+			and a.CustomerID Not In (Select a.CustomerID From [sal].[Customers] a
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='FORMAS DE PAGOS' and a.PayTypeID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+				and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='FORMAS DE PAGOS' and Include=1)>0)
+			and a.CustomerID Not In (Select a.CustomerID From [sal].[Customers] a
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='TIPOS DE CLIENTES' and a.CustTypeID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+				and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='TIPOS DE CLIENTES' and Include=1)>0)
+			and a.CustomerID Not In (Select a.CustomerID From [sal].[Customers] a
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='LOCALIDADES' and a.CityID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+				and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='LOCALIDADES' and Include=1)>0)
+			and a.CustomerID Not In (Select a.CustomerID From [sal].[Customers] a
+				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='PROVINCIAS' and b.ProvinceID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+				and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='PROVINCIAS' and Include=1)>0)
+	Group By a.CustomerID
+	Union
+	Select EntityID	From [sal].[CustomerGroupsDetail] 
+		Where GroupName='CLIENTES' and GroupID=@GroupID	and Include=1
 )
 GO
+
 
 IF EXISTS (SELECT * FROM sysobjects WHERE id = 
 	object_id(N'[sal].[ufnGetCustomerGroupsDetail]') 
