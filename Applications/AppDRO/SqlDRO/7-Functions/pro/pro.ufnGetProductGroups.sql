@@ -30,8 +30,34 @@ Return
 						(z.GroupName='DROGAS' and a.DrugID=z.EntityID))
 					and z.Include=0
 				Where z.Include Is Not Null)
+			and a.ProductID Not In (Select a.ProductID From [pro].[Products] a
+				Left Outer Join [pro].[ProductGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='TIPOS DE CONSERVACION' and a.CTempID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+				and (Select Count(EntityID) From [pro].[ProductGroupsDetail] Where GroupID=@GroupID and GroupName='TIPOS DE CONSERVACION' and Include=1)>0)
+			and a.ProductID Not In (Select a.ProductID From [pro].[Products] a
+				Left Outer Join [pro].[ProductGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='TIPOS DE PRODUCTOS' and a.PTypeID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+				and (Select Count(EntityID) From [pro].[ProductGroupsDetail] Where GroupID=@GroupID and GroupName='TIPOS DE PRODUCTOS' and Include=1)>0)
+			and a.ProductID Not In (Select a.ProductID From [pro].[Products] a
+				Left Outer Join [pro].[ProductGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='LABORATORIOS' and a.LaboratoryID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+				and (Select Count(EntityID) From [pro].[ProductGroupsDetail] Where GroupID=@GroupID and GroupName='LABORATORIOS' and Include=1)>0)
+			and a.ProductID Not In (Select a.ProductID From [pro].[Products] a
+				Left Outer Join [pro].[ProductGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='DROGAS' and a.DrugID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+				and (Select Count(EntityID) From [pro].[ProductGroupsDetail] Where GroupID=@GroupID and GroupName='DROGAS' and Include=1)>0)
+	Group By a.ProductID
+	Union
+	Select EntityID	From [pro].[ProductGroupsDetail]
+		Where GroupName='PRODUCTOS' and GroupID=@GroupID	and Include=1
 )
 GO
+
+
 
 IF EXISTS (SELECT * FROM sysobjects WHERE id = 
 	object_id(N'[pro].[ufnGetProductGroupsDetail]') 

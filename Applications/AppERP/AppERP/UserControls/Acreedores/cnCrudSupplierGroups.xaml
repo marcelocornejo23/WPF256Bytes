@@ -68,7 +68,7 @@
                 <DataGridTextColumn Binding="{Binding EntityCode}"  
                     Header="CODIGO" Width="50" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="DESCRIPCION" Width="350" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="PROVEEDOR" Width="350" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding EntityName}" 
@@ -105,7 +105,7 @@
                 <DataGridTextColumn Binding="{Binding EntityCode}"  
                     Header="CODIGO" Width="50" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="DESCRIPCION" Width="350" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="LOCALIDADES" Width="350" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding EntityName}" 
