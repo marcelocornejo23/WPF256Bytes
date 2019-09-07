@@ -10,7 +10,7 @@
              mc:Ignorable="d"
              cntAllowBtnDuplicate="true" cntAllowBtnAudit="True"
              cntAllowBtnState="True"
-             cntPrimaryKey="UserID"
+             cntPrimaryKey="UserID" cntEmptyCondition="UserID NOT IN (999)"
              cntQueryOrder="UserName"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"

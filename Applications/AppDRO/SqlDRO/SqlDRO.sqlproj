@@ -241,7 +241,6 @@
     <None Include="8-Stored Procedures\sal\sal.spRepDocsInv.sql" />
     <None Include="7-Functions\sal\pur.ufnGetUserAccess.sql" />
     <None Include="7-Functions\sal\pur.ufnGetUserRestrictions.sql" />
-    <None Include="6-Views\dbo\dbo.vUsersAccessFilters.sql" />
     <None Include="7-Functions\pro\pro.ufnGetProductGroups.sql" />
     <None Include="7-Functions\sal\sal.ufnGetCustomerGroups.sql" />
     <None Include="7-Functions\sal\pur.ufnGetSupplierGroups.sql" />

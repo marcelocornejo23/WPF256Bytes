@@ -7,7 +7,7 @@
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:wpf="clr-namespace:AppWPF"          
              mc:Ignorable="d" 
-             cntPrimaryKey="PrinterID"
+             cntPrimaryKey="PrinterID" cntEmptyCondition="PrinterID NOT IN (999)"
              cntQueryOrder="Name"
              cntAllowBtnState="True"
              d:DesignHeight="300" d:DesignWidth="300">
@@ -48,8 +48,7 @@
                             Style="{DynamicResource LbvTextBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="3" x:Name="Description" 
                             Key="Descripcion:" 
-                            valWidth="400" 
-                            cntIsGridQuery="true" valBinding="True"   
+                            valWidth="400" valBinding="True"   
                             Style="{DynamicResource LbvTextBoxStyle}"/>                    
                         <cc:ccLblSpinner Grid.Row="4" x:Name="Trays" 
                             Key="Bandejas:" valBinding="true"
@@ -59,7 +58,8 @@
                             Style="{DynamicResource LbvSpinnerStyle}"/>
                         <cc:ccLblCheckBox Grid.Row="4" x:Name="Maintenance"  
                             Key="Mantenimiento:" valBinding="True"
-                            cntMargin="185,0,10,0" lblWidth="100"     
+                            cntMargin="185,0,10,0" lblWidth="100" 
+                            cntIsGridQuery="False"
                             Style="{DynamicResource wpfActiveStyle}"/>
                     <cc:ccLblTextBox Grid.Row="5" x:Name="IPAddress" 
                             Key="Direccion IP:" valBinding="True"
