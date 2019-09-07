@@ -120,7 +120,6 @@
     <Folder Include="8-Stored Procedures\snt\erp" />
     <Folder Include="7-Functions\sal" />
     <Folder Include="8-Stored Procedures\zzz" />
-    <Folder Include="6-Views\dbo" />
     <Folder Include="7-Functions\pro" />
   </ItemGroup>
   <ItemGroup>
