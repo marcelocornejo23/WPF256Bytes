@@ -1,0 +1,122 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspRepPercepcionesPasivo]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspRepPercepcionesPasivo]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspRepPercepcionesActivo]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspRepPercepcionesActivo]
+GO
+
+Create Procedure [acc].[uspRepPercepcionesPasivo]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select c.Doc,c.CbteTipo,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
+			c.DocDate,a.AmountGrav,a.Tasa,a.AmountTax,e.AfipCode
+		From [acc].[TaxBook] a
+		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
+		Left Outer Join [sal].[Invoices] c On a.DocID=c.DocID
+		Left Outer Join [sal].[Customers] d On c.CustomerID=d.CustomerID
+		Left Outer Join [gen].[Provinces] e On b.ProvinceID=e.ProvinceID
+		Where b.TaxGroupID=1 and b.TaxTypeID=3
+			and c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [acc].[uspRepPercepcionesActivo]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select c.Doc,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
+			c.DocDate,a.AmountTax,e.AfipCode
+		From [acc].[TaxBook] a
+		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
+		Left Outer Join [pur].[Invoices] c On a.DocID=c.DocID
+		Left Outer Join [pur].[Suppliers] d On c.SupplierID=d.SupplierID
+		Left Outer Join [gen].[Provinces] e On b.ProvinceID=e.ProvinceID
+		Where b.TaxGroupID=2 and b.TaxTypeID=3
+			and c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspRepRetencionesPasivo]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspRepRetencionesPasivo]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspRepRetencionesActivo]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspRepRetencionesActivo]
+GO
+
+Create Procedure [acc].[uspRepRetencionesPasivo]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select f.DocPto,f.DocNum,Cuit=isnull(d.Cuit,''),
+			c.DocDate,a.AmountGrav,a.Tasa,a.AmountTax,e.AfipCode
+		From [acc].[TaxBook] a
+		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
+		Left Outer Join [pur].[Payments] c On a.DocID=c.DocID
+		Left Outer Join [pur].[Suppliers] d On c.SupplierID=d.SupplierID
+		Left Outer Join [gen].[Provinces] e On b.ProvinceID=e.ProvinceID
+		Left Outer Join [acc].[RetIngBrutos] f On a.DocID=f.DocID
+			and a.TaxID=f.TaxID
+		Where b.TaxGroupID=4 and b.TaxTypeID=10
+			and c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [acc].[uspRepRetencionesActivo]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
+			c.DocDate,a.AmountTax,e.AfipCode
+		From [acc].[TaxBook] a
+		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
+		Left Outer Join [sal].[Payments] c On a.DocID=c.DocID
+		Left Outer Join [sal].[Customers] d On c.CustomerID=d.CustomerID
+		Left Outer Join [gen].[Provinces] e On b.ProvinceID=e.ProvinceID
+		Where b.TaxGroupID=3 and b.TaxTypeID=10
+			and c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
