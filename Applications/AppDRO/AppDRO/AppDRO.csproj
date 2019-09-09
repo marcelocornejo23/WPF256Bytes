@@ -1586,8 +1586,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="CustomControls\Calidad\" />
-    <Folder Include="Docs\AlfaBeta\" />
-    <Folder Include="Docs\Migracion\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
