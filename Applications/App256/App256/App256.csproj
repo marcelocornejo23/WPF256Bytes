@@ -234,6 +234,11 @@
     <None Include="Certificates\Afip\256bytesCSR" />
     <None Include="Certificates\Afip\256Bytes_5e08f0e0ea5fc663.crt" />
     <None Include="Certificates\Afip\pioletpetzl15" />
+    <None Include="Docs\Droguerias\AlfaBeta\manualsinacentos.dat" />
+    <None Include="Docs\Droguerias\Bosch\IPRAPROBON SOLUCION X 20 ML.docx" />
+    <None Include="Docs\Droguerias\Bosch\LISTAS DE PRECIOS DE LABORATORIOS.docx" />
+    <None Include="Docs\Droguerias\Bosch\Migracion.docx" />
+    <None Include="Docs\Droguerias\Bosch\Productos-Codigos en Ambos Sistemas - Marcelo.xlsx" />
     <None Include="Docs\Impuestos\Ingresos Brutos\Arciba\ArcibaDiseñodeRegistro.xlsx" />
     <None Include="Docs\Impuestos\Ingresos Brutos\Arciba\eArciba v2.pdf" />
     <None Include="Docs\Impuestos\Ingresos Brutos\Arciba\eArciba v3.pdf" />
@@ -374,11 +379,14 @@
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Docs\Droguerias\Bosch\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Resource Include="Docs\Impuestos\Ingresos Brutos\Sifere\Ejemplo.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\Droguerias\AlfaBeta\acciofarsinacentos.txt" />
+    <Resource Include="Docs\Droguerias\AlfaBeta\alfabetaacentos.txt" />
+    <Resource Include="Docs\Droguerias\AlfaBeta\monodrosinacentos.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
