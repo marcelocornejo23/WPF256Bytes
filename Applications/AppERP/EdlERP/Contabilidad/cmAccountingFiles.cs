@@ -100,8 +100,10 @@ namespace EdlERP
         public List<cmPerRetenciones> RetencionesPasivo = new List<cmPerRetenciones>();
         #endregion
 
+        #region Constructor
         public cmAccountingFile()
         {
+            Files.CollectionChanged += Files_CollectionChanged;
             FileTypes.Add(new dgFileTypes()
             {
                 FileTypeID = 1,
@@ -127,6 +129,18 @@ namespace EdlERP
                 Process = true
             });
         }
+        #endregion
+
+        #region Totales
+        private void Files_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("QtyFiles");
+        }
+        public int QtyFiles
+        {
+            get { return Files.Count(); }
+        }
+        #endregion
 
         #region SetCollection
         public void SetCollection()

@@ -14,7 +14,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblDatePicker Grid.Row="0" x:Name="DateIni" 
             Key="Desde:" lblWidth="32" 
@@ -59,7 +60,12 @@
             </DataGrid.Columns>
         </cc:ceDataGrid>
 
-        <cc:ucFolderDialog Grid.Row="3" x:Name="ucFolder" 
+        <cc:ccLblTextBlock Grid.Row="3" x:Name="QtyFiles" 
+            valWidth="40" cntMargin="290,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"             
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+
+        <cc:ucFolderDialog Grid.Row="4" x:Name="ucFolder" 
             Margin="0,0,0,0" Width="360"/>
     </Grid>
 </ui:cnProm>
