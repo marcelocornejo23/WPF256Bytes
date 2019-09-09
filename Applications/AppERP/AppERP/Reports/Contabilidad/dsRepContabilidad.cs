@@ -4,5 +4,24 @@
 
     partial class dsRepContabilidad
     {
+        partial class dtFileSiagerDataTable
+        {
+        }
+
+        partial class dtFileSircarRet2DataTable
+        {
+        }
+
+        partial class dtFileSircarPer2DataTable
+        {
+        }
+
+        partial class dtFileSircarRet1DataTable
+        {
+        }
+
+        partial class dtFileSircarPer1DataTable
+        {
+        }
     }
 }

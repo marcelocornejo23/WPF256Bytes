@@ -9,7 +9,7 @@ GO
 Create Procedure [acc].[uspRepPercepcionesPasivo]
 (
 	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
+	@ProvinceID int,@UserLog varchar(20)
 )
 As
 Begin
@@ -23,6 +23,7 @@ Begin
 		Left Outer Join [gen].[Provinces] e On b.ProvinceID=e.ProvinceID
 		Where b.TaxGroupID=1 and b.TaxTypeID=3
 			and c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+			and (@ProvinceID=0 or b.ProvinceID=@ProvinceID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -35,7 +36,7 @@ GO
 Create Procedure [acc].[uspRepPercepcionesActivo]
 (
 	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
+	@ProvinceID int,@UserLog varchar(20)
 )
 As
 Begin
@@ -49,6 +50,7 @@ Begin
 		Left Outer Join [gen].[Provinces] e On b.ProvinceID=e.ProvinceID
 		Where b.TaxGroupID=2 and b.TaxTypeID=3
 			and c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+			and (@ProvinceID=0 or b.ProvinceID=@ProvinceID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -70,7 +72,7 @@ GO
 Create Procedure [acc].[uspRepRetencionesPasivo]
 (
 	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
+	@ProvinceID int,@UserLog varchar(20)
 )
 As
 Begin
@@ -86,6 +88,7 @@ Begin
 			and a.TaxID=f.TaxID
 		Where b.TaxGroupID=4 and b.TaxTypeID=10
 			and c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+			and (@ProvinceID=0 or b.ProvinceID=@ProvinceID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -98,7 +101,7 @@ GO
 Create Procedure [acc].[uspRepRetencionesActivo]
 (
 	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
+	@ProvinceID int,@UserLog varchar(20)
 )
 As
 Begin
@@ -112,6 +115,7 @@ Begin
 		Left Outer Join [gen].[Provinces] e On b.ProvinceID=e.ProvinceID
 		Where b.TaxGroupID=3 and b.TaxTypeID=10
 			and c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+			and (@ProvinceID=0 or b.ProvinceID=@ProvinceID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
