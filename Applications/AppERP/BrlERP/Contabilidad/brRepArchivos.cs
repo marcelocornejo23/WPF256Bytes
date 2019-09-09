@@ -10,7 +10,7 @@ namespace BrlERP
     public class brRepAccountingFiles
     {
         #region RepPercepcionesActivo
-        public List<EdlERP.cmPerRetenciones> RepPercepcionesActivo(int Report, int ProvinceID,
+        public List<EdlERP.cmPerRetenciones> RepPercepcionesActivo(int Report, string Tipo, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.cmPerRetenciones> oCollection = new List<EdlERP.cmPerRetenciones>();
@@ -23,7 +23,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.cmPerRetenciones oEntity = new EdlERP.cmPerRetenciones();
-                    oEntity.Tipo = "PerAct";
+                    oEntity.Tipo = Tipo;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
@@ -46,7 +46,7 @@ namespace BrlERP
         #endregion
 
         #region RepPercepcionesPasivo
-        public List<EdlERP.cmPerRetenciones> RepPercepcionesPasivo(int Report, int ProvinceID,
+        public List<EdlERP.cmPerRetenciones> RepPercepcionesPasivo(int Report, string Tipo, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.cmPerRetenciones> oCollection = new List<EdlERP.cmPerRetenciones>();
@@ -59,7 +59,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.cmPerRetenciones oEntity = new EdlERP.cmPerRetenciones();
-                    oEntity.Tipo = "PerPas";
+                    oEntity.Tipo = Tipo;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
@@ -84,7 +84,7 @@ namespace BrlERP
         #endregion
 
         #region RepRetencionesActivo
-        public List<EdlERP.cmPerRetenciones> RepRetencionesActivo(int Report, int ProvinceID,
+        public List<EdlERP.cmPerRetenciones> RepRetencionesActivo(int Report, string Tipo, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.cmPerRetenciones> oCollection = new List<EdlERP.cmPerRetenciones>();
@@ -97,7 +97,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.cmPerRetenciones oEntity = new EdlERP.cmPerRetenciones();
-                    oEntity.Tipo = "RetAct";
+                    oEntity.Tipo = Tipo;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
@@ -119,7 +119,7 @@ namespace BrlERP
         #endregion
 
         #region RepRetencionesPasivo
-        public List<EdlERP.cmPerRetenciones> RepRetencionesPasivo(int Report, int ProvinceID,
+        public List<EdlERP.cmPerRetenciones> RepRetencionesPasivo(int Report, string Tipo, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.cmPerRetenciones> oCollection = new List<EdlERP.cmPerRetenciones>();
@@ -132,7 +132,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.cmPerRetenciones oEntity = new EdlERP.cmPerRetenciones();
-                    oEntity.Tipo = "RetPas";
+                    oEntity.Tipo = Tipo;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);

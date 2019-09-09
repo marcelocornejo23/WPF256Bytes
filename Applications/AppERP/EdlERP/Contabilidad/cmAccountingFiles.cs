@@ -9,19 +9,57 @@ namespace EdlERP
     #region dgFiles
     public class dgFiles : Edl256.dgRow
     {
-        private string _filename;
+        private string _tipo;
+        private string _aplicativo;
+        private string _periodo;
         private bool _process;
-        public string Flag { get; set; }
+        public string Tipo
+        {
+            get { return _tipo; }
+            set
+            {
+                _tipo = value;
+                RaisePropertyChanged("Tipo");
+                RaisePropertyChanged("FileName");
+            }
+        }
+        public string Aplicativo
+        {
+            get { return _aplicativo; }
+            set
+            {
+                _aplicativo = value;
+                RaisePropertyChanged("Aplicativo");
+                RaisePropertyChanged("FileName");
+            }
+        }
+        public string Periodo
+        {
+            get { return _periodo; }
+            set
+            {
+                _periodo = value;
+                RaisePropertyChanged("Periodo");
+                RaisePropertyChanged("FileName");
+            }
+        }
+
         public string FileName
         {
-            get { return _filename; }
-            set { _filename = value; RaisePropertyChanged("FileName"); }
+            get
+            {
+                return ((String.IsNullOrEmpty(Tipo) ? "" : Tipo) + "-" +
+                    (String.IsNullOrEmpty(Periodo) ? "" : Periodo) + "-" +
+                    (String.IsNullOrEmpty(Aplicativo) ? "" : Aplicativo)).ToUpper() + ".TXT";
+
+            }
         }
         public bool Process
         {
             get { return _process; }
             set { _process = value; RaisePropertyChanged("Process"); }
         }
+        public string Flag { get; set; }
     }
     #endregion
 
@@ -30,6 +68,7 @@ namespace EdlERP
     {
         private int _filetypeid;
         private string _filetypename;
+        private string _tipo;
         private bool _process;
         public int FileTypeID
         {
@@ -40,6 +79,11 @@ namespace EdlERP
         {
             get { return _filetypename; }
             set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
+        }
+        public string Tipo
+        {
+            get { return _tipo; }
+            set { _tipo = value; RaisePropertyChanged("Tipo"); }
         }
         public bool Process
         {
@@ -78,24 +122,28 @@ namespace EdlERP
             {
                 FileTypeID = 1,
                 FileTypeName = "PERCEPCIONES ACTIVO",
+                Tipo = "PERACT",
                 Process = true
             });
             FileTypes.Add(new dgFileTypes()
             {
                 FileTypeID = 2,
                 FileTypeName = "PERCEPCIONES PASIVO",
+                Tipo = "PERPAS",
                 Process = true
             });
             FileTypes.Add(new dgFileTypes()
             {
                 FileTypeID = 3,
                 FileTypeName = "RETENCIONES ACTIVO",
+                Tipo = "RETACT",
                 Process = true
             });
             FileTypes.Add(new dgFileTypes()
             {
                 FileTypeID = 4,
                 FileTypeName = "RETENCIONES PASIVO",
+                Tipo = "RETPAS",
                 Process = true
             });
         }
@@ -103,6 +151,8 @@ namespace EdlERP
         #region SetCollection
         public void SetCollection()
         {
+            Files.Clear();
+
             SircarPer1.Clear();
             SircarPer1.AddRange(PercepcionesPasivo.Where(x => x.Aplicativo == "Sircar1").ToList());
             SircarPer2.Clear();
