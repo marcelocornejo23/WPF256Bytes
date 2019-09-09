@@ -1421,11 +1421,6 @@
       <LastGenOutput>rpBase.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="AppDRO_TemporaryKey.pfx" />
-    <None Include="Docs\AlfaBeta\manualsinacentos.dat" />
-    <None Include="Docs\Errores.docx" />
-    <None Include="Docs\IPRAPROBON SOLUCION X 20 ML.docx" />
-    <None Include="Docs\LISTAS DE PRECIOS DE LABORATORIOS.docx" />
-    <None Include="Docs\Productos-Codigos en Ambos Sistemas - Marcelo.xlsx" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -1591,6 +1586,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="CustomControls\Calidad\" />
+    <Folder Include="Docs\AlfaBeta\" />
     <Folder Include="Docs\Migracion\" />
   </ItemGroup>
   <ItemGroup>
@@ -1616,18 +1612,6 @@
       <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Docs\AlfaBeta\monodrosinacentos.txt" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Docs\AlfaBeta\alfabetaacentos.txt" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Docs\AlfaBeta\acciofarsinacentos.txt" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Docs\dbComboBox.txt" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="256Bytes.ico" />
