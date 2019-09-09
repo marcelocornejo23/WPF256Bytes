@@ -50,7 +50,8 @@ namespace EdlERP
             {
                 return ((String.IsNullOrEmpty(Tipo) ? "" : Tipo) + "-" +
                     (String.IsNullOrEmpty(Periodo) ? "" : Periodo) + "-" +
-                    (String.IsNullOrEmpty(Aplicativo) ? "" : Aplicativo)).ToUpper() + ".TXT";
+                    (String.IsNullOrEmpty(Aplicativo) ? "" : Aplicativo)).ToUpper() + "-" +
+                    Edl256.Helper.DateToYYYYMMDD(DateTime.Now) + ".TXT";
 
             }
         }
@@ -152,6 +153,38 @@ namespace EdlERP
         public void SetCollection()
         {
             Files.Clear();
+            Files.AddRange(from p in PercepcionesActivo
+                           group p by new { p.Tipo, p.Aplicativo, p.Periodo } into grupo
+                           select new dgFiles()
+                           {
+                               Tipo = grupo.Key.Tipo,
+                               Aplicativo = grupo.Key.Aplicativo,
+                               Periodo = grupo.Key.Periodo
+                           });
+            Files.AddRange(from p in PercepcionesPasivo
+                           group p by new { p.Tipo, p.Aplicativo, p.Periodo } into grupo
+                           select new dgFiles()
+                           {
+                               Tipo = grupo.Key.Tipo,
+                               Aplicativo = grupo.Key.Aplicativo,
+                               Periodo = grupo.Key.Periodo
+                           });
+            Files.AddRange(from p in RetencionesActivo
+                           group p by new { p.Tipo, p.Aplicativo, p.Periodo } into grupo
+                           select new dgFiles()
+                           {
+                               Tipo = grupo.Key.Tipo,
+                               Aplicativo = grupo.Key.Aplicativo,
+                               Periodo = grupo.Key.Periodo
+                           });
+            Files.AddRange(from p in RetencionesPasivo
+                           group p by new { p.Tipo, p.Aplicativo, p.Periodo } into grupo
+                           select new dgFiles()
+                           {
+                               Tipo = grupo.Key.Tipo,
+                               Aplicativo = grupo.Key.Aplicativo,
+                               Periodo = grupo.Key.Periodo
+                           });
 
             SircarPer1.Clear();
             SircarPer1.AddRange(PercepcionesPasivo.Where(x => x.Aplicativo == "Sircar1").ToList());
@@ -169,7 +202,7 @@ namespace EdlERP
 
             Arciba.Clear();
             Arciba.AddRange(PercepcionesPasivo.Where(x => x.Aplicativo == "Arciba" & x.Doc != "NC").ToList());
-            Arciba.AddRange(RetencionesPasivo.Where(x => x.Aplicativo == "Arciba" & x.Doc != "NC").ToList());
+            Arciba.AddRange(RetencionesPasivo.Where(x => x.Aplicativo == "ArcibaNC" & x.Doc != "NC").ToList());
 
             ArcibaNC.Clear();
             ArcibaNC.AddRange(PercepcionesPasivo.Where(x => x.Aplicativo == "Arciba" & x.Doc == "NC").ToList());
@@ -238,7 +271,12 @@ namespace EdlERP
         public string Doc
         {
             get { return _doc; }
-            set { _doc = value; RaisePropertyChanged("Doc"); }
+            set
+            {
+                _doc = value;
+                RaisePropertyChanged("Doc");
+                RaisePropertyChanged("Aplicativo");
+            }
         }
         public string DocLet
         {
@@ -290,7 +328,13 @@ namespace EdlERP
         public string Aplicativo
         {
             get { return _aplicativo; }
-            set { _aplicativo = value; RaisePropertyChanged("Aplicativo"); }
+            set
+            {
+                _aplicativo = value;
+                if (!String.IsNullOrEmpty(_aplicativo))
+                    _aplicativo = _aplicativo == "Arciva" & Doc == "NC" ? "ArcivaNC" : "Arciva";
+                RaisePropertyChanged("Aplicativo");
+            }
         }
         public string Frecuecia
         {
@@ -307,7 +351,7 @@ namespace EdlERP
             get
             {
                 string RetVal = Edl256.Helper.DateToYYYYMMDD(DocDate);
-                RetVal = RetVal.Substring(0, 6) + (Frecuecia == "M" ? "  " : (DocDate.Day < 16 ? "2Q" : "1Q"));
+                RetVal = RetVal.Substring(0, 6) + (Frecuecia == "M" ? "MM" : (DocDate.Day < 16 ? "PQ" : "SQ"));
                 return RetVal;
             }
         }
