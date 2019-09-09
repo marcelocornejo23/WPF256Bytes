@@ -234,16 +234,16 @@
     <None Include="Certificates\Afip\256bytesCSR" />
     <None Include="Certificates\Afip\256Bytes_5e08f0e0ea5fc663.crt" />
     <None Include="Certificates\Afip\pioletpetzl15" />
-    <None Include="Docs\AfipWS\Afip_manualwssrwsconstanciainscripcionv2.0.pdf" />
-    <None Include="Docs\AfipWS\FacturadorMovilTablasCodificacion.xls" />
-    <None Include="Docs\AfipWS\ManualDelDesarrolladorWSCDCV1.pdf" />
-    <None Include="Docs\AfipWS\manual_desarrollador_COMPG_v2_fev1.pdf" />
-    <None Include="Docs\AfipWS\wsaaProduccion.pdf" />
-    <None Include="Docs\AfipWS\wsAfip1-Homologacion.docx" />
-    <None Include="Docs\AfipWS\wsAfip2-Produccion.docx" />
-    <None Include="Docs\AfipWS\wsAfip3-ConsultaCAE.docx" />
-    <None Include="Docs\AfipWS\wsaaHomologacion.pdf" />
-    <None Include="Docs\SntWS\SNT-WS-Especificaciones Tecnicas.pdf" />
+    <None Include="Docs\WebServices\Afip\Afip_manualwssrwsconstanciainscripcionv2.0.pdf" />
+    <None Include="Docs\WebServices\Afip\FacturadorMovilTablasCodificacion.xls" />
+    <None Include="Docs\WebServices\Afip\ManualDelDesarrolladorWSCDCV1.pdf" />
+    <None Include="Docs\WebServices\Afip\manual_desarrollador_COMPG_v2_fev1.pdf" />
+    <None Include="Docs\WebServices\Afip\wsaaProduccion.pdf" />
+    <None Include="Docs\WebServices\Afip\wsAfip1-Homologacion.docx" />
+    <None Include="Docs\WebServices\Afip\wsAfip2-Produccion.docx" />
+    <None Include="Docs\WebServices\Afip\wsAfip3-ConsultaCAE.docx" />
+    <None Include="Docs\WebServices\Afip\wsaaHomologacion.pdf" />
+    <None Include="Docs\WebServices\Snt\SNT-WS-Especificaciones Tecnicas.pdf" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -322,7 +322,7 @@
     </PublishFile>
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Docs\AfipWS\solicitarcae.xml" />
+    <Resource Include="Docs\WebServices\Afip\solicitarcae.xml" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="256Bytes.ico" />
@@ -341,7 +341,15 @@
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Docs\AfipWS\" />
+    <Folder Include="Docs\Impuestos\Ingresos Brutos\Arciba\" />
+    <Folder Include="Docs\Impuestos\Ingresos Brutos\Siager\" />
+    <Folder Include="Docs\Impuestos\Ingresos Brutos\Sifere\" />
+    <Folder Include="Docs\Impuestos\Ingresos Brutos\Sircar\Varios\" />
+    <Folder Include="Docs\Impuestos\Iva\Tablas del Sistema\" />
+    <Folder Include="Docs\SntWS\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
