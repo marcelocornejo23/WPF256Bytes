@@ -65,19 +65,19 @@ namespace AppERP
                         switch (item.FileTypeID)
                         {
                             case 1:
-                                oCollection = oBrl.RepPercepcionesActivo(item.FileTypeID, item.Tipo, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                                oCollection = oBrl.RepPercepcionesActivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                                 obj.PercepcionesActivo.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
                             case 2:
-                                oCollection = oBrl.RepPercepcionesPasivo(item.FileTypeID, item.Tipo, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                                oCollection = oBrl.RepPercepcionesPasivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                                 obj.PercepcionesPasivo.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
                             case 3:
-                                oCollection = oBrl.RepRetencionesActivo(item.FileTypeID, item.Tipo, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                                oCollection = oBrl.RepRetencionesActivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                                 obj.RetencionesActivo.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
                             case 4:
-                                oCollection = oBrl.RepRetencionesPasivo(item.FileTypeID, item.Tipo, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                                oCollection = oBrl.RepRetencionesPasivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                                 obj.RetencionesPasivo.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
                         }
