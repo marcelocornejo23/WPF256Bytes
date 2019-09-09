@@ -2,7 +2,7 @@
 {
 
 
-    partial class dsRepContabilidad
+    partial class dsArcContabilidad
     {
         partial class dtArcibaNCDataTable
         {
