@@ -22,7 +22,7 @@ namespace BrlERP
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.cmPerRetenciones oEntity = new EdlERP.cmPerRetenciones()
+                    EdlERP.cmPerRetenciones oEntity = new EdlERP.cmPerRetenciones();
                     oEntity.Tipo = "PerAct";
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
@@ -30,7 +30,7 @@ namespace BrlERP
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.AfipCode = dr["AfipCoe"].ToString().Trim();
+                    oEntity.AfipCode = dr["AfipCode"].ToString().Trim();
                     oEntity.AmountTax= Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
@@ -66,7 +66,7 @@ namespace BrlERP
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.AfipCode = dr["AfipCoe"].ToString().Trim();
+                    oEntity.AfipCode = dr["AfipCode"].ToString().Trim();
                     oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
                     oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
                     oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
@@ -99,12 +99,11 @@ namespace BrlERP
                     EdlERP.cmPerRetenciones oEntity = new EdlERP.cmPerRetenciones();
                     oEntity.Tipo = "RetAct";
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.AfipCode = dr["AfipCoe"].ToString().Trim();
+                    oEntity.AfipCode = dr["AfipCode"].ToString().Trim();
                     oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
@@ -135,12 +134,11 @@ namespace BrlERP
                     EdlERP.cmPerRetenciones oEntity = new EdlERP.cmPerRetenciones();
                     oEntity.Tipo = "RetPas";
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.AfipCode = dr["AfipCoe"].ToString().Trim();
+                    oEntity.AfipCode = dr["AfipCode"].ToString().Trim();
                     oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
                     oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
                     oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
