@@ -43,6 +43,14 @@ namespace BrlERP
                     oEntity.Adelanto = Bdl256.fnHelper.ConvertToBool(dr["Adelanto"]);
                     oEntity.TasaAdel = Bdl256.fnHelper.ConvertToDecimal(dr["TasaAdel"]);
                     oEntity.CoefAdel = Bdl256.fnHelper.ConvertToDecimal(dr["CoefAdel"]);
+                    oEntity.FrePerAct = dr["FrePerAct"].ToString().Trim();
+                    oEntity.FrePerPas = dr["FrePerPas"].ToString().Trim();
+                    oEntity.FreRetAct = dr["FreRetAct"].ToString().Trim();
+                    oEntity.FreRetPas = dr["FreRetPas"].ToString().Trim();
+                    oEntity.AppPerAct = dr["AppPerAct"].ToString().Trim();
+                    oEntity.AppPerPas = dr["AppPerPas"].ToString().Trim();
+                    oEntity.AppRetAct = dr["AppRetAct"].ToString().Trim();
+                    oEntity.AppRetPas = dr["AppRetPas"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.ProvinceName));

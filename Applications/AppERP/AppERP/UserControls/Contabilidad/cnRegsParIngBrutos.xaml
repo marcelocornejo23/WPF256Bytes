@@ -22,7 +22,7 @@
                 <DataGridTextColumn Binding="{Binding ProvinceName}" 
                     Header="PROVINCIA" Width="135" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <cc:dgTemplateColumn Header="CUENTA VENTAS" Width="240">
+                <cc:dgTemplateColumn Header="CUENTA VENTAS" Width="160">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding AccVtaName}" 
@@ -152,7 +152,7 @@
                 <DataGridCheckBoxColumn Binding="{Binding ExentRet, UpdateSourceTrigger=PropertyChanged}"                   
                     Header="EXE RET" Width="30" IsReadOnly="False"/>
                 <cc:dgTemplateColumn Header="PERCEPCIONES PASIVO (FV)" 
-                                     Width="240" IsReadOnly="False">
+                                     Width="159" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding TaxPerName}" 
@@ -169,7 +169,7 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 <cc:dgTemplateColumn Header="RETENCIONES PASIVO (OP)" 
-                                     Width="240" IsReadOnly="False">
+                                     Width="159" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding TaxRetName}" 
@@ -200,19 +200,32 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>                
-                <cc:dgTemplateColumn Header="COEF" Width="40">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding CoefAdel, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <cc:dgTextBoxDecimal Text="{Binding Path=CoefAdel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
+
+                <DataGridTextColumn Binding="{Binding AppPerAct}" 
+                    Header="PERACT" Width="50" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding FrePerAct}" 
+                    Header="F" Width="20" 
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding AppRetAct}" 
+                    Header="RETACT" Width="50" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding FreRetAct}" 
+                    Header="F" Width="20" 
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+
+                <DataGridTextColumn Binding="{Binding AppPerPas}" 
+                    Header="PERPAS" Width="50" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding FrePerPas}" 
+                    Header="F" Width="20" 
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding AppRetPas}" 
+                    Header="RETPAS" Width="50" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding FreRetPas}" 
+                    Header="F" Width="20" 
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
     </Grid>

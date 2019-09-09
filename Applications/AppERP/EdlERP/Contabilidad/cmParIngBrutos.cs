@@ -40,7 +40,61 @@ namespace EdlERP
             }
         }
         #endregion
-        public string ProvinceName { get; set; }
+
+        private string _provincename;
+        private string _freperact;
+        private string _freperpas;
+        private string _freretact;
+        private string _freretpas;
+        private string _appperact;
+        private string _appperpas;
+        private string _appretact;
+        private string _appretpas;
+        public string ProvinceName
+        {
+            get { return _provincename; }
+            set { _provincename = value; RaisePropertyChanged("ProvinceName"); }
+        }
+        public string FrePerAct
+        {
+            get { return _freperact; }
+            set { _freperact = value; RaisePropertyChanged("FrePerAct"); }
+        }
+        public string FrePerPas
+        {
+            get { return _freperpas; }
+            set { _freperpas = value; RaisePropertyChanged("FrePerPas"); }
+        }
+        public string FreRetAct
+        {
+            get { return _freretact; }
+            set { _freretact = value; RaisePropertyChanged("FreRetAct"); }
+        }
+        public string FreRetPas
+        {
+            get { return _freretpas; }
+            set { _freretpas = value; RaisePropertyChanged("FreRetPas"); }
+        }
+        public string AppPerAct
+        {
+            get { return _appperact; }
+            set { _appperact = value; RaisePropertyChanged("AppPerAct"); }
+        }
+        public string AppPerPas
+        {
+            get { return _appperpas; }
+            set { _appperpas = value; RaisePropertyChanged("AppPerPas"); }
+        }
+        public string AppRetAct
+        {
+            get { return _appretact; }
+            set { _appretact = value; RaisePropertyChanged("AppRetAct"); }
+        }
+        public string AppRetPas
+        {
+            get { return _appretpas; }
+            set { _appretpas = value; RaisePropertyChanged("AppRetPas"); }
+        }
         public string AccVtaID { get; set; }
         public string AccVtaName { get; set; }
         public bool AgentPer { get; set; }

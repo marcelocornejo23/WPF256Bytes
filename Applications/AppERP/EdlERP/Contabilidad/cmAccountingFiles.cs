@@ -60,10 +60,16 @@ namespace EdlERP
         public List<cmPerRetenciones> RetencionesActivo = new List<cmPerRetenciones>();
         public List<cmPerRetenciones> RetencionesPasivo = new List<cmPerRetenciones>();
 
-        public List<cmPerRetenciones> Sircar = new List<cmPerRetenciones>();
-        public List<cmPerRetenciones> Siager = new List<cmPerRetenciones>();
+        public List<cmPerRetenciones> SircarPer1 = new List<cmPerRetenciones>();
+        public List<cmPerRetenciones> SircarPer2 = new List<cmPerRetenciones>();
+        public List<cmPerRetenciones> SircarRet1 = new List<cmPerRetenciones>();
+        public List<cmPerRetenciones> SircarRet2 = new List<cmPerRetenciones>();
+        public List<cmPerRetenciones> SiagerPer = new List<cmPerRetenciones>();
+        public List<cmPerRetenciones> SiagerRet = new List<cmPerRetenciones>();
         public List<cmPerRetenciones> Arciba = new List<cmPerRetenciones>();
-        public List<cmPerRetenciones> Sifere = new List<cmPerRetenciones>();
+        public List<cmPerRetenciones> ArcibaNC = new List<cmPerRetenciones>();
+        public List<cmPerRetenciones> SiferePer = new List<cmPerRetenciones>();
+        public List<cmPerRetenciones> SifereRet = new List<cmPerRetenciones>();
         #endregion
 
         public cmAccountingFile()
@@ -94,6 +100,38 @@ namespace EdlERP
             });
         }
 
+        #region SetCollection
+        public void SetCollection()
+        {
+            SircarPer1.Clear();
+            SircarPer1.AddRange(PercepcionesPasivo.Where(x => x.Aplicativo == "Sircar1").ToList());
+            SircarPer2.Clear();
+            SircarPer2.AddRange(PercepcionesPasivo.Where(x => x.Aplicativo == "Sircar2").ToList());
+            SircarRet1.Clear();
+            SircarRet1.AddRange(RetencionesPasivo.Where(x => x.Aplicativo == "Sircar1").ToList());
+            SircarRet2.Clear();
+            SircarRet2.AddRange(RetencionesPasivo.Where(x => x.Aplicativo == "Sircar2").ToList());
+
+            SiagerPer.Clear();
+            SiagerPer.AddRange(PercepcionesPasivo.Where(x => x.Aplicativo == "Siager").ToList());
+            SiagerRet.Clear();
+            SiagerRet.AddRange(RetencionesPasivo.Where(x => x.Aplicativo == "Siager").ToList());
+
+            Arciba.Clear();
+            Arciba.AddRange(PercepcionesPasivo.Where(x => x.Aplicativo == "Arciba" & x.Doc != "NC").ToList());
+            Arciba.AddRange(RetencionesPasivo.Where(x => x.Aplicativo == "Arciba" & x.Doc != "NC").ToList());
+
+            ArcibaNC.Clear();
+            ArcibaNC.AddRange(PercepcionesPasivo.Where(x => x.Aplicativo == "Arciba" & x.Doc == "NC").ToList());
+            ArcibaNC.AddRange(RetencionesPasivo.Where(x => x.Aplicativo == "Arciba" & x.Doc == "NC").ToList());
+
+            SiferePer.Clear();
+            SiferePer.AddRange(PercepcionesActivo.Where(x => x.Aplicativo == "Sifere").ToList());
+            SifereRet.Clear();
+            SifereRet.AddRange(RetencionesActivo.Where(x => x.Aplicativo == "Sifere").ToList());
+        }
+        #endregion
+
         #region ResetList
         public override void ResetList()
         {
@@ -102,10 +140,16 @@ namespace EdlERP
             if (PercepcionesPasivo != null) PercepcionesPasivo.Clear();
             if (RetencionesActivo != null) RetencionesActivo.Clear();
             if (RetencionesPasivo != null) RetencionesPasivo.Clear();
-            if (Sircar != null) Sircar.Clear();
-            if (Siager!= null) Siager.Clear();
+            if (SircarPer1 != null) SircarPer1.Clear();
+            if (SircarPer2 != null) SircarPer2.Clear();
+            if (SircarRet1 != null) SircarRet1.Clear();
+            if (SircarRet2 != null) SircarRet2.Clear();
+            if (SiagerPer != null) SiagerPer.Clear();
+            if (SiagerRet != null) SiagerRet.Clear();
             if (Arciba != null) Arciba.Clear();
-            if (Sifere != null) Sifere.Clear();
+            if (ArcibaNC != null) ArcibaNC.Clear();
+            if (SiferePer != null) SiferePer.Clear();
+            if (SifereRet != null) SifereRet.Clear();
         }
         #endregion
     }
@@ -113,18 +157,29 @@ namespace EdlERP
     #region cmPerRetenciones
     public class cmPerRetenciones : Edl256.cmBaseINPC
     {
+        private string _tipo;
+        private string _frecuencia;
+        private string _aplicativo;
         private string _doc;
         private int _cbtetipo;
         private string _doclet;
         private int _docpto;
         private int _docnum;
         private string _cuit;
+        private int _ivaid;
+        private string _ingbinsc;
+        private int _ingbtypeid;
         private DateTime _docdate;
         private decimal _amountgrav;
         private decimal _tasa;
         private decimal _amounttax;
         private string _afipcode;
 
+        public string Tipo
+        {
+            get { return _tipo; }
+            set { _tipo = value; RaisePropertyChanged("Tipo"); }
+        }
         public int CbteTipo
         {
             get { return _cbtetipo; }
@@ -175,12 +230,56 @@ namespace EdlERP
         public DateTime DocDate
         {
             get { return _docdate; }
-            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+            set
+            {
+                _docdate = value;
+                RaisePropertyChanged("DocDate");
+                RaisePropertyChanged("Periodo");
+            }
+        }
+        public string Aplicativo
+        {
+            get { return _aplicativo; }
+            set { _aplicativo = value; RaisePropertyChanged("Aplicativo"); }
+        }
+        public string Frecuecia
+        {
+            get { return _frecuencia; }
+            set
+            {
+                _frecuencia = value;
+                RaisePropertyChanged("Frecuencia");
+                RaisePropertyChanged("Periodo");
+            }
+        }
+        public string Periodo
+        {
+            get
+            {
+                string RetVal = Edl256.Helper.DateToYYYYMMDD(DocDate);
+                RetVal = RetVal.Substring(0, 6) + (Frecuecia == "M" ? "  " : (DocDate.Day < 16 ? "2Q" : "1Q"));
+                return RetVal;
+            }
         }
         public string Cuit
         {
             get { return _cuit; }
             set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        public int IvaID
+        {
+            get { return _ivaid; }
+            set { _ivaid = value; RaisePropertyChanged("IvaID"); }
+        }
+        public string IngBInsc
+        {
+            get { return _ingbinsc; }
+            set { _ingbinsc = value; RaisePropertyChanged("IngBInsc"); }
+        }
+        public int IngBTypeID
+        {
+            get { return _ingbtypeid; }
+            set { _ingbtypeid = value; RaisePropertyChanged("IngBTypeID"); }
         }
         public string AfipCode
         {

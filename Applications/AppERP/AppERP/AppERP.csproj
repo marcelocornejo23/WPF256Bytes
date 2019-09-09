@@ -159,6 +159,11 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Contabilidad\dsArcContabilidad.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsArcContabilidad.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Reports\Contabilidad\dsComRetencion.cs">
       <DependentUpon>dsComRetencion.xsd</DependentUpon>
     </Compile>
@@ -257,14 +262,6 @@
       <DependentUpon>rpSInvoicesDet.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <Compile Include="Reports\Contabilidad\dsArcContabilidad.cs">
-      <DependentUpon>dsArcContabilidad.xsd</DependentUpon>
-    </Compile>
-    <Compile Include="Reports\Contabilidad\dsArcContabilidad.Designer.cs">
-      <DependentUpon>dsArcContabilidad.xsd</DependentUpon>
-      <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Reports\Estadisticas\rpSttMonthly.cs">
@@ -1635,6 +1632,17 @@
     <None Include="Reports\Calidad\dsRepCalidad.xss">
       <DependentUpon>dsRepCalidad.xsd</DependentUpon>
     </None>
+    <None Include="Reports\Contabilidad\dsArcContabilidad.xsc">
+      <DependentUpon>dsArcContabilidad.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Contabilidad\dsArcContabilidad.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsArcContabilidad.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Contabilidad\dsArcContabilidad.xss">
+      <DependentUpon>dsArcContabilidad.xsd</DependentUpon>
+    </None>
     <None Include="Reports\Contabilidad\dsComRetencion.xsc">
       <DependentUpon>dsComRetencion.xsd</DependentUpon>
     </None>
@@ -1689,17 +1697,6 @@
     </None>
     <None Include="Reports\Deudores\dsRepDeudores.xss">
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
-    </None>
-    <None Include="Reports\Contabilidad\dsArcContabilidad.xsc">
-      <DependentUpon>dsArcContabilidad.xsd</DependentUpon>
-    </None>
-    <None Include="Reports\Contabilidad\dsArcContabilidad.xsd">
-      <Generator>MSDataSetGenerator</Generator>
-      <LastGenOutput>dsArcContabilidad.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Reports\Contabilidad\dsArcContabilidad.xss">
-      <DependentUpon>dsArcContabilidad.xsd</DependentUpon>
     </None>
     <None Include="Reports\Estadisticas\dsRepPeriod.xsc">
       <DependentUpon>dsRepPeriod.xsd</DependentUpon>
