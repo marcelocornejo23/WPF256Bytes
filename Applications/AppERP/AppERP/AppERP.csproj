@@ -1778,8 +1778,6 @@
     <Resource Include="Resources\Splash256BytesVerde.png" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Docs\Afip-Libros de Iva\" />
-    <Folder Include="Docs\IB-Percepciones y Retenciones\" />
     <Folder Include="UserControls\Calidad\" />
   </ItemGroup>
   <ItemGroup>
