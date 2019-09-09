@@ -234,6 +234,23 @@
     <None Include="Certificates\Afip\256bytesCSR" />
     <None Include="Certificates\Afip\256Bytes_5e08f0e0ea5fc663.crt" />
     <None Include="Certificates\Afip\pioletpetzl15" />
+    <None Include="Docs\Impuestos\Iva\Facturacion Electronica Manual v2-14.pdf" />
+    <None Include="Docs\Impuestos\Iva\RegimendeInformaciondeComprasyVentasDisenosdeRegistros.xls" />
+    <None Include="Docs\Impuestos\Iva\RegimendeInformaciondeComprasyVentasEspecificaciones.doc" />
+    <None Include="Docs\Impuestos\Iva\Registro de Facturas de Credito Electronica MiPymes v1-0-3-rc1.pdf" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLA DOC_ID COMPRADOR V.0  25082010.xls" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLA INCOTERMS V.0.1  26012011.xls" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLA MONEDAS V.0  25082010.xls" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLA OPERACION_CONDICION IVA  09102014.xls" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLA OTROS TRIBUTOS V.0  25082010.xls" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLA PAISES V.0  25082010.xls" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLA PROVINCIAS V.0  25082010.xls" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLA TIPO RESPONSABLES V.0  25082010.xls" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLA UNIDADES DE MEDIDA V.0  25082010.xls" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLACOMPROBANTES.xls" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLAConceptosIncluidosV.025082010.xls" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLACUITPAISV.025082010.xls" />
+    <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLAIDIOMASV.025082010.xls" />
     <None Include="Docs\WebServices\Afip\Afip_manualwssrwsconstanciainscripcionv2.0.pdf" />
     <None Include="Docs\WebServices\Afip\FacturadorMovilTablasCodificacion.xls" />
     <None Include="Docs\WebServices\Afip\ManualDelDesarrolladorWSCDCV1.pdf" />
@@ -342,13 +359,11 @@
     </COMReference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Docs\AfipWS\" />
+    <Folder Include="Docs\Droguerias\Bosch\" />
     <Folder Include="Docs\Impuestos\Ingresos Brutos\Arciba\" />
     <Folder Include="Docs\Impuestos\Ingresos Brutos\Siager\" />
     <Folder Include="Docs\Impuestos\Ingresos Brutos\Sifere\" />
     <Folder Include="Docs\Impuestos\Ingresos Brutos\Sircar\Varios\" />
-    <Folder Include="Docs\Impuestos\Iva\Tablas del Sistema\" />
-    <Folder Include="Docs\SntWS\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
