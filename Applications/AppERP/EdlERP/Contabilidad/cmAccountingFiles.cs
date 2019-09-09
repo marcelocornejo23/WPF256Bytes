@@ -48,7 +48,7 @@ namespace EdlERP
         {
             get
             {
-                return ((String.IsNullOrEmpty(FileTypeName) ? "" : FileTypeName.Replace(" ", "-") + "-" +
+                return ((String.IsNullOrEmpty(FileTypeName) ? "" : FileTypeName.Replace(" ", "-")) + "-" +
                     (String.IsNullOrEmpty(Periodo) ? "" : Periodo) + "-" +
                     (String.IsNullOrEmpty(Aplicativo) ? "" : Aplicativo)).ToUpper() + "-" +
                     Edl256.Helper.DateToYYYYMMDD(DateTime.Now) + ".TXT";
@@ -133,34 +133,34 @@ namespace EdlERP
         {
             Files.Clear();
             Files.AddRange(from p in PercepcionesActivo
-                           group p by new { p.Tipo, p.Aplicativo, p.Periodo } into grupo
+                           group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
                            select new dgFiles()
                            {
-                               Tipo = grupo.Key.Tipo,
+                               FileTypeName = grupo.Key.FileTypeName,
                                Aplicativo = grupo.Key.Aplicativo,
                                Periodo = grupo.Key.Periodo
                            });
             Files.AddRange(from p in PercepcionesPasivo
-                           group p by new { p.Tipo, p.Aplicativo, p.Periodo } into grupo
+                           group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
                            select new dgFiles()
                            {
-                               Tipo = grupo.Key.Tipo,
+                               FileTypeName = grupo.Key.FileTypeName,
                                Aplicativo = grupo.Key.Aplicativo,
                                Periodo = grupo.Key.Periodo
                            });
             Files.AddRange(from p in RetencionesActivo
-                           group p by new { p.Tipo, p.Aplicativo, p.Periodo } into grupo
+                           group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
                            select new dgFiles()
                            {
-                               Tipo = grupo.Key.Tipo,
+                               FileTypeName = grupo.Key.FileTypeName,
                                Aplicativo = grupo.Key.Aplicativo,
                                Periodo = grupo.Key.Periodo
                            });
             Files.AddRange(from p in RetencionesPasivo
-                           group p by new { p.Tipo, p.Aplicativo, p.Periodo } into grupo
+                           group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
                            select new dgFiles()
                            {
-                               Tipo = grupo.Key.Tipo,
+                               FileTypeName = grupo.Key.FileTypeName,
                                Aplicativo = grupo.Key.Aplicativo,
                                Periodo = grupo.Key.Periodo
                            });
@@ -205,10 +205,10 @@ namespace EdlERP
             get { return _filetypename; }
             set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
         }
-        public int CbteTipo
+        public int CbteFileTypeName
         {
             get { return _cbtetipo; }
-            set { _cbtetipo = value; RaisePropertyChanged("CbteTipo"); }
+            set { _cbtetipo = value; RaisePropertyChanged("CbteFileTypeName"); }
         }
         public string Doc
         {
@@ -274,7 +274,7 @@ namespace EdlERP
             {
                 _aplicativo = value;
                 if (!String.IsNullOrEmpty(_aplicativo))
-                    _aplicativo = _aplicativo == "Arciva" & Doc == "NC" ? "ArcivaNC" : "Arciva";
+                    _aplicativo = _aplicativo == "Arciva" & Doc == "NC" ? "ArcivaNC" : _aplicativo;
                 RaisePropertyChanged("Aplicativo");
             }
         }
