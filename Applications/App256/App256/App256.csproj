@@ -234,6 +234,21 @@
     <None Include="Certificates\Afip\256bytesCSR" />
     <None Include="Certificates\Afip\256Bytes_5e08f0e0ea5fc663.crt" />
     <None Include="Certificates\Afip\pioletpetzl15" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Arciba\ArcibaDiseñodeRegistro.xlsx" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Arciba\eArciba v2.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Arciba\eArciba v3.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Siager\diseño percepciones entre rios.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Siager\diseño_registro_siager.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Siager\Memo Agente Percepcion Entre Rios.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Sifere\Diseño registro - SIFERE WEB.xlsx" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Sifere\importacion_xml_sifereweb.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Sifere\Instructivo - percepciones SIFERE WEB.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Sifere\Instructivo - retenciones SIFERE WEB.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Sircar\sircar paso a paso.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Sircar\Varios\5822-rg-n02-sircar-modificacion-diseno-de-registro-ddjj.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Sircar\Varios\PER SIRCAR - Diseño de Registro 1.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Sircar\Varios\PER SIRCAR - Diseño de Registro 2 %28CO y MI%29.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\Sircar\Varios\SIRCAR_regimenes_jur_VERSION_12_02-08-2016.pdf" />
     <None Include="Docs\Impuestos\Iva\Facturacion Electronica Manual v2-14.pdf" />
     <None Include="Docs\Impuestos\Iva\RegimendeInformaciondeComprasyVentasDisenosdeRegistros.xls" />
     <None Include="Docs\Impuestos\Iva\RegimendeInformaciondeComprasyVentasEspecificaciones.doc" />
@@ -251,6 +266,7 @@
     <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLAConceptosIncluidosV.025082010.xls" />
     <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLACUITPAISV.025082010.xls" />
     <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLAIDIOMASV.025082010.xls" />
+    <None Include="Docs\Impuestos\Retenciones.docx" />
     <None Include="Docs\WebServices\Afip\Afip_manualwssrwsconstanciainscripcionv2.0.pdf" />
     <None Include="Docs\WebServices\Afip\FacturadorMovilTablasCodificacion.xls" />
     <None Include="Docs\WebServices\Afip\ManualDelDesarrolladorWSCDCV1.pdf" />
@@ -360,10 +376,9 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Docs\Droguerias\Bosch\" />
-    <Folder Include="Docs\Impuestos\Ingresos Brutos\Arciba\" />
-    <Folder Include="Docs\Impuestos\Ingresos Brutos\Siager\" />
-    <Folder Include="Docs\Impuestos\Ingresos Brutos\Sifere\" />
-    <Folder Include="Docs\Impuestos\Ingresos Brutos\Sircar\Varios\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\Impuestos\Ingresos Brutos\Sifere\Ejemplo.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
