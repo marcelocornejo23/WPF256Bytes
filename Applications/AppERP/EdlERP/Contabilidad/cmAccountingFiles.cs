@@ -94,11 +94,7 @@ namespace EdlERP
         #region Collections
         public Edl256.FullObservableCollection<dgFileTypes> FileTypes = new Edl256.FullObservableCollection<dgFileTypes>();
         public Edl256.FullObservableCollection<dgFiles> Files = new Edl256.FullObservableCollection<dgFiles>();
-
-        public List<cmPerRetenciones> PercepcionesActivo = new List<cmPerRetenciones>();
-        public List<cmPerRetenciones> PercepcionesPasivo = new List<cmPerRetenciones>();
-        public List<cmPerRetenciones> RetencionesActivo = new List<cmPerRetenciones>();
-        public List<cmPerRetenciones> RetencionesPasivo = new List<cmPerRetenciones>();
+        public List<cmPerRetenciones> PerRetenciones = new List<cmPerRetenciones>();
         #endregion
 
         #region Constructor
@@ -147,31 +143,7 @@ namespace EdlERP
         public void SetCollection()
         {
             Files.Clear();
-            Files.AddRange(from p in PercepcionesActivo
-                           group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
-                           select new dgFiles()
-                           {
-                               FileTypeName = grupo.Key.FileTypeName,
-                               Aplicativo = grupo.Key.Aplicativo,
-                               Periodo = grupo.Key.Periodo
-                           });
-            Files.AddRange(from p in PercepcionesPasivo
-                           group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
-                           select new dgFiles()
-                           {
-                               FileTypeName = grupo.Key.FileTypeName,
-                               Aplicativo = grupo.Key.Aplicativo,
-                               Periodo = grupo.Key.Periodo
-                           });
-            Files.AddRange(from p in RetencionesActivo
-                           group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
-                           select new dgFiles()
-                           {
-                               FileTypeName = grupo.Key.FileTypeName,
-                               Aplicativo = grupo.Key.Aplicativo,
-                               Periodo = grupo.Key.Periodo
-                           });
-            Files.AddRange(from p in RetencionesPasivo
+            Files.AddRange(from p in PerRetenciones
                            group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
                            select new dgFiles()
                            {
@@ -186,10 +158,7 @@ namespace EdlERP
         public override void ResetList()
         {
             if (Files != null) Files.Clear();
-            if (PercepcionesActivo != null) PercepcionesActivo.Clear();
-            if (PercepcionesPasivo != null) PercepcionesPasivo.Clear();
-            if (RetencionesActivo != null) RetencionesActivo.Clear();
-            if (RetencionesPasivo != null) RetencionesPasivo.Clear();
+            if (PerRetenciones != null) PerRetenciones.Clear();
         }
         #endregion
     }

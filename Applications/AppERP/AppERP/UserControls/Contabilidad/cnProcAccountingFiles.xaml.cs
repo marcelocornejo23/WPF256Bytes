@@ -75,27 +75,24 @@ namespace AppERP
                         {
                             case 1:
                                 oCollection = oBrl.RepPercepcionesActivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                                obj.PercepcionesActivo.AddRange(oCollection.OrderBy(x => x.DocDate));
+                                obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
                             case 2:
                                 oCollection = oBrl.RepPercepcionesPasivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                                obj.PercepcionesPasivo.AddRange(oCollection.OrderBy(x => x.DocDate));
+                                obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
                             case 3:
                                 oCollection = oBrl.RepRetencionesActivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                                obj.RetencionesActivo.AddRange(oCollection.OrderBy(x => x.DocDate));
+                                obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
                             case 4:
                                 oCollection = oBrl.RepRetencionesPasivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                                obj.RetencionesPasivo.AddRange(oCollection.OrderBy(x => x.DocDate));
+                                obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
                         }
                     }
                 }
-                if (obj.PercepcionesActivo.Count == 0 & 
-                    obj.PercepcionesPasivo.Count==0 & 
-                    obj.RetencionesActivo.Count==0 & 
-                    obj.RetencionesPasivo.Count==0)
+                if (obj.PerRetenciones.Count == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN DATOS EN ESTE PERIODO");
                 }
@@ -156,56 +153,23 @@ namespace AppERP
             {
                 EdlERP.cmAccountingFile obj = (EdlERP.cmAccountingFile)_oEntContext;
                 oProcRun.Clear();
-                pgbBegin(obj.Files.Where(x => x.Process).Count());
+                pgbBegin(obj.Files.Count());
+                int Index = 0;
                 foreach (EdlERP.dgFiles item in obj.Files)
                 {
-                    GenFile(item);
+                    GenFile(obj, item);
+                    string flag = String.IsNullOrEmpty(item.ErrorMsg) ? "green" : "red";
+                    obj.Files.Where(x => x.FileName == item.FileName).Update(x => x.Flag = flag);
+                    Index++;
+                    Dispatcher.Invoke(() =>
+                    {
+                        dtgFiles.Items.Refresh();
+                        dtgFiles.SelectedIndex = Index;
+                        dtgFiles.ScrollIntoView(dtgFiles.SelectedItem);
+                        pgbUpdate(Index);
+                    });
                     oProcRun.Add(new Edl256.edProcess { ErrorMsg = item.ErrorMsg });
                 }
-
-
-                    int j = 0;
-                //for (int i = 0; i < obj.ShipmentFileSum.Count; i++)
-                //{
-                //    if (obj.ShipmentFileSum[i].Process)
-                //    {
-                //        if (carrierid != obj.ShipmentFileSum[i].CarrierID)
-                //        {
-                //            if (carrierid != 0)
-                //            {
-                //                int files = obj.ShipmentFileSum.Where(x => x.CarrierID == carrierid).Count();
-                //                int error = obj.ShipmentFileSum.Where(x => x.CarrierID == carrierid & !string.IsNullOrEmpty(x.ErrorMsg)).Count();
-                //                string flag = error == 0 ? "green" : error == files ? "red" : "yellow";
-                //                obj.ShipmentFileCar.Where(x => x.CarrierID == carrierid).Update(x => x.Flag = flag);
-                //                if (error == 0)
-                //                    SendEmail(carrierid, carriername, emailtoaddress, filezip);
-                //                Attachments.Clear();
-                //            }
-                //            carrierid = obj.ShipmentFileSum[i].CarrierID;
-                //            carriername = obj.ShipmentFileSum[i].CarrierName;
-                //            emailtoaddress = obj.ShipmentFileSum[i].EmailToAddress;
-                //            filezip = obj.ShipmentFileSum[i].FileZip;
-                //            obj.ShipmentFileCar.Where(x => x.CarrierID == carrierid).Update(x => x.Flag = "lightgray");
-                //        }
-                //        ProcShipment(i);
-                //        j++;
-                //        dtgUpdate(i, j);
-                //        oProcRun.Add(new Edl256.edProcess { ErrorMsg = obj.ShipmentFileSum[i].ErrorMsg });
-                //    }
-                //}
-                //if (carrierid != 0)
-                //{
-                //    int files = obj.ShipmentFileSum.Where(x => x.CarrierID == carrierid).Count();
-                //    int error = obj.ShipmentFileSum.Where(x => x.CarrierID == carrierid & !string.IsNullOrEmpty(x.ErrorMsg)).Count();
-                //    if (error == 0)
-                //        SendEmail(carrierid, carriername, emailtoaddress, filezip);
-                //    string flag = error == 0 ? "green" : error == files ? "red" : "yellow";
-                //    obj.ShipmentFileCar.Where(x => x.CarrierID == carrierid).Update(x => x.Flag = flag);
-                //    Dispatcher.Invoke(() =>
-                //    {
-                //        dtgShipmentFileCar.Items.Refresh();
-                //    });
-                //}
             }
             catch (Exception exCmd)
             {
@@ -222,10 +186,99 @@ namespace AppERP
         }
         #endregion
 
-        private void GenFile(EdlERP.dgFiles oFile)
+        #region GenFile
+        private void GenFile(EdlERP.cmAccountingFile obj, EdlERP.dgFiles item)
         {
-            pgpBegin(10);
+            try
+            {
+                List<EdlERP.cmPerRetenciones> oCollection = obj.PerRetenciones.Where(x => x.FileTypeName == item.FileTypeName &
+                    x.Aplicativo == item.Aplicativo & x.Periodo == item.Periodo).ToList();
+                pgpBegin(oCollection.Count);
+                string filedesign = item.Aplicativo;
+                if (!item.Aplicativo.Contains("Arciba"))
+                    filedesign = item.Aplicativo + item.FileTypeName.Substring(0, 1) + item.FileTypeName.Substring(1, 2).ToLower();
+                switch (filedesign)
+                {
+                    case "SiagerPer":
+                        SiagerPer(oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable());
+                        break;
+                    case "SiagerRet":
+                        SiagerRet(oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable());
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                item.ErrorMsg = ex.Message;
+            }
         }
+        #endregion
+
+        #region SiferePer
+        private void SiagerPer(List<EdlERP.cmPerRetenciones> oCollection, Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable dt)
+        {
+            try
+            {
+                int Index = 0;
+                //item.DocDate.ToString("dd/MM/yyyy"),
+                foreach (EdlERP.cmPerRetenciones item in oCollection)
+                {
+                    string TipoAgente = "1";    //Percepcion
+                    string MotivoMovimiento = "123";
+                    string ComprobanteTipo = "F";
+                    string Anulacion = "0";
+                    switch (item.Doc)
+                    {
+                        case "NC":
+                            ComprobanteTipo = "C";
+                            break;
+                        case "ND":
+                            ComprobanteTipo = "D";
+                            break;
+                    }
+                    dt.AdddtSiagerPerRow(TipoAgente,
+                        MotivoMovimiento,
+                        item.Cuit,
+                        item.DocDate,
+                        ComprobanteTipo.PadLeft(6),
+                        item.DocLet,
+                        Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8),
+                        item.AmountGrav,
+                        item.Tasa,
+                        item.AmountTax,
+                        Anulacion,
+                        item.AfipCode);
+                    Index++;
+                    System.Threading.Thread.Sleep(1000);
+                    pgpUpdate(Index);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region SifereRet
+        private void SiagerRet(List<EdlERP.cmPerRetenciones> oCollection, Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable dt)
+        {
+            int Index = 0;
+            foreach (EdlERP.cmPerRetenciones item in oCollection)
+            {
+                string TipoAgente = "2";    //Retencion
+                string MotivoMovimiento = "";
+                string ComprobanteTipo = "R";
+                //dt.AdddtSiagerRetRow(TipoAgente,
+                //    MotivoMovimiento,
+                //    item.Cuit,
+                //    item.DocDate.ToString("dd/MM/yyyy")
+                //    );
+                Index++;
+                pgpUpdate(Index);
+            }
+        }
+        #endregion
     }
 }
 

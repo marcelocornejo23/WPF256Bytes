@@ -50,7 +50,7 @@
             CanUserAddRows="False" CanUserSortColumns="False"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ARCHIVO" Width="330"
+                <DataGridTextColumn Header="ARCHIVO" Width="329"
                     Binding="{Binding FileName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Flag}" 
