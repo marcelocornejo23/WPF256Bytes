@@ -61,6 +61,7 @@ namespace EdlERP
             set { _process = value; RaisePropertyChanged("Process"); }
         }
         public string Flag { get; set; }
+        public string ErrorMsg { get; set; }
     }
     #endregion
 

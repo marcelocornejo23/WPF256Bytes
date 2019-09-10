@@ -49,6 +49,15 @@ namespace AppERP
         }
         #endregion
 
+        #region Init
+        public override void Init()
+        {
+            base.Init();
+            btnSearch.IsEnabled = true;
+            dtgFileTypes.IsEnabled = true;
+        }
+        #endregion
+
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
@@ -83,7 +92,20 @@ namespace AppERP
                         }
                     }
                 }
-                obj.SetCollection();
+                if (obj.PercepcionesActivo.Count == 0 & 
+                    obj.PercepcionesPasivo.Count==0 & 
+                    obj.RetencionesActivo.Count==0 & 
+                    obj.RetencionesPasivo.Count==0)
+                {
+                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN DATOS EN ESTE PERIODO");
+                }
+                else
+                {
+                    btnSearch.IsEnabled = false;
+                    dtgFileTypes.IsEnabled = false;
+                    obj.SetCollection();
+                    ucParent.btnEnabled(true);
+                }
             }
             catch (Exception exCmd)
             {
@@ -132,23 +154,17 @@ namespace AppERP
             string RetVal = "";
             try
             {
+                EdlERP.cmAccountingFile obj = (EdlERP.cmAccountingFile)_oEntContext;
+                oProcRun.Clear();
+                pgbBegin(obj.Files.Where(x => x.Process).Count());
+                foreach (EdlERP.dgFiles item in obj.Files)
+                {
+                    GenFile(item);
+                    oProcRun.Add(new Edl256.edProcess { ErrorMsg = item.ErrorMsg });
+                }
 
 
-
-
-
-
-                //oBrl.GetShipmentsFilesDet(obj.ShipmentFileDet, obj.ShipmentFileSum);
-                //oProcRun.Clear();
-
-
-
-                //pgbBegin(obj.ShipmentFileSum.Where(x => x.Process).Count());
-                //int carrierid = 0;
-                //string carriername = "";
-                //string emailtoaddress = "";
-                //bool filezip = false;
-                //int j = 0;
+                    int j = 0;
                 //for (int i = 0; i < obj.ShipmentFileSum.Count; i++)
                 //{
                 //    if (obj.ShipmentFileSum[i].Process)
@@ -197,14 +213,19 @@ namespace AppERP
             }
             finally
             {
-                //Dispatcher.Invoke(() =>
-                //{
-                //    dtgShipmentFileSum.Items.Refresh();
-                //});
+                Dispatcher.Invoke(() =>
+                {
+                    dtgFiles.Items.Refresh();
+                });
             }
             return RetVal;
         }
         #endregion
+
+        private void GenFile(EdlERP.dgFiles oFile)
+        {
+            pgpBegin(10);
+        }
     }
 }
 

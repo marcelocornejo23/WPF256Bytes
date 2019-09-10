@@ -40,7 +40,7 @@ namespace Wpf256
         #endregion
 
         #region Init
-        public void Init()
+        public virtual void Init()
         {
             if (_oEntContext != null)
             {
