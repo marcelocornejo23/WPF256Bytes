@@ -270,6 +270,7 @@ namespace AppERP
         {
             try
             {
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
                 int Index = 0;
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
@@ -305,7 +306,8 @@ namespace AppERP
                 EdlERP.Contabilidad.ffSiagerPer oFile = new EdlERP.Contabilidad.ffSiagerPer();
                 string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName, 
                     oFile.Extension, oFile.DateFolderType, oFile.DateFileType, 
-                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth, oFile.Separator, oFile.DecimalSeparator);
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth, 
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
                 pgpUpdate(Index+10);
             }
             catch (Exception ex)

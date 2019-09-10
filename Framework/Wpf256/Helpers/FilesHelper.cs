@@ -197,11 +197,11 @@ namespace Wpf256
 
         #region SetFile
         public static string[] SetFile(string Folder, string File, string Extension,
-            string DateFolderType = "", string DateFileType = "")
+            string DateFolderType = "", string DateFileType = "", string DateFolder = "")
         {
             string[] RetVal = new string[2];
             string PathFolder = Folder;
-            DateTime Date = DateTime.Now;
+            DateTime Date = String.IsNullOrEmpty(DateFolder) ? DateTime.Now : DateTime.ParseExact(DateFolder, "yyyyMMdd", null);
             switch (DateFolderType)
             {
                 case "Y":
@@ -264,12 +264,12 @@ namespace Wpf256
     {
         public static string WriteReportToPDF(CrystalDecisions.CrystalReports.Engine.ReportClass oCR,
             string PathFolder, string FileName, string Extension = "PDF",
-            string DateFolderType = "", string DateFileType = "")
+            string DateFolderType = "", string DateFileType = "", string DateFolder="")
         {
             string pathFile = "";
             try
             {
-                string[] PathFile = FilesHelper.SetFile(PathFolder, FileName, Extension, DateFolderType, DateFileType);
+                string[] PathFile = FilesHelper.SetFile(PathFolder, FileName, Extension, DateFolderType, DateFileType, DateFolder);
                 string pathFolder = PathFile[0];
                 pathFile = PathFile[0] + PathFile[1];
                 if (!Directory.Exists(pathFolder))
@@ -292,7 +292,8 @@ namespace Wpf256
             string PathFolder, string FileName, string Extension = "TXT",
             string DateFolderType = "", string DateFileType = "",
             bool WriteHeader = false, bool WriteSchema = false,
-            bool FixColumnLength = true, string Separator = "", string DecimalSeparator=".")
+            bool FixColumnLength = true, string Separator = "", 
+            string DecimalSeparator = ".", string DateFolder = "")
         {
             string[] RetVal = new string[WriteSchema ? 2 : 1];
             StreamWriter sw = null;
@@ -418,7 +419,7 @@ namespace Wpf256
                 #endregion
 
                 #region write file
-                string[] PathFile = FilesHelper.SetFile(PathFolder, FileName, Extension, DateFolderType, DateFileType);
+                string[] PathFile = FilesHelper.SetFile(PathFolder, FileName, Extension, DateFolderType, DateFileType, DateFolder);
                 string pathFolder = PathFile[0];
                 string pathFile = PathFile[0] + PathFile[1];
                 RetVal[WriteSchema ? 1 : 0] = pathFile;
@@ -456,7 +457,7 @@ namespace Wpf256
                             switch (Format)
                             {
                                 case "N":
-                                    if(DecimalSeparator!=".")
+                                    if (DecimalSeparator != ".")
                                     {
                                         ColumnValue = ColumnValue.Replace(".", DecimalSeparator);
                                     }
@@ -552,12 +553,12 @@ namespace Wpf256
     {
         public static string WriteReportToXLS(CrystalDecisions.CrystalReports.Engine.ReportClass oCR,
             string PathFolder, string FileName, string Extension = "XLS",
-            string DateFolderType = "", string DateFileType = "")
+            string DateFolderType = "", string DateFileType = "", string DateFolder = "")
         {
             string pathFile = "";
             try
             {
-                string[] PathFile = FilesHelper.SetFile(PathFolder, FileName, Extension, DateFolderType, DateFileType);
+                string[] PathFile = FilesHelper.SetFile(PathFolder, FileName, Extension, DateFolderType, DateFileType, DateFolder);
                 string pathFolder = PathFile[0];
                 pathFile = PathFile[0] + PathFile[1];
                 if (!Directory.Exists(pathFolder))
