@@ -26,17 +26,17 @@ namespace AppERP
         private string Folder = "";
         public cnProcAccountingFiles()
         {
-            EdlERP.cmAccountingFile def = new EdlERP.cmAccountingFile();
+            EdlERP.Contabilidad.cmAccountingFile def = new EdlERP.Contabilidad.cmAccountingFile();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.DateIni = DateTime.Now;
             def.DateEnd = DateTime.Now;
-            _oEntContext = new EdlERP.cmAccountingFile();
+            _oEntContext = new EdlERP.Contabilidad.cmAccountingFile();
             string[] Process = { "ARCHIVOS DE CONTABILIDAD" };
             _oProcess = Process;
             InitializeComponent();
             Loaded += OnLoaded;
-            EdlERP.cmAccountingFile obj = (EdlERP.cmAccountingFile)_oEntContext;
+            EdlERP.Contabilidad.cmAccountingFile obj = (EdlERP.Contabilidad.cmAccountingFile)_oEntContext;
             dtgFileTypes.ItemsSource = obj.FileTypes;
             dtgFiles.ItemsSource = obj.Files;
         }
@@ -63,10 +63,10 @@ namespace AppERP
         {
             try
             {
-                EdlERP.cmAccountingFile obj = (EdlERP.cmAccountingFile)_oEntContext;
+                EdlERP.Contabilidad.cmAccountingFile obj = (EdlERP.Contabilidad.cmAccountingFile)_oEntContext;
                 BrlERP.brRepAccountingFiles oBrl = new BrlERP.brRepAccountingFiles();
-                List<EdlERP.cmPerRetenciones> oCollection = new List<EdlERP.cmPerRetenciones>();
-                foreach (EdlERP.dgFileTypes item in obj.FileTypes)
+                List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
+                foreach (EdlERP.Contabilidad.dgFileTypes item in obj.FileTypes)
                 {
                     oCollection.Clear();
                     if (item.Process)
@@ -126,7 +126,7 @@ namespace AppERP
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 if (columnHeader.Content.ToString() == "PRO")
                 {
-                    EdlERP.cmAccountingFile obj = (EdlERP.cmAccountingFile)_oEntContext;
+                    EdlERP.Contabilidad.cmAccountingFile obj = (EdlERP.Contabilidad.cmAccountingFile)_oEntContext;
                     obj.FileTypes.Update(x => x.Process = !x.Process);
                 }
             }
@@ -138,7 +138,7 @@ namespace AppERP
         {
             Folder = ucFolder.Text;
             string RetVal = "";
-            //EdlERP.cmAccountingFile obj = (EdlERP.cmAccountingFile)_oEntContext;
+            //EdlERP.Contabilidad.cmAccountingFile obj = (EdlERP.Contabilidad.cmAccountingFile)_oEntContext;
             //if (obj.ShipmentFileSum.Where(x => x.Process).Count() == 0)
             //    RetVal = "NO SE HA SELECCIONADO NINGUN DESPACHO";
             return RetVal;
@@ -151,11 +151,11 @@ namespace AppERP
             string RetVal = "";
             try
             {
-                EdlERP.cmAccountingFile obj = (EdlERP.cmAccountingFile)_oEntContext;
+                EdlERP.Contabilidad.cmAccountingFile obj = (EdlERP.Contabilidad.cmAccountingFile)_oEntContext;
                 oProcRun.Clear();
                 pgbBegin(obj.Files.Count());
                 int Index = 0;
-                foreach (EdlERP.dgFiles item in obj.Files)
+                foreach (EdlERP.Contabilidad.dgFiles item in obj.Files)
                 {
                     GenFile(obj, item);
                     string flag = String.IsNullOrEmpty(item.ErrorMsg) ? "green" : "red";
@@ -187,23 +187,25 @@ namespace AppERP
         #endregion
 
         #region GenFile
-        private void GenFile(EdlERP.cmAccountingFile obj, EdlERP.dgFiles item)
+        private void GenFile(EdlERP.Contabilidad.cmAccountingFile obj, EdlERP.Contabilidad.dgFiles item)
         {
             try
             {
-                List<EdlERP.cmPerRetenciones> oCollection = obj.PerRetenciones.Where(x => x.FileTypeName == item.FileTypeName &
+                string PathFolder= Wpf256.BaseHelper.UpperCaseFirstLettter(Folder + "\\");
+                string FileName = item.FileName.Replace(".TXT", "");
+                List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = obj.PerRetenciones.Where(x => x.FileTypeName == item.FileTypeName &
                     x.Aplicativo == item.Aplicativo & x.Periodo == item.Periodo).ToList();
-                pgpBegin(oCollection.Count);
+                pgpBegin(oCollection.Count+10);
                 string filedesign = item.Aplicativo;
                 if (!item.Aplicativo.Contains("Arciba"))
                     filedesign = item.Aplicativo + item.FileTypeName.Substring(0, 1) + item.FileTypeName.Substring(1, 2).ToLower();
                 switch (filedesign)
                 {
                     case "SiagerPer":
-                        SiagerPer(oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable());
+                        SiagerPer(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable());
                         break;
                     case "SiagerRet":
-                        SiagerRet(oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable());
+                        SiagerRet(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable());
                         break;
                 }
             }
@@ -215,18 +217,67 @@ namespace AppERP
         #endregion
 
         #region SiferePer
-        private void SiagerPer(List<EdlERP.cmPerRetenciones> oCollection, Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable dt)
+        private void SiferePer(string PathFolder, string FileName, 
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection, 
+            Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable dt)
         {
             try
             {
                 int Index = 0;
-                //item.DocDate.ToString("dd/MM/yyyy"),
-                foreach (EdlERP.cmPerRetenciones item in oCollection)
+                foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
                     string TipoAgente = "1";    //Percepcion
                     string MotivoMovimiento = "123";
                     string ComprobanteTipo = "F";
                     string Anulacion = "0";
+                    switch (item.Doc)
+                    {
+                        case "NC":
+                            ComprobanteTipo = "C";
+                            break;
+                        case "ND":
+                            ComprobanteTipo = "D";
+                            break;
+                    }
+                    dt.AdddtSiagerPerRow(TipoAgente,
+                        MotivoMovimiento,
+                        item.Cuit.Substring(0, 2) + "-" + item.Cuit.Substring(2, 8) + "-" + item.Cuit.Substring(10, 1),
+                        item.DocDate,
+                        ComprobanteTipo.PadLeft(6),
+                        item.DocLet,
+                        Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8),
+                        item.AmountGrav,
+                        item.Tasa,
+                        item.AmountTax,
+                        Anulacion,
+                        item.AfipCode);
+                    Index++;
+                    pgpUpdate(Index);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region SiagerPer
+        private void SiagerPer(string PathFolder, string FileName, 
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection, 
+            Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable dt)
+        {
+            try
+            {
+                int Index = 0;
+                foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
+                {
+                    string TipoAgente = "1";    //Percepcion
+                    string MotivoMovimiento = "61";
+                    string ComprobanteTipo = "F";
+                    string Anulacion = "0";
+                    string ConvenioMultilateral = "1";
                     switch (item.Doc)
                     {
                         case "NC":
@@ -247,11 +298,15 @@ namespace AppERP
                         item.Tasa,
                         item.AmountTax,
                         Anulacion,
-                        item.AfipCode);
+                        ConvenioMultilateral);
                     Index++;
-                    System.Threading.Thread.Sleep(1000);
                     pgpUpdate(Index);
                 }
+                EdlERP.Contabilidad.ffSiagerPer oFile = new EdlERP.Contabilidad.ffSiagerPer();
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName, 
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType, 
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth, oFile.Separator, oFile.DecimalSeparator);
+                pgpUpdate(Index+10);
             }
             catch (Exception ex)
             {
@@ -260,11 +315,13 @@ namespace AppERP
         }
         #endregion
 
-        #region SifereRet
-        private void SiagerRet(List<EdlERP.cmPerRetenciones> oCollection, Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable dt)
+        #region SiagerRet
+        private void SiagerRet(string PathFolder, string FileName, 
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection, 
+            Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable dt)
         {
             int Index = 0;
-            foreach (EdlERP.cmPerRetenciones item in oCollection)
+            foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
             {
                 string TipoAgente = "2";    //Retencion
                 string MotivoMovimiento = "";

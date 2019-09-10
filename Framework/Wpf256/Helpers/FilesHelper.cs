@@ -211,6 +211,14 @@ namespace Wpf256
                     PathFolder = PathFolder + BaseHelper.DateToYYYY(Date) + "\\" +
                         BaseHelper.DateToMM(Date) + "\\";
                     break;
+                case "1":
+                    PathFolder = PathFolder + BaseHelper.DateToYYYY(Date) + "\\" +
+                        BaseHelper.DateToMM(Date) + "\\PQ\\";
+                    break;
+                case "2":
+                    PathFolder = PathFolder + BaseHelper.DateToYYYY(Date) + "\\" +
+                        BaseHelper.DateToMM(Date) + "\\SQ\\";
+                    break;
                 case "D":
                     PathFolder = PathFolder + BaseHelper.DateToYYYY(Date) + "\\" +
                         BaseHelper.DateToMM(Date) + "\\" +
@@ -229,6 +237,12 @@ namespace Wpf256
                     break;
                 case "M":
                     FileName = FileName + "_" + BaseHelper.DateToYYYYMM(Date);
+                    break;
+                case "1":
+                    FileName = FileName + "_" + BaseHelper.DateToYYYYMM(Date) + "PQ";
+                    break;
+                case "2":
+                    FileName = FileName + "_" + BaseHelper.DateToYYYYMM(Date) + "SQ";
                     break;
                 case "D":
                     FileName = FileName + "_" + BaseHelper.DateToYYYYMMDD(Date);
@@ -278,7 +292,7 @@ namespace Wpf256
             string PathFolder, string FileName, string Extension = "TXT",
             string DateFolderType = "", string DateFileType = "",
             bool WriteHeader = false, bool WriteSchema = false,
-            bool FixColumnLength = true, string Separator = "")
+            bool FixColumnLength = true, string Separator = "", string DecimalSeparator=".")
         {
             string[] RetVal = new string[WriteSchema ? 2 : 1];
             StreamWriter sw = null;
@@ -442,6 +456,11 @@ namespace Wpf256
                             switch (Format)
                             {
                                 case "N":
+                                    if(DecimalSeparator!=".")
+                                    {
+                                        ColumnValue = ColumnValue.Replace(".", DecimalSeparator);
+                                    }
+                                    break;
                                 case "I":
                                     ColumnValue = BaseHelper.DecimalFormat(BaseHelper.ConvertToDecimal(ColumnValue), MaxLength, sf[i].DecimalPrecision);
                                     break;

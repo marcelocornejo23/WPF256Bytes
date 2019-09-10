@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace EdlERP
+namespace EdlERP.Contabilidad
 {
     #region dgFiles
     public class dgFiles : Edl256.dgRow
@@ -88,80 +88,6 @@ namespace EdlERP
         }
     }
     #endregion
-
-    public class cmAccountingFile : Edl256.cmProc
-    {
-        #region Collections
-        public Edl256.FullObservableCollection<dgFileTypes> FileTypes = new Edl256.FullObservableCollection<dgFileTypes>();
-        public Edl256.FullObservableCollection<dgFiles> Files = new Edl256.FullObservableCollection<dgFiles>();
-        public List<cmPerRetenciones> PerRetenciones = new List<cmPerRetenciones>();
-        #endregion
-
-        #region Constructor
-        public cmAccountingFile()
-        {
-            Files.CollectionChanged += Files_CollectionChanged;
-            FileTypes.Add(new dgFileTypes()
-            {
-                FileTypeID = 1,
-                FileTypeName = "PERCEPCIONES ACTIVO",
-                Process = true
-            });
-            FileTypes.Add(new dgFileTypes()
-            {
-                FileTypeID = 2,
-                FileTypeName = "PERCEPCIONES PASIVO",
-                Process = true
-            });
-            FileTypes.Add(new dgFileTypes()
-            {
-                FileTypeID = 3,
-                FileTypeName = "RETENCIONES ACTIVO",
-                Process = true
-            });
-            FileTypes.Add(new dgFileTypes()
-            {
-                FileTypeID = 4,
-                FileTypeName = "RETENCIONES PASIVO",
-                Process = true
-            });
-        }
-        #endregion
-
-        #region Totales
-        private void Files_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            RaisePropertyChanged("QtyFiles");
-        }
-        public int QtyFiles
-        {
-            get { return Files.Count(); }
-        }
-        #endregion
-
-        #region SetCollection
-        public void SetCollection()
-        {
-            Files.Clear();
-            Files.AddRange(from p in PerRetenciones
-                           group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
-                           select new dgFiles()
-                           {
-                               FileTypeName = grupo.Key.FileTypeName,
-                               Aplicativo = grupo.Key.Aplicativo,
-                               Periodo = grupo.Key.Periodo
-                           });
-        }
-        #endregion
-
-        #region ResetList
-        public override void ResetList()
-        {
-            if (Files != null) Files.Clear();
-            if (PerRetenciones != null) PerRetenciones.Clear();
-        }
-        #endregion
-    }
 
     #region cmPerRetenciones
     public class cmPerRetenciones : Edl256.cmBaseINPC
@@ -320,6 +246,140 @@ namespace EdlERP
         {
             get { return _amounttax; }
             set { _amounttax = value; RaisePropertyChanged("AmountTax"); }
+        }
+    }
+    #endregion
+    public class cmAccountingFile : Edl256.cmProc
+    {
+        #region Collections
+        public Edl256.FullObservableCollection<dgFileTypes> FileTypes = new Edl256.FullObservableCollection<dgFileTypes>();
+        public Edl256.FullObservableCollection<dgFiles> Files = new Edl256.FullObservableCollection<dgFiles>();
+        public List<cmPerRetenciones> PerRetenciones = new List<cmPerRetenciones>();
+        #endregion
+
+        #region Constructor
+        public cmAccountingFile()
+        {
+            Files.CollectionChanged += Files_CollectionChanged;
+            FileTypes.Add(new dgFileTypes()
+            {
+                FileTypeID = 1,
+                FileTypeName = "PERCEPCIONES ACTIVO",
+                Process = true
+            });
+            FileTypes.Add(new dgFileTypes()
+            {
+                FileTypeID = 2,
+                FileTypeName = "PERCEPCIONES PASIVO",
+                Process = true
+            });
+            FileTypes.Add(new dgFileTypes()
+            {
+                FileTypeID = 3,
+                FileTypeName = "RETENCIONES ACTIVO",
+                Process = true
+            });
+            FileTypes.Add(new dgFileTypes()
+            {
+                FileTypeID = 4,
+                FileTypeName = "RETENCIONES PASIVO",
+                Process = true
+            });
+        }
+        #endregion
+
+        #region Totales
+        private void Files_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("QtyFiles");
+        }
+        public int QtyFiles
+        {
+            get { return Files.Count(); }
+        }
+        #endregion
+
+        #region SetCollection
+        public void SetCollection()
+        {
+            Files.Clear();
+            Files.AddRange(from p in PerRetenciones
+                           group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
+                           select new dgFiles()
+                           {
+                               FileTypeName = grupo.Key.FileTypeName,
+                               Aplicativo = grupo.Key.Aplicativo,
+                               Periodo = grupo.Key.Periodo
+                           });
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Files != null) Files.Clear();
+            if (PerRetenciones != null) PerRetenciones.Clear();
+        }
+        #endregion
+    }
+
+    #region ffSiagerPer
+    public class ffSiagerPer : Edl256.dtFileFormat
+    {
+        public ffSiagerPer()
+        {
+            DateFolderType = "M";
+            DecimalSeparator = ",";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaPercepcion", MaxLength = 8, Format = "D" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteBase", MaxLength = 14, Format = "N" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 5, Format = "N" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePercibido", MaxLength = 14, Format = "N" });
+        }
+    }
+    #endregion
+
+    #region ffSiagerRet
+    public class ffSiagerRet : Edl256.dtFileFormat
+    {
+        public ffSiagerRet()
+        {
+            DateFolderType = "M";
+            DecimalSeparator = ",";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaRetencion", MaxLength = 8, Format = "D" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteFecha", MaxLength = 8, Format = "D" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteBase", MaxLength = 14, Format = "N" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 5, Format = "N" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePercibido", MaxLength = 14, Format = "N" });
+        }
+    }
+    #endregion
+
+    #region ffSiferePer
+    public class ffSiferePer : Edl256.dtFileFormat
+    {
+        public ffSiferePer()
+        {
+            DateFolderType = "M";
+            DecimalSeparator = ",";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Fecha", MaxLength = 8, Format = "D" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteSucursal", MaxLength = 4, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 8, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePercibido", MaxLength = 11, Format = "N" });
+        }
+    }
+    #endregion
+
+    #region ffSifereRet
+    public class ffSifereRet : Edl256.dtFileFormat
+    {
+        public ffSifereRet()
+        {
+            DateFolderType = "M";
+            DecimalSeparator = ",";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Fecha", MaxLength = 8, Format = "D" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteSucursal", MaxLength = 4, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 8, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteRetenido", MaxLength = 11, Format = "N" });
         }
     }
     #endregion

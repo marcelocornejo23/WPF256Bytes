@@ -733,4 +733,20 @@ namespace Edl256
         }
     }
     #endregion
+
+    #region dtFileFormat
+    public class dtFileFormat
+    {
+        public string Extension = "TXT";
+        public string DateFolderType = "";
+        public string DateFileType = "";
+        public bool WriteHeader = false;
+        public bool WriteSchema = false;
+        public bool FixColumnWidth = true;
+        public string Separator = "";
+        public string DecimalSeparator = ".";
+
+        public List<dtColumnFormat> ColumnsFormat = new List<dtColumnFormat>();
+    }
+    #endregion
 }

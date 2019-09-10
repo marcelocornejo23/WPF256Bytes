@@ -2264,7 +2264,7 @@ namespace AppERP.Reports.Contabilidad {
             
             private global::System.Data.DataColumn columnCuit;
             
-            private global::System.Data.DataColumn columnFecha;
+            private global::System.Data.DataColumn columnFechaPercepcion;
             
             private global::System.Data.DataColumn columnComprobanteTipo;
             
@@ -2341,9 +2341,9 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn FechaColumn {
+            public global::System.Data.DataColumn FechaPercepcionColumn {
                 get {
-                    return this.columnFecha;
+                    return this.columnFechaPercepcion;
                 }
             }
             
@@ -2448,13 +2448,13 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtSiagerPerRow AdddtSiagerPerRow(string TipoAgente, string MotivoMovimiento, string Cuit, System.DateTime Fecha, string ComprobanteTipo, string ComprobanteLetra, string ComprobanteNumero, decimal ImporteBase, decimal Alicuota, decimal ImportePercibido, string Anulacion, string ConvMultilateral) {
+            public dtSiagerPerRow AdddtSiagerPerRow(string TipoAgente, string MotivoMovimiento, string Cuit, System.DateTime FechaPercepcion, string ComprobanteTipo, string ComprobanteLetra, string ComprobanteNumero, decimal ImporteBase, decimal Alicuota, decimal ImportePercibido, string Anulacion, string ConvMultilateral) {
                 dtSiagerPerRow rowdtSiagerPerRow = ((dtSiagerPerRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         TipoAgente,
                         MotivoMovimiento,
                         Cuit,
-                        Fecha,
+                        FechaPercepcion,
                         ComprobanteTipo,
                         ComprobanteLetra,
                         ComprobanteNumero,
@@ -2488,7 +2488,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnTipoAgente = base.Columns["TipoAgente"];
                 this.columnMotivoMovimiento = base.Columns["MotivoMovimiento"];
                 this.columnCuit = base.Columns["Cuit"];
-                this.columnFecha = base.Columns["Fecha"];
+                this.columnFechaPercepcion = base.Columns["FechaPercepcion"];
                 this.columnComprobanteTipo = base.Columns["ComprobanteTipo"];
                 this.columnComprobanteLetra = base.Columns["ComprobanteLetra"];
                 this.columnComprobanteNumero = base.Columns["ComprobanteNumero"];
@@ -2508,8 +2508,8 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnMotivoMovimiento);
                 this.columnCuit = new global::System.Data.DataColumn("Cuit", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCuit);
-                this.columnFecha = new global::System.Data.DataColumn("Fecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnFecha);
+                this.columnFechaPercepcion = new global::System.Data.DataColumn("FechaPercepcion", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFechaPercepcion);
                 this.columnComprobanteTipo = new global::System.Data.DataColumn("ComprobanteTipo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteTipo);
                 this.columnComprobanteLetra = new global::System.Data.DataColumn("ComprobanteLetra", typeof(string), null, global::System.Data.MappingType.Element);
@@ -2527,7 +2527,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnConvMultilateral = new global::System.Data.DataColumn("ConvMultilateral", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnConvMultilateral);
                 this.columnTipoAgente.MaxLength = 1;
-                this.columnMotivoMovimiento.MaxLength = 3;
+                this.columnMotivoMovimiento.MaxLength = 2;
                 this.columnCuit.MaxLength = 11;
                 this.columnComprobanteTipo.MaxLength = 6;
                 this.columnComprobanteLetra.MaxLength = 1;
@@ -2880,7 +2880,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnImportePercibido = new global::System.Data.DataColumn("ImportePercibido", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImportePercibido);
                 this.columnJuridisccion.MaxLength = 3;
-                this.columnCuit.MaxLength = 11;
+                this.columnCuit.MaxLength = 13;
                 this.columnComprobanteSucursal.MaxLength = 4;
                 this.columnComprobanteNumero.MaxLength = 8;
                 this.columnComprobanteTipo.MaxLength = 1;
@@ -3245,7 +3245,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnImporteRetenido = new global::System.Data.DataColumn("ImporteRetenido", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporteRetenido);
                 this.columnJuridisccion.MaxLength = 3;
-                this.columnCuit.MaxLength = 11;
+                this.columnCuit.MaxLength = 13;
                 this.columnComprobanteSucursal.MaxLength = 4;
                 this.columnComprobanteNumero.MaxLength = 8;
                 this.columnComprobanteTipo.MaxLength = 1;
@@ -4405,7 +4405,9 @@ namespace AppERP.Reports.Contabilidad {
             
             private global::System.Data.DataColumn columnCuit;
             
-            private global::System.Data.DataColumn columnFecha;
+            private global::System.Data.DataColumn columnFechaRetencion;
+            
+            private global::System.Data.DataColumn columnComprobanteFecha;
             
             private global::System.Data.DataColumn columnComprobanteTipo;
             
@@ -4482,9 +4484,17 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn FechaColumn {
+            public global::System.Data.DataColumn FechaRetencionColumn {
                 get {
-                    return this.columnFecha;
+                    return this.columnFechaRetencion;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteFechaColumn {
+                get {
+                    return this.columnComprobanteFecha;
                 }
             }
             
@@ -4589,13 +4599,14 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtSiagerRetRow AdddtSiagerRetRow(string TipoAgente, string MotivoMovimiento, string Cuit, System.DateTime Fecha, string ComprobanteTipo, string ComprobanteLetra, string ComprobanteNumero, decimal ImporteBase, decimal Alicuota, decimal ImporteRetenido, string Anulacion, string ConvMultilateral) {
+            public dtSiagerRetRow AdddtSiagerRetRow(string TipoAgente, string MotivoMovimiento, string Cuit, System.DateTime FechaRetencion, System.DateTime ComprobanteFecha, string ComprobanteTipo, string ComprobanteLetra, string ComprobanteNumero, decimal ImporteBase, decimal Alicuota, decimal ImporteRetenido, string Anulacion, string ConvMultilateral) {
                 dtSiagerRetRow rowdtSiagerRetRow = ((dtSiagerRetRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         TipoAgente,
                         MotivoMovimiento,
                         Cuit,
-                        Fecha,
+                        FechaRetencion,
+                        ComprobanteFecha,
                         ComprobanteTipo,
                         ComprobanteLetra,
                         ComprobanteNumero,
@@ -4629,7 +4640,8 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnTipoAgente = base.Columns["TipoAgente"];
                 this.columnMotivoMovimiento = base.Columns["MotivoMovimiento"];
                 this.columnCuit = base.Columns["Cuit"];
-                this.columnFecha = base.Columns["Fecha"];
+                this.columnFechaRetencion = base.Columns["FechaRetencion"];
+                this.columnComprobanteFecha = base.Columns["ComprobanteFecha"];
                 this.columnComprobanteTipo = base.Columns["ComprobanteTipo"];
                 this.columnComprobanteLetra = base.Columns["ComprobanteLetra"];
                 this.columnComprobanteNumero = base.Columns["ComprobanteNumero"];
@@ -4649,8 +4661,10 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnMotivoMovimiento);
                 this.columnCuit = new global::System.Data.DataColumn("Cuit", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCuit);
-                this.columnFecha = new global::System.Data.DataColumn("Fecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnFecha);
+                this.columnFechaRetencion = new global::System.Data.DataColumn("FechaRetencion", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFechaRetencion);
+                this.columnComprobanteFecha = new global::System.Data.DataColumn("ComprobanteFecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteFecha);
                 this.columnComprobanteTipo = new global::System.Data.DataColumn("ComprobanteTipo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteTipo);
                 this.columnComprobanteLetra = new global::System.Data.DataColumn("ComprobanteLetra", typeof(string), null, global::System.Data.MappingType.Element);
@@ -4668,7 +4682,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnConvMultilateral = new global::System.Data.DataColumn("ConvMultilateral", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnConvMultilateral);
                 this.columnTipoAgente.MaxLength = 1;
-                this.columnMotivoMovimiento.MaxLength = 3;
+                this.columnMotivoMovimiento.MaxLength = 2;
                 this.columnCuit.MaxLength = 11;
                 this.columnComprobanteTipo.MaxLength = 6;
                 this.columnComprobanteLetra.MaxLength = 1;
@@ -6325,17 +6339,17 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public System.DateTime Fecha {
+            public System.DateTime FechaPercepcion {
                 get {
                     try {
-                        return ((global::System.DateTime)(this[this.tabledtSiagerPer.FechaColumn]));
+                        return ((global::System.DateTime)(this[this.tabledtSiagerPer.FechaPercepcionColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Fecha\' in table \'dtSiagerPer\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'FechaPercepcion\' in table \'dtSiagerPer\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtSiagerPer.FechaColumn] = value;
+                    this[this.tabledtSiagerPer.FechaPercepcionColumn] = value;
                 }
             }
             
@@ -6505,14 +6519,14 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsFechaNull() {
-                return this.IsNull(this.tabledtSiagerPer.FechaColumn);
+            public bool IsFechaPercepcionNull() {
+                return this.IsNull(this.tabledtSiagerPer.FechaPercepcionColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetFechaNull() {
-                this[this.tabledtSiagerPer.FechaColumn] = global::System.Convert.DBNull;
+            public void SetFechaPercepcionNull() {
+                this[this.tabledtSiagerPer.FechaPercepcionColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -8220,17 +8234,33 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public System.DateTime Fecha {
+            public System.DateTime FechaRetencion {
                 get {
                     try {
-                        return ((global::System.DateTime)(this[this.tabledtSiagerRet.FechaColumn]));
+                        return ((global::System.DateTime)(this[this.tabledtSiagerRet.FechaRetencionColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Fecha\' in table \'dtSiagerRet\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'FechaRetencion\' in table \'dtSiagerRet\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtSiagerRet.FechaColumn] = value;
+                    this[this.tabledtSiagerRet.FechaRetencionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public System.DateTime ComprobanteFecha {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtSiagerRet.ComprobanteFechaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteFecha\' in table \'dtSiagerRet\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSiagerRet.ComprobanteFechaColumn] = value;
                 }
             }
             
@@ -8400,14 +8430,26 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsFechaNull() {
-                return this.IsNull(this.tabledtSiagerRet.FechaColumn);
+            public bool IsFechaRetencionNull() {
+                return this.IsNull(this.tabledtSiagerRet.FechaRetencionColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetFechaNull() {
-                this[this.tabledtSiagerRet.FechaColumn] = global::System.Convert.DBNull;
+            public void SetFechaRetencionNull() {
+                this[this.tabledtSiagerRet.FechaRetencionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsComprobanteFechaNull() {
+                return this.IsNull(this.tabledtSiagerRet.ComprobanteFechaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetComprobanteFechaNull() {
+                this[this.tabledtSiagerRet.ComprobanteFechaColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

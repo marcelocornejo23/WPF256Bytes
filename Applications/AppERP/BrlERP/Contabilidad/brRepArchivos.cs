@@ -10,10 +10,10 @@ namespace BrlERP
     public class brRepAccountingFiles
     {
         #region RepPercepcionesActivo
-        public List<EdlERP.cmPerRetenciones> RepPercepcionesActivo(int Report, string FileTypeName, int ProvinceID,
+        public List<EdlERP.Contabilidad.cmPerRetenciones> RepPercepcionesActivo(int Report, string FileTypeName, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
-            List<EdlERP.cmPerRetenciones> oCollection = new List<EdlERP.cmPerRetenciones>();
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
                 DalERP.daRepAccountingFiles oDal = new DalERP.daRepAccountingFiles();
@@ -22,7 +22,7 @@ namespace BrlERP
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.cmPerRetenciones oEntity = new EdlERP.cmPerRetenciones();
+                    EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
                     oEntity.FileTypeName = FileTypeName;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
@@ -46,10 +46,10 @@ namespace BrlERP
         #endregion
 
         #region RepPercepcionesPasivo
-        public List<EdlERP.cmPerRetenciones> RepPercepcionesPasivo(int Report, string FileTypeName, int ProvinceID,
+        public List<EdlERP.Contabilidad.cmPerRetenciones> RepPercepcionesPasivo(int Report, string FileTypeName, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
-            List<EdlERP.cmPerRetenciones> oCollection = new List<EdlERP.cmPerRetenciones>();
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
                 DalERP.daRepAccountingFiles oDal = new DalERP.daRepAccountingFiles();
@@ -58,7 +58,7 @@ namespace BrlERP
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.cmPerRetenciones oEntity = new EdlERP.cmPerRetenciones();
+                    EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
                     oEntity.FileTypeName = FileTypeName;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
@@ -84,10 +84,10 @@ namespace BrlERP
         #endregion
 
         #region RepRetencionesActivo
-        public List<EdlERP.cmPerRetenciones> RepRetencionesActivo(int Report, string FileTypeName, int ProvinceID,
+        public List<EdlERP.Contabilidad.cmPerRetenciones> RepRetencionesActivo(int Report, string FileTypeName, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
-            List<EdlERP.cmPerRetenciones> oCollection = new List<EdlERP.cmPerRetenciones>();
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
                 DalERP.daRepAccountingFiles oDal = new DalERP.daRepAccountingFiles();
@@ -96,7 +96,7 @@ namespace BrlERP
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.cmPerRetenciones oEntity = new EdlERP.cmPerRetenciones();
+                    EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
                     oEntity.FileTypeName = FileTypeName;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.Doc = dr["Doc"].ToString().Trim();
@@ -119,10 +119,10 @@ namespace BrlERP
         #endregion
 
         #region RepRetencionesPasivo
-        public List<EdlERP.cmPerRetenciones> RepRetencionesPasivo(int Report, string FileTypeName, int ProvinceID,
+        public List<EdlERP.Contabilidad.cmPerRetenciones> RepRetencionesPasivo(int Report, string FileTypeName, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
-            List<EdlERP.cmPerRetenciones> oCollection = new List<EdlERP.cmPerRetenciones>();
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
                 DalERP.daRepAccountingFiles oDal = new DalERP.daRepAccountingFiles();
@@ -131,7 +131,7 @@ namespace BrlERP
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.cmPerRetenciones oEntity = new EdlERP.cmPerRetenciones();
+                    EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
                     oEntity.FileTypeName = FileTypeName;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.Doc = dr["Doc"].ToString().Trim();
