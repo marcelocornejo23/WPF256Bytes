@@ -264,7 +264,7 @@ namespace Wpf256
     {
         public static string WriteReportToPDF(CrystalDecisions.CrystalReports.Engine.ReportClass oCR,
             string PathFolder, string FileName, string Extension = "PDF",
-            string DateFolderType = "", string DateFileType = "", string DateFolder="")
+            string DateFolderType = "", string DateFileType = "", string DateFolder = "")
         {
             string pathFile = "";
             try
@@ -292,7 +292,7 @@ namespace Wpf256
             string PathFolder, string FileName, string Extension = "TXT",
             string DateFolderType = "", string DateFileType = "",
             bool WriteHeader = false, bool WriteSchema = false,
-            bool FixColumnLength = true, string Separator = "", 
+            bool FixColumnLength = true, string Separator = "",
             string DecimalSeparator = ".", string DateFolder = "")
         {
             string[] RetVal = new string[WriteSchema ? 2 : 1];
@@ -451,6 +451,7 @@ namespace Wpf256
                     {
                         string ColumnValue = array[i].ToString();
                         int MaxLength = sf[i].MaxLength;
+                        int Precision = sf[i].DecimalPrecision;
                         if (MaxLength > 0)
                         {
                             string Format = sf[i].Format;
@@ -466,7 +467,17 @@ namespace Wpf256
                                     ColumnValue = BaseHelper.DecimalFormat(BaseHelper.ConvertToDecimal(ColumnValue), MaxLength, sf[i].DecimalPrecision);
                                     break;
                                 case "Z":
-                                    ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), MaxLength, true);
+                                    if (ColumnValue.Contains(","))
+                                    {
+                                        int partent = Convert.ToInt32(ColumnValue.Substring(0, ColumnValue.IndexOf(",")));
+                                        int partdec = Convert.ToInt32(ColumnValue.Substring(ColumnValue.IndexOf(",") + 1, Precision));
+                                        string partEnt = partent < 0 ? "-" + BaseHelper.StrZero(partent * -1, MaxLength - Precision - 2) :
+                                            BaseHelper.StrZero(partent, MaxLength - Precision - 1);
+                                        string partDec = BaseHelper.StrZero(partdec, Precision);
+                                        ColumnValue = partEnt + DecimalSeparator + partDec;
+                                    }
+                                    else
+                                        ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), MaxLength, true);
                                     break;
                                 case "D":
                                     ColumnValue = ColumnValue.Substring(0, 6) + ColumnValue.Substring(8, 2);
@@ -474,6 +485,14 @@ namespace Wpf256
                                 case "T":
                                     ColumnValue = ColumnValue.Substring(0, 6) + ColumnValue.Substring(8, 2) +
                                         ColumnValue.Substring(10, 9);
+                                    break;
+                                case "ddMMyyyy":
+                                    DateTime Fecha = Convert.ToDateTime(ColumnValue);
+                                    ColumnValue = Fecha.ToString(Format);
+                                    if (ColumnValue.Length < MaxLength)
+                                    {
+                                        ColumnValue = ColumnValue.Substring(0, 2) + "/" + ColumnValue.Substring(2, 2) + "/" + ColumnValue.Substring(4, 4);
+                                    }
                                     break;
                             }
                             if (FixColumnLength & MaxLength != 8000)

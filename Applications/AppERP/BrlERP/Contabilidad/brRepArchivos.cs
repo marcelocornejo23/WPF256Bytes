@@ -30,6 +30,9 @@ namespace BrlERP
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.IvaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaID"]);
+                    oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
+                    oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.AfipCode = dr["AfipCode"].ToString().Trim();
                     oEntity.AmountTax= Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
@@ -66,6 +69,9 @@ namespace BrlERP
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.IvaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaID"]);
+                    oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
+                    oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.AfipCode = dr["AfipCode"].ToString().Trim();
                     oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
                     oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
@@ -103,6 +109,9 @@ namespace BrlERP
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.IvaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaID"]);
+                    oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
+                    oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.AfipCode = dr["AfipCode"].ToString().Trim();
                     oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
@@ -138,6 +147,9 @@ namespace BrlERP
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.IvaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaID"]);
+                    oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
+                    oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.AfipCode = dr["AfipCode"].ToString().Trim();
                     oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
                     oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);

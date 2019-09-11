@@ -159,6 +159,9 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Contabilidad\dsArcContabilidad.cs">
+      <DependentUpon>dsArcContabilidad.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Reports\Contabilidad\dsArcContabilidad.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

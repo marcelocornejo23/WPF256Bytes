@@ -219,17 +219,15 @@ namespace AppERP
         #region SiferePer
         private void SiferePer(string PathFolder, string FileName, 
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection, 
-            Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable dt)
+            Reports.Contabilidad.dsArcContabilidad.dtSiferePerDataTable dt)
         {
             try
             {
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
                 int Index = 0;
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
-                    string TipoAgente = "1";    //Percepcion
-                    string MotivoMovimiento = "123";
                     string ComprobanteTipo = "F";
-                    string Anulacion = "0";
                     switch (item.Doc)
                     {
                         case "NC":
@@ -239,22 +237,62 @@ namespace AppERP
                             ComprobanteTipo = "D";
                             break;
                     }
-                    dt.AdddtSiagerPerRow(TipoAgente,
-                        MotivoMovimiento,
+                    dt.AdddtSiferePerRow(item.AfipCode.Trim().PadLeft(3),
                         item.Cuit.Substring(0, 2) + "-" + item.Cuit.Substring(2, 8) + "-" + item.Cuit.Substring(10, 1),
                         item.DocDate,
-                        ComprobanteTipo.PadLeft(6),
+                        item.DocPto,
+                        item.DocNum,
+                        ComprobanteTipo,
                         item.DocLet,
-                        Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8),
-                        item.AmountGrav,
-                        item.Tasa,
-                        item.AmountTax,
-                        Anulacion,
-                        item.AfipCode);
+                        item.AmountTax);
                     Index++;
                     pgpUpdate(Index);
                 }
+                EdlERP.Contabilidad.ffSiferePer oFile = new EdlERP.Contabilidad.ffSiferePer();
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
 
+        #region SifereRet
+        private void SifereRet(string PathFolder, string FileName,
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection,
+            Reports.Contabilidad.dsArcContabilidad.dtSifereRetDataTable dt)
+        {
+            try
+            {
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
+                int Index = 0;
+                foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
+                {
+                    string ComprobanteTipo = "R";
+                    string ComprobanteOriginal = "00000000" + Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8);
+                    dt.AdddtSifereRetRow(item.AfipCode.Trim().PadLeft(3),
+                        item.Cuit.Substring(0, 2) + "-" + item.Cuit.Substring(2, 8) + "-" + item.Cuit.Substring(10, 1),
+                        item.DocDate,
+                        item.DocPto,
+                        item.DocNum,
+                        ComprobanteTipo,
+                        item.DocLet,
+                        ComprobanteOriginal,
+                        item.AmountTax);
+                    Index++;
+                    pgpUpdate(Index);
+                }
+                EdlERP.Contabilidad.ffSifereRet oFile = new EdlERP.Contabilidad.ffSifereRet();
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
             }
             catch (Exception ex)
             {
@@ -275,10 +313,10 @@ namespace AppERP
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
                     string TipoAgente = "1";    //Percepcion
-                    string MotivoMovimiento = "61";
+                    string MotivoMovimiento = item.IngBTypeID == 2 ? "62" : "61";   // NoInscripto 62
                     string ComprobanteTipo = "F";
                     string Anulacion = "0";
-                    string ConvenioMultilateral = "1";
+                    string ConvenioMultilateral = item.IngBTypeID == 5 ? "1" : "0";
                     switch (item.Doc)
                     {
                         case "NC":
@@ -292,7 +330,7 @@ namespace AppERP
                         MotivoMovimiento,
                         item.Cuit,
                         item.DocDate,
-                        ComprobanteTipo.PadLeft(6),
+                        ComprobanteTipo.PadRight(6),
                         item.DocLet,
                         Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8),
                         item.AmountGrav,
@@ -322,19 +360,43 @@ namespace AppERP
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection, 
             Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable dt)
         {
-            int Index = 0;
-            foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
+            try
             {
-                string TipoAgente = "2";    //Retencion
-                string MotivoMovimiento = "";
-                string ComprobanteTipo = "R";
-                //dt.AdddtSiagerRetRow(TipoAgente,
-                //    MotivoMovimiento,
-                //    item.Cuit,
-                //    item.DocDate.ToString("dd/MM/yyyy")
-                //    );
-                Index++;
-                pgpUpdate(Index);
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
+                int Index = 0;
+                foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
+                {
+                    string TipoAgente = "2";    //Retencion
+                    string MotivoMovimiento = item.IngBTypeID == 2 ? "62" : "61";   // NoInscripto 62
+                    string ComprobanteTipo = "R";
+                    string Anulacion = "0";
+                    string ConvenioMultilateral = item.IngBTypeID == 5 ? "1" : "0";
+                    dt.AdddtSiagerRetRow(TipoAgente,
+                        MotivoMovimiento,
+                        item.Cuit,
+                        item.DocDate,
+                        item.DocDate,
+                        ComprobanteTipo.PadRight(6),
+                        item.DocLet,
+                        Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8),
+                        item.AmountGrav,
+                        item.Tasa,
+                        item.AmountTax,
+                        Anulacion,
+                        ConvenioMultilateral);
+                    Index++;
+                    pgpUpdate(Index);
+                }
+                EdlERP.Contabilidad.ffSiagerRet oFile = new EdlERP.Contabilidad.ffSiagerRet();
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
             }
         }
         #endregion

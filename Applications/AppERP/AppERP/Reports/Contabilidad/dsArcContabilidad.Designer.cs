@@ -2817,7 +2817,7 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtSiferePerRow AdddtSiferePerRow(string Juridisccion, string Cuit, System.DateTime Fecha, string ComprobanteSucursal, string ComprobanteNumero, string ComprobanteTipo, string ComprobanteLetra, decimal ImportePercibido) {
+            public dtSiferePerRow AdddtSiferePerRow(string Juridisccion, string Cuit, System.DateTime Fecha, int ComprobanteSucursal, int ComprobanteNumero, string ComprobanteTipo, string ComprobanteLetra, decimal ImportePercibido) {
                 dtSiferePerRow rowdtSiferePerRow = ((dtSiferePerRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Juridisccion,
@@ -2869,9 +2869,9 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnCuit);
                 this.columnFecha = new global::System.Data.DataColumn("Fecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnFecha);
-                this.columnComprobanteSucursal = new global::System.Data.DataColumn("ComprobanteSucursal", typeof(string), null, global::System.Data.MappingType.Element);
+                this.columnComprobanteSucursal = new global::System.Data.DataColumn("ComprobanteSucursal", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteSucursal);
-                this.columnComprobanteNumero = new global::System.Data.DataColumn("ComprobanteNumero", typeof(string), null, global::System.Data.MappingType.Element);
+                this.columnComprobanteNumero = new global::System.Data.DataColumn("ComprobanteNumero", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteNumero);
                 this.columnComprobanteTipo = new global::System.Data.DataColumn("ComprobanteTipo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteTipo);
@@ -2881,8 +2881,6 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnImportePercibido);
                 this.columnJuridisccion.MaxLength = 3;
                 this.columnCuit.MaxLength = 13;
-                this.columnComprobanteSucursal.MaxLength = 4;
-                this.columnComprobanteNumero.MaxLength = 8;
                 this.columnComprobanteTipo.MaxLength = 1;
                 this.columnComprobanteLetra.MaxLength = 11;
             }
@@ -3178,7 +3176,7 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtSifereRetRow AdddtSifereRetRow(string Juridisccion, string Cuit, System.DateTime Fecha, string ComprobanteSucursal, string ComprobanteNumero, string ComprobanteTipo, string ComprobanteLetra, string ComprobanteOriginal, decimal ImporteRetenido) {
+            public dtSifereRetRow AdddtSifereRetRow(string Juridisccion, string Cuit, System.DateTime Fecha, int ComprobanteSucursal, int ComprobanteNumero, string ComprobanteTipo, string ComprobanteLetra, string ComprobanteOriginal, decimal ImporteRetenido) {
                 dtSifereRetRow rowdtSifereRetRow = ((dtSifereRetRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Juridisccion,
@@ -3232,9 +3230,9 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnCuit);
                 this.columnFecha = new global::System.Data.DataColumn("Fecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnFecha);
-                this.columnComprobanteSucursal = new global::System.Data.DataColumn("ComprobanteSucursal", typeof(string), null, global::System.Data.MappingType.Element);
+                this.columnComprobanteSucursal = new global::System.Data.DataColumn("ComprobanteSucursal", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteSucursal);
-                this.columnComprobanteNumero = new global::System.Data.DataColumn("ComprobanteNumero", typeof(string), null, global::System.Data.MappingType.Element);
+                this.columnComprobanteNumero = new global::System.Data.DataColumn("ComprobanteNumero", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteNumero);
                 this.columnComprobanteTipo = new global::System.Data.DataColumn("ComprobanteTipo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteTipo);
@@ -3246,8 +3244,6 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnImporteRetenido);
                 this.columnJuridisccion.MaxLength = 3;
                 this.columnCuit.MaxLength = 13;
-                this.columnComprobanteSucursal.MaxLength = 4;
-                this.columnComprobanteNumero.MaxLength = 8;
                 this.columnComprobanteTipo.MaxLength = 1;
                 this.columnComprobanteLetra.MaxLength = 11;
                 this.columnComprobanteOriginal.MaxLength = 20;
@@ -6690,10 +6686,10 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string ComprobanteSucursal {
+            public int ComprobanteSucursal {
                 get {
                     try {
-                        return ((string)(this[this.tabledtSiferePer.ComprobanteSucursalColumn]));
+                        return ((int)(this[this.tabledtSiferePer.ComprobanteSucursalColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteSucursal\' in table \'dtSiferePer\' is DBNull.", e);
@@ -6706,10 +6702,10 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string ComprobanteNumero {
+            public int ComprobanteNumero {
                 get {
                     try {
-                        return ((string)(this[this.tabledtSiferePer.ComprobanteNumeroColumn]));
+                        return ((int)(this[this.tabledtSiferePer.ComprobanteNumeroColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteNumero\' in table \'dtSiferePer\' is DBNull.", e);
@@ -6929,10 +6925,10 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string ComprobanteSucursal {
+            public int ComprobanteSucursal {
                 get {
                     try {
-                        return ((string)(this[this.tabledtSifereRet.ComprobanteSucursalColumn]));
+                        return ((int)(this[this.tabledtSifereRet.ComprobanteSucursalColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteSucursal\' in table \'dtSifereRet\' is DBNull.", e);
@@ -6945,10 +6941,10 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string ComprobanteNumero {
+            public int ComprobanteNumero {
                 get {
                     try {
-                        return ((string)(this[this.tabledtSifereRet.ComprobanteNumeroColumn]));
+                        return ((int)(this[this.tabledtSifereRet.ComprobanteNumeroColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteNumero\' in table \'dtSifereRet\' is DBNull.", e);
