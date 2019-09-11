@@ -115,10 +115,10 @@ namespace EdlERP.Contabilidad
             get { return _filetypename; }
             set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
         }
-        public int CbteFileTypeName
+        public int CbteTipo
         {
             get { return _cbtetipo; }
-            set { _cbtetipo = value; RaisePropertyChanged("CbteFileTypeName"); }
+            set { _cbtetipo = value; RaisePropertyChanged("CbteTipo"); }
         }
         public string Doc
         {
@@ -322,6 +322,24 @@ namespace EdlERP.Contabilidad
         }
         #endregion
     }
+
+    #region ffSircar1Per
+    public class ffSircar1Per : Edl256.dtFileFormat
+    {
+        public ffSircar1Per()
+        {
+            DateFolderType = "M";
+            DecimalSeparator = ",";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Renglon", MaxLength = 5, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteTipo", MaxLength = 3, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaPercepcion", MaxLength = 10, Format = "ddMMyyyy" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoSujeto", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 5, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoPercibido", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoRegimen", MaxLength = 3, Format = "Z" });
+        }
+    }
+    #endregion
 
     #region ffSiagerPer
     public class ffSiagerPer : Edl256.dtFileFormat
