@@ -1577,7 +1577,7 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtSircar2PerRow AdddtSircar2PerRow(int Renglon, int ComprobanteTipo, string ComprobanteLetra, string ComprobanteNumero, string Cuit, System.DateTime FechaPercepcion, decimal MontoSujeto, decimal Alicuota, decimal MontoPercibido, int TipoRegimen, string Juridisccion, string TipoOperacion, string ConstanciaNumero) {
+            public dtSircar2PerRow AdddtSircar2PerRow(int Renglon, int ComprobanteTipo, string ComprobanteLetra, string ComprobanteNumero, string Cuit, System.DateTime FechaPercepcion, decimal MontoSujeto, decimal Alicuota, decimal MontoPercibido, int TipoRegimen, string Juridisccion, int TipoOperacion, string ConstanciaNumero) {
                 dtSircar2PerRow rowdtSircar2PerRow = ((dtSircar2PerRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Renglon,
@@ -1655,7 +1655,7 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnTipoRegimen);
                 this.columnJuridisccion = new global::System.Data.DataColumn("Juridisccion", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnJuridisccion);
-                this.columnTipoOperacion = new global::System.Data.DataColumn("TipoOperacion", typeof(string), null, global::System.Data.MappingType.Element);
+                this.columnTipoOperacion = new global::System.Data.DataColumn("TipoOperacion", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTipoOperacion);
                 this.columnConstanciaNumero = new global::System.Data.DataColumn("ConstanciaNumero", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnConstanciaNumero);
@@ -1663,7 +1663,6 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnComprobanteNumero.MaxLength = 12;
                 this.columnCuit.MaxLength = 11;
                 this.columnJuridisccion.MaxLength = 3;
-                this.columnTipoOperacion.MaxLength = 1;
                 this.columnConstanciaNumero.MaxLength = 14;
             }
             
@@ -2018,7 +2017,7 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtSircar2RetRow AdddtSircar2RetRow(int Renglon, string ComprobanteOrigen, int ComprobanteTipo, string ComprobanteNumero, string Cuit, System.DateTime FechaRetencion, decimal MontoSujeto, decimal Alicuota, decimal MontoRetenido, int TipoRegimen, string Juridisccion, string TipoOperacion, string ConstanciaFecha, string ConstanciaNumero, string ConstanciaOriginal) {
+            public dtSircar2RetRow AdddtSircar2RetRow(int Renglon, string ComprobanteOrigen, int ComprobanteTipo, string ComprobanteNumero, string Cuit, System.DateTime FechaRetencion, decimal MontoSujeto, decimal Alicuota, decimal MontoRetenido, int TipoRegimen, string Juridisccion, int TipoOperacion, string ConstanciaFecha, string ConstanciaNumero, string ConstanciaOriginal) {
                 dtSircar2RetRow rowdtSircar2RetRow = ((dtSircar2RetRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Renglon,
@@ -2100,7 +2099,7 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnTipoRegimen);
                 this.columnJuridisccion = new global::System.Data.DataColumn("Juridisccion", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnJuridisccion);
-                this.columnTipoOperacion = new global::System.Data.DataColumn("TipoOperacion", typeof(string), null, global::System.Data.MappingType.Element);
+                this.columnTipoOperacion = new global::System.Data.DataColumn("TipoOperacion", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTipoOperacion);
                 this.columnConstanciaFecha = new global::System.Data.DataColumn("ConstanciaFecha", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnConstanciaFecha);
@@ -2112,7 +2111,6 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnComprobanteNumero.MaxLength = 12;
                 this.columnCuit.MaxLength = 11;
                 this.columnJuridisccion.MaxLength = 3;
-                this.columnTipoOperacion.MaxLength = 1;
                 this.columnConstanciaNumero.MaxLength = 14;
             }
             
@@ -5638,10 +5636,10 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string TipoOperacion {
+            public int TipoOperacion {
                 get {
                     try {
-                        return ((string)(this[this.tabledtSircar2Per.TipoOperacionColumn]));
+                        return ((int)(this[this.tabledtSircar2Per.TipoOperacionColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'TipoOperacion\' in table \'dtSircar2Per\' is DBNull.", e);
@@ -6017,10 +6015,10 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string TipoOperacion {
+            public int TipoOperacion {
                 get {
                     try {
-                        return ((string)(this[this.tabledtSircar2Ret.TipoOperacionColumn]));
+                        return ((int)(this[this.tabledtSircar2Ret.TipoOperacionColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'TipoOperacion\' in table \'dtSircar2Ret\' is DBNull.", e);

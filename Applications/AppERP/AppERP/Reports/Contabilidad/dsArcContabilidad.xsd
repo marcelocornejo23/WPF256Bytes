@@ -138,13 +138,7 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="TipoOperacion" msprop:Generator_ColumnVarNameInTable="columnTipoOperacion" msprop:Generator_ColumnPropNameInRow="TipoOperacion" msprop:Generator_ColumnPropNameInTable="TipoOperacionColumn" msprop:Generator_UserColumnName="TipoOperacion" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="1" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
+              <xs:element name="TipoOperacion" msprop:Generator_ColumnVarNameInTable="columnTipoOperacion" msprop:Generator_ColumnPropNameInRow="TipoOperacion" msprop:Generator_ColumnPropNameInTable="TipoOperacionColumn" msprop:Generator_UserColumnName="TipoOperacion" type="xs:int" minOccurs="0" />
               <xs:element name="ConstanciaNumero" msprop:Generator_ColumnVarNameInTable="columnConstanciaNumero" msprop:Generator_ColumnPropNameInRow="ConstanciaNumero" msprop:Generator_ColumnPropNameInTable="ConstanciaNumeroColumn" msprop:Generator_UserColumnName="ConstanciaNumero" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
@@ -193,13 +187,7 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="TipoOperacion" msprop:Generator_ColumnVarNameInTable="columnTipoOperacion" msprop:Generator_ColumnPropNameInRow="TipoOperacion" msprop:Generator_ColumnPropNameInTable="TipoOperacionColumn" msprop:Generator_UserColumnName="TipoOperacion" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="1" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
+              <xs:element name="TipoOperacion" msprop:Generator_ColumnVarNameInTable="columnTipoOperacion" msprop:Generator_ColumnPropNameInRow="TipoOperacion" msprop:Generator_ColumnPropNameInTable="TipoOperacionColumn" msprop:Generator_UserColumnName="TipoOperacion" type="xs:int" minOccurs="0" />
               <xs:element name="ConstanciaFecha" msprop:Generator_ColumnVarNameInTable="columnConstanciaFecha" msprop:Generator_ColumnPropNameInRow="ConstanciaFecha" msprop:Generator_ColumnPropNameInTable="ConstanciaFechaColumn" msprop:Generator_UserColumnName="ConstanciaFecha" type="xs:string" minOccurs="0" />
               <xs:element name="ConstanciaNumero" msprop:Generator_ColumnVarNameInTable="columnConstanciaNumero" msprop:Generator_ColumnPropNameInRow="ConstanciaNumero" msprop:Generator_ColumnPropNameInTable="ConstanciaNumeroColumn" msprop:Generator_UserColumnName="ConstanciaNumero" minOccurs="0">
                 <xs:simpleType>

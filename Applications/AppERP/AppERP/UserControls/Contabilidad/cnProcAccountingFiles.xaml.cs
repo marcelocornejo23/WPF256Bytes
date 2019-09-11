@@ -230,21 +230,13 @@ namespace AppERP
             try
             {
                 string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
+                EdlERP.Contabilidad.ffSircar1Per oFile = new EdlERP.Contabilidad.ffSircar1Per();
                 int Index = 0;
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
                     int Renglon = Index + 1;
-                    int TipoPercepcion=1;
-                    int ComprobanteTipo = item.CbteTipo == 19 ? 5 : 1;
-                    switch (item.Doc)
-                    {
-                        case "NC":
-                            ComprobanteTipo = item.CbteTipo == 21 ? 106 : 102;
-                            break;
-                        case "ND":
-                            ComprobanteTipo = item.CbteTipo == 20 ? 6 : 2;
-                            break;
-                    }
+                    int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
+                    int ComprobanteTipo = oFile.GetComprobanteTipo(item.Doc, item.CbteTipo);
                     dt.AdddtSircar1PerRow(Renglon,
                         ComprobanteTipo,
                         item.DocLet,
@@ -254,12 +246,58 @@ namespace AppERP
                          item.AmountGrav,
                          item.Tasa,
                          item.AmountTax,
-                         TipoPercepcion,
+                         TipoRegimen,
                          item.AfipCode);
                     Index++;
                     pgpUpdate(Index);
                 }
-                EdlERP.Contabilidad.ffSircar1Per oFile = new EdlERP.Contabilidad.ffSircar1Per();
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region Sircar2Per
+        private void SiCar2Per(string PathFolder, string FileName,
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection,
+            Reports.Contabilidad.dsArcContabilidad.dtSircar2PerDataTable dt)
+        {
+            try
+            {
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
+                EdlERP.Contabilidad.ffSircar2Per oFile = new EdlERP.Contabilidad.ffSircar2Per();
+                int Index = 0;
+                foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
+                {
+                    int Renglon = Index + 1;
+                    int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
+                    int ComprobanteTipo = oFile.GetComprobanteTipo(item.Doc, item.CbteTipo);
+                    int TipoOperacion = oFile.GetTipoOperacion(item.AfipCode, item.IngBTypeID);
+                    string ConstanciaNumero = oFile.GetComprobanteTipo(item.AsocDoc, item.AsocCbteTipo).ToString() +
+                        item.AsocDocLet + Edl256.Helper.StrZero(item.AsocDocPto, 4) + Edl256.Helper.StrZero(item.AsocDocNum, 8);
+                    dt.AdddtSircar2PerRow(Renglon,
+                        ComprobanteTipo,
+                        item.DocLet,
+                         Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8),
+                         item.Cuit,
+                         item.DocDate,
+                         item.AmountGrav,
+                         item.Tasa,
+                         item.AmountTax,
+                         TipoRegimen,
+                         item.AfipCode,
+                         TipoOperacion,
+                         ConstanciaNumero);
+                    Index++;
+                    pgpUpdate(Index);
+                }
                 string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
                     oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
                     oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,

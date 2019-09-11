@@ -109,6 +109,11 @@ namespace EdlERP.Contabilidad
         private decimal _tasa;
         private decimal _amounttax;
         private string _afipcode;
+        private string _asocdoc;
+        private int _asoccbtetipo;
+        private string _asocdoclet;
+        private int _asocdocpto;
+        private int _asocdocnum;
 
         public string FileTypeName
         {
@@ -247,6 +252,32 @@ namespace EdlERP.Contabilidad
             get { return _amounttax; }
             set { _amounttax = value; RaisePropertyChanged("AmountTax"); }
         }
+
+        public int AsocCbteTipo
+        {
+            get { return _asoccbtetipo; }
+            set { _asoccbtetipo = value; RaisePropertyChanged("AsocCbteTipo"); }
+        }
+        public string AsocDoc
+        {
+            get { return _asocdoc; }
+            set { _asocdoc = value; RaisePropertyChanged("AsocDoc"); }
+        }
+        public string AsocDocLet
+        {
+            get { return _asocdoclet; }
+            set { _asocdoclet = value; RaisePropertyChanged("AsocDocLet"); }
+        }
+        public int AsocDocPto
+        {
+            get { return _asocdocpto; }
+            set { _asocdocpto = value; RaisePropertyChanged("AsocDocPto"); }
+        }
+        public int AsocDocNum
+        {
+            get { return _asocdocnum; }
+            set { _asocdocnum = value; RaisePropertyChanged("AsocDocNum"); }
+        }
     }
     #endregion
     public class cmAccountingFile : Edl256.cmProc
@@ -337,6 +368,75 @@ namespace EdlERP.Contabilidad
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 5, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoPercibido", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoRegimen", MaxLength = 3, Format = "Z" });
+        }
+
+        public int GetComprobanteTipo(string Doc, int CbteTipo)
+        {
+            int RetVal = 0;
+            switch (Doc)
+            {
+                case "FC":
+                    RetVal = CbteTipo == 19 ? 5 : 1;
+                    break;
+                case "NC":
+                    RetVal = CbteTipo == 21 ? 106 : 102;
+                    break;
+                case "ND":
+                    RetVal = CbteTipo == 20 ? 6 : 2;
+                    break;
+            }
+            return RetVal;
+        }
+        public int GetTipoRegimen(string Juridisccion)
+        {
+            int RetVal = 0;
+            switch (Juridisccion)
+            {
+                case "921": //santa fe
+                    RetVal = 559;
+                    break;
+                case "912": //la rioja
+                    RetVal = 1;
+                    break;
+                case "904": //cordoba
+                    RetVal = 15;
+                    break;
+                case "919": //san luis
+                    RetVal = 209;
+                    break;
+            }
+            return RetVal;
+        }
+    }
+    #endregion
+
+    #region ffSircar2Per
+    public class ffSircar2Per : ffSircar1Per
+    {
+        public ffSircar2Per()
+        {
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoOperacion", MaxLength = 1 });
+        }
+
+        public int GetTipoOperacion(string Juridisccion, int IngBTypeID)
+        {
+            int RetVal = 0;
+            switch (Juridisccion)
+            {
+                case "904": //cordoba
+                    RetVal = 1;
+                    break;
+                case "914": //misiones
+                    RetVal = 1;
+                    //1-aplicacion de padron
+                    //2-sujeto exento o sujeto excluido
+                    //3-sujeto no contribuyente y/o operaciones excluidas
+                    //4-operacion excluida por RG44/2018
+                    //5-operacion percibida / retenida por otro regimen
+                    //6-operacion no comprendida en ningun regimen
+                    break;
+            }
+            return RetVal;
         }
     }
     #endregion
