@@ -201,6 +201,12 @@ namespace AppERP
                     filedesign = item.Aplicativo + item.FileTypeName.Substring(0, 1) + item.FileTypeName.Substring(1, 2).ToLower();
                 switch (filedesign)
                 {
+                    case "SiferePer":
+                        SiferePer(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiferePerDataTable());
+                        break;
+                    case "SifereRet":
+                        SifereRet(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSifereRetDataTable());
+                        break;
                     case "SiagerPer":
                         SiagerPer(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable());
                         break;

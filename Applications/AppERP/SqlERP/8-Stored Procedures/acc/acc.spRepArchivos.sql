@@ -15,7 +15,9 @@ As
 Begin
 	Begin Try
 		Select c.Doc,c.CbteTipo,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
-			c.DocDate,a.AmountGrav,a.Tasa,a.AmountTax,e.AfipCode,
+			c.DocDate,Tasa,e.AfipCode,
+			AmountGrav=case when c.Doc='NC' then a.AmountGrav*-1 else a.AmountGrav end,
+			AmountTax=case when c.Doc='NC' then a.AmountTax*-1 else a.AmountTax end,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FrePerPas,Aplicativo=z.AppPerPas
 		From [acc].[TaxBook] a
@@ -45,7 +47,8 @@ As
 Begin
 	Begin Try
 		Select c.Doc,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
-			c.DocDate,a.AmountTax,e.AfipCode,
+			c.DocDate,e.AfipCode,
+			AmountTax=case when c.Doc='NC' then a.AmountTax*-1 else a.AmountTax end,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FrePerAct,Aplicativo=z.AppPerAct
 		From [acc].[TaxBook] a
@@ -83,7 +86,7 @@ Create Procedure [acc].[uspRepRetencionesPasivo]
 As
 Begin
 	Begin Try
-		Select f.DocPto,f.DocNum,Cuit=isnull(d.Cuit,''),
+		Select Doc=c.DocTyp,f.DocPto,f.DocNum,Cuit=isnull(d.Cuit,''),
 			c.DocDate,a.AmountGrav,a.Tasa,a.AmountTax,e.AfipCode,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetPas,Aplicativo=z.AppRetPas
@@ -115,7 +118,7 @@ Create Procedure [acc].[uspRepRetencionesActivo]
 As
 Begin
 	Begin Try
-		Select c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
+		Select Doc=c.DocTyp,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
 			c.DocDate,a.AmountTax,e.AfipCode,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetAct,Aplicativo=z.AppRetAct
