@@ -208,7 +208,7 @@ namespace EdlERP.Contabilidad
             get
             {
                 string RetVal = Edl256.Helper.DateToYYYYMMDD(DocDate);
-                RetVal = RetVal.Substring(0, 6) + (Frecuecia == "M" ? "MM" : (DocDate.Day < 16 ? "PQ" : "SQ"));
+                RetVal = RetVal.Substring(0, 6) + (Frecuecia == "M" ? "00" : (DocDate.Day < 16 ? "01" : "02"));
                 return RetVal;
             }
         }
@@ -295,27 +295,33 @@ namespace EdlERP.Contabilidad
             FileTypes.Add(new dgFileTypes()
             {
                 FileTypeID = 1,
-                FileTypeName = "PERCEPCIONES ACTIVO",
+                FileTypeName = "PERCEPCIONES IB ACTIVO",
                 Process = true
             });
             FileTypes.Add(new dgFileTypes()
             {
                 FileTypeID = 2,
-                FileTypeName = "PERCEPCIONES PASIVO",
+                FileTypeName = "PERCEPCIONES IB PASIVO",
                 Process = true
             });
             FileTypes.Add(new dgFileTypes()
             {
                 FileTypeID = 3,
-                FileTypeName = "RETENCIONES ACTIVO",
+                FileTypeName = "RETENCIONES IB ACTIVO",
                 Process = true
             });
             FileTypes.Add(new dgFileTypes()
             {
                 FileTypeID = 4,
-                FileTypeName = "RETENCIONES PASIVO",
+                FileTypeName = "RETENCIONES IB PASIVO",
                 Process = true
             });
+            //FileTypes.Add(new dgFileTypes()
+            //{
+            //    FileTypeID = 5,
+            //    FileTypeName = "RETENCIONES GANANCIAS",
+            //    Process = true
+            //});
         }
         #endregion
 
@@ -466,16 +472,10 @@ namespace EdlERP.Contabilidad
             switch (Juridisccion)
             {
                 case "921": //santa fe
-                    RetVal = 559;
+                    RetVal = 515;
                     break;
                 case "912": //la rioja
                     RetVal = 1;
-                    break;
-                case "904": //cordoba
-                    RetVal = 15;
-                    break;
-                case "919": //san luis
-                    RetVal = 209;
                     break;
             }
             return RetVal;
@@ -570,7 +570,7 @@ namespace EdlERP.Contabilidad
             DecimalSeparator = ",";
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Fecha", MaxLength = 10, Format = "ddMMyyyy" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteSucursal", MaxLength = 4, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 8, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 16, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteRetenido", MaxLength = 11, DecimalPrecision = 2, Format = "Z" });
         }
     }

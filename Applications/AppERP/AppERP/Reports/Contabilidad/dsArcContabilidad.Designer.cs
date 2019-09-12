@@ -2867,7 +2867,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnJuridisccion.MaxLength = 3;
                 this.columnCuit.MaxLength = 13;
                 this.columnComprobanteTipo.MaxLength = 1;
-                this.columnComprobanteLetra.MaxLength = 11;
+                this.columnComprobanteLetra.MaxLength = 1;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3230,9 +3230,8 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnJuridisccion.MaxLength = 3;
                 this.columnCuit.MaxLength = 13;
                 this.columnComprobanteTipo.MaxLength = 1;
-                this.columnComprobanteLetra.MaxLength = 11;
+                this.columnComprobanteLetra.MaxLength = 1;
                 this.columnComprobanteOriginal.MaxLength = 20;
-                this.columnImporteRetenido.Caption = "ImportePercibido";
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

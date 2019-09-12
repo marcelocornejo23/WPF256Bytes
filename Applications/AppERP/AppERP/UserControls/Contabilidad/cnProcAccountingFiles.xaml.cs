@@ -165,7 +165,10 @@ namespace AppERP
                     {
                         dtgFiles.Items.Refresh();
                         dtgFiles.SelectedIndex = Index;
-                        dtgFiles.ScrollIntoView(dtgFiles.SelectedItem);
+                        if (dtgFiles.SelectedItem != null)
+                        {
+                            dtgFiles.ScrollIntoView(dtgFiles.SelectedItem);
+                        }
                         pgbUpdate(Index);
                     });
                     oProcRun.Add(new Edl256.edProcess { ErrorMsg = item.ErrorMsg });
