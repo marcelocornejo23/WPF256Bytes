@@ -162,6 +162,8 @@ namespace BrlERP
                     oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
+                    oEntity.AsocDocPto = Bdl256.fnHelper.ConvertToInt32(dr["AsocDocPto"]);
+                    oEntity.AsocDocNum = Bdl256.fnHelper.ConvertToInt32(dr["AsocDocNum"]);
                     oCollection.Add(oEntity);
                 }
             }

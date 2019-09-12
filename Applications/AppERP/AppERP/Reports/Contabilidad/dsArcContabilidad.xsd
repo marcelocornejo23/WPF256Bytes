@@ -57,13 +57,7 @@
           <xs:complexType>
             <xs:sequence>
               <xs:element name="Renglon" msprop:Generator_ColumnVarNameInTable="columnRenglon" msprop:Generator_ColumnPropNameInRow="Renglon" msprop:Generator_ColumnPropNameInTable="RenglonColumn" msprop:Generator_UserColumnName="Renglon" type="xs:int" minOccurs="0" />
-              <xs:element name="ComprobanteOrigen" msprop:Generator_ColumnVarNameInTable="columnComprobanteOrigen" msprop:Generator_ColumnPropNameInRow="ComprobanteOrigen" msprop:Generator_ColumnPropNameInTable="ComprobanteOrigenColumn" msprop:Generator_UserColumnName="ComprobanteOrigen" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="1" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
+              <xs:element name="ComprobanteOrigen" msprop:Generator_ColumnVarNameInTable="columnComprobanteOrigen" msprop:Generator_ColumnPropNameInRow="ComprobanteOrigen" msprop:Generator_ColumnPropNameInTable="ComprobanteOrigenColumn" msprop:Generator_UserColumnName="ComprobanteOrigen" type="xs:int" minOccurs="0" />
               <xs:element name="ComprobanteTipo" msprop:Generator_ColumnVarNameInTable="columnComprobanteTipo" msprop:Generator_ColumnPropNameInRow="ComprobanteTipo" msprop:Generator_ColumnPropNameInTable="ComprobanteTipoColumn" msprop:Generator_UserColumnName="ComprobanteTipo" type="xs:int" minOccurs="0" />
               <xs:element name="ComprobanteNumero" msprop:Generator_ColumnVarNameInTable="columnComprobanteNumero" msprop:Generator_ColumnPropNameInRow="ComprobanteNumero" msprop:Generator_ColumnPropNameInTable="ComprobanteNumeroColumn" msprop:Generator_UserColumnName="ComprobanteNumero" minOccurs="0">
                 <xs:simpleType>
@@ -83,13 +77,7 @@
               <xs:element name="MontoSujeto" msprop:Generator_ColumnVarNameInTable="columnMontoSujeto" msprop:Generator_ColumnPropNameInRow="MontoSujeto" msprop:Generator_ColumnPropNameInTable="MontoSujetoColumn" msprop:Generator_UserColumnName="MontoSujeto" type="xs:decimal" minOccurs="0" />
               <xs:element name="Alicuota" msprop:Generator_ColumnVarNameInTable="columnAlicuota" msprop:Generator_ColumnPropNameInRow="Alicuota" msprop:Generator_ColumnPropNameInTable="AlicuotaColumn" msprop:Generator_UserColumnName="Alicuota" type="xs:decimal" minOccurs="0" />
               <xs:element name="MontoRetenido" msprop:Generator_ColumnVarNameInTable="columnMontoRetenido" msprop:Generator_ColumnPropNameInRow="MontoRetenido" msprop:Generator_ColumnPropNameInTable="MontoRetenidoColumn" msprop:Generator_UserColumnName="MontoRetenido" type="xs:decimal" minOccurs="0" />
-              <xs:element name="TipoRegimen" msprop:Generator_ColumnVarNameInTable="columnTipoRegimen" msprop:Generator_ColumnPropNameInRow="TipoRegimen" msprop:Generator_ColumnPropNameInTable="TipoRegimenColumn" msprop:Generator_UserColumnName="TipoRegimen" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="3" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
+              <xs:element name="TipoRegimen" msprop:Generator_ColumnVarNameInTable="columnTipoRegimen" msprop:Generator_ColumnPropNameInRow="TipoRegimen" msprop:Generator_ColumnPropNameInTable="TipoRegimenColumn" msprop:Generator_UserColumnName="TipoRegimen" type="xs:int" minOccurs="0" />
               <xs:element name="Juridisccion" msprop:Generator_ColumnVarNameInTable="columnJuridisccion" msprop:Generator_ColumnPropNameInRow="Juridisccion" msprop:Generator_ColumnPropNameInTable="JuridisccionColumn" msprop:Generator_UserColumnName="Juridisccion" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
@@ -153,13 +141,7 @@
           <xs:complexType>
             <xs:sequence>
               <xs:element name="Renglon" msprop:Generator_ColumnVarNameInTable="columnRenglon" msprop:Generator_ColumnPropNameInRow="Renglon" msprop:Generator_ColumnPropNameInTable="RenglonColumn" msprop:Generator_UserColumnName="Renglon" type="xs:int" minOccurs="0" />
-              <xs:element name="ComprobanteOrigen" msprop:Generator_ColumnVarNameInTable="columnComprobanteOrigen" msprop:Generator_ColumnPropNameInRow="ComprobanteOrigen" msprop:Generator_ColumnPropNameInTable="ComprobanteOrigenColumn" msprop:Generator_UserColumnName="ComprobanteOrigen" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="1" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
+              <xs:element name="ComprobanteOrigen" msprop:Generator_ColumnVarNameInTable="columnComprobanteOrigen" msprop:Generator_ColumnPropNameInRow="ComprobanteOrigen" msprop:Generator_ColumnPropNameInTable="ComprobanteOrigenColumn" msprop:Generator_UserColumnName="ComprobanteOrigen" type="xs:int" minOccurs="0" />
               <xs:element name="ComprobanteTipo" msprop:Generator_ColumnVarNameInTable="columnComprobanteTipo" msprop:Generator_ColumnPropNameInRow="ComprobanteTipo" msprop:Generator_ColumnPropNameInTable="ComprobanteTipoColumn" msprop:Generator_UserColumnName="ComprobanteTipo" type="xs:int" minOccurs="0" />
               <xs:element name="ComprobanteNumero" msprop:Generator_ColumnVarNameInTable="columnComprobanteNumero" msprop:Generator_ColumnPropNameInRow="ComprobanteNumero" msprop:Generator_ColumnPropNameInTable="ComprobanteNumeroColumn" msprop:Generator_UserColumnName="ComprobanteNumero" minOccurs="0">
                 <xs:simpleType>
@@ -188,7 +170,7 @@
                 </xs:simpleType>
               </xs:element>
               <xs:element name="TipoOperacion" msprop:Generator_ColumnVarNameInTable="columnTipoOperacion" msprop:Generator_ColumnPropNameInRow="TipoOperacion" msprop:Generator_ColumnPropNameInTable="TipoOperacionColumn" msprop:Generator_UserColumnName="TipoOperacion" type="xs:int" minOccurs="0" />
-              <xs:element name="ConstanciaFecha" msprop:Generator_ColumnVarNameInTable="columnConstanciaFecha" msprop:Generator_ColumnPropNameInRow="ConstanciaFecha" msprop:Generator_ColumnPropNameInTable="ConstanciaFechaColumn" msprop:Generator_UserColumnName="ConstanciaFecha" type="xs:string" minOccurs="0" />
+              <xs:element name="ConstanciaFecha" msprop:Generator_ColumnVarNameInTable="columnConstanciaFecha" msprop:Generator_ColumnPropNameInRow="ConstanciaFecha" msprop:Generator_ColumnPropNameInTable="ConstanciaFechaColumn" msprop:Generator_UserColumnName="ConstanciaFecha" type="xs:dateTime" minOccurs="0" />
               <xs:element name="ConstanciaNumero" msprop:Generator_ColumnVarNameInTable="columnConstanciaNumero" msprop:Generator_ColumnPropNameInRow="ConstanciaNumero" msprop:Generator_ColumnPropNameInTable="ConstanciaNumeroColumn" msprop:Generator_UserColumnName="ConstanciaNumero" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
@@ -196,7 +178,13 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="ConstanciaOriginal" msprop:Generator_ColumnVarNameInTable="columnConstanciaOriginal" msprop:Generator_ColumnPropNameInRow="ConstanciaOriginal" msprop:Generator_ColumnPropNameInTable="ConstanciaOriginalColumn" msprop:Generator_UserColumnName="ConstanciaOriginal" type="xs:string" minOccurs="0" />
+              <xs:element name="ConstanciaOriginal" msprop:Generator_ColumnVarNameInTable="columnConstanciaOriginal" msprop:Generator_ColumnPropNameInRow="ConstanciaOriginal" msprop:Generator_ColumnPropNameInTable="ConstanciaOriginalColumn" msprop:Generator_UserColumnName="ConstanciaOriginal" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="14" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
             </xs:sequence>
           </xs:complexType>
         </xs:element>

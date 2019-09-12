@@ -201,6 +201,18 @@ namespace AppERP
                     filedesign = item.Aplicativo + item.FileTypeName.Substring(0, 1) + item.FileTypeName.Substring(1, 2).ToLower();
                 switch (filedesign)
                 {
+                    case "Sircar1Per":
+                        Sircar1Per(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar1PerDataTable());
+                        break;
+                    case "Sircar2Per":
+                        Sircar2Per(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar2PerDataTable());
+                        break;
+                    case "Sircar1Ret":
+                        Sircar1Ret(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar1RetDataTable());
+                        break;
+                    case "Sircar2Ret":
+                        Sircar2Ret(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar2RetDataTable());
+                        break;
                     case "SiferePer":
                         SiferePer(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiferePerDataTable());
                         break;
@@ -223,7 +235,7 @@ namespace AppERP
         #endregion
 
         #region Sircar1Per
-        private void SiCar1Per(string PathFolder, string FileName,
+        private void Sircar1Per(string PathFolder, string FileName,
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection,
             Reports.Contabilidad.dsArcContabilidad.dtSircar1PerDataTable dt)
         {
@@ -265,7 +277,7 @@ namespace AppERP
         #endregion
 
         #region Sircar2Per
-        private void SiCar2Per(string PathFolder, string FileName,
+        private void Sircar2Per(string PathFolder, string FileName,
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection,
             Reports.Contabilidad.dsArcContabilidad.dtSircar2PerDataTable dt)
         {
@@ -295,6 +307,99 @@ namespace AppERP
                          item.AfipCode,
                          TipoOperacion,
                          ConstanciaNumero);
+                    Index++;
+                    pgpUpdate(Index);
+                }
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region Sircar1Ret
+        private void Sircar1Ret(string PathFolder, string FileName,
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection,
+            Reports.Contabilidad.dsArcContabilidad.dtSircar1RetDataTable dt)
+        {
+            try
+            {
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
+                EdlERP.Contabilidad.ffSircar1Ret oFile = new EdlERP.Contabilidad.ffSircar1Ret();
+                int Index = 0;
+                foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
+                {
+                    int Renglon = Index + 1;
+                    int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
+                    int ComprobanteOrigen = 1;  // 1-generado por software propio, 2-generado por sircar
+                    int ComprobanteTipo = 1; // 1-comprobante de retencion, 2-comprobante de anulacion de retencion
+                    dt.AdddtSircar1RetRow(Renglon,
+                        ComprobanteOrigen,
+                        ComprobanteTipo,
+                         Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8),
+                         item.Cuit,
+                         item.DocDate,
+                         item.AmountGrav,
+                         item.Tasa,
+                         item.AmountTax,
+                         TipoRegimen,
+                         item.AfipCode);
+                    Index++;
+                    pgpUpdate(Index);
+                }
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region Sircar2Ret
+        private void Sircar2Ret(string PathFolder, string FileName,
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection,
+            Reports.Contabilidad.dsArcContabilidad.dtSircar2RetDataTable dt)
+        {
+            try
+            {
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
+                EdlERP.Contabilidad.ffSircar2Ret oFile = new EdlERP.Contabilidad.ffSircar2Ret();
+                int Index = 0;
+                foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
+                {
+                    int Renglon = Index + 1;
+                    int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
+                    int ComprobanteOrigen = 1;  // 1-generado por software propio, 2-generado por sircar
+                    int ComprobanteTipo = 1; // 1-comprobante de retencion, 2-comprobante de anulacion de retencion
+                    int TipoOperacion = oFile.GetTipoOperacion(item.AfipCode, item.IngBTypeID);
+                    string ConstanciaNumero = Edl256.Helper.StrZero(item.AsocDocPto, 6) + Edl256.Helper.StrZero(item.AsocDocNum, 8);
+                    string ConstanciaOriginal = Edl256.Helper.StrZero(0, 14);
+                    dt.AdddtSircar2RetRow(Renglon,
+                        ComprobanteOrigen,
+                        ComprobanteTipo,
+                         Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8),
+                         item.Cuit,
+                         item.DocDate,
+                         item.AmountGrav,
+                         item.Tasa,
+                         item.AmountTax,
+                         TipoRegimen,
+                         item.AfipCode,
+                         TipoOperacion,
+                         item.DocDate,
+                         ConstanciaNumero,
+                         ConstanciaOriginal);
                     Index++;
                     pgpUpdate(Index);
                 }

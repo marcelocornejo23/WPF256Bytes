@@ -360,7 +360,8 @@ namespace EdlERP.Contabilidad
         public ffSircar1Per()
         {
             DateFolderType = "M";
-            DecimalSeparator = ",";
+            DecimalSeparator = ".";
+            Separator = ",";
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Renglon", MaxLength = 5, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteTipo", MaxLength = 3, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaPercepcion", MaxLength = 10, Format = "ddMMyyyy" });
@@ -416,6 +417,79 @@ namespace EdlERP.Contabilidad
         public ffSircar2Per()
         {
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoOperacion", MaxLength = 1 });
+        }
+
+        public int GetTipoOperacion(string Juridisccion, int IngBTypeID)
+        {
+            int RetVal = 0;
+            switch (Juridisccion)
+            {
+                case "904": //cordoba
+                    RetVal = 1;
+                    break;
+                case "914": //misiones
+                    RetVal = 1;
+                    //1-aplicacion de padron
+                    //2-sujeto exento o sujeto excluido
+                    //3-sujeto no contribuyente y/o operaciones excluidas
+                    //4-operacion excluida por RG44/2018
+                    //5-operacion percibida / retenida por otro regimen
+                    //6-operacion no comprendida en ningun regimen
+                    break;
+            }
+            return RetVal;
+        }
+    }
+    #endregion
+
+    #region ffSircar1Ret
+    public class ffSircar1Ret : Edl256.dtFileFormat
+    {
+        public ffSircar1Ret()
+        {
+            DateFolderType = "M";
+            DecimalSeparator = ".";
+            Separator = ",";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Renglon", MaxLength = 5, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteOrigen", MaxLength = 1 });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteTipo", MaxLength = 1 });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaRetencion", MaxLength = 10, Format = "ddMMyyyy" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoSujeto", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 5, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoRetenido", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoRegimen", MaxLength = 3, Format = "Z" });
+        }
+
+        public int GetTipoRegimen(string Juridisccion)
+        {
+            int RetVal = 0;
+            switch (Juridisccion)
+            {
+                case "921": //santa fe
+                    RetVal = 559;
+                    break;
+                case "912": //la rioja
+                    RetVal = 1;
+                    break;
+                case "904": //cordoba
+                    RetVal = 15;
+                    break;
+                case "919": //san luis
+                    RetVal = 209;
+                    break;
+            }
+            return RetVal;
+        }
+    }
+    #endregion
+
+    #region ffSircar2Ret
+    public class ffSircar2Ret : ffSircar1Ret
+    {
+        public ffSircar2Ret()
+        {
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoOperacion", MaxLength = 1 });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ConstanciaFecha", MaxLength = 10, Format = "ddMMyyyy" });
         }
 
         public int GetTipoOperacion(string Juridisccion, int IngBTypeID)
