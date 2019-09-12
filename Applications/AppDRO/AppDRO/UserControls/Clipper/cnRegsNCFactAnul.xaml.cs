@@ -186,7 +186,8 @@ namespace AppDRO
                     {
                         obj.Invoices[Counter].Flag2 = String.IsNullOrEmpty(Invoice.Cai) ? "red" : "green";
                         dtgParent.SelectedIndex = Counter;
-                        dtgParent.ScrollIntoView(dtgParent.SelectedItem);
+                        if (dtgParent.SelectedItem != null)
+                            dtgParent.ScrollIntoView(dtgParent.SelectedItem);
                     });
                     Counter++;
                     pgbUpdate(Counter);

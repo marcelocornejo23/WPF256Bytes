@@ -254,8 +254,9 @@ namespace AppDRO
                 lbl.Text = obj.SumQtyFal != 0 ? "PENDIENTES" : "SIN ERRORES";
                 //dtgDetail.Items.Refresh();
                 //dtgDetail.SelectedIndex = Index;
-                //dtgDetail.ScrollIntoView(dtgDetail.SelectedItem);
-                pgbUpdate(Proc);
+                //if (dtgDetail.SelectedItem != null)
+                    //dtgDetail.ScrollIntoView(dtgDetail.SelectedItem);
+                    pgbUpdate(Proc);
             });
         }
         #endregion

@@ -397,7 +397,8 @@ namespace AppDRO
                 dtgShipmentFileCar.Items.Refresh();
                 dtgShipmentFileSum.Items.Refresh();
                 dtgShipmentFileSum.SelectedIndex = Index;
-                dtgShipmentFileSum.ScrollIntoView(dtgShipmentFileSum.SelectedItem);
+                if (dtgShipmentFileSum.SelectedItem != null)
+                    dtgShipmentFileSum.ScrollIntoView(dtgShipmentFileSum.SelectedItem);
                 pgbUpdate(Proc);
             });
         }
@@ -415,7 +416,8 @@ namespace AppDRO
                     if (obj.ShipmentFileCar[Index].CarrierID == obj.ShipmentFileSum[i].CarrierID)
                     {
                         dtgShipmentFileSum.SelectedIndex = i;
-                        dtgShipmentFileSum.ScrollIntoView(dtgShipmentFileSum.SelectedItem);
+                        if (dtgShipmentFileSum.SelectedItem != null)
+                            dtgShipmentFileSum.ScrollIntoView(dtgShipmentFileSum.SelectedItem);
                         break;
                     }
                 }
