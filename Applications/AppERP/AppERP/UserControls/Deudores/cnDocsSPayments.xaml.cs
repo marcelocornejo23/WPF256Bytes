@@ -133,6 +133,8 @@ namespace AppERP
             {
                 BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
                 oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetRetenciones(obj.Retenciones, obj.DocID, Wpf256.bcApplication._UserLog);
+                obj.SetRetencionesOtrosConceptos();
             }
         }
         #endregion
@@ -149,8 +151,10 @@ namespace AppERP
                     oBrl.GetDocsChecT(obj.ChecTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetDocsTranT(obj.TranTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetRetenciones(obj.Retenciones, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetAccountsDoc(obj.Invoices, obj.DocID, Wpf256.bcApplication._UserLog);
+                    obj.SetRetencionesOtrosConceptos();
                     obj.SetTotal();
                 }
                 catch (Exception exCmd)

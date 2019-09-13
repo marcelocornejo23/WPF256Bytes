@@ -43,8 +43,8 @@ namespace EdlERP.Acreedores
 
         public List<enParGanancias> ParGanancias = new List<enParGanancias>();
         public List<enParIngBrutos> ParIngBrutos = new List<enParIngBrutos>();
-        public List<cmRetGanancias> RetGanancias = new List<cmRetGanancias>();
-        public List<cmRetIngBrutos> RetIngBrutos = new List<cmRetIngBrutos>();
+        public List<cmRetPasGanancias> RetGanancias = new List<cmRetPasGanancias>();
+        public List<cmRetPasIngBrutos> RetIngBrutos = new List<cmRetPasIngBrutos>();
         public List<enRetDocNum> RetDocNums = new List<enRetDocNum>();
         public cmDocPayments()
         {
@@ -155,7 +155,7 @@ namespace EdlERP.Acreedores
                             }
                             if (AmountRetGcia > 0)
                             {
-                                RetGanancias.Add(new cmRetGanancias()
+                                RetGanancias.Add(new cmRetPasGanancias()
                                 {
                                     DocPto = DocPtoRetGcia,
                                     DocNum = DocNumRetGcia,
@@ -246,7 +246,7 @@ namespace EdlERP.Acreedores
                                 if (AmountTax > 0)
                                 {
                                     RetIngBIndex += 1;
-                                    RetIngBrutos.Add(new cmRetIngBrutos()
+                                    RetIngBrutos.Add(new cmRetPasIngBrutos()
                                     {
                                         DocPto = DocPtoRetIngB,
                                         DocNum = DocNumRetIngB,

@@ -51,6 +51,8 @@ Begin
 			(Select docid From Deleted)	
 		Delete From [acc].[Entries] Where DocID In 
 			(Select docid From Deleted)
+		Delete From [acc].[RetencionesAct]
+			Where DocID In (Select docid From Deleted)	
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -161,6 +163,11 @@ Begin
 						Set Amount=0,AmountVar=0
 						From [sal].[Payments]
 						Where DocID In 
+						(Select i.docid From Inserted i
+							Left Outer Join Deleted d On i.DocID=d.DocID
+							Where i.StdID='A' and d.StdID<>'A')
+					Delete From [acc].[RetencionesAct]
+						Where DocID in 
 						(Select i.docid From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID
 							Where i.StdID='A' and d.StdID<>'A')

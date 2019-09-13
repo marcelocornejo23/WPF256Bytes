@@ -543,7 +543,7 @@ namespace AppERP
             if (obj.EnabledRetGanancias)
             {
                 oBrl.GetRetGanancias(obj.RetGanancias, obj.DocID, Wpf256.bcApplication._UserLog);
-                foreach (EdlERP.cmRetGanancias item in obj.RetGanancias)
+                foreach (EdlERP.cmRetPasGanancias item in obj.RetGanancias)
                 {
                     obj.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID = 0, DocNum = item.DocNum });
                 }
@@ -551,7 +551,7 @@ namespace AppERP
             if (obj.EnabledRetIngBrutos)
             {
                 oBrl.GetRetIngBrutos(obj.RetIngBrutos, obj.DocID, Wpf256.bcApplication._UserLog);
-                foreach (EdlERP.cmRetIngBrutos item in obj.RetIngBrutos)
+                foreach (EdlERP.cmRetPasIngBrutos item in obj.RetIngBrutos)
                 {
                     obj.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID = item.TaxID, DocNum = item.DocNum });
                 }

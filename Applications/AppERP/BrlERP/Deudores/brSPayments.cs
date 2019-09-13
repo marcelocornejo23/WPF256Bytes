@@ -108,6 +108,33 @@ namespace BrlERP.Deudores
         }
         #endregion
 
+        #region GetRetenciones
+        public void GetRetenciones(Edl256.FullObservableCollection<EdlERP.Finanzas.dgRetencionesAct> oCollection,
+            int DocID, string UserLog)
+        {
+            Edl256.FullObservableCollection<EdlERP.Finanzas.dgRetencionesAct> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgRetencionesAct>();
+            try
+            {
+                DalERP.Deudores.daPayments oDal = new DalERP.Deudores.daPayments();
+                DataTable dt = oDal.GetRetenciones(DocID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Finanzas.dgRetencionesAct oEntity = new EdlERP.Finanzas.dgRetencionesAct();
+                    oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.ShortName));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
         #region GetAccountsPen
         public void GetAccountsPen(Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices> oCollection, 
             int CustomerID, int DocID, DateTime DateIni, DateTime DateEnd, string UserLog)
@@ -219,10 +246,12 @@ namespace BrlERP.Deudores
                 string XmlPathCashs = XmlPath + "/CashsBook/dgCashsBook";
                 string XmlPathAccRel = XmlPath + "/AccRel/enAccRel";
                 string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
+                string XmlPathRetenciones = XmlPath + "/Retenciones/dgRetencionesAct";
                 RetVal = oDal.AddData(XmlPath, XmlEntity,
                     XmlPathChecT, XmlPathTranT,
                     XmlPathTaxes, XmlPathCashs,
-                    XmlPathAccRel, XmlPathEntry, UserLog);
+                    XmlPathAccRel, XmlPathEntry,
+                    XmlPathRetenciones, UserLog);
             }
             catch (Exception ex)
             {
@@ -255,10 +284,12 @@ namespace BrlERP.Deudores
                 string XmlPathCashs = XmlPath + "/CashsBook/dgCashsBook";
                 string XmlPathAccRel = XmlPath + "/AccRel/enAccRel";
                 string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
+                string XmlPathRetenciones = XmlPath + "/Retenciones/dgRetencionesAct";
                 Flag = oDal.UpdData(XmlPath, XmlEntity,
                     XmlPathChecT, XmlPathTranT,
                     XmlPathTaxes, XmlPathCashs,
-                    XmlPathAccRel, XmlPathEntry, UserLog);
+                    XmlPathAccRel, XmlPathEntry,
+                    XmlPathRetenciones, UserLog);
             }
             catch (Exception ex)
             {

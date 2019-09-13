@@ -316,12 +316,12 @@ namespace EdlERP.Contabilidad
                 FileTypeName = "RETENCIONES IB PASIVO",
                 Process = true
             });
-            //FileTypes.Add(new dgFileTypes()
-            //{
-            //    FileTypeID = 5,
-            //    FileTypeName = "RETENCIONES GANANCIAS",
-            //    Process = true
-            //});
+            FileTypes.Add(new dgFileTypes()
+            {
+                FileTypeID = 5,
+                FileTypeName = "RETENCIONES GANANCIAS",
+                Process = true
+            });
         }
         #endregion
 

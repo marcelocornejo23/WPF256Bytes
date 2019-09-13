@@ -119,8 +119,8 @@ namespace EdlERP
     }
     #endregion
 
-    #region cmRetIngBrutos
-    public class cmRetIngBrutos : Edl256.cmBaseINPC
+    #region cmRetPasIngBrutos
+    public class cmRetPasIngBrutos : Edl256.cmBaseINPC
     {
         private int _docpto;
         private int _docnum;

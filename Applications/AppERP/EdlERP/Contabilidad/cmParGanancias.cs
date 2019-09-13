@@ -60,8 +60,8 @@ namespace EdlERP
     }
     #endregion
 
-    #region cmRetGanancias
-    public class cmRetGanancias : Edl256.cmBaseINPC
+    #region cmRetPasGanancias
+    public class cmRetPasGanancias : Edl256.cmBaseINPC
     {
         private int _docpto;
         private int _docnum;

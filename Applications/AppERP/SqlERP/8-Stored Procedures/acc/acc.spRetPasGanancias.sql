@@ -2,11 +2,11 @@
 	OBJECT_ID(N'[acc].[uspGetParGanancias]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [acc].[uspGetParGanancias]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspGetRetGanancias]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspGetRetGanancias]
+	OBJECT_ID(N'[acc].[uspGetRetPasGanancias]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspGetRetPasGanancias]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspUpdRetGanancias]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspUpdRetGanancias]
+	OBJECT_ID(N'[acc].[uspUpdRetPasGanancias]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspUpdRetPasGanancias]
 GO
 
 Create Procedure [acc].[uspGetParGanancias] 
@@ -28,7 +28,7 @@ Begin
 		Select @AmountPayM=isnull(sum(case when b.AmountRetM=0 then b.AmountPayM+b.AmountPay else b.AmountPay end),0),
 			@AmountRetM=isnull(sum(b.AmountRet),0)
 			From [pur].[Payments] a
-			Left Outer Join [acc].[RetGanancias] b On a.DocID=b.DocID and b.StdID<>'A'
+			Left Outer Join [acc].[RetPasGanancias] b On a.DocID=b.DocID and b.StdID<>'A'
 			Where (a.SuppPayID=@EntityID or a.SuppPayID in 
 				(Select SuppPayID From [pur].[SubAccounts] Where SupplierID=
 					(Select SupplierID From [pur].[SubAccounts] Where SuppPayID=@EntityID)))
@@ -91,7 +91,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [acc].[uspGetRetGanancias] 
+Create Procedure [acc].[uspGetRetPasGanancias] 
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -108,7 +108,7 @@ Begin
 			SupplierName=e.Name,e.AddressStreet,e.Cuit,e.GciaInsc,
 			CityName=isnull(f.Name,''),ProvCode=isnull(f.ProvCode,''),
 			IvaName=isnull(g.Name,''),Comprobante=isnull(h.Comprobante,'')
-			From [acc].[RetGanancias] a
+			From [acc].[RetPasGanancias] a
 			Left Outer Join [acc].[InscGciasTypes] b On a.GciaTypeID=b.GciaTypeID
 			Left Outer Join [acc].[GciasInscTypes] c On a.GciaInscID=c.GciaInscID
 			Left Outer Join [pur].[Payments] d On a.DocID=d.DocID
@@ -130,7 +130,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [acc].[uspUpdRetGanancias]
+Create Procedure [acc].[uspUpdRetPasGanancias]
 (
 	@DocID int,@XmlPath varchar(100),
 	@XmlCollection nvarchar(max),
@@ -149,9 +149,9 @@ Begin
 
 			Update [acc].[RetGanacias]
 				Set StdID='A'
-				From [acc].[RetGanancias] y,
+				From [acc].[RetPasGanancias] y,
 				(Select a.DocID,a.DocPto,a.DocNum
-					From [acc].[RetGanancias] a
+					From [acc].[RetPasGanancias] a
 					Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
 					With (DocPto int,DocNum int) b
 					On a.DocPto=b.DocPto and a.DocNum=b.DocNum
@@ -172,7 +172,7 @@ Begin
 						From [gen].[DocNums] 
 						Where DocTyp=@DocTyp and Active=1 
 							and DocLet=@DocLet and DocPto=@DocPto
-					Insert Into [acc].[RetGanancias]
+					Insert Into [acc].[RetPasGanancias]
 						(DocID,DocPto,DocNum,GciaTypeID,GciaInscID,GciaComm,Tasa,
 							MinimoNoImponible,EscalaMinimo,EscalaMaximo,EscalaMontoFijo,
 							AmountPayM,AmountPay,AmountRetM,AmountRet,UpdUser)
@@ -186,14 +186,14 @@ Begin
 								AmountPayM money,AmountPay money,AmountRetM money,AmountRet money)
 				End
 			Else
-				Update [acc].[RetGanancias]
+				Update [acc].[RetPasGanancias]
 					Set GciaTypeID=z.GciaTypeID,GciaInscID=z.GciaInscID,
 						GciaComm=z.GciaComm,Tasa=z.Tasa,MinimoNoImponible=z.MinimoNoImponible,
 						EscalaMinimo=z.EscalaMinimo,EscalaMaximo=z.EscalaMaximo,
 						EscalaMontoFijo=z.EscalaMontoFijo,AmountPayM=z.AmountPayM,
 						AmountPay=z.AmountPay,AmountRetM=z.AmountRetM,AmountRet=z.AmountRet,
 						UpdUser=@UserLog,UpdDate=getdate()
-					From [acc].[RetGanancias] y,
+					From [acc].[RetPasGanancias] y,
 					OpenXml (@iDoc,@XmlPath,2) 
 						With (DocPto int,GciaTypeID int,GciaInscID int,GciaComm smallmoney,
 						MinimoNoImponible money,MinimoRetencion money,Tasa smallmoney,

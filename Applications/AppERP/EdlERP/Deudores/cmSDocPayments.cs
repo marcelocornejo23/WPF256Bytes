@@ -111,22 +111,85 @@ namespace EdlERP.Deudores
         #region Detail
         public Edl256.FullObservableCollection<dgDiscFinc> DiscFinc = new Edl256.FullObservableCollection<dgDiscFinc>();
         public cmDocInvDes NCFinc = new cmDocInvDes();
+        public Edl256.FullObservableCollection<EdlERP.Finanzas.dgRetencionesAct> Retenciones = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgRetencionesAct>();
+        public Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook> OtrosConceptos = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook>();
         public cmDocPayments()
         {
             Entity = new EdlERP.cmCustomer();
             DiscFinc.CollectionChanged += DiscFinc_CollectionChanged;
+            Retenciones.CollectionChanged += Retenciones_CollectionChanged;
+            OtrosConceptos.CollectionChanged += OtrosConceptos_CollectionChanged;
         }
 
         private void DiscFinc_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumAmountDto");
         }
+        private void Retenciones_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumORetActTot");
+            TaxesBookRaise();
+ 
+        }
+        private void OtrosConceptos_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumOConcepTot");
+            TaxesBookRaise();
+        }
         #endregion
+
+        public void SetRetencionesOtrosConceptos()
+        {
+            OtrosConceptos.Clear();
+            OtrosConceptos.AddRange(TaxesBook.Where(x => x.TaxTypeID != 9 & x.TaxTypeID != 10).ToList());
+            List<EdlERP.Finanzas.dgRetencionesAct> RetAct = new List<Finanzas.dgRetencionesAct>();
+            RetAct.AddRange(Retenciones);
+            Retenciones.Clear();
+            foreach (EdlERP.Finanzas.dgTaxesBook item in TaxesBook.Where(x => x.TaxTypeID == 9 || x.TaxTypeID == 10).ToList())
+            {
+                int docpto = 0;
+                Int64 docnum = 0;
+                foreach (EdlERP.Finanzas.dgRetencionesAct iter in RetAct.Where(x=>x.TaxID==item.TaxID))
+                {
+                    docpto = iter.DocPto;
+                    docnum = iter.DocNum;
+                }
+                Retenciones.Add(new EdlERP.Finanzas.dgRetencionesAct() {
+                    AccountID=item.AccountID,
+                    AccountName=item.AccountName,
+                    Amount=item.Amount,
+                    AmountGrav=item.AmountGrav,
+                    Coeficiente=item.Coeficiente,
+                    DocID=item.DocID,
+                    Cuit=Cuit,
+                    ShortName=item.ShortName,
+                    Tasa=item.Tasa,
+                    TaxID=item.TaxID,
+                    TaxName=item.TaxName,
+                    TaxTypeID=item.TaxTypeID,
+                });
+            }
+        }
+        public void RetencionesOtrosConceptosBookRaise()
+        {
+            TaxesBook.Clear();
+            TaxesBook.AddRange(OtrosConceptos);
+            TaxesBook.AddRange(Retenciones);
+            TaxesBookRaise();
+        }
 
         #region SubTotales
         public decimal SumAmountDto
         {
             get { return DiscFinc.Select(x => x.AmountDto).Sum(); }
+        }
+        public decimal SumRetActTot
+        {
+            get { return Retenciones.Select(x => x.Amount).Sum(); }
+        }
+        public decimal SumOConcepTot
+        {
+            get { return OtrosConceptos.Select(x => x.Amount).Sum(); }
         }
         #endregion
 
@@ -138,6 +201,8 @@ namespace EdlERP.Deudores
             if (Invoices != null) Invoices.Clear();
             if (AccRel != null) AccRel.Clear();
             if (DiscFinc != null) DiscFinc.Clear();
+            if (Retenciones != null) Retenciones.Clear();
+            if (OtrosConceptos != null) OtrosConceptos.Clear();
         }
         #endregion
 

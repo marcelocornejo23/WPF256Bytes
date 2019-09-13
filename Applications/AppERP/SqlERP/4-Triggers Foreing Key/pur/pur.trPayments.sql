@@ -53,13 +53,13 @@ Begin
 			(Select docid From Deleted)	
 		Delete From [acc].[Entries] Where DocID In 
 			(Select docid From Deleted)
-		Update [acc].[RetGanancias]
+		Update [acc].[RetPasGanancias]
 			Set StdID='A'
-			From [acc].[RetGanancias]
+			From [acc].[RetPasGanancias]
 			Where DocID In (Select docid From Deleted)	
-		Update [acc].[RetIngBrutos]
+		Update [acc].[RetPasIngBrutos]
 			Set StdID='A'
-			From [acc].[RetIngBrutos]
+			From [acc].[RetPasIngBrutos]
 			Where DocID In (Select docid From Deleted)	
 	End Try
 	Begin Catch
@@ -178,16 +178,16 @@ Begin
 						(Select i.docid From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID
 							Where i.StdID='A' and d.StdID<>'A')
-					Update [acc].[RetGanancias]
+					Update [acc].[RetPasGanancias]
 						Set StdID='A'
-						From [acc].[RetGanancias]
+						From [acc].[RetPasGanancias]
 						Where DocID in 
 						(Select i.docid From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID
 							Where i.StdID='A' and d.StdID<>'A')
-					Update [acc].[RetIngBrutos]
+					Update [acc].[RetPasIngBrutos]
 						Set StdID='A'
-						From [acc].[RetIngBrutos]
+						From [acc].[RetPasIngBrutos]
 						Where DocID in 
 						(Select i.docid From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID

@@ -143,7 +143,7 @@ namespace DalERP.Acreedores
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[acc].[uspGetRetGanancias]", oCon);
+                SqlCommand oCmd = new SqlCommand("[acc].[uspGetRetPasGanancias]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                  oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
@@ -181,7 +181,7 @@ namespace DalERP.Acreedores
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[acc].[uspGetRetIngBrutos]", oCon);
+                SqlCommand oCmd = new SqlCommand("[acc].[uspGetRetPasIngBrutos]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;

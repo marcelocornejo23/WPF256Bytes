@@ -767,6 +767,9 @@
     <Compile Include="UserControls\Finanzas\cnValCashsSum.xaml.cs">
       <DependentUpon>cnValCashsSum.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Finanzas\cnValRetActReg.xaml.cs">
+      <DependentUpon>cnValRetActReg.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Finanzas\cnValTransFSum.xaml.cs">
       <DependentUpon>cnValTransFSum.xaml</DependentUpon>
     </Compile>
@@ -1292,6 +1295,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Finanzas\cnValCashsSum.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Finanzas\cnValRetActReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -16,7 +16,7 @@ namespace BrlERP.Contabilidad
             {
                 foreach (EdlERP.Acreedores.cmDocPayments item in Payments)
                 {
-                    foreach (EdlERP.cmRetGanancias retencion in item.RetGanancias)
+                    foreach (EdlERP.cmRetPasGanancias retencion in item.RetGanancias)
                     {
                         EdlERP.Contabilidad.enDocRetencion Comprobante = new EdlERP.Contabilidad.enDocRetencion()
                         {
@@ -48,7 +48,7 @@ namespace BrlERP.Contabilidad
                         BrlERP.Comprobantes.ComprobanteHelper.GetEmpresa(Comprobante);
                         Comprobantes.Add(Comprobante);
                     }
-                    foreach (EdlERP.cmRetIngBrutos retencion in item.RetIngBrutos)
+                    foreach (EdlERP.cmRetPasIngBrutos retencion in item.RetIngBrutos)
                     {
                         EdlERP.Contabilidad.enDocRetencion Comprobante = new EdlERP.Contabilidad.enDocRetencion()
                         {

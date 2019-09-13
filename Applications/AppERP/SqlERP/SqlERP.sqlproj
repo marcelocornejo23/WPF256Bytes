@@ -250,10 +250,10 @@
     <None Include="2-Tables\acc\acc.tbGciasInscTypes.sql" />
     <None Include="2-Tables\acc\acc.tbParGanancias.sql" />
     <None Include="8-Stored Procedures\acc\acc.spParGanancias.sql" />
-    <None Include="2-Tables\acc\acc.tbRetGanancias.sql" />
-    <None Include="2-Tables\acc\acc.tbRetIngBrutos.sql" />
-    <None Include="8-Stored Procedures\acc\acc.spRetGanancias.sql" />
-    <None Include="8-Stored Procedures\acc\acc.spRetIngBrutos.sql" />
+    <None Include="2-Tables\acc\acc.tbRetPasGanancias.sql" />
+    <None Include="2-Tables\acc\acc.tbRetPasIngBrutos.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spRetPasGanancias.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spRetPasIngBrutos.sql" />
     <None Include="4-Triggers Foreing Key\sal\sal.trInvDesCheck.sql" />
     <None Include="2-Tables\gen\gen.tbAppInfs.sql" />
     <None Include="2-Tables\gen\gen.tbAppEmails.sql" />
@@ -281,6 +281,9 @@
     <None Include="7-Functions\sal.ufnGetCustomerGroups.sql" />
     <None Include="7-Functions\pur.ufnGetSupplierGroups.sql" />
     <None Include="8-Stored Procedures\acc\acc.spRepArchivos.sql" />
+    <None Include="2-Tables\acc\acc.tbRetencionesAct.sql" />
+    <None Include="3-Check Constraints\acc.ckRetencionesAct.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spRetencionesAct.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

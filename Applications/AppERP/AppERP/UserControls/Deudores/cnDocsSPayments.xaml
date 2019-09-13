@@ -154,43 +154,51 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>                    
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0" 
-                    IsEntity="False" Height="150" 
-                    Param1="120" Param2="360"
+                    IsEntity="False" Height="110" 
+                    Param1="80" Param2="360"
                     BarTitle="    C H E Q U E S  D E  T E R C E R O S"   
                     CntMain="AppERP.cnValCheckTReg,AppERP"     
                     CntChild="AppERP.cnValCheckTReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="1" 
-                    IsEntity="False" Height="130"
-                    Param1="100" Param2="220"
+                    IsEntity="False" Height="110"
+                    Param1="80" Param2="220"
                     BarTitle="    T R A N S F E R E N C I A S  R E C I B I D A S"   
                     CntMain="AppERP.cnValTransTReg,AppERP"     
                     CntChild="AppERP.cnValTransTReg,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                <Grid Grid.Row="2">
+                <cc:ccPopupExpander Grid.Row="2" 
+                    IsEntity="False" Height="110"
+                    Param1="80" Param2="220"
+                    BarTitle="    R E T E N C I O N E S"   
+                    CntMain="AppERP.cnValRetActReg,AppERP"     
+                    CntChild="AppERP.cnValRetActReg,AppERP"           
+                    HorizontalAlignment="Left" VerticalAlignment="Top"/>                                    
+                <Grid Grid.Row="3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <cc:ccPopupExpander Grid.Column="0" 
-                        IsEntity="False" Height="130"
-                        Param1="100" Param2="100"
-                        BarTitle="    R E T E N C I O N E S"   
+                        IsEntity="False" Height="110"
+                        Param1="80" Param2="110"
+                        BarTitle="    O T R O S  C O N C E P T O S"   
                         CntMain="AppERP.cnValTaxesTReg,AppERP"     
                         CntChild="AppERP.cnValTaxesTReg,AppERP"           
                         HorizontalAlignment="Left" VerticalAlignment="Top"/>
                     <cc:ccPopupExpander Grid.Column="1" Margin="15,0,0,0"   
-                        IsEntity="False" Height="130"
-                        Param1="100" Param2="100"
+                        IsEntity="False" Height="110"
+                        Param1="80" Param2="110"
                         BarTitle="    E F E C T I V O"   
                         CntMain="AppERP.cnValCashsReg,AppERP"     
                         CntChild="AppERP.cnValCashsReg,AppERP"           
                         HorizontalAlignment="Left" VerticalAlignment="Top"/>                    
                 </Grid>
-                <cc:ccPopupExpander Grid.Row="3"
+                <cc:ccPopupExpander Grid.Row="4"
                     BarTitle=" A S I E N T O   C O N T A B L E"   
                     CntChild="AppERP.cnDocsEntry,AppERP"         
                     ChildTop="True" Width="465" PopType="2"           

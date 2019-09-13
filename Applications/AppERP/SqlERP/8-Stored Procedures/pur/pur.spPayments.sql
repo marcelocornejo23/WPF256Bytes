@@ -104,8 +104,8 @@ Begin
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
 			Exec [pur].[uspUpdDocsAccRel] @DocAccount,@DocID,@XmlPathAccRel,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @Doc,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
-			Exec [acc].[uspUpdRetGanancias] @DocID,@XmlPathRetGanancias,@XmlEntity,@UserLog
-			Exec [acc].[uspUpdRetIngBrutos] @DocID,@XmlPathRetIngBrutos,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdRetPasGanancias] @DocID,@XmlPathRetGanancias,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdRetPasIngBrutos] @DocID,@XmlPathRetIngBrutos,@XmlEntity,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -175,8 +175,8 @@ Begin
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
 			Exec [pur].[uspUpdDocsAccRel] @DocAccount,@DocID,@XmlPathAccRel,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
-			Exec [acc].[uspUpdRetGanancias] @DocID,@XmlPathRetGanancias,@XmlEntity,@UserLog
-			Exec [acc].[uspUpdRetIngBrutos] @DocID,@XmlPathRetIngBrutos,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdRetPasGanancias] @DocID,@XmlPathRetGanancias,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdRetPasIngBrutos] @DocID,@XmlPathRetIngBrutos,@XmlEntity,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch

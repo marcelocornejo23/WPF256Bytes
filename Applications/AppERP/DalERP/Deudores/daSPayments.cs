@@ -58,6 +58,44 @@ namespace DalERP.Deudores
         }
         #endregion
 
+        #region GetRetenciones
+        public DataTable GetRetenciones(int DocID, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[acc].[uspGetDocsRetencionesAct]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
         #region GetAccountsPen
         public DataTable GetAccountsPen(int CustomerID, int DocID,
             string DateIni, string DateEnd, string UserLog)
@@ -142,7 +180,8 @@ namespace DalERP.Deudores
         public string AddData(string XmlPath, string XmlEntity,
             string XmlPathChecT, string XmlPathTranT,
             string XmlPathTaxes, string XmlPathCashs,
-            string XmlPathAccRel, string XmlPathEntry, string UserLog)
+            string XmlPathAccRel, string XmlPathEntry,
+            string XmlPathRetenciones, string UserLog)
         {
             string RetVal = "";
             int Flag = -1;
@@ -160,6 +199,7 @@ namespace DalERP.Deudores
                 oCmd.Parameters.Add("@XmlPathCashs", SqlDbType.VarChar).Value = XmlPathCashs;
                 oCmd.Parameters.Add("@XmlPathAccRel", SqlDbType.VarChar).Value = XmlPathAccRel;
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
+                oCmd.Parameters.Add("@XmlPathRetenciones", SqlDbType.VarChar).Value = XmlPathRetenciones;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
                 parRetVal.Direction = ParameterDirection.Output;
@@ -198,7 +238,8 @@ namespace DalERP.Deudores
         public int UpdData(string XmlPath, string XmlEntity,
             string XmlPathChecT, string XmlPathTranT,
             string XmlPathTaxes, string XmlPathCashs,
-            string XmlPathAccRel, string XmlPathEntry, string UserLog)
+            string XmlPathAccRel, string XmlPathEntry,
+            string XmlPathRetenciones, string UserLog)
         {
             int Flag = -1;
             try
@@ -215,6 +256,7 @@ namespace DalERP.Deudores
                 oCmd.Parameters.Add("@XmlPathCashs", SqlDbType.VarChar).Value = XmlPathCashs;
                 oCmd.Parameters.Add("@XmlPathAccRel", SqlDbType.VarChar).Value = XmlPathAccRel;
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
+                oCmd.Parameters.Add("@XmlPathRetenciones", SqlDbType.VarChar).Value = XmlPathRetenciones;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

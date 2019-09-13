@@ -881,6 +881,69 @@ namespace EdlERP.Finanzas
     }
     #endregion
 
+    #region dgRetencionesAct
+    public class dgRetencionesAct : dgTaxesBook
+    {
+        private int _docpto;
+        private Int64 _docnum;
+
+        public string Cuit;
+
+        #region Validation Unique
+        public int DocPto
+        {
+            get { return _docpto; }
+            set
+            {
+                _docpto = value;
+                RaisePropertyChanged("DocPto");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public Int64 DocNum
+        {
+            get { return _docnum; }
+            set
+            {
+                _docnum = value;
+                RaisePropertyChanged("DocNum");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return TaxID.ToString() + "*" + DocPto.ToString() + "*" + DocNum.ToString();
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "TaxID":
+                    if (TaxID == 0)
+                        ErrorMsg = "DEBE INGRESARSE EL TIPO DE IMPUESTO";
+                    break;
+                case "DocNum":
+                    if (DocNum ==0 & Amount>0)
+                        ErrorMsg = "DEBE INGRESAR EL NUMERO DE COMPROBANTE";
+                    break;
+                case "AmountTax":
+                    if (Amount < 0)
+                        ErrorMsg = "EL IMPORTE DEBE TENER UN VALOR POSITIVO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+    }
+    #endregion
+
     #region cmDocFincBase
     public class cmDocFincBase : EdlERP.cmDocEntry
     {

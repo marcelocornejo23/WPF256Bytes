@@ -1,12 +1,12 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspGetRetIngBrutos]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspGetRetIngBrutos]
+	OBJECT_ID(N'[acc].[uspGetRetPasIngBrutos]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspGetRetPasIngBrutos]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspUpdRetIngBrutos]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspUpdRetIngBrutos]
+	OBJECT_ID(N'[acc].[uspUpdRetPasIngBrutos]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspUpdRetPasIngBrutos]
 GO
 
-Create Procedure [acc].[uspGetRetIngBrutos] 
+Create Procedure [acc].[uspGetRetPasIngBrutos] 
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -23,7 +23,7 @@ Begin
 			SupplierName=e.Name,e.AddressStreet,e.Cuit,e.IngBInsc,
 			CityName=isnull(f.Name,''),ProvCode=isnull(f.ProvCode,''),
 			IvaName=isnull(g.Name,''),Comprobante=isnull(j.Comprobante,'')
-			From [acc].[RetIngBrutos] a
+			From [acc].[RetPasIngBrutos] a
 			Left Outer Join [acc].[IngBrutosTypes] b On a.IngBTypeID=b.IngBTypeID
 			Left Outer Join [pur].[Payments] d On a.DocID=d.DocID
 			Left Outer Join [pur].[Suppliers] e On d.SupplierID=e.SupplierID
@@ -45,7 +45,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [acc].[uspUpdRetIngBrutos]
+Create Procedure [acc].[uspUpdRetPasIngBrutos]
 (
 	@DocID int,@XmlPath varchar(100),
 	@XmlCollection nvarchar(max),
@@ -62,11 +62,11 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 
-			Update [acc].[RetIngBrutos]
+			Update [acc].[RetPasIngBrutos]
 				Set StdID='A'
-				From [acc].[RetIngBrutos] y,
+				From [acc].[RetPasIngBrutos] y,
 				(Select a.DocID,a.DocPto,a.DocNum
-					From [acc].[RetIngBrutos] a
+					From [acc].[RetPasIngBrutos] a
 					Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
 					With (DocPto int,DocNum int) b
 					On a.DocPto=b.DocPto and a.DocNum=b.DocNum
@@ -74,11 +74,11 @@ Begin
 				Where y.DocID=z.DocID
 					and y.DocPto=z.DocPto and y.DocNum=z.DocNum
 
-			Update [acc].[RetIngBrutos]
+			Update [acc].[RetPasIngBrutos]
 				Set IngBTypeID=z.IngBTypeID,Tasa=z.Tasa,Coeficiente=z.Coeficiente,
 					Minimo=z.Minimo,AmountPay=z.AmountPay,AmountRet=z.AmountRet,
 					UpdUser=@UserLog,UpdDate=getdate()
-				From [acc].[RetIngBrutos] y,
+				From [acc].[RetPasIngBrutos] y,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocPto int,DocNum int,IngBTypeID int,
 						Tasa smallmoney,Coeficiente smallmoney,
@@ -103,7 +103,7 @@ Begin
 						From [gen].[DocNums] 
 						Where DocTyp=@DocTyp and Active=1 
 							and DocLet=@DocLet and DocPto=@DocPto
-					Insert Into [acc].[RetIngBrutos]
+					Insert Into [acc].[RetPasIngBrutos]
 						(DocID,DocPto,DocNum,IngBTypeID,Tasa,Coeficiente,
 							Minimo,AmountPay,AmountRet,TaxID,UpdUser)
 						Select @DocID,DocPto,@DocNum+Item-1,IngBTypeID,Tasa,Coeficiente,

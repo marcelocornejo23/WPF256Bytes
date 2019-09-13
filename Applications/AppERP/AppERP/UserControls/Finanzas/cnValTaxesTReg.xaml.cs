@@ -30,8 +30,8 @@ namespace AppERP
             {
                 try
                 {
-                    EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
-                    dtgDetail.ItemsSource = obj.TaxesBook;
+                    EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)this.DataContext;
+                    dtgDetail.ItemsSource = obj.OtrosConceptos;
                 }
                 catch { }
             }
@@ -49,8 +49,8 @@ namespace AppERP
         #region dtgDetail_DataGridCellValue
         private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
-            obj.TaxesBookRaise();
+            EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)this.DataContext;
+            obj.RetencionesOtrosConceptosBookRaise();
         }
         #endregion
     }

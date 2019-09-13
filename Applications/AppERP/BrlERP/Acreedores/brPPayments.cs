@@ -169,18 +169,18 @@ namespace BrlERP.Acreedores
         #endregion
 
         #region GetRetGanancias
-        public void GetRetGanancias(List<EdlERP.cmRetGanancias> oCollection, 
+        public void GetRetGanancias(List<EdlERP.cmRetPasGanancias> oCollection, 
             int DocID, string UserLog)
         {
             oCollection.Clear();
-            List<EdlERP.cmRetGanancias> oEntities = new List<EdlERP.cmRetGanancias>();
+            List<EdlERP.cmRetPasGanancias> oEntities = new List<EdlERP.cmRetPasGanancias>();
             try
             {
                 DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
                 DataTable dt = oDal.GetRetGanancias(DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.cmRetGanancias oEntity = new EdlERP.cmRetGanancias();
+                    EdlERP.cmRetPasGanancias oEntity = new EdlERP.cmRetPasGanancias();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.Comprobante = dr["Comprobante"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
@@ -222,18 +222,18 @@ namespace BrlERP.Acreedores
         #endregion
 
         #region GetRetIngBrutos
-        public void GetRetIngBrutos(List<EdlERP.cmRetIngBrutos> oCollection, 
+        public void GetRetIngBrutos(List<EdlERP.cmRetPasIngBrutos> oCollection, 
             int DocID, string UserLog)
         {
             oCollection.Clear();
-            List<EdlERP.cmRetIngBrutos> oEntities = new List<EdlERP.cmRetIngBrutos>();
+            List<EdlERP.cmRetPasIngBrutos> oEntities = new List<EdlERP.cmRetPasIngBrutos>();
             try
             {
                 DalERP.Acreedores.daPayments oDal = new DalERP.Acreedores.daPayments();
                 DataTable dt = oDal.GetRetIngBrutos(DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.cmRetIngBrutos oEntity = new EdlERP.cmRetIngBrutos();
+                    EdlERP.cmRetPasIngBrutos oEntity = new EdlERP.cmRetPasIngBrutos();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
                     oEntity.Comprobante = dr["Comprobante"].ToString().Trim();
@@ -378,8 +378,8 @@ namespace BrlERP.Acreedores
                 string XmlPathCashs = XmlPath + "/CashsBook/dgCashsBook";
                 string XmlPathAccRel = XmlPath + "/AccRel/enAccRel";
                 string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
-                string XmlPathRetGanancias = XmlPath + "/RetGanancias/cmRetGanancias";
-                string XmlPathRetIngBrutos = XmlPath + "/RetIngBrutos/cmRetIngBrutos";
+                string XmlPathRetGanancias = XmlPath + "/RetGanancias/cmRetPasGanancias";
+                string XmlPathRetIngBrutos = XmlPath + "/RetIngBrutos/cmRetPasIngBrutos";
                 RetVal = oDal.AddData(XmlPath, XmlEntity,
                     XmlPathChecP, XmlPathTranP, XmlPathChecT,
                     XmlPathTaxes, XmlPathCashs,
@@ -419,8 +419,8 @@ namespace BrlERP.Acreedores
                 string XmlPathCashs = XmlPath + "/CashsBook/dgCashsBook";
                 string XmlPathAccRel = XmlPath + "/AccRel/enAccRel";
                 string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
-                string XmlPathRetGanancias = XmlPath + "/RetGanancias/cmRetGanancias";
-                string XmlPathRetIngBrutos = XmlPath + "/RetIngBrutos/cmRetIngBrutos";
+                string XmlPathRetGanancias = XmlPath + "/RetGanancias/cmRetPasGanancias";
+                string XmlPathRetIngBrutos = XmlPath + "/RetIngBrutos/cmRetPasIngBrutos";
                 Flag = oDal.UpdData(XmlPath, XmlEntity,
                     XmlPathChecP, XmlPathTranP, XmlPathChecT,
                     XmlPathTaxes, XmlPathCashs,
