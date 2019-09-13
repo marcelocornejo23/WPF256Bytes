@@ -105,6 +105,7 @@
     <None Include="8-Stored Procedures\dbo.spKeyBindings.sql" />
     <None Include="8-Stored Procedures\dbo.spMenuUsers.sql" />
     <None Include="8-Stored Procedures\dbo.spUsers.sql" />
+    <None Include="0-Data Base\ConsultasPolenta.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spProcess.sql" />
