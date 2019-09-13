@@ -242,6 +242,7 @@
     <None Include="Docs\Impuestos\Ingresos Brutos\Arciba\ArcibaDiseñodeRegistro.xlsx" />
     <None Include="Docs\Impuestos\Ingresos Brutos\Arciba\eArciba v2.pdf" />
     <None Include="Docs\Impuestos\Ingresos Brutos\Arciba\eArciba v3.pdf" />
+    <None Include="Docs\Impuestos\Ingresos Brutos\IngBrutos Diseño de Archivos.docx" />
     <None Include="Docs\Impuestos\Ingresos Brutos\Siager\diseño percepciones entre rios.pdf" />
     <None Include="Docs\Impuestos\Ingresos Brutos\Siager\diseño_registro_siager.pdf" />
     <None Include="Docs\Impuestos\Ingresos Brutos\Siager\Memo Agente Percepcion Entre Rios.pdf" />
