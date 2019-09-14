@@ -224,8 +224,8 @@
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="nombre"/>
-        <Setter Property="col3Header" Value="pcia"/>
-        <Setter Property="col2Header" Value="localidad"/>
+        <Setter Property="col2Header" Value="pcia"/>
+        <Setter Property="col3Header" Value="localidad"/>
         <Setter Property="col0Width" Value="45"/>
         <Setter Property="col1Width" Value="250"/>
         <Setter Property="col2Width" Value="25"/>

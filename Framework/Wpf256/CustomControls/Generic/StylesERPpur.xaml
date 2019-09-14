@@ -69,16 +69,6 @@
         <Setter Property="value1Path" Value="supppayname"/>
     </Style>
     
-    <Style x:Key="gendgSupplierStyle" TargetType="{x:Type cc:dgComboMul}" 
-        BasedOn="{StaticResource gendgEntityStyle}">
-        <Setter Property="SelectedValue" Value="{Binding Path=SupplierID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-    </Style>
-
-    <Style x:Key="gendgSuppPayStyle" TargetType="{x:Type cc:dgComboMul}" 
-        BasedOn="{StaticResource gendgEntityStyle}">
-        <Setter Property="SelectedValue" Value="{Binding Path=SuppPayID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-    </Style>
-
     <Style x:Key="worSupplierStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource worEntityStyle}">
         <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PROVEEDOR O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>

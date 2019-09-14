@@ -208,10 +208,10 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <erp:dgCboCustomers Style="{DynamicResource ComboBoxGridStyle}"  
-                                            SelectedValuePath="CustPayID" cboParentName="CustPayName"
+                                        <erp:dgCboCustomers x:Name="cbo" Style="{DynamicResource gendgEntityStyle}"  
+                                            cboParentName="CustPayName"
                                             SelectedValue="{Binding Path=CustPayID, Mode=TwoWay, 
-                                            UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Name"/>
+                                            UpdateSourceTrigger=PropertyChanged}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

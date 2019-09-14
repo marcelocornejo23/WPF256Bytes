@@ -40,7 +40,7 @@ namespace BrlERP
 
         #region RepData
         public List<EdlERP.rpSupplier> RepData(int Filter, int InvTypeID, int GroupID,
-            int SuppTypeID, int PayTypeID, int ProvinceID,int CityID,
+            int SuppTypeID, int PayTypeID, int ProvinceID, int CityID,
             int IvaID, int IngBTypeID, int GciaTypeID, string UserLog)
         {
             List<EdlERP.rpSupplier> oEntities = new List<EdlERP.rpSupplier>();
@@ -220,7 +220,7 @@ namespace BrlERP
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.OrdNum));
+                oCollection.AddRange(oEntities.OrderBy(x => x.OrdNum).ThenBy(x => x.SuppPayName));
             }
             catch (Exception ex)
             {
@@ -403,8 +403,8 @@ namespace BrlERP
                 string XmlPathRetencionesIB = XmlPath + "/RetencionesIB/dgRetencionesIBSupp";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
-                RetVal = oDal.AddData(XmlPath, XmlEntity, 
-                    XmlPathSubAccounts, XmlPathAdmDocs, 
+                RetVal = oDal.AddData(XmlPath, XmlEntity,
+                    XmlPathSubAccounts, XmlPathAdmDocs,
                     XmlPathFacTypes, XmlPathRetencionesIB,
                     XmlPathTaxes, XmlPathEmails, UserLog);
             }
@@ -433,8 +433,8 @@ namespace BrlERP
                 string XmlPathRetencionesIB = XmlPath + "/RetencionesIB/dgRetencionesIBSupp";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
-                Flag = oDal.UpdData(XmlPath, XmlEntity, 
-                    XmlPathSubAccounts, XmlPathAdmDocs, 
+                Flag = oDal.UpdData(XmlPath, XmlEntity,
+                    XmlPathSubAccounts, XmlPathAdmDocs,
                     XmlPathFacTypes, XmlPathRetencionesIB,
                     XmlPathTaxes, XmlPathEmails, UserLog);
             }

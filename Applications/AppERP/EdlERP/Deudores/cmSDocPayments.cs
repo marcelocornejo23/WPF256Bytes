@@ -127,7 +127,7 @@ namespace EdlERP.Deudores
         }
         private void Retenciones_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumORetActTot");
+            RaisePropertyChanged("SumRetActTot");
             TaxesBookRaise();
  
         }
@@ -138,6 +138,7 @@ namespace EdlERP.Deudores
         }
         #endregion
 
+        #region RetencionesOtrosConceptos
         public void SetRetencionesOtrosConceptos()
         {
             OtrosConceptos.Clear();
@@ -177,6 +178,7 @@ namespace EdlERP.Deudores
             TaxesBook.AddRange(Retenciones);
             TaxesBookRaise();
         }
+        #endregion
 
         #region SubTotales
         public decimal SumAmountDto

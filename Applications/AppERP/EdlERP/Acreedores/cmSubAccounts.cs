@@ -81,7 +81,7 @@ namespace EdlERP.Acreedores
         private string _supppayname;
         private string _cityname;
         private string _provcode;
-        private bool? _isdefault;
+        private bool _isdefault;
         private int _ordnum;
 
         #region Properties
@@ -127,7 +127,7 @@ namespace EdlERP.Acreedores
                 return RetVal;
             }
         }
-        public bool? IsDefault
+        public bool IsDefault
         {
             get { return _isdefault; }
             set { _isdefault = value; RaisePropertyChanged("IsDefault"); }

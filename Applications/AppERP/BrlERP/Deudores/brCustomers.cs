@@ -40,7 +40,7 @@ namespace BrlERP
 
         #region RepData
         public List<EdlERP.rpCustomer> RepData(int Filter, int InvTypeID, int GroupID,
-            int CustTypeID, int PayTypeID, int ProvinceID,int CityID, 
+            int CustTypeID, int PayTypeID, int ProvinceID, int CityID,
             int IvaID, int IngBTypeID, int GciaTypeID, string UserLog)
         {
             List<EdlERP.rpCustomer> oEntities = new List<EdlERP.rpCustomer>();
@@ -217,7 +217,7 @@ namespace BrlERP
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.OrdNum));
+                oCollection.AddRange(oEntities.OrderBy(x => x.OrdNum).ThenBy(x => x.CustPayName));
             }
             catch (Exception ex)
             {
@@ -399,9 +399,9 @@ namespace BrlERP
                 string XmlPathPercepcionesIB = XmlPath + "/PercepcionesIB/dgPercepcionesIBCust";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
-                RetVal = oDal.AddData(XmlPath, XmlEntity, 
-                    XmlPathSubAccounts, XmlPathAdmDocs, 
-                    XmlPathFacTypes, XmlPathPercepcionesIB, 
+                RetVal = oDal.AddData(XmlPath, XmlEntity,
+                    XmlPathSubAccounts, XmlPathAdmDocs,
+                    XmlPathFacTypes, XmlPathPercepcionesIB,
                     XmlPathTaxes, XmlPathEmails, UserLog);
             }
             catch (Exception ex)
@@ -429,9 +429,9 @@ namespace BrlERP
                 string XmlPathPercepcionesIB = XmlPath + "/PercepcionesIB/dgPercepcionesIBCust";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
-                Flag = oDal.UpdData(XmlPath, XmlEntity, 
-                    XmlPathSubAccounts, XmlPathAdmDocs, 
-                    XmlPathFacTypes, XmlPathPercepcionesIB, 
+                Flag = oDal.UpdData(XmlPath, XmlEntity,
+                    XmlPathSubAccounts, XmlPathAdmDocs,
+                    XmlPathFacTypes, XmlPathPercepcionesIB,
                     XmlPathTaxes, XmlPathEmails, UserLog);
             }
             catch (Exception ex)
@@ -463,7 +463,7 @@ namespace BrlERP
                 string Condition = "CustomerID=" + Id;
                 DataTable dt = _oDal.GetData(Condition, UserLog);
                 DataRow dr = dt.Rows[0];
-                if(dr!=null)
+                if (dr != null)
                 {
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();

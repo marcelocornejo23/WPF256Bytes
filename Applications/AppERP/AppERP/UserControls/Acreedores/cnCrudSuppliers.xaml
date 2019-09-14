@@ -205,10 +205,10 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <erp:dgCboSuppliers Style="{DynamicResource ComboBoxGridStyle}"  
-                                            SelectedValuePath="SuppPayID" cboParentName="SuppPayName"
+                                        <erp:dgCboSuppliers x:Name="cbo" Style="{DynamicResource gendgEntityStyle}"  
+                                            cboParentName="SuppPayName"
                                             SelectedValue="{Binding Path=SuppPayID, Mode=TwoWay, 
-                                            UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Name"/>
+                                            UpdateSourceTrigger=PropertyChanged}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
