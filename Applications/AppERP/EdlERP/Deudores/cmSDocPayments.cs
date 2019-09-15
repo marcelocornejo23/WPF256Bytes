@@ -168,6 +168,8 @@ namespace EdlERP.Deudores
                     TaxID=item.TaxID,
                     TaxName=item.TaxName,
                     TaxTypeID=item.TaxTypeID,
+                    DocPto=docpto,
+                    DocNum=docnum
                 });
             }
         }

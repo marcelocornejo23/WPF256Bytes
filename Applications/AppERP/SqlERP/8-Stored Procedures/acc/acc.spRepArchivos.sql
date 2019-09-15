@@ -163,3 +163,38 @@ Begin
 	End Catch
 End	
 GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspRepRetencionesGcias]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspRepRetencionesGcias]
+GO
+
+Create Procedure [acc].[uspRepRetencionesGcias]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Declare @TaxID int=(Select Top 1 TaxID From [acc].[Taxes]
+			Where TaxGroupID=4 and TaxTypeID=9)
+		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
+			c.DocDate,b.AmountGrav,a.Tasa,AmountTax=a.AmountRet,AfipCode='',
+			d.IvaID,d.IngBTypeID,d.IngBInsc,
+			Frecuencia='M',Aplicativo='Sicore',
+			CerPto=a.DocPto,CerNum=a.DocNum
+		From [acc].[RetPasGanancias] a
+		Left Outer Join [acc].[TaxBook] b On a.DocID=b.DocID
+			and b.TaxID=@TaxID
+		Left Outer Join [pur].[Payments] c On a.DocID=c.DocID
+		Left Outer Join [pur].[Suppliers] d On c.SupplierID=d.SupplierID
+		Where c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
