@@ -7,6 +7,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[acc].[uspUpdRetPasGanancias]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [acc].[uspUpdRetPasGanancias]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspRepRetGanancias]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspRepRetGanancias]
 GO
 
 Create Procedure [acc].[uspGetParGanancias] 
@@ -216,4 +219,34 @@ End
 Return @Flag
 GO
 
-
+Create Procedure [acc].[uspRepRetGanancias]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Declare @TaxID int=(Select Top 1 TaxID From [acc].[Taxes]
+			Where TaxGroupID=4 and TaxTypeID=9)
+		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,
+			Cuit=isnull(d.Cuit,''),Concepto=isnull(e.Name,''),
+			c.DocDate,b.AmountGrav,a.Tasa,a.AmountRet,a.AmountRetM,
+			a.AmountPay,a.AmountPayM,a.MinimoNoImponible,
+			CerPto=a.DocPto,CerNum=a.DocNum
+		From [acc].[RetPasGanancias] a
+		Left Outer Join [acc].[TaxBook] b On a.DocID=b.DocID
+			and b.TaxID=@TaxID
+		Left Outer Join [pur].[Payments] c On a.DocID=c.DocID
+		Left Outer Join [pur].[Suppliers] d On c.SupplierID=d.SupplierID
+		Left Outer Join [acc].[InscGciasTypes] e On a.GciaTypeID=e.GciaTypeID
+		Where c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+			and a.StdID<>'A'
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO

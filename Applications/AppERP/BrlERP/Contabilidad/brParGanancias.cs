@@ -63,4 +63,46 @@ namespace BrlERP
         }
         #endregion
     }
+
+    public class brRetGanancias
+    {
+        #region RepData
+        public List<EdlERP.enRetencionesPas> RepData(
+            DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.enRetencionesPas> oCollection = new List<EdlERP.enRetencionesPas>();
+            try
+            {
+                DalERP.daRetGanancias oDal = new DalERP.daRetGanancias();
+                DataTable dt = oDal.RepData(
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enRetencionesPas oEntity = new EdlERP.enRetencionesPas();
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.Concepto = dr["GciaTypeName"].ToString().Trim();
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.CerPto = Bdl256.fnHelper.ConvertToInt32(dr["CerPto"]);
+                    oEntity.CerNum = Bdl256.fnHelper.ConvertToInt32(dr["CerNum"]);
+                    oEntity.AmountMin = Bdl256.fnHelper.ConvertToDecimal(dr["MinimoNoImponible"]);
+                    oEntity.AmountPayM = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPayM"]);
+                    oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
+                    oEntity.AmountRetM = Bdl256.fnHelper.ConvertToDecimal(dr["AmountRetM"]);
+                    oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
+                    oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
+                    oEntity.AmountRet = Bdl256.fnHelper.ConvertToDecimal(dr["AmountRet"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+    }
 }

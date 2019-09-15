@@ -169,4 +169,25 @@ namespace EdlERP
         #endregion
     }
     #endregion
+
+    #region enRetencionesPas
+    public class enRetencionesPas
+    {
+        public string TaxName { get; set; }
+        public DateTime DocDate { get; set; }
+        public int CerPto { get; set; }
+        public int CerNum { get; set; }
+        public string Concepto { get; set; }
+        public string Cuit { get; set; }
+        public int DocPto { get; set; }
+        public int DocNum { get; set; }
+        public decimal AmountMin { get; set; }
+        public decimal AmountPay { get; set; }
+        public decimal AmountPayM { get; set; }
+        public decimal AmountRetM { get; set; }
+        public decimal AmountGrav { get; set; }
+        public decimal Tasa { get; set; }
+        public decimal AmountRet { get; set; }
+    }
+    #endregion
 }

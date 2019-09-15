@@ -4,6 +4,9 @@
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[acc].[uspUpdRetPasIngBrutos]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [acc].[uspUpdRetPasIngBrutos]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspRepRetIngBrutos]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspRepRetIngBrutos]
 GO
 
 Create Procedure [acc].[uspGetRetPasIngBrutos] 
@@ -128,4 +131,35 @@ Begin
 	End Catch
 End
 Return @Flag
+GO
+
+Create Procedure [acc].[uspRepRetIngBrutos]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,
+			Cuit=isnull(d.Cuit,''),Concepto=isnull(f.Name,''),
+			c.DocDate,b.AmountGrav,a.Tasa,a.AmountRet,
+			a.AmountPay,a.Minimo,TaxName=isnull(e.Name,''),
+			CerPto=a.DocPto,CerNum=a.DocNum
+		From [acc].[RetPasIngBrutos] a
+		Left Outer Join [acc].[TaxBook] b On a.DocID=b.DocID
+			and b.TaxID=a.TaxID
+		Left Outer Join [pur].[Payments] c On a.DocID=c.DocID
+		Left Outer Join [pur].[Suppliers] d On c.SupplierID=d.SupplierID
+		Left Outer Join [acc].[Taxes] e On a.TaxID=e.TaxID
+		Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
+		Where c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+			and a.StdID<>'A'
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
 GO

@@ -83,4 +83,46 @@ namespace BrlERP
         }
         #endregion
     }
+
+    public class brRetIngBrutos
+    {
+        #region RepData
+        public List<EdlERP.enRetencionesPas> RepData(int ProvinceID,
+            DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.enRetencionesPas> oCollection = new List<EdlERP.enRetencionesPas>();
+            try
+            {
+                DalERP.daRetIngBrutos oDal = new DalERP.daRetIngBrutos();
+                DataTable dt = oDal.RepData(ProvinceID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enRetencionesPas oEntity = new EdlERP.enRetencionesPas();
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.Concepto = dr["IngBTypeName"].ToString().Trim();
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.CerPto = Bdl256.fnHelper.ConvertToInt32(dr["CerPto"]);
+                    oEntity.CerNum = Bdl256.fnHelper.ConvertToInt32(dr["CerNum"]);
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.TaxName = dr["TaxName"].ToString().Trim();
+                    oEntity.AmountMin = Bdl256.fnHelper.ConvertToDecimal(dr["AmountMin"]);
+                    oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
+                    oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
+                    oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
+                    oEntity.AmountRet = Bdl256.fnHelper.ConvertToDecimal(dr["AmountRet"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+    }
 }

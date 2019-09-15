@@ -113,12 +113,12 @@ namespace AppWPF
         #region dtgParent_MouseClick
         private void dtgParent_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
-            dtgParent_MouseClick(e, false);
+            //dtgParent_MouseClick(e, false);
         }
 
         private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            dtgParent_MouseClick(e, true);
+            //dtgParent_MouseClick(e, true);
         }
 
         private void dtgParent_MouseClick(MouseButtonEventArgs e, bool Down)
@@ -126,7 +126,7 @@ namespace AppWPF
             EdlWPF.rgMenu obj = (EdlWPF.rgMenu)_oEntContext;
             if (dtgParent.CurrentCell.Column != null)
             {
-                if (dtgParent.CurrentCell.Column.DisplayIndex == 7)
+                if (dtgParent.CurrentCell.Column.DisplayIndex == 11)
                 {
                     if (dtgParent.SelectedIndex < 0)
                         return;
@@ -164,6 +164,7 @@ namespace AppWPF
                             index--;
                         }
                     }
+                    dtgParent.ItemsSource = obj.Detail;
                     //List<EdlWPF.dgMenu> oEntCollection = new List<EdlWPF.dgMenu>();
                     //oEntCollection.AddRange(obj.Detail.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
                     dtgParent.SelectedIndex = index;
