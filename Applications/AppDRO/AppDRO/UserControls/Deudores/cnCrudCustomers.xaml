@@ -458,16 +458,16 @@
                             <cc:dgTemplateColumn Header="SUBCUENTA" Width="210" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding SuppPayName}" 
+                                        <TextBlock Text="{Binding CustPayName}" 
                                             Style="{DynamicResource dgTemplateTextBlockStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <erp:dgCboSuppliers Style="{DynamicResource ComboBoxGridStyle}"  
-                                            SelectedValuePath="SuppPayID" cboParentName="SuppPayName"
-                                            SelectedValue="{Binding Path=SuppPayID, Mode=TwoWay, 
-                                            UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Name"/>
+                                        <erp:dgCboCustomers x:Name="cbo" Style="{DynamicResource gendgEntityStyle}"  
+                                            cboParentName="CustPayName"
+                                            SelectedValue="{Binding Path=CustPayID, Mode=TwoWay, 
+                                            UpdateSourceTrigger=PropertyChanged}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

@@ -65,7 +65,7 @@ Begin
 	Set @RetVal=(Select Top 1 Troquel From [pro].[Products]
 		Where Troquel=@Troquel and Active=1 and ProductID<>@ProductID
 			and @Active=1)
-	If @RetVal is null Set @RetVal='99999999'
+	If @RetVal is null Set @RetVal='9999999'
 	Return (@RetVal)
 End
 GO

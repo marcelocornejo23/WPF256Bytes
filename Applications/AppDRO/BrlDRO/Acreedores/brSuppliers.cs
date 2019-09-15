@@ -203,7 +203,7 @@ namespace BrlDRO
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.OrdNum));
+                oCollection.AddRange(oEntities.OrderBy(x => x.OrdNum).ThenBy(x => x.SuppPayName));
             }
             catch (Exception ex)
             {
@@ -445,8 +445,8 @@ namespace BrlDRO
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
                 string XmlPathLogAgents = XmlPath + "/LogAgents/dgLogAgentSupp";
                 string XmlPathLaboratories = XmlPath + "/Laboratories/dgLaboratoriesSupp";
-                RetVal = oDal.AddData(XmlPath, XmlEntity, 
-                    XmlPathSubAccounts, XmlPathAdmDocs, 
+                RetVal = oDal.AddData(XmlPath, XmlEntity,
+                    XmlPathSubAccounts, XmlPathAdmDocs,
                     XmlPathFacTypes, XmlPathRetencionesIB,
                     XmlPathTaxes, XmlPathEmails,
                     XmlPathLogAgents, XmlPathLaboratories, UserLog);
@@ -478,8 +478,8 @@ namespace BrlDRO
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
                 string XmlPathLogAgents = XmlPath + "/LogAgents/dgLogAgentSupp";
                 string XmlPathLaboratories = XmlPath + "/Laboratories/dgLaboratoriesSupp";
-                Flag = oDal.UpdData(XmlPath, XmlEntity, 
-                    XmlPathSubAccounts, XmlPathAdmDocs, 
+                Flag = oDal.UpdData(XmlPath, XmlEntity,
+                    XmlPathSubAccounts, XmlPathAdmDocs,
                     XmlPathFacTypes, XmlPathRetencionesIB,
                     XmlPathTaxes, XmlPathEmails,
                     XmlPathLogAgents, XmlPathLaboratories, UserLog);
