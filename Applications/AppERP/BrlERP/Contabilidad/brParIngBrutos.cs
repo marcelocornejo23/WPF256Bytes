@@ -107,9 +107,8 @@ namespace BrlERP
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.CerPto = Bdl256.fnHelper.ConvertToInt32(dr["CerPto"]);
                     oEntity.CerNum = Bdl256.fnHelper.ConvertToInt32(dr["CerNum"]);
-                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.TaxName = dr["TaxName"].ToString().Trim();
-                    oEntity.AmountMin = Bdl256.fnHelper.ConvertToDecimal(dr["AmountMin"]);
+                    oEntity.AmountMin = Bdl256.fnHelper.ConvertToDecimal(dr["Minimo"]);
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                     oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
                     oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
