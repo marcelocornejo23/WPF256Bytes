@@ -26,17 +26,17 @@ namespace AppERP
         private string Folder = "";
         public cnProcAccountingFiles()
         {
-            EdlERP.Contabilidad.cmAccountingFile def = new EdlERP.Contabilidad.cmAccountingFile();
+            EdlERP.Contabilidad.cmAppFile def = new EdlERP.Contabilidad.cmAppFile();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.DateIni = DateTime.Now;
             def.DateEnd = DateTime.Now;
-            _oEntContext = new EdlERP.Contabilidad.cmAccountingFile();
+            _oEntContext = new EdlERP.Contabilidad.cmAppFile();
             string[] Process = { "ARCHIVOS DE CONTABILIDAD" };
             _oProcess = Process;
             InitializeComponent();
             Loaded += OnLoaded;
-            EdlERP.Contabilidad.cmAccountingFile obj = (EdlERP.Contabilidad.cmAccountingFile)_oEntContext;
+            EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
             dtgFileTypes.ItemsSource = obj.FileTypes;
             dtgFiles.ItemsSource = obj.Files;
         }
@@ -63,8 +63,8 @@ namespace AppERP
         {
             try
             {
-                EdlERP.Contabilidad.cmAccountingFile obj = (EdlERP.Contabilidad.cmAccountingFile)_oEntContext;
-                BrlERP.brRepAccountingFiles oBrl = new BrlERP.brRepAccountingFiles();
+                EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
+                BrlERP.Contabilidad.brAppFiles oBrl = new BrlERP.Contabilidad.brAppFiles();
                 List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
                 foreach (EdlERP.Contabilidad.dgFileTypes item in obj.FileTypes)
                 {
@@ -73,19 +73,19 @@ namespace AppERP
                     {
                         switch (item.FileTypeID)
                         {
-                            case 1:
+                            case 0:
                                 oCollection = oBrl.RepPercepcionesActivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                                 obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
-                            case 2:
+                            case 1:
                                 oCollection = oBrl.RepPercepcionesPasivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                                 obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
-                            case 3:
+                            case 2:
                                 oCollection = oBrl.RepRetencionesActivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                                 obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
-                            case 4:
+                            case 3:
                                 oCollection = oBrl.RepRetencionesPasivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                                 obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
@@ -126,7 +126,7 @@ namespace AppERP
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 if (columnHeader.Content.ToString() == "PRO")
                 {
-                    EdlERP.Contabilidad.cmAccountingFile obj = (EdlERP.Contabilidad.cmAccountingFile)_oEntContext;
+                    EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
                     obj.FileTypes.Update(x => x.Process = !x.Process);
                 }
             }
@@ -138,7 +138,7 @@ namespace AppERP
         {
             Folder = ucFolder.Text;
             string RetVal = "";
-            //EdlERP.Contabilidad.cmAccountingFile obj = (EdlERP.Contabilidad.cmAccountingFile)_oEntContext;
+            //EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
             //if (obj.ShipmentFileSum.Where(x => x.Process).Count() == 0)
             //    RetVal = "NO SE HA SELECCIONADO NINGUN DESPACHO";
             return RetVal;
@@ -151,7 +151,7 @@ namespace AppERP
             string RetVal = "";
             try
             {
-                EdlERP.Contabilidad.cmAccountingFile obj = (EdlERP.Contabilidad.cmAccountingFile)_oEntContext;
+                EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
                 oProcRun.Clear();
                 pgbBegin(obj.Files.Count());
                 int Index = 0;
@@ -190,15 +190,15 @@ namespace AppERP
         #endregion
 
         #region GenFile
-        private void GenFile(EdlERP.Contabilidad.cmAccountingFile obj, EdlERP.Contabilidad.dgFiles item)
+        private void GenFile(EdlERP.Contabilidad.cmAppFile obj, EdlERP.Contabilidad.dgFiles item)
         {
             try
             {
-                string PathFolder= Wpf256.BaseHelper.UpperCaseFirstLettter(Folder + "\\");
+                string PathFolder = Wpf256.BaseHelper.UpperCaseFirstLettter(Folder + "\\");
                 string FileName = item.FileName.Replace(".TXT", "");
                 List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = obj.PerRetenciones.Where(x => x.FileTypeName == item.FileTypeName &
                     x.Aplicativo == item.Aplicativo & x.Periodo == item.Periodo).ToList();
-                pgpBegin(oCollection.Count+10);
+                pgpBegin(oCollection.Count + 10);
                 string filedesign = item.Aplicativo;
                 if (!item.Aplicativo.Contains("Arciba"))
                     filedesign = item.Aplicativo + item.FileTypeName.Substring(0, 1) + item.FileTypeName.Substring(1, 2).ToLower();
@@ -295,8 +295,8 @@ namespace AppERP
                     int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
                     int ComprobanteTipo = oFile.GetComprobanteTipo(item.Doc, item.CbteTipo);
                     int TipoOperacion = oFile.GetTipoOperacion(item.AfipCode, item.IngBTypeID);
-                    string ConstanciaNumero = oFile.GetComprobanteTipo(item.AsocDoc, item.AsocCbteTipo).ToString() +
-                        item.AsocDocLet + Edl256.Helper.StrZero(item.AsocDocPto, 4) + Edl256.Helper.StrZero(item.AsocDocNum, 8);
+                    string ConstanciaNumero = oFile.GetComprobanteTipo(item.AsoDoc, item.AsoCbteTipo).ToString() +
+                        item.AsoLet + Edl256.Helper.StrZero(item.AsoPto, 4) + Edl256.Helper.StrZero(item.AsoNum, 8);
                     dt.AdddtSircar2PerRow(Renglon,
                         ComprobanteTipo,
                         item.DocLet,
@@ -345,7 +345,7 @@ namespace AppERP
                     dt.AdddtSircar1RetRow(Renglon,
                         ComprobanteOrigen,
                         ComprobanteTipo,
-                         Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8),
+                         Edl256.Helper.StrZero(item.CerPto, 4) + Edl256.Helper.StrZero(item.CerNum, 8),
                          item.Cuit,
                          item.DocDate,
                          item.AmountGrav,
@@ -386,7 +386,7 @@ namespace AppERP
                     int ComprobanteOrigen = 1;  // 1-generado por software propio, 2-generado por sircar
                     int ComprobanteTipo = 1; // 1-comprobante de retencion, 2-comprobante de anulacion de retencion
                     int TipoOperacion = oFile.GetTipoOperacion(item.AfipCode, item.IngBTypeID);
-                    string ConstanciaNumero = Edl256.Helper.StrZero(item.AsocDocPto, 6) + Edl256.Helper.StrZero(item.AsocDocNum, 8);
+                    string ConstanciaNumero = Edl256.Helper.StrZero(item.CerPto, 6) + Edl256.Helper.StrZero(item.CerNum, 8);
                     string ConstanciaOriginal = Edl256.Helper.StrZero(0, 14);
                     dt.AdddtSircar2RetRow(Renglon,
                         ComprobanteOrigen,
@@ -420,8 +420,8 @@ namespace AppERP
         #endregion
 
         #region SiferePer
-        private void SiferePer(string PathFolder, string FileName, 
-            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection, 
+        private void SiferePer(string PathFolder, string FileName,
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection,
             Reports.Contabilidad.dsArcContabilidad.dtSiferePerDataTable dt)
         {
             try
@@ -481,8 +481,8 @@ namespace AppERP
                     dt.AdddtSifereRetRow(item.AfipCode.Trim().PadLeft(3),
                         item.Cuit.Substring(0, 2) + "-" + item.Cuit.Substring(2, 8) + "-" + item.Cuit.Substring(10, 1),
                         item.DocDate,
-                        item.DocPto,
-                        item.DocNum,
+                        item.CerNum != 0 ? item.CerPto : item.DocPto,
+                        item.CerNum != 0 ? item.CerNum : item.DocNum,
                         ComprobanteTipo,
                         item.DocLet,
                         ComprobanteOriginal,
@@ -505,8 +505,8 @@ namespace AppERP
         #endregion
 
         #region SiagerPer
-        private void SiagerPer(string PathFolder, string FileName, 
-            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection, 
+        private void SiagerPer(string PathFolder, string FileName,
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection,
             Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable dt)
         {
             try
@@ -545,11 +545,11 @@ namespace AppERP
                     pgpUpdate(Index);
                 }
                 EdlERP.Contabilidad.ffSiagerPer oFile = new EdlERP.Contabilidad.ffSiagerPer();
-                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName, 
-                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType, 
-                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth, 
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
                     oFile.Separator, oFile.DecimalSeparator, DateFolder);
-                pgpUpdate(Index+10);
+                pgpUpdate(Index + 10);
             }
             catch (Exception ex)
             {
@@ -559,8 +559,8 @@ namespace AppERP
         #endregion
 
         #region SiagerRet
-        private void SiagerRet(string PathFolder, string FileName, 
-            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection, 
+        private void SiagerRet(string PathFolder, string FileName,
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection,
             Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable dt)
         {
             try
@@ -577,6 +577,7 @@ namespace AppERP
                     dt.AdddtSiagerRetRow(TipoAgente,
                         MotivoMovimiento,
                         item.Cuit,
+                        Edl256.Helper.StrZero(item.CerPto, 4) + Edl256.Helper.StrZero(item.CerNum, 8),
                         item.DocDate,
                         item.DocDate,
                         ComprobanteTipo.PadRight(6),

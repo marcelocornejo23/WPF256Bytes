@@ -71,7 +71,7 @@
     <Compile Include="Contabilidad\brParGanancias.cs" />
     <Compile Include="Contabilidad\brRegEntries.cs" />
     <Compile Include="Contabilidad\brRepEntries.cs" />
-    <Compile Include="Contabilidad\brRepArchivos.cs" />
+    <Compile Include="Contabilidad\brAppFiles.cs" />
     <Compile Include="Contabilidad\brRepIva.cs" />
     <Compile Include="Deudores\brAfipFElect.cs" />
     <Compile Include="Deudores\brCustomerGroupsAccess.cs" />

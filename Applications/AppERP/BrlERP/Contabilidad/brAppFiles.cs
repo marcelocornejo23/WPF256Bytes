@@ -5,18 +5,42 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BrlERP
+namespace BrlERP.Contabilidad
 {
-    public class brRepAccountingFiles
+    public class brAppFiles
     {
-        #region RepPercepcionesActivo
-        public List<EdlERP.Contabilidad.cmPerRetenciones> RepPercepcionesActivo(int Report, string FileTypeName, int ProvinceID,
+        #region RepData
+        public List<EdlERP.Contabilidad.cmPerRetenciones> RepData(int Report, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
-                DalERP.daRepAccountingFiles oDal = new DalERP.daRepAccountingFiles();
+                string FileName = "";
+                switch (Report)
+                {
+                    case 0: oCollection = RepPercepcionesActivo(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog); break;
+                    case 1: oCollection = RepPercepcionesPasivo(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog); break;
+                    case 2: oCollection = RepRetencionesActivo(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog); break;
+                    case 3: oCollection = RepRetencionesPasivo(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog); break;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+
+        #region RepPercepcionesActivo
+        public List<EdlERP.Contabilidad.cmPerRetenciones> RepPercepcionesActivo(int Report, string FileTypeName, int ProvinceID,
+        DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
+            try
+            {
+                DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
                 DataTable dt = oDal.RepData(Report, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -34,7 +58,7 @@ namespace BrlERP
                     oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
                     oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.AfipCode = dr["AfipCode"].ToString().Trim();
-                    oEntity.AmountTax= Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
+                    oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
                     oCollection.Add(oEntity);
@@ -55,7 +79,7 @@ namespace BrlERP
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
-                DalERP.daRepAccountingFiles oDal = new DalERP.daRepAccountingFiles();
+                DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
                 DataTable dt = oDal.RepData(Report, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -79,11 +103,11 @@ namespace BrlERP
                     oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
-                    oEntity.AsocDocLet = dr["AsocDocLet"].ToString().Trim();
-                    oEntity.AsocCbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["AsocCbteTipo"]);
-                    oEntity.AsocDoc = dr["AsocDoc"].ToString().Trim();
-                    oEntity.AsocDocPto = Bdl256.fnHelper.ConvertToInt32(dr["AsocDocPto"]);
-                    oEntity.AsocDocNum = Bdl256.fnHelper.ConvertToInt32(dr["AsocDocNum"]);
+                    oEntity.AsoLet = dr["AsoLet"].ToString().Trim();
+                    oEntity.AsoCbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["AsoCbteTipo"]);
+                    oEntity.AsoDoc = dr["AsoDoc"].ToString().Trim();
+                    oEntity.AsoPto = Bdl256.fnHelper.ConvertToInt32(dr["AsoPto"]);
+                    oEntity.AsoNum = Bdl256.fnHelper.ConvertToInt32(dr["AsoNum"]);
                     oCollection.Add(oEntity);
                 }
             }
@@ -102,7 +126,7 @@ namespace BrlERP
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
-                DalERP.daRepAccountingFiles oDal = new DalERP.daRepAccountingFiles();
+                DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
                 DataTable dt = oDal.RepData(Report, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -123,6 +147,8 @@ namespace BrlERP
                     oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
+                    oEntity.CerPto = Bdl256.fnHelper.ConvertToInt32(dr["CerPto"]);
+                    oEntity.CerNum = Bdl256.fnHelper.ConvertToInt32(dr["CerNum"]);
                     oCollection.Add(oEntity);
                 }
             }
@@ -141,7 +167,7 @@ namespace BrlERP
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
-                DalERP.daRepAccountingFiles oDal = new DalERP.daRepAccountingFiles();
+                DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
                 DataTable dt = oDal.RepData(Report, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -163,8 +189,8 @@ namespace BrlERP
                     oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
-                    oEntity.AsocDocPto = Bdl256.fnHelper.ConvertToInt32(dr["AsocDocPto"]);
-                    oEntity.AsocDocNum = Bdl256.fnHelper.ConvertToInt32(dr["AsocDocNum"]);
+                    oEntity.CerPto = Bdl256.fnHelper.ConvertToInt32(dr["CerPto"]);
+                    oEntity.CerNum = Bdl256.fnHelper.ConvertToInt32(dr["CerNum"]);
                     oCollection.Add(oEntity);
                 }
             }

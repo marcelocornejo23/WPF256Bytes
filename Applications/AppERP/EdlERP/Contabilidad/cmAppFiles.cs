@@ -6,6 +6,13 @@ using System.Threading.Tasks;
 
 namespace EdlERP.Contabilidad
 {
+    #region rpAppFiles
+    public class rpAppFiles : Edl256.cmReps
+    {
+        public int ProvinceID { get; set; }
+    }
+    #endregion
+
     #region dgFiles
     public class dgFiles : Edl256.dgRow
     {
@@ -109,11 +116,13 @@ namespace EdlERP.Contabilidad
         private decimal _tasa;
         private decimal _amounttax;
         private string _afipcode;
-        private string _asocdoc;
-        private int _asoccbtetipo;
-        private string _asocdoclet;
-        private int _asocdocpto;
-        private int _asocdocnum;
+        private string _asodoc="";
+        private int _asocbtetipo;
+        private string _asolet="";
+        private int _asopto;
+        private int _asonum;
+        private int _cerpto;
+        private int _cernum;
 
         public string FileTypeName
         {
@@ -253,34 +262,44 @@ namespace EdlERP.Contabilidad
             set { _amounttax = value; RaisePropertyChanged("AmountTax"); }
         }
 
-        public int AsocCbteTipo
+        public int AsoCbteTipo
         {
-            get { return _asoccbtetipo; }
-            set { _asoccbtetipo = value; RaisePropertyChanged("AsocCbteTipo"); }
+            get { return _asocbtetipo; }
+            set { _asocbtetipo = value; RaisePropertyChanged("AsoCbteTipo"); }
         }
-        public string AsocDoc
+        public string AsoDoc
         {
-            get { return _asocdoc; }
-            set { _asocdoc = value; RaisePropertyChanged("AsocDoc"); }
+            get { return _asodoc; }
+            set { _asodoc = value; RaisePropertyChanged("AsoDoc"); }
         }
-        public string AsocDocLet
+        public string AsoLet
         {
-            get { return _asocdoclet; }
-            set { _asocdoclet = value; RaisePropertyChanged("AsocDocLet"); }
+            get { return _asolet; }
+            set { _asolet = value; RaisePropertyChanged("AsoLet"); }
         }
-        public int AsocDocPto
+        public int AsoPto
         {
-            get { return _asocdocpto; }
-            set { _asocdocpto = value; RaisePropertyChanged("AsocDocPto"); }
+            get { return _asopto; }
+            set { _asopto = value; RaisePropertyChanged("AsoPto"); }
         }
-        public int AsocDocNum
+        public int AsoNum
         {
-            get { return _asocdocnum; }
-            set { _asocdocnum = value; RaisePropertyChanged("AsocDocNum"); }
+            get { return _asonum; }
+            set { _asonum = value; RaisePropertyChanged("AsoNum"); }
+        }
+        public int CerPto
+        {
+            get { return _cerpto; }
+            set { _cerpto = value; RaisePropertyChanged("CerPto"); }
+        }
+        public int CerNum
+        {
+            get { return _cernum; }
+            set { _cernum = value; RaisePropertyChanged("CerNum"); }
         }
     }
     #endregion
-    public class cmAccountingFile : Edl256.cmProc
+    public class cmAppFile : Edl256.cmProc
     {
         #region Collections
         public Edl256.FullObservableCollection<dgFileTypes> FileTypes = new Edl256.FullObservableCollection<dgFileTypes>();
@@ -289,36 +308,36 @@ namespace EdlERP.Contabilidad
         #endregion
 
         #region Constructor
-        public cmAccountingFile()
+        public cmAppFile()
         {
             Files.CollectionChanged += Files_CollectionChanged;
             FileTypes.Add(new dgFileTypes()
             {
-                FileTypeID = 1,
+                FileTypeID = 0,
                 FileTypeName = "PERCEPCIONES IB ACTIVO",
                 Process = true
             });
             FileTypes.Add(new dgFileTypes()
             {
-                FileTypeID = 2,
+                FileTypeID = 1,
                 FileTypeName = "PERCEPCIONES IB PASIVO",
                 Process = true
             });
             FileTypes.Add(new dgFileTypes()
             {
-                FileTypeID = 3,
+                FileTypeID = 2,
                 FileTypeName = "RETENCIONES IB ACTIVO",
                 Process = true
             });
             FileTypes.Add(new dgFileTypes()
             {
-                FileTypeID = 4,
+                FileTypeID = 3,
                 FileTypeName = "RETENCIONES IB PASIVO",
                 Process = true
             });
             FileTypes.Add(new dgFileTypes()
             {
-                FileTypeID = 5,
+                FileTypeID = 4,
                 FileTypeName = "RETENCIONES GANANCIAS",
                 Process = true
             });

@@ -36,10 +36,9 @@ Begin
 			AmountTax=case when c.Doc='NC' then a.AmountTax*-1 else a.AmountTax end,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FrePerPas,Aplicativo=z.AppPerPas,
-			AsocCbteTipo=isnull(y.CbteTipo,0),
-			AsocDoc=isnull(y.Doc,'  '),AsocDocLet=isnull(y.DocLet,' '),
-			AsocDocPto=isnull(y.DocPto,0),
-			AsocDocNum=isnull(y.DocNum,0)
+			AsoCbteTipo=isnull(y.CbteTipo,0),
+			AsoDoc=isnull(y.Doc,'  '),AsoLet=isnull(y.DocLet,' '),
+			AsoPto=isnull(y.DocPto,0),AsoNum=isnull(y.DocNum,0)
 		From [acc].[TaxBook] a
 		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
 		Left Outer Join [sal].[Invoices] c On a.DocID=c.DocID
@@ -107,17 +106,17 @@ Create Procedure [acc].[uspRepRetencionesPasivo]
 As
 Begin
 	Begin Try
-		Select Doc=c.DocTyp,f.DocPto,f.DocNum,Cuit=isnull(d.Cuit,''),
+		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
 			c.DocDate,a.AmountGrav,a.Tasa,a.AmountTax,e.AfipCode,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetPas,Aplicativo=z.AppRetPas,
-			AsocDocPto=c.DocPto,AsocDocNum=c.DocNum
+			CerPto=isnull(f.DocPto,0),CerNum=isnull(f.DocNum,0)
 		From [acc].[TaxBook] a
 		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
 		Left Outer Join [pur].[Payments] c On a.DocID=c.DocID
 		Left Outer Join [pur].[Suppliers] d On c.SupplierID=d.SupplierID
 		Left Outer Join [gen].[Provinces] e On b.ProvinceID=e.ProvinceID
-		Left Outer Join [acc].[RetIngBrutos] f On a.DocID=f.DocID
+		Left Outer Join [acc].[RetPasIngBrutos] f On a.DocID=f.DocID
 		Left Outer Join [acc].[ParIngBrutos] z On e.ProvinceID=z.ProvinceID
 			and a.TaxID=f.TaxID
 		Where b.TaxGroupID=4 and b.TaxTypeID=10
@@ -143,12 +142,15 @@ Begin
 		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
 			c.DocDate,a.AmountTax,e.AfipCode,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
-			Frecuencia=z.FreRetAct,Aplicativo=z.AppRetAct
+			Frecuencia=z.FreRetAct,Aplicativo=z.AppRetAct,
+			CerPto=isnull(f.DocPto,0),CerNum=isnull(f.DocNum,0)
 		From [acc].[TaxBook] a
 		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
 		Left Outer Join [sal].[Payments] c On a.DocID=c.DocID
 		Left Outer Join [sal].[Customers] d On c.CustomerID=d.CustomerID
 		Left Outer Join [gen].[Provinces] e On b.ProvinceID=e.ProvinceID
+		Left Outer Join [acc].[RetencionesAct] f On a.DocID=f.DocID
+			and a.TaxID=f.TaxID
 		Left Outer Join [acc].[ParIngBrutos] z On e.ProvinceID=z.ProvinceID
 		Where b.TaxGroupID=3 and b.TaxTypeID=10
 			and c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)

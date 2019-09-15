@@ -5,9 +5,9 @@ using System.Text;
 using System.Data;
 using System.Data.SqlClient;
 
-namespace DalERP
+namespace DalERP.Contabilidad
 {
-    public class daRepAccountingFiles
+    public class daAppFiles
     {
         #region RepData
         public DataTable RepData(int Report, int ProvinceID, 
@@ -19,17 +19,20 @@ namespace DalERP
                 string SpName = "";
                 switch (Report)
                 {
-                    case 1:
+                    case 0:
                         SpName = "[acc].[uspRepPercepcionesActivo]";
                         break;
-                    case 2:
+                    case 1:
                         SpName = "[acc].[uspRepPercepcionesPasivo]";
                         break;
-                    case 3:
+                    case 2:
                         SpName = "[acc].[uspRepRetencionesActivo]";
                         break;
-                    case 4:
+                    case 3:
                         SpName = "[acc].[uspRepRetencionesPasivo]";
+                        break;
+                    case 4:
+                        SpName = "[acc].[uspRepRetencionesGcias]";
                         break;
                 }
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
