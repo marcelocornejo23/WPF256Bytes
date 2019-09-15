@@ -10,7 +10,7 @@ namespace DalERP.Contabilidad
     public class daAppFiles
     {
         #region RepData
-        public DataTable RepData(int Report, int ProvinceID, 
+        public DataTable RepData(int Report, int ProvinceID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -41,7 +41,8 @@ namespace DalERP.Contabilidad
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = ProvinceID;
+                if (Report != 4)
+                    oCmd.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = ProvinceID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

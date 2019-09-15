@@ -594,4 +594,30 @@ namespace EdlERP.Contabilidad
         }
     }
     #endregion
+
+    #region ffSicore
+    public class ffSicore : Edl256.dtFileFormat
+    {
+        public ffSicore()
+        {
+            DateFolderType = "M";
+            DecimalSeparator = ",";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoComprobante", MaxLength = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteFecha", MaxLength = 10, Format = "ddMMyyyy" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteImporte", MaxLength = 16, DecimalPrecision=2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoImpuesto", MaxLength = 3, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoRegimen", MaxLength = 3, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoOperacion", MaxLength = 1, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteBase", MaxLength = 14, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaRetencion", MaxLength = 10, Format = "ddMMyyyy" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoCondicion", MaxLength = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "RetencionSuspendido", MaxLength = 1, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteRetencion", MaxLength = 14, DecimalPrecision=2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PorcentajeExclusion", MaxLength = 6, DecimalPrecision=2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaBoletin", MaxLength = 10, Format = "ddMMyyyy" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "DocumentoTipo", MaxLength = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Acrecentamiento", MaxLength = 1, Format = "Z" });
+        }
+    }
+    #endregion
 }

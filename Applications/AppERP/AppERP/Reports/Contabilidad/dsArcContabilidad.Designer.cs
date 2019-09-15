@@ -46,6 +46,8 @@ namespace AppERP.Reports.Contabilidad {
         
         private dtReporteDataTable tabledtReporte;
         
+        private dtSicoreDataTable tabledtSicore;
+        
         private global::System.Data.SchemaSerializationMode _schemaSerializationMode = global::System.Data.SchemaSerializationMode.IncludeSchema;
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -106,6 +108,9 @@ namespace AppERP.Reports.Contabilidad {
                 }
                 if ((ds.Tables["dtReporte"] != null)) {
                     base.Tables.Add(new dtReporteDataTable(ds.Tables["dtReporte"]));
+                }
+                if ((ds.Tables["dtSicore"] != null)) {
+                    base.Tables.Add(new dtSicoreDataTable(ds.Tables["dtSicore"]));
                 }
                 this.DataSetName = ds.DataSetName;
                 this.Prefix = ds.Prefix;
@@ -237,6 +242,16 @@ namespace AppERP.Reports.Contabilidad {
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+        [global::System.ComponentModel.Browsable(false)]
+        [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
+        public dtSicoreDataTable dtSicore {
+            get {
+                return this.tabledtSicore;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
         [global::System.ComponentModel.BrowsableAttribute(true)]
         [global::System.ComponentModel.DesignerSerializationVisibilityAttribute(global::System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public override global::System.Data.SchemaSerializationMode SchemaSerializationMode {
@@ -334,6 +349,9 @@ namespace AppERP.Reports.Contabilidad {
                 }
                 if ((ds.Tables["dtReporte"] != null)) {
                     base.Tables.Add(new dtReporteDataTable(ds.Tables["dtReporte"]));
+                }
+                if ((ds.Tables["dtSicore"] != null)) {
+                    base.Tables.Add(new dtSicoreDataTable(ds.Tables["dtSicore"]));
                 }
                 this.DataSetName = ds.DataSetName;
                 this.Prefix = ds.Prefix;
@@ -434,6 +452,12 @@ namespace AppERP.Reports.Contabilidad {
                     this.tabledtReporte.InitVars();
                 }
             }
+            this.tabledtSicore = ((dtSicoreDataTable)(base.Tables["dtSicore"]));
+            if ((initTable == true)) {
+                if ((this.tabledtSicore != null)) {
+                    this.tabledtSicore.InitVars();
+                }
+            }
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -466,6 +490,8 @@ namespace AppERP.Reports.Contabilidad {
             base.Tables.Add(this.tabledtSiagerRet);
             this.tabledtReporte = new dtReporteDataTable();
             base.Tables.Add(this.tabledtReporte);
+            this.tabledtSicore = new dtSicoreDataTable();
+            base.Tables.Add(this.tabledtSicore);
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -531,6 +557,12 @@ namespace AppERP.Reports.Contabilidad {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
         private bool ShouldSerializedtReporte() {
+            return false;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+        private bool ShouldSerializedtSicore() {
             return false;
         }
         
@@ -621,6 +653,9 @@ namespace AppERP.Reports.Contabilidad {
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
         public delegate void dtReporteRowChangeEventHandler(object sender, dtReporteRowChangeEvent e);
+        
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+        public delegate void dtSicoreRowChangeEventHandler(object sender, dtSicoreRowChangeEvent e);
         
         /// <summary>
         ///Represents the strongly named DataTable class.
@@ -5240,6 +5275,560 @@ namespace AppERP.Reports.Contabilidad {
         }
         
         /// <summary>
+        ///Represents the strongly named DataTable class.
+        ///</summary>
+        [global::System.Serializable()]
+        [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
+        public partial class dtSicoreDataTable : global::System.Data.TypedTableBase<dtSicoreRow> {
+            
+            private global::System.Data.DataColumn columnComprobanteCodigo;
+            
+            private global::System.Data.DataColumn columnCombrobanteFecha;
+            
+            private global::System.Data.DataColumn columnComprobanteNumero;
+            
+            private global::System.Data.DataColumn columnComprobanteImporte;
+            
+            private global::System.Data.DataColumn columnCodigoImpuesto;
+            
+            private global::System.Data.DataColumn columnCodigoRegimen;
+            
+            private global::System.Data.DataColumn columnCodigoOperacion;
+            
+            private global::System.Data.DataColumn columnImporteBase;
+            
+            private global::System.Data.DataColumn columnFechaRetencion;
+            
+            private global::System.Data.DataColumn columnCodigoCondicion;
+            
+            private global::System.Data.DataColumn columnRetencionSuspendidos;
+            
+            private global::System.Data.DataColumn columnImporteRetencion;
+            
+            private global::System.Data.DataColumn columnPorcentajeExclusion;
+            
+            private global::System.Data.DataColumn columnFechaBoletin;
+            
+            private global::System.Data.DataColumn columnDocumentoTipo;
+            
+            private global::System.Data.DataColumn columnDocumentoNumero;
+            
+            private global::System.Data.DataColumn columnCertificadoNumero;
+            
+            private global::System.Data.DataColumn columnDenominacionOrdenante;
+            
+            private global::System.Data.DataColumn columnAcrecentamiento;
+            
+            private global::System.Data.DataColumn columnCuitRetenido;
+            
+            private global::System.Data.DataColumn columnCuitOrdenante;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public dtSicoreDataTable() {
+                this.TableName = "dtSicore";
+                this.BeginInit();
+                this.InitClass();
+                this.EndInit();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            internal dtSicoreDataTable(global::System.Data.DataTable table) {
+                this.TableName = table.TableName;
+                if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
+                    this.CaseSensitive = table.CaseSensitive;
+                }
+                if ((table.Locale.ToString() != table.DataSet.Locale.ToString())) {
+                    this.Locale = table.Locale;
+                }
+                if ((table.Namespace != table.DataSet.Namespace)) {
+                    this.Namespace = table.Namespace;
+                }
+                this.Prefix = table.Prefix;
+                this.MinimumCapacity = table.MinimumCapacity;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected dtSicoreDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+                    base(info, context) {
+                this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteCodigoColumn {
+                get {
+                    return this.columnComprobanteCodigo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CombrobanteFechaColumn {
+                get {
+                    return this.columnCombrobanteFecha;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteNumeroColumn {
+                get {
+                    return this.columnComprobanteNumero;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteImporteColumn {
+                get {
+                    return this.columnComprobanteImporte;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CodigoImpuestoColumn {
+                get {
+                    return this.columnCodigoImpuesto;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CodigoRegimenColumn {
+                get {
+                    return this.columnCodigoRegimen;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CodigoOperacionColumn {
+                get {
+                    return this.columnCodigoOperacion;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ImporteBaseColumn {
+                get {
+                    return this.columnImporteBase;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn FechaRetencionColumn {
+                get {
+                    return this.columnFechaRetencion;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CodigoCondicionColumn {
+                get {
+                    return this.columnCodigoCondicion;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn RetencionSuspendidosColumn {
+                get {
+                    return this.columnRetencionSuspendidos;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ImporteRetencionColumn {
+                get {
+                    return this.columnImporteRetencion;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn PorcentajeExclusionColumn {
+                get {
+                    return this.columnPorcentajeExclusion;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn FechaBoletinColumn {
+                get {
+                    return this.columnFechaBoletin;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DocumentoTipoColumn {
+                get {
+                    return this.columnDocumentoTipo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DocumentoNumeroColumn {
+                get {
+                    return this.columnDocumentoNumero;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CertificadoNumeroColumn {
+                get {
+                    return this.columnCertificadoNumero;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DenominacionOrdenanteColumn {
+                get {
+                    return this.columnDenominacionOrdenante;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn AcrecentamientoColumn {
+                get {
+                    return this.columnAcrecentamiento;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CuitRetenidoColumn {
+                get {
+                    return this.columnCuitRetenido;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CuitOrdenanteColumn {
+                get {
+                    return this.columnCuitOrdenante;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            [global::System.ComponentModel.Browsable(false)]
+            public int Count {
+                get {
+                    return this.Rows.Count;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public dtSicoreRow this[int index] {
+                get {
+                    return ((dtSicoreRow)(this.Rows[index]));
+                }
+            }
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public event dtSicoreRowChangeEventHandler dtSicoreRowChanging;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public event dtSicoreRowChangeEventHandler dtSicoreRowChanged;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public event dtSicoreRowChangeEventHandler dtSicoreRowDeleting;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public event dtSicoreRowChangeEventHandler dtSicoreRowDeleted;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void AdddtSicoreRow(dtSicoreRow row) {
+                this.Rows.Add(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public dtSicoreRow AdddtSicoreRow(
+                        int ComprobanteCodigo, 
+                        System.DateTime CombrobanteFecha, 
+                        string ComprobanteNumero, 
+                        decimal ComprobanteImporte, 
+                        int CodigoImpuesto, 
+                        int CodigoRegimen, 
+                        int CodigoOperacion, 
+                        decimal ImporteBase, 
+                        System.DateTime FechaRetencion, 
+                        int CodigoCondicion, 
+                        int RetencionSuspendidos, 
+                        decimal ImporteRetencion, 
+                        decimal PorcentajeExclusion, 
+                        System.DateTime FechaBoletin, 
+                        int DocumentoTipo, 
+                        string DocumentoNumero, 
+                        string CertificadoNumero, 
+                        string DenominacionOrdenante, 
+                        int Acrecentamiento, 
+                        string CuitRetenido, 
+                        string CuitOrdenante) {
+                dtSicoreRow rowdtSicoreRow = ((dtSicoreRow)(this.NewRow()));
+                object[] columnValuesArray = new object[] {
+                        ComprobanteCodigo,
+                        CombrobanteFecha,
+                        ComprobanteNumero,
+                        ComprobanteImporte,
+                        CodigoImpuesto,
+                        CodigoRegimen,
+                        CodigoOperacion,
+                        ImporteBase,
+                        FechaRetencion,
+                        CodigoCondicion,
+                        RetencionSuspendidos,
+                        ImporteRetencion,
+                        PorcentajeExclusion,
+                        FechaBoletin,
+                        DocumentoTipo,
+                        DocumentoNumero,
+                        CertificadoNumero,
+                        DenominacionOrdenante,
+                        Acrecentamiento,
+                        CuitRetenido,
+                        CuitOrdenante};
+                rowdtSicoreRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowdtSicoreRow);
+                return rowdtSicoreRow;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public override global::System.Data.DataTable Clone() {
+                dtSicoreDataTable cln = ((dtSicoreDataTable)(base.Clone()));
+                cln.InitVars();
+                return cln;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override global::System.Data.DataTable CreateInstance() {
+                return new dtSicoreDataTable();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            internal void InitVars() {
+                this.columnComprobanteCodigo = base.Columns["ComprobanteCodigo"];
+                this.columnCombrobanteFecha = base.Columns["CombrobanteFecha"];
+                this.columnComprobanteNumero = base.Columns["ComprobanteNumero"];
+                this.columnComprobanteImporte = base.Columns["ComprobanteImporte"];
+                this.columnCodigoImpuesto = base.Columns["CodigoImpuesto"];
+                this.columnCodigoRegimen = base.Columns["CodigoRegimen"];
+                this.columnCodigoOperacion = base.Columns["CodigoOperacion"];
+                this.columnImporteBase = base.Columns["ImporteBase"];
+                this.columnFechaRetencion = base.Columns["FechaRetencion"];
+                this.columnCodigoCondicion = base.Columns["CodigoCondicion"];
+                this.columnRetencionSuspendidos = base.Columns["RetencionSuspendidos"];
+                this.columnImporteRetencion = base.Columns["ImporteRetencion"];
+                this.columnPorcentajeExclusion = base.Columns["PorcentajeExclusion"];
+                this.columnFechaBoletin = base.Columns["FechaBoletin"];
+                this.columnDocumentoTipo = base.Columns["DocumentoTipo"];
+                this.columnDocumentoNumero = base.Columns["DocumentoNumero"];
+                this.columnCertificadoNumero = base.Columns["CertificadoNumero"];
+                this.columnDenominacionOrdenante = base.Columns["DenominacionOrdenante"];
+                this.columnAcrecentamiento = base.Columns["Acrecentamiento"];
+                this.columnCuitRetenido = base.Columns["CuitRetenido"];
+                this.columnCuitOrdenante = base.Columns["CuitOrdenante"];
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            private void InitClass() {
+                this.columnComprobanteCodigo = new global::System.Data.DataColumn("ComprobanteCodigo", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteCodigo);
+                this.columnCombrobanteFecha = new global::System.Data.DataColumn("CombrobanteFecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCombrobanteFecha);
+                this.columnComprobanteNumero = new global::System.Data.DataColumn("ComprobanteNumero", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteNumero);
+                this.columnComprobanteImporte = new global::System.Data.DataColumn("ComprobanteImporte", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteImporte);
+                this.columnCodigoImpuesto = new global::System.Data.DataColumn("CodigoImpuesto", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoImpuesto);
+                this.columnCodigoRegimen = new global::System.Data.DataColumn("CodigoRegimen", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoRegimen);
+                this.columnCodigoOperacion = new global::System.Data.DataColumn("CodigoOperacion", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoOperacion);
+                this.columnImporteBase = new global::System.Data.DataColumn("ImporteBase", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteBase);
+                this.columnFechaRetencion = new global::System.Data.DataColumn("FechaRetencion", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFechaRetencion);
+                this.columnCodigoCondicion = new global::System.Data.DataColumn("CodigoCondicion", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoCondicion);
+                this.columnRetencionSuspendidos = new global::System.Data.DataColumn("RetencionSuspendidos", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnRetencionSuspendidos);
+                this.columnImporteRetencion = new global::System.Data.DataColumn("ImporteRetencion", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteRetencion);
+                this.columnPorcentajeExclusion = new global::System.Data.DataColumn("PorcentajeExclusion", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPorcentajeExclusion);
+                this.columnFechaBoletin = new global::System.Data.DataColumn("FechaBoletin", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFechaBoletin);
+                this.columnDocumentoTipo = new global::System.Data.DataColumn("DocumentoTipo", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDocumentoTipo);
+                this.columnDocumentoNumero = new global::System.Data.DataColumn("DocumentoNumero", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDocumentoNumero);
+                this.columnCertificadoNumero = new global::System.Data.DataColumn("CertificadoNumero", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCertificadoNumero);
+                this.columnDenominacionOrdenante = new global::System.Data.DataColumn("DenominacionOrdenante", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDenominacionOrdenante);
+                this.columnAcrecentamiento = new global::System.Data.DataColumn("Acrecentamiento", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnAcrecentamiento);
+                this.columnCuitRetenido = new global::System.Data.DataColumn("CuitRetenido", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCuitRetenido);
+                this.columnCuitOrdenante = new global::System.Data.DataColumn("CuitOrdenante", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCuitOrdenante);
+                this.columnComprobanteNumero.MaxLength = 16;
+                this.columnDocumentoNumero.MaxLength = 20;
+                this.columnCertificadoNumero.MaxLength = 14;
+                this.columnDenominacionOrdenante.MaxLength = 30;
+                this.columnCuitRetenido.MaxLength = 11;
+                this.columnCuitOrdenante.MaxLength = 11;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public dtSicoreRow NewdtSicoreRow() {
+                return ((dtSicoreRow)(this.NewRow()));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
+                return new dtSicoreRow(builder);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override global::System.Type GetRowType() {
+                return typeof(dtSicoreRow);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanged(e);
+                if ((this.dtSicoreRowChanged != null)) {
+                    this.dtSicoreRowChanged(this, new dtSicoreRowChangeEvent(((dtSicoreRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanging(e);
+                if ((this.dtSicoreRowChanging != null)) {
+                    this.dtSicoreRowChanging(this, new dtSicoreRowChangeEvent(((dtSicoreRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleted(e);
+                if ((this.dtSicoreRowDeleted != null)) {
+                    this.dtSicoreRowDeleted(this, new dtSicoreRowChangeEvent(((dtSicoreRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleting(e);
+                if ((this.dtSicoreRowDeleting != null)) {
+                    this.dtSicoreRowDeleting(this, new dtSicoreRowChangeEvent(((dtSicoreRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void RemovedtSicoreRow(dtSicoreRow row) {
+                this.Rows.Remove(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(global::System.Xml.Schema.XmlSchemaSet xs) {
+                global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
+                global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
+                dsArcContabilidad ds = new dsArcContabilidad();
+                global::System.Xml.Schema.XmlSchemaAny any1 = new global::System.Xml.Schema.XmlSchemaAny();
+                any1.Namespace = "http://www.w3.org/2001/XMLSchema";
+                any1.MinOccurs = new decimal(0);
+                any1.MaxOccurs = decimal.MaxValue;
+                any1.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any1);
+                global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
+                any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                any2.MinOccurs = new decimal(1);
+                any2.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any2);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute1.Name = "namespace";
+                attribute1.FixedValue = ds.Namespace;
+                type.Attributes.Add(attribute1);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute2.Name = "tableTypeName";
+                attribute2.FixedValue = "dtSicoreDataTable";
+                type.Attributes.Add(attribute2);
+                type.Particle = sequence;
+                global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
+                if (xs.Contains(dsSchema.TargetNamespace)) {
+                    global::System.IO.MemoryStream s1 = new global::System.IO.MemoryStream();
+                    global::System.IO.MemoryStream s2 = new global::System.IO.MemoryStream();
+                    try {
+                        global::System.Xml.Schema.XmlSchema schema = null;
+                        dsSchema.Write(s1);
+                        for (global::System.Collections.IEnumerator schemas = xs.Schemas(dsSchema.TargetNamespace).GetEnumerator(); schemas.MoveNext(); ) {
+                            schema = ((global::System.Xml.Schema.XmlSchema)(schemas.Current));
+                            s2.SetLength(0);
+                            schema.Write(s2);
+                            if ((s1.Length == s2.Length)) {
+                                s1.Position = 0;
+                                s2.Position = 0;
+                                for (; ((s1.Position != s1.Length) 
+                                            && (s1.ReadByte() == s2.ReadByte())); ) {
+                                    ;
+                                }
+                                if ((s1.Position == s1.Length)) {
+                                    return type;
+                                }
+                            }
+                        }
+                    }
+                    finally {
+                        if ((s1 != null)) {
+                            s1.Close();
+                        }
+                        if ((s2 != null)) {
+                            s2.Close();
+                        }
+                    }
+                }
+                xs.Add(dsSchema);
+                return type;
+            }
+        }
+        
+        /// <summary>
         ///Represents strongly named DataRow class.
         ///</summary>
         public partial class dtSircar1PerRow : global::System.Data.DataRow {
@@ -9325,6 +9914,609 @@ namespace AppERP.Reports.Contabilidad {
         }
         
         /// <summary>
+        ///Represents strongly named DataRow class.
+        ///</summary>
+        public partial class dtSicoreRow : global::System.Data.DataRow {
+            
+            private dtSicoreDataTable tabledtSicore;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            internal dtSicoreRow(global::System.Data.DataRowBuilder rb) : 
+                    base(rb) {
+                this.tabledtSicore = ((dtSicoreDataTable)(this.Table));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int ComprobanteCodigo {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtSicore.ComprobanteCodigoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteCodigo\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.ComprobanteCodigoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public System.DateTime CombrobanteFecha {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtSicore.CombrobanteFechaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CombrobanteFecha\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.CombrobanteFechaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string ComprobanteNumero {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtSicore.ComprobanteNumeroColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteNumero\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.ComprobanteNumeroColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal ComprobanteImporte {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtSicore.ComprobanteImporteColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteImporte\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.ComprobanteImporteColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int CodigoImpuesto {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtSicore.CodigoImpuestoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoImpuesto\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.CodigoImpuestoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int CodigoRegimen {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtSicore.CodigoRegimenColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoRegimen\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.CodigoRegimenColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int CodigoOperacion {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtSicore.CodigoOperacionColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoOperacion\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.CodigoOperacionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal ImporteBase {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtSicore.ImporteBaseColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteBase\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.ImporteBaseColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public System.DateTime FechaRetencion {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtSicore.FechaRetencionColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FechaRetencion\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.FechaRetencionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int CodigoCondicion {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtSicore.CodigoCondicionColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoCondicion\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.CodigoCondicionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int RetencionSuspendidos {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtSicore.RetencionSuspendidosColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'RetencionSuspendidos\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.RetencionSuspendidosColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal ImporteRetencion {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtSicore.ImporteRetencionColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteRetencion\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.ImporteRetencionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal PorcentajeExclusion {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtSicore.PorcentajeExclusionColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PorcentajeExclusion\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.PorcentajeExclusionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public System.DateTime FechaBoletin {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtSicore.FechaBoletinColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FechaBoletin\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.FechaBoletinColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int DocumentoTipo {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtSicore.DocumentoTipoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DocumentoTipo\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.DocumentoTipoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string DocumentoNumero {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtSicore.DocumentoNumeroColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DocumentoNumero\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.DocumentoNumeroColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string CertificadoNumero {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtSicore.CertificadoNumeroColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CertificadoNumero\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.CertificadoNumeroColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string DenominacionOrdenante {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtSicore.DenominacionOrdenanteColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DenominacionOrdenante\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.DenominacionOrdenanteColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int Acrecentamiento {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtSicore.AcrecentamientoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Acrecentamiento\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.AcrecentamientoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string CuitRetenido {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtSicore.CuitRetenidoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CuitRetenido\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.CuitRetenidoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string CuitOrdenante {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtSicore.CuitOrdenanteColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CuitOrdenante\' in table \'dtSicore\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSicore.CuitOrdenanteColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsComprobanteCodigoNull() {
+                return this.IsNull(this.tabledtSicore.ComprobanteCodigoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetComprobanteCodigoNull() {
+                this[this.tabledtSicore.ComprobanteCodigoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCombrobanteFechaNull() {
+                return this.IsNull(this.tabledtSicore.CombrobanteFechaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCombrobanteFechaNull() {
+                this[this.tabledtSicore.CombrobanteFechaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsComprobanteNumeroNull() {
+                return this.IsNull(this.tabledtSicore.ComprobanteNumeroColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetComprobanteNumeroNull() {
+                this[this.tabledtSicore.ComprobanteNumeroColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsComprobanteImporteNull() {
+                return this.IsNull(this.tabledtSicore.ComprobanteImporteColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetComprobanteImporteNull() {
+                this[this.tabledtSicore.ComprobanteImporteColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCodigoImpuestoNull() {
+                return this.IsNull(this.tabledtSicore.CodigoImpuestoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCodigoImpuestoNull() {
+                this[this.tabledtSicore.CodigoImpuestoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCodigoRegimenNull() {
+                return this.IsNull(this.tabledtSicore.CodigoRegimenColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCodigoRegimenNull() {
+                this[this.tabledtSicore.CodigoRegimenColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCodigoOperacionNull() {
+                return this.IsNull(this.tabledtSicore.CodigoOperacionColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCodigoOperacionNull() {
+                this[this.tabledtSicore.CodigoOperacionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsImporteBaseNull() {
+                return this.IsNull(this.tabledtSicore.ImporteBaseColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetImporteBaseNull() {
+                this[this.tabledtSicore.ImporteBaseColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsFechaRetencionNull() {
+                return this.IsNull(this.tabledtSicore.FechaRetencionColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetFechaRetencionNull() {
+                this[this.tabledtSicore.FechaRetencionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCodigoCondicionNull() {
+                return this.IsNull(this.tabledtSicore.CodigoCondicionColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCodigoCondicionNull() {
+                this[this.tabledtSicore.CodigoCondicionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsRetencionSuspendidosNull() {
+                return this.IsNull(this.tabledtSicore.RetencionSuspendidosColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetRetencionSuspendidosNull() {
+                this[this.tabledtSicore.RetencionSuspendidosColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsImporteRetencionNull() {
+                return this.IsNull(this.tabledtSicore.ImporteRetencionColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetImporteRetencionNull() {
+                this[this.tabledtSicore.ImporteRetencionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsPorcentajeExclusionNull() {
+                return this.IsNull(this.tabledtSicore.PorcentajeExclusionColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetPorcentajeExclusionNull() {
+                this[this.tabledtSicore.PorcentajeExclusionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsFechaBoletinNull() {
+                return this.IsNull(this.tabledtSicore.FechaBoletinColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetFechaBoletinNull() {
+                this[this.tabledtSicore.FechaBoletinColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDocumentoTipoNull() {
+                return this.IsNull(this.tabledtSicore.DocumentoTipoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDocumentoTipoNull() {
+                this[this.tabledtSicore.DocumentoTipoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDocumentoNumeroNull() {
+                return this.IsNull(this.tabledtSicore.DocumentoNumeroColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDocumentoNumeroNull() {
+                this[this.tabledtSicore.DocumentoNumeroColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCertificadoNumeroNull() {
+                return this.IsNull(this.tabledtSicore.CertificadoNumeroColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCertificadoNumeroNull() {
+                this[this.tabledtSicore.CertificadoNumeroColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDenominacionOrdenanteNull() {
+                return this.IsNull(this.tabledtSicore.DenominacionOrdenanteColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDenominacionOrdenanteNull() {
+                this[this.tabledtSicore.DenominacionOrdenanteColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsAcrecentamientoNull() {
+                return this.IsNull(this.tabledtSicore.AcrecentamientoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetAcrecentamientoNull() {
+                this[this.tabledtSicore.AcrecentamientoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCuitRetenidoNull() {
+                return this.IsNull(this.tabledtSicore.CuitRetenidoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCuitRetenidoNull() {
+                this[this.tabledtSicore.CuitRetenidoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCuitOrdenanteNull() {
+                return this.IsNull(this.tabledtSicore.CuitOrdenanteColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCuitOrdenanteNull() {
+                this[this.tabledtSicore.CuitOrdenanteColumn] = global::System.Convert.DBNull;
+            }
+        }
+        
+        /// <summary>
         ///Row event argument class
         ///</summary>
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
@@ -9684,6 +10876,40 @@ namespace AppERP.Reports.Contabilidad {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtReporteRow Row {
+                get {
+                    return this.eventRow;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataRowAction Action {
+                get {
+                    return this.eventAction;
+                }
+            }
+        }
+        
+        /// <summary>
+        ///Row event argument class
+        ///</summary>
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+        public class dtSicoreRowChangeEvent : global::System.EventArgs {
+            
+            private dtSicoreRow eventRow;
+            
+            private global::System.Data.DataRowAction eventAction;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public dtSicoreRowChangeEvent(dtSicoreRow row, global::System.Data.DataRowAction action) {
+                this.eventRow = row;
+                this.eventAction = action;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public dtSicoreRow Row {
                 get {
                     return this.eventRow;
                 }

@@ -89,6 +89,10 @@ namespace AppERP
                                 oCollection = oBrl.RepRetencionesPasivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                                 obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
+                            case 4:
+                                oCollection = oBrl.RepRetencionesGcias(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                                obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
+                                break;
                         }
                     }
                 }
@@ -200,7 +204,7 @@ namespace AppERP
                     x.Aplicativo == item.Aplicativo & x.Periodo == item.Periodo).ToList();
                 pgpBegin(oCollection.Count + 10);
                 string filedesign = item.Aplicativo;
-                if (!item.Aplicativo.Contains("Arciba"))
+                if (!item.Aplicativo.Contains("Arciba") & !item.Aplicativo.Contains("Sicore"))
                     filedesign = item.Aplicativo + item.FileTypeName.Substring(0, 1) + item.FileTypeName.Substring(1, 2).ToLower();
                 switch (filedesign)
                 {
@@ -227,6 +231,9 @@ namespace AppERP
                         break;
                     case "SiagerRet":
                         SiagerRet(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable());
+                        break;
+                    case "Sicore":
+                        Sicore(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSicoreDataTable());
                         break;
                 }
             }
@@ -588,6 +595,70 @@ namespace AppERP
                         item.AmountTax,
                         Anulacion,
                         ConvenioMultilateral);
+                    Index++;
+                    pgpUpdate(Index);
+                }
+                EdlERP.Contabilidad.ffSiagerRet oFile = new EdlERP.Contabilidad.ffSiagerRet();
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region Sicore
+        private void Sicore(string PathFolder, string FileName,
+            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection,
+            Reports.Contabilidad.dsArcContabilidad.dtSicoreDataTable dt)
+        {
+            try
+            {
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
+                int Index = 0;
+                foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
+                {
+                    int ComprobanteCodigo = 6;      // orden de pago
+                    int CodigoImpuesto = 210;       // Ganancias Régimen Especial de Ingreso R.G. 830
+                    int CodigoRegimen = 0;
+                    int CodigoOperacion = 0;
+                    int CodigoCondicion = 1;        // inscriptos
+                    int RetencionSupendidos = 0;    // ninguno
+                    int DocumentoTipo = 80;         // cuit
+                    decimal PorcentajeExclusion = 0;
+                    decimal ComprobanteImporte = item.AmountGrav + item.AmountTax;
+                    string DocumentoNumero = "";
+                    string Denominacion = "";
+                    int Acrecentamiento = 0;
+                    string CuitPais = "";
+                    string CuitOrdenante = item.Cuit;
+
+                    dt.AdddtSicoreRow(ComprobanteCodigo,
+                        item.DocDate,
+                        Edl256.Helper.StrZero(item.DocPto, 8) + Edl256.Helper.StrZero(item.DocNum, 8),
+                        ComprobanteImporte,
+                        CodigoImpuesto,
+                        CodigoRegimen,
+                        CodigoOperacion,
+                        item.AmountGrav,
+                        item.DocDate,
+                        CodigoCondicion,
+                        RetencionSupendidos,
+                        item.AmountTax,
+                        PorcentajeExclusion,
+                        item.DocDate,
+                        DocumentoTipo,
+                        DocumentoNumero,
+                        Edl256.Helper.StrZero(item.CerPto, 6) + Edl256.Helper.StrZero(item.CerNum, 8),
+                        Denominacion,
+                        Acrecentamiento,
+                        CuitPais,
+                        CuitOrdenante);
                     Index++;
                     pgpUpdate(Index);
                 }
