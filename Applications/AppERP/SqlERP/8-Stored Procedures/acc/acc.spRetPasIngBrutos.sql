@@ -136,7 +136,7 @@ GO
 Create Procedure [acc].[uspRepRetIngBrutos]
 (
 	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
+	@ProvinceID int,@UserLog varchar(20)
 )
 As
 Begin
@@ -154,6 +154,7 @@ Begin
 		Left Outer Join [acc].[Taxes] e On a.TaxID=e.TaxID
 		Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
 		Where c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+			and (@ProvinceID=0 or e.ProvinceID=@ProvinceID)
 			and a.StdID<>'A'
 	End Try
 	Begin Catch
