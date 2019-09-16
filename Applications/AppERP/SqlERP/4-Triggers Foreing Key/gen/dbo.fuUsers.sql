@@ -16,18 +16,21 @@ Begin
 				From Inserted i
 				Left Outer Join [sal].[GroupAccess] b On b.UserGroupID=i.UserGroupID
 					and b.UserProfileID=i.UserProfileID	
+				Where b.GroupName is not null
 		Insert Into [pur].[UserAccess]
 			(UserName,GroupName,EntityID,IsCustom)
 			Select i.UserName,b.GroupName,b.EntityID,0
 				From Inserted i
 				Left Outer Join [pur].[GroupAccess] b On b.UserGroupID=i.UserGroupID
 					and b.UserProfileID=i.UserProfileID	
+			Where b.GroupName is not null
 		Insert Into [fin].[UserAccess]
 			(UserName,GroupName,EntityID,IsCustom)
 			Select i.UserName,b.GroupName,b.EntityID,0
 				From Inserted i
 				Left Outer Join [fin].[GroupAccess] b On b.UserGroupID=i.UserGroupID
 					and b.UserProfileID=i.UserProfileID	
+				Where b.GroupName is not null
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
