@@ -26,7 +26,7 @@ namespace AppERP
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new Edl256.cmReps();
-            ReportTypes.Add(new Edl256.edReportType { Name = "RETENCIONES DE GANANCIAS" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "RETENCIONES DE GANANCIAS", VerticalOrientation = false });
             InitializeComponent();
         }
 

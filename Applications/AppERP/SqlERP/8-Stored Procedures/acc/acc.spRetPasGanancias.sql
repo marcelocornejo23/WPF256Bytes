@@ -230,7 +230,7 @@ Begin
 		Declare @TaxID int=(Select Top 1 TaxID From [acc].[Taxes]
 			Where TaxGroupID=4 and TaxTypeID=9)
 		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,
-			Cuit=isnull(d.Cuit,''),Concepto=isnull(e.Name,''),
+			Cuit=isnull(d.Cuit,''),GciaTypeName=isnull(e.Name,''),
 			c.DocDate,b.AmountGrav,a.Tasa,a.AmountRet,a.AmountRetM,
 			a.AmountPay,a.AmountPayM,a.MinimoNoImponible,
 			CerPto=a.DocPto,CerNum=a.DocNum
