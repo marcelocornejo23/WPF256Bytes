@@ -56,7 +56,7 @@ namespace AppERP
                         item.AmountRet,
                         item.TaxName);
                 }
-                FormRep.BuildReport(new Reports.Contabilidad.rpRetGanancias(), dt, oCF);
+                FormRep.BuildReport(new Reports.Contabilidad.rpRetIngBrutos(), dt, oCF);
             }
             catch (Exception exCmd)
             {
