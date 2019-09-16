@@ -35,7 +35,6 @@ Return
 			and a.BankID=b.EntityID
 		Left Outer Join [fin].[Currencies] c On a.CurrencyID=c.CurrencyID
 		Left Outer Join [fin].[BankAccountTypes] d On a.BTypeID=d.BTypeID
-		
 	Union
 	Select UserGroupID=@UserGroupID,UserProfileID=@UserProfileID,
 		GroupName='EFECTIVO',
