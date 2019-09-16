@@ -92,14 +92,18 @@ namespace AppDRO
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            if (dtgParent.SelectedIndex > -1)
+            try
             {
-                EdlDRO.dgSalesManager obj = (EdlDRO.dgSalesManager)dtgParent.Items[dtgParent.SelectedIndex];
-                if (obj.UserID != 0 & obj.Active == null)
+                if (dtgParent.SelectedIndex > -1)
                 {
-                    obj.Active = true;
+                    EdlDRO.dgSalesManager obj = (EdlDRO.dgSalesManager)dtgParent.Items[dtgParent.SelectedIndex];
+                    if (obj.UserID != 0 & obj.Active == null)
+                    {
+                        obj.Active = true;
+                    }
                 }
             }
+            catch { }
         }
         #endregion
     }

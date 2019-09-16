@@ -72,6 +72,9 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete From [sal].[SalesManagers] Where UserID Not In
+				(Select UserID From OpenXml (@iDoc,@XmlPath,2) 
+					With (UserID int))
 			Update [sal].[SalesManagers]
 				Set Active=x.Active,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[SalesManagers] a,
