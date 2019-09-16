@@ -929,10 +929,10 @@ namespace EdlERP.Finanzas
                     if (TaxID == 0)
                         ErrorMsg = "DEBE INGRESARSE EL TIPO DE IMPUESTO";
                     break;
-                case "DocNum":
-                    if (DocNum ==0 & Amount>0)
-                        ErrorMsg = "DEBE INGRESAR EL NUMERO DE COMPROBANTE";
-                    break;
+                //case "DocNum":
+                //    if (DocNum ==0 & Amount>0)
+                //        ErrorMsg = "DEBE INGRESAR EL NUMERO DE COMPROBANTE";
+                //    break;
                 case "AmountTax":
                     if (Amount < 0)
                         ErrorMsg = "EL IMPORTE DEBE TENER UN VALOR POSITIVO";
