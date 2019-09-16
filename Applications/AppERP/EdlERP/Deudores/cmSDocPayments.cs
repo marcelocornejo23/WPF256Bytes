@@ -128,6 +128,7 @@ namespace EdlERP.Deudores
         private void Retenciones_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumRetActTot");
+            RetencionesRaise();
             TaxesBookRaise();
  
         }
@@ -173,12 +174,28 @@ namespace EdlERP.Deudores
                 });
             }
         }
-        public void RetencionesOtrosConceptosBookRaise()
+        public void RetencionesOtrosConceptosRaise()
         {
             TaxesBook.Clear();
             TaxesBook.AddRange(OtrosConceptos);
             TaxesBook.AddRange(Retenciones);
             TaxesBookRaise();
+        }
+
+        private void RetencionesRaise()
+        {
+            foreach (EdlERP.Finanzas.dgRetencionesAct item in Retenciones)
+            {
+                foreach (EdlERP.Finanzas.dgTaxesBook itex in TaxesBook)
+                {
+                    if (item.TaxID == itex.TaxID)
+                    {
+                        itex.AmountGrav = item.AmountGrav;
+                        itex.AmountTax = item.Amount;
+                        itex.Amount = item.Amount;
+                    }
+                }
+            }
         }
         #endregion
 

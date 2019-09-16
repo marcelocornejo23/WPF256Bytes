@@ -187,8 +187,8 @@
                         IsEntity="False" Height="110"
                         Param1="80" Param2="110"
                         BarTitle="    O T R O S  C O N C E P T O S"   
-                        CntMain="AppERP.cnValTaxesTReg,AppERP"     
-                        CntChild="AppERP.cnValTaxesTReg,AppERP"           
+                        CntMain="AppERP.cnValTaxesRReg,AppERP"     
+                        CntChild="AppERP.cnValTaxesRReg,AppERP"           
                         HorizontalAlignment="Left" VerticalAlignment="Top"/>
                     <cc:ccPopupExpander Grid.Column="1" Margin="15,0,0,0"   
                         IsEntity="False" Height="110"

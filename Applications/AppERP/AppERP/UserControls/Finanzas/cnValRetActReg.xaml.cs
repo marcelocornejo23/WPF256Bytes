@@ -50,7 +50,7 @@ namespace AppERP
         private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)this.DataContext;
-            obj.RetencionesOtrosConceptosBookRaise();
+            obj.RetencionesOtrosConceptosRaise();
         }
         #endregion
     }

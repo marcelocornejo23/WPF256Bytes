@@ -28,6 +28,23 @@ Create Trigger [sal].[fuAccRel] On [sal].[AccRel] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		Update [sal].[Accounts]
+			Set AmountPay=a.AmountPay+b.AmountPay
+			From [sal].[Accounts] a,
+			(Select d.DocIDD,SUM(i.Amount-d.Amount) as AmountPay
+				From Deleted d 
+				Left Outer Join Inserted i On d.DocIDD=i.DocIDD
+				Group By d.DocIDD) b
+			Where a.DocID=b.DocIDD	
+		Update [sal].[Accounts]
+			Set AmountPay=a.AmountPay+b.AmountPay
+			From [sal].[Accounts] a,
+			(Select d.DocIDC,SUM(i.Amount-d.Amount) as AmountPay
+				From Deleted d 
+				Left Outer Join Inserted i On d.DocIDC=i.DocIDC
+				Group By d.DocIDC) b
+			Where a.DocID=b.DocIDC
+
 		Insert Into [clp].[AccRel]
 			(DocID,DocIDD,DocD,DocIDC,DocC,Amount)
 			Select i.DocID,i.DocIDD,i.DocD,i.DocIDC,i.DocC,
@@ -47,6 +64,7 @@ Begin
 	End Catch
 End
 GO
+
 
 Create Trigger [sal].[fdAccRel] On [sal].[AccRel] For Delete As
 Begin
