@@ -2,23 +2,23 @@
 	OBJECT_ID(N'[acc].[uspGetGciasInscTypes]') AND type in (N'P', N'PC'))
 	DROP Procedure [acc].[uspGetGciasInscTypes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspGetInscGciasTypes]') AND type in (N'P', N'PC'))
-	DROP Procedure [acc].[uspGetInscGciasTypes]
+	OBJECT_ID(N'[acc].[uspGetGciasRegimenes]') AND type in (N'P', N'PC'))
+	DROP Procedure [acc].[uspGetGciasRegimenes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspAddCrudInscGciasTypes]') AND type in (N'P', N'PC'))
-	DROP Procedure [acc].[uspAddCrudInscGciasTypes]
+	OBJECT_ID(N'[acc].[uspAddCrudGciasRegimenes]') AND type in (N'P', N'PC'))
+	DROP Procedure [acc].[uspAddCrudGciasRegimenes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspUpdCrudInscGciasTypes]') AND type in (N'P', N'PC'))
-	DROP Procedure [acc].[uspUpdCrudInscGciasTypes]
+	OBJECT_ID(N'[acc].[uspUpdCrudGciasRegimenes]') AND type in (N'P', N'PC'))
+	DROP Procedure [acc].[uspUpdCrudGciasRegimenes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspDelCrudInscGciasTypes]') AND type in (N'P', N'PC'))
-	DROP Procedure [acc].[uspDelCrudInscGciasTypes]
+	OBJECT_ID(N'[acc].[uspDelCrudGciasRegimenes]') AND type in (N'P', N'PC'))
+	DROP Procedure [acc].[uspDelCrudGciasRegimenes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspActCrudInscGciasTypes]') AND type in (N'P', N'PC'))
-	DROP Procedure [acc].[uspActCrudInscGciasTypes]
+	OBJECT_ID(N'[acc].[uspActCrudGciasRegimenes]') AND type in (N'P', N'PC'))
+	DROP Procedure [acc].[uspActCrudGciasRegimenes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspGetCrudInscGciasTypes]') AND type in (N'P', N'PC'))
-	DROP Procedure [acc].[uspGetCrudInscGciasTypes]
+	OBJECT_ID(N'[acc].[uspGetCrudGciasRegimenes]') AND type in (N'P', N'PC'))
+	DROP Procedure [acc].[uspGetCrudGciasRegimenes]
 GO
 
 Create Procedure [acc].[uspGetGciasInscTypes]
@@ -43,7 +43,7 @@ End
 GO
 
 
-Create Procedure [acc].[uspGetInscGciasTypes]
+Create Procedure [acc].[uspGetGciasRegimenes]
 (
 	@UserLog varchar(20)
 )
@@ -52,8 +52,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select GciaTypeID,Name
-			From [acc].[InscGciasTypes]
+		Select GciaTypeID,Name,Note
+			From [acc].[GciasRegimenes]
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -64,7 +64,7 @@ Begin
 End	
 GO
 
-Create Procedure [acc].[uspAddCrudInscGciasTypes]
+Create Procedure [acc].[uspAddCrudGciasRegimenes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -80,12 +80,13 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Insert Into [acc].[InscGciasTypes]
-				(Name,CreUser)
-				Select Name,@UserLog
+			Insert Into [acc].[GciasRegimenes]
+				(GciaTypeID,Name,Note,CreUser)
+				Select GciaTypeID,Name,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30))
-			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
+					With (GciaTypeID int,Name char(30),Note varchar(250))
+			Set @RetVal=(Select Top 1 GciaTypeID
+					From OpenXml (@iDoc,@XmlPath,2) With (GciaTypeID int))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
@@ -101,7 +102,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [acc].[uspUpdCrudInscGciasTypes]
+Create Procedure [acc].[uspUpdCrudGciasRegimenes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -116,12 +117,12 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Update [acc].[InscGciasTypes]
-				Set Name=x.Name,
+			Update [acc].[GciasRegimenes]
+				Set Name=x.Name,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
-				From [acc].[InscGciasTypes] a,
+				From [acc].[GciasRegimenes] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (GciaTypeID int,Name char(30)) x
+					With (GciaTypeID int,Name char(30),Note varchar(250)) x
 				Where a.GciaTypeID=x.GciaTypeID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -139,7 +140,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [acc].[uspDelCrudInscGciasTypes] 
+Create Procedure [acc].[uspDelCrudGciasRegimenes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -152,7 +153,7 @@ Begin
 	Begin Try
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Delete From [acc].[InscGciasTypes]
+		Delete From [acc].[GciasRegimenes]
 			Where GciaTypeID In (Select GciaTypeID From 
 				OpenXml (@iDoc,@XmlPath,2) 
 				With (GciaTypeID int))
@@ -171,7 +172,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [acc].[uspGetCrudInscGciasTypes] 
+Create Procedure [acc].[uspGetCrudGciasRegimenes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -181,8 +182,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[acc].[InscGciasTypes]'
-		Set @Columns='GciaTypeID,name,
+		Set @Source='[acc].[GciasRegimenes]'
+		Set @Columns='GciaTypeID,name,note,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

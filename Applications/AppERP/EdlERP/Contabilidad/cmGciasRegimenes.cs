@@ -5,10 +5,11 @@ using System.Text;
 
 namespace EdlERP
 {
-    public class enInscGciasType
+    public class enGciasRegimen
     {
         public int GciaTypeID { get; set; }
         public string Name { get; set; }
+        public string Note { get; set; }
     }
 
     public class enGciasInscType
@@ -17,10 +18,11 @@ namespace EdlERP
         public string Name { get; set; }
     }
 
-    public class cmInscGciasType : Edl256.cmCRUD
+    public class cmGciasRegimen : Edl256.cmCRUD
     {
         private int _gciatypeid;
         private string _name;
+        private string _note;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int GciaTypeID
@@ -32,6 +34,11 @@ namespace EdlERP
         {
             get { return _name; }
             set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
         }
     }
 }

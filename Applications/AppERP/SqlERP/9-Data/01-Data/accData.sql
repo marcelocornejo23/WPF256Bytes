@@ -37,15 +37,15 @@ Insert Into [acc].[IngBrutosTypes]
 Set Identity_Insert [acc].[IngBrutosTypes] Off
 GO
 
-Delete From [acc].[InscGciasTypes]
-Set Identity_Insert [acc].[InscGciasTypes] On
-Insert Into [acc].[InscGciasTypes]
+Delete From [acc].[GciasRegimenes]
+Set Identity_Insert [acc].[GciasRegimenes] On
+Insert Into [acc].[GciasRegimenes]
 	(GciaTypeID,Name) Values (1,'BIENES DE CAMBIO')
-Insert Into [acc].[InscGciasTypes]
+Insert Into [acc].[GciasRegimenes]
 	(GciaTypeID,Name) Values (2,'LOCACIONES')
-Insert Into [acc].[InscGciasTypes]
+Insert Into [acc].[GciasRegimenes]
 	(GciaTypeID,Name) Values (3,'HONORARIOS')
-Set Identity_Insert [acc].[InscGciasTypes] Off
+Set Identity_Insert [acc].[GciasRegimenes] Off
 GO
 
 Delete From [acc].[GciasInscTypes]

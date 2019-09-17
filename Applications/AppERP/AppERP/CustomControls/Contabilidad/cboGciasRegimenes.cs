@@ -11,19 +11,19 @@ using System.Windows.Controls;
 
 namespace AppERP
 {
-    public class ccCboInscGciasTypes : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboGciasRegimenes : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            BrlERP.brInscGciasTypes oBrl = new BrlERP.brInscGciasTypes();
+            BrlERP.brGciasRegimenes oBrl = new BrlERP.brGciasRegimenes();
             try
             {
-                List<EdlERP.enInscGciasType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                List<EdlERP.enGciasRegimen> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlERP.enInscGciasType oEntity in oEntities.OrderBy(x => x.GciaTypeID))
+                    foreach (EdlERP.enGciasRegimen oEntity in oEntities.OrderBy(x => x.GciaTypeID))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {

@@ -8,15 +8,15 @@ using System.Data.SqlClient;
 
 namespace DalERP
 {
-    public class daInscGciasTypes : Bdl256.bdINPC
+    public class daGciasRegimenes : Bdl256.bdINPC
     {
-        public daInscGciasTypes()
+        public daGciasRegimenes()
         {
-            spGetList = "[acc].[uspGetInscGciasTypes]";
-            spGetData = "[acc].[uspGetCrudInscGciasTypes]";
-            spAddData = "[acc].[uspAddCrudInscGciasTypes]";
-            spUpdData = "[acc].[uspUpdCrudInscGciasTypes]";
-            spDelData = "[acc].[uspDelCrudInscGciasTypes]";
+            spGetList = "[acc].[uspGetGciasRegimenes]";
+            spGetData = "[acc].[uspGetCrudGciasRegimenes]";
+            spAddData = "[acc].[uspAddCrudGciasRegimenes]";
+            spUpdData = "[acc].[uspUpdCrudGciasRegimenes]";
+            spDelData = "[acc].[uspDelCrudGciasRegimenes]";
         }
     }
 

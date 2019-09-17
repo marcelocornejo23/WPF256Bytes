@@ -605,8 +605,8 @@
     <Compile Include="UserControls\Contabilidad\cnCrudIngBrutosTypes.xaml.cs">
       <DependentUpon>cnCrudIngBrutosTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnCrudInscGciasTypes.xaml.cs">
-      <DependentUpon>cnCrudInscGciasTypes.xaml</DependentUpon>
+    <Compile Include="UserControls\Contabilidad\cnCrudGciasRegimenes.xaml.cs">
+      <DependentUpon>cnCrudGciasRegimenes.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Contabilidad\cnCrudIva.xaml.cs">
       <DependentUpon>cnCrudIva.xaml</DependentUpon>
@@ -896,7 +896,7 @@
     <Compile Include="CustomControls\Acreedores\cboSupplierTypes.cs" />
     <Compile Include="CustomControls\Contabilidad\cboAccounts.cs" />
     <Compile Include="CustomControls\Contabilidad\cboIngBrutosTypes.cs" />
-    <Compile Include="CustomControls\Contabilidad\cboInscGciasTypes.cs" />
+    <Compile Include="CustomControls\Contabilidad\cboGciasRegimenes.cs" />
     <Compile Include="CustomControls\Contabilidad\cboIva.cs" />
     <Compile Include="CustomControls\Contabilidad\cboSubDialy.cs" />
     <Compile Include="CustomControls\Contabilidad\cboTaxes.cs" />
@@ -1082,7 +1082,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnCrudInscGciasTypes.xaml">
+    <Page Include="UserControls\Contabilidad\cnCrudGciasRegimenes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

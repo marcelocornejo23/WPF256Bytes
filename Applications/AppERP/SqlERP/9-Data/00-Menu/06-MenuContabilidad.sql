@@ -27,7 +27,7 @@ Insert Into dbo.Menu
 	Values (6,8,'Tipos Insc. IVA','AppERP','ucCrud','cnCrudIva','Crud')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
-	Values (6,9,'Tipos Insc. Ganancias','AppERP','ucCrud','cnCrudInscGciasTypes','Crud')
+	Values (6,9,'Tipos Insc. Ganancias','AppERP','ucCrud','cnCrudGciasRegimenes','Crud')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
 	Values (6,10,'Tipos Insc. Ing.Brutos','AppERP','ucCrud','cnCrudIngBrutosTypes','Crud')

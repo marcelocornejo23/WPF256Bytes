@@ -112,7 +112,7 @@ Begin
 			CityName=isnull(f.Name,''),ProvCode=isnull(f.ProvCode,''),
 			IvaName=isnull(g.Name,''),Comprobante=isnull(h.Comprobante,'')
 			From [acc].[RetPasGanancias] a
-			Left Outer Join [acc].[InscGciasTypes] b On a.GciaTypeID=b.GciaTypeID
+			Left Outer Join [acc].[GciasRegimenes] b On a.GciaTypeID=b.GciaTypeID
 			Left Outer Join [acc].[GciasInscTypes] c On a.GciaInscID=c.GciaInscID
 			Left Outer Join [pur].[Payments] d On a.DocID=d.DocID
 			Left Outer Join [pur].[Suppliers] e On d.SupplierID=e.SupplierID
@@ -239,7 +239,7 @@ Begin
 			and b.TaxID=@TaxID
 		Left Outer Join [pur].[Payments] c On a.DocID=c.DocID
 		Left Outer Join [pur].[Suppliers] d On c.SupplierID=d.SupplierID
-		Left Outer Join [acc].[InscGciasTypes] e On a.GciaTypeID=e.GciaTypeID
+		Left Outer Join [acc].[GciasRegimenes] e On a.GciaTypeID=e.GciaTypeID
 		Where c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
 			and a.StdID<>'A'
 	End Try

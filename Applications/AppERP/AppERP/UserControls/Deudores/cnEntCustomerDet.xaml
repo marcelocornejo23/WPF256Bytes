@@ -114,7 +114,7 @@
             cntTabOrder="13"
             valBinding="True"     
             Style="{DynamicResource accGciaInscStyle}"/>
-        <local:ccCboInscGciasTypes Grid.Row="11" x:Name="GciaTypeID" 
+        <local:ccCboGciasRegimenes Grid.Row="11" x:Name="GciaTypeID" 
             cntMargin="195,0,10,0"
             cntTabOrder="14"
             valBinding="true" 

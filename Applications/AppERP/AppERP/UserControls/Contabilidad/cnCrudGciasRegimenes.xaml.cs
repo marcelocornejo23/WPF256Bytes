@@ -15,15 +15,15 @@ using System.Windows.Shapes;
 
 namespace AppERP
 {
-    public partial class cnCrudInscGciasTypes : Wpf256.cnCRUD
+    public partial class cnCrudGciasRegimenes : Wpf256.cnCRUD
     {
-        public cnCrudInscGciasTypes()
+        public cnCrudGciasRegimenes()
         {
-            EdlERP.cmInscGciasType def = new EdlERP.cmInscGciasType();
+            EdlERP.cmGciasRegimen def = new EdlERP.cmGciasRegimen();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new EdlERP.cmInscGciasType();
-            _oBrl = new BrlERP.brCrudInscGciasTypes();
+            _oEntContext = new EdlERP.cmGciasRegimen();
+            _oBrl = new BrlERP.brCrudGciasRegimenes();
             InitializeComponent();
         }
     }

@@ -125,7 +125,7 @@ Begin
 			Left Outer Join [gen].[vCities] d On a.CityID=d.CityID
 			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
 			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
-			Left Outer Join [acc].[InscGciasTypes] g On a.GciaTypeID=g.GciaTypeID
+			Left Outer Join [acc].[GciasRegimenes] g On a.GciaTypeID=g.GciaTypeID
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
@@ -209,7 +209,7 @@ Begin
 					With (Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,PayTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
-						GciaTypeID tinyint,GciaInsc char(10),
+						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),OwnChecks bit,
 						AddressStreet varchar(80),NoteInv varchar(250),
@@ -291,7 +291,7 @@ Begin
 					With (CustomerID int,Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,PayTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
-						GciaTypeID tinyint,GciaInsc char(10),
+						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),OwnChecks bit,
 						AddressStreet varchar(80),DaysFin int,
@@ -370,7 +370,7 @@ Begin
 					With (CustomerID int,Name varchar(50),Active bit,
 						CustTypeID tinyint,PayTypeID tinyint,
 						Cuit char(11),IvaID tinyint,CustPayID int,
-						GciaTypeID tinyint,GciaInsc char(10),
+						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),OwnChecks bit,
 						AddressStreet varchar(80),DaysFin int,

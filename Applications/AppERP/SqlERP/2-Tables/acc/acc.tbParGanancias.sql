@@ -20,7 +20,7 @@ GO
 
 CREATE TABLE [acc].[ParGanancias](
 	[RetGciaID] [tinyint] Identity(1,1) NOT NULL,
-	[GciaTypeID] [acc].[GciaTypeID] NOT NULL,
+	[GciaTypeID] [int] NOT NULL,
 	[GciaInscID] [acc].[GciaInscID] NOT NULL,
 	[MinimoNoImponible] [money] NOT NULL,
 	[MinimoRetencion] [money] NOT NULL,

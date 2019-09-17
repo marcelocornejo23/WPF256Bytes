@@ -7,21 +7,22 @@ using System.Data.SqlClient;
 
 namespace BrlERP
 {
-    public class brInscGciasTypes
+    public class brGciasRegimenes
     {
         #region GetList
-        public List<EdlERP.enInscGciasType> GetList(string UserLog)
+        public List<EdlERP.enGciasRegimen> GetList(string UserLog)
         {
-            List<EdlERP.enInscGciasType> oEntities = new List<EdlERP.enInscGciasType>();
+            List<EdlERP.enGciasRegimen> oEntities = new List<EdlERP.enGciasRegimen>();
             try
             {
-                DalERP.daInscGciasTypes oDal = new DalERP.daInscGciasTypes();
+                DalERP.daGciasRegimenes oDal = new DalERP.daGciasRegimenes();
                 DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.enInscGciasType oEntity = new EdlERP.enInscGciasType();
+                    EdlERP.enGciasRegimen oEntity = new EdlERP.enGciasRegimen();
                     oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }
@@ -60,11 +61,11 @@ namespace BrlERP
         }
         #endregion
     }
-    public class brCrudInscGciasTypes : Brl256.brINPC
+    public class brCrudGciasRegimenes : Brl256.brINPC
     {
-        public brCrudInscGciasTypes()
+        public brCrudGciasRegimenes()
         {
-            _oDal = new DalERP.daInscGciasTypes();
+            _oDal = new DalERP.daGciasRegimenes();
         }
 
         #region GetData
@@ -75,9 +76,10 @@ namespace BrlERP
                 DataTable dt = _oDal.GetData(Condition, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.cmInscGciasType oEntity = new EdlERP.cmInscGciasType();
+                    EdlERP.cmGciasRegimen oEntity = new EdlERP.cmGciasRegimen();
                     oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

@@ -129,7 +129,7 @@ Begin
 			Left Outer Join [gen].[vCities] d On a.CityID=d.CityID
 			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
 			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
-			Left Outer Join [acc].[InscGciasTypes] g On a.GciaTypeID=g.GciaTypeID
+			Left Outer Join [acc].[GciasRegimenes] g On a.GciaTypeID=g.GciaTypeID
 			Left Outer Join [acc].[GciasInscTypes] h On a.GciaInscID=h.GciaInscID
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
@@ -219,7 +219,7 @@ Begin
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,SuppTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
-						PayTypeID tinyint,GciaTypeID tinyint,GciaInsc char(10),
+						PayTypeID tinyint,GciaTypeID int,GciaInsc char(10),
 						GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
@@ -312,7 +312,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,Name varchar(50),Active bit,AdmDoc bit,
 						SuppTypeID tinyint,TaxName varchar(50),Cuit char(11),
-						IvaID tinyint,PayTypeID tinyint,GciaTypeID tinyint,
+						IvaID tinyint,PayTypeID tinyint,GciaTypeID int,
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
@@ -400,7 +400,7 @@ Begin
 					With (SupplierID int,Name varchar(50),Active bit,
 						GroupID tinyint,SuppTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),SuppPayID int,
-						IvaID tinyint,PayTypeID tinyint,GciaTypeID tinyint,
+						IvaID tinyint,PayTypeID tinyint,GciaTypeID int,
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,

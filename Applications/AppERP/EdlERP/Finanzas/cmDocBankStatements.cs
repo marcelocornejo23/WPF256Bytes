@@ -1019,8 +1019,8 @@ namespace EdlERP.Finanzas
             switch (ColumnName)
             {
                 case "Amount":
-                    if (Amount < 0)
-                        ErrorMsg = "EL IMPORTE DEBE SER POSITIVO";
+                    if (Amount == 0)
+                        ErrorMsg = "EL IMPORTE NO PUEDE SER CERO";
                     break;
             }
             return ErrorMsg;

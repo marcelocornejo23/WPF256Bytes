@@ -1,7 +1,7 @@
 ﻿CREATE TYPE [acc].[AccountID] FROM [char](7) NOT NULL
 CREATE TYPE [acc].[SubDiaID] FROM [tinyint] NOT NULL
 CREATE TYPE [acc].[IvaID] FROM [tinyint] NOT NULL
-CREATE TYPE [acc].[GciaTypeID] FROM [tinyint] NOT NULL
+CREATE TYPE [acc].[GciaTypeID] FROM [int] NOT NULL
 CREATE TYPE [acc].[IngBTypeID] FROM [tinyint] NOT NULL
 CREATE TYPE [acc].[TaxID] FROM [tinyint] NOT NULL
 CREATE TYPE [acc].[EntryID] FROM [int] NOT NULL

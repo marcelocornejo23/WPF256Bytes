@@ -54,7 +54,7 @@
                 Key="Condicion de I.B.:" valBinding="true" 
                 valWidth="250" cboUnClassifiedID="100"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboInscGciasTypes Grid.Row="9" x:Name="GciaTypeID" 
+        <my:ccCboGciasRegimenes Grid.Row="9" x:Name="GciaTypeID" 
                 Key="Condicion de Gcias:" valBinding="true" 
                 valWidth="250" cboUnClassifiedID="100"
                 Style="{DynamicResource RbvComboBoxStyle}"/>

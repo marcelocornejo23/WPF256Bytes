@@ -18,7 +18,7 @@ Begin
 		Select a.RetGciaID,a.GciaTypeID,GciaTypeName=b.Name,a.GciaInscID,GciaInscName=c.Name,
 			a.MinimoNoImponible,a.MinimoRetencion,a.Tasa,a.EscalaMinimo,a.EscalaMaximo,a.EscalaMontoFijo
 			From [acc].[ParGanancias] a
-			Left Outer Join [acc].[InscGciasTypes] b On a.GciaTypeID=b.GciaTypeID
+			Left Outer Join [acc].[GciasRegimenes] b On a.GciaTypeID=b.GciaTypeID
 			Left Outer Join [acc].[GciasInscTypes] c On a.GciaInscID=c.GciaInscID
 		Set @Flag=@@Rowcount
 	End Try

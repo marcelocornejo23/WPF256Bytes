@@ -83,7 +83,7 @@
     <Compile Include="Contabilidad\cmEntry.cs" />
     <Compile Include="Contabilidad\cmIngBrutos.cs" />
     <Compile Include="Contabilidad\cmIngBrutosTypes.cs" />
-    <Compile Include="Contabilidad\cmInscGciasTypes.cs" />
+    <Compile Include="Contabilidad\cmGciasRegimenes.cs" />
     <Compile Include="Contabilidad\cmIva.cs" />
     <Compile Include="Contabilidad\cmIvaTasas.cs" />
     <Compile Include="Contabilidad\cmParIngBrutos.cs" />
