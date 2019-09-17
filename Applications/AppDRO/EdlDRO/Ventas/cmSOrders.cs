@@ -512,8 +512,7 @@ namespace EdlDRO.Ventas
                 {
                     retval = "ProductID=" + Detail[i].ProductID.ToString();
                     break;
-                }
-
+               }
             }
             return retval;
         }

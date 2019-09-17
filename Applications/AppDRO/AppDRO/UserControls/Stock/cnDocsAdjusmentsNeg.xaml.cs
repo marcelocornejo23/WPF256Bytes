@@ -185,7 +185,6 @@ namespace AppDRO
         public override void Debug()
         {
             EdlDRO.cmDocAdjustmentNeg objDoc = (EdlDRO.cmDocAdjustmentNeg)_oEntContext;
-            int a = 1;
         }
     }
 }
