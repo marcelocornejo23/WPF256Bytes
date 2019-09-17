@@ -78,7 +78,7 @@ Begin
 		Left Outer Join [gen].[Provinces] e On b.ProvinceID=e.ProvinceID
 		Left Outer Join [acc].[ParIngBrutos] z On e.ProvinceID=z.ProvinceID
 		Where b.TaxGroupID=2 and b.TaxTypeID=3
-			and c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+			and c.RegDate>=@DateIni and c.RegDate<dateadd(dd,1,@DateEnd)
 			and (@ProvinceID=0 or b.ProvinceID=@ProvinceID)
 	End Try
 	Begin Catch
@@ -190,6 +190,7 @@ Begin
 		Left Outer Join [pur].[Payments] c On a.DocID=c.DocID
 		Left Outer Join [pur].[Suppliers] d On c.SupplierID=d.SupplierID
 		Where c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
+			and c.StdID<>'A'
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

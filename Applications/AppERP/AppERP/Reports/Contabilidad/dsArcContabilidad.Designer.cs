@@ -4887,6 +4887,8 @@ namespace AppERP.Reports.Contabilidad {
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
         public partial class dtReporteDataTable : global::System.Data.TypedTableBase<dtReporteRow> {
             
+            private global::System.Data.DataColumn columnRenglon;
+            
             private global::System.Data.DataColumn columnAplicativo;
             
             private global::System.Data.DataColumn columnPeriodo;
@@ -4940,6 +4942,14 @@ namespace AppERP.Reports.Contabilidad {
             protected dtReporteDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn RenglonColumn {
+                get {
+                    return this.columnRenglon;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -5067,9 +5077,10 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtReporteRow AdddtReporteRow(string Aplicativo, string Periodo, string Juridisccion, System.DateTime Fecha, string Comprobante, string Cuit, string Certificado, string Asociado, decimal ImporteBase, decimal Alicuota, decimal Importe) {
+            public dtReporteRow AdddtReporteRow(int Renglon, string Aplicativo, string Periodo, string Juridisccion, System.DateTime Fecha, string Comprobante, string Cuit, string Certificado, string Asociado, decimal ImporteBase, decimal Alicuota, decimal Importe) {
                 dtReporteRow rowdtReporteRow = ((dtReporteRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
+                        Renglon,
                         Aplicativo,
                         Periodo,
                         Juridisccion,
@@ -5103,6 +5114,7 @@ namespace AppERP.Reports.Contabilidad {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
+                this.columnRenglon = base.Columns["Renglon"];
                 this.columnAplicativo = base.Columns["Aplicativo"];
                 this.columnPeriodo = base.Columns["Periodo"];
                 this.columnJuridisccion = base.Columns["Juridisccion"];
@@ -5119,6 +5131,8 @@ namespace AppERP.Reports.Contabilidad {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             private void InitClass() {
+                this.columnRenglon = new global::System.Data.DataColumn("Renglon", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnRenglon);
                 this.columnAplicativo = new global::System.Data.DataColumn("Aplicativo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnAplicativo);
                 this.columnPeriodo = new global::System.Data.DataColumn("Periodo", typeof(string), null, global::System.Data.MappingType.Element);
@@ -9606,6 +9620,22 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int Renglon {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtReporte.RenglonColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Renglon\' in table \'dtReporte\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtReporte.RenglonColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string Aplicativo {
                 get {
                     try {
@@ -9778,6 +9808,18 @@ namespace AppERP.Reports.Contabilidad {
                 set {
                     this[this.tabledtReporte.ImporteColumn] = value;
                 }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsRenglonNull() {
+                return this.IsNull(this.tabledtReporte.RenglonColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetRenglonNull() {
+                this[this.tabledtReporte.RenglonColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

@@ -147,7 +147,7 @@ namespace EdlERP.Acreedores
                             int DocNumRetGcia = 0;
                             foreach (enRetDocNum iret in RetDocNums)
                             {
-                                if (iret.TaxID==0)
+                                if (iret.TaxID == 0)
                                 {
                                     DocNumRetGcia = iret.DocNum;
                                     break;
@@ -230,14 +230,14 @@ namespace EdlERP.Acreedores
                                 decimal AmountMin = ParIngBrutos.Where(x => x.TaxID == TaxID).Select(x => x.IMin1Ret).First();
                                 if (AmountGrav >= AmountMin)
                                 {
-                                    AmountTax = Math.Round(AmountGrav * item.Tasa / 100, 2);
+                                    AmountTax = Math.Round(AmountGrav * item.Tasa / 100, 2, MidpointRounding.AwayFromZero);
                                 }
                                 item.AmountGrav = AmountGrav;
                                 item.Amount = AmountTax;
                                 int DocNumRetIngB = 0;
                                 foreach (enRetDocNum iret in RetDocNums)
                                 {
-                                    if(item.TaxID==iret.TaxID)
+                                    if (item.TaxID == iret.TaxID)
                                     {
                                         DocNumRetIngB = iret.DocNum;
                                         break;
