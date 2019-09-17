@@ -74,12 +74,13 @@ namespace BrlERP.Finanzas
                 {
                     EdlERP.Finanzas.dgExpenses oEntity = new EdlERP.Finanzas.dgExpenses();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.AccountName));
+                oCollection.AddRange(oEntities.OrderBy(x => x.Item));
             }
             catch (Exception ex)
             {

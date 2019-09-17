@@ -184,15 +184,18 @@ namespace EdlERP.Deudores
 
         private void RetencionesRaise()
         {
-            foreach (EdlERP.Finanzas.dgRetencionesAct item in Retenciones)
+            if (Edl256.Helper.ConvertToBool(InEdition))
             {
-                foreach (EdlERP.Finanzas.dgTaxesBook itex in TaxesBook)
+                foreach (EdlERP.Finanzas.dgRetencionesAct item in Retenciones)
                 {
-                    if (item.TaxID == itex.TaxID)
+                    foreach (EdlERP.Finanzas.dgTaxesBook itex in TaxesBook)
                     {
-                        itex.AmountGrav = item.AmountGrav;
-                        itex.AmountTax = item.Amount;
-                        itex.Amount = item.Amount;
+                        if (item.TaxID == itex.TaxID)
+                        {
+                            itex.AmountGrav = item.AmountGrav;
+                            itex.AmountTax = item.Amount;
+                            itex.Amount = item.Amount;
+                        }
                     }
                 }
             }

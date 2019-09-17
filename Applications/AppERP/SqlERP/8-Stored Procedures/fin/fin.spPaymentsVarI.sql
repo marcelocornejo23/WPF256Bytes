@@ -70,10 +70,10 @@ Begin
 						Description varchar(250),Amount money,AmountVar money,Note varchar(250))					
 			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
 			Insert Into [fin].[PaymentsVarIDetail]
-				(DocID,AccountID,Amount)
-				Select @DocID,AccountID,Amount
+				(DocID,Item,AccountID,Amount)
+				Select @DocID,Item,AccountID,Amount
 					From OpenXml (@iDoc,@XmlPathExpen,2) 
-					With (AccountID char(7),Amount money)
+					With (Item int,AccountID char(7),Amount money)
 			Exec sp_xml_removedocument @iDoc
 			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
 			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@DocDate,@XmlPathTranT,@XmlEntity,@UserLog
@@ -139,10 +139,10 @@ Begin
 			Set @Flag=@@Rowcount
 			Delete From [fin].[PaymentsVarIDetail] Where DocID=@DocID
 			Insert Into [fin].[PaymentsVarIDetail]
-				(DocID,AccountID,Amount)
-				Select @DocID,AccountID,Amount
+				(DocID,Item,AccountID,Amount)
+				Select @DocID,Item,AccountID,Amount
 					From OpenXml (@iDoc,@XmlPathExpen,2) 
-					With (AccountID char(7),Amount money)
+					With (Item int,AccountID char(7),Amount money)
 			Exec sp_xml_removedocument @iDoc
 			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
 			Exec [fin].[uspUpdDocsTransTBook] @DocAccount,@DocID,@DocDate,@XmlPathTranT,@XmlEntity,@UserLog
@@ -273,7 +273,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.AccountID,a.Amount,AccountName=isnull(b.Name,'')
+		Select a.DocID,a.Item,a.AccountID,a.Amount,AccountName=isnull(b.Name,'')
 			From [fin].[PaymentsVarIDetail] a
 			Left Outer Join [acc].[Accounts] b On a.AccountID=b.AccountID
 			Where DocID=@DocID

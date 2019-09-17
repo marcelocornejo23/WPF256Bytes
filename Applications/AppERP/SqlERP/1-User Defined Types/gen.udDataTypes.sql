@@ -22,6 +22,7 @@ CREATE TYPE [gen].[Closed] FROM [bit] NOT NULL
 CREATE TYPE [gen].[ManageID] FROM [int] NOT NULL
 CREATE TYPE [gen].[AmountID] FROM [tinyint] NOT NULL
 CREATE TYPE [gen].[Severity] FROM [tinyint] NOT NULL
+CREATE TYPE [gen].[Item] FROM [int] NOT NULL
 GO
 
 

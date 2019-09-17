@@ -261,7 +261,7 @@ namespace AppERP
         #endregion
 
         #region dtgExpenses_DataGridRowDelete
-        private void DtgExpenses_DataGridRowDelete(object sender, RoutedEventArgs e)
+        private void dtgExpenses_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
             obj.Expenses.RemoveAt(dtgExpenses.SelectedIndex);

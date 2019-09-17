@@ -725,6 +725,7 @@ namespace Wpf256.CustomControls
             {
                 obj.IsFormEditing = ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & !IsReadOnly) ? true : false;
                 if (obj.IsLocked) e.Cancel = true;
+                obj.Index = SelectedIndex;
             }
             UpdateRowHeaderTemplate("BeginningEdit", e.Row);
             RaiseEvent(new RoutedEventArgs(DataGridBeginEditEvent));

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -41,7 +42,8 @@ namespace EdlERP.Finanzas
         {
             get
             {
-                return AccountID.ToString();
+                if (Item == 0) Item = Index + 1;
+                return Item.ToString() + "*" + AccountID.ToString();
             }
         }
         #endregion
@@ -137,6 +139,17 @@ namespace EdlERP.Finanzas
                         }).ToList();
                     SetEntry(DocTyp, 0, 0, oTaxBook, ValEntry());
                 }
+            }
+        }
+        #endregion
+
+        #region ItemsList
+        public override void ItemsList()
+        {
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                int i = 0;
+                foreach (dgExpenses item in Expenses) item.Item = ++i;
             }
         }
         #endregion

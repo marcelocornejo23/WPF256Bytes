@@ -94,11 +94,12 @@ GO
 
 CREATE TABLE [fin].[PaymentsVarEDetail](
 	[DocID] [gen].[DocID] NOT NULL,
+	[Item] [gen].[Item] NOT NULL,
 	[AccountID] [acc].[AccountID] NOT NULL,
 	[Amount] [gen].[Amount] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_fin.PaymentsVarEDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [AccountID] ASC)
+	([DocID] ASC, [Item] ASC, [AccountID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_fin.PaymentsVarEDetail] UNIQUE NONCLUSTERED 

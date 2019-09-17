@@ -106,10 +106,12 @@ namespace Edl256
         public bool RowInvalid;
         #endregion
 
+        #region ItemsList
         public virtual void ItemsList() { }
         public virtual void ResetList() { }
 
         public virtual void RemoveInvalidItems() { }
+        #endregion
 
         public bool IsFormEditing;
 
@@ -433,7 +435,6 @@ namespace Edl256
             set { _prndoccopie = value; RaisePropertyChanged("PrnDocCopie"); }
         }
         #endregion
-
         public virtual string ValidLocked() { return ""; }
     }
     #endregion
