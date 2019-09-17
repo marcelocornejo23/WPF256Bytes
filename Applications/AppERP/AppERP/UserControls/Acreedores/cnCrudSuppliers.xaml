@@ -410,7 +410,7 @@
 
 
                     <erp:ccCboAccounts Grid.Row="9" x:Name="AccDeuID" 
-                        Key="Cuenta Deudora:" 
+                        Key="Cuenta Acreedora:" 
                         cntTabOrder="11"
                         valBinding="true" 
                         valWidth="205"         
@@ -418,12 +418,12 @@
                         Style="{DynamicResource accAccountStyle}"/>
 
                     <cc:ccLblTextBox Grid.Row="9" x:Name="GciaIvaE" 
-                        Key="Gcia.Iva:" lblWidth="50"
+                        Key="Ret.Iva:" lblWidth="50"
                         cntMargin="335,0,0,0" 
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
 
                     <erp:ccCboAccounts Grid.Row="10" x:Name="AccAcrID" 
-                        Key="Cuenta Acreedora:" 
+                        Key="Cuenta Deudora:" 
                         cntTabOrder="12"
                         valBinding="true" 
                         valWidth="205"         
