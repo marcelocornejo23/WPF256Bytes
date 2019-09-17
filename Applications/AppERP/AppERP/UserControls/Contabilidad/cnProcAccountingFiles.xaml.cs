@@ -484,6 +484,7 @@ namespace AppERP
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
                     string ComprobanteTipo = "R";
+                    string ComprobanteLetra = "";
                     string ComprobanteOriginal = "00000000" + Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8);
                     dt.AdddtSifereRetRow(item.AfipCode.Trim().PadLeft(3),
                         item.Cuit.Substring(0, 2) + "-" + item.Cuit.Substring(2, 8) + "-" + item.Cuit.Substring(10, 1),
@@ -491,7 +492,7 @@ namespace AppERP
                         item.CerNum != 0 ? item.CerPto : item.DocPto,
                         item.CerNum != 0 ? item.CerNum : item.DocNum,
                         ComprobanteTipo,
-                        item.DocLet,
+                        ComprobanteLetra,
                         ComprobanteOriginal,
                         item.AmountTax);
                     Index++;
