@@ -11,6 +11,7 @@ CREATE TYPE [acc].[GciaInscID] FROM [tinyint] NOT NULL
 CREATE TYPE [acc].[GciaInsc] FROM [char](10) NOT NULL
 CREATE TYPE [acc].[GciaComm] FROM [smallmoney] NOT NULL
 CREATE TYPE [acc].[PayTypeID] FROM [tinyint] NOT NULL
+CREATE TYPE [acc].[PayMethID] FROM [tinyint] NOT NULL
 CREATE TYPE [acc].[IvaTasaID] FROM [tinyint] NOT NULL
 CREATE TYPE [acc].[TaxGroupID] FROM [tinyint] NOT NULL
 CREATE TYPE [acc].[TaxTypeID] FROM [tinyint] NOT NULL

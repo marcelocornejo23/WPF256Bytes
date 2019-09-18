@@ -69,6 +69,7 @@
     <Compile Include="Acreedores\brPUserAccess.cs" />
     <Compile Include="Contabilidad\brDocRetencion.cs" />
     <Compile Include="Contabilidad\brParGanancias.cs" />
+    <Compile Include="Contabilidad\brPaymentMethods.cs" />
     <Compile Include="Contabilidad\brRegEntries.cs" />
     <Compile Include="Contabilidad\brRepEntries.cs" />
     <Compile Include="Contabilidad\brAppFiles.cs" />
