@@ -111,6 +111,9 @@ namespace EdlERP.Contabilidad
         private int _ivaid;
         private string _ingbinsc;
         private int _ingbtypeid;
+        private string _gciainsc;
+        private int _gciatypeid;
+        private int _gciainscid;
         private DateTime _docdate;
         private decimal _amountgrav;
         private decimal _tasa;
@@ -240,6 +243,21 @@ namespace EdlERP.Contabilidad
         {
             get { return _ingbtypeid; }
             set { _ingbtypeid = value; RaisePropertyChanged("IngBTypeID"); }
+        }
+        public string GciaInsc
+        {
+            get { return _gciainsc; }
+            set { _gciainsc = value; RaisePropertyChanged("GciaInsc"); }
+        }
+        public int GciaTypeID
+        {
+            get { return _gciatypeid; }
+            set { _gciatypeid = value; RaisePropertyChanged("GciaTypeID"); }
+        }
+        public int GciaInscID
+        {
+            get { return _gciainscid; }
+            set { _gciainscid = value; RaisePropertyChanged("GciaInscID"); }
         }
         public string AfipCode
         {

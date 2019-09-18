@@ -224,8 +224,9 @@ namespace BrlERP.Contabilidad
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.IvaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaID"]);
-                    oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
-                    oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
+                    oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
+                    oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
+                    oEntity.GciaInscID = Bdl256.fnHelper.ConvertToInt32(dr["GciaInscID"]);
                     oEntity.AfipCode = dr["AfipCode"].ToString().Trim();
                     oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
                     oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);

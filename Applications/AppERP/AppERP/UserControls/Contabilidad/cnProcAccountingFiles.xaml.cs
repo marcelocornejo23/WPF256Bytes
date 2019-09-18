@@ -625,10 +625,10 @@ namespace AppERP
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
                     int ComprobanteCodigo = 6;      // orden de pago
-                    int CodigoImpuesto = 210;       // Ganancias Régimen Especial de Ingreso R.G. 830
-                    int CodigoRegimen = 0;
+                    int CodigoImpuesto = 217;       // impuesto a las ganancias
+                    int CodigoRegimen = item.GciaTypeID;
                     int CodigoOperacion = 0;
-                    int CodigoCondicion = 1;        // inscriptos
+                    int CodigoCondicion = 1;        // inscripto
                     int RetencionSupendidos = 0;    // ninguno
                     int DocumentoTipo = 80;         // cuit
                     decimal PorcentajeExclusion = 0;
