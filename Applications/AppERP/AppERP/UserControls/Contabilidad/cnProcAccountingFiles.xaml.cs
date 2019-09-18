@@ -663,7 +663,7 @@ namespace AppERP
                     Index++;
                     pgpUpdate(Index);
                 }
-                EdlERP.Contabilidad.ffSiagerRet oFile = new EdlERP.Contabilidad.ffSiagerRet();
+                EdlERP.Contabilidad.ffSicore oFile = new EdlERP.Contabilidad.ffSicore();
                 string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
                     oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
                     oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
