@@ -281,7 +281,7 @@
                     <cc:ccLblTextBox Grid.Row="5" x:Name="GciaInsc" 
                         cntTabOrder="6" valBinding="True"     
                         Style="{DynamicResource accGciaInscStyle}"/>
-                    <erp:ccCboInscGciasTypes Grid.Row="5" x:Name="GciaTypeID" 
+                    <erp:ccCboGciasRegimenes Grid.Row="5" x:Name="GciaTypeID" 
                         cntMargin="195,0,10,0" valBinding="true" 
                         Style="{DynamicResource accGciaTypeStyle}"/>
 

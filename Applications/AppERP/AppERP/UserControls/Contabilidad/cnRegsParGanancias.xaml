@@ -16,9 +16,12 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1" Margin="10,0,10,0"
-            Width="685" Height="260" CanUserAddRows="False" CanUserDeleteRows="False"
+            Width="717" Height="460" CanUserAddRows="False" CanUserDeleteRows="False"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding GciaTypeID, StringFormat='{}{0:000;;#}'}"
+                    Header="COD" Width="30" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
                 <DataGridTextColumn Binding="{Binding GciaTypeName}" 
                     Header="CONCEPTO" Width="120" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>

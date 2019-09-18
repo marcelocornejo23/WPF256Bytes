@@ -108,7 +108,7 @@ Create Procedure [sal].[uspRepCustomers]
 	@PayTypeID tinyint,
 	@ProvinceID int,@CityID int,
 	@IvaID int,@IngBTypeID tinyint,
-	@GciaTypeID tinyint,
+	@GciaTypeID int,
 	@UserLog varchar(20)
 )
 As
@@ -138,7 +138,7 @@ Begin
 			Left Outer Join [gen].[vCities] d On a.CityID=d.CityID
 			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
 			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
-			Left Outer Join [acc].[InscGciasTypes] g On a.GciaTypeID=g.GciaTypeID
+			Left Outer Join [acc].[GciasRegimenes] g On a.GciaTypeID=g.GciaTypeID
 			Left Outer Join [sal].[PriceList] v On a.PListID=v.PListID
 			Left Outer Join [sal].[vSalesPersons] w On a.SPersonID=w.SPersonID
 			Left Outer Join [sal].[vSalesManagers] x On a.SManagerID=x.SManagerID
@@ -159,7 +159,7 @@ Begin
 				and (@ProvinceID=0 or @ProvinceID=d.ProvinceID or (@ProvinceID=100 and d.Name Is Null))
 				and (@IvaID=0 or @IvaID=a.IvaID or (@IvaID=100 and f.Name Is Null))
 				and (@IngBTypeID=0 or @IngBTypeID=a.IngBTypeID or (@IngBTypeID=100 and f.Name Is Null))
-				and (@GciaTypeID=0 or @GciaTypeID=a.GciaTypeID or (@GciaTypeID=100 and g.Name Is Null))
+				and (@GciaTypeID=0 or @GciaTypeID=a.GciaTypeID or (@GciaTypeID=1000 and g.Name Is Null))
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.Enabled=1
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
@@ -237,7 +237,7 @@ Begin
 					With (Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,PayTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
-						GciaTypeID tinyint,GciaInsc char(10),
+						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),OwnChecks bit,
 						AddressStreet varchar(80),CustPayID int,
@@ -333,7 +333,7 @@ Begin
 					With (CustomerID int,Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,PayTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
-						GciaTypeID tinyint,GciaInsc char(10),
+						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),
 						AddressStreet varchar(80),DaysFin int,
@@ -418,7 +418,7 @@ Begin
 					With (CustomerID int,Name varchar(50),Active bit,
 						CustTypeID tinyint,PayTypeID tinyint,
 						Cuit char(11),IvaID tinyint,CustPayID int,
-						GciaTypeID tinyint,GciaInsc char(10),
+						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),OwnChecks bit,
 						AddressStreet varchar(80),DaysFin int,

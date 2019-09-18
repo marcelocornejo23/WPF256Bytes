@@ -18,16 +18,16 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="GciaTypeID" 
-                    cntTabOrder="1" Key="Codigo:"
-                    valWidth="35" txtMaxLength="3"
-                    txtStringFormatEnabled="##" txtStringFormatDisabled="000;;###"     
+                    cntTabOrder="1" Key="Codigo:" 
+                    valWidth="35" txtMaxLength="3" cntIsGridQuery="true"   
+                    cntIsRequired="true" valBinding="True" 
+                    txtStringFormatEnabled="###" txtStringFormatDisabled="000;;###"     
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
                     Key="Nombre:" cntTabOrder="2"
                     cntIsGridQuery="true"     
                     valWidth="200" txtCharacterCasing="Upper" 
-                    cntIsRequired="true"     
-                    valBinding="True"      
+                    cntIsRequired="true" valBinding="True"      
                     Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
                     valBinding="true" 

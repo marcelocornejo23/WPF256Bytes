@@ -351,7 +351,7 @@
                         cntTabOrder="6"
                         valBinding="True"     
                         Style="{DynamicResource accGciaInscStyle}"/>
-                    <erp:ccCboInscGciasTypes Grid.Row="4" x:Name="GciaTypeID" 
+                    <erp:ccCboGciasRegimenes Grid.Row="4" x:Name="GciaTypeID" 
                         cntMargin="195,0,10,0"
                         cntTabOrder="7"
                         valBinding="true" 

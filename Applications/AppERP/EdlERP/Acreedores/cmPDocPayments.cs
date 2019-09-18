@@ -15,6 +15,8 @@ namespace EdlERP.Acreedores
         public int DocPtoRetIngB;
         public decimal AmountRetGcia;
         public decimal AmountRetIngB;
+        private int GciaTypeIDHonorarios = 116;
+        private int GciaInscIDExento = 3;
         #endregion
 
         #region Fields
@@ -96,7 +98,7 @@ namespace EdlERP.Acreedores
             AmountRetGcia = 0;
             decimal AmountGrav = 0;
             decimal Tasa = 0;
-            if (oSupplier.GciaInscID != 3)
+            if (oSupplier.GciaInscID != GciaInscIDExento)
             {
                 DateTime ExcIni = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcIni);
                 DateTime ExcEnd = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcEnd);
@@ -119,7 +121,7 @@ namespace EdlERP.Acreedores
                         enParGanancias ParGcias = new enParGanancias();
                         foreach (enParGanancias item in ParGanancias.Where(x => x.GciaTypeID == oSupplier.GciaTypeID & x.GciaInscID == oSupplier.GciaInscID))
                         {
-                            if (oSupplier.GciaTypeID < 3)
+                            if (oSupplier.GciaTypeID != GciaTypeIDHonorarios)
                             {
                                 ParGcias = item;
                                 break;
