@@ -5297,7 +5297,7 @@ namespace AppERP.Reports.Contabilidad {
             
             private global::System.Data.DataColumn columnComprobanteCodigo;
             
-            private global::System.Data.DataColumn columnCombrobanteFecha;
+            private global::System.Data.DataColumn columnComprobanteFecha;
             
             private global::System.Data.DataColumn columnComprobanteNumero;
             
@@ -5380,9 +5380,9 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn CombrobanteFechaColumn {
+            public global::System.Data.DataColumn ComprobanteFechaColumn {
                 get {
-                    return this.columnCombrobanteFecha;
+                    return this.columnComprobanteFecha;
                 }
             }
             
@@ -5577,7 +5577,7 @@ namespace AppERP.Reports.Contabilidad {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtSicoreRow AdddtSicoreRow(
                         int ComprobanteCodigo, 
-                        System.DateTime CombrobanteFecha, 
+                        System.DateTime ComprobanteFecha, 
                         string ComprobanteNumero, 
                         decimal ComprobanteImporte, 
                         int CodigoImpuesto, 
@@ -5600,7 +5600,7 @@ namespace AppERP.Reports.Contabilidad {
                 dtSicoreRow rowdtSicoreRow = ((dtSicoreRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ComprobanteCodigo,
-                        CombrobanteFecha,
+                        ComprobanteFecha,
                         ComprobanteNumero,
                         ComprobanteImporte,
                         CodigoImpuesto,
@@ -5643,7 +5643,7 @@ namespace AppERP.Reports.Contabilidad {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
                 this.columnComprobanteCodigo = base.Columns["ComprobanteCodigo"];
-                this.columnCombrobanteFecha = base.Columns["CombrobanteFecha"];
+                this.columnComprobanteFecha = base.Columns["ComprobanteFecha"];
                 this.columnComprobanteNumero = base.Columns["ComprobanteNumero"];
                 this.columnComprobanteImporte = base.Columns["ComprobanteImporte"];
                 this.columnCodigoImpuesto = base.Columns["CodigoImpuesto"];
@@ -5670,8 +5670,8 @@ namespace AppERP.Reports.Contabilidad {
             private void InitClass() {
                 this.columnComprobanteCodigo = new global::System.Data.DataColumn("ComprobanteCodigo", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteCodigo);
-                this.columnCombrobanteFecha = new global::System.Data.DataColumn("CombrobanteFecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnCombrobanteFecha);
+                this.columnComprobanteFecha = new global::System.Data.DataColumn("ComprobanteFecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteFecha);
                 this.columnComprobanteNumero = new global::System.Data.DataColumn("ComprobanteNumero", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobanteNumero);
                 this.columnComprobanteImporte = new global::System.Data.DataColumn("ComprobanteImporte", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -9987,17 +9987,17 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public System.DateTime CombrobanteFecha {
+            public System.DateTime ComprobanteFecha {
                 get {
                     try {
-                        return ((global::System.DateTime)(this[this.tabledtSicore.CombrobanteFechaColumn]));
+                        return ((global::System.DateTime)(this[this.tabledtSicore.ComprobanteFechaColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'CombrobanteFecha\' in table \'dtSicore\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteFecha\' in table \'dtSicore\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtSicore.CombrobanteFechaColumn] = value;
+                    this[this.tabledtSicore.ComprobanteFechaColumn] = value;
                 }
             }
             
@@ -10319,14 +10319,14 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsCombrobanteFechaNull() {
-                return this.IsNull(this.tabledtSicore.CombrobanteFechaColumn);
+            public bool IsComprobanteFechaNull() {
+                return this.IsNull(this.tabledtSicore.ComprobanteFechaColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetCombrobanteFechaNull() {
-                this[this.tabledtSicore.CombrobanteFechaColumn] = global::System.Convert.DBNull;
+            public void SetComprobanteFechaNull() {
+                this[this.tabledtSicore.ComprobanteFechaColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

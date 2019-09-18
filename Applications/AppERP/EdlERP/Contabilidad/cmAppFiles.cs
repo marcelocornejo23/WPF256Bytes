@@ -620,7 +620,7 @@ namespace EdlERP.Contabilidad
         {
             DateFolderType = "M";
             DecimalSeparator = ",";
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoComprobante", MaxLength = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteCodigo", MaxLength = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteFecha", MaxLength = 10, Format = "ddMMyyyy" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteImporte", MaxLength = 16, DecimalPrecision=2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoImpuesto", MaxLength = 3, Format = "Z" });
