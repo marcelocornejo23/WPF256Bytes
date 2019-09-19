@@ -78,6 +78,8 @@ namespace EdlERP
         private bool _isdefault;
         private string _accacrid;
         private string _accacrname;
+        private int _gciatypeid;
+        private string _gciatypename;
         private int _ordnum;
 
         #region Properties
@@ -105,6 +107,16 @@ namespace EdlERP
         {
             get { return _accacrname; }
             set { _accacrname = value; RaisePropertyChanged("AccAcrName"); }
+        }
+        public int GciaTypeID
+        {
+            get { return _gciatypeid; }
+            set { _gciatypeid = value; RaisePropertyChanged("GciaTypeID"); }
+        }
+        public string GciaTypeName
+        {
+            get { return _gciatypename; }
+            set { _gciatypename = value; RaisePropertyChanged("GciaTypeName"); }
         }
         public int OrdNum
         {

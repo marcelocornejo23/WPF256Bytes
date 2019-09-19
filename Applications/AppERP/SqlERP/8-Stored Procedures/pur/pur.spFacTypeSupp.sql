@@ -55,7 +55,8 @@ Begin
 		If @EntityID=0
 			Select SupplierID=0,a.FacTypeID,a.Name,
 				a.InvTypeID,InvTypeName=isnull(b.Name,''),
-				AccAcrID='',AccAcrName='',a.Active,IsDefault=0,OrdNum=0
+				AccAcrID='',AccAcrName='',GciaTypeID=0,GciaTypeName='',
+				a.Active,IsDefault=0,OrdNum=0
 				From [pur].[FacTypes] a
 				Left Outer Join [pur].[InvTypes] b On a.InvTypeID=b.InvTypeID
 		Else
@@ -63,6 +64,8 @@ Begin
 				InvTypeID=isnull(b.InvTypeID,0),InvTypeName=isnull(b.Name,''),
 				AccAcrID=case when a.AccAcrID='' then b.AccAcrID else a.AccAcrID end,
 				AccAcrName=isnull(d.Name,''),
+				GciaTypeID=case when a.GciaTypeID=0 then e.GciaTypeID else a.GciaTypeID end,
+				GciaTypeName=isnull(f.Name,''),
 				Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
 				a.IsDefault,a.OrdNum
 				From [pur].[FacTypeSupp] a
@@ -70,6 +73,9 @@ Begin
 				Left Outer Join [pur].[InvTypes] c On b.InvTypeID=c.InvTypeID
 				Left Outer Join [acc].[Accounts] d 
 					On case when a.AccAcrID='' then b.AccAcrID else a.AccAcrID end=d.AccountID
+				Left Outer Join [pur].[Suppliers] e On e.SupplierID=@EntityID
+				Left Outer Join [acc].[GciasRegimenes] f 
+					On case when a.GciaTypeID=0 then e.GciaTypeID else a.GciaTypeID end=f.GciaTypeID
 				Where a.SupplierID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try
@@ -94,11 +100,16 @@ Begin
 	Begin Try
 		Select a.SupplierID,a.FacTypeID,FacTypeName=isnull(b.Name,''),
 			a.AccAcrID,AccAcrName=isnull(c.Name,''),
+			GciaTypeID=case when a.GciaTypeID=0 then e.GciaTypeID else a.GciaTypeID end,
+			GciaTypeName=isnull(f.Name,''),
 			Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
 			a.IsDefault,a.OrdNum
 			From [pur].[FacTypeSupp] a
 			Left Outer Join [pur].[FacTypes] b On a.FacTypeID=b.FacTypeID
 			Left Outer Join [acc].[Accounts] c On a.AccAcrID=c.AccountID
+				Left Outer Join [pur].[Suppliers] e On e.SupplierID=@EntityID
+				Left Outer Join [acc].[GciasRegimenes] f 
+					On case when a.GciaTypeID=0 then e.GciaTypeID else a.GciaTypeID end=f.GciaTypeID
 			Where a.SupplierID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try
@@ -133,20 +144,21 @@ Begin
 						From OpenXml (@iDoc,@XmlPath,2) 
 						With (FacTypeID int) )
 			Update [pur].[FacTypeSupp]
-				Set Active=x.Active,IsDefault=x.IsDefault,AccAcrID=x.AccAcrID,
+				Set Active=x.Active,IsDefault=x.IsDefault,
+					AccAcrID=x.AccAcrID,GciaTypeID=x.GciaTypeID,
 					OrdNum=x.OrdNum,UpdUser=@UserLog,UpdDate=getdate()
 				From [pur].[FacTypeSupp] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (FacTypeID int,Active bit,IsDefault bit,
-						AccAcrID char(7),OrdNum tinyint) x
+						AccAcrID char(7),GciaTypeID int,OrdNum tinyint) x
 				Where a.SupplierID=@EntityID and a.FacTypeID=x.FacTypeID
 			Insert Into [pur].[FacTypeSupp]
-				(SupplierID,FacTypeID,Active,IsDefault,AccAcrID,OrdNum,UpdUser)
+				(SupplierID,FacTypeID,Active,IsDefault,AccAcrID,GciaTypeID,OrdNum,UpdUser)
 				Select @EntityID,x.FacTypeID,x.Active,x.IsDefault,
-					isnull(x.AccAcrID,''),isnull(x.OrdNum,0),@UserLog
+					isnull(x.AccAcrID,''),isnull(x.GciaTypeID,0),isnull(x.OrdNum,0),@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (EntityID int,FacTypeID int,Active bit,IsDefault bit,
-						AccAcrID char(7),OrdNum tinyint) x
+						AccAcrID char(7),GciaTypeID int,OrdNum tinyint) x
 					Left Outer Join [pur].[FacTypeSupp] y On 
 						@EntityID=y.SupplierID and x.FacTypeID=y.FacTypeID
 					Where y.SupplierID Is Null

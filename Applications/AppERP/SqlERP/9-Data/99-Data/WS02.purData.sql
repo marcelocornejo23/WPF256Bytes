@@ -29,7 +29,7 @@ Delete From [pur].[Suppliers]
 Set Identity_Insert [pur].[Suppliers] On
 Insert Into [pur].[Suppliers]
 	(SupplierID,Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
-		PayTypeID,DaysExp,DaysFin,GciaTypeID,GciaInsc,IngBTypeID,
+		PayTypeID,DaysExp,GciaTypeID,GciaInsc,IngBTypeID,
 		IngBInsc,AccDeuID,AccAcrID,
 		Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 		AddressNumber,AddressFloor,AddressNote,CityID,
@@ -37,7 +37,7 @@ Insert Into [pur].[Suppliers]
 		Note,Discount1,Discount2,DiscFinc,
 		VacationsDateIni,VacationsDateEnd,CreUser,CreDate)
 	Select SupplierID,Name,Active,AdmDoc=0,SuppTypeID,TaxName,Cuit,IvaID,
-		PayTypeID=1,DaysExp,DaysFin=0,GciaTypeID=GciaType,GciaInsc='',
+		PayTypeID=1,DaysExp,GciaTypeID=GciaType,GciaInsc='',
 		IngBTypeID=RetIBType,IngBInsc='',
 		AccDeuID=AccountDeuID,AccAcrID=AccountAcrID,
 		Cai,CaiExp,BankID=0,BankAccount='',CBU='',AddressStreet=Address,

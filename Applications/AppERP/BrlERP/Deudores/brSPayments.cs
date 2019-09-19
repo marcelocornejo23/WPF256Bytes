@@ -1,4 +1,4 @@
-﻿    using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Configuration;
@@ -73,7 +73,7 @@ namespace BrlERP.Deudores
         #endregion
 
         #region GetTaxes
-        public void GetTaxes(Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook> oCollection, 
+        public void GetTaxes(Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook> oCollection,
             int EntityID, int DocID, string UserLog)
         {
             Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgTaxesBook>();
@@ -136,7 +136,7 @@ namespace BrlERP.Deudores
         #endregion
 
         #region GetAccountsPen
-        public void GetAccountsPen(Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices> oCollection, 
+        public void GetAccountsPen(Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices> oCollection,
             int CustomerID, int DocID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Finanzas.dgInvoices> oColPagado = new List<EdlERP.Finanzas.dgInvoices>();
@@ -155,7 +155,7 @@ namespace BrlERP.Deudores
                     bool addItem = true;
                     foreach (EdlERP.Finanzas.dgInvoices item in oColPagado)
                     {
-                        if(item.DocID==oEntity.DocID)
+                        if (item.DocID == oEntity.DocID)
                         {
                             addItem = false;
                             break;
@@ -167,7 +167,7 @@ namespace BrlERP.Deudores
                         oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                         oEntity.EntityName = dr["EntityName"].ToString().Trim();
                         oEntity.Note = "";
-                            //dr["Note"].ToString().Trim();
+                        //dr["Note"].ToString().Trim();
                         oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                         oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
                         oEntity.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FinDate"]);
@@ -181,7 +181,7 @@ namespace BrlERP.Deudores
                 }
                 oEntities.AddRange(oColPagado);
                 oCollection.Clear();
-                oCollection.AddRange(oEntities.OrderBy(x => x.ExpDate).ThenBy(x=>x.Doc));
+                oCollection.AddRange(oEntities.OrderBy(x => x.ExpDate).ThenBy(x => x.Doc));
             }
             catch (Exception ex)
             {
@@ -207,7 +207,7 @@ namespace BrlERP.Deudores
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.Note = "";
-                        //dr["Note"].ToString().Trim();
+                    //dr["Note"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
                     oEntity.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FinDate"]);

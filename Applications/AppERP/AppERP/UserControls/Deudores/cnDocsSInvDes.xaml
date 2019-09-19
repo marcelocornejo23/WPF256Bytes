@@ -171,12 +171,6 @@
                             Key="Dto Financiero:" lblWidth="75"    
                             cntTabOrder="8" valBinding="True"  
                             Style="{DynamicResource wpfDisc2DecStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="1" x:Name="DaysFin" 
-                            cntTabOrder="4" Key="Vto.:" lblWidth="30"
-                            valBinding="True" valWidth="30" txtMaxLength="3"
-                            txtStringFormatEnabled="###" cntMargin="140,0,0,0"
-                            txtStringFormatDisabled="###;;###"  
-                            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     </Grid>
                     <cc:ccPopupExpander Margin="20,0,0,0" Grid.Column="1"
                         CntMain="AppERP.cnStdDocStd,AppERP"  

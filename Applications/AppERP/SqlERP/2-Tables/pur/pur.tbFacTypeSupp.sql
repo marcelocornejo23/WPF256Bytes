@@ -24,6 +24,7 @@ CREATE TABLE [pur].[FacTypeSupp](
 	[Active] [dbo].[Active],
 	IsDefault [bit] NOT NULL DEFAULT(0),
 	[AccAcrID] [acc].[AccountID] NOT NULL,
+	[GciaTypeID] [int] NOT NULL,
 	[OrdNum] [tinyint] NOT NULL DEFAULT(99),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],

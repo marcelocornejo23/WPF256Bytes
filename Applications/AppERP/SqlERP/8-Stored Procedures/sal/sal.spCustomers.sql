@@ -68,17 +68,18 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Declare @Source varchar(100),@Columns varchar(600),@Sql varchar(3000)
+		Declare @Source varchar(100),@Columns varchar(1000),@Sql varchar(4000)
 		Declare @Filter varchar(200)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions]('''+@UserLog+'''))'
 		Set @Source='[sal].[vCustomers]'
-		Set @Columns='CustomerID,name,active,enabled,admdoc,CustTypeID,paytypeid,daysexp,
-			daysfin,taxname,cuit,ivaid,gciatypeid,gciainsc,ingbtypeid,ingbinsc,
+		Set @Columns='CustomerID,name,active,enabled,admdoc,CustTypeID,
+			paytypeid,paymethid,daysval,daysexp,discexp,daysfin,discfin,
+			taxname,cuit,ivaid,gciatypeid,gciainsc,ingbtypeid,ingbinsc,
 			accdeuid,accacrid,addressstreet,addressnumber,addressfloor,addressnote,
 			postalcode,cityid,cityname,citypostalcode,provcode,provincename,email,
 			phone,fax,contact,schedule,note,upduser,upddate,creuser,credate,
-			accdeuname,accacrname,discount1,discount2,discfinc,ownchecks,
+			accdeuname,accacrname,discount1,discount2,discountg,fdiscount,ownchecks,
 			vacations,vacationsdateini,vacationsdateend,noteinv,custpayid,custpayname,
-			limcredctr,limcredinv,limcredval,limcredday,ivaname,paytypename' 
+			limcredctr,limcredinv,limcredval,limcredday,ivaname,paytypename,paymethname' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -109,12 +110,13 @@ Begin
 		Select a.CustomerID,a.Name,a.Active,a.AdmDoc,a.TaxName,
 			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
 			a.Email,a.Phone,a.Fax,a.Contact,a.Schedule,a.Note,
-			a.Discount1,a.Discount2,a.DiscFinc,a.OwnChecks,
+			a.Discount1,a.Discount2,a.DiscountG,a.FDiscount,a.OwnChecks,
 			a.VacationsDateIni,a.VacationsDateEnd,
 			a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,a.NoteInv,
 			a.CustTypeID,CustTypeName=isnull(b.Name,'SIN ASIGNAR'),a.PostalCode,
-			a.PayTypeID,PayTypeName=isnull(c.Name,'SIN ASIGNAR'),a.DaysExp,a.DaysFin,a.CityID,
-			CityName=isnull(d.Name,'SIN ASIGNAR'),CityPostalCode=isnull(d.PostalCode,''),
+			a.PayTypeID,PayTypeName=isnull(c.Name,'SIN ASIGNAR'),a.PayMethID,a.DaysVal,
+			a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,
+			a.CityID,CityName=isnull(d.Name,'SIN ASIGNAR'),CityPostalCode=isnull(d.PostalCode,''),
 			ProvCode=isnull(d.ProvCode,''),ProvinceName=isnull(d.ProvinceName,'SIN ASIGNAR'),
 			a.IvaID,IvaName=isnull(e.Name,'SIN ASIGNAR'),a.Cuit,
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,'SIN ASIGNAR'),
@@ -189,38 +191,43 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[Customers]
-				(Name,Active,AdmDoc,CustTypeID,PayTypeID,DaysExp,DaysFin,
+				(Name,Active,AdmDoc,CustTypeID,PayTypeID,PayMethID,
+					DaysVal,DaysExp,DiscExp,DaysFin,DiscFin,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AccDeuID,AccAcrID,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
-					Discount1,Discount2,DiscFinc,OwnChecks,
+					Discount1,Discount2,DiscountG,FDiscount,OwnChecks,
 					VacationsDateIni,VacationsDateEnd,NoteInv,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,CreUser)
-				Select Name,Active,AdmDoc,CustTypeID,PayTypeID,DaysExp,DaysFin,
+				Select Name,Active,AdmDoc,CustTypeID,PayTypeID,PayMethID,
+					DaysVal,DaysExp,DiscExp,DaysFin,DiscFin,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AccDeuID,AccAcrID,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
-					Discount1,Discount2,DiscFinc,OwnChecks,
+					Discount1,Discount2,DiscountG,FDiscount,OwnChecks,
 					VacationsDateIni,VacationsDateEnd,NoteInv,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,PayTypeID tinyint,
+						PayMethID tinyint,DaysVal int,
+						DaysExp int,DiscExp smallmoney,
+						DaysFin int,DiscFin smallmoney,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),OwnChecks bit,
 						AddressStreet varchar(80),NoteInv varchar(250),
-						AddressNumber varchar(10),DaysExp int,DaysFin int,
+						AddressNumber varchar(10),
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),CustPayID int,
 						Contact varchar(200),Schedule varchar(200),
-						Discount1 decimal,Discount2 decimal,DiscFinc decimal,
-						VacationsDateIni date,VacationsDateEnd date,
+						Discount1 decimal,Discount2 decimal,DiscountG decimal,
+						FDiscount bit,VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
@@ -269,18 +276,22 @@ Begin
 			Update [sal].[Customers]
 				Set Name=x.Name,Active=x.Active,AdmDoc=x.AdmDoc,
 					CustTypeID=x.CustTypeID,PayTypeID=x.PayTypeID,
-					TaxName=x.TaxName,Cuit=x.Cuit,DaysExp=x.DaysExp,
+					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
+					DaysExp=x.DaysExp,DiscExp=x.DiscExp,
+					DaysFin=x.DaysFin,DiscFin=x.DiscFin,
+					TaxName=x.TaxName,Cuit=x.Cuit,
 					IvaID=x.IvaID,GciaTypeID=x.GciaTypeID,
 					GciaInsc=x.GciaInsc,IngBTypeID=x.IngBTypeID,
 					IngBInsc=x.IngBInsc,AccDeuID=x.AccDeuID,
-					AccAcrID=x.AccAcrID,DiscFinc=x.DiscFinc,
-					AddressStreet=x.AddressStreet,DaysFin=x.DaysFin,
+					AccAcrID=x.AccAcrID,
+					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,CustPayID=x.CustPayID,
 					AddressFloor=x.AddressFloor,NoteInv=x.NoteInv,
 					CityID=x.CityID,PostalCode=x.PostalCode,
 					Phone=x.Phone,Fax=x.Fax,Contact=x.Contact,
 					Schedule=x.Schedule,Note=x.Note,OwnChecks=x.OwnChecks,
 					Discount1=x.Discount1,Discount2=x.Discount2,
+					DiscountG=x.DiscountG,FDiscount=x.FDiscount,
 					VacationsDateIni=x.VacationsDateIni,
 					VacationsDateEnd=x.VacationsDateEnd,
 					LimCredCtr=x.LimCredInv,LimCredInv=x.LimCredInv,
@@ -290,19 +301,22 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CustomerID int,Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,PayTypeID tinyint,
+						PayMethID tinyint,DaysVal int,
+						DaysExp int,DiscExp smallmoney,
+						DaysFin int,DiscFin smallmoney,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),OwnChecks bit,
-						AddressStreet varchar(80),DaysFin int,
-						AddressNumber varchar(10),DaysExp int,
+						AddressStreet varchar(80),
+						AddressNumber varchar(10),
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,CustPayID int,
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),NoteInv varchar(250),
 						Contact varchar(200),Schedule varchar(200),
-						Discount1 decimal,Discount2 decimal,DiscFinc decimal,
-						VacationsDateIni date,VacationsDateEnd date,
+						Discount1 decimal,Discount2 decimal,DiscountG decimal,
+						FDiscount bit,VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int) x
 				Where a.CustomerID=x.CustomerID	
 			Set @Flag=@@Rowcount
@@ -350,16 +364,20 @@ Begin
 			Update [sal].[Customers]
 				Set Name=x.Name,Active=x.Active,
 					CustTypeID=x.CustTypeID,PayTypeID=x.PayTypeID,
-					Cuit=x.Cuit,DaysExp=x.DaysExp,OwnChecks=x.OwnChecks,
+					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
+					DaysExp=x.DaysExp,DiscExp=x.DiscExp,
+					DaysFin=x.DaysFin,DiscFin=x.DiscFin,
+					Cuit=x.Cuit,OwnChecks=x.OwnChecks,
 					IvaID=x.IvaID,GciaTypeID=x.GciaTypeID,
 					GciaInsc=x.GciaInsc,IngBTypeID=x.IngBTypeID,
 					IngBInsc=x.IngBInsc,AccDeuID=isnull(x.AccDeuID,''),
-					AccAcrID=isnull(x.AccAcrID,''),DiscFinc=x.DiscFinc,
-					AddressStreet=x.AddressStreet,DaysFin=x.DaysFin,
+					AccAcrID=isnull(x.AccAcrID,''),
+					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,
 					AddressFloor=x.AddressFloor,Phone=x.Phone,
 					CityID=x.CityID,PostalCode=x.PostalCode,
 					Discount1=x.Discount1,Discount2=x.Discount2,
+					DiscountG=x.DiscountG,FDiscount=x.FDiscount,
 					VacationsDateIni=x.VacationsDateIni,
 					VacationsDateEnd=x.VacationsDateEnd,
 					LimCredCtr=x.LimCredInv,LimCredInv=x.LimCredInv,
@@ -369,17 +387,20 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CustomerID int,Name varchar(50),Active bit,
 						CustTypeID tinyint,PayTypeID tinyint,
+						PayMethID tinyint,DaysVal int,
+						DaysExp int,DiscExp smallmoney,
+						DaysFin int,DiscFin smallmoney,
 						Cuit char(11),IvaID tinyint,CustPayID int,
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),OwnChecks bit,
-						AddressStreet varchar(80),DaysFin int,
-						AddressNumber varchar(10),DaysExp int,
+						AddressStreet varchar(80),
+						AddressNumber varchar(10),
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
 						PostalCode char(8),Phone varchar(200),
-						Discount1 decimal,Discount2 decimal,DiscFinc decimal,
-						VacationsDateIni date,VacationsDateEnd date,
+						Discount1 decimal,Discount2 decimal,DiscountG decimal,
+						FDiscount bit,VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int) x
 				Where a.CustomerID=x.CustomerID	
 			Set @Flag=@@Rowcount

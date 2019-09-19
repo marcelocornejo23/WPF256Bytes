@@ -58,6 +58,8 @@ namespace BrlERP.Acreedores
                     oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
                     oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
+                    oEntity.GciaTypeID = Convert.ToInt32(dr["GciaTypeID"].ToString());
+                    oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
                     oEntity.OrdNum = Convert.ToInt32(dr["OrdNum"].ToString());
                     oEntities.Add(oEntity);
                 }

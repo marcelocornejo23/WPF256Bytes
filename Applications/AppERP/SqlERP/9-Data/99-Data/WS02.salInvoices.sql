@@ -12,13 +12,13 @@ Update WS02.ERP256Bytes.Sales.Invoices Set TasIva=18
 From WS02.ERP256Bytes.Sales.Invoices where tasiva=19
 Insert Into sal.Invoices 
 	(DocID,DocTyp,Doc,InvTypeID,FacTypeID,DocLet,DocPto,DocNum,Trans,
-		DocDate,ExpDate,FinDate,CustomerID,CustPayID,PayTypeID,Amount,
+		DocDate,ExpDate,CustomerID,CustPayID,PayTypeID,Amount,
 		AmountGrav,AmountNGra,AmountIva,IvaTasas,AmountPIva,AmountPIBr,
 		AmountPMun,AmountIInt,AmountOTri,AmountIFac,StdID,DocTypeID,
 		CreDate)
 	Select a.DocID,DocTyp='FV',a.Doc,InvTypeID=1,FacTypeID=1,
 		DocLet=a.DocL,DocPto=a.SucNo,DocNum=a.DocNo,a.Trans,
-		a.DocDate,ExpDate=a.DocVto,a.DocVto,a.CustomerID,a.CustPayID,a.PayTypeID,
+		a.DocDate,ExpDate=a.DocVto,a.CustomerID,a.CustPayID,a.PayTypeID,
 		a.Amount,AmountGrav=a.AmountGrav+a.AmountGDif,AmountNGrav=0,
 		AmountIva=a.AmountIva+a.AmountIDif,
 		IvaTasas=case when a.amountiva>0 and a.amountidif>0 then 2 

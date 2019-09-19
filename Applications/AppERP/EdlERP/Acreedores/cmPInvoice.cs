@@ -35,17 +35,22 @@ namespace EdlERP.Acreedores
         private int _trans;
         private DateTime _docdate;
         private DateTime _expdate;
+        private DateTime _findate;
         private DateTime _regdate;
         private DateTime _recdate;
-        private DateTime _findate;
         private int _supplierid;
         private string _suppliername;
         private string _provcode;
         private string _cityname;
         private int _supppayid;
         private int _paytypeid;
+        private int _paymethid;
+        private int _daysval;
         private int _daysexp;
+        private decimal _discexp;
         private int _daysfin;
+        private decimal _discfin;
+        private int _gciatypeid;
         private decimal _amount;
         private decimal _amountgrav;
         private decimal _amountngra;
@@ -59,6 +64,7 @@ namespace EdlERP.Acreedores
         private decimal _amountifac;
         private decimal _discount1;
         private decimal _discount2;
+        private decimal _discountg;
         private decimal _discfinc;
         private decimal _amountdiscf;
         private int _dociddiscf;
@@ -141,16 +147,6 @@ namespace EdlERP.Acreedores
                 RaisePropertyChanged("DaysExp");
             }
         }
-        public DateTime FinDate
-        {
-            get { return _findate; }
-            set
-            {
-                _findate = value;
-                RaisePropertyChanged("FinDate");
-                RaisePropertyChanged("DaysFin");
-            }
-        }
         public int DaysExp
         {
             get { return _daysexp; }
@@ -160,11 +156,25 @@ namespace EdlERP.Acreedores
                 if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
                 {
                     _expdate = _recdate.AddDays(_daysexp);
-                    _findate = _recdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
                 }
                 RaisePropertyChanged("DaysExp");
                 RaisePropertyChanged("ExpDate");
+            }
+        }
+        public decimal DiscExp
+        {
+            get { return _discexp; }
+            set
+            { _discexp = value; RaisePropertyChanged("DiscExp"); }
+        }
+        public DateTime FinDate
+        {
+            get { return _findate; }
+            set
+            {
+                _findate = value;
                 RaisePropertyChanged("FinDate");
+                RaisePropertyChanged("DaysFin");
             }
         }
         public int DaysFin
@@ -178,6 +188,17 @@ namespace EdlERP.Acreedores
                 RaisePropertyChanged("DaysFin");
                 RaisePropertyChanged("FinDate");
             }
+        }
+        public decimal DiscFin
+        {
+            get { return _discfin; }
+            set
+            { _discfin = value; RaisePropertyChanged("DiscFin"); }
+        }
+        public int GciaTypeID
+        {
+            get { return _gciatypeid; }
+            set { _gciatypeid = value; RaisePropertyChanged("GciaTypeID"); }
         }
         public int SupplierID
         {
@@ -208,6 +229,16 @@ namespace EdlERP.Acreedores
         {
             get { return _paytypeid; }
             set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
+        }
+        public int PayMethID
+        {
+            get { return _paymethid; }
+            set { _paymethid = value; RaisePropertyChanged("PayMethID"); }
+        }
+        public int DaysVal
+        {
+            get { return _daysval; }
+            set { _daysval = value; RaisePropertyChanged("DaysVal"); }
         }
         public decimal Amount
         {
@@ -335,6 +366,12 @@ namespace EdlERP.Acreedores
             get { return _discount2; }
             set
             { _discount2 = value; RaisePropertyChanged("Discount2"); }
+        }
+        public decimal DiscountG
+        {
+            get { return _discountg; }
+            set
+            { _discountg = value; RaisePropertyChanged("DiscountG"); }
         }
         public decimal DiscFinc
         {

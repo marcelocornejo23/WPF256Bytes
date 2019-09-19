@@ -62,7 +62,6 @@ namespace AppERP
                 def.ExpDate = DateTime.Now;
                 def.RegDate = DateTime.Now;
                 def.RecDate = DateTime.Now;
-                def.FinDate = DateTime.Now;
                 def.Cai = "";
                 def.CaiExp = new DateTime(2001, 01, 01);
                 _oNewContext = def;
@@ -88,10 +87,14 @@ namespace AppERP
                     obj.Note = oSupplier.NoteInv;
                     obj.Discount1 = oSupplier.Discount1;
                     obj.Discount2 = oSupplier.Discount2;
-                    obj.DiscFinc = oSupplier.DiscFinc;
+                    obj.DiscountG = oSupplier.DiscountG;
                     obj.PayTypeID = oSupplier.PayTypeID;
+                    obj.PayMethID = oSupplier.PayMethID;
+                    obj.DaysVal = oSupplier.DaysVal;
                     obj.DaysExp = oSupplier.DaysExp;
+                    obj.DiscExp = oSupplier.DiscExp;
                     obj.DaysFin = oSupplier.DaysFin;
+                    obj.DiscFin = oSupplier.DiscFin;
                     obj.ExpDate = obj.RecDate.AddDays(oSupplier.DaysExp);
                     obj.FinDate = obj.RecDate.AddDays(oSupplier.DaysFin == 0 ? oSupplier.DaysExp : oSupplier.DaysFin);
                     obj.Cai = oSupplier.Cai;

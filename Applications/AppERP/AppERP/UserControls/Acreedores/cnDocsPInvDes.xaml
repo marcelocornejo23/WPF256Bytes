@@ -162,21 +162,6 @@
                             Key=" + "  lblWidth="20" cntTabOrder="3"
                             valBinding="True" cntMargin="140,0,0,0"     
                             Style="{DynamicResource wpfDisc2DecStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="1" x:Name="DiscFinc" 
-                            Key="Dto Financiero:" lblWidth="75"    
-                            cntTabOrder="8" valBinding="True"  
-                            Style="{DynamicResource wpfDisc2DecStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="1" x:Name="DaysFin" 
-                            cntTabOrder="4" Key="Vto.:" lblWidth="30"
-                            valBinding="True" valWidth="30" txtMaxLength="3"
-                            txtStringFormatEnabled="###" cntMargin="140,0,0,0"
-                            txtStringFormatDisabled="###;;###"  
-                            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                        <!--<cc:ccLblDatePicker Grid.Row="4" x:Name="FinDate" 
-                            Key="Vencimiento:" lblWidth="65"
-                            cntTabOrder="5" cntMargin="260,0,0,0"
-                            valBinding="True" cntIsReadOnly="True"
-                            Style="{DynamicResource wpfDateStyle}"/>-->
                     </Grid>
                     <cc:ccPopupExpander Margin="20,0,0,0" Grid.Column="1"
                         CntMain="AppERP.cnStdDocStd,AppERP"  

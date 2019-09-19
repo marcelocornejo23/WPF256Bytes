@@ -11,7 +11,7 @@ Insert Into [gen].[Documents]
 Set Identity_Insert [gen].[Documents] Off
 Insert Into pur.Invoices 
 	(DocID,DocTyp,Doc,InvTypeID,FacTypeID,DocLet,DocPto,DocNum,Trans,
-		DocDate,ExpDate,FinDate,SupplierID,SuppPayID,PayTypeID,Amount,
+		DocDate,ExpDate,SupplierID,SuppPayID,PayTypeID,Amount,
 		AmountGrav,AmountNGra,AmountIva,IvaTasas,AmountPIva,AmountPIBr,
 		AmountPMun,AmountIInt,AmountOTri,AmountIFac,StdID,
 		CreDate,RegDate)
@@ -19,7 +19,7 @@ Insert Into pur.Invoices
 		Doc=case when a.Doc='FS' then 'FC' else a.Doc end,
 		InvTypeID=1,FacTypeID=1,
 		DocLet=a.DocL,DocPto=a.SucNo,DocNum=a.DocNo,a.Trans,
-		a.DocDate,ExpDate=a.DocVto,a.DocVto,a.SupplierID,a.SuppPayID,PayTypeID=1,
+		a.DocDate,ExpDate=a.DocVto,a.SupplierID,a.SuppPayID,PayTypeID=1,
 		a.Amount,AmountGrav=a.AmountGrav+a.AmountGDif,AmountNGrav=0,
 		AmountIva=a.AmountIva+a.AmountIDif,
 		IvaTasas=case when a.amountiva>0 and a.amountidif>0 then 2 

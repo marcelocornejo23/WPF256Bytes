@@ -8,8 +8,9 @@ Create View [pur].[vInvoices]
 As
 	Select a.docid,a.doctyp,a.invtypeid,a.factypeid,
 		a.doclet,a.doc,a.docpto,a.docnum,a.trans,
-		a.docdate,a.expdate,a.regdate,a.recdate,a.findate,
-		a.Supplierid,a.SuppPayid,a.paytypeid,
+		a.docdate,a.expdate,a.findate,a.regdate,a.recdate,
+		a.Supplierid,a.SuppPayid,
+		a.paytypeid,a.paymethid,a.daysval,a.discexp,a.discfin,
 		SupplierName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
@@ -19,9 +20,10 @@ As
 			then datediff(dd,a.recdate,a.findate) else 0 end,
 		a.amount,a.amountgrav,a.amountngra,a.amountiva,a.ivatasas,
 		a.amountpiva,a.amountpibr,a.amountpmun,a.amountiint,
-		a.amountotri,a.amountifac,a.discount1,a.discount2,a.discfinc,
+		a.amountotri,a.amountifac,a.discountg,a.discfinc,
 		a.amountdiscf,a.dociddiscf,docdiscf=isnull(d.doc,''),a.purchaseorder,
 		a.cai,a.caiexp,a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,a.note,
+		GciaTypeID=case when a.GciaTypeID=0 then b.GciaTypeID else a.GciaTypeID end,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed
 		From [pur].[Invoices] a
 		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID

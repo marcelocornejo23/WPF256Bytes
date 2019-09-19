@@ -577,6 +577,7 @@ namespace AppERP
                 int Index = 0;
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
+                    // los importes siempre van en positivo inclusive en las notas de credito
                     string TipoAgente = "2";    //Retencion
                     string MotivoMovimiento = item.IngBTypeID == 2 ? "62" : "61";   // NoInscripto 62
                     string ComprobanteTipo = "R";
@@ -591,9 +592,9 @@ namespace AppERP
                         ComprobanteTipo.PadRight(6),
                         item.DocLet,
                         Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8),
-                        item.AmountGrav,
+                        item.AmountGrav < 0 ? item.AmountGrav * -1 : item.AmountGrav,
                         item.Tasa,
-                        item.AmountTax,
+                        item.AmountTax < 0 ? item.AmountTax * -1 : item.AmountTax,
                         Anulacion,
                         ConvenioMultilateral);
                     Index++;

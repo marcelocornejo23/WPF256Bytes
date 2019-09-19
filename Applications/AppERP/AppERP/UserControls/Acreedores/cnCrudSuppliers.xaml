@@ -241,11 +241,6 @@
                         cntTabOrder="3"
                         valBinding="True" cntMargin="310,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="DaysFin" 
-                        cntTabOrder="4" Key="Bonificacion (Dias):" 
-                        valBinding="True" valWidth="30" txtMaxLength="3"
-                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="DiscFinc" 
                         Key="Descuento Financiero:" lblWidth="115"    
                         cntTabOrder="3"
@@ -277,7 +272,7 @@
                             DataGridRowDelete="dtgFacTypes_DataGridRowDelete"                                   
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
-                            <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="210" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="180" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding FacTypeName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -307,6 +302,20 @@
                                             SelectedValuePath="IdStr" DisplayMemberPath="Name"
                                             SelectedValue="{Binding Path=AccAcrID, Mode=TwoWay, 
                                             UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
+                            <cc:dgTemplateColumn Header="GCIA" Width="30">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding GciaTypeID, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgTextBoxInteger MaxLength="3"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                    Text="{Binding Path=GciaTypeID, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

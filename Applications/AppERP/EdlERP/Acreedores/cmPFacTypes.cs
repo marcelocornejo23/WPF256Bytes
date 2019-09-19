@@ -24,6 +24,8 @@ namespace EdlERP.Acreedores
         public string InvTypeName { get; set; }
         public string AccAcrID { get; set; }
         public string AccAcrName { get; set; }
+        public int GciaTypeID { get; set; }
+        public string GciaTypeName { get; set; }
         public int OrdNum { get; set; }
     }
     public class cmFacType : Edl256.cmCRUD

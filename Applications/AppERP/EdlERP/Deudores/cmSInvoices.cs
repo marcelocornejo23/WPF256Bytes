@@ -36,8 +36,13 @@ namespace EdlERP.Deudores
         private string _cityname;
         private int _custpayid;
         private int _paytypeid;
+        private int _paymethid;
+        private int _daysval;
         private int _daysexp;
+        private decimal _discexp;
         private int _daysfin;
+        private decimal _discfin;
+        private bool _fdiscount;
         private decimal _amount;
         private decimal _amountgrav;
         private decimal _amountngra;
@@ -51,11 +56,11 @@ namespace EdlERP.Deudores
         private decimal _amountifac;
         private decimal _discount1;
         private decimal _discount2;
+        private decimal _discountg;
         private decimal _discfinc;
         private int _cbtetipo;
         private string _cai;
         private DateTime _caiexp;
-        //private int _copies;
         private int _concepto;
         private DateTime _perserini;
         private DateTime _perserend;
@@ -66,6 +71,7 @@ namespace EdlERP.Deudores
         private string _gln;
         private string _ivaname;
         private string _paytypename;
+        private string _paymethname;
         private string _address;
         private string _postalcode;
         private string _provincename;
@@ -172,10 +178,27 @@ namespace EdlERP.Deudores
             {
                 _daysfin = value;
                 if (_docdate != null)
-                    _findate = _docdate.AddDays(_daysfin==0?_daysexp:_daysfin);
+                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
                 RaisePropertyChanged("DaysFin");
                 RaisePropertyChanged("FinDate");
             }
+        }
+        public decimal DiscExp
+        {
+            get { return _discexp; }
+            set
+            { _discexp = value; RaisePropertyChanged("DiscExp"); }
+        }
+        public decimal DiscFin
+        {
+            get { return _discfin; }
+            set
+            { _discfin = value; RaisePropertyChanged("DiscFin"); }
+        }
+        public bool FDiscount
+        {
+            get { return _fdiscount; }
+            set { _fdiscount = value; RaisePropertyChanged("FDiscount"); }
         }
         public int CustomerID
         {
@@ -207,6 +230,16 @@ namespace EdlERP.Deudores
         {
             get { return _paytypeid; }
             set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
+        }
+        public int PayMethID
+        {
+            get { return _paymethid; }
+            set { _paymethid = value; RaisePropertyChanged("PayMethID"); }
+        }
+        public int DaysVal
+        {
+            get { return _daysval; }
+            set { _daysval = value; RaisePropertyChanged("DaysVal"); }
         }
         public decimal Amount
         {
@@ -332,6 +365,12 @@ namespace EdlERP.Deudores
             set
             { _discount2 = value; RaisePropertyChanged("Discount2"); }
         }
+        public decimal DiscountG
+        {
+            get { return _discountg; }
+            set
+            { _discountg = value; RaisePropertyChanged("DiscountG"); }
+        }
         public decimal DiscFinc
         {
             get { return _discfinc; }
@@ -371,11 +410,7 @@ namespace EdlERP.Deudores
             get { return _caiexp; }
             set { _caiexp = value; RaisePropertyChanged("CaiExp"); }
         }
-        //public int Copies
-        //{
-        //    get { return _copies; }
-        //    set { _copies = value; RaisePropertyChanged("Copies"); }
-        //}
+
         public int Concepto
         {
             get { return _concepto; }
@@ -425,6 +460,11 @@ namespace EdlERP.Deudores
         {
             get { return _paytypename; }
             set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
+        }
+        public string PayMethName
+        {
+            get { return _paymethname; }
+            set { _paymethname = value; RaisePropertyChanged("PayMethName"); }
         }
         public string Address
         {

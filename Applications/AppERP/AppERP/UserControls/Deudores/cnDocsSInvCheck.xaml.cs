@@ -67,7 +67,6 @@ namespace AppERP
                 def.IvaTaxID = par.IvaTaxIDSal;
                 def.DocDate = DateTime.Now;
                 def.ExpDate = DateTime.Now;
-                def.FinDate = DateTime.Now;
                 def.Concepto = 2;
                 def.PerSerIni = DateTime.Now;
                 def.PerSerEnd = DateTime.Now;
@@ -116,10 +115,20 @@ namespace AppERP
                 obj.AccDeuName = oEntity.AccDeuName;
                 obj.Note = oEntity.NoteInv;
                 obj.PayTypeID = oEntity.PayTypeID;
+                obj.PayMethID = oEntity.PayMethID;
+                obj.DaysVal = oEntity.DaysVal;
                 obj.DaysExp = oEntity.DaysExp;
+                obj.DiscExp = oEntity.DiscExp;
                 obj.DaysFin = oEntity.DaysFin;
+                obj.DiscFin = oEntity.DiscFin;
                 obj.ExpDate = obj.DocDate.AddDays(oEntity.DaysExp);
                 obj.FinDate = obj.DocDate.AddDays(oEntity.DaysFin == 0 ? oEntity.DaysExp : oEntity.DaysFin);
+                obj.Discount1 = oEntity.Discount1;
+                obj.Discount2 = oEntity.Discount2;
+                obj.DiscountG = oEntity.DiscountG;
+                obj.PayTypeName = oEntity.PayTypeName;
+                obj.PayMethName = oEntity.PayMethName;
+                obj.FDiscount = oEntity.FDiscount;
                 obj.Cuit = oEntity.Cuit;
                 obj.IvaID = oEntity.IvaID;
                 obj.Address = oEntity.Address;
@@ -127,7 +136,6 @@ namespace AppERP
                 obj.PostalCode = oEntity.PostalCode;
                 obj.ProvinceName = oEntity.ProvinceName;
                 obj.IvaName = oEntity.IvaName;
-                obj.PayTypeName = oEntity.PayTypeName;
                 _CustIvaID = oEntity.IvaID;
                 GetDocNum(obj, oEntity.IvaID);
             }

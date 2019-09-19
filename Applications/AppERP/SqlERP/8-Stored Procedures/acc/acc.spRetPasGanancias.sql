@@ -40,43 +40,46 @@ Begin
 				and a.DocID<>@DocID
 				and a.StdID<>'A'
 		
-		If @AmountPayM=0
-			Begin
-				Select @AmountPayMD=sum(isnull(c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri-
-					case when c.AmountIva>0 then c.AmountIva when c.AmountIFac>0 then c.AmountIFac else
-						round(((c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri)/
-							(1+(case when d.GciaIvaM>0 then d.GciaIvaM else d.GciaIvaE end/100)))
-							*case when d.GciaIvaM>0 then d.GciaIvaM else d.GciaIvaE end/100,2) end,0)*
-						(b.Amount*100/c.Amount)/100)
-					From [pur].[Payments] a
-					Left Outer Join [pur].[AccRel] b On a.DocID=b.DocID 
-					Left Outer Join [pur].[Invoices] c On b.DocIDD=c.DocID
-					Left Outer Join [pur].[Suppliers] d On a.SupplierID=d.SupplierID
-					Where (a.SuppPayID=@EntityID or a.SuppPayID in 
-						(Select SuppPayID From [pur].[SubAccounts] Where SupplierID=
-							(Select SupplierID From [pur].[SubAccounts] Where SuppPayID=@EntityID)))
-						and a.DocDate>=@DateFirstCurrMonth
-						and a.DocDate<@DateFirstNextMonth
-						and a.DocID<>@DocID
-				Select @AmountPayMC=sum(isnull(c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri-
-					case when c.AmountIva>0 then c.AmountIva when c.AmountIFac>0 then c.AmountIFac else
-						round(((c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri)/
-							(1+(case when d.GciaIvaM>0 then d.GciaIvaM else d.GciaIvaE end/100)))
-							*case when d.GciaIvaM>0 then d.GciaIvaM else d.GciaIvaE end/100,2) end,0)*
-						(b.Amount*100/c.Amount)/100)
-					From [pur].[Payments] a
-					Left Outer Join [pur].[AccRel] b On a.DocID=b.DocID 
-					Left Outer Join [pur].[Invoices] c On b.DocIDC=c.DocID
-					Left Outer Join [pur].[Suppliers] d On a.SupplierID=d.SupplierID
-					Where (a.SuppPayID=@EntityID or a.SuppPayID in 
-						(Select SuppPayID From [pur].[SubAccounts] Where SupplierID=
-							(Select SupplierID From [pur].[SubAccounts] Where SuppPayID=@EntityID)))
-						and a.DocDate>=@DateFirstCurrMonth
-						and a.DocDate<@DateFirstNextMonth
-						and a.DocID<>b.DocIDC
-						and a.DocID<>@DocID
-				Set @AmountPayM=isnull(@AmountPayMD,0)-isnull(@AmountPayMC,0)
-			End
+		Select @AmountPayMD=sum(isnull(c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri-
+			case when c.AmountIva>0 then c.AmountIva when c.AmountIFac>0 then c.AmountIFac else
+				round(((c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri)/
+					(1+(case when d.GciaIvaM>0 then d.GciaIvaM else d.GciaIvaE end/100)))
+					*case when d.GciaIvaM>0 then d.GciaIvaM else d.GciaIvaE end/100,2) end,0)*
+				(b.Amount*100/c.Amount)/100)
+			From [pur].[Payments] a
+			Left Outer Join [pur].[AccRel] b On a.DocID=b.DocID 
+			Left Outer Join [pur].[Invoices] c On b.DocIDD=c.DocID
+			Left Outer Join [pur].[Suppliers] d On a.SupplierID=d.SupplierID
+			Left Outer Join [acc].[RetPasGanancias] z On a.DocID=z.DocID and z.StdID<>'A'
+			Where (a.SuppPayID=@EntityID or a.SuppPayID in 
+				(Select SuppPayID From [pur].[SubAccounts] Where SupplierID=
+					(Select SupplierID From [pur].[SubAccounts] Where SuppPayID=@EntityID)))
+				and a.DocDate>=@DateFirstCurrMonth
+				and a.DocDate<@DateFirstNextMonth
+				and a.DocID<>@DocID
+				and z.DocID is null
+		Select @AmountPayMC=sum(isnull(c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri-
+			case when c.AmountIva>0 then c.AmountIva when c.AmountIFac>0 then c.AmountIFac else
+				round(((c.Amount-c.AmountPIbr-c.AmountPMun-c.AmountPIva-c.AmountIInt-c.AmountOTri)/
+					(1+(case when d.GciaIvaM>0 then d.GciaIvaM else d.GciaIvaE end/100)))
+					*case when d.GciaIvaM>0 then d.GciaIvaM else d.GciaIvaE end/100,2) end,0)*
+				(b.Amount*100/c.Amount)/100)
+			From [pur].[Payments] a
+			Left Outer Join [pur].[AccRel] b On a.DocID=b.DocID 
+			Left Outer Join [pur].[Invoices] c On b.DocIDC=c.DocID
+			Left Outer Join [pur].[Suppliers] d On a.SupplierID=d.SupplierID
+			Left Outer Join [acc].[RetPasGanancias] z On a.DocID=z.DocID and z.StdID<>'A'
+			Where (a.SuppPayID=@EntityID or a.SuppPayID in 
+				(Select SuppPayID From [pur].[SubAccounts] Where SupplierID=
+					(Select SupplierID From [pur].[SubAccounts] Where SuppPayID=@EntityID)))
+				and a.DocDate>=@DateFirstCurrMonth
+				and a.DocDate<@DateFirstNextMonth
+				and a.DocID<>b.DocIDC
+				and a.DocID<>@DocID
+				and z.DocID is null
+
+
+		Set @AmountPayM=@AmountPayM+isnull(@AmountPayMD,0)-isnull(@AmountPayMC,0)
 
 		Select RetGciaID,GciaTypeID,GciaInscID,
 			MinimoNoImponible,MinimoRetencion,Tasa,EscalaMinimo,EscalaMaximo,EscalaMontoFijo,
@@ -93,6 +96,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Procedure [acc].[uspGetRetPasGanancias] 
 	(

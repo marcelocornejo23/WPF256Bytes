@@ -4,7 +4,9 @@ GO
 
 Create View [pur].[vSuppliers]
 As
-	Select a.supplierid,a.name,a.active,a.enabled,a.supptypeid,a.paytypeid,
+	Select a.supplierid,a.name,a.active,a.enabled,a.supptypeid,
+		a.paytypeid,a.paymethid,a.daysval,
+		a.daysexp,a.discexp,a.daysfin,a.discfin,
 		a.admdoc,a.taxname,a.cuit,a.ivaid,
 		a.gciatypeid,a.gciainsc,a.gciainscid,a.gciacomm,
 		a.gciaivae,a.gciaivam,a.gciaexcini,a.gciaexcend,a.gciaexcper,
@@ -19,7 +21,7 @@ As
 		a.email,a.phone,a.fax,a.contact,a.schedule,a.note,
 		a.upduser,a.upddate,a.creuser,a.credate,
 		AccDeuName=isnull(c.Name,''),AccAcrName=isnull(d.Name,''),
-		a.DaysExp,a.DaysFin,a.Discount1,a.Discount2,a.DiscFinc,
+		a.Discount1,a.Discount2,a.discountg,
 		Vacations=case when a.VacationsDateIni is not null and a.VacationsDateEnd is not null
 			and Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),a.VacationsDateIni,112)
 			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),a.VacationsDateEnd,112)

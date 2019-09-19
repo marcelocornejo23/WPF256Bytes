@@ -56,7 +56,7 @@ namespace BrlERP.Acreedores
                 EdlERP.General.dgMenFlag oComparativa = new EdlERP.General.dgMenFlag();
                 for (int i = 1; i < 15; i++)
                 {
-                    switch(i)
+                    switch (i)
                     {
                         case 1:
                             oComparativa.FlagENE = oPlazos.ENE + oPagos.ENE == 0 ? "white" : oPagos.ENE <= oPlazos.ENE ? "green" : oPagos.ENE - obj.LimCredDay <= oPlazos.ENE ? "yellow" : "red";
@@ -243,7 +243,7 @@ namespace BrlERP.Acreedores
                         vals.Imputado += valor;
                         oImputaciones.Add(new EdlERP.General.dgPaymentExp()
                         {
-                            LimCredDay=LimCredDay,
+                            LimCredDay = LimCredDay,
                             PayDate = item.PayDate,
                             PayNum = item.PayNum,
                             EntityID = item.EntityID,
