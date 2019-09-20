@@ -10,7 +10,7 @@ Create View [pur].[vQuoteRequests]
 As
 	Select a.docid,a.doctyp,a.stockid,a.invtypeid,a.factypeid,a.docdate,
 		a.Supplierid,a.LaboratoryID,a.Priority,
-		a.paytypeid,a.DaysExp,a.DaysFin,a.discfinc,a.DecPrice,
+		a.paytypeid,a.DaysExp,a.paymethid,a.daysval,a.discfinc,a.DecPrice,
 		SupplierName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),

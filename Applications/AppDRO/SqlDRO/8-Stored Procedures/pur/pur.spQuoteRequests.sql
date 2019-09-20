@@ -113,15 +113,15 @@ Begin
 			Declare @DocID int
 			Insert Into [pur].[QuoteRequests]
 				(StockID,InvTypeID,FacTypeID,SupplierID,
-					LaboratoryID,PayTypeID,DaysExp,DaysFin,DocDate,Priority,
+					LaboratoryID,PayTypeID,DaysExp,DocDate,Priority,
 					DiscFinc,DecPrice,Note,CreUser)
 				Select StockID,InvTypeID,FacTypeID,SupplierID,
-					LaboratoryID,PayTypeID,DaysExp,DaysFin,DocDate,Priority,
+					LaboratoryID,PayTypeID,DaysExp,DocDate,Priority,
 					DiscFinc,DecPrice,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (StockID int,InvTypeID tinyint,FacTypeID int,
 						SupplierID int,LaboratoryID int,DecPrice tinyint,
-						PayTypeID tinyint,DaysExp int,DaysFin int,
+						PayTypeID tinyint,DaysExp int,
 						DocDate smalldatetime,Priority tinyint,
 						DiscFinc smallmoney,Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())								
@@ -167,14 +167,14 @@ Begin
 				Set StockID=x.StockID,InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,
 					SupplierID=x.SupplierID,DecPrice=x.DecPrice,
 					LaboratoryID=x.LaboratoryID,PayTypeID=x.PayTypeID,
-					DaysExp=x.DaysExp,DaysFin=x.DaysFin,DocDate=x.DocDate,
+					DaysExp=x.DaysExp,DocDate=x.DocDate,
 					DiscFinc=x.DiscFinc,StdID=x.StdID,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[QuoteRequests] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,StockID int,InvTypeID tinyint,FacTypeID int,
 						SupplierID int,SuppPayID int,LaboratoryID int,
-						PayTypeID tinyint,DaysExp int,DaysFin int,DecPrice tinyint,
+						PayTypeID tinyint,DaysExp int,DecPrice tinyint,
 						DocDate smalldatetime,Priority tinyint,
 						Discount1 smallmoney,Discount2 smallmoney,
 						DiscFinc smallmoney,Note varchar(250),StdID char(1))  x

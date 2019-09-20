@@ -85,9 +85,7 @@ namespace AppDRO
                 obj.DiscFinc = oEntity.DiscFinc;
                 obj.PayTypeID = oEntity.PayTypeID;
                 obj.DaysExp = oEntity.DaysExp;
-                obj.DaysFin = oEntity.DaysFin;
                 obj.ExpDate = obj.DocDate.AddDays(oEntity.DaysExp);
-                obj.FinDate = obj.DocDate.AddDays(oEntity.DaysFin == 0 ? oEntity.DaysExp : oEntity.DaysFin);
                 obj.Cuit = oEntity.Cuit;
                 obj.IvaID = oEntity.IvaID;
                 obj.Address = oEntity.Address;

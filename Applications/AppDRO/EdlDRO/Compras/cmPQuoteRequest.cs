@@ -27,7 +27,6 @@ namespace EdlDRO.Compras
         private int _supppayid;
         private int _paytypeid;
         private int _daysexp;
-        private int _daysfin;
         private decimal _discount1;
         private decimal _discount2;
         private decimal _discfinc;
@@ -45,14 +44,6 @@ namespace EdlDRO.Compras
             set
             {
                 _daysexp = value; RaisePropertyChanged("DaysExp");
-            }
-        }
-        public int DaysFin
-        {
-            get { return _daysfin; }
-            set
-            {
-                _daysfin = value; RaisePropertyChanged("DaysFin");
             }
         }
         public int DecPrice

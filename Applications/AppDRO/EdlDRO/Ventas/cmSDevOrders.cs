@@ -28,7 +28,6 @@ namespace EdlDRO.Ventas
         private int _logagentid;
         private int _paytypeid;
         private int _daysexp;
-        private int _daysfin;
         private int _priority;
         private string _purchaseorder;
         private int _templateid;
@@ -78,14 +77,6 @@ namespace EdlDRO.Ventas
             set
             {
                 _daysexp = value; RaisePropertyChanged("DaysExp");
-            }
-        }
-        public int DaysFin
-        {
-            get { return _daysfin; }
-            set
-            {
-                _daysfin = value; RaisePropertyChanged("DaysFin");
             }
         }
         public int Priority

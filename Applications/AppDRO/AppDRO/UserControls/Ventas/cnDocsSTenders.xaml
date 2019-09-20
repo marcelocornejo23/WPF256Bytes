@@ -148,12 +148,6 @@
                             Key="Dto Financiero:" lblWidth="75"    
                             valBinding="True"  cntMargin="0,0,0,0"
                             Style="{DynamicResource wpfDisc2DecStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="0" x:Name="DaysFin" 
-                            cntTabOrder="4" Key="Vto:" lblWidth="30"
-                            valBinding="True" valWidth="30" txtMaxLength="3"
-                            txtStringFormatEnabled="###" cntMargin="135,0,15,0"
-                            txtStringFormatDisabled="###;;###"  
-                            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                         <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
                             Key="Stock:" lblWidth="75"
                             valBinding="true" cntMargin="0,0,0,0"

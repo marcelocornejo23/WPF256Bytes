@@ -78,7 +78,6 @@ namespace AppDRO
 
                     obj.PayTypeID = oCustomer.PayTypeID;
                     obj.DaysExp = oCustomer.DaysExp;
-                    obj.DaysFin = oCustomer.DaysFin;
                 }
                 else
                 {

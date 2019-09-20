@@ -41,7 +41,6 @@ namespace EdlDRO.Deudores
         public int DaysExp { get; set; }
         public decimal Discount1 { get; set; }
         public decimal Discount2 { get; set; }
-        public int DaysFin { get; set; }
         public decimal DiscFinc { get; set; }
         public int PListID { get; set; }
         public bool LimCredCtr { get; set; }
@@ -81,7 +80,6 @@ namespace EdlDRO.Deudores
         private int _daysexp;
         private decimal _discount1;
         private decimal _discount2;
-        private int _daysfin;
         private decimal _discfinc;
         private int _plistid;
         private bool? _limcredctr;
@@ -184,11 +182,6 @@ namespace EdlDRO.Deudores
         {
             get { return _discfinc; }
             set { _discfinc = value; RaisePropertyChanged("DiscFinc"); }
-        }
-        public int DaysFin
-        {
-            get { return _daysfin; }
-            set { _daysfin = value; RaisePropertyChanged("DaysFin"); }
         }
         public int PListID
         {

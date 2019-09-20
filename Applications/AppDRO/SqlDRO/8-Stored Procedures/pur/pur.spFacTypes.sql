@@ -55,7 +55,8 @@ Begin
 		If @EntityID=0
 			Select SupplierID=0,a.FacTypeID,a.Name,
 				a.InvTypeID,InvTypeName=isnull(b.Name,''),
-				AccAcrID='',AccAcrName='',a.Active,IsDefault=0,OrdNum=0,
+				AccAcrID='',AccAcrName='',GciaTypeID=0,GciaTypeName='',
+				a.Active,IsDefault=0,OrdNum=0,
 				DecPrice=2,DruPrice=0,UniPrice=0,EnabledPBase=0,
 				EnabledDisc1=1,EnabledDisc2=1,EnabledPrice=0
 				From [pur].[FacTypes] a
@@ -65,6 +66,8 @@ Begin
 				InvTypeID=isnull(b.InvTypeID,0),InvTypeName=isnull(b.Name,''),
 				AccAcrID=case when a.AccAcrID='' then b.AccAcrID else a.AccAcrID end,
 				AccAcrName=isnull(d.Name,''),
+				GciaTypeID=case when a.GciaTypeID=0 then e.GciaTypeID else a.GciaTypeID end,
+				GciaTypeName=isnull(f.Name,''),
 				Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
 				a.IsDefault,a.OrdNum,
 				b.DecPrice,b.DruPrice,b.UniPrice,b.EnabledPBase,
@@ -74,6 +77,9 @@ Begin
 				Left Outer Join [pur].[InvTypes] c On b.InvTypeID=c.InvTypeID
 				Left Outer Join [acc].[Accounts] d 
 					On case when a.AccAcrID='' then b.AccAcrID else a.AccAcrID end=d.AccountID
+				Left Outer Join [pur].[Suppliers] e On e.SupplierID=@EntityID
+				Left Outer Join [acc].[GciasRegimenes] f 
+					On case when a.GciaTypeID=0 then e.GciaTypeID else a.GciaTypeID end=f.GciaTypeID
 				Where a.SupplierID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try

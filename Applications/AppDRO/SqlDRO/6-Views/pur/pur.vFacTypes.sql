@@ -5,7 +5,7 @@ GO
 Create View [pur].[vFacTypes]
 As
 	Select a.FacTypeID,a.name,a.active,a.enabled,a.InvTypeID,
-		a.AccAcrID,AccAcrName=isnull(b.name,''),
+		a.AccAcrID,AccAcrName=isnull(b.name,''),a.GciaTypeID,
 		a.DecPrice,a.UniPrice,a.DruPrice,
 		a.EnabledPBase,a.EnabledDisc1,a.EnabledDisc2,a.EnabledPrice,
 		a.upduser,a.upddate,a.creuser,a.credate

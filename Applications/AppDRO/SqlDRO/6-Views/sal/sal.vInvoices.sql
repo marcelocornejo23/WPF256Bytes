@@ -13,30 +13,35 @@ As
 			then datediff(dd,a.docdate,a.expdate) else 0 end,
 		daysfin=case when a.docdate is not null and a.findate is not null 
 			then datediff(dd,a.docdate,a.findate) else 0 end,
-		a.customerid,a.custpayid,a.paytypeid,
-		a.spersonid,a.persale,a.perpaid,
+		a.customerid,a.custpayid,
+		a.paytypeid,a.paymethid,a.daysval,a.discexp,a.discfin,
 		CustomerName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
-		CityName=isnull(c.name,''),a.Printed,
+		CityName=isnull(c.name,''),
 		a.amount,a.amountgrav,a.amountngra,a.amountiva,a.ivatasas,
 		a.amountpiva,a.amountpibr,a.amountpmun,a.amountiint,
-		a.amountotri,a.amountifac,a.discount1,a.discount2,a.discfinc,
+		a.amountotri,a.amountifac,a.discountg,a.discfinc,
 		a.cbtetipo,a.cai,a.caiexp,a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,
 		a.stddocid,a.note,a.noteheader,a.notefooter,a.copies,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed,
-		GLN=case when substring(b.Gln,1,3)='111' then '' else b.GLN end,
-		b.cuit,ivaname=isnull(d.Name,''),paytypename=isnull(e.Name,''),
+		b.cuit,ivaname=isnull(d.Name,''),
+		paytypename=isnull(e.Name,''),paymethname=isnull(f.name,''),
 		postalcode=case when b.postalcode<>'' then b.postalcode
 			else c.postalcode end,c.provincename,
 		address=rtrim(b.addressstreet)+' '+rtrim(b.addressnumber)+
 			case when b.addressfloor=0 then '' else +rtrim(b.addressfloor) end,
 		z.ObsAdicionales1,z.ObsAdicionales2,z.ObsAdicionales3,
-		z.ObsAdicionales4,z.ObsAdicionales5,z.ObsAdicionales6,a.TmpNum
+		z.ObsAdicionales4,z.ObsAdicionales5,z.ObsAdicionales6,
+		a.SPersonID,a.PerSale,a.PerPaid,a.WorkID,a.StockID,a.TemplateID,
+		a.LogAgentID,a.EventTypeID,Gln=isnull(g.Gln,''),
+		a.SignInvoices,a.Printed,a.TmpPto,a.TmpNum
 		From [sal].[Invoices] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 		Left Outer Join [acc].[Iva] d On b.IvaID=d.IvaID
 		Left Outer Join [acc].[PaymentTypes] e On a.PayTypeID=e.PayTypeID
+		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
+		Left Outer Join [sal].[Customers] g On a.LogAgentID=g.CustomerID
 		Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 GO
 
@@ -56,3 +61,5 @@ As
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
 		Left Outer Join [sal].[Invoices] w On a.StdDocID=w.DocID
 GO
+
+

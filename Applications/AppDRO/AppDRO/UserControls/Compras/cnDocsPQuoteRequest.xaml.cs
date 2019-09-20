@@ -67,7 +67,6 @@ namespace AppDRO
                     obj.DiscFinc = oSupplier.DiscFinc;
                     obj.PayTypeID = oSupplier.PayTypeID;
                     obj.DaysExp = oSupplier.DaysExp;
-                    obj.DaysFin = oSupplier.DaysFin;
                 }
                 else
                 {

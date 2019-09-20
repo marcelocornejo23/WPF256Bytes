@@ -484,11 +484,6 @@
                         cntTabOrder="3"
                         valBinding="True" cntMargin="300,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="DaysFin" 
-                        cntTabOrder="4" Key="Bonificacion (Dias):" 
-                        valBinding="True" valWidth="30" txtMaxLength="3"
-                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="DiscFinc" 
                         Key="Descuento Financiero:" lblWidth="115"    
                         cntTabOrder="3"

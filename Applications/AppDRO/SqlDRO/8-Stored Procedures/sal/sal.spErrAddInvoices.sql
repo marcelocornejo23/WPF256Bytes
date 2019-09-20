@@ -29,13 +29,13 @@ Begin
 					Insert Into [gen].[Documents] (Doc,YDocDate,EntityID) Values (@Doc,@YDocDate,0)
 					Insert Into [sal].[Invoices]
 						(DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
-							CustomerID,CustPayID,PayTypeID,DocDate,ExpDate,FinDate,
+							CustomerID,CustPayID,PayTypeID,DocDate,ExpDate,
 							Concepto,Amount,AmountPIBr,DiscFinc,Cai,CaiExp,
 							Note,NoteHeader,NoteFooter,CreUser,CreDate,IvaTasas,
 							AmountGrav,AmountIFac,AmountIInt,AmountIva,AmountNGra,
 							AmountOTri,AmountPIva,AmountPMun,TmpPto,TmpNum,Printed)
 							Select Top 1 z.DocID,x.InvTypeID,x.FacTypeID,DocTypeID=91,x.DocLet,x.Doc,x.DocPto,@DocNum,x.Trans,
-								x.CustomerID,x.CustPayID,x.PayTypeID,x.DocDate,x.ExpDate,x.FinDate,
+								x.CustomerID,x.CustPayID,x.PayTypeID,x.DocDate,x.ExpDate,
 								x.Concepto,x.Amount,x.AmountPIBr,x.DiscFinc,@Cai,@CaiExp,
 								x.Note,x.NoteHeader,x.NoteFooter,x.CreUser,CreDate=getdate(),
 								IvaTasas=0,AmountGrav=x.Amount-x.AmountPIBr,AmountIFac=0,AmountIInt=0,

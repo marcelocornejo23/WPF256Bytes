@@ -19,7 +19,7 @@ Begin
 		Declare @Filter varchar(200)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions]('''+@UserLog+'''))'
 		Set @Source='[sal].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,doctypeid,doclet,doc,docpto,docnum,
-			trans,docdate,expdate,findate,daysexp,daysfin,
+			trans,docdate,expdate,daysexp,
 			concepto,perserini,perserend,
 			CustomerID,CustPayID,paytypeid,customername,
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
@@ -56,7 +56,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(2000),@Sql varchar(8000)
 		Set @Source='[sal].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,doctypeid,doclet,doc,docpto,docnum,
-			trans,docdate,expdate,findate,daysexp,daysfin,
+			trans,docdate,expdate,daysexp,
 			concepto,perserini,perserend,
 			CustomerID,CustPayID,paytypeid,customername,
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
