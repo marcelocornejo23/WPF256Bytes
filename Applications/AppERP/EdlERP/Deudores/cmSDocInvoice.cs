@@ -23,16 +23,14 @@ namespace EdlERP.Deudores
 
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("AmountDisc1");
-            RaisePropertyChanged("AmountDisc2");
+            RaisePropertyChanged("AmountDiscG");
             RaisePropertyChanged("SubTotal");
         }
         #endregion
 
         #region SubTotales
         public decimal ZumTotal;
-        public decimal AmountDisc1;
-        public decimal AmountDisc2;
+        public decimal AmountDiscG;
         public decimal SubTotal;
         #endregion
 
@@ -48,22 +46,13 @@ namespace EdlERP.Deudores
                     Description = "Subtotal",
                     Amount = ZumTotal,
                 });
-                if (AmountDisc1 > 0)
+                if (AmountDiscG > 0)
                 {
                     Col.Add(new EdlERP.enInvAmount()
                     {
                         AlternationIndex = 1,
-                        Description = "Descuento " + (Discount1 > 0 ? Discount1.ToString("N2", CultureInfo.InvariantCulture) + " %" : ""),
-                        Amount = AmountDisc1,
-                    });
-                }
-                if (AmountDisc2 > 0)
-                {
-                    Col.Add(new EdlERP.enInvAmount()
-                    {
-                        AlternationIndex = 1,
-                        Description = "Descuento " + (Discount2 > 0 ? Discount2.ToString("N2", CultureInfo.InvariantCulture) + " %" : ""),
-                        Amount = AmountDisc2,
+                        Description = "Descuento " + (DiscountG > 0 ? DiscountG.ToString("N2", CultureInfo.InvariantCulture) + " %" : ""),
+                        Amount = AmountDiscG,
                     });
                 }
                 if (ZumTotal != SubTotal & SubTotal != Amount)

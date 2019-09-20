@@ -62,8 +62,6 @@ namespace EdlERP.Acreedores
         private decimal _amountiint;
         private decimal _amountotri;
         private decimal _amountifac;
-        private decimal _discount1;
-        private decimal _discount2;
         private decimal _discountg;
         private decimal _discfinc;
         private decimal _amountdiscf;
@@ -352,20 +350,6 @@ namespace EdlERP.Acreedores
             get { return _amountifac; }
             set
             { _amountifac = value; RaisePropertyChanged("AmountIFac"); }
-        }
-
-        public decimal Discount1
-        {
-            get { return _discount1; }
-            set
-            { _discount1 = value; RaisePropertyChanged("Discount1"); }
-        }
-
-        public decimal Discount2
-        {
-            get { return _discount2; }
-            set
-            { _discount2 = value; RaisePropertyChanged("Discount2"); }
         }
         public decimal DiscountG
         {

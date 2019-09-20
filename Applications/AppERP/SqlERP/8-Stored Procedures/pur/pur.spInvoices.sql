@@ -20,7 +20,7 @@ Begin
 			SupplierID,SuppPayID,Suppliername,paytypeid,paymethid,daysval,
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
-			discount1,discount2,discountg,discfinc,amountdiscf,dociddiscf,docdiscf,
+			discountg,discfinc,amountdiscf,dociddiscf,docdiscf,
 			purchaseorder,cai,caiexp,note,gciatypeid,
 			detourid,detour,complaintid,complaint,ticketid,ticket,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
@@ -81,7 +81,7 @@ Begin
 					PayTypeID,PayMethID,DaysVal,DiscExp,DiscFin,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,GciaTypeID,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
-					Discount1,Discount2,DiscountG,DiscFinc,AmountDiscf,DocIDDiscf,
+					DiscountG,DiscFinc,AmountDiscf,DocIDDiscf,
 					PurchaseOrder,Cai,CaiExp,Note,CreUser)
 				Select @DocID,InvTypeID,FacTypeID,DocLet,Doc,DocPto,DocNum,Trans,
 					SupplierID,SuppPayID,DocDate,ExpDate,FinDate,
@@ -90,7 +90,7 @@ Begin
 					PayTypeID,PayMethID,DaysVal,DiscExp,DiscFin,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,GciaTypeID,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
-					Discount1,Discount2,DiscountG,DiscFinc,AmountDiscf,DocIDDiscf,
+					DiscountG,DiscFinc,AmountDiscf,DocIDDiscf,
 					PurchaseOrder,Cai,CaiExp,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,
@@ -103,7 +103,6 @@ Begin
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,
 						AmountPIva money,AmountPIBr money,AmountPMun money,
 						AmountIInt money,AmountOTri money,AmountIFac money,
-						Discount1 smallmoney,Discount2 smallmoney,
 						DiscountG smallmoney,DiscFinc smallmoney,
 						AmountDiscf money,DocIDDiscf int,PurchaseOrder int,
 						Cai char(14),CaiExp smalldatetime,Note varchar(250))				
@@ -159,7 +158,6 @@ Begin
 					AmountPIva=x.AmountPIva,AmountPIBr=x.AmountPIBr,AmountPMun=x.AmountPMun,
 					AmountIInt=x.AmountIInt,AmountOTri=x.AmountOTri,AmountIFac=x.AmountIFac,
 					IvaTasas=x.IvaTasas,StdID=x.StdID,Closed=x.Closed,
-					Discount1=x.Discount1,Discount2=x.Discount2,
 					DiscountG=x.DiscountG,DiscFinc=x.DiscFinc,
 					AmountDiscf=x.AmountDiscf,DocIDDiscf=x.DocIDDiscf,
 					PurchaseOrder=x.PurchaseOrder,Cai=x.Cai,CaiExp=x.CaiExp,Note=x.Note,
@@ -176,7 +174,6 @@ Begin
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,
 						AmountPIva money,AmountPIBr money,AmountPMun money,
 						AmountIInt money,AmountOTri money,AmountIFac money,
-						Discount1 smallmoney,Discount2 smallmoney,
 						DiscountG smallmoney,DiscFinc smallmoney,
 						AmountDiscf money,DocIDDiscf int,PurchaseOrder int,
 						Cai char(14),CaiExp smalldatetime,Note varchar(250),

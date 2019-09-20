@@ -123,8 +123,6 @@ namespace AppERP
                 obj.DiscFin = oEntity.DiscFin;
                 obj.ExpDate = obj.DocDate.AddDays(oEntity.DaysExp);
                 obj.FinDate = obj.DocDate.AddDays(oEntity.DaysFin == 0 ? oEntity.DaysExp : oEntity.DaysFin);
-                obj.Discount1 = oEntity.Discount1;
-                obj.Discount2 = oEntity.Discount2;
                 obj.DiscountG = oEntity.DiscountG;
                 obj.PayTypeName = oEntity.PayTypeName;
                 obj.PayMethName = oEntity.PayMethName;
@@ -392,10 +390,8 @@ namespace AppERP
                         item.DescuentoFinanciero,
                         item.DescuentoFinancieroImporte,
                         item.DescuentoFinancieroLeyenda,
-                        item.DescuentoPorcentaje1,
-                        item.DescuentoImporte1,
-                        item.DescuentoPorcentaje2,
-                        item.DescuentoImporte2,
+                        item.DescuentoPorcentaje,
+                        item.DescuentoImporte,
                         item.SubTotal,
                         item.IvaTasa1,
                         item.IvaImporte1,

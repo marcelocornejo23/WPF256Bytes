@@ -75,8 +75,6 @@ namespace AppERP
                     obj.AccAcrID = oSupplier.AccAcrID;
                     obj.AccAcrName = oSupplier.AccAcrName;
                     obj.Note = oSupplier.NoteInv;
-                    obj.Discount1 = oSupplier.Discount1;
-                    obj.Discount2 = oSupplier.Discount2;
                     obj.DiscountG = oSupplier.DiscountG;
                     obj.PayTypeID = oSupplier.PayTypeID;
                     obj.PayMethID = oSupplier.PayMethID;

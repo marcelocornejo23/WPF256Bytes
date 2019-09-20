@@ -151,15 +151,12 @@ namespace EdlERP.Acreedores
         {
             get
             {
-                subtotal = Detail.Where(x => !String.IsNullOrWhiteSpace(x.Description)).Select(x => x.Total - Math.Round(x.Total * Discount1 / 100, 2) -
-                   Math.Round((x.Total - Math.Round(x.Total * Discount1 / 100, 2)) * Discount2 / 100, 2)).Sum();
-                AmountGrav = Detail.Where(x => x.IvaTasa > 0).Select(x => x.Total - Math.Round(x.Total * Discount1 / 100, 2) -
-                          Math.Round((x.Total - Math.Round(x.Total * Discount1 / 100, 2)) * Discount2 / 100, 2)).Sum();
+                subtotal = Detail.Where(x => !String.IsNullOrWhiteSpace(x.Description)).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
+                AmountGrav = Detail.Where(x => x.IvaTasa > 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
                 if (AmountGrav > 0)
                     IvaTasas = Detail.Where(x => x.IvaTasa > 0).GroupBy(g => g.IvaTasa).Count();
                 else IvaTasas = 0;
-                AmountNGra = Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.Total - Math.Round(x.Total * Discount1 / 100, 2) -
-                            Math.Round((x.Total - Math.Round(x.Total * Discount1 / 100, 2)) * Discount2 / 100, 2)).Sum();
+                AmountNGra = Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
                 if (Edl256.Helper.ConvertToBool(InEdition))
                 {
                     List<enTaxBook> oTaxes = new List<enTaxBook>();
@@ -171,10 +168,8 @@ namespace EdlERP.Acreedores
                             TaxID = IvaTaxID,
                             Tasa = y.First().IvaTasa,
                             IvaTasaID = y.First().IvaTasaID,
-                            AmountGrav = y.Sum(z => Math.Round(z.Total - Math.Round(z.Total * Discount1 / 100, 2) -
-                                    (z.Total - Math.Round(z.Total * Discount1 / 100, 2)) * Discount2 / 100, 2)),
-                            AmountTax = y.Sum(z => Math.Round((Math.Round(z.Total - Math.Round(z.Total * Discount1 / 100, 2) -
-                                    (z.Total - Math.Round(z.Total * Discount1 / 100, 2)) * Discount2 / 100, 2)) * z.IvaTasa / 100, 2))
+                            AmountGrav = y.Sum(z => z.Total - Math.Round(z.Total * DiscountG / 100, 2)),
+                            AmountTax = y.Sum(z => Math.Round((z.Total - Math.Round(z.Total * DiscountG / 100, 2)) * z.IvaTasa / 100, 2))
                         }).ToList();
                         List<EdlERP.enTaxBook> TaxIva = Taxes.Where(x => x.TaxID == IvaTaxID).Select(y => new EdlERP.enTaxBook
                         {
@@ -289,22 +284,16 @@ namespace EdlERP.Acreedores
             }
         }
 
-        public decimal AmountDisc1
+        public decimal AmountDiscG
         {
-            get { return Math.Round(SumTotal * Discount1 / 100, 2); }
-        }
-
-        public decimal AmountDisc2
-        {
-            get { return Math.Round((SumTotal - Math.Round(SumTotal * Discount1 / 100, 2)) * Discount2 / 100, 2); ; }
+            get { return Math.Round(SumTotal * DiscountG / 100, 2); }
         }
 
         public decimal SubTotal
         {
             get
             {
-                return Math.Round(SumTotal - Math.Round(SumTotal * Discount1 / 100, 2) -
-                (SumTotal - Math.Round(SumTotal * Discount1 / 100, 2)) * Discount2 / 100, 2); ;
+                return SumTotal - Math.Round(SumTotal * DiscountG / 100, 2);
             }
         }
         #endregion
@@ -321,22 +310,13 @@ namespace EdlERP.Acreedores
                     Description = "Subtotal",
                     Amount = SumTotal,
                 });
-                if (Discount1 > 0)
+                if (DiscountG > 0)
                 {
                     Col.Add(new EdlERP.enInvAmount()
                     {
                         AlternationIndex = 1,
-                        Description = "Descuento " + Discount1.ToString("N2", CultureInfo.InvariantCulture) + " %",
-                        Amount = AmountDisc1,
-                    });
-                }
-                if (Discount2 > 0)
-                {
-                    Col.Add(new EdlERP.enInvAmount()
-                    {
-                        AlternationIndex = 1,
-                        Description = "Descuento " + Discount2.ToString("N2", CultureInfo.InvariantCulture) + " %",
-                        Amount = AmountDisc2,
+                        Description = "Descuento " + DiscountG.ToString("N2", CultureInfo.InvariantCulture) + " %",
+                        Amount = AmountDiscG,
                     });
                 }
                 if (SumTotal != SubTotal)
