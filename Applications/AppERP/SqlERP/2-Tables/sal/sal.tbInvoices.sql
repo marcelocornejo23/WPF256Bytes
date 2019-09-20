@@ -28,7 +28,7 @@ CREATE TABLE [sal].[Invoices](
 	[Doc] [gen].[Doc] NOT NULL,
 	[DocPto] [gen].[DocPto] NOT NULL,
 	[DocNum] [gen].[DocNum] NOT NULL,
-	[Trans] [tinyint] NOT NULL,	
+	[Trans] [tinyint] NOT NULL DEFAULT(0),	
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[ExpDate] [gen].[DocDate] NOT NULL,
 	[DiscExp] [smallmoney] NOT NULL DEFAULT(0),

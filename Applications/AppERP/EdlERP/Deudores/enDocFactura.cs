@@ -123,9 +123,11 @@ namespace EdlERP.Deudores
         public DateTime FechaEmision { get; set; }
         public DateTime FechaVencimiento { get; set; }
         public string CondicionVenta { get; set; }
+        public string FormaPago { get; set; }
+        public int ClienteCodigo { get; set; }
         public DateTime FechaPeriodoDesde { get; set; }
         public DateTime FechaPeriodoHasta { get; set; }
-        public int ClienteCodigo { get; set; }
+        public int PlazoValores { get; set; }
         public string ClienteCondicionIva { get; set; }
         public string ClienteCuit { get; set; }
         public string ClienteGln { get; set; }

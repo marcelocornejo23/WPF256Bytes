@@ -471,6 +471,10 @@ namespace AppERP.Reports.Deudores {
             
             private global::System.Data.DataColumn columnCondicionVenta;
             
+            private global::System.Data.DataColumn columnFormaPago;
+            
+            private global::System.Data.DataColumn columnPlazoValores;
+            
             private global::System.Data.DataColumn columnFechaPeriodoDesde;
             
             private global::System.Data.DataColumn columnFechaPeriodoHasta;
@@ -793,6 +797,22 @@ namespace AppERP.Reports.Deudores {
             public global::System.Data.DataColumn CondicionVentaColumn {
                 get {
                     return this.columnCondicionVenta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn FormaPagoColumn {
+                get {
+                    return this.columnFormaPago;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn PlazoValoresColumn {
+                get {
+                    return this.columnPlazoValores;
                 }
             }
             
@@ -1196,6 +1216,8 @@ namespace AppERP.Reports.Deudores {
                         System.DateTime FechaEmision, 
                         System.DateTime FechaVencimiento, 
                         string CondicionVenta, 
+                        string FormaPago, 
+                        int PlazoValores, 
                         System.DateTime FechaPeriodoDesde, 
                         System.DateTime FechaPeriodoHasta, 
                         int ClienteCodigo, 
@@ -1266,6 +1288,8 @@ namespace AppERP.Reports.Deudores {
                         FechaEmision,
                         FechaVencimiento,
                         CondicionVenta,
+                        FormaPago,
+                        PlazoValores,
                         FechaPeriodoDesde,
                         FechaPeriodoHasta,
                         ClienteCodigo,
@@ -1356,6 +1380,8 @@ namespace AppERP.Reports.Deudores {
                 this.columnFechaEmision = base.Columns["FechaEmision"];
                 this.columnFechaVencimiento = base.Columns["FechaVencimiento"];
                 this.columnCondicionVenta = base.Columns["CondicionVenta"];
+                this.columnFormaPago = base.Columns["FormaPago"];
+                this.columnPlazoValores = base.Columns["PlazoValores"];
                 this.columnFechaPeriodoDesde = base.Columns["FechaPeriodoDesde"];
                 this.columnFechaPeriodoHasta = base.Columns["FechaPeriodoHasta"];
                 this.columnClienteCodigo = base.Columns["ClienteCodigo"];
@@ -1455,6 +1481,10 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnFechaVencimiento);
                 this.columnCondicionVenta = new global::System.Data.DataColumn("CondicionVenta", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCondicionVenta);
+                this.columnFormaPago = new global::System.Data.DataColumn("FormaPago", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFormaPago);
+                this.columnPlazoValores = new global::System.Data.DataColumn("PlazoValores", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPlazoValores);
                 this.columnFechaPeriodoDesde = new global::System.Data.DataColumn("FechaPeriodoDesde", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnFechaPeriodoDesde);
                 this.columnFechaPeriodoHasta = new global::System.Data.DataColumn("FechaPeriodoHasta", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
@@ -3623,6 +3653,38 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string FormaPago {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtComprobante.FormaPagoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FormaPago\' in table \'dtComprobante\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.FormaPagoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int PlazoValores {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtComprobante.PlazoValoresColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PlazoValores\' in table \'dtComprobante\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.PlazoValoresColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public System.DateTime FechaPeriodoDesde {
                 get {
                     try {
@@ -4606,6 +4668,30 @@ namespace AppERP.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetCondicionVentaNull() {
                 this[this.tabledtComprobante.CondicionVentaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsFormaPagoNull() {
+                return this.IsNull(this.tabledtComprobante.FormaPagoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetFormaPagoNull() {
+                this[this.tabledtComprobante.FormaPagoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsPlazoValoresNull() {
+                return this.IsNull(this.tabledtComprobante.PlazoValoresColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetPlazoValoresNull() {
+                this[this.tabledtComprobante.PlazoValoresColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

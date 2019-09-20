@@ -82,6 +82,8 @@ namespace AppERP
                        item.FechaEmision,
                        item.FechaVencimiento,
                        item.CondicionVenta,
+                       item.FormaPago,
+                       item.PlazoValores,
                        item.FechaPeriodoDesde,
                        item.FechaPeriodoHasta,
                        item.ClienteCodigo,

@@ -53,6 +53,8 @@ namespace BrlERP.Deudores
                     Header.ClienteProvincia = dr["ProvinceName"].ToString().Trim();
                     Header.ClienteCodigoPostal = dr["CodigoPostal"].ToString().Trim();
                     Header.CondicionVenta = dr["PayTypeName"].ToString().Trim();
+                    Header.FormaPago = dr["PayMethName"].ToString().Trim();
+                    Header.PlazoValores = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
                     Header.ObservacionesCabecera = dr["NoteHeader"].ToString().Trim();
                     Header.ObservacionesPie = dr["NoteFooter"].ToString().Trim();
                     Header.CAE = dr["Cai"].ToString().Trim();

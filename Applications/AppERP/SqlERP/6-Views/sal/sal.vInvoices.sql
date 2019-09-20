@@ -24,7 +24,8 @@ As
 		a.cbtetipo,a.cai,a.caiexp,a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,
 		a.stddocid,a.note,a.noteheader,a.notefooter,a.copies,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed,
-		b.cuit,ivaname=isnull(d.Name,''),paytypename=isnull(e.Name,''),
+		b.cuit,ivaname=isnull(d.Name,''),
+		paytypename=isnull(e.Name,''),paymethname=isnull(f.name,''),
 		postalcode=case when b.postalcode<>'' then b.postalcode
 			else c.postalcode end,c.provincename,
 		address=rtrim(b.addressstreet)+' '+rtrim(b.addressnumber)+
@@ -36,6 +37,7 @@ As
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 		Left Outer Join [acc].[Iva] d On b.IvaID=d.IvaID
 		Left Outer Join [acc].[PaymentTypes] e On a.PayTypeID=e.PayTypeID
+		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
 		Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 GO
 
@@ -55,4 +57,5 @@ As
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
 		Left Outer Join [sal].[Invoices] w On a.StdDocID=w.DocID
 GO
+
 
