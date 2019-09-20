@@ -426,7 +426,7 @@ Begin
 						AccDeuID char(7),AccAcrID char(7),
 						Cai char(14),CaiExp smalldatetime,BankID int,
 						BankAccount char(16),CBU char(22),
-						AddressStreet varchar(80),PanelGroupID int,
+						AddressStreet varchar(80),
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
