@@ -1,47 +1,6 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetDocsInvoices]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetDocsInvoices]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetDocsInvClipper]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetDocsInvClipper]
-GO
-
-Create Procedure [sal].[uspGetDocsInvoices] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(2000),@Sql varchar(8000)
-		Declare @Filter varchar(200)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions]('''+@UserLog+'''))'
-		Set @Source='[sal].[vDocInvoices]'
-		Set @Columns='docid,doctyp,invtypeid,factypeid,doctypeid,doclet,doc,docpto,docnum,
-			trans,docdate,expdate,daysexp,
-			concepto,perserini,perserend,
-			CustomerID,CustPayID,paytypeid,customername,
-			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
-			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
-			discount1,discount2,discfinc,cbtetipo,cai,caiexp,note,noteheader,notefooter,copies,
-			detourid,detour,complaintid,complaint,ticketid,ticket,stddocid,stddoc,
-			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate,
-			gln,cuit,ivaname,paytypename,address,postalcode,provincename,
-			obsadicionales1,obsadicionales2,obsadicionales3,
-			obsadicionales4,obsadicionales5,obsadicionales6,tmpnum'  
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
 GO
 
 Create Procedure [sal].[uspGetDocsInvClipper] 
@@ -66,7 +25,8 @@ Begin
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate,
 			gln,cuit,ivaname,paytypename,address,postalcode,provincename,
 			obsadicionales1,obsadicionales2,obsadicionales3,
-			obsadicionales4,obsadicionales5,obsadicionales6,tmpnum'  
+			obsadicionales4,obsadicionales5,obsadicionales6,
+			spersonid,persale,perpaid,tmpnum'  
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
