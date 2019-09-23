@@ -574,6 +574,9 @@
     <Compile Include="UserControls\Contabilidad\cnRepsAccountingFiles.xaml.cs">
       <DependentUpon>cnRepsAccountingFiles.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Deudores\cnCrudSalesPersons.xaml.cs">
+      <DependentUpon>cnCrudSalesPersons.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Deudores\cnRegsCustGroupsProfAcc.xaml.cs">
       <DependentUpon>cnRegsCustGroupsProfAcc.xaml</DependentUpon>
     </Compile>
@@ -1042,6 +1045,10 @@
     <Page Include="UserControls\Contabilidad\cnRepsAccountingFiles.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Deudores\cnCrudSalesPersons.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\Deudores\cnRegsCustGroupsProfAcc.xaml">
       <Generator>MSBuild:Compile</Generator>
