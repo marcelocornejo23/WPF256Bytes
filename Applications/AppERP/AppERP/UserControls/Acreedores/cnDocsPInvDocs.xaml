@@ -48,24 +48,55 @@
             HorizontalAlignment="Left" VerticalAlignment="Top"/>
 
         <local:ccCboPFacTypeSupp Grid.Row="1" x:Name="FacTypeID" 
-            Key="Tipo de Facturacion:" cntTabOrder="1"
-            valBinding="true" cntIsRequired="true"
-            valWidth="195" cntMargin="50,0,0,0" 
-            RaiseValueChanged="FacTypeID_RaiseValueChanged" 
-            cboIsEnabledDoubleClickClearText="True"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+                    Key="Facturacion:" cntTabOrder="1"
+                    valBinding="true" cntIsRequired="true"
+                    valWidth="165" 
+                    cntMargin="10,0,0,0" lblWidth="60"
+                    RaiseValueChanged="FacTypeID_RaiseValueChanged"     
+                    cboIsEnabledDoubleClickClearText="True"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
         <local:ccCboPInvTypeSupp Grid.Row="2" x:Name="InvTypeID" 
-            Key="Tipo de Compra:" cntTabOrder="1"
-            valBinding="true" cntIsRequired="true" 
-            cntIsReadOnly="True"
-            valWidth="195" cntMargin="50,0,0,0"  
-            Style="{DynamicResource LbvComboBoxStyle}"/>
-        <local:ccCboPaymentTypes Grid.Row="3" x:Name="PayTypeID" 
-            Key="Forma de Pago:" cntTabOrder="4" 
-            valBinding="true" cntMargin="50,0,0,0" 
-            valWidth="195" cntIsRequired="true"
-            cboIsEnabledDoubleClickClearText="True"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+                    Key="Tipo:" cntTabOrder="2"
+                    valBinding="true" cntIsRequired="true" 
+                    cntIsReadOnly="True"
+                    valWidth="165" 
+                    cntMargin="10,0,0,0"  lblWidth="60"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+
+        <local:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
+                    Key="Condicion:" cntTabOrder="4"
+                    valBinding="true" 
+                    cntMargin="245,0,0,0" lblWidth="60"
+                    valWidth="165" cntIsRequired="true"
+                    cboIsEnabledDoubleClickClearText="True"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+        <local:ccCboPaymentTypes Grid.Row="2" x:Name="PayMethID" 
+                    Key="Pago:" cntTabOrder="4"
+                    valBinding="true" 
+                    cntMargin="245,0,0,0" lblWidth="60"
+                    valWidth="165" cntIsRequired="true"
+                    cboIsEnabledDoubleClickClearText="True"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+
+        <local:ccCboGciasRegimenes Grid.Row="3" x:Name="GciaTypeID" 
+                    Key="Concepto:" cntTabOrder="2"
+                    valBinding="true" cntIsRequired="true" 
+                    cntIsReadOnly="True"
+                    valWidth="165" 
+                    cntMargin="10,0,0,0"  lblWidth="60"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="DaysExp" 
+                    Key="Vto.(Dias):" lblWidth="60"
+                    valBinding="True" valWidth="30" txtMaxLength="3"
+                    txtStringFormatEnabled="###" cntMargin="245,0,0,0"
+                    txtStringFormatDisabled="###;;###"  
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
+                    lblWidth="100" cntMargin="340,0,0,0"
+                    Key="Entrega de Valores:"
+                    valBinding="True" valWidth="30" txtMaxLength="3"
+                    txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
 
         <Grid Grid.Row="5" Margin="10,10,10,0">
             <Grid.RowDefinitions>
@@ -111,13 +142,13 @@
                 cntTabOrder="5" cntIsRequired="True" 
                 valBinding="True" 
                 Style="{DynamicResource wpfDateStyle}"/>
-            <cc:ccLblTextBox Grid.Row="2" x:Name="DaysExp" 
+            <!--<cc:ccLblTextBox Grid.Row="2" x:Name="DaysExp" 
                 cntTabOrder="5" Key="(Dias):" 
                 lblWidth="40" cntMargin="180,0,0,0"
                 valBinding="True" valWidth="30" txtMaxLength="3"
                 txtStringFormatEnabled="###" 
                 txtStringFormatDisabled="###;;###"  
-                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>-->
             <cc:ccLblDatePicker Grid.Row="2" x:Name="ExpDate" 
                 Key="Vencimiento:" lblWidth="80"
                 cntTabOrder="7" cntMargin="244,0,0,0"

@@ -44,7 +44,6 @@ namespace AppERP
         }
         #endregion
     }
-
     public class ccCboGciasInscTypes : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList

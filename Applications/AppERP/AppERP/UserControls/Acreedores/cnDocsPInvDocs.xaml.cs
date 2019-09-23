@@ -164,6 +164,7 @@ namespace AppERP
                     obj.AccAcrID = FacTypeID.oEntity.AccAcrID != "" ? obj.AccAcrID = FacTypeID.oEntity.AccAcrID : obj.AccAcrID;
                     obj.AccAcrName = FacTypeID.oEntity.AccAcrName != "" ? obj.AccAcrName = FacTypeID.oEntity.AccAcrName : obj.AccAcrName;
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTypeID.oEntity.InvTypeID, true);
+                    obj.GciaTypeID = FacTypeID.oEntity.GciaTypeID;
                     PayTypeID.UpdList(obj.SupplierID == 0 ? 0 : obj.PayTypeID, true);
                     obj.UpdEntry();
                 }
