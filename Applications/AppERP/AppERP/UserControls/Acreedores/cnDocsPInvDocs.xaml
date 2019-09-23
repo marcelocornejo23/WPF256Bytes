@@ -24,16 +24,16 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="SupplierName" 
-            Key="Proveedor:" cntTabOrder="5" Visibility="Collapsed" 
+            Key="Proveedor:" cntTabOrder="6" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="ProvCode" 
-            Key="Pcia:" cntTabOrder="6" Visibility="Collapsed" 
+            Key="Pcia:" cntTabOrder="7" Visibility="Collapsed" 
             txtTextAlignment="Center"
             valWidth="25" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CityName" 
-            Key="Localidad:" cntTabOrder="7" Visibility="Collapsed"
+            Key="Localidad:" cntTabOrder="8" Visibility="Collapsed"
             valWidth="120" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
@@ -106,7 +106,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <local:ccCboDocLet Grid.Row="0" x:Name="DocLet" 
-                cntTabOrder="5" valBinding="True"
+                cntTabOrder="3" valBinding="True"
                 cntIsEnabled="False"
                 cntIsGridQuery="true" cntIsRequired="True"           
                 Style="{DynamicResource genDocLetStyle}"/>
@@ -116,19 +116,19 @@
                 cntIsGridQuery="true" cntIsRequired="True"                  
                 Style="{DynamicResource genDocsStyle}"/>
             <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
-                cntTabOrder="3" valBinding="True"
+                cntTabOrder="4" valBinding="True"
                 cntMargin="295,0,0,0"
                 cntIsGridQuery="true" cntIsRequired="True"               
                 Style="{DynamicResource genDocPtoStyle}"/>
             <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
-                cntTabOrder="4" valBinding="True"
+                cntTabOrder="5" valBinding="True"
                 cntMargin="340,0,0,0" 
                 cntIsGridQuery="true" cntIsRequired="True"
                 Style="{DynamicResource genDocNumStyle}"/>
 
             <cc:ccLblDatePicker Grid.Row="1" x:Name="DocDate" 
                 Key="Fecha:" lblWidth="75"
-                cntTabOrder="5" cntIsRequired="True" 
+                cntTabOrder="1" cntIsRequired="True" 
                 valBinding="True" cntIsGridQuery="true"
                 Style="{DynamicResource wpfDateStyle}"/>
             <cc:ccLblDatePicker Grid.Row="1" x:Name="RegDate" 
@@ -142,13 +142,6 @@
                 cntTabOrder="5" cntIsRequired="True" 
                 valBinding="True" 
                 Style="{DynamicResource wpfDateStyle}"/>
-            <!--<cc:ccLblTextBox Grid.Row="2" x:Name="DaysExp" 
-                cntTabOrder="5" Key="(Dias):" 
-                lblWidth="40" cntMargin="180,0,0,0"
-                valBinding="True" valWidth="30" txtMaxLength="3"
-                txtStringFormatEnabled="###" 
-                txtStringFormatDisabled="###;;###"  
-                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>-->
             <cc:ccLblDatePicker Grid.Row="2" x:Name="ExpDate" 
                 Key="Vencimiento:" lblWidth="80"
                 cntTabOrder="7" cntMargin="244,0,0,0"

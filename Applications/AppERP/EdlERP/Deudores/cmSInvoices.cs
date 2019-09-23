@@ -20,6 +20,8 @@ namespace EdlERP.Deudores
     #region cmInvoice
     public class cmInvoice : EdlERP.cmDocEntry
     {
+        public bool FDiscount;
+
         private int _invtypeid;
         private int _factypeid;
         private int _doctypeid;
@@ -42,7 +44,6 @@ namespace EdlERP.Deudores
         private decimal _discexp;
         private int _daysfin;
         private decimal _discfin;
-        private bool _fdiscount;
         private decimal _amount;
         private decimal _amountgrav;
         private decimal _amountngra;
@@ -192,11 +193,6 @@ namespace EdlERP.Deudores
             get { return _discfin; }
             set
             { _discfin = value; RaisePropertyChanged("DiscFin"); }
-        }
-        public bool FDiscount
-        {
-            get { return _fdiscount; }
-            set { _fdiscount = value; RaisePropertyChanged("FDiscount"); }
         }
         public int CustomerID
         {

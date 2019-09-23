@@ -20,16 +20,16 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CustomerName" 
-            Key="Cliente:" cntTabOrder="5" Visibility="Collapsed" 
+            Key="Cliente:" cntTabOrder="6" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="ProvCode" 
-            Key="Pcia:" cntTabOrder="6" Visibility="Collapsed" 
+            Key="Pcia:" cntTabOrder="7" Visibility="Collapsed" 
             txtTextAlignment="Center"
             valWidth="25" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CityName" 
-            Key="Localidad:" cntTabOrder="7" Visibility="Collapsed"
+            Key="Localidad:" cntTabOrder="8" Visibility="Collapsed"
             valWidth="120" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBlock Grid.Row="0" x:Name="Amount" 
@@ -63,27 +63,46 @@
                 <cc:ccLblTextBlock Grid.Row="0" Width="0"
                     Style="{DynamicResource LbvTextBlockStyle}"/>
                 <local:ccCboSFacTypeCust Grid.Row="1" x:Name="FacTypeID" 
-                    Key="Tipo de Facturacion:" cntTabOrder="1"
+                    Key="Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
-                    valWidth="195" cntMargin="50,0,0,0" 
-                    RaiseValueChanged="FacTypeID_RaiseValueChanged"                     
+                    valWidth="165" 
+                    cntMargin="0,0,0,0" lblWidth="60"
+                    RaiseValueChanged="FacTypeID_RaiseValueChanged"     
+                    cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <local:ccCboSInvTypeCust Grid.Row="2" x:Name="InvTypeID" 
-                    Key="Tipo de Venta:" cntTabOrder="2"
+                    Key="Tipo:" cntTabOrder="2"
                     valBinding="true" cntIsRequired="true" 
                     cntIsReadOnly="True"
-                    valWidth="195" cntMargin="50,0,0,0"  
+                    valWidth="165" 
+                    cntMargin="0,0,0,0"  lblWidth="60"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <local:ccCboPaymentTypes Grid.Row="3" x:Name="PayTypeID" 
-                    Key="Forma de Pago:" cntTabOrder="4"
-                    valBinding="true" cntMargin="50,0,0,0" 
-                    valWidth="195" cntIsRequired="true"
-                    Style="{DynamicResource LbvComboBoxStyle}"/>                
+
+                <local:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
+                    Key="Condicion:" cntTabOrder="4"
+                    valBinding="true" 
+                    cntMargin="235,0,0,0" lblWidth="60"
+                    valWidth="165" cntIsRequired="true"
+                    cboIsEnabledDoubleClickClearText="True"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <local:ccCboPaymentTypes Grid.Row="2" x:Name="PayMethID" 
+                    Key="Pago:" cntTabOrder="4"
+                    valBinding="true" 
+                    cntMargin="235,0,0,0" lblWidth="60"
+                    valWidth="165" cntIsRequired="true"
+                    cboIsEnabledDoubleClickClearText="True"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="DaysExp" 
-                    cntTabOrder="4" Key="Vto.:" lblWidth="30"
+                    Key="Vto.(Dias):" lblWidth="60"
                     valBinding="True" valWidth="30" txtMaxLength="3"
-                    txtStringFormatEnabled="###" cntMargin="350,0,0,0"
+                    txtStringFormatEnabled="###" cntMargin="235,0,0,0"
                     txtStringFormatDisabled="###;;###"  
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
+                    lblWidth="100" cntMargin="330,0,0,0"
+                    Key="Entrega de Valores:"
+                    valBinding="True" valWidth="30" txtMaxLength="3"
+                    txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
             </Grid>
             <Grid Grid.Column="1">
@@ -95,7 +114,7 @@
                     <RowDefinition Height="Auto"/> 
                 </Grid.RowDefinitions>
                 <local:ccCboDocLet Grid.Row="0" x:Name="DocLet" 
-                    cntTabOrder="1" valBinding="True"
+                    cntTabOrder="3" valBinding="True"
                     cntIsEnabled="False" lblWidth="75"
                     cntIsRequired="True" 
                     Style="{DynamicResource genDocLetStyle}"/>
@@ -106,12 +125,12 @@
                     cntMargin="155,0,0,0" cntIsGridQuery="true" 
                     Style="{DynamicResource genDocsStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
-                    cntTabOrder="3" valBinding="True" 
+                    cntTabOrder="4" valBinding="True" 
                     cntIsReadOnly="True"
                     cntMargin="295,0,0,0" cntIsGridQuery="true" 
                     Style="{DynamicResource genDocPtoStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
-                    cntTabOrder="4" valBinding="True" 
+                    cntTabOrder="5" valBinding="True" 
                     cntIsReadOnly="True"
                     cntMargin="340,0,0,0" cntIsGridQuery="true"  
                     Style="{DynamicResource genDocNumStyle}"/>

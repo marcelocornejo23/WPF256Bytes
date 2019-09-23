@@ -45,6 +45,8 @@ namespace BrlERP.Deudores
                         ClienteProvincia = item.ProvinceName,
                         ClienteCodigoPostal = item.PostalCode,
                         CondicionVenta = item.PayTypeName,
+                        FormaPago=item.PayMethName,
+                        PlazoValores=item.DaysVal,
                         ObservacionesCabecera = item.NoteHeader,
                         ObservacionesPie = item.NoteFooter,
                         DescuentoPorcentaje = item.DiscountG,
