@@ -243,6 +243,9 @@ namespace EdlDRO.Deudores
     #region cmDocInvProd
     public class cmDocInvProd : EdlERP.Deudores.cmDocInvoice
     {
+        public decimal AmountDisc1;
+        public decimal AmountDisc2;
+
         private string _remito;
         public string Remito
         {
@@ -291,10 +294,6 @@ namespace EdlDRO.Deudores
                         {
                             TaxID = IvaTaxID,
                             Tasa = y.First().IvaTasa,
-                            AmountGrav = y.Sum(z => Math.Round(z.Total - Math.Round(z.Total * z.Disc1 / 100, 2) -
-                                    (z.Total - Math.Round(z.Total * z.Disc1 / 100, 2)) * z.Disc2 / 100, 2)),
-                            AmountTax = y.Sum(z => Math.Round((Math.Round(z.Total - Math.Round(z.Total * z.Disc1 / 100, 2) -
-                                    (z.Total - Math.Round(z.Total * z.Disc1 / 100, 2)) * z.Disc2 / 100, 2)) * z.IvaTasa / 100, 2))
                         }).ToList();
                         // en consultas taxes tiene las tasas de iva por eso se vincula incluyendo la tasa
                         oTaxes = (from Col1 in TaxIva

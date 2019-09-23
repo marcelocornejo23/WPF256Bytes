@@ -1,6 +1,5 @@
 ﻿CREATE TYPE [sal].[BAgentID] FROM [int] NOT NULL
 CREATE TYPE [sal].[BAgentTypeID] FROM [tinyint] NOT NULL
-CREATE TYPE [sal].[SPersonID] FROM [int] NOT NULL
 CREATE TYPE [sal].[SAgentID] FROM [int] NOT NULL
 CREATE TYPE [sal].[AMangerID] FROM [int] NOT NULL
 CREATE TYPE [sal].[TRepresID] FROM [int] NOT NULL

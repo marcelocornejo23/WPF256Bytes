@@ -33,7 +33,11 @@ namespace BrlDRO.Ventas
                     oEntity.Trans = Bdl256.fnHelper.ConvertToInt32(dr["Trans"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    oEntity.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FinDate"]);
                     oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
+                    oEntity.DiscExp = Bdl256.fnHelper.ConvertToDecimal(dr["DiscExp"]);
+                    oEntity.DaysFin = Bdl256.fnHelper.ConvertToInt32(dr["DaysFin"]);
+                    oEntity.DiscFin = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFin"]);
                     oEntity.Concepto = Bdl256.fnHelper.ConvertToInt32(dr["Concepto"]);
                     oEntity.PerSerIni = Bdl256.fnHelper.ConvertToDateTime(dr["PerSerIni"]);
                     oEntity.PerSerEnd = Bdl256.fnHelper.ConvertToDateTime(dr["PerSerEnd"]);
@@ -57,8 +61,7 @@ namespace BrlDRO.Ventas
                     oEntity.AmountIInt = Bdl256.fnHelper.ConvertToDecimal(dr["AmountIInt"]);
                     oEntity.AmountOTri = Bdl256.fnHelper.ConvertToDecimal(dr["AmountOTri"]);
                     oEntity.AmountIFac = Bdl256.fnHelper.ConvertToDecimal(dr["AmountIFac"]);
-                    oEntity.Discount1 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount1"]);
-                    oEntity.Discount2 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount2"]);
+                    oEntity.DiscountG = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
                     oEntity.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
@@ -85,6 +88,8 @@ namespace BrlDRO.Ventas
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                    oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
                     oEntity.Address = dr["Address"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();

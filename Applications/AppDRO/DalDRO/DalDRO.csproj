@@ -67,7 +67,6 @@
     <Compile Include="Deudores\daRegsREClipper.cs" />
     <Compile Include="Deudores\daRegsNCClipper.cs" />
     <Compile Include="Deudores\daSalesManagers.cs" />
-    <Compile Include="Deudores\daSalesPersons.cs" />
     <Compile Include="Deudores\daSFacTypes.cs" />
     <Compile Include="Deudores\daSInvDocs.cs" />
     <Compile Include="Deudores\daSInvPPrn.cs" />

@@ -6,7 +6,7 @@ Create View [sal].[vCustomers]
 As
 	Select a.Customerid,a.name,a.active,a.enabled,a.CustTypeID,
 		a.paytypeid,a.paymethid,a.daysval,
-		a.daysexp,a.discexp,a.daysfin,a.discfin,
+		a.daysexp,a.discexp,a.daysfin,a.discfin,a.SPersonID,a.PerSale,a.PerPaid,
 		a.taxname,a.admdoc,a.cuit,a.ivaid,a.gciatypeid,a.gciainsc,
 		a.ingbtypeid,a.ingbinsc,
 		accdeuid=case when a.AccDeuID='' then (Select AccDeuID From [dbo].[Parameters]) else a.AccDeuID end,
@@ -29,7 +29,7 @@ As
 		a.CustPayID,CustPayName=isnull(z.Name,''),
 		IvaName=isnull(e.Name,''),PayTypeName=isnull(f.Name,''),PayMethName=isnull(g.Name,''),
 		a.NoteDoc,a.NoteDel,a.ATypeID,a.Gln,a.GlnActive,
-		a.InvTypeID,a.SPersonID,a.PerSale,a.PerPaid,a.SManagerID,a.AManagerID,
+		a.InvTypeID,a.SManagerID,a.AManagerID,
 		a.PListID,a.Discount3,a.Discount4,
 		a.FinPrice,a.DocTypeID,a.RemCopies,a.InvCopies,a.InvProd,a.PanelGroupID
 		From [sal].[Customers] a

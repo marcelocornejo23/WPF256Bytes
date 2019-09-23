@@ -64,7 +64,6 @@ namespace AppDRO
                     obj.SuppPayID = oSupplier.SupplierID;
                     obj.Discount1 = oSupplier.Discount1;
                     obj.Discount2 = oSupplier.Discount2;
-                    obj.DiscFinc = oSupplier.DiscFinc;
                     obj.PayTypeID = oSupplier.PayTypeID;
                     obj.DaysExp = oSupplier.DaysExp;
                 }

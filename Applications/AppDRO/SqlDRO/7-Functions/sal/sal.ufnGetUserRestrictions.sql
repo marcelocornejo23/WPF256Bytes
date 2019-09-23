@@ -159,33 +159,7 @@ Return
 )
 GO
 
-Create Function [sal].[ufnGetUserSPerRestrictions]
-	(
-		@UserLog varchar(20)
-	)
-Returns Table
-As
-Return
-(	Select SPersonID From 
-	(
-		(Select SPersonID From [sal].[SalesPersons] a
-			Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
-				and b.GroupName='REPRESENTANTES COMERCIALES' 
-				and a.SPersonID=b.EntityID
-			Where b.UnLocked=0
-		Union
-		Select SPersonID From [sal].[SalesPersons] a
-			Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
-				and b.GroupName='REPRESENTANTES COMERCIALES' 
-				and a.SPersonID=b.EntityID
-				and b.UnLocked=1
-			Left Outer Join [sal].[UserAccess] c On c.UserName=@UserLog
-				and c.GroupName='REPRESENTANTES COMERCIALES' 
-				and c.UnLocked=1
-			Where b.UserName Is Null and c.UnLocked=1)
-	) z
-)
-GO
+
 
 Create Function [sal].[ufnGetUserSManRestrictions]
 	(

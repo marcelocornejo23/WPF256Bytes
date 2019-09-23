@@ -202,7 +202,7 @@
                         Key="Facturacion:" lblWidth="90"
                         valBinding="True" cntMargin="335,0,0,0"     
                         Style="{DynamicResource LblCheckBoxStyle}"/>
-                    <dro:ccCboSalesPersons Grid.Row="3" x:Name="SPersonID" 
+                    <erp:ccCboSalesPersons Grid.Row="3" x:Name="SPersonID" 
                         Key="Representante Comercial:" cntTabOrder="2" 
                         valBinding="true" valWidth="200" 
                         lblWidth="130" cntMargin="10,0,0,0"

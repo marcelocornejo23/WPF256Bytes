@@ -16,6 +16,8 @@ namespace EdlDRO
         private bool? _invprod;
         private int _invtypeid;
         private int _spersonid;
+        private decimal _persale;
+        private decimal _perpaid;
         private int _smanagerid;
         private int _amanagerid;
         private int _plistid;
@@ -24,6 +26,8 @@ namespace EdlDRO
         private int _remcopies;
         private int _invcopies;
         private int _panelgroupid;
+        private decimal _discount3;
+        private decimal _discount4;
         public string NoteDoc
         {
             get { return _notedoc; }
@@ -64,6 +68,16 @@ namespace EdlDRO
             get { return _spersonid; }
             set { _spersonid = value; RaisePropertyChanged("SPersonID"); }
         }
+        public decimal PerSale
+        {
+            get { return _persale; }
+            set { _persale = value; RaisePropertyChanged("PerSale"); }
+        }
+        public decimal PerPaid
+        {
+            get { return _perpaid; }
+            set { _perpaid = value; RaisePropertyChanged("PerPaid"); }
+        }
         public int SManagerID   
         {
             get { return _smanagerid; }
@@ -103,6 +117,16 @@ namespace EdlDRO
         {
             get { return _panelgroupid; }
             set { _panelgroupid = value; RaisePropertyChanged("PanelGroupID"); }
+        }
+        public decimal Discount3
+        {
+            get { return _discount3; }
+            set { _discount3 = value; RaisePropertyChanged("Discount3"); }
+        }
+        public decimal Discount4
+        {
+            get { return _discount4; }
+            set { _discount4 = value; RaisePropertyChanged("Discount4"); }
         }
     }
     #endregion

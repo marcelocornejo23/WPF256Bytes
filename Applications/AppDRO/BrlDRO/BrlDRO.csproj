@@ -80,7 +80,6 @@
     <Compile Include="Deudores\brRegsREClipper.cs" />
     <Compile Include="Deudores\brRegsNCClipper.cs" />
     <Compile Include="Deudores\brSalesManagers.cs" />
-    <Compile Include="Deudores\brSalesPersons.cs" />
     <Compile Include="Deudores\brSFacTypes.cs" />
     <Compile Include="Deudores\brSInvDocs.cs" />
     <Compile Include="Deudores\brSLogAgent.cs" />

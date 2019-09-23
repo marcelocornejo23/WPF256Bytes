@@ -17,7 +17,7 @@ Begin
 		Set @Source='[sal].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,doctypeid,doclet,doc,docpto,docnum,
 			trans,docdate,expdate,daysexp,discexp,findate,daysfin,discfin,
-			concepto,perserini,perserend,
+			spersonid,persale,perpaid,concepto,perserini,perserend,
 			CustomerID,CustPayID,customername,paytypeid,paymethid,daysval,
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
@@ -28,8 +28,7 @@ Begin
 			cuit,ivaname,paytypename,paymethname,address,postalcode,provincename,
 			obsadicionales1,obsadicionales2,obsadicionales3,
 			obsadicionales4,obsadicionales5,obsadicionales6,
-			spersonid,persale,perpaid,stockid,workid,
-			eventtypeid,logagentid,templateid,tmppto,tmpnum' 
+			stockid,workid,eventtypeid,logagentid,templateid,tmppto,tmpnum' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -93,16 +92,17 @@ Begin
 			Insert Into [sal].[Invoices]
 				(DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
 					CustomerID,CustPayID,DocDate,ExpDate,FinDate,DiscExp,DiscFin,
-					PayTypeID,PayMethID,DaysVal,Concepto,PerSerIni,PerSerEnd,
+					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
+					Concepto,PerSerIni,PerSerEnd,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
 					DiscountG,DiscFinc,Cai,CaiExp,StdDocID,StdID,
 					Note,NoteHeader,NoteFooter,Copies,CreUser,
-					SPersonID,PerSale,PerPaid,WorkID,StockID,
-					EventTypeID,LogAgentID,TemplateID)
+					WorkID,StockID,EventTypeID,LogAgentID,TemplateID)
 				Select @DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
 					CustomerID,CustPayID,DocDate,ExpDate,FinDate,DiscExp,DiscFin,
-					PayTypeID,PayMethID,DaysVal,Concepto,PerSerIni,PerSerEnd,
+					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
+					Concepto,PerSerIni,PerSerEnd,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
 					DiscountG,DiscFinc,Cai,CaiExp,StdDocID,
@@ -116,6 +116,7 @@ Begin
 						DocDate smalldatetime,ExpDate smalldatetime,FinDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
 						DiscExp smallmoney,DiscFin smallmoney,
+						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						CustomerID int,CustPayID int,Amount money,
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,
 						AmountPIva money,AmountPIBr money,AmountPMun money,
@@ -124,8 +125,7 @@ Begin
 						Cai char(14),CaiExp smalldatetime,Note varchar(250),StdID char(1),
 						NoteHeader varchar(250),NoteFooter varchar(250),StdDocID int,
 						Copies tinyint,Concepto int,PerSerIni date,PerSerEnd date,
-						SPersonID int,PerSale smallmoney,PerPaid smallmoney,WorkID int,
-						StockID int,EventTypeID int,LogAgentID int,TemplateID int)				
+						WorkID int,StockID int,EventTypeID int,LogAgentID int,TemplateID int)				
 			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
 			Exec sp_xml_removedocument @iDoc
 			Exec [acc].[uspUpdDocsEntry] 'FV',@DocID,@XmlPathEntry,@XmlEntity,@UserLog
@@ -171,6 +171,7 @@ Begin
 					Trans=x.Trans,CustomerID=x.CustomerID,CustPayID=x.CustPayID,
 					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,
 					DiscExp=x.DiscExp,DiscFin=x.DiscFin,
+					SPersonID=x.SPersonID,PerSale=x.PerSale,PerPaid=x.PerPaid,
 					DocDate=x.DocDate,ExpDate=x.ExpDate,FinDate=x.FinDate,Amount=x.Amount,
 					AmountGrav=x.AmountGrav,AmountNGra=x.AmountNGra,AmountIva=x.AmountIva,
 					AmountPIva=x.AmountPIva,AmountPIBr=x.AmountPIBr,AmountPMun=x.AmountPMun,
@@ -182,7 +183,6 @@ Begin
 					Note=x.Note,NoteHeader=x.NoteHeader,NoteFooter=x.NoteFooter,
 					Concepto=x.Concepto,PerSerIni=x.PerSerIni,PerSerEnd=x.PerSerEnd,
 					UpdUser=@UserLog,UpdDate=GETDATE(),
-					SPersonID=x.SPersonID,PerSale=x.PerSale,PerPaid=x.PerPaid,
 					WorkID=x.WorkID,StockID=x.StockID,EventTypeID=x.EventTypeID,
 					LogAgentID=x.LogAgentID,TemplateID=x.TemplateID
 				From [sal].[Invoices] a,
@@ -192,6 +192,7 @@ Begin
 						DocDate smalldatetime,ExpDate smalldatetime,FinDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
 						DiscExp smallmoney,DiscFin smallmoney,
+						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						CustomerID int,CustPayID int,Amount money,
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,
 						AmountPIva money,AmountPIBr money,AmountPMun money,
@@ -201,8 +202,7 @@ Begin
 						NoteHeader varchar(250),NoteFooter varchar(250),
 						Copies tinyint,StdID char(1),StdDocID int,Closed bit,
 						Concepto int,PerSerIni date,PerSerEnd date,
-						SPersonID int,PerSale smallmoney,PerPaid smallmoney,WorkID int,
-						StockID int,EventTypeID int,LogAgentID int,TemplateID int)  x
+						WorkID int,StockID int,EventTypeID int,LogAgentID int,TemplateID int)  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

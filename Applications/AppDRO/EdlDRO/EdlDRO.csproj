@@ -68,7 +68,6 @@
     <Compile Include="Deudores\cmRegsNCClipper.cs" />
     <Compile Include="Deudores\cmSAccounts.cs" />
     <Compile Include="Deudores\cmSalesManagers.cs" />
-    <Compile Include="Deudores\cmSalesPersons.cs" />
     <Compile Include="Deudores\cdSFacTypes.cs" />
     <Compile Include="Deudores\cmSLogAgent.cs" />
     <Compile Include="Deudores\cmSPayments.cs" />

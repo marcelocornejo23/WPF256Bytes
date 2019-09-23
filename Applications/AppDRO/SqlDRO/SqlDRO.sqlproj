@@ -397,7 +397,6 @@
     <None Include="2-Tables\sal\sal.tbCustomers.sql" />
     <None Include="6-Views\sal\sal.vCustomers.sql" />
     <None Include="6-Views\sal\sal.vLogAgents.sql" />
-    <None Include="2-Tables\sal\sal.tbSalesPersons.sql" />
     <None Include="2-Tables\sal\sal.tbSalesManagers.sql" />
     <None Include="2-Tables\sal\sal.tbAccountsManagers.sql" />
     <None Include="2-Tables\sal\sal.tbFacTypes.sql" />
@@ -481,9 +480,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\sal\sal.spSalesManagers.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="8-Stored Procedures\sal\sal.spSalesPersons.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\log\log.spCarriers.sql" />

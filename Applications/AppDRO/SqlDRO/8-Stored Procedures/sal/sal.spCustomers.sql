@@ -73,6 +73,7 @@ Begin
 		Set @Source='[sal].[vCustomers]'
 		Set @Columns='CustomerID,name,active,enabled,admdoc,CustTypeID,
 			paytypeid,paymethid,daysval,daysexp,discexp,daysfin,discfin,
+			spersonid,persale,perpaid,
 			taxname,cuit,ivaid,gciatypeid,gciainsc,ingbtypeid,ingbinsc,
 			accdeuid,accacrid,addressstreet,addressnumber,addressfloor,addressnote,
 			postalcode,cityid,cityname,citypostalcode,provcode,provincename,email,
@@ -80,7 +81,7 @@ Begin
 			accdeuname,accacrname,discount1,discount2,discountg,fdiscount,ownchecks,
 			vacations,vacationsdateini,vacationsdateend,noteinv,custpayid,custpayname,
 			limcredctr,limcredinv,limcredval,limcredday,ivaname,paytypename,paymethname,
-			invprod,invtypeid,spersonid,persale,perpaid,smanagerid,amanagerid,plistid,
+			invprod,invtypeid,smanagerid,amanagerid,plistid,
 			fixprice,doctypeid,remcopies,invcopies,notedoc,notedel,atypeid,gln,
 			glnactive,discount3,discount4,panelgroupid' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
@@ -119,13 +120,13 @@ Begin
 			a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,a.NoteInv,
 			a.CustTypeID,CustTypeName=isnull(b.Name,'SIN ASIGNAR'),a.PostalCode,
 			a.PayTypeID,PayTypeName=isnull(c.Name,'SIN ASIGNAR'),a.PayMethID,a.DaysVal,
-			a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,
+			a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,a.SPersonID,a.PerSale,a.PerPaid,
 			a.CityID,CityName=isnull(d.Name,'SIN ASIGNAR'),CityPostalCode=isnull(d.PostalCode,''),
 			ProvCode=isnull(d.ProvCode,''),ProvinceName=isnull(d.ProvinceName,'SIN ASIGNAR'),
 			a.IvaID,IvaName=isnull(e.Name,'SIN ASIGNAR'),a.Cuit,
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,'SIN ASIGNAR'),
 			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,'SIN ASIGNAR'),
-			a.InvProd,a.InvTypeID,a.SPersonID,a.PerSale,a.PerPaid,a.PListID,a.FinPrice,
+			a.InvProd,a.InvTypeID,a.PListID,a.FinPrice,
 			a.DocTypeID,a.RemCopies,a.InvCopies,a.NoteDoc,a.NoteDel,a.ATypeID,a.Gln,
 			a.GlnActive,a.Discount3,a.Discount4,a.PanelGroupID
 			From [sal].[Customers] a
@@ -200,6 +201,7 @@ Begin
 			Insert Into [sal].[Customers]
 				(Name,Active,AdmDoc,CustTypeID,PayTypeID,PayMethID,
 					DaysVal,DaysExp,DiscExp,DaysFin,DiscFin,
+					SPersonID,PerSale,PerPaid,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AccDeuID,AccAcrID,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
@@ -207,11 +209,12 @@ Begin
 					Discount1,Discount2,DiscountG,FDiscount,OwnChecks,
 					VacationsDateIni,VacationsDateEnd,NoteInv,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,CreUser,
-					InvProd,InvTypeID,SPersonID,PerSale,PerPaid,PListID,
+					InvProd,InvTypeID,PListID,
 					FinPrice,DocTypeID,RemCopies,InvCopies,NoteDoc,NoteDel,
 					ATypeID,Gln,GlnActive,Discount3,Discount4,PanelGroupID)
 				Select Name,Active,AdmDoc,CustTypeID,PayTypeID,PayMethID,
 					DaysVal,DaysExp,DiscExp,DaysFin,DiscFin,
+					SPersonID,PerSale,PerPaid,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AccDeuID,AccAcrID,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
@@ -219,7 +222,7 @@ Begin
 					Discount1,Discount2,DiscountG,FDiscount,OwnChecks,
 					VacationsDateIni,VacationsDateEnd,NoteInv,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,@UserLog,
-					InvProd,InvTypeID,SPersonID,PerSale,PerPaid,PListID,
+					InvProd,InvTypeID,PListID,
 					FinPrice,DocTypeID,RemCopies,InvCopies,NoteDoc,NoteDel,
 					ATypeID,Gln,GlnActive,Discount3,Discount4,PanelGroupID
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -228,6 +231,7 @@ Begin
 						PayMethID tinyint,DaysVal int,
 						DaysExp int,DiscExp smallmoney,
 						DaysFin int,DiscFin smallmoney,
+						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
@@ -242,8 +246,7 @@ Begin
 						Discount1 decimal,Discount2 decimal,DiscountG decimal,
 						FDiscount bit,VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
-						InvProd bit,InvTypeID int,SPersonID int,PerSale smallmoney,
-						PerPaid smallmoney,PListID int,FinPrice bit,DocTypeID int,
+						InvProd bit,InvTypeID int,PListID int,FinPrice bit,DocTypeID int,
 						RemCopies int,InvCopies int,NoteDoc varchar(250),
 						NoteDel varchar(250),ATypeID int,Gln char(13),GlnActive bit,
 						Discount3 smallmoney,Discount4 smallmoney,PanelGroupID int)
@@ -297,6 +300,7 @@ Begin
 					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
 					DaysExp=x.DaysExp,DiscExp=x.DiscExp,
 					DaysFin=x.DaysFin,DiscFin=x.DiscFin,
+					SPersonID=x.SPersonID,PerSale=x.PerSale,PerPaid=x.PerPaid,
 					TaxName=x.TaxName,Cuit=x.Cuit,
 					IvaID=x.IvaID,GciaTypeID=x.GciaTypeID,
 					GciaInsc=x.GciaInsc,IngBTypeID=x.IngBTypeID,
@@ -316,7 +320,6 @@ Begin
 					LimCredVal=x.LimCredVal,LimCredDay=x.LimCredDay,
 					UpdUser=@UserLog,UpdDate=GETDATE(),
 					InvProd=x.InvProd,InvTypeID=x.InvTypeID,
-					SPersonID=x.SPersonID,PerSale=x.PerSale,PerPaid=x.PerPaid,
 					PListID=x.PListID,FinPrice=x.FinPrice,DocTypeID=x.DocTypeID,
 					RemCopies=x.RemCopies,InvCopies=x.InvCopies,
 					NoteDoc=x.NoteDoc,NoteDel=x.NoteDel,ATypeID=x.ATypeID,
@@ -329,6 +332,7 @@ Begin
 						PayMethID tinyint,DaysVal int,
 						DaysExp int,DiscExp smallmoney,
 						DaysFin int,DiscFin smallmoney,
+						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
@@ -343,8 +347,7 @@ Begin
 						Discount1 decimal,Discount2 decimal,DiscountG decimal,
 						FDiscount bit,VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
-						InvProd bit,InvTypeID int,SPersonID int,PerSale smallmoney,
-						PerPaid smallmoney,PListID int,FinPrice bit,DocTypeID int,
+						InvProd bit,InvTypeID int,PListID int,FinPrice bit,DocTypeID int,
 						RemCopies int,InvCopies int,NoteDoc varchar(250),
 						NoteDel varchar(250),ATypeID int,Gln char(13),GlnActive bit,
 						Discount3 smallmoney,Discount4 smallmoney,PanelGroupID int) x
@@ -427,6 +430,7 @@ Begin
 						PayMethID tinyint,DaysVal int,
 						DaysExp int,DiscExp smallmoney,
 						DaysFin int,DiscFin smallmoney,
+						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						Cuit char(11),IvaID tinyint,CustPayID int,
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
@@ -439,8 +443,7 @@ Begin
 						Discount1 decimal,Discount2 decimal,DiscountG decimal,
 						FDiscount bit,VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
-						InvProd bit,InvTypeID int,SPersonID int,PerSale smallmoney,
-						PerPaid smallmoney,PListID int,FinPrice bit,DocTypeID int,
+						InvProd bit,InvTypeID int,PListID int,FinPrice bit,DocTypeID int,
 						RemCopies int,InvCopies int,NoteDoc varchar(250),
 						NoteDel varchar(250),ATypeID int,Gln char(13),GlnActive bit,
 						Discount3 smallmoney,Discount4 smallmoney,PanelGroupID int) x

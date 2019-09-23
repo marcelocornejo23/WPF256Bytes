@@ -31,7 +31,7 @@
         <erp:ccCboCustomers Grid.Row="1" x:Name="CustomerID" 
             valBinding="true" 
             Style="{DynamicResource gerCustomerStyle}"/>
-        <my:ccCboSalesPersons Grid.Row="2" x:Name="SPersonID" 
+        <erp:ccCboSalesPersons Grid.Row="2" x:Name="SPersonID" 
             Key="Vendedor:" cboMaxItemsCollection="99"
             valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
