@@ -98,6 +98,7 @@
     <Compile Include="Deudores\brSAdmDocTypes.cs" />
     <Compile Include="Deudores\brCustomers.cs" />
     <Compile Include="Deudores\brDocTypes.cs" />
+    <Compile Include="Deudores\brSalesPersons.cs" />
     <Compile Include="Deudores\brSFacTypes.cs" />
     <Compile Include="Deudores\brSInvCheck.cs" />
     <Compile Include="Deudores\brSInvDocs.cs" />

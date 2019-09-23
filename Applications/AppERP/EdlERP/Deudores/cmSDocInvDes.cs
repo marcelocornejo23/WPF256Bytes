@@ -148,7 +148,7 @@ namespace EdlERP.Deudores
             get
             {
                 return GetTotal();
-            }
+            } 
         }
         private decimal GetTotal()
         {

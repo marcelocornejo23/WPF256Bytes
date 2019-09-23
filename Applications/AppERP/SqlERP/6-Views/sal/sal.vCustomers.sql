@@ -6,7 +6,7 @@ Create View [sal].[vCustomers]
 As
 	Select a.Customerid,a.name,a.active,a.enabled,a.CustTypeID,
 		a.paytypeid,a.paymethid,a.daysval,
-		a.daysexp,a.discexp,a.daysfin,a.discfin,
+		a.daysexp,a.discexp,a.daysfin,a.discfin,a.SPersonID,a.PerSale,a.PerPaid,
 		a.taxname,a.admdoc,a.cuit,a.ivaid,a.gciatypeid,a.gciainsc,
 		a.ingbtypeid,a.ingbinsc,
 		accdeuid=case when a.AccDeuID='' then (Select AccDeuID From [dbo].[Parameters]) else a.AccDeuID end,

@@ -121,6 +121,7 @@
     <Compile Include="CustomControls\Contabilidad\cboTaxTypes.cs" />
     <Compile Include="CustomControls\Deudores\cboCustomerGroups.cs" />
     <Compile Include="CustomControls\Deudores\cboDocTypes.cs" />
+    <Compile Include="CustomControls\Deudores\cboSalesPersons.cs" />
     <Compile Include="CustomControls\Deudores\cboSFacTypes.cs" />
     <Compile Include="CustomControls\Deudores\cboSInvTypes.cs" />
     <Compile Include="CustomControls\Deudores\cboSSubAccounts.cs" />

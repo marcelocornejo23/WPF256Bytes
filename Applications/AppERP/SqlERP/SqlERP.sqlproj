@@ -285,6 +285,8 @@
     <None Include="3-Check Constraints\acc.ckRetencionesAct.sql" />
     <None Include="8-Stored Procedures\acc\acc.spRetencionesAct.sql" />
     <None Include="2-Tables\acc\acc.tbPaymentMethods.sql" />
+    <None Include="2-Tables\sal\sal.tbSalesPersons.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spSalesPersons.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

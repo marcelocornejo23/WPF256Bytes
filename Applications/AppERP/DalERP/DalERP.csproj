@@ -88,6 +88,7 @@
     <Compile Include="Deudores\daCustomerTypes.cs" />
     <Compile Include="Contabilidad\daPaymentTypes.cs" />
     <Compile Include="Deudores\daDocTypes.cs" />
+    <Compile Include="Deudores\daSalesPersons.cs" />
     <Compile Include="Deudores\daSFacTypes.cs" />
     <Compile Include="Deudores\daSInvDocs.cs" />
     <Compile Include="Deudores\daSInvoices.cs" />

@@ -62,6 +62,7 @@
     <Compile Include="Contabilidad\cmParGanancias.cs" />
     <Compile Include="Contabilidad\cmRegEntry.cs" />
     <Compile Include="Deudores\cmSAccountControl.cs" />
+    <Compile Include="Deudores\cmSalesPerson.cs" />
     <Compile Include="Deudores\cmSDocPayments.cs" />
     <Compile Include="Deudores\cmSubAccounts.cs" />
     <Compile Include="General\cmEntityGroupUserAcc.cs" />

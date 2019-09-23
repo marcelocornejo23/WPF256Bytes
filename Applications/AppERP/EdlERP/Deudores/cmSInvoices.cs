@@ -22,6 +22,7 @@ namespace EdlERP.Deudores
     {
         public bool FDiscount;
 
+        #region Fields
         private int _invtypeid;
         private int _factypeid;
         private int _doctypeid;
@@ -74,7 +75,9 @@ namespace EdlERP.Deudores
         private string _address;
         private string _postalcode;
         private string _provincename;
+        #endregion
 
+        #region Properties
         public int InvTypeID
         {
             get { return _invtypeid; }
@@ -499,6 +502,26 @@ namespace EdlERP.Deudores
         {
             get { return _obsadicionales6; }
             set { _obsadicionales6 = value; RaisePropertyChanged("ObsAdicionales6"); }
+        }
+        #endregion
+
+        private int _spersonid;
+        private decimal _persale;
+        private decimal _perpaid;
+        public int SPersonID
+        {
+            get { return _spersonid; }
+            set { _spersonid = value; RaisePropertyChanged("SPersonID"); }
+        }
+        public decimal PerSale
+        {
+            get { return _persale; }
+            set { _persale = value; RaisePropertyChanged("PerSale"); }
+        }
+        public decimal PerPaid
+        {
+            get { return _perpaid; }
+            set { _perpaid = value; RaisePropertyChanged("PerPaid"); }
         }
     }
     #endregion
