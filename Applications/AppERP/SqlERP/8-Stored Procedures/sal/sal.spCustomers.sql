@@ -112,7 +112,7 @@ Begin
 			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
 			a.Email,a.Phone,a.Fax,a.Contact,a.Schedule,a.Note,
 			a.Discount1,a.Discount2,a.DiscountG,a.FDiscount,a.OwnChecks,
-			a.VacationsDateIni,a.VacationsDateEnd,
+			a.SPersonID,a.PerSale,a.PerPaid,a.VacationsDateIni,a.VacationsDateEnd,
 			a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,a.NoteInv,
 			a.CustTypeID,CustTypeName=isnull(b.Name,'SIN ASIGNAR'),a.PostalCode,
 			a.PayTypeID,PayTypeName=isnull(c.Name,'SIN ASIGNAR'),a.PayMethID,a.DaysVal,

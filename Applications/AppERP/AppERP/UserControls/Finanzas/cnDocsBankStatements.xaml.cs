@@ -90,7 +90,7 @@ namespace AppERP
                 obj.AccPTraName = oBankAccount.AccPTraName;
                 obj.Idc = (bool)oBankAccount.Idc;
                 obj.CurrencyID = oBankAccount.CurrencyID;
-                btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
+                btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
             }
         }
         #endregion

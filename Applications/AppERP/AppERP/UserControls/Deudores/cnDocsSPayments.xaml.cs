@@ -95,7 +95,7 @@ namespace AppERP
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             obj.Entity = oCustomer;
-            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
+            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
             if (oCustomer.Name != null)
             {
                 obj.AccDeuID = oCustomer.AccDeuID;
@@ -700,6 +700,11 @@ namespace AppERP
             EdlERP.Deudores.cmDocInvDes objNC = obj.NCFinc;
             objNC.CustomerID = obj.CustomerID;
             objNC.IvaID = oEntity.IvaID;
+            objNC.PayTypeName = oEntity.PayTypeName;
+            objNC.PayMethName = "";
+            objNC.SPersonID = oEntity.SPersonID;
+            objNC.PerSale = oEntity.PerSale;
+            objNC.PerPaid = oEntity.PerPaid;
             objNC.PrnTrayName = obj.PrnTrayName;
             string RetVal = NCGetParameters(objNC);
             if (String.IsNullOrEmpty(RetVal))

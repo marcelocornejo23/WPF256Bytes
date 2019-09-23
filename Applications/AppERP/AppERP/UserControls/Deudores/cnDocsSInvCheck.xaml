@@ -77,6 +77,12 @@
                     valWidth="165" 
                     cntMargin="0,0,0,0"  lblWidth="60"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
+                <local:ccCboSalesPersons Grid.Row="3" x:Name="SPersonID" 
+                    Key="Vendedor:" 
+                    cntIsReadOnly="True"
+                    valWidth="165" 
+                    cntMargin="0,0,0,0"  lblWidth="60"                                         
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
 
                 <local:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
                     Key="Condicion:" cntTabOrder="4"
@@ -172,21 +178,16 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <cc:ccLblTextBox Grid.Row="0" x:Name="Discount1" 
-                            Key="Descuentos:" lblWidth="75" 
+                        <cc:ccLblTextBox Grid.Row="0" x:Name="DiscountG" 
+                            Key="Dto. General:" lblWidth="75" 
                             cntTabOrder="8" valBinding="True"  
                             Style="{DynamicResource wpfDisc2DecStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="0" x:Name="Discount2" 
-                            Key=" + "  lblWidth="20"   
-                            cntTabOrder="3"
-                            valBinding="True" cntMargin="140,0,0,0"     
-                            Style="{DynamicResource wpfDisc2DecStyle}"/>
                         <cc:ccLblTextBox Grid.Row="1" x:Name="DiscFinc" 
-                            Key="Dto Financiero:" lblWidth="75"    
+                            Key="Dto.Financiero:" lblWidth="75"    
                             cntTabOrder="8" valBinding="True"  
                             Style="{DynamicResource wpfDisc2DecStyle}"/>
                     </Grid>
-                    <cc:ccPopupExpander Margin="20,0,0,0" Grid.Column="1"
+                    <cc:ccPopupExpander Margin="65,0,0,0" Grid.Column="1"
                         CntMain="AppERP.cnStdDocStd,AppERP"  
                         CntMain2="AppERP.cnStdDocSum,AppERP"     
                         CntChild="AppERP.cnStdDocDet,AppERP"         

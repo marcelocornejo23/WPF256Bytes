@@ -569,7 +569,7 @@ namespace Bdl256
         }
         public static string DateToYYYYMMDD(DateTime Date)
         {
-            return StrZero(Date.Year, 4) + StrZero(Date.Month, 2) + StrZero(Date.Day, 2);
+            return StrZero(Date.Year > 1900 ? Date.Year : 1900, 4) + StrZero(Date.Month, 2) + StrZero(Date.Day, 2);
         }
         public static string DateToYYMM(DateTime Date)
         {

@@ -32,7 +32,10 @@ namespace EdlERP
         private decimal _discexp;
         private int _daysfin;
         private decimal _discfin;
-        private bool _fdiscount;
+        private bool? _fdiscount;
+        private int _spersonid;
+        private decimal _persale;
+        private decimal _perpaid;
         private bool? _active;
         private bool? _enabled;
         private bool? _admdoc;
@@ -77,7 +80,7 @@ namespace EdlERP
         private string _noteinv;
         private int _custpayid;
         private string _custpayname;
-        public bool? OwnChecks;
+        private bool? _ownchecks;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int CustomerID
@@ -140,10 +143,30 @@ namespace EdlERP
             get { return _discfin; }
             set { _discfin = value; RaisePropertyChanged("DiscFin"); }
         }
-        public bool FDiscount
+        public bool? FDiscount
         {
             get { return _fdiscount; }
             set { _fdiscount = value; RaisePropertyChanged("FDiscount"); }
+        }
+        public bool? OwnChecks
+        {
+            get { return _ownchecks; }
+            set { _ownchecks = value; RaisePropertyChanged("OwnChecks"); }
+        }
+        public int SPersonID
+        {
+            get { return _spersonid; }
+            set { _spersonid = value; RaisePropertyChanged("SPersonID"); }
+        }
+        public decimal PerSale
+        {
+            get { return _persale; }
+            set { _persale = value; RaisePropertyChanged("PerSale"); }
+        }
+        public decimal PerPaid
+        {
+            get { return _perpaid; }
+            set { _perpaid = value; RaisePropertyChanged("PerPaid"); }
         }
         public bool? Active
         {

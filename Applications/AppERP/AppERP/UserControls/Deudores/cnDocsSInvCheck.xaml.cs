@@ -126,7 +126,10 @@ namespace AppERP
                 obj.DiscountG = oEntity.DiscountG;
                 obj.PayTypeName = oEntity.PayTypeName;
                 obj.PayMethName = oEntity.PayMethName;
-                obj.FDiscount = oEntity.FDiscount;
+                obj.FDiscount = (bool)oEntity.FDiscount;
+                obj.SPersonID = oEntity.SPersonID;
+                obj.PerSale = oEntity.PerSale;
+                obj.PerPaid = oEntity.PerPaid;
                 obj.Cuit = oEntity.Cuit;
                 obj.IvaID = oEntity.IvaID;
                 obj.Address = oEntity.Address;
@@ -142,6 +145,10 @@ namespace AppERP
                 obj.InvTypeID = 0;
                 obj.FacTypeID = 0;
                 obj.PayTypeID = 0;
+                obj.PayMethID = 0;
+                obj.SPersonID = 0;
+                obj.PerSale = 0;
+                obj.PerPaid = 0;
             }
             FacTypeID.UpdList(obj.CustomerID, true, true);
             BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();

@@ -233,10 +233,6 @@
                         cntIsRequired="true"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
 
-                    <cc:ccLblCheckBox Grid.Row="6" x:Name="OwnChecks" 
-                        HorizontalAlignment="Left" Key="Cheques Propios:"
-                        valBinding="True"      
-                        Style="{DynamicResource LblCheckBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="DaysVal" 
                         lblWidth="130" cntMargin="140,0,0,0"
                         Key="Entrega de Valores (Dias):"

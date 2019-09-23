@@ -28,8 +28,7 @@ Begin
 		Set @DateFirstCurrMonth=DATEADD(MONTH, DATEDIFF(MONTH, 0,@DocDate), 0)
 		Set @DateFirstNextMonth=dateadd(mm,1,@DateFirstCurrMonth)
 
-		Select @AmountPayM=isnull(sum(case when b.AmountRetM=0 then b.AmountPayM+b.AmountPay else b.AmountPay end),0),
-			@AmountRetM=isnull(sum(b.AmountRet),0)
+		Select @AmountPayM=isnull(sum(b.AmountPay),0),@AmountRetM=isnull(sum(b.AmountRet),0)
 			From [pur].[Payments] a
 			Left Outer Join [acc].[RetPasGanancias] b On a.DocID=b.DocID and b.StdID<>'A'
 			Where (a.SuppPayID=@EntityID or a.SuppPayID in 

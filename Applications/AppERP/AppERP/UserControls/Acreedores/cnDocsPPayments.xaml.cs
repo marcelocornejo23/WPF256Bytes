@@ -102,7 +102,7 @@ namespace AppERP
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
             obj.Entity = oSupplier;
-            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Query ? false : true;
+            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action .Query? false : true;
             if (oSupplier.Name != null)
             {
                 obj.AccDeuID = oSupplier.AccDeuID;
