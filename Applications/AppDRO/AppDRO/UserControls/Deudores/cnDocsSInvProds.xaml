@@ -66,26 +66,51 @@
                 <cc:ccLblTextBlock Grid.Row="0" Width="0"
                     Style="{DynamicResource LbvTextBlockStyle}"/>
                 <local:ccCboSFacTypeCust Grid.Row="1" x:Name="FacTypeID" 
-                    Key="Tipo de Facturacion:" cntTabOrder="1"
+                    Key="Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
-                    valWidth="195" cntMargin="50,0,0,0" 
+                    valWidth="165" 
+                    cntMargin="0,0,0,0" lblWidth="60"
+                    cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboSInvTypeCust Grid.Row="2" x:Name="InvTypeID" 
-                    Key="Tipo de Venta:" cntTabOrder="2"
+                    Key="Tipo:" cntTabOrder="2"
                     valBinding="true" cntIsRequired="true" 
                     cntIsReadOnly="True"
-                    valWidth="195" cntMargin="50,0,0,0"  
+                    valWidth="165" 
+                    cntMargin="0,0,0,0"  lblWidth="60"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <erp:ccCboPaymentTypes Grid.Row="3" x:Name="PayTypeID" 
-                    Key="Forma de Pago:" cntTabOrder="4"
-                    valBinding="true" cntMargin="50,0,0,0" 
-                    valWidth="195" cntIsRequired="true"
-                    Style="{DynamicResource LbvComboBoxStyle}"/>                
+                <erp:ccCboSalesPersons Grid.Row="3" x:Name="SPersonID" 
+                    Key="Vendedor:" 
+                    cntIsReadOnly="True"
+                    valWidth="165" 
+                    cntMargin="0,0,0,0"  lblWidth="60"                                         
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+
+                <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
+                    Key="Condicion:" cntTabOrder="4"
+                    valBinding="true" 
+                    cntMargin="235,0,0,0" lblWidth="60"
+                    valWidth="165" cntIsRequired="true"
+                    cboIsEnabledDoubleClickClearText="True"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <erp:ccCboPaymentTypes Grid.Row="2" x:Name="PayMethID" 
+                    Key="Pago:" cntTabOrder="4"
+                    valBinding="true" 
+                    cntMargin="235,0,0,0" lblWidth="60"
+                    valWidth="165" cntIsRequired="true"
+                    cboIsEnabledDoubleClickClearText="True"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="DaysExp" 
-                    cntTabOrder="4" Key="Vto.:" lblWidth="30"
+                    Key="Vto.(Dias):" lblWidth="60"
                     valBinding="True" valWidth="30" txtMaxLength="3"
-                    txtStringFormatEnabled="###" cntMargin="350,0,0,0"
+                    txtStringFormatEnabled="###" cntMargin="235,0,0,0"
                     txtStringFormatDisabled="###;;###"  
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
+                    lblWidth="100" cntMargin="330,0,0,0"
+                    Key="Entrega de Valores:"
+                    valBinding="True" valWidth="30" txtMaxLength="3"
+                    txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
             </Grid>
             <cc:ccLblTextBlock Grid.Column="1" valWidth="0"
@@ -157,21 +182,16 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <cc:ccLblTextBox Grid.Row="0" x:Name="Discount1" 
-                            Key="Descuentos:" lblWidth="75" 
+                        <cc:ccLblTextBox Grid.Row="0" x:Name="DiscountG" 
+                            Key="Dto. General:" lblWidth="75" 
                             cntTabOrder="8" valBinding="True"  
                             Style="{DynamicResource wpfDisc2DecStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="0" x:Name="Discount2" 
-                            Key=" + "  lblWidth="20"   
-                            cntTabOrder="3"
-                            valBinding="True" cntMargin="140,0,0,0"     
-                            Style="{DynamicResource wpfDisc2DecStyle}"/>
                         <cc:ccLblTextBox Grid.Row="1" x:Name="DiscFinc" 
-                            Key="Dto Financiero:" lblWidth="75"    
+                            Key="Dto.Financiero:" lblWidth="75"    
                             cntTabOrder="8" valBinding="True"  
                             Style="{DynamicResource wpfDisc2DecStyle}"/>
                     </Grid>
-                    <cc:ccPopupExpander Margin="20,0,0,0" Grid.Column="1"
+                    <cc:ccPopupExpander Margin="65,0,0,0" Grid.Column="1"
                         CntMain="AppERP.cnStdDocStd,AppERP"  
                         CntMain2="AppERP.cnStdDocSum,AppERP"     
                         CntChild="AppERP.cnStdDocDet,AppERP"         

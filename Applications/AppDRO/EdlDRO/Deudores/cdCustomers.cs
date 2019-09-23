@@ -15,9 +15,6 @@ namespace EdlDRO
         private bool? _glnactive;
         private bool? _invprod;
         private int _invtypeid;
-        private int _spersonid;
-        private decimal _persale;
-        private decimal _perpaid;
         private int _smanagerid;
         private int _amanagerid;
         private int _plistid;
@@ -62,21 +59,6 @@ namespace EdlDRO
         {
             get { return _invtypeid; }
             set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
-        }
-        public int SPersonID
-        {
-            get { return _spersonid; }
-            set { _spersonid = value; RaisePropertyChanged("SPersonID"); }
-        }
-        public decimal PerSale
-        {
-            get { return _persale; }
-            set { _persale = value; RaisePropertyChanged("PerSale"); }
-        }
-        public decimal PerPaid
-        {
-            get { return _perpaid; }
-            set { _perpaid = value; RaisePropertyChanged("PerPaid"); }
         }
         public int SManagerID   
         {

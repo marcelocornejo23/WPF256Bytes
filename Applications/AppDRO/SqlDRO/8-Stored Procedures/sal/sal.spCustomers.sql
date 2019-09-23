@@ -82,7 +82,7 @@ Begin
 			vacations,vacationsdateini,vacationsdateend,noteinv,custpayid,custpayname,
 			limcredctr,limcredinv,limcredval,limcredday,ivaname,paytypename,paymethname,
 			invprod,invtypeid,smanagerid,amanagerid,plistid,
-			fixprice,doctypeid,remcopies,invcopies,notedoc,notedel,atypeid,gln,
+			finprice,doctypeid,remcopies,invcopies,notedoc,notedel,atypeid,gln,
 			glnactive,discount3,discount4,panelgroupid' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
@@ -102,11 +102,14 @@ GO
 Create Procedure [sal].[uspRepCustomers]
 (
 	@Filter int,
-	@InvTypeID tinyint,@GroupID int,
-	@CustTypeID tinyint,@PayTypeID tinyint,
-	@ProvinceID tinyint,@CityID int,
+	@InvTypeID tinyint,@GroupID tinyint,
+	@SPersonID int,@SManagerID int,
+	@AManagerID int,@PListID int,
+	@CustTypeID tinyint,@ATypeID tinyint,
+	@PayTypeID tinyint,
+	@ProvinceID int,@CityID int,
 	@IvaID int,@IngBTypeID tinyint,
-	@GciaTypeID tinyint,
+	@GciaTypeID int,
 	@UserLog varchar(20)
 )
 As
@@ -116,6 +119,7 @@ Begin
 			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
 			a.Email,a.Phone,a.Fax,a.Contact,a.Schedule,a.Note,
 			a.Discount1,a.Discount2,a.DiscountG,a.FDiscount,a.OwnChecks,
+			a.SPersonID,SPersonName=isnull(w.Name,'SIN ASIGNAR'),a.PerSale,a.PerPaid,
 			a.VacationsDateIni,a.VacationsDateEnd,
 			a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,a.NoteInv,
 			a.CustTypeID,CustTypeName=isnull(b.Name,'SIN ASIGNAR'),a.PostalCode,
@@ -126,9 +130,10 @@ Begin
 			a.IvaID,IvaName=isnull(e.Name,'SIN ASIGNAR'),a.Cuit,
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,'SIN ASIGNAR'),
 			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,'SIN ASIGNAR'),
-			a.InvProd,a.InvTypeID,a.PListID,a.FinPrice,
-			a.DocTypeID,a.RemCopies,a.InvCopies,a.NoteDoc,a.NoteDel,a.ATypeID,a.Gln,
-			a.GlnActive,a.Discount3,a.Discount4,a.PanelGroupID
+			a.FinPrice,a.PListID,PListName=isnull(v.Name,'SIN ASIGNAR'),
+			a.SManagerID,SManagerName=isnull(x.Name,'SIN ASIGNAR'),
+			a.AManagerID,AManagerName=isnull(y.Name,'SIN ASIGNAR'),
+			a.Gln,a.GlnActive,a.ATypeID,ATypeName=isnull(z.Name,'SIN ASIGNAR')
 			From [sal].[Customers] a
 			Left Outer Join [sal].[CustomerTypes] b On a.CustTypeID=b.CustTypeID
 			Left Outer Join [acc].[PaymentTypes] c On a.PayTypeID=c.PayTypeID
@@ -136,12 +141,21 @@ Begin
 			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
 			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
 			Left Outer Join [acc].[GciasRegimenes] g On a.GciaTypeID=g.GciaTypeID
+			Left Outer Join [sal].[PriceList] v On a.PListID=v.PListID
+			Left Outer Join [sal].[vSalesPersons] w On a.SPersonID=w.SPersonID
+			Left Outer Join [sal].[vSalesManagers] x On a.SManagerID=x.SManagerID
+			Left Outer Join [sal].[vAccountsManagers] y On a.AManagerID=y.AManagerID
+			Left Outer Join [snt].[AgentTypes] z On a.ATypeID=z.ATypeID
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
 				and (@InvTypeID=0 or a.CustomerID In 
 					(Select CustomerID From [sal].[vInvTypeCust] Where InvTypeID=@InvTypeID))
+				and (@SPersonID=0 or @SPersonID=a.SPersonID or (@SPersonID=100 and f.Name Is Null))
+				and (@SManagerID=0 or @SManagerID=a.SManagerID or (@SManagerID=100 and f.Name Is Null))
+				and (@AManagerID=0 or @AManagerID=a.AManagerID or (@AManagerID=100 and f.Name Is Null))
 				and (@CustTypeID=0 or @CustTypeID=a.CustTypeID or (@CustTypeID=100 and b.Name Is Null))
+				and (@ATypeID=0 or @ATypeID=a.ATypeID or (@ATypeID=100 and z.Name Is Null))
 				and (@PayTypeID=0 or @PayTypeID=a.PayTypeID or (@PayTypeID=100 and c.Name Is Null))
 				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and d.Name Is Null))
 				and (@ProvinceID=0 or @ProvinceID=d.ProvinceID or (@ProvinceID=100 and d.Name Is Null))

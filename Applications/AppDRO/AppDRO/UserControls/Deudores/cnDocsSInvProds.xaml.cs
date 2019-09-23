@@ -100,7 +100,7 @@ namespace AppDRO
                 obj.DiscountG = oEntity.DiscountG;
                 obj.PayTypeName = oEntity.PayTypeName;
                 obj.PayMethName = oEntity.PayMethName;
-                obj.FDiscount = oEntity.FDiscount;
+                obj.FDiscount = (bool)oEntity.FDiscount;
                 _CustIvaID = oEntity.IvaID;
             }
             else
@@ -249,6 +249,8 @@ namespace AppDRO
                         item.FechaEmision,
                         item.FechaVencimiento,
                         item.CondicionVenta,
+                        item.FormaPago,
+                        item.PlazoValores,
                         item.FechaPeriodoDesde,
                         item.FechaPeriodoHasta,
                         item.ClienteCodigo,
