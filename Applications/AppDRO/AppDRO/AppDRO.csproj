@@ -370,9 +370,6 @@
     <Compile Include="UserControls\Productos\cnRegsProdGroupsProfAcc.xaml.cs">
       <DependentUpon>cnRegsProdGroupsProfAcc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Vendedores\cnCrudSalesPersons.xaml.cs">
-      <DependentUpon>cnCrudSalesPersons.xaml</DependentUpon>
-    </Compile>
     <Compile Include="UserControls\Deudores\cnRepsSAccounts.xaml.cs">
       <DependentUpon>cnRepsSAccounts.xaml</DependentUpon>
     </Compile>
@@ -848,10 +845,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Productos\cnRegsProdGroupsProfAcc.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="UserControls\Vendedores\cnCrudSalesPersons.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
