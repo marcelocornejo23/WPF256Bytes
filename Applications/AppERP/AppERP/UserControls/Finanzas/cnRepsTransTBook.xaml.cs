@@ -27,7 +27,8 @@ namespace AppERP
             _oDefContext = def;
             _oEntContext = new EdlERP.rfTransTBook();
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS PENDIENTES" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS RECIBIDAS" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS RECIBIDAS POR CLIENTES" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS RECIBIDAS POR BANCOS" });
             InitializeComponent();
         }
 
@@ -50,7 +51,7 @@ namespace AppERP
                 {
                     case 0:
                         #region Pendientes
-                        List<EdlERP.rpTransTPend> oCol0 = oBiz.RepDataPend(
+                        List<EdlERP.rpTransTPend> oCol0 = oBiz.RepDataPend(obj.BankID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.Amount);
                         Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable dt0 = new Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable();
@@ -61,16 +62,16 @@ namespace AppERP
                                 item.BankDate,
                                 item.TTypeName,
                                 item.Amount,
-                                "","","",item.Note,item.Received);
+                                "", "", "", item.Note, item.Received);
                         }
                         FormRep.BuildReport(new Reports.Finanzas.rpTransTPend(), dt0, oCF);
                         break;
                     #endregion
                     case 1:
                         #region Por Clientes
-                        List<EdlERP.rpTransTBook> oCol1 = oBiz.RepDataBook(obj.CustomerID,
+                        List<EdlERP.rpTransTBook> oCol1 = oBiz.RepDataBook(obj.BankID, obj.CustomerID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList1 = oCol1.OrderBy(x => x.CustomerName).ThenBy(x=>x.BankDate);
+                        var SortedList1 = oCol1.OrderBy(x => x.CustomerName).ThenBy(x => x.BankDate);
                         Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable dt1 = new Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable();
                         foreach (EdlERP.rpTransTBook item in SortedList1)
                         {
@@ -81,9 +82,29 @@ namespace AppERP
                                 item.Amount,
                                 item.DocO,
                                 Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
-                                item.CustomerName,"","");
+                                item.CustomerName, "", "");
                         }
                         FormRep.BuildReport(new Reports.Finanzas.rpTransTBook(), dt1, oCF);
+                        break;
+                    #endregion
+                    case 2:
+                        #region Por Bancos
+                        List<EdlERP.rpTransTBook> oCol2 = oBiz.RepDataBook(obj.BankID, obj.CustomerID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList2 = oCol2.OrderBy(x => x.BankID).ThenBy(x => x.BankDate);
+                        Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable dt2 = new Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable();
+                        foreach (EdlERP.rpTransTBook item in SortedList2)
+                        {
+                            dt2.AdddtTransTBookRow(Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
+                                item.CustomerName,
+                                item.BankDate,
+                                item.TTypeName,
+                                item.Amount,
+                                item.DocO,
+                                Wpf256.BaseHelper.StrZero(item.BankID, 5),
+                                item.BankName, "", "");
+                        }
+                        FormRep.BuildReport(new Reports.Finanzas.rpTransTBook(), dt2, oCF);
                         break;
                         #endregion
                 }

@@ -14,14 +14,17 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <my:ccCboCustomers Grid.Row="1" x:Name="CustomerID" 
+        <my:ccCboBankCtaRep Grid.Row="1" x:Name="BankID" 
+            Style="{DynamicResource gerBankAccountStyle}"/>        
+        <my:ccCboCustomers Grid.Row="2" x:Name="CustomerID" 
             valBinding="true" 
             Style="{DynamicResource gerCustomerStyle}"/>
-        <cc:ccLblDatePicker Grid.Row="2" x:Name="DateIni" 
+        <cc:ccLblDatePicker Grid.Row="3" x:Name="DateIni" 
             Key="Desde:" valBinding="True"
             Style="{DynamicResource wpfDateStyle}"/>
-        <cc:ccLblDatePicker Grid.Row="2" x:Name="DateEnd" 
+        <cc:ccLblDatePicker Grid.Row="3" x:Name="DateEnd" 
             Key="Hasta:" valBinding="True"
             cntMargin="235,0,0,0"
             Style="{DynamicResource wpfDateNowStyle}"/>
