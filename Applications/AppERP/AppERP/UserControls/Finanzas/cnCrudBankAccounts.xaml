@@ -86,12 +86,17 @@
                                 txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"      
                                 valBinding="True" cntMargin="50,0,0,0"   
                                 Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="9" x:Name="Idc" 
-                                Key="Imp Deb y Créd:"    
-                                lblWidth="105"      
+                    <cc:ccLblCheckBox Grid.Row="9" x:Name="SirCreb" 
+                                Key="SirCreb:" lblWidth="60"      
                                 cntTabOrder="14" 
                                 valBinding="True"    
-                                cntMargin="230,0,10,0"                             
+                                cntMargin="170,0,10,0"                             
+                                Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="9" x:Name="Idc" 
+                                Key="Imp Deb/Créd:" lblWidth="80"      
+                                cntTabOrder="14" 
+                                valBinding="True"    
+                                cntMargin="255,0,10,0"                             
                                 Style="{DynamicResource LblCheckBoxStyle}"/>
 
                     <erp:ccCboAccounts Grid.Row="11" x:Name="AccountID" 

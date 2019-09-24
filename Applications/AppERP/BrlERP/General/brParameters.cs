@@ -53,8 +53,13 @@ namespace BrlERP
                     oEntity.BExpIdcID = Bdl256.fnHelper.ConvertToInt32(dp["BExpIdcID"]);
                     oEntity.AccCheID = dp["AccCheID"].ToString().Trim();
                     oEntity.AccCheName = dp["AccCheName"].ToString().Trim();
+                    oEntity.AccChrID = dp["AccChrID"].ToString().Trim();
+                    oEntity.AccChrName = dp["AccChrName"].ToString().Trim();
                     oEntity.AccIbaID = dp["AccIbaID"].ToString().Trim();
                     oEntity.AccIbaName = dp["AccIbaName"].ToString().Trim();
+                    oEntity.AccSirID = dp["AccSirID"].ToString().Trim();
+                    oEntity.AccSirName = dp["AccSirName"].ToString().Trim();
+                    oEntity.SirTasa = Bdl256.fnHelper.ConvertToDecimal(dp["SirTasa"]);
                 }
                 DalERP.daDocNums oDan = new DalERP.daDocNums();
                 dt = oDan.GetList(DocTyp);
@@ -151,17 +156,21 @@ namespace BrlERP
                     oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
                     oEntity.AccCheID = dr["AccCheID"].ToString().Trim();
+                    oEntity.AccChrID = dr["AccChrID"].ToString().Trim();
                     oEntity.AccVarID = dr["AccVarID"].ToString().Trim();
                     oEntity.AccIdcID = dr["AccIdcID"].ToString().Trim();
                     oEntity.AccIbaID = dr["AccIbaID"].ToString().Trim();
+                    oEntity.AccSirID = dr["AccSirID"].ToString().Trim();
                     oEntity.AccCdtID = dr["AccCdtID"].ToString().Trim();
                     oEntity.AccCdpID = dr["AccCdpID"].ToString().Trim();
                     oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
                     oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
                     oEntity.AccCheName = dr["AccCheName"].ToString().Trim();
+                    oEntity.AccChrName = dr["AccChrName"].ToString().Trim();
                     oEntity.AccVarName = dr["AccVarName"].ToString().Trim();
                     oEntity.AccIdcName = dr["AccIdcName"].ToString().Trim();
                     oEntity.AccIbaName = dr["AccIbaName"].ToString().Trim();
+                    oEntity.AccSirName = dr["AccSirName"].ToString().Trim();
                     oEntity.AccCdtName = dr["AccCdtName"].ToString().Trim();
                     oEntity.AccCdpName = dr["AccCdpName"].ToString().Trim();
                     oEntity.BExpCdpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpCdpID"]);
@@ -169,6 +178,7 @@ namespace BrlERP
                     oEntity.BExpIdcID = Bdl256.fnHelper.ConvertToInt32(dr["BExpIdcID"]);
                     oEntity.IvaTasa = Bdl256.fnHelper.ConvertToDecimal(dr["IvaTasa"]);
                     oEntity.IdcTasa = Bdl256.fnHelper.ConvertToDecimal(dr["IdcTasa"]);
+                    oEntity.SirTasa = Bdl256.fnHelper.ConvertToDecimal(dr["SirTasa"]);
                 }
             }
             catch (Exception ex)

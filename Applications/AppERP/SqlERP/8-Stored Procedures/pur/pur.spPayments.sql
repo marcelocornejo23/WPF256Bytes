@@ -18,7 +18,7 @@ Begin
 		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,
 			SupplierID,SuppPayID,Suppliername,
 			cityname,provcode,provincename,cuit,ivaname,address,postalcode,
-			amount,amountvar,note,
+			amount,amountvar,note,noteheader,notefooter,
 			detourid,detour,complaintid,complaint,ticketid,ticket,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
@@ -88,13 +88,13 @@ Begin
 			Exec [gen].[uspAddDocuments] @DocLet,@Doc,@DocPto,@DocNum,@EntityID,@DocID output
 			Insert Into [pur].[Payments]
 				(DocID,DocPto,DocNum,SupplierID,SuppPayID,DocDate,
-					Amount,AmountVar,Note,CreUser)
+					Amount,AmountVar,Note,NoteHeader,NoteFooter,CreUser)
 				Select @DocID,DocPto,@DocNum,SupplierID,SuppPayID,DocDate,
-					Amount,AmountVar,Note,@UserLog
+					Amount,AmountVar,Note,NoteHeader,NoteFooter,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,DocPto int,DocNum int,DocDate smalldatetime,
 						SupplierID int,SuppPayID int,Amount money,AmountVar money,
-					    Note varchar(250))				
+					    Note varchar(250),NoteHeader varchar(250),NoteFooter varchar(250))				
 			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
 			Exec sp_xml_removedocument @iDoc
 			Exec [fin].[uspUpdDocsCheckPBook] @DocAccount,@DocID,@XmlPathChecP,@XmlEntity,@UserLog
@@ -159,12 +159,14 @@ Begin
 					SupplierID=x.SupplierID,SuppPayID=x.SuppPayID,
 					Amount=x.Amount,AmountVar=x.AmountVar,
 					StdID=x.StdID,Closed=x.Closed,Note=x.Note,
+					NoteHeader=x.NoteHeader,NoteFooter=x.NoteFooter,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Payments] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,DocPto int,DocNum int,DocDate smalldatetime,
 						SupplierID int,SuppPayID int,Amount money,AmountVar money,
-						Note varchar(250),StdID char(1),Closed bit)  x
+						Note varchar(250),NoteHeader varchar(250),NoteFooter varchar(250),
+						StdID char(1),Closed bit)  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

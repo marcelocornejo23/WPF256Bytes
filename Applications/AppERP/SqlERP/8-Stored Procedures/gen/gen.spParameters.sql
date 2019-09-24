@@ -15,6 +15,8 @@ CREATE TABLE [dbo].[Parameters](
 	[AccVarID] [acc].[AccountID] NOT NULL,
 	[AccIbaID] [acc].[AccountID] NOT NULL,
 	[AccCheID] [acc].[AccountID] NOT NULL,
+	[AccSirID] [acc].[AccountID] NOT NULL,
+	[AccChrID] [acc].[AccountID] NOT NULL,
 	[BExpCdpID] [int] Default(0),
 	[BExpCdtID] [int] Default(0),
 	[BExpIdcID] [int] Default(0),
@@ -48,15 +50,19 @@ Begin
 		PrintPreview=isnull(z.PrintPreview,0),
 		SendEMail=isnull(z.SendEMail,0),
 		a.IvaTasaID,a.IvaTasa,a.AccDeuID,a.AccAcrID,a.wsAfipFElect,
-		IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,
+		IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,a.SirTasa,
 		a.AccCheID,AccCheName=isnull(d.Name,''),
 		a.AccIbaID,AccIbaName=isnull(e.Name,''),
+		a.AccChrID,AccChrName=isnull(f.Name,''),
+		a.AccSirID,AccSirName=isnull(g.Name,''),
 		BExpCdpID,BExpCdtID,BExpIdcID
 		From [dbo].[Parameters] a
 		Left Outer Join [acc].[Taxes] b On b.Name='IVA DEBITO FISCAL'
 		Left Outer Join [acc].[Taxes] c On c.Name='IVA CREDITO FISCAL'
 		Left Outer Join [acc].[Accounts] d On a.AccCheID=d.AccountID
 		Left Outer Join [acc].[Accounts] e On a.AccIbaID=e.AccountID
+		Left Outer Join [acc].[Accounts] f On a.AccChrID=f.AccountID
+		Left Outer Join [acc].[Accounts] g On a.AccSirID=g.AccountID
 		Left Outer Join [gen].[AppDocs] z On z.DocTyp=@Condition
 		Where a.ParameterID=1
 End	
@@ -79,7 +85,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Select Top 1 a.SRVFileName,a.SRVFilePath,
-			a.IvaTasaID,a.IvaTasa,a.wsAfipFElect,
+			a.IvaTasaID,a.IvaTasa,a.wsAfipFElect,a.SirTasa,
 			IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,
 			a.AccDeuID,AccDeuName=isnull(f.Name,''),
 			a.AccAcrID,AccAcrName=isnull(g.Name,''),
@@ -89,6 +95,8 @@ Begin
 			a.AccIdcID,AccIdcName=isnull(i.Name,''),
 			a.AccCdtID,AccCdtName=isnull(j.Name,''),
 			a.AccCdpID,AccCdpName=isnull(k.Name,''),
+			a.AccChrID,AccChrName=isnull(l.Name,''),
+			a.AccSirID,AccSirName=isnull(m.Name,''),
 			a.BExpCdpID,a.BExpCdtID,a.BExpIdcID
 			From [dbo].[Parameters] a
 			Left Outer Join [acc].[Taxes] b On b.Name='IVA DEBITO FISCAL'
@@ -101,6 +109,8 @@ Begin
 			Left Outer Join [acc].[Accounts] i On a.AccIdcID=i.AccountID
 			Left Outer Join [acc].[Accounts] j On a.AccCdtID=j.AccountID
 			Left Outer Join [acc].[Accounts] k On a.AccCdpID=k.AccountID
+			Left Outer Join [acc].[Accounts] l On a.AccChrID=l.AccountID
+			Left Outer Join [acc].[Accounts] m On a.AccSirID=m.AccountID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -128,7 +138,9 @@ Begin
 					AccCheID=x.AccCheID,AccVarID=x.AccVarID,
 					AccCdtID=x.AccCdtID,AccCdpID=x.AccCdpID,
 					AccIbaID=x.AccIbaID,AccIdcID=x.AccIdcID,
+					AccChrID=x.AccChrID,AccSirID=x.AccSirID,
 					IvaTasa=x.IvaTasa,IdcTasa=x.IdcTasa,
+					SirTasa=x.SirTasa,
 					BExpCdpID=x.BExpCdpID,BExpCdtID=x.BExpCdtID,
 					BExpIdcID=x.BExpIdcID
 				From [dbo].[Parameters] a,
@@ -137,7 +149,9 @@ Begin
 						AccCheID char(7),AccVarID char(7),
 						AccCdtID char(7),AccCdpID char(7),
 						AccIbaID char(7),AccIdcID char(7),
+						AccChrID char(7),AccSirID char(7),
 						IvaTasa smallmoney,IdcTasa smallmoney,
+						SirTasa smallmoney,
 						BExpCdpID int,BExpCdtID int,BExpIdcID int) x
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

@@ -40,6 +40,8 @@ namespace BrlERP.Deudores
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountVar = Bdl256.fnHelper.ConvertToDecimal(dr["AmountVar"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.NoteHeader = dr["NoteHeader"].ToString().Trim();
+                    oEntity.NoteFooter = dr["NoteFooter"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);
                     oEntity.StdWFlowID = Bdl256.fnHelper.ConvertToInt32(dr["StdWFlowID"]);

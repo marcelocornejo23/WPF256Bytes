@@ -77,7 +77,7 @@ Begin
 			citypostalcode,provcode,provincename,bankaccount,
 			aliascbu,cbu,currencyid,currencyname,currency,
 			btypeid,btypename,accountid,accountname,
-			accpdebid,accpdebname,accpcreid,accpcrename,
+			accpdebid,accpdebname,accpcreid,accpcrename,sircreb,
 			accptraid,accptraname,hsa,idc,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
@@ -127,14 +127,16 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [fin].[BankAccounts]
-				(Name,Active,CBU,AliasCBU,BankAccount,CurrencyID,BTypeID,Hsa,Idc,CityID,
-				AccountID,AccPDebID,AccPCreID,AccPTraID,CreUser)
-				Select Name,Active,CBU,AliasCBU,BankAccount,CurrencyID,BTypeID,Hsa,Idc,CityID,
+				(Name,Active,CBU,AliasCBU,BankAccount,CurrencyID,
+					BTypeID,Hsa,Idc,SirCreb,CityID,
+					AccountID,AccPDebID,AccPCreID,AccPTraID,CreUser)
+				Select Name,Active,CBU,AliasCBU,BankAccount,CurrencyID,
+					BTypeID,Hsa,Idc,SirCreb,CityID,
 					AccountID,AccPDebID,AccPCreID,AccPTraID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,CBU char(22),AliasCBU char(20),
-					BankAccount char(15),Hsa tinyint,Idc bit,CurrencyID tinyint,
-					BTypeID tinyint,AccountID char(7),CityID int,
+					BankAccount char(15),Hsa tinyint,Idc bit,SirCreb bit,
+					CurrencyID tinyint,BTypeID tinyint,AccountID char(7),CityID int,
 					AccPDebID char(7),AccPCreID char(7),AccPTraID char(7))
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Declare @EntityID int=(Select BankID 
@@ -177,14 +179,16 @@ Begin
 				Set Name=x.Name,Active=x.Active,CBU=x.CBU,
 					AliasCBU=x.AliasCBU,BankAccount=x.BankAccount,
 					CurrencyID=x.CurrencyID,BTypeID=x.BTypeID,
-					Hsa=x.Hsa,Idc=x.Idc,CityID=x.CityID,
+					Hsa=x.Hsa,Idc=x.Idc,SirCreb=x.SirCreb,
+					CityID=x.CityID,
 					AccountID=x.AccountID,AccPDebID=x.AccPDebID,
 					AccPCreID=x.AccPCreID,AccPTraID=x.AccPTraID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [fin].[BankAccounts] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (BankID int,Name varchar(50),Active bit,CBU char(22),
-					BankAccount char(15),Hsa tinyint,Idc bit,CurrencyID tinyint,
+					BankAccount char(15),Hsa tinyint,Idc bit,SirCreb bit,
+					CurrencyID tinyint,
 					BTypeID tinyint,AccountID char(7),CityID int,AliasCBU char(20),
 					AccPDebID char(7),AccPCreID char(7),AccPTraID char(7)) x
 				Where a.BankID=x.BankID	
@@ -229,15 +233,17 @@ Begin
 				Set Name=x.Name,Active=x.Active,CBU=x.CBU,
 					AliasCBU=x.AliasCBU,BankAccount=x.BankAccount,
 					CurrencyID=x.CurrencyID,BTypeID=x.BTypeID,
-					Hsa=x.Hsa,Idc=x.Idc,CityID=x.CityID,
+					Hsa=x.Hsa,Idc=x.Idc,SirCreb=x.SirCreb,
+					CityID=x.CityID,
 					AccountID=x.AccountID,AccPDebID=x.AccPDebID,
 					AccPCreID=x.AccPCreID,AccPTraID=x.AccPTraID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [fin].[BankAccounts] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (BankID int,Name varchar(50),Active bit,CBU char(22),
-					BankAccount char(15),Hsa tinyint,Idc bit,CurrencyID tinyint,
-					BTypeID tinyint,AccountID char(7),CityID int,AliasCBU char(20),
+					BankAccount char(15),Hsa tinyint,Idc bit,SirCreb bit,
+					CurrencyID tinyint,	BTypeID tinyint,AccountID char(7),
+					CityID int,AliasCBU char(20),
 					AccPDebID char(7),AccPCreID char(7),AccPTraID char(7)) x
 				Where a.BankID=x.BankID	
 			Set @Flag=@@Rowcount

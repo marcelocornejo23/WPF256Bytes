@@ -47,6 +47,7 @@ namespace EdlERP
         private string _aliascbu;
         private string _bankaccount;
         private bool? _idc;
+        private bool? _sircreb;
         private int _hsa;
         private string _accountid;
         private string _accountname;
@@ -137,6 +138,11 @@ namespace EdlERP
         {
             get { return _idc; }
             set { _idc = value; RaisePropertyChanged("Idc"); }
+        }
+        public bool? SirCreb
+        {
+            get { return _sircreb; }
+            set { _sircreb = value; RaisePropertyChanged("SirCreb"); }
         }
         public int Hsa
         {

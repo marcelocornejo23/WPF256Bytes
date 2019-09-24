@@ -24,8 +24,13 @@ namespace EdlERP
 
         public string AccCheID { get; set; }
         public string AccCheName { get; set; }
+        public string AccChrID { get; set; }
+        public string AccChrName { get; set; }
         public string AccIbaID { get; set; }
         public string AccIbaName { get; set; }
+        public string AccSirID { get; set; }
+        public string AccSirName { get; set; }
+        public decimal SirTasa { get; set; }
 
         public List<enDocNum> DocNums = new List<enDocNum>();
         public List<enIvaTasa> IvaTasas = new List<enIvaTasa>();
@@ -39,16 +44,20 @@ namespace EdlERP
         private string _accdeuid;
         private string _accacrid;
         private string _acccheid;
+        private string _accchrid;
         private string _accvarid;
         private string _accibaid;
+        private string _accsirid;
         private string _accidcid;
         private string _acccdtid;
         private string _acccdpid;
         private string _accdeuname;
         private string _accacrname;
         private string _accchename;
+        private string _accchrname;
         private string _accvarname;
         private string _accibaname;
+        private string _accsirname;
         private string _accidcname;
         private string _acccdtname;
         private string _acccdpname;
@@ -57,6 +66,7 @@ namespace EdlERP
         private int _bexpidcid;
         private decimal _ivatasa;
         private decimal _idctasa;
+        private decimal _sirtasa;
         public string AccDeuID
         {
             get { return _accdeuid; }
@@ -67,15 +77,25 @@ namespace EdlERP
             get { return _accacrid; }
             set { _accacrid = value; RaisePropertyChanged("AccAcrID"); }
         }
+        public string AccVarID
+        {
+            get { return _accvarid; }
+            set { _accvarid = value; RaisePropertyChanged("AccVarID"); }
+        }
         public string AccCheID
         {
             get { return _acccheid; }
             set { _acccheid = value; RaisePropertyChanged("AccCheID"); }
         }
-        public string AccVarID
+        public string AccChrID
         {
-            get { return _accvarid; }
-            set { _accvarid = value; RaisePropertyChanged("AccVarID"); }
+            get { return _accchrid; }
+            set { _accchrid = value; RaisePropertyChanged("AccChrID"); }
+        }
+        public string AccSirID
+        {
+            get { return _accsirid; }
+            set { _accsirid = value; RaisePropertyChanged("AccSirID"); }
         }
         public string AccIbaID
         {
@@ -111,6 +131,16 @@ namespace EdlERP
         {
             get { return _accchename; }
             set { _accchename = value; RaisePropertyChanged("AccCheName"); }
+        }
+        public string AccChrName
+        {
+            get { return _accchrname; }
+            set { _accchrname = value; RaisePropertyChanged("AccChrName"); }
+        }
+        public string AccSirName
+        {
+            get { return _accsirname; }
+            set { _accsirname = value; RaisePropertyChanged("AccSirName"); }
         }
         public string AccVarName
         {
@@ -161,6 +191,11 @@ namespace EdlERP
         {
             get { return _idctasa; }
             set { _idctasa = value; RaisePropertyChanged("IdcTasa"); }
+        }
+        public decimal SirTasa
+        {
+            get { return _sirtasa; }
+            set { _sirtasa = value; RaisePropertyChanged("SirTasa"); }
         }
     }
     #endregion

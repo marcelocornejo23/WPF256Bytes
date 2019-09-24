@@ -211,6 +211,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>                    
                 </Grid.RowDefinitions>
                 <cc:bcTextBlock Grid.Row="0" x:Name="txt" 
                     Background="WhiteSmoke" Foreground="Black"
@@ -219,7 +220,7 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid Grid.Row="1" x:Name="dtgInvoices" 
-                    Width="690" Height="380" cntIsRequired="False"
+                    Width="690" Height="360" cntIsRequired="False"
                     CanUserAddRows="False" CanUserDeleteRows="False"
                     DataGridCellValue="dtgInvoices_DataGridCellValue"
                     MouseDoubleClick="dtgInvoices_MouseDoubleClick"
@@ -282,6 +283,7 @@
                             CellStyle="{StaticResource DataGridFlagStyle}"/>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
+            
                 <cc:ccLblTextBlock x:Name="AmountDif" Grid.Row="2"
                     valBinding="True" valWidth="100" 
                     Key="" cntMargin="0,0,0,0"
@@ -304,6 +306,7 @@
                     valWidth="98" cntMargin="563,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
+               
                 <Grid Grid.Row="3" Margin="0,10,0,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -320,7 +323,13 @@
                         ChildTop="True" PopType="1"          
                         Height="20" PopPlacementMode="Top"
                         HorizontalAlignment="Right" VerticalAlignment="Top"/>
-                </Grid>                
+                </Grid>
+
+                <cc:ccLblTextBox Grid.Row="4" x:Name="NoteHeader" 
+                    valBinding="True" cntMargin="0,10,0,0" 
+                    lblWidth="25" Key="Obs:"
+                    valWidth="665" txtHeight="20"          
+                    Style="{DynamicResource genNoteStyle}"/>
             </Grid>                
         </Grid>
     </Grid>

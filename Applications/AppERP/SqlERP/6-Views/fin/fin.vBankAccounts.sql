@@ -12,7 +12,7 @@ As
 		ProvinceName=isnull(d.ProvinceName,''),
 		CityName=isnull(d.name,''),
 		CityPostalCode=isnull(d.PostalCode,''),
-		a.btypeid,btypename=isnull(c.name,''),a.hsa,a.idc,
+		a.btypeid,btypename=isnull(c.name,''),a.hsa,a.idc,a.sircreb,
 		a.accountid,AccountName=isnull(e.Name,''),
 		a.accpdebid,AccPDebName=isnull(f.Name,''),
 		a.accpcreid,AccPCreName=isnull(g.Name,''),

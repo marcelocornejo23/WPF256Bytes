@@ -23,6 +23,9 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <erp:ccCboAccounts Grid.Row="2" x:Name="AccDeuID" 
             Key="Cuenta Deudora:" lblWidth="200"
@@ -33,37 +36,49 @@
             valBinding="true" val1Width="200"         
             Style="{DynamicResource accAccountStyle}"/>
         <erp:ccCboAccounts Grid.Row="4" x:Name="AccCheID" 
-            Key="Cheques Rechazados:" lblWidth="200"
+            Key="Cheques Devueltos:" lblWidth="200"
             valBinding="true" val1Width="200"         
             Style="{DynamicResource accAccountStyle}"/>
-        <erp:ccCboAccounts Grid.Row="5" x:Name="AccVarID" 
+        <erp:ccCboAccounts Grid.Row="5" x:Name="AccChrID" 
+            Key="Cheques Rechazados:" lblWidth="200"
+            valBinding="true" val1Width="200"         
+            Style="{DynamicResource accAccountStyle}"/>        
+        <erp:ccCboAccounts Grid.Row="6" x:Name="AccVarID" 
             Key="Ajuste de Centavos:" lblWidth="200"
             valBinding="true" val1Width="200"         
             Style="{DynamicResource accAccountStyle}"/>
-        <erp:ccCboAccounts Grid.Row="6" x:Name="AccIbaID" 
+        <erp:ccCboAccounts Grid.Row="7" x:Name="AccIbaID" 
             Key="Iva Resumen Banco:" lblWidth="200"
             valBinding="true" val1Width="200"         
             Style="{DynamicResource accAccountStyle}"/>
-        <erp:ccCboBankExpenses Grid.Row="7" x:Name="BExpCdtID" 
+        <erp:ccCboAccounts Grid.Row="8" x:Name="AccSirID" 
+            Key="SirCreb Banco:" lblWidth="200"
+            valBinding="true" val1Width="200"         
+            Style="{DynamicResource accAccountStyle}"/>        
+        <erp:ccCboBankExpenses Grid.Row="9" x:Name="BExpCdtID" 
             Key="Gasto Chq.Dev Tercero:" lblWidth="200"
             valBinding="true" valWidth="200"         
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <erp:ccCboBankExpenses Grid.Row="8" x:Name="BExpCdpID" 
+        <erp:ccCboBankExpenses Grid.Row="10" x:Name="BExpCdpID" 
             Key="Gasto Chq.Dev Propio:" lblWidth="200"
             valBinding="true" valWidth="200"         
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <erp:ccCboBankExpenses Grid.Row="9" x:Name="BExpIdcID" 
+        <erp:ccCboBankExpenses Grid.Row="11" x:Name="BExpIdcID" 
             Key="Impuesto Deb/Cred:" lblWidth="200"
             valBinding="true" valWidth="200"         
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="10" x:Name="IvaTasa" 
+        <cc:ccLblTextBox Grid.Row="12" x:Name="IvaTasa" 
             Key="Tasa Iva:"  
             lblWidth="200" valBinding="True" 
             Style="{DynamicResource wpfAmount2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="11" x:Name="IdcTasa" 
+        <cc:ccLblTextBox Grid.Row="13" x:Name="IdcTasa" 
             Key="Tasa Impuesto Deb/Cred:" 
             lblWidth="200" valBinding="True" 
-            Style="{DynamicResource wpfAmount2DecStyle}"/>        
+            Style="{DynamicResource wpfAmount2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="14" x:Name="SirTasa" 
+            Key="Tasa SirCreb:" 
+            lblWidth="200" valBinding="True" 
+            Style="{DynamicResource wpfAmount2DecStyle}"/>
     </Grid>
 </ui:cnRegs>
   

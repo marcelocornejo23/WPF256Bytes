@@ -101,6 +101,7 @@ namespace BrlERP
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.Idc = Bdl256.fnHelper.ConvertToBoolean(dr["Idc"]);
+                    oEntity.SirCreb = Bdl256.fnHelper.ConvertToBoolean(dr["SirCreb"]);
                     oEntity.CurrencyID = Bdl256.fnHelper.ConvertToInt32(dr["CurrencyID"]);
                     oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();
@@ -233,6 +234,7 @@ namespace BrlERP
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.Idc = Bdl256.fnHelper.ConvertToBoolean(dr["Idc"]);
+                    oEntity.SirCreb = Bdl256.fnHelper.ConvertToBoolean(dr["SirCreb"]);
                     oEntity.CurrencyID = Bdl256.fnHelper.ConvertToInt32(dr["CurrencyID"]);
                     oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.CurrencyName = dr["CurrencyName"].ToString().Trim();

@@ -276,6 +276,7 @@ namespace BrlERP.Deudores
         {
             try
             {
+                Edl256.FullObservableCollection<EdlERP.General.dgPendientes> oCol = new Edl256.FullObservableCollection<EdlERP.General.dgPendientes>();
                 DalERP.Deudores.daAccountControl oDal = new DalERP.Deudores.daAccountControl();
                 DataTable dt = oDal.GetDataPen(CustomerID, UserLog);
                 decimal AmountDeu = 0;
@@ -295,8 +296,9 @@ namespace BrlERP.Deudores
                     oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
                     AmountDeu += oEntity.AmountFin;
                     oEntity.AmountDeu = AmountDeu;
-                    oCollection.Add(oEntity);
+                    oCol.Add(oEntity);
                 }
+                oCollection.AddRange(oCol.OrderBy(x => x.ExpDate).ThenBy(x => x.Doc));
             }
             catch (Exception ex)
             {
@@ -311,6 +313,7 @@ namespace BrlERP.Deudores
         {
             try
             {
+                Edl256.FullObservableCollection<EdlERP.General.dgCheques> oCol = new Edl256.FullObservableCollection<EdlERP.General.dgCheques>();
                 DalERP.Deudores.daAccountControl oDal = new DalERP.Deudores.daAccountControl();
                 DataTable dt = oDal.GetDataChe(CustomerID, UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -323,8 +326,9 @@ namespace BrlERP.Deudores
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oCollection.Add(oEntity);
+                    oCol.Add(oEntity);
                 }
+                oCollection.AddRange(oCol.OrderBy(x => x.CheckDate));
             }
             catch (Exception ex)
             {

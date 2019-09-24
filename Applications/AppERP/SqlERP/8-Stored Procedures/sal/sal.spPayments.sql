@@ -18,7 +18,7 @@ Begin
 		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,prvnum,prvdate,
 			CustomerID,CustPayID,Customername,
 			cityname,provcode,provincename,cuit,ivaname,address,postalcode,
-			amount,amountvar,note,
+			amount,amountvar,note,noteheader,notefooter,
 			detourid,detour,complaintid,complaint,ticketid,ticket,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
@@ -87,13 +87,14 @@ Begin
 			Exec [gen].[uspAddDocuments] @DocLet,@Doc,@DocPto,@DocNum,@EntityID,@DocID output
 			Insert Into [sal].[Payments]
 				(DocID,DocPto,DocNum,CustomerID,CustPayID,DocDate,
-					Amount,AmountVar,Note,PrvDate,PrvNum,CreUser)
+					Amount,AmountVar,Note,NoteHeader,NoteFooter,PrvDate,PrvNum,CreUser)
 				Select @DocID,DocPto,@DocNum,CustomerID,CustPayID,DocDate,
-					Amount,AmountVar,Note,PrvDate,PrvNum,@UserLog
+					Amount,AmountVar,Note,NoteHeader,NoteFooter,PrvDate,PrvNum,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,DocPto int,DocNum int,DocDate smalldatetime,
 						CustomerID int,CustPayID int,Amount money,AmountVar money,
-					    Note varchar(250),PrvDate date,PrvNum int)					
+					    Note varchar(250),NoteHeader varchar(250),NoteFooter varchar(250),
+						PrvDate date,PrvNum int)					
 			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
 			Exec sp_xml_removedocument @iDoc
 			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
@@ -156,13 +157,14 @@ Begin
 					Amount=x.Amount,AmountVar=x.AmountVar,
 					PrvDate=x.PrvDate,PrvNum=x.PrvNum,
 					StdID=x.StdID,Closed=x.Closed,Note=x.Note,
+					NoteHeader=x.NoteHeader,NoteFooter=x.NoteFooter,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[Payments] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,DocPto int,DocNum int,DocDate smalldatetime,
 						CustomerID int,CustPayID int,Amount money,AmountVar money,
-						Note varchar(250),PrvDate date,PrvNum int,
-						StdID char(1),Closed bit)  x
+						Note varchar(250),NoteHeader varchar(250),NoteFooter varchar(250),
+						PrvDate date,PrvNum int,StdID char(1),Closed bit)  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

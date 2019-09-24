@@ -16,9 +16,11 @@ namespace BrlERP.Deudores
             {
                 foreach (EdlERP.Deudores.cmDocPayments item in Payments)
                 {
+                    string noteheader = item.NoteHeader;
                     if (item.PrvNum > 0)
                     {
-                        item.NoteHeader = "RECIBO PROVISORIO Nº: " + Edl256.Helper.StrZero(item.PrvNum, 8) + " " + Edl256.Helper.DateToDD_MM_YY(item.PrvDate);
+                        noteheader = "RECIBO PROVISORIO Nº: " + Edl256.Helper.StrZero(item.PrvNum, 8) + " " +
+                            Edl256.Helper.DateToDD_MM_YY(item.PrvDate) + "    " + item.NoteHeader;
                     }
 
                     #region Header
@@ -40,10 +42,10 @@ namespace BrlERP.Deudores
                         EntidadLocalidad = item.CityName,
                         EntidadProvincia = item.ProvinceName,
                         EntidadCodigoPostal = item.PostalCode,
-                        ObservacionesCabecera = item.NoteHeader,
+                        ObservacionesCabecera = noteheader,
                         ObservacionesPie = item.NoteFooter,
                         TotalPagado = item.Amount,
-                        CajaEfectivo="Efectivo:",
+                        CajaEfectivo = "Efectivo:",
                         Anulado = item.StdID == "A" ? true : false
                     };
                     BrlERP.Comprobantes.ComprobanteHelper.GetEmpresa(Comprobante);

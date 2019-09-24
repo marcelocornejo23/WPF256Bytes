@@ -16,7 +16,8 @@ As
 			case when b.addressfloor=0 then '' else +rtrim(b.addressfloor) end,
 		a.amount,a.amountvar,
 		a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,a.note,
-		a.upduser,a.upddate,a.creuser,a.credate,a.closed
+		a.noteheader,a.notefooter,a.closed,
+		a.upduser,a.upddate,a.creuser,a.credate
 		From [pur].[Payments] a
 		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID

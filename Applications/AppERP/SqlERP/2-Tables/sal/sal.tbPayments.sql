@@ -38,6 +38,8 @@ CREATE TABLE [sal].[Payments](
 	[StdNote] [gen].[Note],
 	[StdWFlowID] [gen].[StdWFlowID],
 	[Note] [gen].[Note],
+	[NoteHeader] [gen].[Note],
+	[NoteFooter] [gen].[Note],
 	[Closed] [gen].[Closed],
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
