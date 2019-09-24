@@ -184,6 +184,7 @@ Create Procedure [pur].[uspAddCrudSuppliers]
 	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
 	@XmlPathFacTypes varchar(100),@XmlPathRetencionesIB varchar(100),
 	@XmlPathTaxes varchar(100),@XmlPathEmails varchar(100),
+	@XmlPathLogAgents varchar(100),@XmlPathLaboratories varchar(100),
 	@UserLog varchar(20),@RetVal Varchar(100) output
 )
 As
@@ -261,6 +262,8 @@ Begin
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [gen].[uspUpdCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
+			Exec [pur].[uspUpdCrudLogAgentSupp] @XmlPathLogAgents,@XmlEntity,@EntityID,@UserLog
+			Exec [pur].[uspUpdCrudLaboratoriesSupp] @XmlPathLaboratories,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -284,7 +287,8 @@ Create Procedure [pur].[uspUpdCrudSuppliers]
 	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
 	@XmlPathFacTypes varchar(100),@XmlPathRetencionesIB varchar(100),
 	@XmlPathTaxes varchar(100),@XmlPathEmails varchar(100),
-		@UserLog varchar(20)
+	@XmlPathLogAgents varchar(100),@XmlPathLaboratories varchar(100),
+	@UserLog varchar(20)
 )
 As
 Begin
@@ -368,6 +372,8 @@ Begin
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [gen].[uspUpdCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
+			Exec [pur].[uspUpdCrudLogAgentSupp] @XmlPathLogAgents,@XmlEntity,@EntityID,@UserLog
+			Exec [pur].[uspUpdCrudLaboratoriesSupp] @XmlPathLaboratories,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
