@@ -8,6 +8,7 @@ GO
 
 Create Procedure [fin].[uspRepTransTPend]
 (
+	@BankID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -19,6 +20,7 @@ Begin
 			From [fin].[vTransTBook] a
 			Where a.BankDate>=@DateIni and a.BankDate<dateadd(dd,1,@DateEnd)
 				and a.DocIDO=0
+				and (@BankID=0 or a.BankID=@BankID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -30,7 +32,7 @@ GO
 
 Create Procedure [fin].[uspRepTransTBook]
 (
-	@CustomerID int,
+	@BankID int,@CustomerID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -39,11 +41,12 @@ Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.Currency,a.BankDate,
 			a.TTypeID,a.TTypeName,a.Amount,a.DocI,a.DocO,
-			b.CustomerID,b.CustomerName,b.CityName,b.ProvinceID
+			b.CustomerID,b.CustomerName,b.CityName,b.ProvCode
 			From [fin].[vTransTBook] a
 			Left Outer Join [sal].[vPayments] b On a.DocIDO=b.DocID
 			Where a.BankDate>=@DateIni and a.BankDate<dateadd(dd,1,@DateEnd)
 				and substring(a.DocO,1,2)='RE'
+				and (@BankID=0 or a.BankID=@BankID)
 				and (@CustomerID=0 or b.CustomerID=@CustomerID)
 	End Try
 	Begin Catch

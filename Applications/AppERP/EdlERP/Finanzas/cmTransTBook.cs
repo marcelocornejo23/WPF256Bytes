@@ -9,6 +9,7 @@ namespace EdlERP
     #region rfTransTBook
     public class rfTransTBook : Edl256.cmReps
     {
+        public int BankID { get; set; }
         public int CustomerID { get; set; }
     }
     #endregion

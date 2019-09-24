@@ -10,7 +10,7 @@ namespace DalERP
     public class daTransTBook
     {
         #region RepDataPend
-        public DataTable RepDataPend(string DateIni, string DateEnd, string UserLog)
+        public DataTable RepDataPend(int BankID, string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -19,6 +19,7 @@ namespace DalERP
                 SqlCommand oCmd = new SqlCommand("[fin].[uspRepTransTPend]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@BankID", SqlDbType.Int).Value = BankID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
@@ -49,7 +50,7 @@ namespace DalERP
         #endregion
 
         #region RepDataBook
-        public DataTable RepDataBook(int CustomerID,
+        public DataTable RepDataBook(int BankID, int CustomerID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -59,6 +60,7 @@ namespace DalERP
                 SqlCommand oCmd = new SqlCommand("[fin].[uspRepTransTBook]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@BankID", SqlDbType.Int).Value = BankID;
                 oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;

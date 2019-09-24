@@ -11,14 +11,14 @@ namespace BrlERP
     public class brTransTBook
     {
         #region RepDataPend
-        public List<EdlERP.rpTransTPend> RepDataPend(
+        public List<EdlERP.rpTransTPend> RepDataPend(int BankID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpTransTPend> oCollection = new List<EdlERP.rpTransTPend>();
             try
             {
                 DalERP.daTransTBook oDal = new DalERP.daTransTBook();
-                DataTable dt = oDal.RepDataPend(
+                DataTable dt = oDal.RepDataPend(BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -46,14 +46,14 @@ namespace BrlERP
         #endregion
 
         #region RepDataBook
-        public List<EdlERP.rpTransTBook> RepDataBook(int CustomerID,
+        public List<EdlERP.rpTransTBook> RepDataBook(int BankID, int CustomerID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpTransTBook> oCollection = new List<EdlERP.rpTransTBook>();
             try
             {
                 DalERP.daTransTBook oDal = new DalERP.daTransTBook();
-                DataTable dt = oDal.RepDataBook(CustomerID,
+                DataTable dt = oDal.RepDataBook(BankID, CustomerID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
