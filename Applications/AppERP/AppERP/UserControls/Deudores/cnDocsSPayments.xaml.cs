@@ -1016,6 +1016,7 @@ namespace AppERP
         public override void Debug()
         {
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+
         }
     }
 }

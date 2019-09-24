@@ -45,13 +45,5 @@ namespace AppERP
             dtgDetail.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
         }
         #endregion
-
-        #region dtgDetail_DataGridCellValue
-        private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
-        {
-            EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)this.DataContext;
-            obj.RetencionesOtrosConceptosRaise();
-        }
-        #endregion
     }
 }

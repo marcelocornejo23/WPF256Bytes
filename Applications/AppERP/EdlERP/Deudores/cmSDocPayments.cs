@@ -62,7 +62,7 @@ namespace EdlERP.Deudores
         {
             get
             {
-                return Math.Round((AmountDoc-AmountTax) * DiscFinc / 100, 2);
+                return Math.Round((AmountDoc - AmountTax) * DiscFinc / 100, 2);
             }
         }
         #endregion
@@ -130,20 +130,36 @@ namespace EdlERP.Deudores
             RaisePropertyChanged("SumRetActTot");
             RetencionesRaise();
             TaxesBookRaise();
- 
+
         }
         private void OtrosConceptos_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumOConcepTot");
+            OtrosConceptosRaise();
             TaxesBookRaise();
         }
         #endregion
 
         #region RetencionesOtrosConceptos
         public void SetRetencionesOtrosConceptos()
-        {
+        {            
             OtrosConceptos.Clear();
-            OtrosConceptos.AddRange(TaxesBook.Where(x => x.TaxTypeID != 9 & x.TaxTypeID != 10).ToList());
+            foreach (Finanzas.dgTaxesBook item in TaxesBook.Where(x => x.TaxTypeID != 9 & x.TaxTypeID != 10).ToList())
+            {
+                OtrosConceptos.Add(new Finanzas.dgTaxesBook()
+                {
+                    AccountID=item.AccountID,
+                    AccountName=item.AccountName,
+                    Amount = item.Amount,
+                    AmountGrav = item.AmountGrav,
+                    Coeficiente = item.Coeficiente,
+                    DocID = item.DocID,
+                    ShortName = item.ShortName,
+                    TaxID=item.TaxID,
+                    TaxName=item.TaxName,
+                    TaxTypeID=item.TaxTypeID
+                });
+            }
             List<EdlERP.Finanzas.dgRetencionesAct> RetAct = new List<Finanzas.dgRetencionesAct>();
             RetAct.AddRange(Retenciones);
             Retenciones.Clear();
@@ -151,42 +167,53 @@ namespace EdlERP.Deudores
             {
                 int docpto = 0;
                 Int64 docnum = 0;
-                foreach (EdlERP.Finanzas.dgRetencionesAct iter in RetAct.Where(x=>x.TaxID==item.TaxID))
+                foreach (EdlERP.Finanzas.dgRetencionesAct iter in RetAct.Where(x => x.TaxID == item.TaxID))
                 {
                     docpto = iter.DocPto;
                     docnum = iter.DocNum;
                 }
-                Retenciones.Add(new EdlERP.Finanzas.dgRetencionesAct() {
-                    AccountID=item.AccountID,
-                    AccountName=item.AccountName,
-                    Amount=item.Amount,
-                    AmountGrav=item.AmountGrav,
-                    Coeficiente=item.Coeficiente,
-                    DocID=item.DocID,
-                    Cuit=Cuit,
-                    ShortName=item.ShortName,
-                    Tasa=item.Tasa,
-                    TaxID=item.TaxID,
-                    TaxName=item.TaxName,
-                    TaxTypeID=item.TaxTypeID,
-                    DocPto=docpto,
-                    DocNum=docnum
+                Retenciones.Add(new EdlERP.Finanzas.dgRetencionesAct()
+                {
+                    AccountID = item.AccountID,
+                    AccountName = item.AccountName,
+                    Amount = item.Amount,
+                    AmountGrav = item.AmountGrav,
+                    Coeficiente = item.Coeficiente,
+                    DocID = item.DocID,
+                    Cuit = Cuit,
+                    ShortName = item.ShortName,
+                    Tasa = item.Tasa,
+                    TaxID = item.TaxID,
+                    TaxName = item.TaxName,
+                    TaxTypeID = item.TaxTypeID,
+                    DocPto = docpto,
+                    DocNum = docnum
                 });
             }
         }
-        public void RetencionesOtrosConceptosRaise()
-        {
-            TaxesBook.Clear();
-            TaxesBook.AddRange(OtrosConceptos);
-            TaxesBook.AddRange(Retenciones);
-            TaxesBookRaise();
-        }
-
         private void RetencionesRaise()
         {
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
                 foreach (EdlERP.Finanzas.dgRetencionesAct item in Retenciones)
+                {
+                    foreach (EdlERP.Finanzas.dgTaxesBook itex in TaxesBook)
+                    {
+                        if (item.TaxID == itex.TaxID)
+                        {
+                            itex.AmountGrav = item.AmountGrav;
+                            itex.AmountTax = item.Amount;
+                            itex.Amount = item.Amount;
+                        }
+                    }
+                }
+            }
+        }
+        public void OtrosConceptosRaise()
+        {
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                foreach (EdlERP.Finanzas.dgTaxesBook item in OtrosConceptos)
                 {
                     foreach (EdlERP.Finanzas.dgTaxesBook itex in TaxesBook)
                     {
@@ -266,15 +293,15 @@ namespace EdlERP.Deudores
             DiscFinc.Clear();
             foreach (EdlERP.Finanzas.dgInvoices item in Invoices)
             {
-                if(item.ApplyDisc)
+                if (item.ApplyDisc)
                 {
                     DiscFinc.Add(new dgDiscFinc()
                     {
                         DocID = item.DocID,
                         Doc = item.Doc,
-                        AmountDoc=item.AmountDoc,
-                        DiscFinc=item.DiscFinc,
-                        AmountTax=item.AmountTax
+                        AmountDoc = item.AmountDoc,
+                        DiscFinc = item.DiscFinc,
+                        AmountTax = item.AmountTax
                     });
                 }
             }
@@ -329,9 +356,9 @@ namespace EdlERP.Deudores
                 });
             }
             NCFinc.CalTotal();
-            if(NCFinc.Amount!=SumAmountDto)
+            if (NCFinc.Amount != SumAmountDto)
             {
-                if (SumAmountDto- NCFinc.Amount<1 & NCFinc.Detail.Count>0)
+                if (SumAmountDto - NCFinc.Amount < 1 & NCFinc.Detail.Count > 0)
                 {
                     NCFinc.Detail[0].Price += SumAmountDto - NCFinc.Amount;
                 }
