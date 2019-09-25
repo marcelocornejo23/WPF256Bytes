@@ -18,6 +18,13 @@ namespace Edl256
     public class Helper
     {
         #region DateFunction
+        public static int DaysDiff(DateTime DateIni, DateTime DateEnd)
+        {
+            int RetVal = 0;
+            TimeSpan tSpan = DateEnd - DateIni;
+            RetVal = tSpan.Days;
+            return RetVal;
+        }
         public static DateTime FirstDayOfMonth(DateTime value)
         {
             return new DateTime(value.Year, value.Month, 1);

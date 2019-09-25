@@ -120,14 +120,68 @@ namespace EdlERP.Deudores
         public int ComprobantePuntoVenta { get; set; }
         public int ComprobanteNumero { get; set; }
         public string ComprobanteCodigoBarras { get; set; }
-        public DateTime FechaEmision { get; set; }
-        public DateTime FechaVencimiento { get; set; }
+
+        private DateTime _fechaemision;
+        public DateTime FechaEmision
+        {
+            get { return _fechaemision; }
+            set
+            {
+                _fechaemision = value;
+                RaisePropertyChanged("FechaEmision");
+                RaisePropertyChanged("PlazoVencimiento");
+            }
+        }
+        private DateTime _fechavencimiento;
+        public DateTime FechaVencimiento
+        {
+            get { return _fechavencimiento; }
+            set
+            {
+                _fechavencimiento = value;
+                RaisePropertyChanged("FechaVencimiento");
+                RaisePropertyChanged("PlazoVencimiento");
+            }
+        }
+        public string PlazoVencimiento
+        {
+            get
+            {
+                string RetVal = "";
+                int daysdiff = Edl256.Helper.DaysDiff(FechaEmision, FechaVencimiento);
+                if (daysdiff > 0)
+                    RetVal = daysdiff.ToString().Trim() + " DIAS FECHA DE FACTURA";
+                return RetVal;
+            }
+        }
         public string CondicionVenta { get; set; }
         public string FormaPago { get; set; }
         public int ClienteCodigo { get; set; }
         public DateTime FechaPeriodoDesde { get; set; }
         public DateTime FechaPeriodoHasta { get; set; }
-        public int PlazoValores { get; set; }
+
+        private int _diasvalores;
+        public int DiasValores
+        {
+            get { return _diasvalores; }
+            set
+            {
+                _diasvalores = value;
+                RaisePropertyChanged("DiasValores");
+                RaisePropertyChanged("PlazoValores");
+            }
+        }
+        public string PlazoValores
+        {
+            get
+            {
+                string RetVal = "";
+                if(DiasValores>0)
+                    RetVal=DiasValores.ToString().Trim() + " DIAS FECHA DE FACTURA";
+                return RetVal;
+            }
+        }
+
         public string ClienteCondicionIva { get; set; }
         public string ClienteCuit { get; set; }
         public string ClienteGln { get; set; }
@@ -148,6 +202,7 @@ namespace EdlERP.Deudores
         public decimal DescuentoFinanciero {get; set;}
         public decimal DescuentoFinancieroImporte { get; set; }
         public string DescuentoFinancieroLeyenda { get; set; }
+
         private decimal _impuestosinternos;
         public decimal ImpuestosInternos
         { 
