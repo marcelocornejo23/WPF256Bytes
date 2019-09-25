@@ -84,6 +84,8 @@ namespace BrlDRO.Ventas
                     oEntity.Gln = dr["Gln"].ToString().Trim();
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                    oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
                     oEntity.Address = dr["Address"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();

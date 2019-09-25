@@ -25,7 +25,7 @@ Begin
 			cbtetipo,cai,caiexp,note,noteheader,notefooter,copies,
 			detourid,detour,complaintid,complaint,ticketid,ticket,stddocid,stddoc,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate,
-			cuit,ivaname,paytypename,paymethname,address,postalcode,provincename,
+			gln,cuit,ivaname,paytypename,paymethname,address,postalcode,provincename,
 			obsadicionales1,obsadicionales2,obsadicionales3,
 			obsadicionales4,obsadicionales5,obsadicionales6,
 			stockid,workid,eventtypeid,logagentid,templateid,tmppto,tmpnum' 
