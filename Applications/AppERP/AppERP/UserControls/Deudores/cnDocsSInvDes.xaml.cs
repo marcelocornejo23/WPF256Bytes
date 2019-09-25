@@ -36,6 +36,7 @@ namespace AppERP
             _oDefContext = def;
             def.Doc = "FC";
             def.DocDate = DateTime.Now;
+            def.DocTypeID = 1;
             def.Concepto = 2;
             _oNewContext = def;
             _oEntContext = new EdlERP.Deudores.cmDocInvDes();
@@ -63,6 +64,7 @@ namespace AppERP
             _IvaTasas = par.IvaTasas;
             _Taxes = par.Taxes;
             EdlERP.Deudores.cmDocInvDes def = new EdlERP.Deudores.cmDocInvDes();
+            def.DocTypeID = 1;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
@@ -70,7 +72,6 @@ namespace AppERP
                 def.Doc = "FC";
                 def.DocDate = DateTime.Now;
                 def.ExpDate = DateTime.Now;
-                def.DocTypeID = 1;
                 GetDocNum(def, 1);
             }
             _oDefContext = def;
@@ -400,7 +401,7 @@ namespace AppERP
                         item.DescuentoFinancieroImporte,
                         item.DescuentoFinancieroLeyenda,
                         item.DescuentoPorcentaje,
-                        item.DescuentoImporte,
+                        item.DescuentoImporte,0,0,
                         item.SubTotal,
                         item.IvaTasa1,
                         item.IvaImporte1,

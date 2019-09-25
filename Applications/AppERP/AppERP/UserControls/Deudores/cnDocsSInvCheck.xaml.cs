@@ -37,7 +37,6 @@ namespace AppERP
             def.Doc = "ND";
             def.DocDate = DateTime.Now;
             def.Concepto = 2;
-            def.DocTypeID = 2;
             _oNewContext = def;
             _oEntContext = new EdlERP.Deudores.cmDocInvCheck();
             _oBrl = new BrlERP.Deudores.brDocsInvCheck();
@@ -58,7 +57,7 @@ namespace AppERP
             _Taxes = par.Taxes;
             EdlERP.Deudores.cmDocInvCheck def = new EdlERP.Deudores.cmDocInvCheck();
             def.Doc = "ND";
-            def.DocTypeID = 2;
+            def.DocTypeID = 0;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
@@ -433,7 +432,7 @@ namespace AppERP
                         item.DescuentoFinancieroImporte,
                         item.DescuentoFinancieroLeyenda,
                         item.DescuentoPorcentaje,
-                        item.DescuentoImporte,
+                        item.DescuentoImporte,0,0,
                         item.SubTotal,
                         item.IvaTasa1,
                         item.IvaImporte1,

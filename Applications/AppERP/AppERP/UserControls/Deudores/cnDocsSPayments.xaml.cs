@@ -605,7 +605,7 @@ namespace AppERP
                 objNC.ExpDate = DateTime.Now;
                 objNC.PerSerIni = DateTime.Now;
                 objNC.PerSerEnd = DateTime.Now;
-                objNC.DocTypeID = 3;
+                objNC.DocTypeID = 4;
                 objNC.InvTypeID = 1;
                 objNC.FacTypeID = 1;
                 objNC.Concepto = 1;
@@ -822,7 +822,7 @@ namespace AppERP
                         item.DescuentoFinancieroImporte,
                         item.DescuentoFinancieroLeyenda,
                         item.DescuentoPorcentaje,
-                        item.DescuentoImporte,
+                        item.DescuentoImporte,0,0,
                         item.SubTotal,
                         item.IvaTasa1,
                         item.IvaImporte1,

@@ -8,7 +8,7 @@
              xmlns:local="clr-namespace:AppERP"          
              mc:Ignorable="d" cntAllowBtnDelete="False" cntAllowBtnEdit="False"
              cntPrimaryKey="DocID" cntAllowBtnState="False" cntAllowBtnAudit="True" cntAllowBtnReport="True"
-             cntQueryOrder="DocDate Desc, CreDate Desc, DocNum Desc"
+             cntQueryOrder="DocDate Desc, CreDate Desc, DocNum Desc" cntBaseCondition="DocTypeID IN (2,3)"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
@@ -152,16 +152,16 @@
                     Style="{DynamicResource wpfDateStyle}"/>
                 <local:ccCboConcepto Grid.Row="2" x:Name="Concepto" 
                     Key="Concepto:" valBinding="True"
-                    lblWidth="75" valWidth="140" 
+                    lblWidth="75" valWidth="140" cntIsEnabled="False"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccLblDatePicker Grid.Row="2" x:Name="PerSerIni" 
                     lblWidth="0" Key="Periodo Desde:"
-                    cntMargin="245,0,0,0"
+                    cntMargin="245,0,0,0" cntIsEnabled="False"
                     valBinding="True" ToolTip="Periodo Desde"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblDatePicker Grid.Row="2" x:Name="PerSerEnd" 
                     lblWidth="0" Key="Periodo Hasta:"
-                    cntMargin="325,0,0,0"
+                    cntMargin="325,0,0,0" cntIsEnabled="False"
                     valBinding="True" ToolTip="Periodo Hasta"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="Note" 
@@ -295,8 +295,8 @@
                 cntMargin="120,5,0,0" lblWidth="30"
                 Key="Vto:"  valBinding="True"         
                 Style="{DynamicResource wpfDateStyle}"/>
-            <local:ccCboDocTypes Grid.Row="3" x:Name="DocTypeID" 
-                Key="Tipo:" lblWidth="30" cntIsEnabled="False"
+            <local:ccCboDocNDCTypes Grid.Row="3" x:Name="DocTypeID" 
+                Key="Tipo:" lblWidth="30" 
                 valBinding="true" cntMargin="230,5,0,0" 
                 valWidth="200" cntIsRequired="true"
                 Style="{DynamicResource LbvComboBoxStyle}"/>

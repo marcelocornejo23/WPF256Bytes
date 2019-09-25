@@ -27,7 +27,9 @@ Insert Into [sal].[DocTypes]
 Insert Into [sal].[DocTypes]
 	(DocTypeID,name) values (02,'CHEQUES RECHAZADOS')
 Insert Into [sal].[DocTypes]
-	(DocTypeID,name) values (03,'DESCUENTOS FINANCIEROS')
+	(DocTypeID,name) values (03,'CHEQUES DEVUELTOS')
+Insert Into [sal].[DocTypes]
+	(DocTypeID,name) values (04,'DESCUENTOS FINANCIEROS')
 Set Identity_Insert [sal].[DocTypes] Off
 GO
 

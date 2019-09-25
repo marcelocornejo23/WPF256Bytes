@@ -163,6 +163,13 @@ namespace Wpf256
             get { return (string)base.GetValue(cntEmptyConditionProperty); }
             set { SetValue(cntEmptyConditionProperty, value); }
         }
+        public static DependencyProperty cntBaseConditionProperty =
+            DependencyProperty.Register("cntBaseCondition", typeof(string), typeof(cnChildToolBar), new UIPropertyMetadata(""));
+        public string cntBaseCondition
+        {
+            get { return (string)base.GetValue(cntBaseConditionProperty); }
+            set { SetValue(cntBaseConditionProperty, value); }
+        }
         #endregion
 
         public cnChildToolBar()

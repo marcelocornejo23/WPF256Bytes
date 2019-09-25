@@ -102,7 +102,7 @@ namespace AppERP
                        item.DescuentoFinancieroImporte,
                        item.DescuentoFinancieroLeyenda,
                        item.DescuentoPorcentaje,
-                       item.DescuentoImporte,
+                       item.DescuentoImporte,0,0,
                        item.SubTotal,
                        item.IvaTasa1,
                        item.IvaImporte1,
