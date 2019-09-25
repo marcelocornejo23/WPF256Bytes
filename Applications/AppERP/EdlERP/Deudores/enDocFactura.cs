@@ -81,7 +81,7 @@ namespace EdlERP.Deudores
         {
             get
             {
-                decimal RetVal = Amount +  AmountExp;
+                decimal RetVal = Amount + AmountExp;
                 return RetVal;
             }
         }
@@ -149,7 +149,7 @@ namespace EdlERP.Deudores
             {
                 string RetVal = "";
                 int daysdiff = Edl256.Helper.DaysDiff(FechaEmision, FechaVencimiento);
-                if (daysdiff > 0)
+                if (daysdiff > 0 & Comprobante == "FC")
                     RetVal = daysdiff.ToString().Trim() + " DIAS FECHA DE FACTURA";
                 return RetVal;
             }
@@ -176,8 +176,8 @@ namespace EdlERP.Deudores
             get
             {
                 string RetVal = "";
-                if(DiasValores>0)
-                    RetVal=DiasValores.ToString().Trim() + " DIAS FEC.FACT";
+                if (DiasValores > 0 & Comprobante == "FC")
+                    RetVal = DiasValores.ToString().Trim() + " DIAS FECHA DE FACTURA";
                 return RetVal;
             }
         }
@@ -199,13 +199,13 @@ namespace EdlERP.Deudores
         public decimal DescuentoImporte2 { get; set; }
         public decimal DescuentoPorcentaje { get; set; }
         public decimal DescuentoImporte { get; set; }
-        public decimal DescuentoFinanciero {get; set;}
+        public decimal DescuentoFinanciero { get; set; }
         public decimal DescuentoFinancieroImporte { get; set; }
         public string DescuentoFinancieroLeyenda { get; set; }
 
         private decimal _impuestosinternos;
         public decimal ImpuestosInternos
-        { 
+        {
             get { return _impuestosinternos; }
             set
             {
@@ -286,10 +286,10 @@ namespace EdlERP.Deudores
         {
             get
             {
-                decimal RetVal = Total - ImpuestosInternos - 
+                decimal RetVal = Total - ImpuestosInternos -
                     OtrosTributos - PercepcionIngresosBrutos -
                     PercepcionIva - PercepcionMunicipal -
-                    (ComprobanteLetra!="A"?0: ImporteIva);
+                    (ComprobanteLetra != "A" ? 0 : ImporteIva);
                 return RetVal;
             }
         }
@@ -395,7 +395,7 @@ namespace EdlERP.Deudores
     #endregion
 
     #region enDocFactura
-    public class enDocFactura: enFacturaCabecera
+    public class enDocFactura : enFacturaCabecera
     {
         public List<enFacturaDetalle> Detalle = new List<enFacturaDetalle>();
         public List<enFacturaDesCheck> Cheques = new List<enFacturaDesCheck>();
@@ -405,7 +405,7 @@ namespace EdlERP.Deudores
     #endregion
 
     #region enFacturas
-    public class enFacturas 
+    public class enFacturas
     {
         public List<enFacturaCabecera> Cabecera = new List<enFacturaCabecera>();
         public List<enFacturaDetalle> Detalle = new List<enFacturaDetalle>();

@@ -80,7 +80,7 @@
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <local:ccCboSalesPersons Grid.Row="3" x:Name="SPersonID" 
                     Key="Vendedor:" 
-                    cntIsReadOnly="True"
+                    cntIsReadOnly="True" valBinding="true"
                     valWidth="165" 
                     cntMargin="0,0,0,0"  lblWidth="60"                                         
                     Style="{DynamicResource LbvComboBoxStyle}"/>
@@ -92,7 +92,7 @@
                     valWidth="165" cntIsRequired="true"
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <local:ccCboPaymentTypes Grid.Row="2" x:Name="PayMethID" 
+                <local:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
                     Key="Pago:" cntTabOrder="4"
                     valBinding="true" 
                     cntMargin="235,0,0,0" lblWidth="60"
