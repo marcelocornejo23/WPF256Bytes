@@ -177,7 +177,7 @@ namespace EdlERP.Deudores
             {
                 string RetVal = "";
                 if(DiasValores>0)
-                    RetVal=DiasValores.ToString().Trim() + " DIAS FECHA DE FACTURA";
+                    RetVal=DiasValores.ToString().Trim() + " DIAS FEC.FACT";
                 return RetVal;
             }
         }
