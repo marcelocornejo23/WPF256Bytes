@@ -134,6 +134,7 @@ namespace AppDRO
                        item.FechaEmision,
                        item.FechaVencimiento,
                        item.CondicionVenta,
+                       item.PlazoVencimiento,
                        item.FormaPago,
                        item.PlazoValores,
                        item.FechaPeriodoDesde,

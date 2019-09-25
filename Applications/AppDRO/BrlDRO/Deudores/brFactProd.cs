@@ -24,10 +24,6 @@ namespace BrlDRO.Deudores
                             "      $ " + item.AmountFinc.ToString("N", new CultureInfo("is-IS"));
                     }
                     #region Header
-                    string condicionventa = item.PayTypeName;
-                    int daysdiff = Bdl256.fnHelper.DaysDiff(item.DocDate, item.ExpDate);
-                    if (item.Doc == "FC" & daysdiff>0)
-                        condicionventa = daysdiff.ToString().Trim()+" DIAS FECHA DE FACTURA";
                     EdlDRO.Deudores.enDocFactura Comprobante = new EdlDRO.Deudores.enDocFactura()
                     {
                         DocID = item.DocID,
@@ -49,9 +45,9 @@ namespace BrlDRO.Deudores
                         ClienteLocalidad = item.CityName,
                         ClienteProvincia = item.ProvinceName,
                         ClienteCodigoPostal = item.PostalCode,
-                        CondicionVenta = condicionventa,
+                        CondicionVenta = item.PayTypeName,
                         FormaPago = item.PayMethName,
-                        PlazoValores = item.DaysVal,
+                        DiasValores = item.DaysVal,
                         ObservacionesCabecera = item.NoteHeader,
                         ObservacionesPie = item.NoteFooter,
                         DescuentoPorcentaje = item.DiscountG,

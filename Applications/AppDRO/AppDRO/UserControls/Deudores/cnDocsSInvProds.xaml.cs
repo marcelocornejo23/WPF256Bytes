@@ -32,7 +32,6 @@ namespace AppDRO
             _IsCnDocs = true;
             EdlDRO.Deudores.cmDocInvProd def = new EdlDRO.Deudores.cmDocInvProd();
             Wpf256.InpcHelper.ResetProperties(def);
-            //def.DocTypeID = 92;
             _oDefContext = def;
             _oEntContext = new EdlDRO.Deudores.cmDocInvProd();
             _oBrl = new BrlDRO.Ventas.brDocsInvProds();
@@ -249,6 +248,7 @@ namespace AppDRO
                         item.FechaEmision,
                         item.FechaVencimiento,
                         item.CondicionVenta,
+                        item.PlazoVencimiento,
                         item.FormaPago,
                         item.PlazoValores,
                         item.FechaPeriodoDesde,
@@ -336,8 +336,6 @@ namespace AppDRO
                 dsSource.Tables.Add(dtProducts);
 
                 string ReporteFactura = System.Configuration.ConfigurationManager.AppSettings["ReporteFactura"];
-                //ReporteFactura = "AppDRO.Reports.rpFactBOSCH,AppDRO";
-                //ReporteFactura = "AppDRO.Reports.Acreedores.rpFactura,AppDRO";
                 Type type = Type.GetType(ReporteFactura);
                 ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
                 FormRep.BuildReport(Report, obj.DocNum, dsSource,
