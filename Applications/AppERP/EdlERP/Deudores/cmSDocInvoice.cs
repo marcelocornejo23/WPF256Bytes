@@ -30,6 +30,8 @@ namespace EdlERP.Deudores
 
         #region SubTotales
         public decimal ZumTotal;
+        public decimal AmountDisc1;
+        public decimal AmountDisc2;
         public decimal AmountDiscG;
         public decimal SubTotal;
         #endregion
@@ -46,6 +48,24 @@ namespace EdlERP.Deudores
                     Description = "Subtotal",
                     Amount = ZumTotal,
                 });
+                if (AmountDisc1 > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Descuento ",
+                        Amount = AmountDisc1,
+                    });
+                }
+                if (AmountDisc2 > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Descuento ",
+                        Amount = AmountDisc2,
+                    });
+                }
                 if (AmountDiscG > 0)
                 {
                     Col.Add(new EdlERP.enInvAmount()

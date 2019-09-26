@@ -243,9 +243,6 @@ namespace EdlDRO.Deudores
     #region cmDocInvProd
     public class cmDocInvProd : EdlERP.Deudores.cmDocInvoice
     {
-        public decimal AmountDisc1;
-        public decimal AmountDisc2;
-
         private string _remito;
         public string Remito
         {

@@ -33,7 +33,8 @@ As
 		z.ObsAdicionales1,z.ObsAdicionales2,z.ObsAdicionales3,
 		z.ObsAdicionales4,z.ObsAdicionales5,z.ObsAdicionales6,
 		a.SPersonID,a.PerSale,a.PerPaid,a.WorkID,a.StockID,a.TemplateID,
-		a.LogAgentID,a.EventTypeID,Gln=isnull(g.Gln,''),
+		a.LogAgentID,a.EventTypeID,
+		GLN=case when substring(b.Gln,1,3)='111' then '' else b.GLN end,
 		a.SignInvoices,a.Printed,a.TmpPto,a.TmpNum
 		From [sal].[Invoices] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID

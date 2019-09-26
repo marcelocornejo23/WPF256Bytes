@@ -70,7 +70,8 @@ Begin
 				then Convert(char,b.AddressFloor) else '' end),
 			CityName=ISNULL(c.Name,''),ProvinceName=ISNULL(d.Name,''),
 			CodigoPostal=case when b.PostalCode<>'' then b.PostalCode
-				else c.PostalCode end,PayTypeName=isnull(f.Name,''),
+				else c.PostalCode end,a.DaysVal,
+			PayTypeName=isnull(f.Name,''),PayMethName=isnull(g.Name,''),
 			a.NoteHeader,a.NoteFooter,a.Cai,a.CaiExp,a.DocTypeID,a.Amount,
 			a.AmountIInt,a.AmountIva,a.AmountOTri,a.AmountPIBr,
 			a.AmountPIva,a.AmountPMun,a.DiscFinc,a.Discount1,a.Discount2,
@@ -82,6 +83,7 @@ Begin
 			Left Outer Join [gen].[Provinces] d On c.ProvinceID=d.ProvinceID
 			Left Outer Join [acc].[Iva] e On b.IvaID=e.IvaID
 			Left Outer Join [acc].[PaymentTypes] f On a.PayTypeID=f.PayTypeID
+			Left Outer Join [acc].[PaymentMethods] g On a.PayMethID=g.PayMethID
 			Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 			Where a.DocDate>=@DateIni and a.DocDate<DATEADD(dd,1,@DateEnd)
 				and (@Doc='' Or a.Doc=@Doc)

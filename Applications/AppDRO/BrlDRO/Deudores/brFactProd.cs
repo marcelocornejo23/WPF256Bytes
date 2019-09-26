@@ -57,7 +57,7 @@ namespace BrlDRO.Deudores
                         DescuentoFinanciero = item.DiscFinc,
                         DescuentoFinancieroImporte = item.AmountDiscf,
                         DescuentoFinancieroLeyenda = dtofincleyenda,
-                        SubTotalDetalle = item.SubTotal + item.AmountDiscG,
+                        SubTotalDetalle = item.SubTotal + item.AmountDisc1 + item.AmountDisc2 + item.AmountDiscG,
                         ImpuestosInternos = item.AmountIInt,
                         ImporteIva = item.AmountIva,
                         PercepcionIva = item.AmountPIva,
