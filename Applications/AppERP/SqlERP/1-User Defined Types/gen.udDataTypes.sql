@@ -8,7 +8,7 @@ CREATE TYPE [gen].[StdID] FROM [char](1) NOT NULL
 CREATE TYPE [gen].[StdWFlowID] FROM [tinyint] NOT NULL
 CREATE TYPE [gen].[StdCauseID] FROM [int] NOT NULL
 CREATE TYPE [gen].[DocID] FROM [int] NOT NULL
-CREATE TYPE [gen].[DocAccount] FROM [char](15) NOT NULL
+CREATE TYPE [gen].[DocAccount] FROM [char](16) NOT NULL
 CREATE TYPE [gen].[Doc] FROM [char](2) NOT NULL
 CREATE TYPE [gen].[DocLet] FROM [char](1) NOT NULL
 CREATE TYPE [gen].[DocPto] FROM [int] NOT NULL

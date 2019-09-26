@@ -6,6 +6,7 @@ GO
 CREATE TABLE [gen].[Documents](
 	[DocID] [gen].[DocID] IDENTITY(1,1) NOT NULL,
 	[Doc] [gen].[DocAccount] NOT NULL,
+	[CbteTipo] [int] NOT NULL,
 	[YDocDate] [char](2) NOT NULL,
 	[EntityID] [int] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
@@ -17,12 +18,15 @@ CREATE TABLE [gen].[Documents](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UX_gen.Documents.Password] UNIQUE NONCLUSTERED 
 (	[Doc] ASC,
+	[CbteTipo] ASC,
 	[YDocDate] ASC,
 	[EntityID] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
+ALTER TABLE [gen].[Documents] ADD  CONSTRAINT [DF_Documents_CbteTipo]  DEFAULT ((0)) FOR [CbteTipo]
+GO
 ALTER TABLE [gen].[Documents] ADD  CONSTRAINT [DF_Documents_EntityID]  DEFAULT ((0)) FOR [EntityID]
 GO
 ALTER TABLE [gen].[Documents] ADD  CONSTRAINT [DF_Documents_rowguid]  DEFAULT (newid()) FOR [rowguid]
