@@ -511,13 +511,13 @@ namespace AppDRO.Reports.Deudores {
             
             private global::System.Data.DataColumn columnDescuentoFinancieroLeyenda;
             
-            private global::System.Data.DataColumn columnDescuentoPorcentaje1;
-            
             private global::System.Data.DataColumn columnDescuentoImporte1;
             
-            private global::System.Data.DataColumn columnDescuentoPorcentaje2;
-            
             private global::System.Data.DataColumn columnDescuentoImporte2;
+            
+            private global::System.Data.DataColumn columnDescuentoGeneral;
+            
+            private global::System.Data.DataColumn columnDescuentoGeneralImporte;
             
             private global::System.Data.DataColumn columnSubTotal;
             
@@ -968,14 +968,6 @@ namespace AppDRO.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn DescuentoPorcentaje1Column {
-                get {
-                    return this.columnDescuentoPorcentaje1;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn DescuentoImporte1Column {
                 get {
                     return this.columnDescuentoImporte1;
@@ -984,17 +976,25 @@ namespace AppDRO.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn DescuentoPorcentaje2Column {
+            public global::System.Data.DataColumn DescuentoImporte2Column {
                 get {
-                    return this.columnDescuentoPorcentaje2;
+                    return this.columnDescuentoImporte2;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn DescuentoImporte2Column {
+            public global::System.Data.DataColumn DescuentoGeneralColumn {
                 get {
-                    return this.columnDescuentoImporte2;
+                    return this.columnDescuentoGeneral;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DescuentoGeneralImporteColumn {
+                get {
+                    return this.columnDescuentoGeneralImporte;
                 }
             }
             
@@ -1266,10 +1266,10 @@ namespace AppDRO.Reports.Deudores {
                         decimal DescuentoFinanciero, 
                         decimal DescuentoFinancieroImporte, 
                         string DescuentoFinancieroLeyenda, 
-                        decimal DescuentoPorcentaje1, 
                         decimal DescuentoImporte1, 
-                        decimal DescuentoPorcentaje2, 
                         decimal DescuentoImporte2, 
+                        decimal DescuentoGeneral, 
+                        decimal DescuentoGeneralImporte, 
                         decimal SubTotal, 
                         decimal IvaTasa1, 
                         decimal IvaImporte1, 
@@ -1341,10 +1341,10 @@ namespace AppDRO.Reports.Deudores {
                         DescuentoFinanciero,
                         DescuentoFinancieroImporte,
                         DescuentoFinancieroLeyenda,
-                        DescuentoPorcentaje1,
                         DescuentoImporte1,
-                        DescuentoPorcentaje2,
                         DescuentoImporte2,
+                        DescuentoGeneral,
+                        DescuentoGeneralImporte,
                         SubTotal,
                         IvaTasa1,
                         IvaImporte1,
@@ -1436,10 +1436,10 @@ namespace AppDRO.Reports.Deudores {
                 this.columnDescuentoFinanciero = base.Columns["DescuentoFinanciero"];
                 this.columnDescuentoFinancieroImporte = base.Columns["DescuentoFinancieroImporte"];
                 this.columnDescuentoFinancieroLeyenda = base.Columns["DescuentoFinancieroLeyenda"];
-                this.columnDescuentoPorcentaje1 = base.Columns["DescuentoPorcentaje1"];
                 this.columnDescuentoImporte1 = base.Columns["DescuentoImporte1"];
-                this.columnDescuentoPorcentaje2 = base.Columns["DescuentoPorcentaje2"];
                 this.columnDescuentoImporte2 = base.Columns["DescuentoImporte2"];
+                this.columnDescuentoGeneral = base.Columns["DescuentoGeneral"];
+                this.columnDescuentoGeneralImporte = base.Columns["DescuentoGeneralImporte"];
                 this.columnSubTotal = base.Columns["SubTotal"];
                 this.columnIvaTasa1 = base.Columns["IvaTasa1"];
                 this.columnIvaImporte1 = base.Columns["IvaImporte1"];
@@ -1560,14 +1560,14 @@ namespace AppDRO.Reports.Deudores {
                 base.Columns.Add(this.columnDescuentoFinancieroImporte);
                 this.columnDescuentoFinancieroLeyenda = new global::System.Data.DataColumn("DescuentoFinancieroLeyenda", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDescuentoFinancieroLeyenda);
-                this.columnDescuentoPorcentaje1 = new global::System.Data.DataColumn("DescuentoPorcentaje1", typeof(decimal), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnDescuentoPorcentaje1);
                 this.columnDescuentoImporte1 = new global::System.Data.DataColumn("DescuentoImporte1", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDescuentoImporte1);
-                this.columnDescuentoPorcentaje2 = new global::System.Data.DataColumn("DescuentoPorcentaje2", typeof(decimal), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnDescuentoPorcentaje2);
                 this.columnDescuentoImporte2 = new global::System.Data.DataColumn("DescuentoImporte2", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDescuentoImporte2);
+                this.columnDescuentoGeneral = new global::System.Data.DataColumn("DescuentoGeneral", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDescuentoGeneral);
+                this.columnDescuentoGeneralImporte = new global::System.Data.DataColumn("DescuentoGeneralImporte", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDescuentoGeneralImporte);
                 this.columnSubTotal = new global::System.Data.DataColumn("SubTotal", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnSubTotal);
                 this.columnIvaTasa1 = new global::System.Data.DataColumn("IvaTasa1", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -4020,22 +4020,6 @@ namespace AppDRO.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public decimal DescuentoPorcentaje1 {
-                get {
-                    try {
-                        return ((decimal)(this[this.tabledtComprobante.DescuentoPorcentaje1Column]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DescuentoPorcentaje1\' in table \'dtComprobante\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtComprobante.DescuentoPorcentaje1Column] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public decimal DescuentoImporte1 {
                 get {
                     try {
@@ -4052,22 +4036,6 @@ namespace AppDRO.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public decimal DescuentoPorcentaje2 {
-                get {
-                    try {
-                        return ((decimal)(this[this.tabledtComprobante.DescuentoPorcentaje2Column]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DescuentoPorcentaje2\' in table \'dtComprobante\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtComprobante.DescuentoPorcentaje2Column] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public decimal DescuentoImporte2 {
                 get {
                     try {
@@ -4079,6 +4047,39 @@ namespace AppDRO.Reports.Deudores {
                 }
                 set {
                     this[this.tabledtComprobante.DescuentoImporte2Column] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal DescuentoGeneral {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtComprobante.DescuentoGeneralColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DescuentoGeneral\' in table \'dtComprobante\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.DescuentoGeneralColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal DescuentoGeneralImporte {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtComprobante.DescuentoGeneralImporteColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DescuentoGeneralImporte\' in table \'dtComprobante\' is DBNull" +
+                                ".", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.DescuentoGeneralImporteColumn] = value;
                 }
             }
             
@@ -5005,18 +5006,6 @@ namespace AppDRO.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsDescuentoPorcentaje1Null() {
-                return this.IsNull(this.tabledtComprobante.DescuentoPorcentaje1Column);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetDescuentoPorcentaje1Null() {
-                this[this.tabledtComprobante.DescuentoPorcentaje1Column] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsDescuentoImporte1Null() {
                 return this.IsNull(this.tabledtComprobante.DescuentoImporte1Column);
             }
@@ -5029,18 +5018,6 @@ namespace AppDRO.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsDescuentoPorcentaje2Null() {
-                return this.IsNull(this.tabledtComprobante.DescuentoPorcentaje2Column);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetDescuentoPorcentaje2Null() {
-                this[this.tabledtComprobante.DescuentoPorcentaje2Column] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsDescuentoImporte2Null() {
                 return this.IsNull(this.tabledtComprobante.DescuentoImporte2Column);
             }
@@ -5049,6 +5026,30 @@ namespace AppDRO.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetDescuentoImporte2Null() {
                 this[this.tabledtComprobante.DescuentoImporte2Column] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDescuentoGeneralNull() {
+                return this.IsNull(this.tabledtComprobante.DescuentoGeneralColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDescuentoGeneralNull() {
+                this[this.tabledtComprobante.DescuentoGeneralColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDescuentoGeneralImporteNull() {
+                return this.IsNull(this.tabledtComprobante.DescuentoGeneralImporteColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDescuentoGeneralImporteNull() {
+                this[this.tabledtComprobante.DescuentoGeneralImporteColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

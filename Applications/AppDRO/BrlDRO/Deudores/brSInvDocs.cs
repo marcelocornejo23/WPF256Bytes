@@ -68,7 +68,7 @@ namespace BrlDRO.Deudores
                     Header.PercepcionIva = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPiva"]);
                     Header.PercepcionMunicipal = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPMun"]);
                     Header.Total = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    Header.DescuentoPorcentaje = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
+                    Header.DescuentoGeneral = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
                     Header.DescuentoFinanciero = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
                     Header.ObsAdicionales1 = dr["ObsAdicionales1"].ToString().Trim();
                     Header.ObsAdicionales2 = dr["ObsAdicionales2"].ToString().Trim();
@@ -284,6 +284,8 @@ namespace BrlDRO.Deudores
                     Header.ClienteProvincia = dr["ProvinceName"].ToString().Trim();
                     Header.ClienteCodigoPostal = dr["CodigoPostal"].ToString().Trim();
                     Header.CondicionVenta = dr["PayTypeName"].ToString().Trim();
+                    Header.FormaPago = dr["PayMethName"].ToString().Trim();
+                    Header.DiasValores = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
                     Header.ObservacionesCabecera = dr["NoteHeader"].ToString().Trim();
                     Header.ObservacionesPie = dr["NoteFooter"].ToString().Trim();
                     Header.CAE = dr["Cai"].ToString().Trim();
@@ -295,8 +297,7 @@ namespace BrlDRO.Deudores
                     Header.PercepcionIva = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPiva"]);
                     Header.PercepcionMunicipal = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPMun"]);
                     Header.Total = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    Header.DescuentoPorcentaje1 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount1"]);
-                    Header.DescuentoPorcentaje2 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount2"]);
+                    Header.DescuentoGeneral= Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
                     Header.DescuentoFinanciero = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
                     Header.ObsAdicionales1 = dr["ObsAdicionales1"].ToString().Trim();
                     Header.ObsAdicionales2 = dr["ObsAdicionales2"].ToString().Trim();

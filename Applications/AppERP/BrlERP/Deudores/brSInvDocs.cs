@@ -66,7 +66,7 @@ namespace BrlERP.Deudores
                     Header.PercepcionIva = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPiva"]);
                     Header.PercepcionMunicipal = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPMun"]);
                     Header.Total = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    Header.DescuentoPorcentaje = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
+                    Header.DescuentoGeneral = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
                     Header.DescuentoFinanciero = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
                     Header.ObsAdicionales1 = dr["ObsAdicionales1"].ToString().Trim();
                     Header.ObsAdicionales2 = dr["ObsAdicionales2"].ToString().Trim();

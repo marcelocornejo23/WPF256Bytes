@@ -193,12 +193,10 @@ namespace EdlERP.Deudores
         public string ObservacionesCabecera { get; set; }
         public string ObservacionesPie { get; set; }
         public decimal SubTotalDetalle { get; set; }
-        public decimal DescuentoPorcentaje1 { get; set; }
         public decimal DescuentoImporte1 { get; set; }
-        public decimal DescuentoPorcentaje2 { get; set; }
         public decimal DescuentoImporte2 { get; set; }
-        public decimal DescuentoPorcentaje { get; set; }
-        public decimal DescuentoImporte { get; set; }
+        public decimal DescuentoGeneral { get; set; }
+        public decimal DescuentoGeneralImporte { get; set; }
         public decimal DescuentoFinanciero { get; set; }
         public decimal DescuentoFinancieroImporte { get; set; }
         public string DescuentoFinancieroLeyenda { get; set; }
