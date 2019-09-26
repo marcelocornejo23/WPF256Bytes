@@ -13,7 +13,7 @@ As
 			then datediff(dd,a.docdate,a.expdate) else 0 end,
 		daysfin=case when a.docdate is not null and a.findate is not null 
 			then datediff(dd,a.docdate,a.findate) else 0 end,
-		a.customerid,a.custpayid,
+		a.customerid,a.custpayid,a.SPersonID,a.PerSale,a.PerPaid,
 		a.paytypeid,a.paymethid,a.daysval,a.discexp,a.discfin,
 		CustomerName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),

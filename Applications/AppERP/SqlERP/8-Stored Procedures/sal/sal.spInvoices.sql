@@ -12,7 +12,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Declare @Source varchar(100),@Columns varchar(1900),@Sql varchar(2000)
 		Declare @Filter varchar(200)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions]('''+@UserLog+'''))'
 		Set @Source='[sal].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,doctypeid,doclet,doc,docpto,docnum,
@@ -21,7 +21,7 @@ Begin
 			CustomerID,CustPayID,customername,paytypeid,paymethid,daysval,
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
-			discountg,discfinc,
+			discountg,discfinc,spersonid,persale,perpaid,
 			cbtetipo,cai,caiexp,note,noteheader,notefooter,copies,
 			detourid,detour,complaintid,complaint,ticketid,ticket,stddocid,stddoc,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate,
