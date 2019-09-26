@@ -92,6 +92,7 @@ namespace FacEClip.Report.ERP
     public class enFacturaCabecera : enComprobante
     {
         public int DocID { get; set; }
+        public int ComprobanteCodigo { get; set; }
         public int ComprobanteConcepto { get; set; }
         public int ComprobanteCopia { get; set; }
 
@@ -120,12 +121,68 @@ namespace FacEClip.Report.ERP
         public int ComprobantePuntoVenta { get; set; }
         public int ComprobanteNumero { get; set; }
         public string ComprobanteCodigoBarras { get; set; }
-        public DateTime FechaEmision { get; set; }
-        public DateTime FechaVencimiento { get; set; }
+
+        private DateTime _fechaemision;
+        public DateTime FechaEmision
+        {
+            get { return _fechaemision; }
+            set
+            {
+                _fechaemision = value;
+                RaisePropertyChanged("FechaEmision");
+                RaisePropertyChanged("PlazoVencimiento");
+            }
+        }
+        private DateTime _fechavencimiento;
+        public DateTime FechaVencimiento
+        {
+            get { return _fechavencimiento; }
+            set
+            {
+                _fechavencimiento = value;
+                RaisePropertyChanged("FechaVencimiento");
+                RaisePropertyChanged("PlazoVencimiento");
+            }
+        }
+        public string PlazoVencimiento
+        {
+            get
+            {
+                string RetVal = "";
+                int daysdiff = Edl256.Helper.DaysDiff(FechaEmision, FechaVencimiento);
+                if (daysdiff > 0 & Comprobante == "FC")
+                    RetVal = daysdiff.ToString().Trim() + " DIAS FECHA DE FACTURA";
+                return RetVal;
+            }
+        }
         public string CondicionVenta { get; set; }
+        public string FormaPago { get; set; }
+        public int ClienteCodigo { get; set; }
         public DateTime FechaPeriodoDesde { get; set; }
         public DateTime FechaPeriodoHasta { get; set; }
-        public int ClienteCodigo { get; set; }
+
+        private int _diasvalores;
+        public int DiasValores
+        {
+            get { return _diasvalores; }
+            set
+            {
+                _diasvalores = value;
+                RaisePropertyChanged("DiasValores");
+                RaisePropertyChanged("PlazoValores");
+            }
+        }
+        public string PlazoValores
+        {
+            get
+            {
+                string RetVal = "";
+                if (DiasValores > 0 & Comprobante == "FC")
+                    RetVal = DiasValores.ToString().Trim() + " DIAS FECHA DE FACTURA";
+                return RetVal;
+            }
+        }
+
         public string ClienteCondicionIva { get; set; }
         public string ClienteCuit { get; set; }
         public string ClienteGln { get; set; }
@@ -137,13 +194,14 @@ namespace FacEClip.Report.ERP
         public string ObservacionesCabecera { get; set; }
         public string ObservacionesPie { get; set; }
         public decimal SubTotalDetalle { get; set; }
-        public decimal DescuentoPorcentaje1 { get; set; }
         public decimal DescuentoImporte1 { get; set; }
-        public decimal DescuentoPorcentaje2 { get; set; }
         public decimal DescuentoImporte2 { get; set; }
+        public decimal DescuentoGeneral { get; set; }
+        public decimal DescuentoGeneralImporte { get; set; }
         public decimal DescuentoFinanciero { get; set; }
         public decimal DescuentoFinancieroImporte { get; set; }
         public string DescuentoFinancieroLeyenda { get; set; }
+
         private decimal _impuestosinternos;
         public decimal ImpuestosInternos
         {
@@ -254,74 +312,6 @@ namespace FacEClip.Report.ERP
         public int Remito { get; set; }
         public int TmpPto { get; set; }
         public int TmpNum { get; set; }
-        public int ComprobanteCodigo
-        {
-            get
-            {
-                int RetVal = 0;
-                switch (ComprobanteLetra)
-                {
-                    case "A":
-                        switch (Comprobante)
-                        {
-                            case "FC":
-                                RetVal = 1;
-                                break;
-                            case "ND":
-                                RetVal = 2;
-                                break;
-                            case "NC":
-                                RetVal = 3;
-                                break;
-                            case "RE":
-                                RetVal = 4;
-                                break;
-                            case "VC":
-                                RetVal = 5;
-                                break;
-                        }
-                        break;
-                    case "B":
-                        switch (Comprobante)
-                        {
-                            case "FC":
-                                RetVal = 6;
-                                break;
-                            case "ND":
-                                RetVal = 7;
-                                break;
-                            case "NC":
-                                RetVal = 8;
-                                break;
-                            case "RE":
-                                RetVal = 9;
-                                break;
-                            case "VC":
-                                RetVal = 10;
-                                break;
-                        }
-                        break;
-                    case "C":
-                        switch (Comprobante)
-                        {
-                            case "FC":
-                                RetVal = 11;
-                                break;
-                            case "ND":
-                                RetVal = 12;
-                                break;
-                            case "NC":
-                                RetVal = 13;
-                                break;
-                            case "RE":
-                                RetVal = 15;
-                                break;
-                        }
-                        break;
-                }
-                return RetVal;
-            }
-        }
     }
     #endregion
 

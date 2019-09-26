@@ -67,33 +67,51 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+
+			Set Identity_Insert [256DRO].[sal].[Customers] On
+			Insert Into [256DRO].[sal].[Customers]
+				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,PayTypeID,SPersonID,CustTypeID,CityID)
+				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID,isnull(x.SPersonID,0),0,0
+				From OpenXml (@iDoc,@XmlPathCustomers,2) 
+					With (CustomerID int,Name varchar(50),AddressStreet varchar(200),
+						CityName varchar(30),IvaID int,Cuit char(11),PayTypeID int,SPersonID int) x
+				Left Outer Join [256DRO].[sal].[Customers] y On x.CustomerID=y.CustomerID
+				Where y.CustomerID Is Null
+				Group By x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID,x.SPersonID
+			Set Identity_Insert [256DRO].[sal].[Customers] Off
+
 			Insert Into [256DRO].[gen].[Documents]
-				(Doc,YDocDate,EntityID)
+				(Doc,CbteTipo,YDocDate,EntityID)
 				Select x.Doc+x.DocLet+Right('0000'+Convert(varchar(4),x.DocPto),4)+
-					Right('00000000'+Convert(varchar(8),DocNum),8),
+					Right('00000000'+Convert(varchar(8),DocNum),8),x.CbteTipo,
 					substring(convert(char(4),datepart(year,x.DocDate)),3,2),0
 					From OpenXml (@iDoc,@XmlPathInvoices,2) 
 					With (Doc char(2),DocLet char(1),DocPto int,DocNum int,
-						DocDate datetime,Cai varchar(14),Repeat bit) x
+						CbteTipo int,DocDate datetime,Cai varchar(14),Repeat bit) x
 					Left Outer Join [256DRO].[gen].[Documents] z On  x.Doc+x.DocLet+
 						Right('0000'+Convert(varchar(4),x.DocPto),4)+
 						Right('00000000'+Convert(varchar(8),x.DocNum),8)=z.Doc
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate
+						and x.CbteTipo=z.CbteTipo
 					Where z.DocID Is Null and rtrim(x.Cai)<>'' and x.Repeat=0
 
 			Insert Into [256DRO].[sal].[Invoices]
-				(DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
-					CustomerID,CustPayID,SPersonID,PayTypeID,DocDate,ExpDate,FinDate,
+				(DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
+					CustomerID,CustPayID,DocDate,SPersonID,PerSale,PerPaid,
+					PayTypeID,PayMethID,DaysVal,ExpDate,FinDate,
 					Concepto,Amount,AmountPIBr,DiscFinc,Cai,CaiExp,
 					Note,NoteHeader,NoteFooter,CreUser,CreDate,IvaTasas,
 					AmountGrav,AmountIFac,AmountIInt,AmountIva,AmountNGra,
 					AmountOTri,AmountPIva,AmountPMun,TmpPto,TmpNum,Printed)
-				Select z.DocID,case when w.InvTypeID is null then x.InvTypeID else w.InvTypeID end,
-					case when w.InvTypeID is null then x.FacTypeID else 
+				Select z.DocID,
+					InvTypeID=case when w.InvTypeID is null then x.InvTypeID else w.InvTypeID end,
+					FacTypeID=case when w.InvTypeID is null then x.FacTypeID else 
 						case when w.InvTypeID=1 then 1 else 4 end end,
-					x.DocTypeID,x.DocLet,x.Doc,x.DocPto,x.DocNum,x.Trans,
+					x.DocTypeID,x.DocLet,x.Doc,x.DocPto,x.DocNum,x.CbteTipo,x.Trans,
 					x.CustomerID,case when w.CustPayID<>0 then w.CustPayID else x.CustomerID end,
-					isnull(x.SPersonID,0),x.PayTypeID,x.DocDate,x.ExpDate,x.FinDate,
+					x.DocDate,w.SPersonID,w.PerSale,w.PerPaid,w.PayTypeID,w.PayMethID,w.DaysVal,
+					ExpDate=dateadd(dd,w.DaysExp,x.DocDate),
+					FinDate=dateadd(dd,case when w.DaysFin>0 then w.DaysFin else w.DaysExp end,x.DocDate),
 					x.Concepto,x.Amount,x.AmountPIBr,x.DiscFinc,x.Cai,x.CaiExp,
 					x.Note,x.NoteHeader,x.NoteFooter,x.CreUser,CreDate=getdate(),
 					IvaTasas=0,AmountGrav=0,AmountIFac=0,AmountIInt=0,
@@ -101,10 +119,9 @@ Begin
 				    x.TmpPto,x.TmpNum,
 					Printed=case when x.DocPto=2 then 1 else 0 end
 					From OpenXml (@iDoc,@XmlPathInvoices,2) 
-					With (InvTypeID tinyint,FacTypeID int,DocTypeID tinyint,
+					With (InvTypeID tinyint,FacTypeID int,DocTypeID tinyint,CbteTipo int,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
-						DocDate smalldatetime,ExpDate smalldatetime,FinDate smalldatetime,
-						CustomerID int,CustPayID int,PayTypeID tinyint,SPersonID int,
+						DocDate smalldatetime,CustomerID int,CustPayID int,
 						Amount money,AmountPIBr money,DiscFinc smallmoney,
 						Cai char(14),CaiExp smalldatetime,Note varchar(250),
 						NoteHeader varchar(250),NoteFooter varchar(250),Concepto int,
@@ -131,18 +148,6 @@ Begin
 						Right('00000000'+Convert(varchar(8),x.DocNum),8)=z.Doc
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate) z
 				Where y.DocID=z.DocID
-
-			Set Identity_Insert [256DRO].[sal].[Customers] On
-			Insert Into [256DRO].[sal].[Customers]
-				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,PayTypeID,SPersonID,CustTypeID,CityID)
-				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID,isnull(x.SPersonID,0),0,0
-				From OpenXml (@iDoc,@XmlPathCustomers,2) 
-					With (CustomerID int,Name varchar(50),AddressStreet varchar(200),
-						CityName varchar(30),IvaID int,Cuit char(11),PayTypeID int,SPersonID int) x
-				Left Outer Join [256DRO].[sal].[Customers] y On x.CustomerID=y.CustomerID
-				Where y.CustomerID Is Null
-				Group By x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID,x.SPersonID
-			Set Identity_Insert [256DRO].[sal].[Customers] Off
 
 			Insert Into [256DRO].[sal].[InvDesDetail]	
 				(DocID,Item,Description,IvaTasaID,IvaTasa,Price,Quantity)
@@ -171,8 +176,6 @@ Begin
 						AverageCost money,Quantity int,Item int,LogAgentID int) x
 					Left Outer Join [256DRO].[sal].[Invoices] y On x.CustomerID=y.CustomerID 
 						and y.TmpNum=x.DocNum
-					--Left Outer Join [256DRO].[sal].[DispatchNotes] z On x.LogAgentID=z.LogAgentID 
-					--	and x.RemNum=z.DocNum
 					Left Outer Join [256DRO].[sal].[DispatchNotes] z On x.RemNum=z.DocNum
 					Where x.Doc='FC' and x.RemNum>0 and y.DocID Is Not Null and z.DocID Is Null
 					Group By y.InvTypeID,x.RemPto,x.RemNum,
@@ -196,15 +199,9 @@ Begin
 						DecPrice int,DiscFinc bit) x
 					Left Outer Join [256DRO].[sal].[Invoices] y On x.CustomerID=y.CustomerID 
 						and y.TmpNum=x.DocNum
-					--Left Outer Join [256DRO].[sal].[DispatchNotes] z On x.LogAgentID=z.LogAgentID 
-					--	and x.RemNum=z.DocNum
 					Left Outer Join [256DRO].[sal].[DispatchNotes] z On x.RemNum=z.DocNum
 					Left Outer Join [256DRO].[sal].[InvDesProds] w On y.DocID=w.DocID
 					Where y.DocID Is Not Null and w.DocID Is Null 
-						--and x.ProductID Not In (99001,95818,95573,98123,99071,99072,98967,99073,
-						--	98968,98969,98970,99076,98971,99078,98972,99079,98973,99192,
-						--	98974,98975,98976,99083,97784,97875,97874,97579,97781,98830,95807,
-						--	95800,98564,98632,97731,95804,95801,98693)
 
 			Update [256DRO].[sal].[InvDesProds]
 				Set ProdDesc=case when y.Units>1 then z.UnitDesc else z.ProdDesc end,
@@ -307,7 +304,3 @@ Begin
 End
 Return @Flag
 GO
-
-
-
-
