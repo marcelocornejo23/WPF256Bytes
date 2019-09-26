@@ -14,6 +14,7 @@ namespace WslAfipFElect
         private int _ptovta;
         private string _comprobanteletra;
         private string _comprobante;
+        private bool _fce;
         #endregion
 
         #region Properties
@@ -41,6 +42,11 @@ namespace WslAfipFElect
         {
             get { return _comprobante; }
             set { _comprobante = value; RaisePropertyChanged("Comprobante"); }
+        }
+        public bool FCE
+        {
+            get { return _fce; }
+            set { _fce = value; RaisePropertyChanged("FCE"); }
         }
         #endregion
     }

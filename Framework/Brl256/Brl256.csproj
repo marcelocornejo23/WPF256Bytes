@@ -49,6 +49,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="brAfipFCE.cs" />
     <Compile Include="brFiles.cs" />
     <Compile Include="brHelper.cs" />
     <Compile Include="brKeyBindings.cs" />

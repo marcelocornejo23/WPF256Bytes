@@ -44,6 +44,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="daAfipFCE.cs" />
     <Compile Include="daFiles.cs" />
     <Compile Include="daKeyBindings.cs" />
     <Compile Include="daMenu.cs" />

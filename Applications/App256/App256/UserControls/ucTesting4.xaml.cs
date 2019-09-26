@@ -32,7 +32,7 @@ namespace App256
             App256.cmTesting4 obj = (App256.cmTesting4)DataContext;
             obj.Testing = true;
             obj.CuitEmisor = "23178498479";
-            obj.CuitReceptor = "33695415139";
+            obj.CuitReceptor = "30545859935";
             obj.DocL = "A";
             obj.Doc = "FC";
             obj.DocPto = 2;
@@ -88,9 +88,9 @@ namespace App256
                 // al menos en el webservice de testing si informo un cuit que no existe en la bd de afip, rechaza
                 // si el cuit esta bloqueado igual aprueba el cae
                 // si el calculo de base imponible, impuesto y tasa es incorrecto igual devuelve el cae 
-                if(obj.ImpTrib>0)
+                if (obj.ImpTrib > 0)
                 {
-                    Det.Tributos.Add(new WslAfipFElect.enFacturaTributos() { Id=obj.IdTrib, Desc="PERCEPCION", Importe=obj.ImpTrib, BaseImp=Det.ImpNeto, Alic=1});
+                    Det.Tributos.Add(new WslAfipFElect.enFacturaTributos() { Id = obj.IdTrib, Desc = "PERCEPCION", Importe = obj.ImpTrib, BaseImp = Det.ImpNeto, Alic = 1 });
                 }
                 if (obj.ImpIva1 > 0)
                 {
@@ -100,6 +100,30 @@ namespace App256
                 {
                     Det.Iva.Add(Iva2);
                 }
+
+                if (System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipFCE").ToUpper()=="TRUE")
+                {
+                    if (obj.FCE)
+                        Facturas.Cab.FCE = obj.FCE;
+                    else
+                    {
+                        Brl256.brAfipFCE oBiz = new Brl256.brAfipFCE();
+                        Facturas.Cab.FCE = oBiz.GetValid(obj.CuitReceptor, obj.DocDate, obj.ImpTotal, Wpf256.bcApplication._UserLog);
+                        if (Facturas.Cab.FCE & obj.Doc == "FC")
+                        {
+                            List<Edl256.enFCEOpcionales> Opcionales = oBiz.GetOpcionales(Wpf256.bcApplication._UserLog);
+                            foreach (Edl256.enFCEOpcionales item in Opcionales)
+                            {
+                                Det.Opcionales.Add(new WslAfipFElect.enFacturaOpcionales()
+                                {
+                                    Id = item.id,
+                                    Valor = item.valor
+                                });
+                            }
+                        }
+                    }
+                }
+
                 Facturas.Det.Add(Det);
 
                 WslAfipFElect.enRespuestaCAE RetVal = null;
@@ -131,9 +155,11 @@ namespace App256
                     obj.Cae = RetVal.CAE;
                     obj.CaeVto = Bdl256.fnHelper.ConvertToYYYYMMDDDateTime(RetVal.CAEVto);
                     obj.DocNum = RetVal.CbteNro;
+                    obj.CbteTipo = RetVal.CbteTipo;
                     Msg = "CAE: " + obj.Cae + Environment.NewLine +
                         "CAEVTO: " + RetVal.CAEVto + Environment.NewLine +
-                        "CBTENRO: " + Bdl256.fnHelper.StrZero(obj.DocNum, 8);
+                        "CBTENRO: " + Bdl256.fnHelper.StrZero(obj.DocNum, 8) + Environment.NewLine+
+                        "CBTETIPO: " + Bdl256.fnHelper.StrZero(obj.CbteTipo, 3);
                 }
                 else
                 {
@@ -180,6 +206,8 @@ namespace App256
         private string _doc;
         private int _docpto;
         private int _docnum;
+        private int _cbtetipo;
+        private bool _fce;
         private decimal _imptotal;
         private decimal _imptotconc;
         private decimal _impneto1;
@@ -258,6 +286,16 @@ namespace App256
         {
             get { return _docnum; }
             set { _docnum = value; RaisePropertyChanged("DocNum"); }
+        }
+        public int CbteTipo
+        {
+            get { return _cbtetipo; }
+            set { _cbtetipo = value; RaisePropertyChanged("CbteTipo"); }
+        }
+        public bool FCE
+        {
+            get { return _fce; }
+            set { _fce = value; RaisePropertyChanged("FCE"); }
         }
         public decimal ImpTotal
         {

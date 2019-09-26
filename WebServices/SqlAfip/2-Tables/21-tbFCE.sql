@@ -41,5 +41,28 @@ Insert Into [afi].[FCECronograma]
 Insert Into [afi].[FCECronograma]
 	(Fecha,Importe,UpdUser) Values ('20190801',1000000,'MARCELO.CORNEJO')
 Insert Into [afi].[FCECronograma]
-	(Fecha,Importe,UpdUser) Values ('20190901',6000000,'MARCELO.CORNEJO')
+	(Fecha,Importe,UpdUser) Values ('20190901',100000,'MARCELO.CORNEJO')
+GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'FCEOpcionales' AND TABLE_SCHEMA = 'afi')
+    DROP TABLE  [afi].[FCEOpcionales]
+GO
+
+CREATE TABLE [afi].[FCEOpcionales](
+	[id] [varchar](10) NOT NULL,
+	[valor] [varchar](250) NOT NULL,
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
+ CONSTRAINT [PK_afi.FCEOpcionales] PRIMARY KEY CLUSTERED 
+([id] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+Insert Into [afi].[FCEOpcionales]
+	(id,valor) values ('2101','3300004410040004121063')
+Insert Into [afi].[FCEOpcionales]
+	(id,valor) values ('2102','GRUPO.BOSCH.BSF')
 GO

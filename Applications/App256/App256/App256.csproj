@@ -275,6 +275,7 @@
     <None Include="Docs\Impuestos\Iva\Tablas del Sistema\TABLAIDIOMASV.025082010.xls" />
     <None Include="Docs\Impuestos\Retenciones.docx" />
     <None Include="Docs\WebServices\Afip\Afip_manualwssrwsconstanciainscripcionv2.0.pdf" />
+    <None Include="Docs\WebServices\Afip\Facturacion Electronica Manual v2-14.pdf" />
     <None Include="Docs\WebServices\Afip\FacturadorMovilTablasCodificacion.xls" />
     <None Include="Docs\WebServices\Afip\ManualDelDesarrolladorWSCDCV1.pdf" />
     <None Include="Docs\WebServices\Afip\manual_desarrollador_COMPG_v2_fev1.pdf" />

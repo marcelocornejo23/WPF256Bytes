@@ -89,7 +89,7 @@ namespace WslAfipFElect
                 FECabRequest.CantReg = Facturas.Cab.CantReg;
                 if (Facturas.Cab.CbteTipo == 0)
                 {
-                    FECabRequest.CbteTipo = GetCbteTipo(Facturas.Cab.ComprobanteLetra, Facturas.Cab.Comprobante);
+                    FECabRequest.CbteTipo = GetCbteTipo(Facturas.Cab.FCE, Facturas.Cab.ComprobanteLetra, Facturas.Cab.Comprobante);
                 }
                 else
                 {
@@ -115,12 +115,13 @@ namespace WslAfipFElect
                     item.ImpTrib = WslAfipLogin.BaseHelper.ConvertDecimalToDouble(Facturas.Det[i].ImpTrib, 15, 2);
                     item.FchServDesde = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchServDesde);
                     item.FchServHasta = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchServHasta);
-                    if (item.Concepto > 1)
+                    if (item.Concepto > 1 || Facturas.Cab.FCE)
                     {
                         item.FchVtoPago = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchVtoPago);
                     }
                     item.MonId = Facturas.Det[i].MonId;
                     item.MonCotiz = WslAfipLogin.BaseHelper.ConvertDecimalToDouble(Facturas.Det[i].MonCotiz, 10, 6);
+
                     if (Facturas.Det[i].CbtesAsoc.Count > 0)
                     {
                         item.CbtesAsoc = new WebReferenceTest.CbteAsoc[Facturas.Det[i].CbtesAsoc.Count];
@@ -135,6 +136,7 @@ namespace WslAfipFElect
                             };
                         }
                     }
+
                     if (Facturas.Det[i].Tributos.Count > 0)
                     {
                         item.Tributos = new WebReferenceTest.Tributo[Facturas.Det[i].Tributos.Count];
@@ -291,7 +293,7 @@ namespace WslAfipFElect
         #endregion
 
         #region GetCbteTipo
-        private int GetCbteTipo(string ComprobanteLetra, string Comprobante)
+        private int GetCbteTipo(bool FCE, string ComprobanteLetra, string Comprobante)
         {
             int RetVal = 0;
             switch (ComprobanteLetra)
@@ -300,13 +302,13 @@ namespace WslAfipFElect
                     switch (Comprobante)
                     {
                         case "FC":
-                            RetVal = 1;
+                            RetVal = FCE ? 201 : 1;
                             break;
                         case "ND":
-                            RetVal = 2;
+                            RetVal = FCE ? 202 : 2;
                             break;
                         case "NC":
-                            RetVal = 3;
+                            RetVal = FCE ? 203 : 3;
                             break;
                         case "RE":
                             RetVal = 4;
@@ -320,13 +322,13 @@ namespace WslAfipFElect
                     switch (Comprobante)
                     {
                         case "FC":
-                            RetVal = 6;
+                            RetVal = FCE ? 206 : 6;
                             break;
                         case "ND":
-                            RetVal = 7;
+                            RetVal = FCE ? 207 : 7;
                             break;
                         case "NC":
-                            RetVal = 8;
+                            RetVal = FCE ? 208 : 8;
                             break;
                         case "RE":
                             RetVal = 9;
@@ -340,18 +342,35 @@ namespace WslAfipFElect
                     switch (Comprobante)
                     {
                         case "FC":
-                            RetVal = 11;
+                            RetVal = FCE ? 211 : 11;
                             break;
                         case "ND":
-                            RetVal = 12;
+                            RetVal = FCE ? 212 : 12;
                             break;
                         case "NC":
-                            RetVal = 13;
+                            RetVal = FCE ? 213 : 13;
                             break;
                         case "RE":
                             RetVal = 15;
                             break;
                     }
+                    break;
+                case "E":
+                    switch (Comprobante)
+                    {
+                        case "FC":
+                            RetVal = 19;
+                            break;
+                        case "ND":
+                            RetVal = 20;
+                            break;
+                        case "NC":
+                            RetVal = 21;
+                            break;
+                    }
+                    break;
+                case "R":
+                    RetVal = 91;
                     break;
             }
             return RetVal;
