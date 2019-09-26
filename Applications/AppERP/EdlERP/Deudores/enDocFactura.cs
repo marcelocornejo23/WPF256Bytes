@@ -309,74 +309,76 @@ namespace EdlERP.Deudores
         public string ObsAdicionales6 { get; set; }
         public bool Anulado { get; set; }
         public int Remito { get; set; }
-        public int ComprobanteCodigo
-        {
-            get
-            {
-                int RetVal = 0;
-                switch (ComprobanteLetra)
-                {
-                    case "A":
-                        switch (Comprobante)
-                        {
-                            case "FC":
-                                RetVal = 1;
-                                break;
-                            case "ND":
-                                RetVal = 2;
-                                break;
-                            case "NC":
-                                RetVal = 3;
-                                break;
-                            case "RE":
-                                RetVal = 4;
-                                break;
-                            case "VC":
-                                RetVal = 5;
-                                break;
-                        }
-                        break;
-                    case "B":
-                        switch (Comprobante)
-                        {
-                            case "FC":
-                                RetVal = 6;
-                                break;
-                            case "ND":
-                                RetVal = 7;
-                                break;
-                            case "NC":
-                                RetVal = 8;
-                                break;
-                            case "RE":
-                                RetVal = 9;
-                                break;
-                            case "VC":
-                                RetVal = 10;
-                                break;
-                        }
-                        break;
-                    case "C":
-                        switch (Comprobante)
-                        {
-                            case "FC":
-                                RetVal = 11;
-                                break;
-                            case "ND":
-                                RetVal = 12;
-                                break;
-                            case "NC":
-                                RetVal = 13;
-                                break;
-                            case "RE":
-                                RetVal = 15;
-                                break;
-                        }
-                        break;
-                }
-                return RetVal;
-            }
-        }
+        public int ComprobanteCodigo { get; set; }
+
+        //public int ComprobanteCodigo
+        //{
+        //    get
+        //    {
+        //        int RetVal = 0;
+        //        switch (ComprobanteLetra)
+        //        {
+        //            case "A":
+        //                switch (Comprobante)
+        //                {
+        //                    case "FC":
+        //                        RetVal = 1;
+        //                        break;
+        //                    case "ND":
+        //                        RetVal = 2;
+        //                        break;
+        //                    case "NC":
+        //                        RetVal = 3;
+        //                        break;
+        //                    case "RE":
+        //                        RetVal = 4;
+        //                        break;
+        //                    case "VC":
+        //                        RetVal = 5;
+        //                        break;
+        //                }
+        //                break;
+        //            case "B":
+        //                switch (Comprobante)
+        //                {
+        //                    case "FC":
+        //                        RetVal = 6;
+        //                        break;
+        //                    case "ND":
+        //                        RetVal = 7;
+        //                        break;
+        //                    case "NC":
+        //                        RetVal = 8;
+        //                        break;
+        //                    case "RE":
+        //                        RetVal = 9;
+        //                        break;
+        //                    case "VC":
+        //                        RetVal = 10;
+        //                        break;
+        //                }
+        //                break;
+        //            case "C":
+        //                switch (Comprobante)
+        //                {
+        //                    case "FC":
+        //                        RetVal = 11;
+        //                        break;
+        //                    case "ND":
+        //                        RetVal = 12;
+        //                        break;
+        //                    case "NC":
+        //                        RetVal = 13;
+        //                        break;
+        //                    case "RE":
+        //                        RetVal = 15;
+        //                        break;
+        //                }
+        //                break;
+        //        }
+        //        return RetVal;
+        //    }
+        //}
     }
     #endregion
 

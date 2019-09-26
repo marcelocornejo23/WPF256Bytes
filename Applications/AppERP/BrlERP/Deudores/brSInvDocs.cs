@@ -40,6 +40,7 @@ namespace BrlERP.Deudores
                     Header.Comprobante = dr["Doc"].ToString().Trim();
                     Header.ComprobantePuntoVenta = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     Header.ComprobanteNumero = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    Header.ComprobanteCodigo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
                     Header.FechaEmision = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     Header.FechaVencimiento = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
                     Header.FechaPeriodoDesde = Bdl256.fnHelper.ConvertToDateTime(dr["PerSerIni"]);
