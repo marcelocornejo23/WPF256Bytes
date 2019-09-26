@@ -26,7 +26,7 @@ As
 Begin
 	Begin Try
 		Select a.DocID,a.DocTypeID,a.Concepto,
-			a.DocLet,a.Doc,a.DocPto,a.DocNum,a.StdID,
+			a.DocLet,a.Doc,a.DocPto,a.DocNum,a.CbteTipo,a.StdID,
 			a.DocDate,a.ExpDate,a.PerSerIni,a.PerSerEnd,a.CustomerID,
 			CustomerName=ISNULL(b.Name,''),IvaName=ISNULL(e.Name,''),
 			b.CUIT,b.GLN,Address=rtrim(RTRIM(b.AddressStreet)+' '+
@@ -34,10 +34,11 @@ Begin
 				then Convert(char,b.AddressFloor) else '' end),
 			CityName=ISNULL(c.Name,''),ProvinceName=ISNULL(d.Name,''),
 			CodigoPostal=case when b.PostalCode<>'' then b.PostalCode
-				else c.PostalCode end,PayTypeName=isnull(f.Name,''),
+				else c.PostalCode end,a.DaysVal,
+			PayTypeName=isnull(f.Name,''),PayMethName=isnull(g.Name,''),
 			a.NoteHeader,a.NoteFooter,a.Cai,a.CaiExp,a.DocTypeID,a.Amount,
 			a.AmountIInt,a.AmountIva,a.AmountOTri,a.AmountPIBr,
-			a.AmountPIva,a.AmountPMun,a.DiscFinc,a.Discount1,a.Discount2,
+			a.AmountPIva,a.AmountPMun,a.DiscFinc,a.DiscountG,
 			z.ObsAdicionales1,z.ObsAdicionales2,z.ObsAdicionales3,
 			z.ObsAdicionales4,z.ObsAdicionales5,z.ObsAdicionales6,
 			a.TmpPto,a.TmpNum
@@ -47,6 +48,7 @@ Begin
 			Left Outer Join [gen].[Provinces] d On c.ProvinceID=d.ProvinceID
 			Left Outer Join [acc].[Iva] e On b.IvaID=e.IvaID
 			Left Outer Join [acc].[PaymentTypes] f On a.PayTypeID=f.PayTypeID
+			Left Outer Join [acc].[PaymentMethods] g On a.PayMethID=g.PayMethID
 			Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 			Where a.Printed=0
 	End Try
