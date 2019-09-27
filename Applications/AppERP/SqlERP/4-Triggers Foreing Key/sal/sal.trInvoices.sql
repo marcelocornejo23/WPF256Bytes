@@ -25,20 +25,21 @@ Begin
 			From [sal].[Invoices] y,
 			(Select DocID,StdDocID,CreUser,CreDate From Inserted Where StdDocID>0) z
 			Where y.DocID=z.StdDocID
-		Update [sal].[Invoices]
-			Set CbteTipo=case 
-				when DocLet='A' and Doc='FC' then 1
-				when DocLet='A' and Doc='ND' then 2
-				when DocLet='A' and Doc='NC' then 3
-				when DocLet='B' and Doc='FC' then 6
-				when DocLet='B' and Doc='ND' then 7
-				when DocLet='B' and Doc='NC' then 8 
-				when DocLet='C' and Doc='FC' then 11
-				when DocLet='C' and Doc='ND' then 12
-				when DocLet='C' and Doc='NC' then 13
-				end
-			From [sal].[Invoices]
-			Where DocID In (Select DocID From Inserted)
+		Insert Into [sal].[AccRel]
+			(DocID,DocIDD,DocD,DocIDC,DocC,Amount,UpdDate)	
+			Select DocID=0,
+				DocIDD=case when a.Doc='NC' then c.DocID else b.DocID end,
+				DocD=case when a.Doc='NC' then c.Doc else b.Doc end,
+				DocIDC=case when a.Doc='NC' then b.DocID else c.DocID end,
+				DocC=case when a.Doc='NC' then b.Doc else c.Doc end,
+				Amount=a.Amount,UpdDate=a.CreDate
+				From Inserted a	
+				Left Outer Join [sal].[Accounts] b On a.DocID=b.DocID
+				Left Outer Join [sal].[Accounts] c On a.StdDocID=c.DocID
+				Where a.StdDocID>0 
+					and b.DocID is not null 
+					and c.DocID is not null
+					and c.AmountPay=0
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
