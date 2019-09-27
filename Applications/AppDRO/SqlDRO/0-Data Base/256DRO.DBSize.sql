@@ -68,7 +68,7 @@ ORDER BY
 
 -- CONVERT
 
-Set Doc=i.Doc+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+Set Doc=i.Doc+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8),
 
 Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),VacationsDateIni,112)

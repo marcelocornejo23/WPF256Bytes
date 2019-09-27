@@ -229,7 +229,7 @@
     <None Include="8-Stored Procedures\sto\sto.spParameters.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRepPayments.sql" />
     <None Include="z-Deploy\99-Control Saldos.sql" />
-    <None Include="4-Triggers\sal\sal.trAccRel.sql" />
+    <None Include="4-Triggers\sal\sal.trAccRelClp.sql" />
     <None Include="z-Deploy\99-Impresora Facturas.sql" />
     <None Include="6-Views\sal\sal.vFacTypes.sql" />
     <None Include="6-Views\pur\pur.vFacTypes.sql" />
@@ -585,8 +585,8 @@
     <None Include="4-Triggers\log\log.trPackages.sql" />
     <None Include="4-Triggers\log\log.trShipments.sql" />
     <None Include="2-Tables\pur\pur.tbInvoicesDetail.sql" />
-    <None Include="4-Triggers\pur\pur.trInvoices.sql" />
-    <None Include="4-Triggers\sal\sal.trInvoices.sql" />
+    <None Include="4-Triggers\pur\pur.trInvoicesExt.sql" />
+    <None Include="4-Triggers\sal\sal.trInvoicesExt.sql" />
     <None Include="2-Tables\sal\sal.tbInvoices.sql" />
     <None Include="2-Tables\sal\sal.tbInvoicesDetail.sql" />
     <None Include="2-Tables\sal\sal.tbBudGets.sql" />

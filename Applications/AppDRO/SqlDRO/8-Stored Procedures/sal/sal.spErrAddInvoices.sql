@@ -18,8 +18,8 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Declare @Doc char(15),@YDocDate char(2)
-			Select Top 1 @Doc=Doc+DocLet+Right('0000'+Convert(varchar(4),DocPto),4)+
+			Declare @Doc char(16),@YDocDate char(2)
+			Select Top 1 @Doc=Doc+DocLet+Right('00000'+Convert(varchar(5),DocPto),5)+
 				Right('00000000'+Convert(varchar(8),@DocNum),8),
 				@YDocDate=substring(CONVERT(char(4),datepart(yyyy,DocDate)),3,2)
 				From [sal].[Invoices] Where TmpNum=@TmpNum
@@ -44,7 +44,7 @@ Begin
 								Printed=case when x.DocPto=2 then 1 else 0 end
 								From [256DRO].[sal].[Invoices] x
 								Left Outer Join [256DRO].[gen].[Documents] z On  x.Doc+x.DocLet+
-									Right('0000'+Convert(varchar(4),x.DocPto),4)+
+									Right('00000'+Convert(varchar(5),x.DocPto),5)+
 									Right('00000000'+Convert(varchar(8),@DocNum),8)=z.Doc
 									and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate
 								Where x.TmpNum=@TmpNum

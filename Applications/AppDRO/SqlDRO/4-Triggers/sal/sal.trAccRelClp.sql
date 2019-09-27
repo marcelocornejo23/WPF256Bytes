@@ -17,34 +17,17 @@ CREATE TABLE [clp].[AccRel](
 GO
 
 IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fuAccRel]'))
-	Drop Trigger [sal].[fuAccRel]
+	WHERE object_id = OBJECT_ID(N'[sal].[fuAccRelClp]'))
+	Drop Trigger [sal].[fuAccRelClp]
 IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdAccRel]'))
-	Drop Trigger [sal].[fdAccRel]
+	WHERE object_id = OBJECT_ID(N'[sal].[fdAccRelClp]'))
+	Drop Trigger [sal].[fdAccRelClp]
 GO
 
-Create Trigger [sal].[fuAccRel] On [sal].[AccRel] For Update As
+Create Trigger [sal].[fuAccRelClp] On [sal].[AccRel] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Update [sal].[Accounts]
-			Set AmountPay=a.AmountPay+b.AmountPay
-			From [sal].[Accounts] a,
-			(Select d.DocIDD,SUM(i.Amount-d.Amount) as AmountPay
-				From Deleted d 
-				Left Outer Join Inserted i On d.DocIDD=i.DocIDD
-				Group By d.DocIDD) b
-			Where a.DocID=b.DocIDD	
-		Update [sal].[Accounts]
-			Set AmountPay=a.AmountPay+b.AmountPay
-			From [sal].[Accounts] a,
-			(Select d.DocIDC,SUM(i.Amount-d.Amount) as AmountPay
-				From Deleted d 
-				Left Outer Join Inserted i On d.DocIDC=i.DocIDC
-				Group By d.DocIDC) b
-			Where a.DocID=b.DocIDC
-
 		Insert Into [clp].[AccRel]
 			(DocID,DocIDD,DocD,DocIDC,DocC,Amount)
 			Select i.DocID,i.DocIDD,i.DocD,i.DocIDC,i.DocC,
@@ -66,22 +49,10 @@ End
 GO
 
 
-Create Trigger [sal].[fdAccRel] On [sal].[AccRel] For Delete As
+Create Trigger [sal].[fdAccRelClp] On [sal].[AccRel] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Update [sal].[Accounts]
-			Set AmountPay=a.AmountPay-b.AmountPay
-			From [sal].[Accounts] a,(Select DocIDD,SUM(Amount) as AmountPay
-				From Deleted Group By DocIDD) b
-			Where a.DocID=b.DocIDD	
-		Update [sal].[Accounts]
-			Set AmountPay=a.AmountPay-b.AmountPay
-			From [sal].[Accounts] a,(Select DocIDC,SUM(Amount) as AmountPay
-				From Deleted Group By DocIDC) b
-			Where a.DocID=b.DocIDC	
-
-
 		Insert Into [clp].[AccRel]
 			(DocID,DocIDD,DocD,DocIDC,DocC,Amount)
 			Select d.DocID,d.DocIDD,d.DocD,d.DocIDC,d.DocC,d.Amount*-1
