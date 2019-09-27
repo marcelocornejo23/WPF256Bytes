@@ -64,7 +64,7 @@ namespace AppERP
             _IvaTasas = par.IvaTasas;
             _Taxes = par.Taxes;
             EdlERP.Deudores.cmDocInvDes def = new EdlERP.Deudores.cmDocInvDes();
-            def.DocTypeID = 1;
+            def.DocTypeID = 0;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Wpf256.InpcHelper.ResetProperties(def);
@@ -72,6 +72,7 @@ namespace AppERP
                 def.Doc = "FC";
                 def.DocDate = DateTime.Now;
                 def.ExpDate = DateTime.Now;
+                def.DocTypeID = 1;
                 GetDocNum(def, 1);
             }
             _oDefContext = def;

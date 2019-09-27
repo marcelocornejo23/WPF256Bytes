@@ -59,4 +59,7 @@ Insert Into [gen].[VarParams]
 Insert Into [gen].[VarParams]
 	(ParamGroup,ParamName,ParamValue)
 	Values ('WsAfip','CertificatePathTest',EncryptByPassPhrase(@ClaveEncriptacion,'C:\256Bytes\Certificates\256BytesTesting\256bytes.pfx'))
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('WsAfip','FCE',EncryptByPassPhrase(@ClaveEncriptacion,'0'))
 GO

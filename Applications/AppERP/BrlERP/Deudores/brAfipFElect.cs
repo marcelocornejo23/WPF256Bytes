@@ -26,6 +26,7 @@ namespace BrlERP.Deudores
                 int wsPtoVta = Convert.ToInt32(ColVarParams.Where(x => x.ParamName == "PtoVta").First().ParamValue.ToString());
                 string wsCertificatePath = ColVarParams.Where(x => x.ParamName == "CertificatePath").First().ParamValue.ToString();
                 string wsCertificatePathTest = ColVarParams.Where(x => x.ParamName == "CertificatePathTest").First().ParamValue.ToString();
+                bool wsAfipFCE = ColVarParams.Where(x => x.ParamName == "FCE").First().ParamValue.ToString() == "1" ? true : false;
                 oPar = null;
                 #endregion
 
@@ -161,6 +162,35 @@ namespace BrlERP.Deudores
                 }
                 #endregion
 
+                #region FCE
+                if (wsAfipFCE)
+                {
+                    if (Invoice.Doc != "FC" & Invoice.CbteTipo > 200)
+                        Facturas.Cab.FCE = true;
+                    else
+                    {
+                    if (Invoice.Doc == "FC")
+                    {
+                        decimal Amount = Invoice.Amount - Invoice.AmountIva - Invoice.AmountPIBr - Invoice.AmountPIva - Invoice.AmountPMun - Invoice.AmountIInt;
+                        Brl256.brAfipFCE oBiz = new Brl256.brAfipFCE();
+                        Facturas.Cab.FCE = oBiz.GetValid(Invoice.Cuit, Invoice.DocDate, Amount, UserLog);
+                        if (Facturas.Cab.FCE)
+                        {
+                            List<Edl256.enFCEOpcionales> Opcionales = oBiz.GetOpcionales(UserLog);
+                            foreach (Edl256.enFCEOpcionales item in Opcionales)
+                            {
+                                Det.Opcionales.Add(new WslAfipFElect.enFacturaOpcionales()
+                                {
+                                    Id = item.id,
+                                    Valor = item.valor
+                                });
+                            }
+                        }
+                    }
+                    }
+                }
+                #endregion
+
                 Facturas.Det.Add(Det);
 
                 #region WebService GetCae
@@ -189,6 +219,7 @@ namespace BrlERP.Deudores
                     Invoice.Cai = wsRetVal.CAE;
                     Invoice.CaiExp = Bdl256.fnHelper.ConvertToYYYYMMDDDateTime(wsRetVal.CAEVto);
                     Invoice.DocNum = wsRetVal.CbteNro;
+                    Invoice.CbteTipo = wsRetVal.CbteTipo;
                     AfipAutorizado = true;
                 }
                 else

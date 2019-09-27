@@ -4,7 +4,7 @@ Set Identity_Insert [gen].[Documents] On
 Insert Into [gen].[Documents]
 	(DocID,Doc,EntityID,YDocDate)
 	Select DocID,case when Doc='FS' then 'FC' else Doc end+DocL+
-		Right('0000'+Convert(varchar(4),SucNo),4)+
+		Right('00000'+Convert(varchar(5),SucNo),5)+
 		Right('00000000'+Convert(varchar(8),DocNo),8),
 		EntityID=SupplierID,substring(convert(char(4),datepart(year,DocDate)),3,2)
 		From WS02.ERP256Bytes.Purchasing.Invoices
