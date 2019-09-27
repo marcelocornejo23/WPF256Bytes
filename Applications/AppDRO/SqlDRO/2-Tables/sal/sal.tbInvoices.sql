@@ -70,6 +70,7 @@ CREATE TABLE [sal].[Invoices](
 	[Note] [gen].[Note],
 	[NoteHeader] [varchar](250) NULL,
 	[NoteFooter] [varchar](250) NULL,
+	[AsocDocID] [gen].[DocID] NOT NULL Default(0),
 	[Copies] [tinyint] NOT NULL DEFAULT(0),
 	[Closed] [gen].[Closed] NOT NULL,
 	[UpdUser] [dbo].[UpdUser],
@@ -85,6 +86,7 @@ CREATE TABLE [sal].[Invoices](
 	[Printed] [bit] NOT NULL DEFAULT(0),
 	[TmpPto] [gen].[DocPto] NOT NULL DEFAULT(0),
 	[TmpNum] [gen].[DocNum] NOT NULL DEFAULT(0),
+	[AmountCost] [gen].[Amount] NOT NULL DEFAULT(0),	
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.Invoices] PRIMARY KEY CLUSTERED 
 	([DocID] ASC)

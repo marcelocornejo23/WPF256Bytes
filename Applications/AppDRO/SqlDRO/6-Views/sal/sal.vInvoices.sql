@@ -32,17 +32,21 @@ As
 			case when b.addressfloor=0 then '' else +rtrim(b.addressfloor) end,
 		z.ObsAdicionales1,z.ObsAdicionales2,z.ObsAdicionales3,
 		z.ObsAdicionales4,z.ObsAdicionales5,z.ObsAdicionales6,
+		a.AsocDocID,AsocDoc=isnull(g.Doc,''),AsocDocLet=isnull(g.DocLet,''),
+		AsocDocPto=isnull(g.DocPto,0),AsocDocNum=isnull(g.DocNum,0),
+		AsocCbteTipo=isnull(g.CbteTipo,0),
 		a.SPersonID,a.PerSale,a.PerPaid,a.WorkID,a.StockID,a.TemplateID,
 		a.LogAgentID,a.EventTypeID,
 		GLN=case when substring(b.Gln,1,3)='111' then '' else b.GLN end,
-		a.SignInvoices,a.Printed,a.TmpPto,a.TmpNum
+		a.SignInvoices,a.Printed,a.TmpPto,a.TmpNum,a.AmountCost
 		From [sal].[Invoices] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 		Left Outer Join [acc].[Iva] d On b.IvaID=d.IvaID
 		Left Outer Join [acc].[PaymentTypes] e On a.PayTypeID=e.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
-		Left Outer Join [sal].[Customers] g On a.LogAgentID=g.CustomerID
+		Left Outer Join [sal].[Invoices] g On a.AsocDocID=g.DocID
+		Left Outer Join [sal].[Customers] h On a.LogAgentID=h.CustomerID
 		Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 GO
 
@@ -53,7 +57,7 @@ As
 		Complaint=isnull(y.ComplaintID,''),ComplaintID=isnull(y.ComplaintID,0),
 		Ticket=isnull(z.Ticket,''),TicketID=isnull(z.TicketID,0),
 		StdDoc=case when w.DocID is null then '' else w.Doc+w.DocLet+
-			Right('0000'+Convert(varchar(4),w.DocPto),4)+
+			Right('00000'+Convert(varchar(5),w.DocPto),5)+
 			Right('00000000'+Convert(varchar(8),w.DocNum),8)+' '+ 
 			Convert(varchar,w.DocDate,105)end
 		From [sal].[vInvoices] a
