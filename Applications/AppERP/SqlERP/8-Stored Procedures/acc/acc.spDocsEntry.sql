@@ -32,7 +32,7 @@ Begin
 			If @DocTyp='FC'
 				Select @SubDiaID=1,@EntDate=RegDate,
 					@EntDesc=Doc+DocLet+
-						Right('0000'+Convert(varchar(4),DocPto),4)+
+						Right('00000'+Convert(varchar(5),DocPto),5)+
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
 					' ('+Right('00000'+Convert(varchar(5),SupplierID),5)+
 					') '+SupplierName
@@ -40,7 +40,7 @@ Begin
 			If @DocTyp='FV'
 				Select @SubDiaID=3,@EntDate=DocDate,
 					@EntDesc=Doc+DocLet+
-						Right('0000'+Convert(varchar(4),DocPto),4)+
+						Right('00000'+Convert(varchar(5),DocPto),5)+
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
 					' ('+Right('00000'+Convert(varchar(5),CustomerID),5)+
 					') '+CustomerName
@@ -48,7 +48,7 @@ Begin
 			If @DocTyp='RE'
 				Select @SubDiaID=2,@EntDate=DocDate,
 					@EntDesc=@DocTyp+DocLet+
-						Right('0000'+Convert(varchar(4),DocPto),4)+
+						Right('00000'+Convert(varchar(5),DocPto),5)+
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
 					' ('+Right('00000'+Convert(varchar(5),CustomerID),5)+
 					') '+CustomerName
@@ -56,7 +56,7 @@ Begin
 			If @DocTyp='OP'
 				Select @SubDiaID=2,@EntDate=DocDate,
 					@EntDesc=@DocTyp+DocLet+
-						Right('0000'+Convert(varchar(4),DocPto),4)+
+						Right('00000'+Convert(varchar(5),DocPto),5)+
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
 					' ('+Right('00000'+Convert(varchar(5),SupplierID),5)+
 					') '+SupplierName
@@ -64,7 +64,7 @@ Begin
 			If @DocTyp='DP'
 				Select @SubDiaID=2,@EntDate=DocDate,
 					@EntDesc=@DocTyp+DocLet+
-						Right('0000'+Convert(varchar(4),DocPto),4)+
+						Right('00000'+Convert(varchar(5),DocPto),5)+
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
 					' ('+Right('00000'+Convert(varchar(5),BankID),5)+
 					') '+BankName
@@ -72,7 +72,7 @@ Begin
 			If @DocTyp='TB'
 				Select @SubDiaID=2,@EntDate=DocDate,
 					@EntDesc=@DocTyp+DocLet+
-						Right('0000'+Convert(varchar(4),DocPto),4)+
+						Right('00000'+Convert(varchar(5),DocPto),5)+
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
 					' ('+Right('00000'+Convert(varchar(5),BankID),5)+
 					') '+BankName
@@ -80,7 +80,7 @@ Begin
 			If @DocTyp='TC'
 				Select @SubDiaID=2,@EntDate=DocDate,
 					@EntDesc=@DocTyp+DocLet+
-						Right('0000'+Convert(varchar(4),DocPto),4)+
+						Right('00000'+Convert(varchar(5),DocPto),5)+
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
 					' ('+Right('00000'+Convert(varchar(5),CashID),5)+
 					') '+CashName
@@ -88,21 +88,21 @@ Begin
 			If @DocTyp='PG'
 				Select @SubDiaID=2,@EntDate=DocDate,
 					@EntDesc=@DocTyp+DocLet+
-						Right('0000'+Convert(varchar(4),DocPto),4)+
+						Right('00000'+Convert(varchar(5),DocPto),5)+
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
 					' '+substring(Note,1,84)
 					From [fin].[PaymentsVarE] Where DocID=@DocID
 			If @DocTyp='IV'
 				Select @SubDiaID=2,@EntDate=DocDate,
 					@EntDesc=@DocTyp+DocLet+
-						Right('0000'+Convert(varchar(4),DocPto),4)+
+						Right('00000'+Convert(varchar(5),DocPto),5)+
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
 					' '+substring(Note,1,84)
 					From [fin].[PaymentsVarI] Where DocID=@DocID
 			If @DocTyp='CB'
 				Select @SubDiaID=2,@EntDate=DocDate,
 					@EntDesc=@DocTyp+DocLet+
-						Right('0000'+Convert(varchar(4),DocPto),4)+
+						Right('00000'+Convert(varchar(5),DocPto),5)+
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
 					' ('+Right('00000'+Convert(varchar(5),BankID),5)+
 					') '+BankName

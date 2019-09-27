@@ -14,8 +14,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [fin].[TransFBook]
-			(TBankID,BankID,TTypeID,Amount,Doc,DocID,DocDate)
-			Select TBankID,BankID,TTypeID,Amount,Doc,DocID,DocDate
+			(TBankID,BankID,TTypeID,Amount,DocID,DocDate)
+			Select TBankID,BankID,TTypeID,Amount,DocID,DocDate
 				From Inserted Where TTypeID=7
 	End Try
 	Begin Catch

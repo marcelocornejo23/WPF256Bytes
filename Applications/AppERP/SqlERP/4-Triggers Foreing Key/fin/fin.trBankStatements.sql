@@ -32,13 +32,13 @@ Begin
 			OR Update(DocDate)
 			Begin
 				Update [gen].[Documents]
-					Set Doc=i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set Doc=i.DocTyp+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8),
 						YDocDate=substring(convert(char(4),datepart(year,i.DocDate)),3,2)
 					From [gen].[Documents] a, Inserted i
 					Where a.DocID=i.DocID
 				Update [acc].[Entries]
-					Set EntDesc=i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set EntDesc=i.DocTyp+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8)+
 						' ('+Right('00000'+Convert(varchar(5),BankID),5)+') '+i.BankName,
 						EntDate=i.DocDate

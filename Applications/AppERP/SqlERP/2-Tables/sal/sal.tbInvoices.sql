@@ -71,6 +71,7 @@ CREATE TABLE [sal].[Invoices](
 	[NoteFooter] [varchar](250) NULL,
 	[Copies] [tinyint] NOT NULL DEFAULT(0),
 	[Closed] [gen].[Closed] NOT NULL,
+	[AsocDocID] [gen].[DocID] NOT NULL Default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

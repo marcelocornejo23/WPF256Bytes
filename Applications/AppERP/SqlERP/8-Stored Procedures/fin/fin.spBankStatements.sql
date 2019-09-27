@@ -68,7 +68,7 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int,@DocLet char(1),@DocTyp char(2),@DocDate date,
-				@DocPto int,@DocNum int,@EntityID int=0,@DocI char(15)
+				@DocPto int,@DocNum int,@CbteTipo int=0,@EntityID int=0
 			Select Top 1 @DocLet=DocLet,@DocTyp=DocTyp,@DocPto=DocPto,
 				@DocNum=DocNum,@DocDate=DocDate
 				From OpenXml (@iDoc,@XmlPath,2) 
@@ -79,10 +79,7 @@ Begin
 				From [gen].[DocNums] 
 				Where DocTyp=@DocTyp and Active=1 
 					and DocLet=@DocLet and DocPto=@DocPto
-			Set @DocI=@DocTyp+@DocLet+
-				Right('0000'+Convert(varchar(4),@DocPto),4)+
-				Right('00000000'+Convert(varchar(8),@DocNum),8)
-			Exec [gen].[uspAddDocuments] @DocLet,@DocTyp,@DocPto,@DocNum,@EntityID,@DocID output
+			Exec [gen].[uspAddDocuments] @DocLet,@DocTyp,@DocPto,@DocNum,@CbteTipo,@EntityID,@DocID output
 			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
 			
 			Insert Into [fin].[BankStatements]
@@ -93,8 +90,8 @@ Begin
 						AmountSRB money,AmountSIB money,BankID int,Note varchar(250))
 
 			Insert Into [fin].[TransTBook]
-				(DocIDI,DocI,BankID,TTypeID,BankDate,Amount,Note)
-				Select @DocID,@DocI,BankID,TTypeID,BankDate,Amount,Note
+				(DocIDI,BankID,TTypeID,BankDate,Amount,Note)
+				Select @DocID,BankID,TTypeID,BankDate,Amount,Note
 					From OpenXml (@iDoc,@XmlPathTranT,2)
 					With (BankID int,TTypeID int,BankDate date,
 						Amount money,Note varchar(250))
@@ -146,9 +143,6 @@ Begin
 				@DocPto=DocPto,@DocNum=DocNum,@DocDate=DocDate,@DocID=DocID
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocID int,DocLet char(1),DocTyp char(2),DocPto int,DocNum int,DocDate date)
-			Set @DocI=@DocTyp+@DocLet+
-				Right('0000'+Convert(varchar(4),@DocPto),4)+
-				Right('00000000'+Convert(varchar(8),@DocNum),8)
 
 			Update [fin].[BankStatements]
 				Set DocPto=x.DocPto,DocNum=x.DocNum,DocDate=x.DocDate,
@@ -195,8 +189,8 @@ Begin
 			-- si se hiciese antes, delete bankbook borraria las nuevas
 			-- transacciones debido a que inicialment tbankid=0
 			Insert Into [fin].[TransTBook]
-				(DocIDI,DocI,BankID,TTypeID,BankDate,Amount,Note)
-				Select @DocID,@DocI,BankID,TTypeID,BankDate,Amount,Note
+				(DocIDI,BankID,TTypeID,BankDate,Amount,Note)
+				Select @DocID,BankID,TTypeID,BankDate,Amount,Note
 					From OpenXml (@iDoc,@XmlPathTranT,2)
 					With (TBankID int,BankID int,TTypeID int,BankDate date,
 						Amount money,Note varchar(250)) 

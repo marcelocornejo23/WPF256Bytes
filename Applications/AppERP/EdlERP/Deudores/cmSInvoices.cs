@@ -26,9 +26,10 @@ namespace EdlERP.Deudores
         private int _invtypeid;
         private int _factypeid;
         private int _doctypeid;
-        private string _doclet;
         private string _doc;
+        private string _doclet;
         private int _docpto;
+        private int _cbtetipo;
         private int _trans;
         private DateTime _docdate;
         private DateTime _expdate;
@@ -58,7 +59,6 @@ namespace EdlERP.Deudores
         private decimal _amountifac;
         private decimal _discountg;
         private decimal _discfinc;
-        private int _cbtetipo;
         private string _cai;
         private DateTime _caiexp;
         private int _concepto;
@@ -125,6 +125,11 @@ namespace EdlERP.Deudores
                 }
                 return RetVal;
             }
+        }
+        public int CbteTipo
+        {
+            get { return _cbtetipo; }
+            set { _cbtetipo = value; RaisePropertyChanged("CbteTipo"); }
         }
         public int Trans
         {
@@ -380,11 +385,6 @@ namespace EdlERP.Deudores
                 return _amount - Math.Round(_amount * _discfinc / 100, 2);
             }
         }
-        public int CbteTipo
-        {
-            get { return _cbtetipo; }
-            set { _cbtetipo = value; RaisePropertyChanged("CbteTipo"); }
-        }
         public string Cai
         {
             get { return _cai; }
@@ -508,6 +508,12 @@ namespace EdlERP.Deudores
         private int _spersonid;
         private decimal _persale;
         private decimal _perpaid;
+        private int _asocdocid;
+        private string _asocdoc;
+        private string _asocdoclet;
+        private int _asocdocpto;
+        private int _asocdocnum;
+        private int _asoccbtetipo;
         public int SPersonID
         {
             get { return _spersonid; }
@@ -522,6 +528,37 @@ namespace EdlERP.Deudores
         {
             get { return _perpaid; }
             set { _perpaid = value; RaisePropertyChanged("PerPaid"); }
+        }
+
+        public int AsocDocID
+        {
+            get { return _asocdocid; }
+            set { _asocdocid = value; RaisePropertyChanged("AsocDocID"); }
+        }
+        public string AsocDoc
+        {
+            get { return _asocdoc; }
+            set { _asocdoc = value; RaisePropertyChanged("AsocDoc"); }
+        }
+        public string AsocDocLet
+        {
+            get { return _asocdoclet; }
+            set { _asocdoclet = value; RaisePropertyChanged("AsocDocLet"); }
+        }
+        public int AsocDocPto
+        {
+            get { return _asocdocpto; }
+            set { _asocdocpto = value; RaisePropertyChanged("AsocDocPto"); }
+        }
+        public int AsocDocNum
+        {
+            get { return _asocdocnum; }
+            set { _asocdocnum = value; RaisePropertyChanged("AsocDocNum"); }
+        }
+        public int AsocCbteTipo
+        {
+            get { return _asoccbtetipo; }
+            set { _asoccbtetipo = value; RaisePropertyChanged("AsocCbteTipo"); }
         }
     }
     #endregion

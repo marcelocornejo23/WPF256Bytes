@@ -17,7 +17,7 @@ Begin
 		Delete From [fin].[TransPBook] Where DocID In
 			(Select docid From Deleted)	
 		Update [fin].[CheckTBook]
-			Set DocO='',DocIDO=0,DepoDate=CheckDate
+			Set DocIDO=0,DepoDate=CheckDate
 			From [fin].[CheckTBook] Where DocIDO In
 			(Select docid From Deleted)
 		Delete From [fin].[CashBook] Where DocID In 
@@ -42,13 +42,13 @@ Begin
 			OR Update(DocDate)
 			Begin
 				Update [gen].[Documents]
-					Set Doc=i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set Doc=i.DocTyp+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8),
 						YDocDate=substring(convert(char(4),datepart(year,i.DocDate)),3,2)
 					From [gen].[Documents] a, Inserted i
 					Where a.DocID=i.DocID
 				Update [acc].[Entries]
-					Set EntDesc=i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set EntDesc=i.DocTyp+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8)+
 						' '+substring(i.Description,1,84),EntDate=i.DocDate
 					From [acc].[Entries] a,(Select y.DocID,y.DocTyp,y.DocLet,y.DocPto,y.DocNum,
@@ -79,7 +79,7 @@ Begin
 							Left Outer Join Deleted d On i.DocID=d.DocID
 							Where i.StdID='A' and d.StdID<>'A')	
 					Update [fin].[CheckTBook]
-						Set DocO='',DocIDO=0,DepoDate=CheckDate
+						Set DocIDO=0,DepoDate=CheckDate
 						From [fin].[CheckTBook] Where DocIDO In
 						(Select i.docid From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID

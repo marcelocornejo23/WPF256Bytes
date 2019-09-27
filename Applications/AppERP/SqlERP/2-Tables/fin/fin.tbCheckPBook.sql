@@ -28,7 +28,6 @@ CREATE TABLE [fin].[CheckPBook](
 	[DocIDB] [int] NOT NULL Default(0),
 	[Hsa] [tinyint] NOT NULL default(0),
 	[Amount] [money] NOT NULL,
-	[Doc] [gen].[DocAccount] NOT NULL,
 	[DocID] [gen].[DocID] NOT NULL,
 	[StdID] [gen].[StdID],
 	[UpdUser] [dbo].[UpdUser],

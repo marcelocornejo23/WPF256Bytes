@@ -11,7 +11,7 @@ GO
 
 Create Procedure [fin].[uspUpdDocsCheckPBook]
 (
-	@DocAccount char(15),@DocID int,
+	@DocID int,
 	@XmlPath varchar(100),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
 )
@@ -44,8 +44,8 @@ Begin
 				Where y.TBankID=z.TBankID
 
 			Insert Into [fin].[CheckPBook]
-				(BankID,CheckNum,CheckDate,DepoDate,Amount,Doc,DocID,CreUser)
-				Select BankID,CheckNum,CheckDate,CheckDate,Amount,@DocAccount,@DocID,@UserLog
+				(BankID,CheckNum,CheckDate,DepoDate,Amount,DocID,CreUser)
+				Select BankID,CheckNum,CheckDate,CheckDate,Amount,@DocID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (BankID int,CheckNum char(8),CheckDate date,
 						Amount money,TBankID int)
@@ -117,12 +117,13 @@ Begin
 			a.CheckNum,a.CheckDate,a.Amount,a.DocID,
 			AccountID=isnull(b.AccPDebID,''),AccountName=isnull(e.Name,''),
 			b.CurrencyID,Currency=isnull(d.Currency,''),
-			CurrencyName=isnull(d.Name,''),MsgInvalid=a.Doc
+			CurrencyName=isnull(d.Name,''),MsgInvalid=isnull(z.Doc,'')
 			From [fin].[CheckPBook] a
 			Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 			Left Outer Join [gen].[Cities] c On b.CityID=c.CityID
 			Left Outer Join [fin].[Currencies] d On b.CurrencyID=d.CurrencyID
 			Left Outer Join [acc].[Accounts] e On b.AccPDebID=e.AccountID
+			Left Outer Join [gen].[Documents] z On a.DocID=z.DocID
 			Where a.BankID=@BankID and a.CheckNum=@CheckNum
 				and a.StdID=''
 		Set @Flag=@@Rowcount

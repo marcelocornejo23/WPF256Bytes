@@ -15,14 +15,14 @@ Begin
 	Begin Try
 		Insert Into [pur].[Accounts]
 			(doc,docid,docdate,expdate,SupplierID,amountdoc)
-			Select Doc+DocLet+Right('0000'+Convert(varchar(4),DocPto),4)+
+			Select Doc+DocLet+Right('00000'+Convert(varchar(5),DocPto),5)+
 				Right('00000000'+Convert(varchar(8),DocNum),8),
 				docid,docdate,expdate,SuppPayID,amount	
 				From Inserted Where StdID<>'A'	
 		If (Select sum(AmountDiscf) From Inserted)>0
 			Begin
 				Declare @DocID int
-				Declare @ACDocID int,@ACDocLet='X',@ACDocPto int=1,@ACDocNum int
+				Declare @ACDocID int,@ACDocLet char(1)='X',@ACDocPto int=1,@ACDocNum int
 				Declare C_DISCF Cursor Static For
 					Select DocID
 						From Inserted 
@@ -34,7 +34,7 @@ Begin
 						Set @ACDocNum=(Select Top 1 DocNum From [gen].[DocNums] Where DocTyp='AC' and Active=1)
 						Update [gen].[DocNums] Set DocNum=DocNum+1
 							From [gen].[DocNums] Where DocTyp='AC' and Active=1
-						Exec [gen].[uspAddDocuments] @ACDocLet,'AC',@ACDocPto,@ACDocNum,0,@ACDocID output
+						Exec [gen].[uspAddDocuments] @ACDocLet,'AC',@ACDocPto,@ACDocNum,0,0,@ACDocID output
 						Insert Into [pur].[AdjustmentsAcc]
 							(DocID,InvTypeID,DocLet,Doc,DocPto,DocNum,DocDate,SupplierID,Amount,Note,CreUser)
 							Select @ACDocID,i.InvTypeID,@ACDocLet,case when i.Doc='NC' then 'ND' else 'NC' end,
@@ -97,29 +97,29 @@ Begin
 			OR Update(DocDate) OR Update(ExpDate) 
 			Begin
 				Update [gen].[Documents]
-					Set Doc=i.Doc+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set Doc=i.Doc+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8),
 						YDocDate=substring(convert(char(4),datepart(year,i.DocDate)),3,2)
 					From [gen].[Documents] a, Inserted i
 					Where a.DocID=i.DocID
 				Update [pur].[Accounts]
-					Set Doc=i.Doc+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set Doc=i.Doc+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8),
 						DocDate=i.DocDate,ExpDate=i.ExpDate
 					From [pur].[Accounts] a, Inserted i
 					Where a.DocID=i.DocID	
 				Update [pur].[AccRel]
-					Set DocD=i.Doc+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set DocD=i.Doc+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8)
 					From [pur].[AccRel] a, Inserted i
 					Where a.DocIDD=i.DocID	
 				Update [pur].[AccRel]
-					Set DocC=i.Doc+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set DocC=i.Doc+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8)
 					From [pur].[AccRel] a, Inserted i
 					Where a.DocIDC=i.DocID		
 				Update [acc].[Entries]
-					Set EntDesc=i.Doc+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set EntDesc=i.Doc+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8)+
 						' ('+Right('00000'+Convert(varchar(5),SupplierID),5)+') '+i.SupplierName,
 						EntDate=i.DocDate

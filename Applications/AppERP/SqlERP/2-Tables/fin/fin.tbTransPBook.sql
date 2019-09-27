@@ -25,7 +25,6 @@ CREATE TABLE [fin].[TransPBook](
 	[BankDate] [date] NULL,
 	[DocIDB] [int] NOT NULL Default(0),
 	[Amount] [money] NOT NULL,
-	[Doc] [gen].[DocAccount] NOT NULL,
 	[DocID] [gen].[DocID] NOT NULL,
 	[DocDate] [date] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,

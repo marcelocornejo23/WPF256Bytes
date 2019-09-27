@@ -15,7 +15,7 @@ Begin
 	Begin Try
 		Insert Into [sal].[Accounts]
 			(doc,docid,docdate,expdate,CustomerID,amountdoc)
-			Select DocTyp+DocLet+Right('0000'+Convert(varchar(4),DocPto),4)+
+			Select DocTyp+DocLet+Right('00000'+Convert(varchar(5),DocPto),5)+
 				Right('00000000'+Convert(varchar(8),DocNum),8),
 				docid,docdate,docdate,CustPayID,amount	
 				From Inserted Where StdID<>'A' and Amount>0		
@@ -42,7 +42,7 @@ Begin
 		Delete From [fin].[CheckTBook] Where DocIDI In 
 			(Select docid From Deleted)	
 		Update [fin].[TransTBook]
-			Set DocO='',DocIDO=0
+			Set DocIDO=0
 			From [fin].[TransTBook] Where DocIDO In
 			(Select docid From Deleted)	
 		Delete From [acc].[TaxBook] Where DocID In 
@@ -71,24 +71,24 @@ Begin
 			OR Update(DocDate)
 			Begin
 				Update [gen].[Documents]
-					Set Doc=i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set Doc=i.DocTyp+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8),
 						YDocDate=substring(convert(char(4),datepart(year,i.DocDate)),3,2)
 					From [gen].[Documents] a, Inserted i
 					Where a.DocID=i.DocID
 				Update [sal].[Accounts]
-					Set Doc=i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set Doc=i.DocTyp+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8),
 						DocDate=i.DocDate,ExpDate=i.DocDate
 					From [sal].[Accounts] a, Inserted i
 					Where a.DocID=i.DocID	
 				Update [sal].[AccRel]
-					Set DocC=i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set DocC=i.DocTyp+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8)
 					From [sal].[AccRel] a, Inserted i
 					Where a.DocIDC=i.DocID		
 				Update [acc].[Entries]
-					Set EntDesc=i.DocTyp+i.DocLet+Right('0000'+Convert(varchar(4),i.DocPto),4)+
+					Set EntDesc=i.DocTyp+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8)+
 						' ('+Right('00000'+Convert(varchar(5),CustomerID),5)+') '+i.CustomerName,
 						EntDate=i.DocDate
@@ -139,7 +139,7 @@ Begin
 							Left Outer Join Deleted d On i.DocID=d.DocID
 							Where i.StdID='A' and d.StdID<>'A')	
 					Update [fin].[TransTBook]
-						Set DocO='',DocIDO=0
+						Set DocIDO=0
 						From [fin].[TransTBook] Where DocIDO In
 						(Select i.docid From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID

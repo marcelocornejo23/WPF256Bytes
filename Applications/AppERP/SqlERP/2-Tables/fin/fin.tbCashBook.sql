@@ -23,7 +23,6 @@ CREATE TABLE [fin].[CashBook](
 	[CashID] [fin].[CashID] NOT NULL,
 	[BankDate] [date] NULL,
 	[Amount] [money] NOT NULL,
-	[Doc] [gen].[DocAccount] NOT NULL,
 	[DocID] [gen].[DocID] NOT NULL,
 	[DocDate] [date] NOT NULL,
 	[DocIDB] [int] NOT NULL Default(0),

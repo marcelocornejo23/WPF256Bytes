@@ -8,7 +8,7 @@ GO
 
 Create Procedure [fin].[uspUpdDocsTransPBook]
 (
-	@DocAccount char(15),@DocID int,
+	@DocID int,
 	@XmlPath varchar(100),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
 )
@@ -38,8 +38,8 @@ Begin
 				Where y.TBankID=z.TBankID
 
 			Insert Into [fin].[TransPBook]
-				(BankID,TTypeID,Amount,Doc,DocID,DocDate)
-				Select BankID,TTypeID,Amount,@DocAccount,@DocID,DocDate
+				(BankID,TTypeID,Amount,DocID,DocDate)
+				Select BankID,TTypeID,Amount,@DocID,DocDate
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (BankID int,TTypeID int,Amount money,TBankID int,DocDate date)
 					Where TBankID=0

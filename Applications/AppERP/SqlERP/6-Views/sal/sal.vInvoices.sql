@@ -31,13 +31,17 @@ As
 		address=rtrim(b.addressstreet)+' '+rtrim(b.addressnumber)+
 			case when b.addressfloor=0 then '' else +rtrim(b.addressfloor) end,
 		z.ObsAdicionales1,z.ObsAdicionales2,z.ObsAdicionales3,
-		z.ObsAdicionales4,z.ObsAdicionales5,z.ObsAdicionales6
+		z.ObsAdicionales4,z.ObsAdicionales5,z.ObsAdicionales6,
+		a.AsocDocID,AsocDoc=isnull(g.Doc,''),AsocDocLet=isnull(g.DocLet,''),
+		AsocDocPto=isnull(g.DocPto,0),AsocDocNum=isnull(g.DocNum,0),
+		AsocCbteTipo=isnull(g.CbteTipo,0)
 		From [sal].[Invoices] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 		Left Outer Join [acc].[Iva] d On b.IvaID=d.IvaID
 		Left Outer Join [acc].[PaymentTypes] e On a.PayTypeID=e.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
+		Left Outer Join [sal].[Invoices] g On a.AsocDocID=g.DocID
 		Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 GO
 

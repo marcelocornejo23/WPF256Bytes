@@ -11,7 +11,7 @@ GO
 
 Create Procedure [fin].[uspUpdDocsCashBook]
 (
-	@DocAccount char(15),@DocID int,@DocDate date,
+	@DocID int,@DocDate date,
 	@XmlPath varchar(100),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
 )
@@ -27,8 +27,8 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [fin].[CashBook]
-				(Doc,DocID,DocDate,CashID,Amount)
-				Select @DocAccount,@DocID,@DocDate,CashID,Amount
+				(DocID,DocDate,CashID,Amount)
+				Select @DocID,@DocDate,CashID,Amount
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (CashID int,Amount money)
 					Where CashID>0 and Amount>0

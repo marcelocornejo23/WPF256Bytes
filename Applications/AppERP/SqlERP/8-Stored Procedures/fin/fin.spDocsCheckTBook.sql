@@ -11,7 +11,7 @@ GO
 
 Create Procedure [fin].[uspUpdDocsCheckTBook]
 (
-	@DocAccount char(15),@DocID int,
+	@DocID int,
 	@XmlPath varchar(100),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
 )
@@ -49,12 +49,12 @@ Begin
 
 					Insert Into [fin].[CheckTBook]
 						(BankID,CityID,CheckNum,Own,CurrencyID,
-							CheckDate,DepoDate,Amount,CustomerID,DocI,DocIDI,CreUser)
+							CheckDate,DepoDate,Amount,CustomerID,DocIDI,CreUser)
 						Select y.BankID,y.CityID,y.CheckNum,Own,
 							case when y.CurrencyID=0 then 1 else y.CurrencyID end,
 							y.CheckDate,y.CheckDate,y.Amount,
 							case when z.CustomerID is null then 0 else z.CustomerID end,
-							@DocAccount,@DocID,@UserLog
+							@DocID,@UserLog
 							From OpenXml (@iDoc,@XmlPath,2) 
 							With (BankID int,CityID int,CurrencyID int,
 								CheckNum char(8),CheckDate date,
@@ -65,14 +65,14 @@ Begin
 			Else
 				Begin
 					Update [fin].[CheckTBook]
-						Set DocO='',DocIDO=0,
+						Set DocIDO=0,
 							UpdUser='',UpdDate=null
 						From [fin].[CheckTBook]
 						Where DocIDO=@DocID and TBankID not in 
 						(Select TBankID From OpenXml 
 							(@iDoc,@XmlPath,2) With (TBankID int))
 					Update [fin].[CheckTBook]
-						Set DocO=@DocAccount,DocIDO=@DocID,
+						Set DocIDO=@DocID,
 							UpdUser=@UserLog,UpdDate=getdate()
 						From [fin].[CheckTBook] y,
 						OpenXml (@iDoc,@XmlPath,2) With (TBankID int) z
@@ -111,7 +111,7 @@ Begin
 			IsLocked=case when @DocTyp in ('RE','IV') and a.DocIDO<>0 then 1 
 				when a.DocIDB<>0 then 1 else 0 end,
 			MsgLocked=case when @DocTyp in ('RE','IV') and a.DocIDO<>0 
-				then a.DocO+' '+Convert(nvarchar(MAX), a.UpdDate, 3)
+				then isnull(z.Doc,'')+' '+Convert(nvarchar(MAX), a.UpdDate, 3)
 				when a.DocIDB>0 then 'CBX'+
 				Right('00000000'+Convert(varchar(8),a.DocIDB),8)+' '+
 				Convert(nvarchar(MAX), a.BankDate, 3)
@@ -121,6 +121,7 @@ Begin
 			Left Outer Join [gen].[Cities] c On a.CityID=c.CityID
 			Left Outer Join [fin].[Currencies] d On a.CurrencyID=d.CurrencyID
 			Left Outer Join [acc].[Accounts] e On d.AccountID=e.AccountID
+			Left Outer Join [gen].[Documents] z On a.DocIDO=z.DocID
 			Where (a.DocIDI=@DocID and @DocTyp in ('RE','IV')) or 
 				(a.DocIDO=@DocID and @DocTyp in ('OP','PG','DP'))
 		Set @Flag=@@Rowcount
@@ -151,7 +152,7 @@ Begin
 			a.CheckNum,a.CheckDate,a.Amount,a.Hsa,a.Own,
 			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
 			a.CurrencyID,Currency=isnull(d.Currency,''),
-			CurrencyName=isnull(d.Name,''),MsgInvalid=a.DocI,
+			CurrencyName=isnull(d.Name,''),MsgInvalid=isnull(z.Doc,''),
 			CustomerID=case when isnull(f.CustomerID,0)=0 
 				then a.CustomerID else f.CustomerID end
 			From [fin].[CheckTBook] a
@@ -160,6 +161,7 @@ Begin
 			Left Outer Join [fin].[Currencies] d On a.CurrencyID=d.CurrencyID
 			Left Outer Join [acc].[Accounts] e On d.AccountID=e.AccountID
 			Left Outer Join [sal].[Payments] f On a.DocIDI=f.DocID
+			Left Outer Join [gen].[Documents] z On a.DocIDI=z.DocID
 			Where a.BankID=@BankID and a.CityID=@CityID
 				and a.CheckNum=@CheckNum
 				and a.CurrencyID=@CurrencyID

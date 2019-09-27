@@ -71,11 +71,10 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.TBankID,b.BankID,CashName=isnull(c.Name,''),
+		Select a.TBankID,b.BankID,a.CashName,
 			a.DocDate,a.Amount
-			From [fin].[CashBook] a
+			From [fin].[vCashBook] a
 			Left Outer Join [fin].[Deposits] b On a.DocID=b.DocID and substring(a.Doc,1,2)='DP'
-			Left Outer Join [fin].[Cash] c On a.CashID=c.CashID
 			Where b.BankID=@BankID and a.DocDate<dateadd(dd,1,@Date)
 				and a.BankDate Is Null
 		Set @Flag=@@Rowcount

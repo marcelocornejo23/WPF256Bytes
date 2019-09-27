@@ -29,7 +29,6 @@ CREATE TABLE [fin].[CheckFBook](
 	[Hsa] [tinyint] NOT NULL default(0),
 	[Own] [bit] NOT NULL default(1),
 	[Amount] [money] NOT NULL,
-	[Doc] [gen].[DocAccount] NOT NULL,
 	[DocID] [gen].[DocID] NOT NULL,
 	[StdID] [gen].[StdID],
 	[UpdUser] [dbo].[UpdUser],
