@@ -82,14 +82,14 @@ Begin
 
 			Insert Into [256DRO].[gen].[Documents]
 				(Doc,CbteTipo,YDocDate,EntityID)
-				Select x.Doc+x.DocLet+Right('0000'+Convert(varchar(4),x.DocPto),4)+
+				Select x.Doc+x.DocLet+Right('00000'+Convert(varchar(5),x.DocPto),5)+
 					Right('00000000'+Convert(varchar(8),DocNum),8),x.CbteTipo,
 					substring(convert(char(4),datepart(year,x.DocDate)),3,2),0
 					From OpenXml (@iDoc,@XmlPathInvoices,2) 
 					With (Doc char(2),DocLet char(1),DocPto int,DocNum int,
 						CbteTipo int,DocDate datetime,Cai varchar(14),Repeat bit) x
 					Left Outer Join [256DRO].[gen].[Documents] z On  x.Doc+x.DocLet+
-						Right('0000'+Convert(varchar(4),x.DocPto),4)+
+						Right('00000'+Convert(varchar(5),x.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),x.DocNum),8)=z.Doc
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate
 						and x.CbteTipo=z.CbteTipo
@@ -127,9 +127,10 @@ Begin
 						NoteHeader varchar(250),NoteFooter varchar(250),Concepto int,
 						CreUser varchar(20),CreDate datetime,TmpPto int,TmpNum int,Repeat bit) x
 					Left Outer Join [256DRO].[gen].[Documents] z On  x.Doc+x.DocLet+
-						Right('0000'+Convert(varchar(4),x.DocPto),4)+
+						Right('00000'+Convert(varchar(5),x.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),x.DocNum),8)=z.Doc
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate
+						and x.CbteTipo=z.CbteTipo
 					Left Outer Join [256DRO].[sal].[Invoices] y On z.DocID=y.DocID
 					Left Outer Join [256DRO].[sal].[Customers] w On x.CustomerID=w.CustomerID
 					Where z.DocID Is Not Null and y.DocID Is Null
@@ -141,12 +142,13 @@ Begin
 				From [256DRO].[sal].[Accounts] y,
 				(Select z.DocID,x.AmountPay,x.AmountPan
 					From OpenXml (@iDoc,@XmlPathInvoices,2) 
-					With (DocLet char(1),Doc char(2),DocPto int,DocNum int,
+					With (DocLet char(1),Doc char(2),DocPto int,DocNum int,CbteTipo int,
 						DocDate smalldatetime,AmountPay money,AmountPan money) x
 					Left Outer Join  [256DRO].[gen].[Documents] z On  x.Doc+x.DocLet+
-						Right('0000'+Convert(varchar(4),x.DocPto),4)+
+						Right('00000'+Convert(varchar(5),x.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),x.DocNum),8)=z.Doc
-						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate) z
+						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate
+						and x.CbteTipo=z.CbteTipo) z
 				Where y.DocID=z.DocID
 
 			Insert Into [256DRO].[sal].[InvDesDetail]	
@@ -219,9 +221,9 @@ Begin
 
 			Insert Into [256DRO].[fin].[CheckTBook]
 				(BankID,CityID,CurrencyID,CheckNum,CheckDate,
-					DepoDate,Amount,DocI,DocIDI,DocO,DocIDO)
+					DepoDate,Amount,DocIDI,DocIDO)
 				Select x.BankID,CityID=(Select Top 1 CityID From [256DRO].[gen].[Cities] Where PostalCode=x.PostalCode),
-					CurrencyID=1,x.CheckNum,x.CheckDate,x.CheckDate,x.Amount,'',0,'',0
+					CurrencyID=1,x.CheckNum,x.CheckDate,x.CheckDate,x.Amount,0,0
 					From OpenXml (@iDoc,@XmlPathChecks,2)
 					With (BankID int,PostalCode char(4),CheckNum char(8),
 						CheckDate datetime,Amount money) x
@@ -304,3 +306,4 @@ Begin
 End
 Return @Flag
 GO
+
