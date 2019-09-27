@@ -64,14 +64,15 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Declare @DocID int,@DocLet char(1),@Doc char(2),@DocPto int,@DocNum int
+			Declare @DocID int,@DocTyp char(2)='AV',@DocLet char(1),@Doc char(2),@DocPto int,@DocNum int,
+				@CbteTipo int=0,@EntityID int=0
 			Select Top 1 @DocLet=DocLet,@Doc=Doc,@DocPto=DocPto
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocLet char(1),Doc char(2),DocPto int)
-			Set @DocNum=(Select Top 1 DocNum From [gen].[DocNums] Where DocTyp='AV' and Active=1)
+			Set @DocNum=(Select Top 1 DocNum From [gen].[DocNums] Where DocTyp=@DocTyp and Active=1)
 			Update [gen].[DocNums] Set DocNum=DocNum+1
-				From [gen].[DocNums] Where DocTyp='AV' and Active=1
-			Exec [gen].[uspAddDocuments] @DocLet,'AV',@DocPto,@DocNum,0,@DocID output
+				From [gen].[DocNums] Where DocTyp=@DocTyp and Active=1
+			Exec [gen].[uspAddDocuments] @DocTyp,@DocLet,@DocPto,@DocNum,@CbteTipo,@EntityID,@DocID output
 			Insert Into [sal].[AdjustmentsAcc]
 				(DocID,InvTypeID,DocLet,Doc,DocPto,DocNum,DocDate,CustomerID,Amount,Note,CreUser)
 				Select @DocID,InvTypeID,DocLet,Doc,DocPto,@DocNum,DocDate,CustomerID,Amount,Note,@UserLog

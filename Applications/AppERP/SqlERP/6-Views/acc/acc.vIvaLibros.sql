@@ -9,7 +9,7 @@ As
 Select Periodo=str(year(a.RegDate),4)+Right('00'+Convert(varchar(2),month(a.RegDate)),2),
 	FechaReg=a.RegDate,FechaDoc=a.DocDate,
 	Comprobante=a.Doc+a.DocLet+
-		Right('0000'+Convert(varchar(4),a.DocPto),4)+
+		Right('00000'+Convert(varchar(5),a.DocPto),5)+
 		Right('00000000'+Convert(varchar(8),a.DocNum),8),
 	Codigo=a.SupplierID,RazonSocial=case when b.TaxName<>'' then b.TaxName else b.Name end,
 	b.Cuit,Iva=ISNULL(c.Name,''),
@@ -47,7 +47,7 @@ As
 Select Periodo=str(year(a.DocDate),4)+Right('00'+Convert(varchar(2),month(a.DocDate)),2),
 	FechaReg=a.DocDate,FechaDoc=a.DocDate,
 	Comprobante=a.Doc+a.DocLet+
-		Right('0000'+Convert(varchar(4),a.DocPto),4)+
+		Right('00000'+Convert(varchar(5),a.DocPto),5)+
 		Right('00000000'+Convert(varchar(8),a.DocNum),8),
 	Codigo=a.CustomerID,RazonSocial=case when b.TaxName<>'' then b.TaxName else b.Name end,
 	b.Cuit,Iva=ISNULL(c.Name,''),

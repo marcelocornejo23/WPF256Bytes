@@ -79,7 +79,7 @@ Begin
 				From [gen].[DocNums] 
 				Where DocTyp=@DocTyp and Active=1 
 					and DocLet=@DocLet and DocPto=@DocPto
-			Exec [gen].[uspAddDocuments] @DocLet,@DocTyp,@DocPto,@DocNum,@CbteTipo,@EntityID,@DocID output
+			Exec [gen].[uspAddDocuments] @DocTyp,@DocLet,@DocPto,@DocNum,@CbteTipo,@EntityID,@DocID output
 			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
 			
 			Insert Into [fin].[BankStatements]
@@ -138,7 +138,7 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int,@DocLet char(1),@DocTyp char(2),@DocDate date,
-				@DocPto int,@DocNum int,@EntityID int=0,@DocI char(15)
+				@DocPto int,@DocNum int,@EntityID int=0
 			Select Top 1 @DocID=DocID,@DocLet=DocLet,@DocTyp=DocTyp,
 				@DocPto=DocPto,@DocNum=DocNum,@DocDate=DocDate,@DocID=DocID
 				From OpenXml (@iDoc,@XmlPath,2) 

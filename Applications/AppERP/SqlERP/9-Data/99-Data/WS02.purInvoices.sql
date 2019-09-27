@@ -107,7 +107,7 @@ Delete From acc.Entries Where SubDiaID=1
 Insert Into acc.Entries 
 	(EntDate,SubDiaID,EntDesc,DocID,CreUser,CreDate)
 	Select EntDate=a.DocDate,SubDiaID=1,
-		EntDesc=a.Doc+a.DocLet+Right('0000'+Convert(varchar(4),a.DocPto),4)+
+		EntDesc=a.Doc+a.DocLet+Right('00000'+Convert(varchar(5),a.DocPto),5)+
 			Right('00000000'+Convert(varchar(8),a.DocNum),8)+
 			' ('+Right('00000'+Convert(varchar(5),a.SupplierID),5)+') '+
 			b.Name,

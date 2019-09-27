@@ -69,12 +69,12 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int,@DocLet char(1),@Doc char(2),
-				@DocPto int,@DocNum int,@EntityID int
+				@DocPto int,@DocNum int,@CbteTipo int=0,@EntityID int
 			Select Top 1 @DocLet=DocLet,@Doc=Doc,@DocPto=DocPto,@DocNum=DocNum,
 				@EntityID=SupplierID
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocLet char(1),Doc char(2),DocPto int,DocNum int,SupplierID int)
-			Exec [gen].[uspAddDocuments] @DocLet,@Doc,@DocPto,@DocNum,@EntityID,@DocID output
+			Exec [gen].[uspAddDocuments] @Doc,@DocLet,@DocPto,@DocNum,@CbteTipo,@EntityID,@DocID output
 			Insert Into [pur].[Invoices]
 				(DocID,InvTypeID,FacTypeID,DocLet,Doc,DocPto,DocNum,Trans,
 					SupplierID,SuppPayID,DocDate,ExpDate,FinDate,RegDate,RecDate,

@@ -46,7 +46,7 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int,@DocLet char(1),@DocTyp char(2),@DocDate date,
-				@DocPto int,@DocNum int,@EntityID int=0,@DocAccount char(15)
+				@DocPto int,@DocNum int,@CbteTipo int=0,@EntityID int=0
 			Select Top 1 @DocLet=DocLet,@DocTyp=DocTyp,@DocPto=DocPto,
 				@DocNum=DocNum,@DocDate=DocDate
 				From OpenXml (@iDoc,@XmlPath,2) 
@@ -58,10 +58,7 @@ Begin
 				From [gen].[DocNums] 
 				Where DocTyp=@DocTyp and Active=1 
 					and DocLet=@DocLet and DocPto=@DocPto
-			Set @DocAccount=@DocTyp+@DocLet+
-				Right('0000'+Convert(varchar(4),@DocPto),4)+
-				Right('00000000'+Convert(varchar(8),@DocNum),8)
-			Exec [gen].[uspAddDocuments] @DocLet,@DocTyp,@DocPto,@DocNum,@EntityID,@DocID output
+			Exec [gen].[uspAddDocuments] @DocTyp,@DocLet,@DocPto,@DocNum,@CbteTipo,@EntityID,@DocID output
 			Insert Into [fin].[PaymentsVarE]
 				(DocID,DocPto,DocNum,DocDate,Description,Amount,AmountVar,Note,CreUser)
 				Select @DocID,DocPto,@DocNum,DocDate,Description,Amount,AmountVar,Note,@UserLog
@@ -75,9 +72,9 @@ Begin
 					From OpenXml (@iDoc,@XmlPathExpen,2) 
 					With (Item int,AccountID char(7),Amount money)
 			Exec sp_xml_removedocument @iDoc
-			Exec [fin].[uspUpdDocsCheckPBook] @DocAccount,@DocID,@XmlPathChecP,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsTransPBook] @DocAccount,@DocID,@XmlPathTranP,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCheckPBook] @DocID,@XmlPathChecP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransPBook] @DocID,@XmlPathTranP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCashBook] @DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 		Commit Transaction
 	End Try
@@ -114,16 +111,10 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Declare @DocID int,@DocLet char(1),@DocTyp char(2),@DocDate date,
-				@DocPto int,@DocNum int,@EntityID int=0,@DocAccount char(15)
-			Select Top 1 @DocID=DocID,@DocLet=DocLet,@DocTyp=DocTyp,
-				@DocPto=DocPto,@DocNum=DocNum,@DocDate=DocDate,@DocID=DocID
+			Declare @DocID int,@DocTyp char(2),@DocDate date
+			Select Top 1 @DocID=DocID,@DocTyp=DocTyp,@DocDate=DocDate
 				From OpenXml (@iDoc,@XmlPath,2) 
-				With (DocID int,DocLet char(1),DocTyp char(2),DocPto int,DocNum int,
-					DocDate date)
-			Set @DocAccount=@DocTyp+@DocLet+
-				Right('0000'+Convert(varchar(4),@DocPto),4)+
-				Right('00000000'+Convert(varchar(8),@DocNum),8)
+				With (DocID int,DocTyp char(2),DocDate date)
 			Update [fin].[PaymentsVarE]
 				Set DocPto=x.DocPto,DocNum=x.DocNum,DocDate=x.DocDate,
 					Description=x.Description,
@@ -144,9 +135,9 @@ Begin
 					From OpenXml (@iDoc,@XmlPathExpen,2) 
 					With (Item int,AccountID char(7),Amount money)
 			Exec sp_xml_removedocument @iDoc
-			Exec [fin].[uspUpdDocsCheckPBook] @DocAccount,@DocID,@XmlPathChecP,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsTransPBook] @DocAccount,@DocID,@XmlPathTranP,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCheckPBook] @DocID,@XmlPathChecP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransPBook] @DocID,@XmlPathTranP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCashBook] @DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 		Commit Transaction
 	End Try

@@ -220,7 +220,7 @@ GO
 
 Create Procedure [sal].[uspUpdDocsAccRel]
 (
-	@DocAccount char(15),@DocID int,
+	@DocAccount char(16),@DocID int,
 	@XmlPath varchar(100),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
 )
@@ -257,8 +257,8 @@ Begin
 					DocC=case when x.DocIDC=0 then @DocAccount else x.DocC end,
 					DocIDC=case when x.DocIDC=0 then @DocID else x.DocIDC end
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocD char(15),DocIDD int,
-						DocC char(15),DocIDC int,Amount money) x
+					With (DocD char(16),DocIDD int,
+						DocC char(16),DocIDC int,Amount money) x
 					Left Outer Join [sal].[AccRel] y On y.DocID=@DocID
 						and y.DocIDD=x.DocIDD 
 						and y.DocIDC=case when x.DocIDC=0 then @DocID else x.DocIDC end

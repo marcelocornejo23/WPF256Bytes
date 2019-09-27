@@ -8,7 +8,7 @@ GO
 
 Create Procedure [gen].[uspGetDocuments]
 (
-	@Doc char(15),@CbteTipo int,
+	@Doc char(16),@CbteTipo int,
 	@EntityID int,@DocID int output
 )
 As
@@ -22,7 +22,7 @@ GO
 
 Create Procedure [gen].[uspAddDocuments]
 (
-	@DocLet char(1),@Doc char(2),
+	@Doc char(2),@DocLet char(1),
 	@DocPto int,@DocNum int,@CbteTipo int,
 	@EntityID int,@DocID int output
 )

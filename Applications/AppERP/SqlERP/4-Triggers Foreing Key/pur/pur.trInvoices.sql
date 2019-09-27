@@ -22,7 +22,8 @@ Begin
 		If (Select sum(AmountDiscf) From Inserted)>0
 			Begin
 				Declare @DocID int
-				Declare @ACDocID int,@ACDocLet char(1)='X',@ACDocPto int=1,@ACDocNum int
+				Declare @ACDocID int,@ACDoc char(2)='AC',@ACDocLet char(1)='X',@ACDocPto int=1,@ACDocNum int,
+					@CbteTipo int=0,@EntityID int=0
 				Declare C_DISCF Cursor Static For
 					Select DocID
 						From Inserted 
@@ -31,10 +32,10 @@ Begin
 				Fetch Next From C_DISCF Into @DocID
 				While @@FETCH_STATUS<>-1
 					Begin
-						Set @ACDocNum=(Select Top 1 DocNum From [gen].[DocNums] Where DocTyp='AC' and Active=1)
+						Set @ACDocNum=(Select Top 1 DocNum From [gen].[DocNums] Where DocTyp=@ACDoc and Active=1)
 						Update [gen].[DocNums] Set DocNum=DocNum+1
-							From [gen].[DocNums] Where DocTyp='AC' and Active=1
-						Exec [gen].[uspAddDocuments] @ACDocLet,'AC',@ACDocPto,@ACDocNum,0,0,@ACDocID output
+							From [gen].[DocNums] Where DocTyp=@ACDoc and Active=1
+						Exec [gen].[uspAddDocuments] @ACDoc,@ACDocLet,@ACDocPto,@ACDocNum,@CbteTipo,@EntityID,@ACDocID output
 						Insert Into [pur].[AdjustmentsAcc]
 							(DocID,InvTypeID,DocLet,Doc,DocPto,DocNum,DocDate,SupplierID,Amount,Note,CreUser)
 							Select @ACDocID,i.InvTypeID,@ACDocLet,case when i.Doc='NC' then 'ND' else 'NC' end,
@@ -215,7 +216,8 @@ Begin
 						Where AmountDiscf>0 and DocIDDiscf=0)>0
 					Begin
 						Declare @DocID int
-						Declare @ACDocID int,@ACDocLet char(1)='X',@ACDocPto int=1,@ACDocNum int
+						Declare @ACDocID int,@ACDoc char(2)='AC',@ACDocLet char(1)='X',@ACDocPto int=1,@ACDocNum int,
+							@CbteTipo int=0,@EntityID int=0
 						Declare C_DISCF Cursor Static For
 							Select DocID
 								From Inserted 
@@ -224,10 +226,10 @@ Begin
 						Fetch Next From C_DISCF Into @DocID
 						While @@FETCH_STATUS<>-1
 							Begin
-								Set @ACDocNum=(Select Top 1 DocNum From [gen].[DocNums] Where DocTyp='AC' and Active=1)
+								Set @ACDocNum=(Select Top 1 DocNum From [gen].[DocNums] Where DocTyp=@ACDoc and Active=1)
 								Update [gen].[DocNums] Set DocNum=DocNum+1
-									From [gen].[DocNums] Where DocTyp='AC' and Active=1
-								Exec [gen].[uspAddDocuments] @ACDocLet,'AC',@ACDocPto,@ACDocNum,0,@ACDocID output
+									From [gen].[DocNums] Where DocTyp=@ACDoc and Active=1
+								Exec [gen].[uspAddDocuments] @ACDoc,@ACDocLet,@ACDocPto,@ACDocNum,@CbteTipo,@EntityID,@ACDocID output
 								Insert Into [pur].[AdjustmentsAcc]
 									(DocID,InvTypeID,DocLet,Doc,DocPto,DocNum,DocDate,SupplierID,Amount,Note,CreUser)
 									Select @ACDocID,i.InvTypeID,@ACDocLet,case when i.Doc='NC' then 'ND' else 'NC' end,

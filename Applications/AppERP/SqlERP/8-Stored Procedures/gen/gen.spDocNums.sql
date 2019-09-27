@@ -62,8 +62,8 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Delete From [gen].[DocNums]	
-				Where DocTyp+DocLet+Doc+Right('0000'+Convert(varchar(4),DocPto),4) Not In 
-				(Select DocTyp+DocLet+Doc+Right('0000'+Convert(varchar(4),DocPto),4)
+				Where DocTyp+DocLet+Doc+Right('00000'+Convert(varchar(5),DocPto),5) Not In 
+				(Select DocTyp+DocLet+Doc+Right('00000'+Convert(varchar(5),DocPto),5)
 				From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocTyp char(2),DocLet char(1),Doc char(2),DocPto int))
 			Update [gen].[DocNums]

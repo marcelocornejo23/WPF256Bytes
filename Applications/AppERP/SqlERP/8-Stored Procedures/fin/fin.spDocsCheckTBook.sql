@@ -25,6 +25,8 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @DocAccount char(16)=(Select Doc From [gen].[Documents]
+				Where DocID=@DocID)
 			If substring(@DocAccount,1,2)='RE' or substring(@DocAccount,1,2)='IV'
 				Begin
 					Delete y From [fin].[CheckTBook] y,

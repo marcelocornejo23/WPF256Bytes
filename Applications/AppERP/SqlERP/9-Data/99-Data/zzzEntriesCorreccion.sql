@@ -2,7 +2,7 @@
 	Set EntDate=z.RegDate,EntDesc=z.EntDesc,SubDiaID=1
 	From acc.Entries y,
 	(Select EntDesc=a.Doc+a.DocLet+
-		Right('0000'+Convert(varchar(4),a.DocPto),4)+
+		Right('00000'+Convert(varchar(5),a.DocPto),5)+
 		Right('00000000'+Convert(varchar(8),a.DocNum),8)+
 		' ('+Right('00000'+Convert(varchar(5),a.SupplierID),5)+') '+b.Name,
 		a.RegDate,a.DocID 
@@ -14,7 +14,7 @@ Update acc.Entries
 	Set EntDate=z.DocDate,EntDesc=z.EntDesc,SubDiaID=3
 	From acc.Entries y,
 	(Select EntDesc=a.Doc+a.DocLet+
-		Right('0000'+Convert(varchar(4),a.DocPto),4)+
+		Right('00000'+Convert(varchar(5),a.DocPto),5)+
 		Right('00000000'+Convert(varchar(8),a.DocNum),8)+
 		' ('+Right('00000'+Convert(varchar(5),a.CustomerID),5)+') '+b.Name,
 		a.DocDate,a.DocID 

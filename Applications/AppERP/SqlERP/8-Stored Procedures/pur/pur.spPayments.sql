@@ -70,7 +70,8 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int,@DocLet char(1),@Doc char(2),@DocDate date,
-				@DocPto int,@DocNum int,@EntityID int=0,@DocAccount char(15)
+				@DocPto int,@DocNum int,@CbteTipo int=0,@EntityID int=0,
+				@DocAccount char(16)
 			Select Top 1 @DocLet=DocLet,@Doc=DocTyp,@DocPto=DocPto,
 				@DocNum=DocNum,@DocDate=DocDate
 				From OpenXml (@iDoc,@XmlPath,2) 
@@ -83,9 +84,9 @@ Begin
 				Where DocTyp=@Doc and Active=1 
 					and DocLet=@DocLet and DocPto=@DocPto
 			Set @DocAccount=@Doc+@DocLet+
-				Right('0000'+Convert(varchar(4),@DocPto),4)+
+				Right('00000'+Convert(varchar(5),@DocPto),5)+
 				Right('00000000'+Convert(varchar(8),@DocNum),8)
-			Exec [gen].[uspAddDocuments] @DocLet,@Doc,@DocPto,@DocNum,@EntityID,@DocID output
+			Exec [gen].[uspAddDocuments] @Doc,@DocLet,@DocPto,@DocNum,@CbteTipo,@EntityID,@DocID output
 			Insert Into [pur].[Payments]
 				(DocID,DocPto,DocNum,SupplierID,SuppPayID,DocDate,
 					Amount,AmountVar,Note,NoteHeader,NoteFooter,CreUser)
@@ -97,10 +98,10 @@ Begin
 					    Note varchar(250),NoteHeader varchar(250),NoteFooter varchar(250))				
 			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
 			Exec sp_xml_removedocument @iDoc
-			Exec [fin].[uspUpdDocsCheckPBook] @DocAccount,@DocID,@XmlPathChecP,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsTransPBook] @DocAccount,@DocID,@XmlPathTranP,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCheckPBook] @DocID,@XmlPathChecP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransPBook] @DocID,@XmlPathTranP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCheckTBook] @DocID,@XmlPathChecT,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCashBook] @DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
 			Exec [pur].[uspUpdDocsAccRel] @DocAccount,@DocID,@XmlPathAccRel,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @Doc,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
@@ -144,15 +145,15 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int,@DocLet char(1),@DocTyp char(2),@DocDate date,
-				@DocPto int,@DocNum int,@EntityID int,@DocAccount char(15)
+				@DocPto int,@DocNum int,@EntityID int,@DocAccount char(16)
 			Select Top 1 @DocID=DocID,@DocLet=DocLet,@DocTyp=DocTyp,
 				@DocPto=DocPto,@DocNum=DocNum,
 				@DocDate=DocDate,@EntityID=SupplierID,@DocID=DocID
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocID int,DocLet char(1),DocTyp char(2),DocPto int,DocNum int,
 					DocDate date,SupplierID int)
-			Set @DocAccount=@DocTyp+@DocLet+
-				Right('0000'+Convert(varchar(4),@DocPto),4)+
+			Set @DocAccount=@Doc+@DocLet+
+				Right('00000'+Convert(varchar(5),@DocPto),5)+
 				Right('00000000'+Convert(varchar(8),@DocNum),8)
 			Update [pur].[Payments]
 				Set DocPto=x.DocPto,DocNum=x.DocNum,DocDate=x.DocDate,
@@ -170,10 +171,10 @@ Begin
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
-			Exec [fin].[uspUpdDocsCheckPBook] @DocAccount,@DocID,@XmlPathChecP,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsTransPBook] @DocAccount,@DocID,@XmlPathTranP,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsCheckTBook] @DocAccount,@DocID,@XmlPathChecT,@XmlEntity,@UserLog
-			Exec [fin].[uspUpdDocsCashBook] @DocAccount,@DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCheckPBook] @DocID,@XmlPathChecP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsTransPBook] @DocID,@XmlPathTranP,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCheckTBook] @DocID,@XmlPathChecT,@XmlEntity,@UserLog
+			Exec [fin].[uspUpdDocsCashBook] @DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
 			Exec [pur].[uspUpdDocsAccRel] @DocAccount,@DocID,@XmlPathAccRel,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog

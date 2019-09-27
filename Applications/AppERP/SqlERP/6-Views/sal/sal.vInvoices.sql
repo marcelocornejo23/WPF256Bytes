@@ -52,7 +52,7 @@ As
 		Complaint=isnull(y.ComplaintID,''),ComplaintID=isnull(y.ComplaintID,0),
 		Ticket=isnull(z.Ticket,''),TicketID=isnull(z.TicketID,0),
 		StdDoc=case when w.DocID is null then '' else w.Doc+w.DocLet+
-			Right('0000'+Convert(varchar(4),w.DocPto),4)+
+			Right('00000'+Convert(varchar(5),w.DocPto),5)+
 			Right('00000000'+Convert(varchar(8),w.DocNum),8)+' '+ 
 			Convert(varchar,w.DocDate,105)end
 		From [sal].[vInvoices] a
