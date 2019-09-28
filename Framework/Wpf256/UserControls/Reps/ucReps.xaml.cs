@@ -61,6 +61,7 @@ namespace Wpf256
             try
             {
                 Edl256.cmReps obj = (Edl256.cmReps)DataContext;
+                obj.STypes = STypes.SelectedIndex;
                 obj.Orders = Orders.SelectedIndex;
                 obj.Detail = Detail.SelectedIndex;
                 obj.Groups = Groups.SelectedIndex;

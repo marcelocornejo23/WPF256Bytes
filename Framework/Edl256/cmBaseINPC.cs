@@ -488,6 +488,7 @@ namespace Edl256
     public class cmReps : cmBaseINPC
     {
         private int _report;
+        private int _stypes;
         private int _orders;
         private int _detail;
         private int _groups;
@@ -518,6 +519,11 @@ namespace Edl256
         {
             get { return _report; }
             set { _report = value; RaisePropertyChanged("Report"); }
+        }
+        public int STypes
+        {
+            get { return _stypes; }
+            set { _stypes = value; RaisePropertyChanged("STypes"); }
         }
         public int Orders
         {

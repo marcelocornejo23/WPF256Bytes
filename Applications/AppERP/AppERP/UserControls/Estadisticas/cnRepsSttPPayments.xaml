@@ -36,15 +36,12 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboSuppliers Grid.Row="2" x:Name="SupplierID" 
             valBinding="true" 
-            Style="{DynamicResource gerCustomerStyle}"/>
+            Style="{DynamicResource gerSupplierStyle}"/>
         <my:ccCboSupplierTypes Grid.Row="3" x:Name="SuppTypeID" 
             Key="Tipo de Proveedor:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboProvinces Grid.Row="4" x:Name="ProvinceID" 
-            Key="Provincia:" valBinding="true" valWidth="250"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboSupplierGroups Grid.Row="5" x:Name="GroupID" 
+        <my:ccCboSupplierGroups Grid.Row="4" x:Name="GroupID" 
             Key="Grupo:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>        

@@ -358,8 +358,14 @@
     <Compile Include="UserControls\Clipper\cnRegsRecClipper.xaml.cs">
       <DependentUpon>cnRegsRecClipper.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\cnRepsSttPProducts.xaml.cs">
+      <DependentUpon>cnRepsSttPProducts.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Deudores\cnRepsSPayments.xaml.cs">
       <DependentUpon>cnRepsSPayments.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Estadisticas\cnRepsSttSProducts.xaml.cs">
+      <DependentUpon>cnRepsSttSProducts.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Productos\cnCrudProductGroups.xaml.cs">
       <DependentUpon>cnCrudProductGroups.xaml</DependentUpon>
@@ -832,7 +838,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="UserControls\cnRepsSttPProducts.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="UserControls\Deudores\cnRepsSPayments.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Estadisticas\cnRepsSttSProducts.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

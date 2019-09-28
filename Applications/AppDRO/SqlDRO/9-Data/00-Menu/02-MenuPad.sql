@@ -70,6 +70,12 @@ Insert Into dbo.PadMenu
 	(padid,name,icon,OrdNum)
 	Values (35,'Trazabilidad','QRCode',43)
 
+Insert Into dbo.PadMenu	
+	(padid,name,icon,OrdNum)
+	Values (8,'Calidad','Certificate',90)
+Insert Into dbo.PadMenu	
+	(padid,name,icon,OrdNum)
+	Values (9,'Estadisticas','Statistics',89)
 
 Insert Into dbo.PadMenu	
 	(padid,name,icon,OrdNum)

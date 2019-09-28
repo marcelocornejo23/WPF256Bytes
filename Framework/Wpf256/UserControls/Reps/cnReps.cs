@@ -125,12 +125,14 @@ namespace Wpf256
     {
         public bool _QueryFormVisible = true;
         public List<Edl256.edReportType> ReportTypes=new List<Edl256.edReportType>();
+        public string ReportSTypes = "";
         public string ReportOrders = "";
         public string ReportDetail = "";
         public string ReportGroups = "";
         public string ReportFilter = "";
         public List<Edl256.dtColumnFormat> oCF=new List<Edl256.dtColumnFormat>();
         public Edl256.cmBaseINPC _oDefContext;
+        public bool STypesEnabled = true;
         public bool OrdersEnabled = true;
         public bool DetailEnabled = true;
         public bool GroupsEnabled = true;
@@ -151,6 +153,18 @@ namespace Wpf256
                 {
                     ucParent.DataContext = _oEntContext;
                     ucReps Rep = (ucReps)ucParent;
+                    DockPanel dks = (DockPanel)ucParent.FindName("dkpSTypes");
+                    if (dks != null)
+                    {
+                        CustomControls.ccLblComboLis ctr = (CustomControls.ccLblComboLis)dks.FindName("STypes");
+                        if (ctr != null)
+                        {
+                            if (String.IsNullOrEmpty(ReportSTypes))
+                                ctr.Visibility = Visibility.Collapsed;
+                            else
+                                ctr.StrLoaded(ReportSTypes.Split(','));
+                        }
+                    }
                     DockPanel dko = (DockPanel)ucParent.FindName("dkpOrders");
                     if (dko != null)
                     {

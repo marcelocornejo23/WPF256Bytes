@@ -244,6 +244,8 @@
     <None Include="7-Functions\sal\sal.ufnGetCustomerGroups.sql" />
     <None Include="7-Functions\sal\pur.ufnGetSupplierGroups.sql" />
     <None Include="8-Stored Procedures\sal\sal.spInvoices.sql" />
+    <None Include="9-Data\00-Menu\09-MenuEstadisticas.sql" />
+    <None Include="9-Data\00-Menu\08-MenuCalidad.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
