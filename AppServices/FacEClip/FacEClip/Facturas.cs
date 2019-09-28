@@ -85,7 +85,7 @@ namespace FacEClip
                                     Invoice.DocTypeID = 2;
                                     break;
                                 case "F":
-                                    Invoice.DocTypeID = 3;
+                                    Invoice.DocTypeID = 4;
                                     break;
                                 case "R":
                                     Invoice.DocTypeID = 99;

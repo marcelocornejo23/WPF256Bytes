@@ -21,9 +21,12 @@ namespace FacEClip
                     {
                         EdlSRV.ServiceLog SrvLog = new EdlSRV.ServiceLog();
                         SrvLog.ServiceID = Program.Service.ServiceID;
-                        SrvLog.Params = item.Doc + item.DocLet + Bdl256.fnHelper.StrZero(item.DocPto, 5) + Bdl256.fnHelper.StrZero(item.DocNum, 8) +
-                            " CLIENTE: " + Bdl256.fnHelper.StrZero(item.CustomerID, 5) + " CUIT: "+item.Cuit+
-                            " FECHA: "+item.DocDate.ToShortDateString()+" IMPORTE: "+item.Amount.ToString();
+                        SrvLog.Params = item.Doc + item.DocLet + Bdl256.fnHelper.StrZero(item.DocPto, 5) + Bdl256.fnHelper.StrZero(item.DocNum, 8) + Environment.NewLine +
+                            "CLIENTE: " + Bdl256.fnHelper.StrZero(item.CustomerID, 5) + Environment.NewLine +
+                            "CUIT: " + item.Cuit + Environment.NewLine +
+                            "FECHA: " + item.DocDate.ToShortDateString() + Environment.NewLine +
+                            "IMPORTE PERIB: " + item.AmountPIBr.ToString() + Environment.NewLine +
+                            "IMPORTE TOTAL: " + item.Amount.ToString();
                         SrvLog.Msg = "";
                         SrvLog.Response = "";
                         SrvLog.ProcOk = true;
@@ -45,7 +48,8 @@ namespace FacEClip
                                 Invoices[index].CbteTipo = RetVal.CbteTipo;
                                 SrvLog.Response = "CAE: " + item.Cai + Environment.NewLine +
                                     "CAEVTO: " + RetVal.CAEVto + Environment.NewLine +
-                                    "CBTENRO: " + Bdl256.fnHelper.StrZero(item.CbteNro, 8);
+                                    "CBTENRO: " + Bdl256.fnHelper.StrZero(item.CbteNro, 8) + Environment.NewLine +
+                                    "CBTETIPO: " + Bdl256.fnHelper.StrZero(item.CbteTipo, 3);
                             }
                         }
                         else
@@ -85,7 +89,7 @@ namespace FacEClip
         #region GetCAE
         private WslAfipFElect.enRespuestaCAE GetCAE(EDL.enInvoice Invoice)
         {
-            string wsAfipCuit= Program.Service.InitParams.Where(x => x.ParamName == "WsAfipCuit").First().ParamValue.ToString();
+            string wsAfipCuit = Program.Service.InitParams.Where(x => x.ParamName == "WsAfipCuit").First().ParamValue.ToString();
             int wsIvaID = Convert.ToInt32(Program.Service.InitParams.Where(x => x.ParamName == "WsIvaID").First().ParamValue.ToString());
             string CertificatePath = Program.Service.InitParams.Where(x => x.ParamName == "CertificatePath").First().ParamValue.ToString();
             WslAfipFElect.enRespuestaCAE RetVal = new WslAfipFElect.enRespuestaCAE();
@@ -111,7 +115,7 @@ namespace FacEClip
                 switch (wsIvaID)
                 {
                     case 1: // Responsable Inscripto
-                        if(Invoice.IvaID<3)
+                        if (Invoice.IvaID < 3)
                         {
                             switch (Invoice.Doc)
                             {
