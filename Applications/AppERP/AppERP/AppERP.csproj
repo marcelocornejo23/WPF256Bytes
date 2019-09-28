@@ -559,6 +559,15 @@
     <Compile Include="UserControls\Acreedores\cnRepsSuppliers.xaml.cs">
       <DependentUpon>cnRepsSuppliers.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Estadisticas\cnRepsSttPInvoices.xaml.cs">
+      <DependentUpon>cnRepsSttPInvoices.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Estadisticas\cnRepsSttPPayments.xaml.cs">
+      <DependentUpon>cnRepsSttPPayments.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Estadisticas\cnRepsSttSPayments.xaml.cs">
+      <DependentUpon>cnRepsSttSPayments.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Contabilidad\cnCrudPaymentMethods.xaml.cs">
       <DependentUpon>cnCrudPaymentMethods.xaml</DependentUpon>
     </Compile>
@@ -714,6 +723,9 @@
     </Compile>
     <Compile Include="UserControls\Deudores\cnTotSAmountDoc.xaml.cs">
       <DependentUpon>cnTotSAmountDoc.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Estadisticas\cnRepsSttSInvoices.xaml.cs">
+      <DependentUpon>cnRepsSttSInvoices.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Finanzas\cnCrudBankAccounts.xaml.cs">
       <DependentUpon>cnCrudBankAccounts.xaml</DependentUpon>
@@ -1026,6 +1038,18 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="UserControls\Estadisticas\cnRepsSttPInvoices.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Estadisticas\cnRepsSttPPayments.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Estadisticas\cnRepsSttSPayments.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="UserControls\Contabilidad\cnCrudPaymentMethods.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1233,6 +1257,10 @@
     <Page Include="UserControls\Deudores\cnTotSAmountDoc.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Estadisticas\cnRepsSttSInvoices.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Finanzas\cnCrudBankAccounts.xaml">
       <Generator>MSBuild:Compile</Generator>

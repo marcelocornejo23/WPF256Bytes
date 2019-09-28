@@ -31,16 +31,19 @@ Insert Into dbo.PadMenu
 	Values (7,'Finanzas','Finance1',4)
 Insert Into dbo.PadMenu	
 	(padid,name,icon,OrdNum)
-	Values (8,'Calidad','Certificate',5)
+	Values (8,'Calidad','Certificate',6)
 Insert Into dbo.PadMenu	
 	(padid,name,icon,OrdNum)
-	Values (3,'General','Pinned1',6)
+	Values (9,'Estadisticas','Statistics',5)
 Insert Into dbo.PadMenu	
 	(padid,name,icon,OrdNum)
-	Values (1,'Utilidades','Gear',7)
+	Values (3,'General','Pinned1',7)
 Insert Into dbo.PadMenu	
 	(padid,name,icon,OrdNum)
-	Values (2,'Sistema','Windows',8)
+	Values (1,'Utilidades','Gear',8)
+Insert Into dbo.PadMenu	
+	(padid,name,icon,OrdNum)
+	Values (2,'Sistema','Windows',9)
 Set Identity_Insert dbo.PadMenu Off
 GO
 
