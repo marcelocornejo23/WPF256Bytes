@@ -99,7 +99,6 @@ namespace FacEClip
                                     Invoice.DocTypeID = 99;
                                     break;
                             }
-                            Invoice.PayTypeID = 1;
                             Invoice.Concepto = 1;
                             Invoice.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["FEC"]);
                             Invoice.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["FVE"]);
@@ -110,7 +109,7 @@ namespace FacEClip
                             Invoice.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["IMP"]);
                             Invoice.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["PAG"]);
                             Invoice.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["PAN"]);
-                            Invoice.AmountCos = Bdl256.fnHelper.ConvertToDecimal(dr["COS"]);
+                            Invoice.AmountCost = Bdl256.fnHelper.ConvertToDecimal(dr["COS"]);
                             Invoice.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["PFI"]);
                             string cuit = dr["CUI"].ToString().Trim().Replace("-", "");
                             Invoice.Cuit = Bdl256.fnHelper.ConvertToInt64(cuit);
@@ -120,7 +119,6 @@ namespace FacEClip
                             hour = hour.Length == 0 ? "00:00" : hour;
                             string fechaansi = Bdl256.fnHelper.DateToYYYYMMDD(dtfecha);
                             string fecha = fechaansi.Substring(6, 2) + "-" + fechaansi.Substring(4, 2) + "-" + fechaansi.Substring(0, 4) + " " + hour + ":00.000";
-                            //Invoice.CreDate = DateTime.Parse(fecha);
                             Invoice.CreDate = DateTime.Now;
                             Invoice.CreUser = GetUserName(ope);
 

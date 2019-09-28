@@ -24,8 +24,7 @@ namespace FacEClip.EDL
         public int InvTypeID { get; set; }
         public int FacTypeID { get; set; }
         public int DocTypeID { get; set; }
-        public int PayTypeID { get; set; }
-        public string DocLet { get; set; }
+         public string DocLet { get; set; }
         public string Doc { get; set; }
         public int DocPto { get; set; }
         public int DocNum { get; set; }
@@ -48,11 +47,12 @@ namespace FacEClip.EDL
         public DateTime CreDate { get; set; }
         public string Cai { get; set; }
         public DateTime CaiExp { get; set; }
+        public int CbteTipo { get; set; }
         public int CbteNro { get; set; }
         public int PtoVta { get; set; }
         public decimal AmountPay { get; set; }
         public decimal AmountPan { get; set; }
-        public decimal AmountCos { get; set; }
+        public decimal AmountCost { get; set; }
         public int SPersonID { get; set; }
         public int TmpPto { get; set; }
         public int TmpNum { get; set; }

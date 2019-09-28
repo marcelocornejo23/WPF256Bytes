@@ -42,6 +42,7 @@ namespace FacEClip
                                 item.CaiExp = Bdl256.fnHelper.ConvertToYYYYMMDDDateTime(RetVal.CAEVto);
                                 Invoices[index].CbteNro = RetVal.CbteNro;
                                 Invoices[index].PtoVta = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipPtoVta"));
+                                Invoices[index].CbteTipo = RetVal.CbteTipo;
                                 SrvLog.Response = "CAE: " + item.Cai + Environment.NewLine +
                                     "CAEVTO: " + RetVal.CAEVto + Environment.NewLine +
                                     "CBTENRO: " + Bdl256.fnHelper.StrZero(item.CbteNro, 8);

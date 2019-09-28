@@ -99,7 +99,7 @@ Begin
 				(DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
 					CustomerID,CustPayID,DocDate,SPersonID,PerSale,PerPaid,
 					PayTypeID,PayMethID,DaysVal,ExpDate,FinDate,
-					Concepto,Amount,AmountPIBr,DiscFinc,Cai,CaiExp,
+					Concepto,Amount,AmountPIBr,DiscFinc,Cai,CaiExp,AmountCost,
 					Note,NoteHeader,NoteFooter,CreUser,CreDate,IvaTasas,
 					AmountGrav,AmountIFac,AmountIInt,AmountIva,AmountNGra,
 					AmountOTri,AmountPIva,AmountPMun,TmpPto,TmpNum,Printed)
@@ -112,7 +112,7 @@ Begin
 					x.DocDate,w.SPersonID,w.PerSale,w.PerPaid,w.PayTypeID,w.PayMethID,w.DaysVal,
 					ExpDate=dateadd(dd,w.DaysExp,x.DocDate),
 					FinDate=dateadd(dd,case when w.DaysFin>0 then w.DaysFin else w.DaysExp end,x.DocDate),
-					x.Concepto,x.Amount,x.AmountPIBr,x.DiscFinc,x.Cai,x.CaiExp,
+					x.Concepto,x.Amount,x.AmountPIBr,x.DiscFinc,x.Cai,x.CaiExp,x.AmountCost,
 					x.Note,x.NoteHeader,x.NoteFooter,x.CreUser,CreDate=getdate(),
 					IvaTasas=0,AmountGrav=0,AmountIFac=0,AmountIInt=0,
 					AmountIva=0,AmountNGra=0,AmountOTri=0,AmountPIva=0,AmountPMun=0,
@@ -122,7 +122,7 @@ Begin
 					With (InvTypeID tinyint,FacTypeID int,DocTypeID tinyint,CbteTipo int,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
 						DocDate smalldatetime,CustomerID int,CustPayID int,
-						Amount money,AmountPIBr money,DiscFinc smallmoney,
+						Amount money,AmountPIBr money,DiscFinc smallmoney,AmountCost money,
 						Cai char(14),CaiExp smalldatetime,Note varchar(250),
 						NoteHeader varchar(250),NoteFooter varchar(250),Concepto int,
 						CreUser varchar(20),CreDate datetime,TmpPto int,TmpNum int,Repeat bit) x
