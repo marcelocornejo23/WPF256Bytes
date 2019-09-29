@@ -43,67 +43,11 @@ namespace Wpf256
                 int ctrls = 0;
                 int ctrEn = 0;
                 string nombre = this.Name;
-                foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
+                foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
                 {
                     ctrls++;
-                    ctrl.SetLblForeground(ctrl.lblForeground);
-                    string tooltip = null;
-                    string ctrlname = ctrl.Name.ToLower();
-                    bool ctrlEnabled = ctrlsEnabled;
-                    ctrl._Action = FormAction;
-                    if (ctrlsEnabled)
-                    {
-                        tooltip = "";
-                        if ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update))
-                        {
-                            ctrlEnabled = !ctrl.cntIsReadOnly;
-                            if (ctrl.cntIsRequired)
-                            {
-                                ctrl.SetLblForeground(Brushes.Red);
-                                tooltip = "Este Campo es Obligatorio";
-                            }
-                            if (!String.IsNullOrEmpty(ctrl.cntTipNote))
-                            {
-                                if (tooltip.Length > 0)
-                                    tooltip = tooltip + Environment.NewLine;
-                                tooltip = tooltip + ctrl.cntTipNote;
-                            }
-                        }
-                        if (ctrl is Wpf256.CustomControls.ccLblTextBox || ctrl is Wpf256.CustomControls.ccLblMaskedTextBox || ctrl is Wpf256.CustomControls.ccLblMaskTextBox)
-                        {
-                            int txtMaxLength = ((Wpf256.CustomControls.ccLblBase)ctrl).txtMaxLength;
-                            if (txtMaxLength > 0)
-                            {
-                                string datatype = ((Wpf256.CustomControls.ccLblBase)ctrl).txtDataType.ToString();
-                                if (datatype.ToLower() == "character") datatype = "Carácteres";
-                                else datatype = "Dígitos";
-                                if (tooltip.Length > 0)
-                                    tooltip = tooltip + Environment.NewLine;
-                                tooltip = tooltip + "Longitud Maxima: " + txtMaxLength.ToString() + " " + datatype;
-                            }
-                            switch (((Wpf256.CustomControls.ccLblBase)ctrl).txtCharacterCasing)
-                            {
-                                case CharacterCasing.Lower:
-                                    if (tooltip.Length > 0)
-                                        tooltip = tooltip + Environment.NewLine;
-                                    tooltip = tooltip + "El texto ingresado sera formateado a Minusculas";
-                                    break;
-                                case CharacterCasing.Upper:
-                                    if (tooltip.Length > 0)
-                                        tooltip = tooltip + Environment.NewLine;
-                                    tooltip = tooltip + "El texto ingresado sera formateado a Mayusculas";
-                                    break;
-                            }
-                        }
-                        if (tooltip.Length == 0)
-                            tooltip = null;
-                    }
-                    ctrl.IsEnabled = ctrlEnabled;
-                    ctrl.ToolTip = tooltip;
-                    if (ctrlEnabled)
-                        ctrEn++;
-                    if (ctrlEnabled == true & ctrEn == 1)
-                        ctrl.Focus();
+                    ctrEn++;
+                    Wpf256.ControlsHelper.SetCtrEnabled(FormAction, ctrlsEnabled, ctrl, ctrEn);
                 }
             }
             catch { }

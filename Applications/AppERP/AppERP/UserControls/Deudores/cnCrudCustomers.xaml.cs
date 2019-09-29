@@ -190,6 +190,25 @@ namespace AppERP
         }
         #endregion
 
+        #region dtgFacTypes_RowDetailsVisibilityChanged
+        private void dtgFacTypes_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            DataGrid dtg = (DataGrid)sender;
+            dtg.SelectedIndex = -1;
+        }
+        private void dtgFacTypes_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            e.Row.Height = e.Row.DetailsVisibility == Visibility.Collapsed ? 20 : 175;
+            DataGrid dgp = (DataGrid)sender;
+            int ctrEn = 0;
+            foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
+            {
+                ctrEn++;
+                Wpf256.ControlsHelper.SetCtrEnabled(FormAction, !dgp.IsReadOnly, ctrl, ctrEn);
+            }
+        }
+        #endregion
+
         #region dtgAppEmails_RowDetailsVisibilityChanged
         private void dtgAppEmails_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {

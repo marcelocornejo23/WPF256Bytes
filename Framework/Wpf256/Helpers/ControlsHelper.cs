@@ -325,7 +325,7 @@ namespace Wpf256
         #region GetCtrlBrushes
         public static Brush GetCtrlBrushes(string BrushName)
         {
-            Brush RetVal= (SolidColorBrush)new BrushConverter().ConvertFromString(BrushName);
+            Brush RetVal = (SolidColorBrush)new BrushConverter().ConvertFromString(BrushName);
             return RetVal;
         }
         #endregion
@@ -451,7 +451,7 @@ namespace Wpf256
                     ResizeBasControl(fe, sFactor, ((CustomControls.ceDataGrid)fe).OriginalWidth, ((CustomControls.ceDataGrid)fe).OriginalLeft);
                     break;
                 case "Wpf256.CustomControls.ccProgressBar":
-                    ResizeBasControl(fe, sFactor,((CustomControls.ccProgressBar)fe).OriginalWidth, ((CustomControls.ccProgressBar)fe).OriginalLeft);
+                    ResizeBasControl(fe, sFactor, ((CustomControls.ccProgressBar)fe).OriginalWidth, ((CustomControls.ccProgressBar)fe).OriginalLeft);
                     break;
                 default:
                     if (fe is CustomControls.ccBase)
@@ -486,7 +486,7 @@ namespace Wpf256
                 switch (fe.GetType().ToString())
                 {
                     case "Wpf256.CustomControls.ccButton":
-                        ResizeBasControl(fe, sChange,((CustomControls.ccButton)fe).OriginalWidth,((CustomControls.ccButton)fe).OriginalFont,((CustomControls.ccButton)fe).OriginalLeft);
+                        ResizeBasControl(fe, sChange, ((CustomControls.ccButton)fe).OriginalWidth, ((CustomControls.ccButton)fe).OriginalFont, ((CustomControls.ccButton)fe).OriginalLeft);
                         break;
                     case "Wpf256.CustomControls.ccDataGrid":
                         CustomControls.ccDataGrid dtg = (CustomControls.ccDataGrid)fe;
@@ -701,6 +701,68 @@ namespace Wpf256
         //    return valid;
         //}
         #endregion
+
+        #region SetCtrlEnabled
+        public static void SetCtrEnabled(Wpf256.Forms.Action FormAction, bool ctrlsEnabled, Wpf256.CustomControls.ccLblBase ctrl, int ctrEn)
+        {
+            ctrl.SetLblForeground(ctrl.lblForeground);
+            string tooltip = null;
+            string ctrlname = ctrl.Name.ToLower();
+            bool ctrlEnabled = ctrlsEnabled;
+            ctrl._Action = FormAction;
+            if (ctrlsEnabled)
+            {
+                tooltip = "";
+                if ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update))
+                {
+                    ctrlEnabled = !ctrl.cntIsReadOnly;
+                    if (ctrl.cntIsRequired)
+                    {
+                        ctrl.SetLblForeground(Brushes.Red);
+                        tooltip = "Este Campo es Obligatorio";
+                    }
+                    if (!String.IsNullOrEmpty(ctrl.cntTipNote))
+                    {
+                        if (tooltip.Length > 0)
+                            tooltip = tooltip + Environment.NewLine;
+                        tooltip = tooltip + ctrl.cntTipNote;
+                    }
+                }
+                if (ctrl is Wpf256.CustomControls.ccLblTextBox || ctrl is Wpf256.CustomControls.ccLblMaskedTextBox || ctrl is Wpf256.CustomControls.ccLblMaskTextBox)
+                {
+                    int txtMaxLength = ((Wpf256.CustomControls.ccLblBase)ctrl).txtMaxLength;
+                    if (txtMaxLength > 0)
+                    {
+                        string datatype = ((Wpf256.CustomControls.ccLblBase)ctrl).txtDataType.ToString();
+                        if (datatype.ToLower() == "character") datatype = "Carácteres";
+                        else datatype = "Dígitos";
+                        if (tooltip.Length > 0)
+                            tooltip = tooltip + Environment.NewLine;
+                        tooltip = tooltip + "Longitud Maxima: " + txtMaxLength.ToString() + " " + datatype;
+                    }
+                    switch (((Wpf256.CustomControls.ccLblBase)ctrl).txtCharacterCasing)
+                    {
+                        case CharacterCasing.Lower:
+                            if (tooltip.Length > 0)
+                                tooltip = tooltip + Environment.NewLine;
+                            tooltip = tooltip + "El texto ingresado sera formateado a Minusculas";
+                            break;
+                        case CharacterCasing.Upper:
+                            if (tooltip.Length > 0)
+                                tooltip = tooltip + Environment.NewLine;
+                            tooltip = tooltip + "El texto ingresado sera formateado a Mayusculas";
+                            break;
+                    }
+                }
+                if (tooltip.Length == 0)
+                    tooltip = null;
+            }
+            ctrl.IsEnabled = ctrlEnabled;
+            ctrl.ToolTip = tooltip;
+            if (ctrlEnabled == true & ctrEn == 1)
+                ctrl.Focus();
+        }
+        #endregion
     }
 
     #region ChildControls
@@ -847,14 +909,16 @@ namespace Wpf256
 
         #endregion
 
-        private static readonly RoutedEventHandler HideWhenLoadedDelegate = (sender, args) => {
+        private static readonly RoutedEventHandler HideWhenLoadedDelegate = (sender, args) =>
+        {
             if (sender is Window == false) return;
             var w = (Window)sender;
             HideCloseButton(w);
             w.Loaded -= HideWhenLoadedDelegate;
         };
 
-        private static readonly RoutedEventHandler ShowWhenLoadedDelegate = (sender, args) => {
+        private static readonly RoutedEventHandler ShowWhenLoadedDelegate = (sender, args) =>
+        {
             if (sender is Window == false) return;
             var w = (Window)sender;
             ShowCloseButton(w);
@@ -903,3 +967,4 @@ namespace Wpf256
     }
     #endregion
 }
+
