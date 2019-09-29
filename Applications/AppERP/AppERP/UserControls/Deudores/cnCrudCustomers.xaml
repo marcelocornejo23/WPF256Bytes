@@ -253,10 +253,61 @@
                         Key="Nombre:" valWidth="270"
                         valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-                    <erp:ccCboCustomers Grid.Row="2" x:Name="CustPayID" 
+
+                    <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
+                            Margin="10,10,10,10" cntIsRequired="False"
+                            Width="460" Height="80" 
+                            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
+                            DataGridRowDelete="dtgFacTypes_DataGridRowDelete"
+                            MouseRightButtonDown="dtgFacTypes_MouseRightButtonDown"
+                            RowDetailsTemplate="{StaticResource FacTypeTemplate}" 
+                            RowDetailsVisibilityMode="VisibleWhenSelected"   
+                            RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged"                                     
+                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.Columns>
+                            <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="210" IsReadOnly="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding FacTypeName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <erp:dgCboSFacTypes Style="{DynamicResource ComboBoxGridStyle}"  
+                                            SelectedValuePath="FacTypeID" cboParentName="FacTypeName"
+                                            SelectedValue="{Binding Path=FacTypeID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            DisplayMemberPath="Name"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
+                            <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="153">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding AccAcrName}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <erp:dgCboAccounts Style="{DynamicResource ComboBoxGridStyle}"  
+                                IsReadOnly="True" cboParentName="AccAcrName"
+                                SelectedValuePath="IdStr" DisplayMemberPath="Name"
+                                SelectedValue="{Binding Path=AccAcrID, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
+                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"                  
+                                Header="ACT" Width="30"/>
+                            <DataGridCheckBoxColumn Binding="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}"                  
+                                Header="DEF" Width="30"/>
+                        </DataGrid.Columns>
+                    </cc:ceDataGrid>
+
+                    <erp:ccCboCustomers Grid.Row="3" x:Name="CustPayID" 
                         Style="{DynamicResource gecCustomerStyle}"/>
 
-                    <cc:ceDataGrid x:Name="dtgSubAccounts" Grid.Row="3" 
+                    <cc:ceDataGrid x:Name="dtgSubAccounts" Grid.Row="4" 
                             Margin="10,10,10,10" cntIsRequired="False"
                             Width="460" Height="80" 
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS SUBCUENTAS"  
@@ -318,55 +369,7 @@
                         valWidth="330" txtHeight="30"
                         Style="{DynamicResource genNoteHStyle}"/>
 
-                    <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="13" 
-                            Margin="10,10,10,10" cntIsRequired="False"
-                            Width="460" Height="240" 
-                            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
-                            DataGridRowDelete="dtgFacTypes_DataGridRowDelete"
-                            MouseRightButtonDown="dtgFacTypes_MouseRightButtonDown"
-                            RowDetailsTemplate="{StaticResource FacTypeTemplate}" 
-                            RowDetailsVisibilityMode="VisibleWhenSelected"   
-                            RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged"                                     
-                            Style="{DynamicResource DataGridEditErrorStyle}">
-                        <DataGrid.Columns>
-                            <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="210" IsReadOnly="False">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding FacTypeName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <erp:dgCboSFacTypes Style="{DynamicResource ComboBoxGridStyle}"  
-                                            SelectedValuePath="FacTypeID" cboParentName="FacTypeName"
-                                            SelectedValue="{Binding Path=FacTypeID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                            DisplayMemberPath="Name"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="153">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding AccAcrName}" 
-                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <erp:dgCboAccounts Style="{DynamicResource ComboBoxGridStyle}"  
-                                IsReadOnly="True" cboParentName="AccAcrName"
-                                SelectedValuePath="IdStr" DisplayMemberPath="Name"
-                                SelectedValue="{Binding Path=AccAcrID, Mode=TwoWay, 
-                                    UpdateSourceTrigger=PropertyChanged}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
-                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"                  
-                                Header="ACT" Width="30"/>
-                            <DataGridCheckBoxColumn Binding="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}"                  
-                                Header="DEF" Width="30"/>
-                        </DataGrid.Columns>
-                    </cc:ceDataGrid>
+
                 </Grid>
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab2" Header="Impositivos"

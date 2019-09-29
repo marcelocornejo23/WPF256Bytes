@@ -163,14 +163,14 @@ namespace AppERP
         public override void TabFocus()
         {
             ItemDetailShow();
-            if(TabName=="Tab1")
-            {
-                EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
-                if(obj.FacTypes.Count>0)
-                {
-                    dtgFacTypes.SelectedIndex = 0;
-                }
-            }
+            //if (TabName == "Tab1")
+            //{
+            //    EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+            //    if (obj.FacTypes.Count > 0)
+            //    {
+            //        dtgFacTypes.SelectedIndex = 0;
+            //    }
+            //}
         }
         #endregion
 
@@ -207,7 +207,7 @@ namespace AppERP
         private void dtgFacTypes_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             DataGrid dgp = (DataGrid)sender;
-            //dgp.Height = e.Row.DetailsVisibility == Visibility.Collapsed ? 80 : 240;
+            dgp.Height = e.Row.DetailsVisibility == Visibility.Collapsed ? 80 : 240;
             e.Row.Height = e.Row.DetailsVisibility == Visibility.Collapsed ? 20 : 175;
             int ctrEn = 0;
             foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
