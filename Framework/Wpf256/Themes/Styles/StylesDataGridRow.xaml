@@ -30,17 +30,8 @@
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="DataGridRowStyle" TargetType="{x:Type DataGridRow}"
-           BasedOn="{StaticResource DataGridRowBaseStyle}">
-        <Setter Property="Height" Value="20"/>
-    </Style>
-
-    <Style x:Key="DataGridRowDoubleStyle" TargetType="{x:Type DataGridRow}"
-           BasedOn="{StaticResource DataGridRowBaseStyle}">
-        <Setter Property="Height" Value="40"/>
-    </Style>
-
     <Style x:Key="DataGridBorRowHeaderStyle" TargetType="{x:Type Border}">
+        <Setter Property="Height" Value="20"/>
         <Setter Property="Background" Value="{DynamicResource ScrollBarBackgroundBrush}"/>
         <Setter Property="BorderBrush" Value="Black"/>
         <Setter Property="BorderThickness" Value="1"/>
@@ -48,9 +39,9 @@
     </Style>
 
     <Style x:Key="DataGridRowHeaderEditStyle" TargetType="{x:Type DataGridRowHeader}">
-        <Setter Property="Height" Value="20"/>
         <Setter Property="Width" Value="15"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="VerticalContentAlignment" Value="Top"/>        
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="Background" Value="{DynamicResource ScrollBarBackgroundBrush}" />
@@ -58,7 +49,8 @@
     </Style>
 
     <Style x:Key="DataGridRowHeaderNumberStyle" TargetType="{x:Type DataGridRowHeader}">
-        <Setter Property="Width" Value="20"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="VerticalContentAlignment" Value="Top"/>        
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="Foreground" Value="{DynamicResource SelectedBackgroundBrush}" />
@@ -66,7 +58,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type DataGridRowHeader}">
                     <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
-                         <TextBlock HorizontalAlignment="Center" FontSize="8"
+                        <TextBlock HorizontalAlignment="Center" FontSize="8"
                             Text="{Binding Path=., RelativeSource={RelativeSource AncestorType=DataGridRow},
                                 Converter={StaticResource RowNumberConverter}}"/>
                     </Border>
@@ -88,8 +80,7 @@
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="DatagridRowEditAlternatingStyle" TargetType="{x:Type DataGridRow}"
-           BasedOn="{StaticResource DataGridRowStyle}">
+    <Style x:Key="DatagridRowEditAlternatingStyle" TargetType="{x:Type DataGridRow}">
         <Style.Triggers>
             <DataTrigger Binding="{Binding AlternationIndex}" Value="0">
                 <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}"/>

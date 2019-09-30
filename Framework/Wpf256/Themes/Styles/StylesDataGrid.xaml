@@ -28,7 +28,7 @@
         <Setter Property="Background" Value="{DynamicResource GridBackground}"/>
         <Setter Property="VerticalScrollBarVisibility" Value="Visible"/>
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridColumnHeaderStyle}"/>
-        <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle}"/>
+        <Setter Property="MinRowHeight" Value="20"/>
         <Setter Property="CellStyle" Value="{StaticResource DatagridCellStyle}"/>
         <Setter Property="MinColumnWidth" Value="5"/>
         <Setter Property="IsTabStop" Value="True"/>
@@ -170,10 +170,10 @@
         <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
         <!--<Setter Property="RowHeaderStyle" Value="{StaticResource DataGridRowHeaderEditStyle}"/>
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridColumnHeaderWrapStyle}"/>-->
-    </Style>    
-    
+    </Style>
+
     <Style x:Key="DataGridEditStyle" TargetType="{x:Type DataGrid}"
-        BasedOn="{StaticResource DataGridStyle}">
+        BasedOn="{StaticResource DataGridBaseStyle}">
         <Setter Property="SelectionUnit" Value="FullRow"/>
         <Setter Property="SelectionMode" Value="Single"/>
         <Setter Property="KeyboardNavigation.TabNavigation" Value="Cycle"/>
@@ -194,7 +194,7 @@
         <Setter Property="RowValidationErrorTemplate">
             <Setter.Value>
                 <ControlTemplate>
-                    <Border Style="{DynamicResource DataGridBorRowHeaderStyle}" Height="20">
+                    <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
                         <TextBlock  Width="15"
                             ToolTip="{Binding RelativeSource={RelativeSource
                                 FindAncestor, AncestorType={x:Type DataGridRow}},
@@ -253,7 +253,7 @@
         <Setter Property="SelectionMode" Value="Single"/>
         <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource GridLines}"/>
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridTemplateHeaderStyle}"/>
-        <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle}"/>
+        <Setter Property="MinRowHeight" Value="20"/>
     </Style>    
     
     <Style x:Key="DataGridRowDetailTempBaseStyle" TargetType="{x:Type DataGrid}"

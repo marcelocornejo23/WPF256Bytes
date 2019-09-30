@@ -15,7 +15,7 @@
 
 
     <DataTemplate x:Key="RowHeaderTemplateAdd">
-        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}" Height="20">
+        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
             <TextBlock  Width="15" Tag="NewRow"
                 ToolTip="Ingrese Un Nuevo Registro">
                 <Path Margin="2,2,2,2"
@@ -32,7 +32,7 @@
     </DataTemplate>
 
     <DataTemplate x:Key="RowHeaderTemplateEditBegin">
-        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}" Height="20">
+        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
             <TextBlock  Width="15"
                 ToolTip="Editando Registro">
                 <Path Margin="2,2,2,2"
@@ -49,8 +49,8 @@
     </DataTemplate>
 
     <DataTemplate x:Key="RowHeaderTemplateDelete">
-        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}" Height="20">
-            <TextBlock  Width="15"
+        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
+            <TextBlock  Width="15" VerticalAlignment="Top"
                 ToolTip="Haga Doble Click Para Eliminar El Registro">
                 <Path Margin="2,2,2,2"
 				    HorizontalAlignment="Center"
@@ -66,7 +66,7 @@
     </DataTemplate>
 
     <DataTemplate x:Key="RowHeaderTemplateLocked">
-        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}" Height="20">
+        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
             <TextBlock  Width="15" 
                 ToolTip="{Binding  RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}}, Path=DataContext.MsgLocked}">
                 <Path Margin="2,2,2,2"
@@ -83,7 +83,7 @@
     </DataTemplate>
 
     <DataTemplate x:Key="RowHeaderTemplateError">
-        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}" Height="20">
+        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
             <TextBlock  Width="15"
                 ToolTip="Este Renglon es Invalido">
                 <Path Margin="2,2,2,2"
@@ -100,7 +100,7 @@
     </DataTemplate>
 
     <DataTemplate x:Key="RowHeaderTemplateDefault">
-        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}" Height="20">
+        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
             <TextBlock  Width="15">
                 <Path Margin="2,2,2,2"
 				    HorizontalAlignment="Center"
@@ -116,7 +116,7 @@
     </DataTemplate>
 
     <DataTemplate x:Key="xRowHeaderTemplateDefault">
-        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}" Height="20">
+        <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
             <TextBlock 
                 Margin="0"
                 HorizontalAlignment="Center"
