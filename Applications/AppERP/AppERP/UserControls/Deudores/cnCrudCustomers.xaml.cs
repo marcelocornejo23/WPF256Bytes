@@ -207,8 +207,6 @@ namespace AppERP
         private void dtgFacTypes_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             DataGrid dgp = (DataGrid)sender;
-            dgp.Height = e.Row.DetailsVisibility == Visibility.Collapsed ? 80 : 240;
-
             int ctrEn = 0;
             foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
             {

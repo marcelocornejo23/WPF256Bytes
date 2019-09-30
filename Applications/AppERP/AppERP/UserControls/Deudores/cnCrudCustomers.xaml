@@ -82,12 +82,13 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ceDataGrid x:Name="dtgEmails" Grid.Row="0" HorizontalAlignment="Left"
-                    Width="353" Height="120" Margin="150,0,0,0" 
+                    Width="359" Height="120" Margin="149,0,0,0" 
+                    cntBorderThickness="1,0,1,0"  cntCornerRadius="0"
                     CanUserAddRows="True" CanUserDeleteRows="True"
                     DataGridRowDelete="dtgEmails_DataGridRowDelete" 
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
-                        <cc:dgTemplateColumn Header="EMAIL" Width="286">
+                        <cc:dgTemplateColumn Header="EMAIL" Width="294">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Email}" 
@@ -255,8 +256,8 @@
                         Style="{DynamicResource LbvTextBlockStyle}"/>
 
                     <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
-                            Margin="10,10,10,10" cntIsRequired="False" cntMaxHeight="240" MaxHeight="240"
-                            Width="460" MinHeight="80" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch"
+                            Margin="10,10,10,10" cntIsRequired="False" 
+                            Width="460" MinHeight="80" 
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
                             DataGridRowDelete="dtgFacTypes_DataGridRowDelete"
                             MouseRightButtonDown="dtgFacTypes_MouseRightButtonDown"
@@ -537,10 +538,10 @@
                         valBinding="True" cntMargin="10,0,0,0" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
                     <cc:ccDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
-                            Width="530" Height="280" HorizontalScrollBarVisibility="Hidden"
+                            Width="530" MinHeight="80" HorizontalScrollBarVisibility="Hidden" MaxHeight="280"
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             MouseRightButtonDown="dtgAppEmails_MouseRightButtonDown"
-                            MinRowHeight="40"
+                            MinRowHeight="20"
                             RowDetailsTemplate="{StaticResource EmailTemplate}" 
                             RowDetailsVisibilityMode="VisibleWhenSelected"   
                             RowDetailsVisibilityChanged="dtgAppEmails_RowDetailsVisibilityChanged"  

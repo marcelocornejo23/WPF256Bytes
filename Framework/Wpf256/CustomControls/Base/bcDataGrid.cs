@@ -37,6 +37,24 @@ namespace Wpf256.CustomControls
             set { SetValue(cntMaxHeightProperty, value); }
         }
 
+        public static DependencyProperty cntBorderThicknessProperty =
+            DependencyProperty.Register("cntBorderThickness", typeof(Thickness), typeof(bcDataGrid), new UIPropertyMetadata(new Thickness(2)));
+        public Thickness cntBorderThickness
+        {
+            get { return (Thickness)base.GetValue(cntBorderThicknessProperty); }
+            set { SetValue(cntBorderThicknessProperty, value); }
+        }
+
+        public static DependencyProperty cntCornerRadiusProperty =
+            DependencyProperty.Register("cntCornerRadius", typeof(CornerRadius), typeof(bcDataGrid), new UIPropertyMetadata(new CornerRadius(5)));
+        public CornerRadius cntCornerRadius
+        {
+            get { return (CornerRadius)base.GetValue(cntCornerRadiusProperty); }
+            set { SetValue(cntCornerRadiusProperty, value); }
+        }
+        #endregion
+
+        #region Setting
         public bool AddValidationRules;
         public bool DeleteRow;
         public List<Edl256.edComboBox> cboExcludeItems = new List<Edl256.edComboBox>();
@@ -419,6 +437,7 @@ namespace Wpf256.CustomControls
         {
             try
             {
+                double PreviewSFactor = SFactor;
                 Control tmp = sender as Control;
                 if (OriginalWidth == 0 & e.PreviousSize.Width != 0)
                 {
@@ -432,8 +451,11 @@ namespace Wpf256.CustomControls
                     tmp.FontSize = OriginalFont * sChange;
                     SFactor = tmp.FontSize / PreviousSize;
                 }
-                ReSizeRow();
-                ReSizeCol();
+                if (PreviewSFactor != SFactor)
+                {
+                    ReSizeRow();
+                    ReSizeCol();
+                }
             }
             catch (Exception oEx)
             {

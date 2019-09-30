@@ -48,14 +48,11 @@
                 <ControlTemplate TargetType="{x:Type DataGrid}">
                     <Border Background="{TemplateBinding Background}"
 					        BorderBrush="{TemplateBinding BorderBrush}"
-					        BorderThickness="2"
-					        CornerRadius="5"
+					        BorderThickness="{Binding cntBorderThickness, RelativeSource={RelativeSource AncestorType={x:Type cc:bcDataGrid}}}"
+					        CornerRadius="{Binding cntCornerRadius, RelativeSource={RelativeSource AncestorType={x:Type cc:bcDataGrid}}}"
 					        Padding="{TemplateBinding Padding}"
 					        SnapsToDevicePixels="True">
-                        <!--<ScrollViewer x:Name="DG_ScrollViewer" Focusable="false" 
-                                      Height="{Binding MaxHeight, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}">-->
-                        <ScrollViewer x:Name="DG_ScrollViewer" Focusable="false" 
-                                      Height="240">                        
+                        <ScrollViewer x:Name="DG_ScrollViewer" Focusable="false">                        
                             <ScrollViewer.Template>
                                 <ControlTemplate TargetType="{x:Type ScrollViewer}">
                                     <Grid>
