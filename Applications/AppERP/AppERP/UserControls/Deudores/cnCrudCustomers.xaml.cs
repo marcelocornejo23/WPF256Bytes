@@ -163,14 +163,6 @@ namespace AppERP
         public override void TabFocus()
         {
             ItemDetailShow();
-            //if (TabName == "Tab1")
-            //{
-            //    EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
-            //    if (obj.FacTypes.Count > 0)
-            //    {
-            //        dtgFacTypes.SelectedIndex = 0;
-            //    }
-            //}
         }
         #endregion
 
@@ -224,7 +216,7 @@ namespace AppERP
         }
         private void dtgAppEmails_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            DataGrid dgp= (DataGrid)sender;
+            DataGrid dgp = (DataGrid)sender;
             EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
             foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
             {
@@ -233,7 +225,7 @@ namespace AppERP
                     dtg.SetCtrls(FormAction, dgp.IsReadOnly);
                     dtg.ItemsSource = obj.Notifications[dtgAppEmails.SelectedIndex].Emails;
                 }
-                catch {}
+                catch { }
             }
         }
         #endregion

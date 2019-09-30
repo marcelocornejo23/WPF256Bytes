@@ -29,14 +29,6 @@ namespace Wpf256.CustomControls
             set { SetValue(cntDescriptionProperty, value); }
         }
 
-        public static DependencyProperty cntMaxHeightProperty =
-            DependencyProperty.Register("cntMaxHeight", typeof(double), typeof(bcDataGrid), new UIPropertyMetadata(0.0));
-        public double cntMaxHeight
-        {
-            get { return (double)base.GetValue(cntMaxHeightProperty); }
-            set { SetValue(cntMaxHeightProperty, value); }
-        }
-
         public static DependencyProperty cntBorderThicknessProperty =
             DependencyProperty.Register("cntBorderThickness", typeof(Thickness), typeof(bcDataGrid), new UIPropertyMetadata(new Thickness(2)));
         public Thickness cntBorderThickness
@@ -642,19 +634,7 @@ namespace Wpf256.CustomControls
                 IsCanUserAddRows = CanUserAddRows;
                 SelectionChanged += OnSelectionChanged;
                 MouseRightButtonDown += OnMouseRightButtonDown;
-                IsVisibleChanged += OnIsVisibleChanged;
             }
-        }
-
-        private void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
-        {
-            //if (IsVisible & cntMaxHeight > 0)
-            //{
-            //    foreach (ScrollViewer ctrl in Wpf256.ControlsHelper.FindLogicalChildren<ScrollViewer>(this))
-            //    {
-            //        ctrl.Height = MinHeight;
-            //    }
-            //}
         }
 
         #region OnMouseRightButtonDown
@@ -708,24 +688,9 @@ namespace Wpf256.CustomControls
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            //if (cntMaxHeight > 0)
-            //{
-            //    foreach (ScrollViewer ctrl in Wpf256.ControlsHelper.FindVisualChildren<ScrollViewer>(this))
-            //    {
-            //        ctrl.Height = cntMaxHeight;
-            //    }
-            //}
             IsCanUserDeleteRows = CanUserDeleteRows;
             RowValue = new string[Columns.Count];
             SetValidationRules();
-            if (cntMaxHeight > 0)
-            {
-                //foreach (ScrollViewer ctrl in Wpf256.ControlsHelper.FindVisualChildren<ScrollViewer>(this))
-                //{
-                //    ctrl.Height = MinHeight;
-                //}
-                //Height = MinHeight; ;
-            }
         }
         #endregion
 
