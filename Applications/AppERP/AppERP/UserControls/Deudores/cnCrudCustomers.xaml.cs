@@ -208,7 +208,7 @@ namespace AppERP
         {
             DataGrid dgp = (DataGrid)sender;
             dgp.Height = e.Row.DetailsVisibility == Visibility.Collapsed ? 80 : 240;
-            dgp.UpdateLayout();
+
             int ctrEn = 0;
             foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
             {
