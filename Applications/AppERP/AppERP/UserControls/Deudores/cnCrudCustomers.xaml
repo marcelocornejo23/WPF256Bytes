@@ -13,11 +13,11 @@
              d:DesignHeight="300" d:DesignWidth="300">
     <UserControl.Resources>
         <DataTemplate x:Key="FacTypeTemplate">
-            <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
+            <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}"  HorizontalAlignment="Stretch">
                 <TabControl x:Name="tabChildForm"  Background="Transparent">
                     <cc:bcTabItem x:Name="Tab0" Header="Comercial"
                         Style="{DynamicResource TabItemRepsStyle}">
-                        <Grid Background="LightGray" HorizontalAlignment="Stretch">
+                        <Grid Background="LightGray">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="5px"/>
                                 <RowDefinition Height="Auto"/>
@@ -81,7 +81,7 @@
                     </cc:bcTabItem>
                     <cc:bcTabItem x:Name="Tab1" Header="Documentacion"
                         Style="{DynamicResource TabItemRepsStyle}">
-                        <Grid Background="LightGray" HorizontalAlignment="Stretch">
+                        <Grid Background="LightGray">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="5px"/>
                                 <RowDefinition Height="Auto"/>
@@ -93,8 +93,8 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <erp:ccCboDocTypes Grid.Row="1" x:Name="DocTypeID" 
-                                Key="Tipo:" valBinding="true" 
-                                cntMargin="20,0,10,0" lblWidth="105"
+                                Key="Tipo:" valBinding="true" valWidth="200"
+                                cntMargin="20,0,0,0" lblWidth="105"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
                         </Grid>
                     </cc:bcTabItem>                    
