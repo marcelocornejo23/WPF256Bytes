@@ -498,6 +498,7 @@ namespace Wpf256.CustomControls
                     }
                 }
             }
+            // OJO QUE AFECTA ROWDETAILSTEMPLATE
             foreach (FrameworkElement cc in ControlsHelper.FindVisualChildren<FrameworkElement>(this))
             {
                 if (cc.Name.Contains("Scroll"))
