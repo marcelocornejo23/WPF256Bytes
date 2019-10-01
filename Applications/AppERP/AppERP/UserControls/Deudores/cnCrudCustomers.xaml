@@ -13,67 +13,93 @@
              d:DesignHeight="300" d:DesignWidth="300">
     <UserControl.Resources>
         <DataTemplate x:Key="FacTypeTemplate">
-            <Grid Background="LightGray" HorizontalAlignment="Stretch">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="5px"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
-                        Key="Condicion de Venta:" 
-                        valBinding="true" cntIsRequired="true" 
-                        cntMargin="20,0,0,0" lblWidth="105"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
-                        Key="Forma de Pago:" 
-                        valBinding="true" cntIsRequired="true"
-                        cntMargin="20,0,0,0" lblWidth="105"                                             
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
-                        lblWidth="135" cntMargin="160,0,0,0"
-                        Key="Entrega de Valores (Dias):"
-                        valBinding="True" valWidth="30" txtMaxLength="3"
-                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="4" x:Name="DaysExp" 
-                        Key="Primer Vto. (Dias):" 
-                        valBinding="True" valWidth="30" txtMaxLength="3"
-                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        cntMargin="20,0,0,0" lblWidth="105"
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="4" x:Name="DiscExp" 
-                        Key="Descuento:" lblWidth="60"
-                        valBinding="True" cntMargin="170,0,0,0"     
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="DaysFin" 
-                        Key="Segundo Vto. (Dias):" 
-                        valBinding="True" valWidth="30" txtMaxLength="3"
-                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        cntMargin="0,0,0,0" lblWidth="125"
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="DiscFin" 
-                        Key="Descuento:" lblWidth="60"
-                        valBinding="True" cntMargin="170,0,0,0"     
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="Discount1" 
-                        Key="Descuentos:" 
-                        valBinding="True" 
-                        cntMargin="20,0,0,0" lblWidth="105"                        
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="Discount2" 
-                        Key=" + "  lblWidth="20"   
-                        valBinding="True" cntMargin="170,0,0,0"     
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="DiscountG" 
-                        Key="Bonificacion General:" lblWidth="120"
-                        valBinding="True" cntMargin="250,0,0,0"     
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
-                </Grid>
+            <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
+                <TabControl x:Name="tabChildForm"  Background="Transparent">
+                    <cc:bcTabItem x:Name="Tab0" Header="Comercial"
+                        Style="{DynamicResource TabItemRepsStyle}">
+                        <Grid Background="LightGray" HorizontalAlignment="Stretch">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="5px"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
+                                Key="Condicion de Venta:" 
+                                valBinding="true" cntIsRequired="true" 
+                                cntMargin="20,0,0,0" lblWidth="105"
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                            <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
+                                Key="Forma de Pago:" 
+                                valBinding="true" cntIsRequired="true"
+                                cntMargin="20,0,0,0" lblWidth="105"
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
+                                lblWidth="135" cntMargin="160,0,0,0"
+                                Key="Entrega de Valores (Dias):"
+                                valBinding="True" valWidth="30" txtMaxLength="3"
+                                txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="4" x:Name="DaysExp" 
+                                Key="Primer Vto. (Dias):" 
+                                valBinding="True" valWidth="30" txtMaxLength="3"
+                                txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                                cntMargin="20,0,0,0" lblWidth="105"
+                                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="4" x:Name="DiscExp" 
+                                Key="Descuento:" lblWidth="60"
+                                valBinding="True" cntMargin="170,0,0,0"     
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="5" x:Name="DaysFin" 
+                                Key="Segundo Vto. (Dias):" 
+                                valBinding="True" valWidth="30" txtMaxLength="3"
+                                txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                                cntMargin="0,0,0,0" lblWidth="125"
+                                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="5" x:Name="DiscFin" 
+                                Key="Descuento:" lblWidth="60"
+                                valBinding="True" cntMargin="170,0,0,0"     
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="6" x:Name="Discount1" 
+                                Key="Descuentos:" 
+                                valBinding="True" 
+                                cntMargin="20,0,0,0" lblWidth="105" 
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="6" x:Name="Discount2" 
+                                Key=" + "  lblWidth="20"   
+                                valBinding="True" cntMargin="170,0,0,0"     
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="6" x:Name="DiscountG" 
+                                Key="Bonificacion General:" lblWidth="120"
+                                valBinding="True" cntMargin="240,0,10,0"     
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>
+                        </Grid>
+                    </cc:bcTabItem>
+                    <cc:bcTabItem x:Name="Tab1" Header="Documentacion"
+                        Style="{DynamicResource TabItemRepsStyle}">
+                        <Grid Background="LightGray" HorizontalAlignment="Stretch">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="5px"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <erp:ccCboDocTypes Grid.Row="1" x:Name="DocTypeID" 
+                                Key="Tipo:" valBinding="true" 
+                                cntMargin="20,0,10,0" lblWidth="105"
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                        </Grid>
+                    </cc:bcTabItem>                    
+                </TabControl>
+            </Grid>
         </DataTemplate>
         <DataTemplate x:Key="EmailTemplate">
             <Grid Background="LightGray" HorizontalAlignment="Stretch">
@@ -342,8 +368,8 @@
                     <cc:ccLblCheckBox Grid.Row="6" x:Name="OwnChecks" 
                         HorizontalAlignment="Left" Key="Cheques Propios:"
                         valBinding="True"      
-                        Style="{DynamicResource LblCheckBoxStyle}"/>                    
-                    
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+
                     <cc:ccLblCheckBox Grid.Row="9" x:Name="LimCredCtr" 
                         cntTabOrder="2" Key="Limite de Credito:" 
                         valBinding="True" 
