@@ -254,7 +254,7 @@ namespace DalERP
         #endregion
 
         #region RepCheckTPend
-        public DataTable RepCheckTPend(
+        public DataTable RepCheckTPend(int CustomerID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -264,6 +264,7 @@ namespace DalERP
                 SqlCommand oCmd = new SqlCommand("[fin].[uspRepCheckTPend]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

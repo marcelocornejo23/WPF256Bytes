@@ -17,6 +17,13 @@ namespace Wpf256.CustomControls
 {
     public class bcTabItem : TabItem
     {
+        public static DependencyProperty cntReadOnlyProperty =
+            DependencyProperty.Register("cntReadOnly", typeof(bool), typeof(bcTabItem), new UIPropertyMetadata(false));
+        public bool cntReadOnly
+        {
+            get { return (bool)base.GetValue(cntReadOnlyProperty); }
+            set { SetValue(cntReadOnlyProperty, value); }
+        }
         public bcTabItem()
         {
             GotFocus += OnGotFocus;

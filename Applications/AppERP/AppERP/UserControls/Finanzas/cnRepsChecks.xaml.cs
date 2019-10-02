@@ -27,6 +27,7 @@ namespace AppERP
             _oDefContext = def;
             _oEntContext = new EdlERP.rfCheck();
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES EN CARTERA" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES EN CARTERA POR CLIENTES" });
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES DEPOSITADOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES EMITIDOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES RECIBIDOS EN COBRANZAS" });
@@ -42,12 +43,12 @@ namespace AppERP
         public override void SelReport(Wpf256.ucReps FormRep)
         {
             EdlERP.rfCheck obj = (EdlERP.rfCheck)_oEntContext;
-            BankID.IsEnabled = obj.Report == 1 || obj.Report == 2 ? true : false;
-            BankID.Visibility = obj.Report < 3 || obj.Report == 4 || obj.Report == 6 ? Visibility.Visible : Visibility.Collapsed;
-            CustomerID.IsEnabled = obj.Report == 3 || obj.Report == 7 || obj.Report == 8 ? true : false;
-            CustomerID.Visibility = obj.Report == 3 || obj.Report == 7 || obj.Report == 8 ? Visibility.Visible : Visibility.Collapsed;
-            SupplierID.IsEnabled = obj.Report == 5 ? true : false;
-            SupplierID.Visibility = obj.Report == 5 ? Visibility.Visible : Visibility.Collapsed;
+            BankID.IsEnabled = obj.Report == 2 || obj.Report == 3 ? true : false;
+            BankID.Visibility = obj.Report == 2 || obj.Report == 3 || obj.Report == 5 || obj.Report == 7 ? Visibility.Visible : Visibility.Collapsed;
+            CustomerID.IsEnabled = obj.Report == 0 || obj.Report == 1 || obj.Report == 4 || obj.Report == 8 || obj.Report == 9 ? true : false;
+            CustomerID.Visibility = obj.Report == 0 || obj.Report == 1 || obj.Report == 4 || obj.Report == 8 || obj.Report == 9 ? Visibility.Visible : Visibility.Collapsed;
+            SupplierID.IsEnabled = obj.Report == 6 ? true : false;
+            SupplierID.Visibility = obj.Report == 6 ? Visibility.Visible : Visibility.Collapsed;
         }
         #endregion
 
@@ -63,7 +64,7 @@ namespace AppERP
                 {
                     case 0:
                         #region CheckTPend
-                        List<EdlERP.rpCheckBook> oCol0 = oBiz.RepCheckTPend(
+                        List<EdlERP.rpCheckBook> oCol0 = oBiz.RepCheckTPend(obj.CustomerID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList0)
@@ -83,6 +84,27 @@ namespace AppERP
                         break;
                     #endregion
                     case 1:
+                        #region CheckTPend
+                        List<EdlERP.rpCheckBook> oCol9 = oBiz.RepCheckTPend(obj.CustomerID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList9 = oCol9.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
+                        foreach (EdlERP.rpCheckBook item in SortedList9)
+                        {
+                            string bankname = item.BankName;
+                            dt.AdddtChecksRow(item.CheckDate,
+                                item.CheckNum,
+                                bankname,
+                                item.Amount,
+                                Wpf256.BaseHelper.StrZero(item.EntityID, 5),
+                                item.EntityName,
+                                "", "");
+                        }
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Comprobante1", MaxLength = 0, Format = "X" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Comprobante2", MaxLength = 0, Format = "X" });
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckPend(), dt, oCF);
+                        break;
+                    #endregion
+                    case 2:
                         #region CheckDepos
                         List<EdlERP.rpCheckBook> oCol1 = oBiz.RepCheckDepos(obj.BankID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
@@ -102,7 +124,7 @@ namespace AppERP
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
-                    case 2:
+                    case 3:
                         #region CheckPBook
                         List<EdlERP.rpCheckBook> oCol2 = oBiz.RepCheckPBook(obj.BankID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
@@ -123,7 +145,7 @@ namespace AppERP
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
-                    case 3:
+                    case 4:
                         #region CheckPCust
                         List<EdlERP.rpCheckBook> oCol3 = oBiz.RepCheckPCust(obj.CustomerID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
@@ -143,7 +165,7 @@ namespace AppERP
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
-                    case 4:
+                    case 5:
                         #region CheckPVarI
                         List<EdlERP.rpCheckBook> oCol4 = oBiz.RepCheckPVarI(
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
@@ -163,7 +185,7 @@ namespace AppERP
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
-                    case 5:
+                    case 6:
                         #region CheckPSupp
                         List<EdlERP.rpCheckBook> oCol5 = oBiz.RepCheckPSupp(obj.SupplierID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
@@ -184,7 +206,7 @@ namespace AppERP
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
-                    case 6:
+                    case 7:
                         #region CheckPVarE
                         List<EdlERP.rpCheckBook> oCol6 = oBiz.RepCheckPVarE(
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
@@ -204,7 +226,7 @@ namespace AppERP
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
-                    case 7:
+                    case 8:
                         #region CheckTRech
                         List<EdlERP.rpCheckBook> oCol7 = oBiz.RepCheckTRech(obj.CustomerID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
@@ -224,7 +246,7 @@ namespace AppERP
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
-                    case 8:
+                    case 9:
                         #region CheckTRPen
                         List<EdlERP.rpCheckBook> oCol8 = oBiz.RepCheckTRPen(obj.CustomerID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);

@@ -74,7 +74,7 @@
                             HorizontalAlignment="Center" 
                             ContentSource="Header">
                             <ContentPresenter.Content>
-                                <cc:ccLblTextBlock x:Name="LblTabHeader" cntMargin="-30,0,0,0"
+                                <cc:ccLblTextBlock x:Name="LblTabHeader" cntMargin="-20,0,0,0"
                                     Key="{TemplateBinding Header}" Style="{DynamicResource LbvTabTitleStyle}"/>
                             </ContentPresenter.Content>
                         </ContentPresenter>

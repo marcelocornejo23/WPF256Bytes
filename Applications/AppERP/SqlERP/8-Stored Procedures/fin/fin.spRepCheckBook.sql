@@ -183,6 +183,7 @@ GO
 
 Create Procedure [fin].[uspRepCheckTPend]
 (
+	@CustomerID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -199,6 +200,7 @@ Begin
 				case when b.CustomerID is null then a.CustomerID else b.CustomerID end=c.CustomerID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and a.DocIDO=0 and a.StdID=''
+				and (@CustomerID=0 or case when b.CustomerID is null then a.CustomerID else b.CustomerID end=@CustomerID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

@@ -229,14 +229,14 @@ namespace BrlERP
         #endregion
 
         #region RepCheckTPend
-        public List<EdlERP.rpCheckBook> RepCheckTPend(
+        public List<EdlERP.rpCheckBook> RepCheckTPend(int CustomerID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
                 DalERP.daChecksRep oDal = new DalERP.daChecksRep();
-                DataTable dt = oDal.RepCheckTPend(
+                DataTable dt = oDal.RepCheckTPend(CustomerID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
