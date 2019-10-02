@@ -628,21 +628,18 @@ namespace AppERP
                     int ComprobanteCodigo = 6;      // orden de pago
                     int CodigoImpuesto = 217;       // impuesto a las ganancias
                     int CodigoRegimen = item.GciaTypeID;
-                    int CodigoOperacion = 0;
+                    int CodigoOperacion = 1;
                     int CodigoCondicion = 1;        // inscripto
                     int RetencionSupendidos = 0;    // ninguno
                     int DocumentoTipo = 80;         // cuit
-                    decimal PorcentajeExclusion = 0;
+                    decimal PorcentajeExclusion = item.PerExclusion;
                     decimal ComprobanteImporte = item.AmountGrav + item.AmountTax;
-                    string DocumentoNumero = "";
-                    string Denominacion = "";
-                    int Acrecentamiento = 0;
-                    string CuitPais = "";
-                    string CuitOrdenante = item.Cuit;
+                    string DocumentoNumero = "000000000"+item.Cuit;
+                    string FechaBoletin = "00/01/1900";
 
                     dt.AdddtSicoreRow(ComprobanteCodigo,
                         item.DocDate,
-                        Edl256.Helper.StrZero(item.DocPto, 8) + Edl256.Helper.StrZero(item.DocNum, 8),
+                        Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8)+"    ",
                         ComprobanteImporte,
                         CodigoImpuesto,
                         CodigoRegimen,
@@ -653,14 +650,10 @@ namespace AppERP
                         RetencionSupendidos,
                         item.AmountTax,
                         PorcentajeExclusion,
-                        item.DocDate,
+                        FechaBoletin,
                         DocumentoTipo,
                         DocumentoNumero,
-                        Edl256.Helper.StrZero(item.CerPto, 6) + Edl256.Helper.StrZero(item.CerNum, 8),
-                        Denominacion,
-                        Acrecentamiento,
-                        CuitPais,
-                        CuitOrdenante);
+                        Edl256.Helper.StrZero(item.CerPto, 6) + Edl256.Helper.StrZero(item.CerNum, 8));
                     Index++;
                     pgpUpdate(Index);
                 }

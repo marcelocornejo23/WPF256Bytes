@@ -229,7 +229,6 @@ namespace AppDRO
         }
         private void dtgAppEmails_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            e.Row.Height = e.Row.DetailsVisibility == Visibility.Collapsed ? 40 : 160;
             DataGrid dgp = (DataGrid)sender;
             EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
             foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))

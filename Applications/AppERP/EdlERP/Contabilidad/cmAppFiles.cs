@@ -126,6 +126,7 @@ namespace EdlERP.Contabilidad
         private int _asonum;
         private int _cerpto;
         private int _cernum;
+        private decimal _perexclusion;
 
         public string FileTypeName
         {
@@ -315,6 +316,11 @@ namespace EdlERP.Contabilidad
             get { return _cernum; }
             set { _cernum = value; RaisePropertyChanged("CerNum"); }
         }
+        public decimal PerExclusion
+        {
+            get { return _perexclusion; }
+            set { _perexclusion = value; RaisePropertyChanged("PerExclusion"); }
+        }
     }
     #endregion
     public class cmAppFile : Edl256.cmProc
@@ -405,13 +411,13 @@ namespace EdlERP.Contabilidad
             DateFolderType = "M";
             DecimalSeparator = ".";
             Separator = ",";
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Renglon", MaxLength = 5, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteTipo", MaxLength = 3, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Renglon", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteTipo", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaPercepcion", MaxLength = 10, Format = "ddMMyyyy" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoSujeto", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 5, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoPercibido", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoRegimen", MaxLength = 3, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoRegimen", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
         }
 
         public int GetComprobanteTipo(string Doc, int CbteTipo)
@@ -493,14 +499,14 @@ namespace EdlERP.Contabilidad
             DateFolderType = "M";
             DecimalSeparator = ".";
             Separator = ",";
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Renglon", MaxLength = 5, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Renglon", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteOrigen", MaxLength = 1 });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteTipo", MaxLength = 1 });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaRetencion", MaxLength = 10, Format = "ddMMyyyy" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoSujeto", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 5, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoRetenido", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoRegimen", MaxLength = 3, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoRegimen", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
         }
 
         public int GetTipoRegimen(string Juridisccion)
@@ -591,8 +597,8 @@ namespace EdlERP.Contabilidad
             DateFolderType = "M";
             DecimalSeparator = ",";
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Fecha", MaxLength = 10, Format = "ddMMyyyy" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteSucursal", MaxLength = 4, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 8, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteSucursal", MaxLength = 4, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 8, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePercibido", MaxLength = 11, DecimalPrecision = 2, Format = "Z" });
         }
     }
@@ -606,8 +612,8 @@ namespace EdlERP.Contabilidad
             DateFolderType = "M";
             DecimalSeparator = ",";
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Fecha", MaxLength = 10, Format = "ddMMyyyy" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteSucursal", MaxLength = 4, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 16, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteSucursal", MaxLength = 4, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 16, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteRetenido", MaxLength = 11, DecimalPrecision = 2, Format = "Z" });
         }
     }
@@ -620,21 +626,19 @@ namespace EdlERP.Contabilidad
         {
             DateFolderType = "M";
             DecimalSeparator = ",";
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteCodigo", MaxLength = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteCodigo", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteFecha", MaxLength = 10, Format = "ddMMyyyy" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteImporte", MaxLength = 16, DecimalPrecision=2, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoImpuesto", MaxLength = 3, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoRegimen", MaxLength = 3, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoOperacion", MaxLength = 1, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteImporte", MaxLength = 16, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoImpuesto", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoRegimen", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoOperacion", MaxLength = 1, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteBase", MaxLength = 14, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaRetencion", MaxLength = 10, Format = "ddMMyyyy" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoCondicion", MaxLength = 2, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "RetencionSuspendido", MaxLength = 1, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoCondicion", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "RetencionSuspendido", MaxLength = 1, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteRetencion", MaxLength = 14, DecimalPrecision=2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PorcentajeExclusion", MaxLength = 6, DecimalPrecision=2, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaBoletin", MaxLength = 10, Format = "ddMMyyyy" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "DocumentoTipo", MaxLength = 2, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Acrecentamiento", MaxLength = 1, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "DocumentoTipo", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
         }
     }
     #endregion

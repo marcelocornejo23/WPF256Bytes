@@ -477,7 +477,17 @@ namespace Wpf256
                                         ColumnValue = partEnt + DecimalSeparator + partDec;
                                     }
                                     else
-                                        ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), MaxLength, true);
+                                    {
+                                        if (ColumnValue == "0" & Precision > 0 & MaxLength - Precision - 1 > 0)
+                                        {
+                                            ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), MaxLength - Precision - 1) + DecimalSeparator +
+                                                 BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), Precision);
+                                        }
+                                        else
+                                        {
+                                            ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), MaxLength, true);
+                                        }
+                                    }
                                     break;
                                 case "D":
                                     ColumnValue = ColumnValue.Substring(0, 6) + ColumnValue.Substring(8, 2);

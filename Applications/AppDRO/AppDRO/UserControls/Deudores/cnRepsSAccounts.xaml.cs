@@ -269,7 +269,7 @@ namespace AppDRO
                                 AmountSum,
                                 grupo);
                         }
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CodCuenta", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         FormRep.BuildReport(new AppERP.Reports.Deudores.rpSAccountBal(), dt3, oCF);
                         break;

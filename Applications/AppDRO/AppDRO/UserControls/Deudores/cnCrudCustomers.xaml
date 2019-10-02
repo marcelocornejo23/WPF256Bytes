@@ -748,7 +748,7 @@
                             Width="530" Height="280" HorizontalScrollBarVisibility="Hidden"
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             MouseRightButtonDown="dtgAppEmails_MouseRightButtonDown"
-                            RowStyle="{StaticResource DataGridRowDoubleStyle}"
+                            MinRowHeight="40"
                             RowDetailsTemplate="{StaticResource EmailTemplate}" 
                             RowDetailsVisibilityMode="VisibleWhenSelected"   
                             RowDetailsVisibilityChanged="dtgAppEmails_RowDetailsVisibilityChanged"  

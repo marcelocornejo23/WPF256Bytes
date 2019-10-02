@@ -5315,7 +5315,7 @@ namespace AppERP.Reports.Contabilidad {
             
             private global::System.Data.DataColumn columnCodigoCondicion;
             
-            private global::System.Data.DataColumn columnRetencionSuspendidos;
+            private global::System.Data.DataColumn columnRetencionSuspendido;
             
             private global::System.Data.DataColumn columnImporteRetencion;
             
@@ -5328,14 +5328,6 @@ namespace AppERP.Reports.Contabilidad {
             private global::System.Data.DataColumn columnDocumentoNumero;
             
             private global::System.Data.DataColumn columnCertificadoNumero;
-            
-            private global::System.Data.DataColumn columnDenominacionOrdenante;
-            
-            private global::System.Data.DataColumn columnAcrecentamiento;
-            
-            private global::System.Data.DataColumn columnCuitRetenido;
-            
-            private global::System.Data.DataColumn columnCuitOrdenante;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
@@ -5452,9 +5444,9 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn RetencionSuspendidosColumn {
+            public global::System.Data.DataColumn RetencionSuspendidoColumn {
                 get {
-                    return this.columnRetencionSuspendidos;
+                    return this.columnRetencionSuspendido;
                 }
             }
             
@@ -5508,38 +5500,6 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn DenominacionOrdenanteColumn {
-                get {
-                    return this.columnDenominacionOrdenante;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn AcrecentamientoColumn {
-                get {
-                    return this.columnAcrecentamiento;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn CuitRetenidoColumn {
-                get {
-                    return this.columnCuitRetenido;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn CuitOrdenanteColumn {
-                get {
-                    return this.columnCuitOrdenante;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -5586,17 +5546,13 @@ namespace AppERP.Reports.Contabilidad {
                         decimal ImporteBase, 
                         System.DateTime FechaRetencion, 
                         int CodigoCondicion, 
-                        int RetencionSuspendidos, 
+                        int RetencionSuspendido, 
                         decimal ImporteRetencion, 
                         decimal PorcentajeExclusion, 
-                        System.DateTime FechaBoletin, 
+                        string FechaBoletin, 
                         int DocumentoTipo, 
                         string DocumentoNumero, 
-                        string CertificadoNumero, 
-                        string DenominacionOrdenante, 
-                        int Acrecentamiento, 
-                        string CuitRetenido, 
-                        string CuitOrdenante) {
+                        string CertificadoNumero) {
                 dtSicoreRow rowdtSicoreRow = ((dtSicoreRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ComprobanteCodigo,
@@ -5609,17 +5565,13 @@ namespace AppERP.Reports.Contabilidad {
                         ImporteBase,
                         FechaRetencion,
                         CodigoCondicion,
-                        RetencionSuspendidos,
+                        RetencionSuspendido,
                         ImporteRetencion,
                         PorcentajeExclusion,
                         FechaBoletin,
                         DocumentoTipo,
                         DocumentoNumero,
-                        CertificadoNumero,
-                        DenominacionOrdenante,
-                        Acrecentamiento,
-                        CuitRetenido,
-                        CuitOrdenante};
+                        CertificadoNumero};
                 rowdtSicoreRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtSicoreRow);
                 return rowdtSicoreRow;
@@ -5652,17 +5604,13 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnImporteBase = base.Columns["ImporteBase"];
                 this.columnFechaRetencion = base.Columns["FechaRetencion"];
                 this.columnCodigoCondicion = base.Columns["CodigoCondicion"];
-                this.columnRetencionSuspendidos = base.Columns["RetencionSuspendidos"];
+                this.columnRetencionSuspendido = base.Columns["RetencionSuspendido"];
                 this.columnImporteRetencion = base.Columns["ImporteRetencion"];
                 this.columnPorcentajeExclusion = base.Columns["PorcentajeExclusion"];
                 this.columnFechaBoletin = base.Columns["FechaBoletin"];
                 this.columnDocumentoTipo = base.Columns["DocumentoTipo"];
                 this.columnDocumentoNumero = base.Columns["DocumentoNumero"];
                 this.columnCertificadoNumero = base.Columns["CertificadoNumero"];
-                this.columnDenominacionOrdenante = base.Columns["DenominacionOrdenante"];
-                this.columnAcrecentamiento = base.Columns["Acrecentamiento"];
-                this.columnCuitRetenido = base.Columns["CuitRetenido"];
-                this.columnCuitOrdenante = base.Columns["CuitOrdenante"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -5688,13 +5636,13 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnFechaRetencion);
                 this.columnCodigoCondicion = new global::System.Data.DataColumn("CodigoCondicion", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCodigoCondicion);
-                this.columnRetencionSuspendidos = new global::System.Data.DataColumn("RetencionSuspendidos", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnRetencionSuspendidos);
+                this.columnRetencionSuspendido = new global::System.Data.DataColumn("RetencionSuspendido", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnRetencionSuspendido);
                 this.columnImporteRetencion = new global::System.Data.DataColumn("ImporteRetencion", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporteRetencion);
                 this.columnPorcentajeExclusion = new global::System.Data.DataColumn("PorcentajeExclusion", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnPorcentajeExclusion);
-                this.columnFechaBoletin = new global::System.Data.DataColumn("FechaBoletin", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                this.columnFechaBoletin = new global::System.Data.DataColumn("FechaBoletin", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnFechaBoletin);
                 this.columnDocumentoTipo = new global::System.Data.DataColumn("DocumentoTipo", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDocumentoTipo);
@@ -5702,20 +5650,10 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnDocumentoNumero);
                 this.columnCertificadoNumero = new global::System.Data.DataColumn("CertificadoNumero", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCertificadoNumero);
-                this.columnDenominacionOrdenante = new global::System.Data.DataColumn("DenominacionOrdenante", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnDenominacionOrdenante);
-                this.columnAcrecentamiento = new global::System.Data.DataColumn("Acrecentamiento", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnAcrecentamiento);
-                this.columnCuitRetenido = new global::System.Data.DataColumn("CuitRetenido", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnCuitRetenido);
-                this.columnCuitOrdenante = new global::System.Data.DataColumn("CuitOrdenante", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnCuitOrdenante);
                 this.columnComprobanteNumero.MaxLength = 16;
+                this.columnFechaBoletin.MaxLength = 10;
                 this.columnDocumentoNumero.MaxLength = 20;
                 this.columnCertificadoNumero.MaxLength = 14;
-                this.columnDenominacionOrdenante.MaxLength = 30;
-                this.columnCuitRetenido.MaxLength = 11;
-                this.columnCuitOrdenante.MaxLength = 11;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -10131,17 +10069,17 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int RetencionSuspendidos {
+            public int RetencionSuspendido {
                 get {
                     try {
-                        return ((int)(this[this.tabledtSicore.RetencionSuspendidosColumn]));
+                        return ((int)(this[this.tabledtSicore.RetencionSuspendidoColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'RetencionSuspendidos\' in table \'dtSicore\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'RetencionSuspendido\' in table \'dtSicore\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtSicore.RetencionSuspendidosColumn] = value;
+                    this[this.tabledtSicore.RetencionSuspendidoColumn] = value;
                 }
             }
             
@@ -10179,10 +10117,10 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public System.DateTime FechaBoletin {
+            public string FechaBoletin {
                 get {
                     try {
-                        return ((global::System.DateTime)(this[this.tabledtSicore.FechaBoletinColumn]));
+                        return ((string)(this[this.tabledtSicore.FechaBoletinColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'FechaBoletin\' in table \'dtSicore\' is DBNull.", e);
@@ -10238,70 +10176,6 @@ namespace AppERP.Reports.Contabilidad {
                 }
                 set {
                     this[this.tabledtSicore.CertificadoNumeroColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string DenominacionOrdenante {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtSicore.DenominacionOrdenanteColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DenominacionOrdenante\' in table \'dtSicore\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtSicore.DenominacionOrdenanteColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int Acrecentamiento {
-                get {
-                    try {
-                        return ((int)(this[this.tabledtSicore.AcrecentamientoColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Acrecentamiento\' in table \'dtSicore\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtSicore.AcrecentamientoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string CuitRetenido {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtSicore.CuitRetenidoColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'CuitRetenido\' in table \'dtSicore\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtSicore.CuitRetenidoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string CuitOrdenante {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtSicore.CuitOrdenanteColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'CuitOrdenante\' in table \'dtSicore\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtSicore.CuitOrdenanteColumn] = value;
                 }
             }
             
@@ -10427,14 +10301,14 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsRetencionSuspendidosNull() {
-                return this.IsNull(this.tabledtSicore.RetencionSuspendidosColumn);
+            public bool IsRetencionSuspendidoNull() {
+                return this.IsNull(this.tabledtSicore.RetencionSuspendidoColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetRetencionSuspendidosNull() {
-                this[this.tabledtSicore.RetencionSuspendidosColumn] = global::System.Convert.DBNull;
+            public void SetRetencionSuspendidoNull() {
+                this[this.tabledtSicore.RetencionSuspendidoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -10507,54 +10381,6 @@ namespace AppERP.Reports.Contabilidad {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetCertificadoNumeroNull() {
                 this[this.tabledtSicore.CertificadoNumeroColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsDenominacionOrdenanteNull() {
-                return this.IsNull(this.tabledtSicore.DenominacionOrdenanteColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetDenominacionOrdenanteNull() {
-                this[this.tabledtSicore.DenominacionOrdenanteColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsAcrecentamientoNull() {
-                return this.IsNull(this.tabledtSicore.AcrecentamientoColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetAcrecentamientoNull() {
-                this[this.tabledtSicore.AcrecentamientoColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsCuitRetenidoNull() {
-                return this.IsNull(this.tabledtSicore.CuitRetenidoColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetCuitRetenidoNull() {
-                this[this.tabledtSicore.CuitRetenidoColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsCuitOrdenanteNull() {
-                return this.IsNull(this.tabledtSicore.CuitOrdenanteColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetCuitOrdenanteNull() {
-                this[this.tabledtSicore.CuitOrdenanteColumn] = global::System.Convert.DBNull;
             }
         }
         

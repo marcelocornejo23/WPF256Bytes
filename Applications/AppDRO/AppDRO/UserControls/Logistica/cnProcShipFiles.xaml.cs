@@ -226,17 +226,17 @@ namespace AppDRO
                 {
                     if (!obj.ShipmentFileSum[Index].FileEsp)
                     {
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DespachoNro", MaxLength = 9, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DespachoNro", MaxLength = 9 ,DecimalPrecision = 0, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DespachoFecha", MaxLength = 17, Format = "T" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "GuiaFecha", MaxLength = 8, Format = "D" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Bultos", MaxLength = 3, Format = "Z" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Reingresos", MaxLength = 3, Format = "Z" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CompCantidad", MaxLength = 3, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Bultos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Reingresos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CompCantidad", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
                     }
                     else
                     {
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "cajas", MaxLength = 3, Format = "Z" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "remitos", MaxLength = 3, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "cajas", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "remitos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
                     }
                 }
                 int i = 0;
