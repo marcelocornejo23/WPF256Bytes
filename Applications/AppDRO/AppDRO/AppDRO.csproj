@@ -160,6 +160,7 @@
     <Compile Include="CustomControls\Vendedores\cboBusinessAgentTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboPanelGroups.cs" />
     <Compile Include="CustomControls\Ventas\cboSDevOrderTypes.cs" />
+    <Compile Include="CustomControls\Ventas\cboTemplates.cs" />
     <Compile Include="Reports\Acreedores\dsRepAcreedores.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -645,6 +646,9 @@
     </Compile>
     <Compile Include="UserControls\Ventas\cnCrudSDevOrderTypes.xaml.cs">
       <DependentUpon>cnCrudSDevOrderTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Ventas\cnCrudTemplates.xaml.cs">
+      <DependentUpon>cnCrudTemplates.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Ventas\cnCrudTenderTypes.xaml.cs">
       <DependentUpon>cnCrudTenderTypes.xaml</DependentUpon>
@@ -1221,6 +1225,10 @@
     <Page Include="UserControls\Ventas\cnCrudSDevOrderTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Ventas\cnCrudTemplates.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Ventas\cnCrudTenderTypes.xaml">
       <Generator>MSBuild:Compile</Generator>

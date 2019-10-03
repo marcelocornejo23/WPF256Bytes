@@ -32,6 +32,15 @@ Delete From sal.Templates
 If @@ROWCOUNT>0
 	DBCC CHECKIDENT ([sal.Templates], reseed, 0)
 GO
+Set Identity_Insert sal.Templates On
+Insert Into sal.Templates
+(TemplateID,Name,Active) values (1,'GENERALES',1)
+Insert Into sal.Templates
+(TemplateID,Name,Active) values (2,'PRESUPUESTOS',1)
+Insert Into sal.Templates
+(TemplateID,Name,Active) values (3,'LICITACIONES',1)
+Set Identity_Insert sal.Templates Off
+
 Delete From sal.InvTypes
 If @@ROWCOUNT>0
 	DBCC CHECKIDENT ([sal.InvTypes], reseed, 0)
@@ -40,12 +49,6 @@ Delete From sal.FacTypes
 If @@ROWCOUNT>0
 	DBCC CHECKIDENT ([sal.FacTypes], reseed, 0)
 GO
-Set Identity_Insert sal.Templates On
-Insert Into sal.Templates
-(TemplateID,Name,Active) values (1,'PRESUPUESTOS',1)
-Insert Into sal.Templates
-(TemplateID,Name,Active) values (2,'LICITACIONES',1)
-Set Identity_Insert sal.Templates Off
 Set Identity_Insert sal.InvTypes On
 Insert Into sal.InvTypes 
 (InvTypeID,Name,Active) values (1,'PRIVADO',1)

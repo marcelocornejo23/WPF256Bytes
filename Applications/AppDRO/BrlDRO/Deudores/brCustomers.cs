@@ -87,7 +87,7 @@ namespace BrlDRO
                     oEntity.FinPrice = Bdl256.fnHelper.ConvertToBoolean(dr["FinPrice"]);
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
-                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                    //oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
                     oEntity.FDiscount = Bdl256.fnHelper.ConvertToBoolean(dr["FDiscount"]);
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.IngBTypeName = dr["IngBTypeName"].ToString().Trim();

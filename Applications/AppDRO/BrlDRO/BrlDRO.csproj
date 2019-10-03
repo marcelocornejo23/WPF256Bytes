@@ -143,6 +143,7 @@
     <Compile Include="Ventas\brSInvProds.cs" />
     <Compile Include="Ventas\brSProducts.cs" />
     <Compile Include="Ventas\brSTenders.cs" />
+    <Compile Include="Ventas\brTemplates.cs" />
     <Compile Include="Ventas\brTenderTypes.cs" />
     <Compile Include="Ventas\brSPriceList.cs" />
   </ItemGroup>

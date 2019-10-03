@@ -142,6 +142,7 @@
     <Compile Include="Ventas\daSInvProds.cs" />
     <Compile Include="Ventas\daSProducts.cs" />
     <Compile Include="Ventas\daSTenders.cs" />
+    <Compile Include="Ventas\daTemplates.cs" />
     <Compile Include="Ventas\daTenderTypes.cs" />
     <Compile Include="Ventas\daSDevOrderTypes.cs" />
     <Compile Include="Ventas\daSPriceList.cs" />

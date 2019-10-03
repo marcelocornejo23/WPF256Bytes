@@ -1,7 +1,4 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetTemplates]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetTemplates]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspAddCrudTemplates]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspAddCrudTemplates]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -16,14 +13,30 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetCrudTemplates]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetCrudTemplates]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetTemplates]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetTemplates]
 GO
 
 Create Procedure [sal].[uspGetTemplates]
+(
+	@UserLog varchar(20)
+)
 As
 Begin
-	Select TemplateID,Name,Active
-		From [sal].[Templates]
-		Where Enabled=1
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select TemplateID,Name,Active
+			From [sal].[Templates]
+			Where Enabled=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 
