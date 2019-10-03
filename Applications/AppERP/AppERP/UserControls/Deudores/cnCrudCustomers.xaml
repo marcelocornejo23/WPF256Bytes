@@ -323,7 +323,8 @@
 
                     <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
                             Margin="10,10,10,10" cntIsRequired="False" 
-                            Width="460" MinHeight="80" 
+                            Width="460" MinHeight="80" MaxHeight="245"
+                            RowStyle="{StaticResource DataGridRowBaseStyle}"
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
                             DataGridRowDelete="dtgFacTypes_DataGridRowDelete"
                             MouseRightButtonDown="dtgFacTypes_MouseRightButtonDown"
@@ -359,6 +360,10 @@
 
                     <erp:ccCboCustomers Grid.Row="3" x:Name="CustPayID" 
                         Style="{DynamicResource gecCustomerStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="3" x:Name="OwnChecks" 
+                        HorizontalAlignment="Left" Key="Cheques Propios:"
+                        valBinding="True" cntMargin="315,0,0,0"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
 
                     <cc:ceDataGrid x:Name="dtgSubAccounts" Grid.Row="4" 
                             Margin="10,10,10,10" cntIsRequired="False"
@@ -390,11 +395,6 @@
                                 Header="DEF" Width="30"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-
-                    <cc:ccLblCheckBox Grid.Row="6" x:Name="OwnChecks" 
-                        HorizontalAlignment="Left" Key="Cheques Propios:"
-                        valBinding="True"      
-                        Style="{DynamicResource LblCheckBoxStyle}"/>
 
                     <cc:ccLblCheckBox Grid.Row="9" x:Name="LimCredCtr" 
                         cntTabOrder="2" Key="Limite de Credito:" 
@@ -488,12 +488,6 @@
                         cntTabOrder="11"
                         valBinding="true" 
                         val1Width="200"         
-                        Style="{DynamicResource accAccountStyle}"/>
-                    <erp:ccCboAccounts Grid.Row="6" x:Name="AccAcrID" 
-                        Key="Cuenta Acreedora:" 
-                        cntTabOrder="12"
-                        valBinding="true" 
-                        valWidth="200"         
                         Style="{DynamicResource accAccountStyle}"/>
 
                     <cc:ceDataGrid x:Name="dtgPercepcionesIB" Grid.Row="8" Margin="10,10,10,10" 
@@ -590,10 +584,11 @@
                         valBinding="True" cntMargin="10,0,0,0" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
                     <cc:ccDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
-                            Width="530" MinHeight="80" HorizontalScrollBarVisibility="Hidden" MaxHeight="280"
+                            Width="530" MinHeight="80" MaxHeight="280"
+                            RowStyle="{StaticResource DataGridRowBaseStyle}"
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             MouseRightButtonDown="dtgAppEmails_MouseRightButtonDown"
-                            MinRowHeight="20"
+                            HorizontalScrollBarVisibility="Hidden" 
                             RowDetailsTemplate="{StaticResource EmailTemplate}" 
                             RowDetailsVisibilityMode="VisibleWhenSelected"   
                             RowDetailsVisibilityChanged="dtgAppEmails_RowDetailsVisibilityChanged"  

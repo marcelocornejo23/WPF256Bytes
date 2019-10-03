@@ -346,6 +346,7 @@ namespace AppERP
                 try
                 {
                     oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
+                    obj.Detail.Update(x => x.CustChecID = obj.CustomerID).Update(x => x.CustomerID = obj.CustomerID);
                 }
                 catch (Exception exCmd)
                 {

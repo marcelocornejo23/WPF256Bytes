@@ -106,6 +106,7 @@ namespace BrlERP
                     oEntity.OwnChecks = Bdl256.fnHelper.ConvertToBoolean(dr["OwnChecks"]);
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    //oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.IngBTypeName = dr["IngBTypeName"].ToString().Trim();
                     oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();

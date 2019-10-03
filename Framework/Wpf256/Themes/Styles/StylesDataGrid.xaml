@@ -43,6 +43,7 @@
     <Style x:Key="DataGridStyle" TargetType="{x:Type DataGrid}"
         BasedOn="{StaticResource DataGridBaseStyle}">
         <!--<Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling"/>-->
+        <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type DataGrid}">

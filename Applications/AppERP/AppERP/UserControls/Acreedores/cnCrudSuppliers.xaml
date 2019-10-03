@@ -103,11 +103,38 @@
                                 cntMargin="20,0,0,0" lblWidth="105"
                                 Style="{DynamicResource accAccountStyle}"/>
                             <erp:ccCboGciasRegimenes Grid.Row="3" x:Name="GciaTypeID" 
-                                valBinding="true" valWidth="200"         
+                                valBinding="true" valWidth="200"   
+                                Key="Gcia. Concepto:"
                                 cntMargin="20,0,0,0" lblWidth="105"
                                 Style="{DynamicResource accGciaTypeStyle}"/>                            
                         </Grid>
                     </cc:bcTabItem>
+                    <cc:bcTabItem x:Name="Tab3" Header="Principal"
+                        cntReadOnly="True"
+                        Style="{DynamicResource TabItemRepsStyle}">
+                        <Grid Background="LightGray">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="5px"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
+                                Key="Nombre:" cntTabOrder="2"
+                                cntMargin="0,0,110,0" 
+                                valWidth="200" txtCharacterCasing="Upper" 
+                                cntIsRequired="true" txtMaxLength="30"        
+                                valBinding="True"      
+                                Style="{DynamicResource LbvTextBoxStyle}"/>
+                            <erp:ccCboPInvTypes Grid.Row="3" x:Name="InvTypeID" 
+                                Key="Tipo:" 
+                                valBinding="true" 
+                                valWidth="200"
+                                cntIsRequired="true"
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                        </Grid>
+                    </cc:bcTabItem>                    
                 </TabControl>
             </Grid>
         </DataTemplate>
@@ -287,12 +314,11 @@
                         Key="Nombre:" valWidth="270"
                         valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-                    <erp:ccCboSuppliers Grid.Row="2" x:Name="SuppPayID" 
-                        Style="{DynamicResource gecSupplierStyle}"/>
 
                     <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
                             Margin="10,10,10,10" cntIsRequired="False" 
-                            Width="460" MinHeight="80" 
+                            Width="460" MinHeight="80" MaxHeight="245"
+                            RowStyle="{StaticResource DataGridRowBaseStyle}"
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
                             DataGridRowDelete="dtgFacTypes_DataGridRowDelete"
                             MouseRightButtonDown="dtgFacTypes_MouseRightButtonDown"
@@ -326,7 +352,10 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
 
-                    <cc:ceDataGrid x:Name="dtgSubAccounts" Grid.Row="3" 
+                    <erp:ccCboSuppliers Grid.Row="3" x:Name="SuppPayID" 
+                        Style="{DynamicResource gecSupplierStyle}"/>
+
+                    <cc:ceDataGrid x:Name="dtgSubAccounts" Grid.Row="4" 
                             Margin="10,10,10,10" cntIsRequired="False"
                             Width="460" Height="80" 
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS SUBCUENTAS"  
@@ -442,10 +471,17 @@
                     <cc:ccLblTextBox Grid.Row="5" x:Name="GciaInsc" 
                         cntTabOrder="6" valBinding="True"     
                         Style="{DynamicResource accGciaInscStyle}"/>
-                    <!--<erp:ccCboGciasRegimenes Grid.Row="5" x:Name="GciaTypeID" 
-                        cntMargin="195,0,10,0" valBinding="true" 
-                        Style="{DynamicResource accGciaTypeStyle}"/>-->
 
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="GciaIvaE" 
+                        Key="Ret.Iva:" lblWidth="50"
+                        cntMargin="210,0,0,0" 
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
+
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="GciaIvaM" 
+                        Key="Gcia.Med.Iva:" lblWidth="75"
+                        cntMargin="310,0,0,0" valBinding="true"
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
+                    
                     <cc:ccLblTextBox Grid.Row="6" x:Name="GciaComm" 
                         Key="Gcia. Comision:" valBinding="true"  
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
@@ -469,18 +505,7 @@
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
 
 
-                    <erp:ccCboAccounts Grid.Row="9" x:Name="AccDeuID" 
-                        Key="Cuenta Acreedora:" 
-                        cntTabOrder="11"
-                        valBinding="true" 
-                        valWidth="205"         
-                        cntIsRequired="true"
-                        Style="{DynamicResource accAccountStyle}"/>
 
-                    <cc:ccLblTextBox Grid.Row="9" x:Name="GciaIvaE" 
-                        Key="Ret.Iva:" lblWidth="50"
-                        cntMargin="335,0,0,0" 
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
 
                     <erp:ccCboAccounts Grid.Row="10" x:Name="AccAcrID" 
                         Key="Cuenta Deudora:" 
@@ -490,10 +515,6 @@
                         cntIsRequired="true"
                         Style="{DynamicResource accAccountStyle}"/>
 
-                    <cc:ccLblTextBox Grid.Row="10" x:Name="GciaIvaM" 
-                        Key="Gcia.Med.Iva:" lblWidth="75"
-                        cntMargin="310,0,0,0" valBinding="true"
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
 
                     <cc:ccLblTextBox Grid.Row="11" x:Name="Cai" 
                         cntTabOrder="8" valBinding="True"     
@@ -613,10 +634,11 @@
                         valBinding="True" cntMargin="10,0,0,0" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
                     <cc:ccDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
-                            Width="530" MinHeight="80" HorizontalScrollBarVisibility="Hidden" MaxHeight="280"
+                            Width="530" MinHeight="80" MaxHeight="280"
+                            RowStyle="{StaticResource DataGridRowBaseStyle}"                                   
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             MouseRightButtonDown="dtgAppEmails_MouseRightButtonDown"
-                            MinRowHeight="20"
+                            HorizontalScrollBarVisibility="Hidden"
                             RowDetailsTemplate="{StaticResource EmailTemplate}" 
                             RowDetailsVisibilityMode="VisibleWhenSelected"   
                             RowDetailsVisibilityChanged="dtgAppEmails_RowDetailsVisibilityChanged"  
