@@ -5,7 +5,7 @@ GO
 
 Create Procedure [sal].[uspGetDocsInvClipper] 
 	(
-		@Condition varchar(200),@UserLog varchar(20)
+		@Condition varchar(1000),@UserLog varchar(20)
 	)
 As
 Begin
@@ -15,15 +15,15 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(2000),@Sql varchar(8000)
 		Set @Source='[sal].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,doctypeid,doclet,doc,docpto,docnum,
-			trans,docdate,expdate,daysexp,
+			trans,docdate,expdate,daysexp,daysval,
 			concepto,perserini,perserend,
 			CustomerID,CustPayID,paytypeid,customername,
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
-			discount1,discount2,discfinc,cbtetipo,cai,caiexp,note,noteheader,notefooter,copies,
+			discountg,discfinc,cbtetipo,cai,caiexp,note,noteheader,notefooter,copies,
 			detourid,detour,complaintid,complaint,ticketid,ticket,stddocid,stddoc,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate,
-			gln,cuit,ivaname,paytypename,address,postalcode,provincename,
+			gln,cuit,ivaname,paytypename,paymethname,address,postalcode,provincename,
 			obsadicionales1,obsadicionales2,obsadicionales3,
 			obsadicionales4,obsadicionales5,obsadicionales6,
 			spersonid,persale,perpaid,tmpnum'  
