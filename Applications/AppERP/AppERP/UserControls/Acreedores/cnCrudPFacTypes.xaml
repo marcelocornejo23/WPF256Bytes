@@ -40,7 +40,7 @@
                         valBinding="True"      
                         Style="{DynamicResource LbvTextBoxStyle}"/>
                     <erp:ccCboPInvTypes Grid.Row="3" x:Name="InvTypeID" 
-                        Key="Tipo:" cntTabOrder="4"
+                        Key="Tipo de Compra:" cntTabOrder="4"
                         valBinding="true" 
                         valWidth="200"
                         cntIsRequired="true"

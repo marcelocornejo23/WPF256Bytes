@@ -112,7 +112,7 @@
                                 Style="{DynamicResource accAccountStyle}"/>
                         </Grid>
                     </cc:bcTabItem>
-                    <cc:bcTabItem x:Name="Tab3" Header="Principal"
+                    <cc:bcTabItem x:Name="Tab2" Header="Principal"
                         cntReadOnly="True"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
@@ -131,7 +131,7 @@
                                 valBinding="True"      
                                 Style="{DynamicResource LbvTextBoxStyle}"/>
                             <erp:ccCboSInvTypes Grid.Row="3" x:Name="InvTypeID" 
-                                Key="Tipo:" 
+                                Key="Tipo de Venta:" 
                                 valBinding="true" 
                                 valWidth="200"
                                 cntIsRequired="true"
@@ -294,7 +294,7 @@
                         Style="{DynamicResource genNoteHStyle}"/>
                 </Grid>
             </cc:bcTabItem>
-            <cc:bcTabItem x:Name="Tab1" Header="Adicionales"
+            <cc:bcTabItem x:Name="Tab1" Header="Comerciales"
                 Style="{DynamicResource TamItemFormStyle}">
                 <Grid x:Name="grdChildForm1" Background="Transparent">
                     <Grid.RowDefinitions>
