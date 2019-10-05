@@ -12,7 +12,7 @@
              cntAllowBtnState="True" cntAllowBtnAudit="True"         
              d:DesignHeight="300" d:DesignWidth="300">
     <UserControl.Resources>
-        <DataTemplate x:Key="FacTypeTemplate">
+        <DataTemplate x:Key="erpFacTypeTemplate">
             <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
                 <TabControl x:Name="tabChildForm"  Background="Transparent">
                     <cc:bcTabItem x:Name="Tab0" Header="Comercializacion"
@@ -328,7 +328,7 @@
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
                             DataGridRowDelete="dtgFacTypes_DataGridRowDelete"
                             MouseRightButtonDown="dtgFacTypes_MouseRightButtonDown"
-                            RowDetailsTemplate="{StaticResource FacTypeTemplate}" 
+                            RowDetailsTemplate="{StaticResource erpFacTypeTemplate}" 
                             RowDetailsVisibilityMode="VisibleWhenSelected"   
                             RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged"                                     
                             Style="{DynamicResource DataGridEditErrorStyle}">
