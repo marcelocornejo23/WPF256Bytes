@@ -106,7 +106,8 @@ namespace AppDRO
                     if (!Tab1Refresh)
                     {
                         Tab1Refresh = true;
-                        oBrl.GetBusinessAgents(obj.BusinessAgents, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetSubAccounts(obj.SubAccounts, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetFacTypes(obj.FacTypes, obj.CustomerID, Wpf256.bcApplication._UserLog);
                     }
                     break;
                 case "Tab2":
@@ -121,25 +122,24 @@ namespace AppDRO
                     if (!Tab3Refresh)
                     {
                         Tab3Refresh = true;
-                        oBrl.GetSubAccounts(obj.SubAccounts, obj.CustomerID, Wpf256.bcApplication._UserLog);
-                        oBrl.GetFacTypes(obj.FacTypes, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetEmails(obj.Notifications, obj.CustomerID, Wpf256.bcApplication._UserLog);
                     }
                     break;
                 case "Tab4":
                     if (!Tab4Refresh)
                     {
                         Tab4Refresh = true;
-                        oBrl.GetLogAgents(obj.LogAgents, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetBusinessAgents(obj.BusinessAgents, obj.CustomerID, Wpf256.bcApplication._UserLog);
                     }
-                    if (!Tab4Refresh || (obj.AdmDocs.Count == 0 & obj.CustTypeID != 0))
-                        oBrl.GetAdmDocs(obj.AdmDocs, obj.CustomerID, obj.CustTypeID, Wpf256.bcApplication._UserLog);
                     break;
                 case "Tab5":
                     if (!Tab5Refresh)
                     {
                         Tab5Refresh = true;
-                        oBrl.GetEmails(obj.Notifications, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetLogAgents(obj.LogAgents, obj.CustomerID, Wpf256.bcApplication._UserLog);
                     }
+                    if (!Tab5Refresh || (obj.AdmDocs.Count == 0 & obj.CustTypeID != 0))
+                        oBrl.GetAdmDocs(obj.AdmDocs, obj.CustomerID, obj.CustTypeID, Wpf256.bcApplication._UserLog);
                     break;
             }
         }

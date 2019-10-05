@@ -104,6 +104,9 @@ namespace AppDRO
                     if (!Tab1Refresh)
                     {
                         Tab1Refresh = true;
+                        oBrl.GetSubAccounts(obj.SubAccounts, obj.SupplierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetFacTypes(obj.FacTypes, obj.SupplierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetLaboratories(obj.Laboratories, obj.SupplierID, Wpf256.bcApplication._UserLog);
                     }
                     break;
                 case "Tab2":
@@ -118,26 +121,17 @@ namespace AppDRO
                     if (!Tab3Refresh)
                     {
                         Tab3Refresh = true;
-                        oBrl.GetSubAccounts(obj.SubAccounts, obj.SupplierID, Wpf256.bcApplication._UserLog);
-                        oBrl.GetFacTypes(obj.FacTypes, obj.SupplierID, Wpf256.bcApplication._UserLog);
-                        oBrl.GetLaboratories(obj.Laboratories, obj.SupplierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetEmails(obj.Notifications, obj.SupplierID, Wpf256.bcApplication._UserLog);
                     }
-                    break;
-                case "Tab4":
-                    if (!Tab4Refresh)
-                    {
-                        Tab4Refresh = true;
-                        oBrl.GetLogAgents(obj.LogAgents, obj.SupplierID, Wpf256.bcApplication._UserLog);
-                    }
-                    if (!Tab4Refresh || (obj.AdmDocs.Count == 0 & obj.SuppTypeID != 0))
-                        oBrl.GetAdmDocs(obj.AdmDocs, obj.SupplierID, obj.SuppTypeID, Wpf256.bcApplication._UserLog);
                     break;
                 case "Tab5":
                     if (!Tab5Refresh)
                     {
                         Tab5Refresh = true;
-                        oBrl.GetEmails(obj.Notifications, obj.SupplierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetLogAgents(obj.LogAgents, obj.SupplierID, Wpf256.bcApplication._UserLog);
                     }
+                    if (!Tab5Refresh || (obj.AdmDocs.Count == 0 & obj.SuppTypeID != 0))
+                        oBrl.GetAdmDocs(obj.AdmDocs, obj.SupplierID, obj.SuppTypeID, Wpf256.bcApplication._UserLog);
                     break;
             }
         }
@@ -218,6 +212,24 @@ namespace AppDRO
         {
             EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
             obj.Laboratories.RemoveAt(dtgLogAgents.SelectedIndex);
+        }
+        #endregion
+
+        #region dtgFacTypes_RowDetailsVisibilityChanged
+        private void dtgFacTypes_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            DataGrid dtg = (DataGrid)sender;
+            dtg.SelectedIndex = -1;
+        }
+        private void dtgFacTypes_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            DataGrid dgp = (DataGrid)sender;
+            int ctrEn = 0;
+            foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
+            {
+                ctrEn++;
+                Wpf256.ControlsHelper.SetCtrEnabled(FormAction, !dgp.IsReadOnly, ctrl, ctrEn);
+            }
         }
         #endregion
 

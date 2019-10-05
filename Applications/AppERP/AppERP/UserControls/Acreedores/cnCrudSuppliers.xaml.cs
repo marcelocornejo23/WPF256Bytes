@@ -99,7 +99,7 @@ namespace AppERP
                     }
                     break;
                 case "Tab2":
-                    if (!Tab1Refresh || (obj.AdmDocs.Count == 0 & obj.SuppTypeID != 0))
+                    if (!Tab2Refresh || (obj.AdmDocs.Count == 0 & obj.SuppTypeID != 0))
                         oBrl.GetAdmDocs(obj.AdmDocs, obj.SupplierID, obj.SuppTypeID, Wpf256.bcApplication._UserLog);
                     if (!Tab2Refresh)
                     {

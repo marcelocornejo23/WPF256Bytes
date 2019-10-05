@@ -13,6 +13,125 @@
              cntAllowBtnState="True" cntAllowBtnAudit="True"
              d:DesignHeight="300" d:DesignWidth="300">
     <UserControl.Resources>
+        <DataTemplate x:Key="droPFacTypeTemplate">
+            <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}"  HorizontalAlignment="Stretch">
+                <TabControl x:Name="tabChildForm"  Background="Transparent">
+                    <cc:bcTabItem x:Name="Tab0" Header="Comercializacion"
+                        Style="{DynamicResource TabItemRepsStyle}">
+                        <Grid Background="LightGray">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="5px"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
+                                Key="Condicion de Compra:" 
+                                valBinding="true" cntIsRequired="true" 
+                                cntMargin="20,0,70,0" lblWidth="115"
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                            <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
+                                Key="Forma de Pago:" 
+                                valBinding="true" cntIsRequired="true"
+                                cntMargin="20,0,0,0" lblWidth="115"
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
+                                lblWidth="135" cntMargin="170,0,0,0"
+                                Key="Entrega de Valores (Dias):"
+                                valBinding="True" valWidth="30" txtMaxLength="3"
+                                txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="4" x:Name="DaysExp" 
+                                Key="Vencimiento (Dias):" 
+                                valBinding="True" valWidth="30" txtMaxLength="3"
+                                txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                                cntMargin="20,0,0,0" lblWidth="115"
+                                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="4" x:Name="DiscountG" 
+                                Key="Bonificacion General:" valBinding="True" 
+                                cntMargin="165,0,0,0" lblWidth="130"
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="6" x:Name="Discount1" 
+                                Key="Desctos Troquel:" 
+                                valBinding="True" 
+                                cntMargin="20,0,0,0" lblWidth="115" 
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="6" x:Name="Discount2" 
+                                Key=" + "  lblWidth="20"   
+                                valBinding="True" cntMargin="180,0,0,0"     
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="7" x:Name="Discount3" 
+                                Key="Desctos Hospitalario:" 
+                                valBinding="True" 
+                                cntMargin="20,0,0,0" lblWidth="115" 
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="7" x:Name="Discount4" 
+                                Key=" + "  lblWidth="20"   
+                                valBinding="True" cntMargin="180,0,0,0"     
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>
+
+                        </Grid>
+                    </cc:bcTabItem>
+                    <cc:bcTabItem x:Name="Tab1" Header="Adicionales"
+                        cntReadOnly="True"
+                        Style="{DynamicResource TabItemRepsStyle}">
+                        <Grid Background="LightGray">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="5px"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <erp:ccCboAccounts Grid.Row="2" x:Name="AccAcrID" 
+                                Key="Cuenta Contable:" 
+                                valBinding="true" valWidth="200"         
+                                cntMargin="20,0,0,0" lblWidth="105"
+                                Style="{DynamicResource accAccountStyle}"/>
+                            <erp:ccCboGciasRegimenes Grid.Row="3" x:Name="GciaTypeID" 
+                                valBinding="true" valWidth="200"   
+                                Key="Gcia. Concepto:"
+                                cntMargin="20,0,0,0" lblWidth="105"
+                                Style="{DynamicResource accGciaTypeStyle}"/>
+                        </Grid>
+                    </cc:bcTabItem>
+                    <cc:bcTabItem x:Name="Tab2" Header="Principal"
+                        cntReadOnly="True"
+                        Style="{DynamicResource TabItemRepsStyle}">
+                        <Grid Background="LightGray">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="5px"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
+                                Key="Nombre:" cntTabOrder="2"
+                                cntMargin="0,0,110,0" 
+                                valWidth="200" txtCharacterCasing="Upper" 
+                                cntIsRequired="true" txtMaxLength="30"        
+                                valBinding="True"      
+                                Style="{DynamicResource LbvTextBoxStyle}"/>
+                            <erp:ccCboPInvTypes Grid.Row="3" x:Name="InvTypeID" 
+                                Key="Tipo de Compra:" 
+                                valBinding="true" 
+                                valWidth="200"
+                                cntIsRequired="true"
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                        </Grid>
+                    </cc:bcTabItem>
+                </TabControl>
+            </Grid>
+        </DataTemplate>
         <DataTemplate x:Key="EmailTemplate">
             <Grid Background="LightGray" HorizontalAlignment="Stretch">
                 <Grid.RowDefinitions>
@@ -20,12 +139,13 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ceDataGrid x:Name="dtgEmails" Grid.Row="0" HorizontalAlignment="Left"
-                    Width="353" Height="120" Margin="150,0,0,0" 
+                    Width="359" Height="120" Margin="149,0,0,0" 
+                    cntBorderThickness="1,0,1,0"  cntCornerRadius="0"
                     CanUserAddRows="True" CanUserDeleteRows="True"
                     DataGridRowDelete="dtgEmails_DataGridRowDelete" 
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
-                        <cc:dgTemplateColumn Header="EMAIL" Width="286">
+                        <cc:dgTemplateColumn Header="EMAIL" Width="294">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Email}" 
@@ -42,14 +162,14 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellEditingTemplate>
                         </cc:dgTemplateColumn>
-                        <DataGridCheckBoxColumn Binding="{Binding Active}" IsReadOnly="False" 
+                        <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
                             CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}"
                             Header="ACT" Width="30"/>
                     </DataGrid.Columns>
                 </cc:ceDataGrid>
             </Grid>
         </DataTemplate>
-    </UserControl.Resources>    
+    </UserControl.Resources>
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
         <TabControl x:Name="tabChildForm" Background="Transparent">
@@ -164,7 +284,7 @@
                         Style="{DynamicResource genNoteHStyle}"/>
                 </Grid>
             </cc:bcTabItem>
-            <cc:bcTabItem x:Name="Tab1" Header="Adicionales"
+            <cc:bcTabItem x:Name="Tab1" Header="Comerciales"
                 Style="{DynamicResource TamItemFormStyle}">
                 <Grid x:Name="grdChildForm1" Background="Transparent">
                     <Grid.RowDefinitions>
@@ -182,33 +302,122 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="x_Name" 
-                        Key="Nombre:" valWidth="300"
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="y_Name" 
+                        Key="Nombre:" valWidth="270"
                         valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-                    <erp:ccCboPInvTypes Grid.Row="2" x:Name="InvTypeID" 
-                        Key="Tipo de Compra:" cntTabOrder="1" 
-                        valBinding="true" valWidth="200" 
-                        cntIsRequired="true" lblWidth="85"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="2" x:Name="InvProd" 
-                        Key="Facturacion:" lblWidth="90" 
-                        valBinding="True" cntMargin="295,0,0,0"     
-                        Style="{DynamicResource LblCheckBoxStyle}"/>
-                    <erp:ccCboBanks Grid.Row="5" x:Name="BankID" 
-                        cntTabOrder="14"
-                        valBinding="true" 
-                        valWidth="200"
-                        Style="{DynamicResource finBankStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="BankAccount" 
-                        cntTabOrder="15"
-                        valBinding="True"     
-                        Style="{DynamicResource finBankAccountStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="7" x:Name="CBU" 
-                        cntTabOrder="16"
-                        valBinding="True"      
-                        Style="{DynamicResource finCBUStyle}"/>
+                    <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
+                            Margin="10,10,10,10" cntIsRequired="False" 
+                            Width="460" MinHeight="80" MaxHeight="245"
+                            RowStyle="{StaticResource DataGridRowBaseStyle}"
+                            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
+                            DataGridRowDelete="dtgFacTypes_DataGridRowDelete"
+                            MouseRightButtonDown="dtgFacTypes_MouseRightButtonDown"
+                            RowDetailsTemplate="{StaticResource droPFacTypeTemplate}" 
+                            RowDetailsVisibilityMode="VisibleWhenSelected"   
+                            RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged"                                     
+                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.Columns>
+                            <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="180" IsReadOnly="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding FacTypeName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <erp:dgCboSFacTypes Style="{DynamicResource ComboBoxGridStyle}"  
+                                            SelectedValuePath="FacTypeID" cboParentName="FacTypeName"
+                                            SelectedValue="{Binding Path=FacTypeID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            DisplayMemberPath="Name"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
+                            <DataGridTextColumn Binding="{Binding Description}" 
+                                Header="DESCRIPCION" Width="183" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"                  
+                                Header="ACT" Width="30"/>
+                            <DataGridCheckBoxColumn Binding="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}"                  
+                                Header="DEF" Width="30"/>
+                        </DataGrid.Columns>
+                    </cc:ceDataGrid>
+                    <erp:ccCboSuppliers Grid.Row="3" x:Name="SuppPayID" 
+                        Style="{DynamicResource gecSupplierStyle}"/>
+                    <cc:ceDataGrid x:Name="dtgSubAccounts" Grid.Row="4" 
+                            Margin="10,10,10,10" cntIsRequired="False"
+                            Width="460" Height="80" 
+                            UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS SUBCUENTAS"  
+                            DataGridRowDelete="dtgSubAccounts_DataGridRowDelete"
+                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.Columns>
+                            <cc:dgTemplateColumn Header="SUBCUENTA" Width="210" IsReadOnly="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding SuppPayName}" 
+                                            Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <erp:dgCboSuppliers x:Name="cbo" Style="{DynamicResource gendgEntityStyle}"  
+                                            cboParentName="SuppPayName"
+                                            SelectedValue="{Binding Path=SuppPayID, Mode=TwoWay, 
+                                            UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
+                            <DataGridTextColumn Binding="{Binding City}" 
+                                Header="LOCALIDAD" Width="183" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridCheckBoxColumn Binding="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="False"                  
+                                Header="DEF" Width="30"/>
+                        </DataGrid.Columns>
+                    </cc:ceDataGrid>
+
+
+                    <cc:ceDataGrid x:Name="dtgLaboratories" Grid.Row="12" Margin="10,10,10,10" 
+                            Width="460" Height="80" cntIsRequired="False"
+                            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS LABORATORIOS"  
+                            DataGridRowDelete="dtgLaboratories_DataGridRowDelete"                                   
+                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.Columns>
+                            <cc:dgTemplateColumn Header="LABORATORIOS" Width="210" IsReadOnly="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding LaboratoryName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <dro:dgCboLaboratories Style="{DynamicResource ComboBoxGridStyle}"  
+                                            cboParentName="LaboratoryName"
+                                            SelectedValue="{Binding Path=LaboratoryID, Mode=TwoWay, 
+                                            UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
+                            <cc:dgTemplateColumn Header="PROVEEDOR CTA CORRIENTE" Width="183" IsReadOnly="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding SuppPayName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <erp:dgCboSuppliers x:Name="cbo" Style="{DynamicResource gendgEntityStyle}"  
+                                            cboParentName="SuppPayName"
+                                            SelectedValue="{Binding Path=SuppPayID, Mode=TwoWay, 
+                                            UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
+                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
+                                Header="ACT" Width="30"/>
+                        </DataGrid.Columns>
+                    </cc:ceDataGrid>
                 </Grid>
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab2" Header="Impositivos"
@@ -281,9 +490,15 @@
                     <cc:ccLblTextBox Grid.Row="5" x:Name="GciaInsc" 
                         cntTabOrder="6" valBinding="True"     
                         Style="{DynamicResource accGciaInscStyle}"/>
-                    <erp:ccCboGciasRegimenes Grid.Row="5" x:Name="GciaTypeID" 
-                        cntMargin="195,0,10,0" valBinding="true" 
-                        Style="{DynamicResource accGciaTypeStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="GciaIvaE" 
+                        Key="Ret.Iva:" lblWidth="50"
+                        cntMargin="210,0,0,0" 
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
+
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="GciaIvaM" 
+                        Key="Gcia.Med.Iva:" lblWidth="75"
+                        cntMargin="310,0,0,0" valBinding="true"
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
 
                     <cc:ccLblTextBox Grid.Row="6" x:Name="GciaComm" 
                         Key="Gcia. Comision:" valBinding="true"   
@@ -316,10 +531,6 @@
                         cntIsRequired="true"
                         Style="{DynamicResource accAccountStyle}"/>
 
-                    <cc:ccLblTextBox Grid.Row="9" x:Name="GciaIvaE" 
-                        Key="Ret.Iva:" lblWidth="50"
-                        cntMargin="335,0,0,0" valBinding="true"
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
 
                     <erp:ccCboAccounts Grid.Row="10" x:Name="AccAcrID" 
                         Key="Cuenta Deudora:" 
@@ -329,10 +540,6 @@
                         cntIsRequired="true"
                         Style="{DynamicResource accAccountStyle}"/>
 
-                    <cc:ccLblTextBox Grid.Row="10" x:Name="GciaIvaM" 
-                        Key="Gcia.Med.Iva:" lblWidth="75"
-                        cntMargin="310,0,0,0" valBinding="true"
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
 
 
                     <cc:ccLblTextBox Grid.Row="11" x:Name="Cai" 
@@ -410,9 +617,50 @@
                     </cc:ceDataGrid>
                 </Grid>
             </cc:bcTabItem>
-            <cc:bcTabItem x:Name="Tab3" Header="Comerciales"
+            <cc:bcTabItem x:Name="Tab3" Header="Notificaciones"
                 Style="{DynamicResource TamItemFormStyle}">
                 <Grid x:Name="grdChildForm3" Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10px"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="w_Name" 
+                        Key="Nombre:"
+                        lblWidth="45" valWidth="440"
+                        valBinding="True" cntMargin="10,0,0,0" 
+                        Style="{DynamicResource LbvTextBlockStyle}"/>
+                    <cc:ccDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
+                            Width="530" MinHeight="80" MaxHeight="280"
+                            RowStyle="{StaticResource DataGridRowBaseStyle}"                                   
+                            CanUserAddRows="False" CanUserDeleteRows="False"
+                            MouseRightButtonDown="dtgAppEmails_MouseRightButtonDown"
+                            HorizontalScrollBarVisibility="Hidden"
+                            RowDetailsTemplate="{StaticResource EmailTemplate}" 
+                            RowDetailsVisibilityMode="VisibleWhenSelected"   
+                            RowDetailsVisibilityChanged="dtgAppEmails_RowDetailsVisibilityChanged"  
+                            Style="{DynamicResource DataGridStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding InfName}" 
+                                Header="COMPROBANTE" Width="150" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding EmailAddresses}" 
+                                Header="EMAILS" Width="358" IsReadOnly="True" 
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style>
+                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </cc:ccDataGrid>
+                </Grid>
+            </cc:bcTabItem>
+            <cc:bcTabItem x:Name="Tab4" Header="Adicionales"
+                Style="{DynamicResource TamItemFormStyle}">
+                <Grid x:Name="grdChildForm4" Background="Transparent">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="10px"/>
                         <RowDefinition Height="Auto"/>
@@ -428,181 +676,38 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>                        
                     </Grid.RowDefinitions>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="y_Name" 
-                        Key="Nombre:" valWidth="295"
-                        valBinding="True" lblWidth="85" cntMargin="0,0,0,0"
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="x_Name" 
+                        Key="Nombre:" valWidth="300"
+                        valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-                    <erp:ccCboSuppliers Grid.Row="2" x:Name="SuppPayID" 
-                        Style="{DynamicResource gecSupplierStyle}"/>
-                    <cc:ceDataGrid x:Name="dtgSubAccounts" Grid.Row="3" 
-                            Margin="10,10,10,10" cntIsRequired="False"
-                            Width="460" Height="80" 
-                            UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS SUBCUENTAS"  
-                            DataGridRowDelete="dtgSubAccounts_DataGridRowDelete"
-                            Style="{DynamicResource DataGridEditErrorStyle}">
-                        <DataGrid.Columns>
-                            <cc:dgTemplateColumn Header="SUBCUENTA" Width="210" IsReadOnly="False">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding SuppPayName}" 
-                                            Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <erp:dgCboSuppliers x:Name="cbo" Style="{DynamicResource gendgEntityStyle}"  
-                                            cboParentName="SuppPayName"
-                                            SelectedValue="{Binding Path=SuppPayID, Mode=TwoWay, 
-                                            UpdateSourceTrigger=PropertyChanged}"/>                                        
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
-                            <DataGridTextColumn Binding="{Binding City}" 
-                                Header="LOCALIDAD" Width="183" IsReadOnly="True"
-                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridCheckBoxColumn Binding="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}"                  
-                                Header="DEF" Width="30"/>
-                        </DataGrid.Columns>
-                    </cc:ceDataGrid>
-
-                    <erp:ccCboPaymentTypes Grid.Row="4" x:Name="PayTypeID" 
-                        Key="Condicion de Venta:" cntTabOrder="4"
+                    <erp:ccCboPInvTypes Grid.Row="2" x:Name="InvTypeID" 
+                        Key="Tipo de Compra:" cntTabOrder="1" 
+                        valBinding="true" valWidth="200" 
+                        cntIsRequired="true" lblWidth="85"
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="2" x:Name="InvProd" 
+                        Key="Facturacion:" lblWidth="90" 
+                        valBinding="True" cntMargin="295,0,0,0"     
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <erp:ccCboBanks Grid.Row="5" x:Name="BankID" 
+                        cntTabOrder="14"
                         valBinding="true" 
                         valWidth="200"
-                        cntIsRequired="true"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <erp:ccCboPaymentMethods Grid.Row="5" x:Name="PayMethID" 
-                        Key="Forma de Pago:" cntTabOrder="4"
-                        valBinding="true" 
-                        valWidth="200"
-                        cntIsRequired="true"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="DaysExp" 
-                        cntTabOrder="6" Key="Vto. (Dias):" 
-                        valBinding="True" valWidth="30" txtMaxLength="3"
-                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="DaysVal" 
-                        lblWidth="130" cntMargin="140,0,0,0"
-                        Key="Entrega de Valores (Dias):"
-                        valBinding="True" valWidth="30" txtMaxLength="3"
-                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-
-                    <cc:ccLblTextBox Grid.Row="8" x:Name="Discount1" 
-                        Key="Desctos Troquel:" 
-                        cntTabOrder="3"
-                        valBinding="True"    
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="8" x:Name="Discount2" 
-                        Key=" + "  lblWidth="20"   
-                        cntTabOrder="3"
-                        valBinding="True" cntMargin="140,0,0,0"     
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
-
-                    <cc:ccLblTextBox Grid.Row="9" x:Name="Discount3" 
-                        Key="Desctos Hospitalario:" 
-                        cntTabOrder="3"
-                        valBinding="True"    
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="9" x:Name="Discount4" 
-                        Key=" + "  lblWidth="20"   
-                        cntTabOrder="3"
-                        valBinding="True" cntMargin="140,0,0,0"     
-                        Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    
-                    <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="11" 
-                            Margin="10,0,10,10" cntIsRequired="False"
-                            Width="460" Height="80"
-                            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
-                            DataGridRowDelete="dtgFacTypes_DataGridRowDelete"                                   
-                            Style="{DynamicResource DataGridEditErrorStyle}">
-                        <DataGrid.Columns>
-                            <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="210" IsReadOnly="False">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding FacTypeName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <erp:dgCboPFacTypes Style="{DynamicResource ComboBoxGridStyle}"  
-                                            cboParentName="FacTypeName"
-                                            SelectedValue="{Binding Path=FacTypeID, Mode=TwoWay, 
-                                            UpdateSourceTrigger=PropertyChanged}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="153" IsReadOnly="False">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding AccAcrName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <erp:dgCboAccounts Style="{DynamicResource ComboBoxGridStyle}"  
-                                            IsReadOnly="True" cboParentName="AccAcrName"
-                                            SelectedValuePath="IdStr" DisplayMemberPath="Name"
-                                            SelectedValue="{Binding Path=AccAcrID, Mode=TwoWay, 
-                                            UpdateSourceTrigger=PropertyChanged}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
-                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
-                                Header="ACT" Width="30"/>
-                            <DataGridCheckBoxColumn Binding="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}"                
-                                Header="DEF" Width="30"/>
-                        </DataGrid.Columns>
-                    </cc:ceDataGrid>
-
-                    <cc:ceDataGrid x:Name="dtgLaboratories" Grid.Row="12" Margin="10,10,10,10" 
-                            Width="460" Height="80" cntIsRequired="False"
-                            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS LABORATORIOS"  
-                            DataGridRowDelete="dtgLaboratories_DataGridRowDelete"                                   
-                            Style="{DynamicResource DataGridEditErrorStyle}">
-                        <DataGrid.Columns>
-                            <cc:dgTemplateColumn Header="LABORATORIOS" Width="210" IsReadOnly="False">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding LaboratoryName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <dro:dgCboLaboratories Style="{DynamicResource ComboBoxGridStyle}"  
-                                            cboParentName="LaboratoryName"
-                                            SelectedValue="{Binding Path=LaboratoryID, Mode=TwoWay, 
-                                            UpdateSourceTrigger=PropertyChanged}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PROVEEDOR CTA CORRIENTE" Width="183" IsReadOnly="False">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding SuppPayName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <erp:dgCboSuppliers x:Name="cbo" Style="{DynamicResource gendgEntityStyle}"  
-                                            cboParentName="SuppPayName"
-                                            SelectedValue="{Binding Path=SuppPayID, Mode=TwoWay, 
-                                            UpdateSourceTrigger=PropertyChanged}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
-                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
-                                Header="ACT" Width="30"/>
-                        </DataGrid.Columns>
-                    </cc:ceDataGrid>
+                        Style="{DynamicResource finBankStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="BankAccount" 
+                        cntTabOrder="15"
+                        valBinding="True"     
+                        Style="{DynamicResource finBankAccountStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="7" x:Name="CBU" 
+                        cntTabOrder="16"
+                        valBinding="True"      
+                        Style="{DynamicResource finCBUStyle}"/>
                 </Grid>
-            </cc:bcTabItem>
-            <cc:bcTabItem x:Name="Tab4" Header="Trazabilidad"
+            </cc:bcTabItem>            
+            <cc:bcTabItem x:Name="Tab5" Header="Trazabilidad"
                 Style="{DynamicResource TamItemFormStyle}">
-                <Grid x:Name="grdChildForm4" Background="Transparent">
+                <Grid x:Name="grdChildForm5" Background="Transparent">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="10px"/>
                         <RowDefinition Height="Auto"/>
@@ -698,49 +803,9 @@
                             <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
                                 Header="INC" Width="30"/>
                         </DataGrid.Columns>
-                    </cc:ceDataGrid>                    
+                    </cc:ceDataGrid>
                 </Grid>
             </cc:bcTabItem>
-            <cc:bcTabItem x:Name="Tab5" Header="Notificaciones"
-                Style="{DynamicResource TamItemFormStyle}">
-                <Grid x:Name="grdChildForm5" Background="Transparent">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="10px"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="w_Name" 
-                        Key="Nombre:"
-                        lblWidth="45" valWidth="440"
-                        valBinding="True" cntMargin="10,0,0,0" 
-                        Style="{DynamicResource LbvTextBlockStyle}"/>
-                    <cc:ccDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
-                            Width="530" Height="280" HorizontalScrollBarVisibility="Hidden"
-                            CanUserAddRows="False" CanUserDeleteRows="False"
-                            MouseRightButtonDown="dtgAppEmails_MouseRightButtonDown"
-                            MinRowHeight="40"
-                            RowDetailsTemplate="{StaticResource EmailTemplate}" 
-                            RowDetailsVisibilityMode="VisibleWhenSelected"   
-                            RowDetailsVisibilityChanged="dtgAppEmails_RowDetailsVisibilityChanged"  
-                            Style="{DynamicResource DataGridStyle}">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Binding="{Binding InfName}" 
-                                Header="COMPROBANTE" Width="150" IsReadOnly="True"
-                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridTextColumn Binding="{Binding EmailAddresses}" 
-                                Header="EMAILS" Width="358" IsReadOnly="True" 
-                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
-                                <DataGridTextColumn.ElementStyle>
-                                    <Style>
-                                        <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
-                                    </Style>
-                                </DataGridTextColumn.ElementStyle>
-                            </DataGridTextColumn>
-                        </DataGrid.Columns>
-                    </cc:ccDataGrid>
-                </Grid>
-            </cc:bcTabItem>            
         </TabControl>
     </Grid>
 </ui:cnCRUD>
