@@ -484,6 +484,12 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="UserControls\Acreedores\cnCrudSupplierGroupsEnt.xaml.cs">
+      <DependentUpon>cnCrudSupplierGroupsEnt.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Acreedores\cnCrudSupplierGroupsCit.xaml.cs">
+      <DependentUpon>cnCrudSupplierGroupsCit.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Acreedores\cnCrudSupplierGroups.xaml.cs">
       <DependentUpon>cnCrudSupplierGroups.xaml</DependentUpon>
     </Compile>
@@ -558,6 +564,12 @@
     </Compile>
     <Compile Include="UserControls\Acreedores\cnRepsSuppliers.xaml.cs">
       <DependentUpon>cnRepsSuppliers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnCrudCustomerGroupsCit.xaml.cs">
+      <DependentUpon>cnCrudCustomerGroupsCit.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnCrudCustomerGroupsEnt.xaml.cs">
+      <DependentUpon>cnCrudCustomerGroupsEnt.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Estadisticas\cnRepsSttPInvoices.xaml.cs">
       <DependentUpon>cnRepsSttPInvoices.xaml</DependentUpon>
@@ -938,6 +950,14 @@
       <DependentUpon>Main.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="UserControls\Acreedores\cnCrudSupplierGroupsEnt.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Acreedores\cnCrudSupplierGroupsCit.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="UserControls\Acreedores\cnCrudSupplierGroups.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1037,6 +1057,14 @@
     <Page Include="UserControls\Acreedores\cnRepsSuppliers.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Deudores\cnCrudCustomerGroupsCit.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Deudores\cnCrudCustomerGroupsEnt.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Estadisticas\cnRepsSttPInvoices.xaml">
       <Generator>MSBuild:Compile</Generator>

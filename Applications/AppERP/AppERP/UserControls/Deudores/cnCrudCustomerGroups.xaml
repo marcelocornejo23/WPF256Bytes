@@ -55,83 +55,23 @@
             </Grid>
         </Grid>
 
-        <cc:ceDataGrid x:Name="dtgEntities" Grid.Row="2" Margin="10,10,10,0"
-            Width="697" Height="80" cntIsRequired="False"
-            MouseDoubleClick="dtgEntities_MouseDoubleClick"
-            DataGridRowDelete="dtgEntities_DataGridRowDelete"
-            DataGridCellValue="dtgEntities_DataGridCellValue"                       
-            Style="{DynamicResource DataGridEditErrorStyle}">
-            <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding GroupName}" 
-                    Header="TIPO" Width="200" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding EntityCode}"  
-                    Header="CODIGO" Width="50" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="CLIENTES" Width="350" IsReadOnly="False">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding EntityName}" 
-                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <erp:dgCboCustomers x:Name="cbo" dtgRowReset="True"
-                                Style="{DynamicResource gendgEntityStyle}"  
-                                cboParentName="EntityName" 
-                                SelectedValue="{Binding Path=EntityID, Mode=TwoWay, 
-                                UpdateSourceTrigger=PropertyChanged}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding Include, UpdateSourceTrigger=PropertyChanged}" 
-                    Header="INC" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding Exclude, UpdateSourceTrigger=PropertyChanged}" 
-                    Header="EXEC" Width="30" IsReadOnly="False"/>
-            </DataGrid.Columns>
-        </cc:ceDataGrid>
-
-        <cc:ceDataGrid x:Name="dtgCities" Grid.Row="3" Margin="10,10,10,0"
-            Width="697" Height="80" cntIsRequired="False"
-            MouseDoubleClick="dtgCities_MouseDoubleClick"
-            DataGridRowDelete="dtgCities_DataGridRowDelete"
-            DataGridCellValue="dtgCities_DataGridCellValue"
-            Style="{DynamicResource DataGridEditErrorStyle}">
-            <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding GroupName}" 
-                    Header="TIPO" Width="200" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding EntityCode}"  
-                    Header="CODIGO" Width="50" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="LOCALIDADES" Width="350" IsReadOnly="False">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding EntityName}" 
-                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <erp:dgCboCities x:Name="cbo" dtgRowReset="True"
-                                Style="{DynamicResource gendgCitiesStyle}"  
-                                cboParentName="EntityName" 
-                                SelectedValue="{Binding Path=EntityID, Mode=TwoWay, 
-                                UpdateSourceTrigger=PropertyChanged}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding Include, UpdateSourceTrigger=PropertyChanged}" 
-                    Header="INC" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding Exclude, UpdateSourceTrigger=PropertyChanged}" 
-                    Header="EXEC" Width="30" IsReadOnly="False"/>
-            </DataGrid.Columns>
-        </cc:ceDataGrid>
-
-        <cc:ccDataGrid x:Name="dtgGroups" Grid.Row="5" Margin="10,10,10,0"
-            Width="697" Height="300" CanUserAddRows="False" 
-            HorizontalAlignment="Left" RowHeight="24"       
+        <cc:ccPopupExpander Grid.Row="2" 
+            IsEntity="False" Height="110" Margin="10,0,10,0"
+            Param1="80" Param2="440"
+            BarTitle="    C L I E N T E S"   
+            CntMain="AppERP.cnCrudCustomerGroupsEnt,AppERP"     
+            CntChild="AppERP.cnCrudCustomerGroupsEnt,AppERP"           
+            HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <cc:ccPopupExpander Grid.Row="3" 
+            IsEntity="False" Height="110" Margin="10,0,10,0"
+            Param1="80" Param2="340"
+            BarTitle="    L O C A L I D A D E S"   
+            CntMain="AppERP.cnCrudCustomerGroupsCit,AppERP"     
+            CntChild="AppERP.cnCrudCustomerGroupsCit,AppERP"           
+            HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <cc:ccDataGrid x:Name="dtgGroups" Grid.Row="5" Margin="10,0,10,0"
+            Width="697" Height="260" CanUserAddRows="False" 
+            HorizontalAlignment="Left" RowHeight="24" 
             MouseDoubleClick="dtgGroups_MouseDoubleClick"
             RowStyle="{DynamicResource DatagridRowAlternatingStyle}"
             Style="{DynamicResource DataGridEditStyle}">

@@ -93,22 +93,24 @@
                             </Grid.RowDefinitions>
                             <erp:ccCboDocTypes Grid.Row="1" x:Name="DocTypeID" 
                                 Key="Comprobantes:" valBinding="true" 
-                                valWidth="215" cntMargin="0,0,95,0"
+                                valWidth="235" cntMargin="20,0,70,0"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
                             <cc:ccLblTextBox Grid.Row="2" x:Name="InvCopies" 
                                 Key="Copias Facturas:" cntIsRequired="True"
+                                cntMargin="20,0,0,0" lblWidth="100"
                                 valBinding="True" valWidth="25" txtMaxLength="2"
                                 txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
                                 Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                             <cc:ccLblTextBox Grid.Row="2" x:Name="InvCopDif" 
                                 Key="Nº de Copia Impresion Diferida:" 
-                                cntMargin="135,0,0,0" lblWidth="155"
+                                cntMargin="155,0,0,0" lblWidth="175"
                                 valBinding="True" valWidth="25" txtMaxLength="2"
                                 txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
                                 Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                             <erp:ccCboAccounts Grid.Row="3" x:Name="AccAcrID" 
                                 Key="Cuenta Contable:" 
-                                valBinding="true" valWidth="215"         
+                                valBinding="true" valWidth="235"      
+                                cntMargin="20,0,0,0" lblWidth="100"
                                 Style="{DynamicResource accAccountStyle}"/>
                         </Grid>
                     </cc:bcTabItem>
