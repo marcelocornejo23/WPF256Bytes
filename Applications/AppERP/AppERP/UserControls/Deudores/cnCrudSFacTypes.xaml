@@ -127,8 +127,9 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <erp:ccCboDocTypes Grid.Row="1" x:Name="DocTypeID" 
-                        Key="Comprobantes:" valBinding="true" 
+                    <erp:ccCboDocPYSTypes Grid.Row="1" x:Name="DocTypeID" 
+                        Key="Comprobantes:" cntIsRequired="True"
+                        valBinding="true" 
                         valWidth="215" cntMargin="0,0,105,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="InvCopies" 

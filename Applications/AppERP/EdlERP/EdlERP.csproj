@@ -64,6 +64,7 @@
     <Compile Include="Deudores\cmSAccountControl.cs" />
     <Compile Include="Deudores\cmSalesPerson.cs" />
     <Compile Include="Deudores\cmSDocPayments.cs" />
+    <Compile Include="Deudores\cmSFac.cs" />
     <Compile Include="Deudores\cmSubAccounts.cs" />
     <Compile Include="General\cmEntityGroupUserAcc.cs" />
     <Compile Include="General\cmEntityGroupProfAcc.cs" />

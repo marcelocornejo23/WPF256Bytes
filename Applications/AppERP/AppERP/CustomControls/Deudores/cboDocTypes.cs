@@ -45,6 +45,39 @@ namespace AppERP
         #endregion
     }
 
+    public class ccCboDocPYSTypes : Wpf256.CustomControls.ccLblComboBox
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlERP.brDocTypes oBrl = new BrlERP.brDocTypes();
+            try
+            {
+                List<EdlERP.enDocType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    foreach (EdlERP.enDocType oEntity in oEntities.Where(x => x.DocTypeID == 1))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.DocTypeID,
+                            Name = oEntity.Name.ToString(),
+                        });
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
     public class ccCboDocNDCTypes : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
