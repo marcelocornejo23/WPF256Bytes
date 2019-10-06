@@ -168,7 +168,7 @@ namespace AppERP
         #endregion
     }
 
-    public class ccCboConcepto : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboConceptos : Wpf256.CustomControls.ccLblComboBox
     {
         #region OnApplyTemplate
         public override void OnApplyTemplate()

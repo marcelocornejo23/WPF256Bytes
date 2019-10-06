@@ -27,6 +27,36 @@ namespace AppERP
             _oBrl = new BrlERP.Deudores.brCrudFacTypes();
             InitializeComponent();
         }
+
+        #region TabFocus
+        public override void TabFocus()
+        {
+            EdlERP.Deudores.cmFacType obj = (EdlERP.Deudores.cmFacType)_oEntContext;
+            switch (TabName)
+            {
+                case "Tab0":
+                    DataContext = obj;
+                    break;
+                case "Tab1":
+                    DataContext = obj.Commercial;
+                    break;
+                case "Tab2":
+                    DataContext = obj.Accounting;
+                    break;
+                case "Tab3":
+                    DataContext = obj.Documents;
+                    break;
+                case "Tab4":
+                    DataContext = obj.Commission;
+                    break;
+            }
+        }
+        #endregion
+
+        public override void Debug()
+        {
+            EdlERP.Deudores.cmFacType obj = (EdlERP.Deudores.cmFacType)_oEntContext;
+        }
     }
 }
 

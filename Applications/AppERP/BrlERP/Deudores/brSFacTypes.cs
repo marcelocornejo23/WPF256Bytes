@@ -90,13 +90,44 @@ namespace BrlERP.Deudores
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
-                    oEntity.InvTypeID = Convert.ToInt32(dr["InvTypeID"].ToString());
-                    oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
-                    oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+
+                    oEntity.InvTypeID = Convert.ToInt32(dr["InvTypeID"].ToString());
+                    oEntity.FacComID = Convert.ToInt32(dr["FacComID"].ToString());
+                    oEntity.FacAccID = Convert.ToInt32(dr["FacAccID"].ToString());
+                    oEntity.FacDocID = Convert.ToInt32(dr["FacDocID"].ToString());
+                    oEntity.FacSalID = Convert.ToInt32(dr["FacSalID"].ToString());
+
+                    oEntity.Commercial.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
+                    oEntity.Commercial.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.Commercial.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
+                    oEntity.Commercial.PayMethName = dr["PayMethName"].ToString().Trim();
+                    oEntity.Commercial.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
+                    oEntity.Commercial.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
+                    oEntity.Commercial.DiscExp = Bdl256.fnHelper.ConvertToDecimal(dr["DiscExp"]);
+                    oEntity.Commercial.DaysFin = Bdl256.fnHelper.ConvertToInt32(dr["DaysFin"]);
+                    oEntity.Commercial.DiscFin = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFin"]);
+                    oEntity.Commercial.FDiscount = Bdl256.fnHelper.ConvertToBool(dr["FDiscount"]);
+                    oEntity.Commercial.Discount1 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount1"]);
+                    oEntity.Commercial.Discount2 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount2"]);
+                    oEntity.Commercial.DiscountG = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
+
+                    oEntity.Documents.DocTypeID= Bdl256.fnHelper.ConvertToInt32(dr["DocTypeID"]);
+                    oEntity.Documents.InvCopies= Bdl256.fnHelper.ConvertToInt32(dr["InvCopies"]);
+                    oEntity.Documents.InvCopDif = Bdl256.fnHelper.ConvertToInt32(dr["InvCopDif"]);
+                    oEntity.Documents.NoteDoc = dr["NoteDoc"].ToString().Trim();
+
+                    oEntity.Accounting.ConceptoID= Convert.ToInt32(dr["ConceptoID"].ToString());
+                    oEntity.Accounting.AccAcrID = dr["AccAcrID"].ToString().Trim();
+                    oEntity.Accounting.AccAcrName = dr["AccAcrName"].ToString().Trim();
+
+                    oEntity.Commission.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
+                    oEntity.Commission.PerSale = Bdl256.fnHelper.ConvertToDecimal(dr["PerSale"]);
+                    oEntity.Commission.PerPaid = Bdl256.fnHelper.ConvertToDecimal(dr["PerPaid"]);
+
                     oEntities.Add(oEntity);
                 }
             }
@@ -105,6 +136,62 @@ namespace BrlERP.Deudores
                 throw ex;
             }
             return oEntities.Count;
+        }
+        #endregion
+
+        #region AddData
+        public new string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalERP.Deudores.daFacTypes oDal = new DalERP.Deudores.daFacTypes();
+            string RetVal = "";
+            try
+            {
+                EdlERP.Deudores.cmFacType obj = (EdlERP.Deudores.cmFacType)oEntity;
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathFacCommercial = XmlPath + "/cmFacCommercial";
+                string XmlPathFacAccounting = XmlPath + "/cmFacAccounting";
+                string XmlPathFacDocuments = XmlPath + "/cmFacDocuments";
+                string XmlPathFacCommission = XmlPath + "/cmFacCommission";
+                RetVal = oDal.AddData(XmlPath, XmlEntity,
+                    XmlPathFacCommercial, XmlPathFacAccounting,
+                    XmlPathFacDocuments, XmlPathFacCommission, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region UpdData
+        public new int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalERP.Deudores.daFacTypes oDal = new DalERP.Deudores.daFacTypes();
+            int Flag = -1;
+            try
+            {
+                EdlERP.Deudores.cmFacType obj = (EdlERP.Deudores.cmFacType)oEntity;
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathFacCommercial = XmlPath + "/cmFacCommercial";
+                string XmlPathFacAccounting = XmlPath + "/cmFacAccounting";
+                string XmlPathFacDocuments = XmlPath + "/cmFacDocuments";
+                string XmlPathFacCommission = XmlPath + "/cmFacCommission";
+                Flag = oDal.UpdData(XmlPath, XmlEntity,
+                    XmlPathFacCommercial, XmlPathFacAccounting,
+                    XmlPathFacDocuments, XmlPathFacCommission, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return Flag;
         }
         #endregion
     }

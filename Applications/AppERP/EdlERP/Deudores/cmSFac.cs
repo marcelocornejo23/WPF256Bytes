@@ -5,8 +5,25 @@ using System.Text;
 
 namespace EdlERP.Deudores
 {
-    public class cmFacComercial : Edl256.cmBaseINPC
+    public class cmFacCommercial : Edl256.cmBaseINPC
     {
+        #region ID
+        private int _faccomid;
+        private string _name;
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int FacComID
+        {
+            get { return _faccomid; }
+            set { _faccomid = value; RaisePropertyChanged("FacComID"); }
+        }
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        #endregion
+
         #region Fields
         private int _paytypeid;
         private string _paytypename;
@@ -94,12 +111,35 @@ namespace EdlERP.Deudores
 
     public class cmFacAccounting: Edl256.cmBaseINPC
     {
+        #region ID
+        private int _facaccid;
+        private string _name;
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int FacAccID
+        {
+            get { return _facaccid; }
+            set { _facaccid = value; RaisePropertyChanged("FacAccID"); }
+        }
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        #endregion
+
         #region Fields
+        private int _conceptoid;
         private string _accacrid;
         private string _accacrname;
         #endregion
 
         #region Properties
+        public int ConceptoID
+        {
+            get { return _conceptoid; }
+            set { _conceptoid = value; RaisePropertyChanged("ConceptoID"); }
+        }
         public string AccAcrID
         {
             get { return _accacrid; }
@@ -115,6 +155,23 @@ namespace EdlERP.Deudores
 
     public class cmFacDocuments : Edl256.cmBaseINPC
     {
+        #region ID
+        private int _facdocid;
+        private string _name;
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int FacDocID
+        {
+            get { return _facdocid; }
+            set { _facdocid = value; RaisePropertyChanged("FacDocID"); }
+        }
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        #endregion
+
         #region Fields
         private int _doctypeid;
         private int _invcopies;
@@ -145,8 +202,25 @@ namespace EdlERP.Deudores
         }
         #endregion
     }
-    public class cmFacComission: Edl256.cmBaseINPC
+    public class cmFacCommission: Edl256.cmBaseINPC
     {
+        #region ID
+        private int _facsalid;
+        private string _name;
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int FacSalID
+        {
+            get { return _facsalid; }
+            set { _facsalid = value; RaisePropertyChanged("FacSalID"); }
+        }
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        #endregion
+
         #region Fields
         private int _spersonid;
         private decimal _persale;
@@ -170,5 +244,91 @@ namespace EdlERP.Deudores
             set { _perpaid = value; RaisePropertyChanged("PerPaid"); }
         }
         #endregion
+    }
+
+    public class cmFacType : Edl256.cmCRUD
+    {
+        #region ID
+        private int _factypeid;
+        private string _name;
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int FacTypeID
+        {
+            get { return _factypeid; }
+            set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
+        }
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        #endregion
+
+        #region Fields
+        private int _invtypeid;
+        private int _faccomid;
+        private int _facaccid;
+        private int _facdocid;
+        private int _facsalid;
+        private bool? _active;
+        private bool? _enabled;
+        #endregion
+
+        #region Properties
+        public int InvTypeID
+        {
+            get { return _invtypeid; }
+            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
+        }
+        public int FacComID
+        {
+            get { return _faccomid; }
+            set { _faccomid = value; RaisePropertyChanged("FacComID"); }
+        }
+        public int FacAccID
+        {
+            get { return _facaccid; }
+            set { _facaccid = value; RaisePropertyChanged("FacAccID"); }
+        }
+        public int FacDocID
+        {
+            get { return _facdocid; }
+            set { _facdocid = value; RaisePropertyChanged("FacDocID"); }
+        }
+        public int FacSalID
+        {
+            get { return _facsalid; }
+            set { _facsalid = value; RaisePropertyChanged("FacSalID"); }
+        }
+        public bool? Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public bool? Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
+        }
+        #endregion
+
+        public cmFacCommercial Commercial = new cmFacCommercial();
+        public cmFacAccounting Accounting = new cmFacAccounting();
+        public cmFacDocuments Documents = new cmFacDocuments();
+        public cmFacCommission Commission = new cmFacCommission();
     }
 }

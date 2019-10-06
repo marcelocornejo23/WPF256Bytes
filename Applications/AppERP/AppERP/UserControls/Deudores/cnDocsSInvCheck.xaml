@@ -150,7 +150,7 @@
                     cntTabOrder="5" cntMargin="260,0,0,0"
                     valBinding="True" cntIsRequired="True" 
                     Style="{DynamicResource wpfDateStyle}"/>
-                <local:ccCboConcepto Grid.Row="2" x:Name="Concepto" 
+                <local:ccCboConceptos Grid.Row="2" x:Name="Concepto" 
                     Key="Concepto:" valBinding="True"
                     lblWidth="75" valWidth="140" cntIsEnabled="False"
                     Style="{DynamicResource LbvComboBoxStyle}"/>

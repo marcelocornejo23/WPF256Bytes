@@ -104,26 +104,18 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.TBankID,a.BankID,a.CityID,BankName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
+		Select a.TBankID,a.BankID,a.CityID,a.BankName,a.CityName,a.ProvCode,
 			a.CheckNum,a.CheckDate,a.Amount,a.Hsa,a.Own,
-			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
-			a.CurrencyID,Currency=isnull(d.Currency,''),
-			CurrencyName=isnull(d.Name,''),
+			a.AccountID,a.AccountName,a.CurrencyID,a.Currency,a.CurrencyName,
 			IsLocked=case when @DocTyp in ('RE','IV') and a.DocIDO<>0 then 1 
 				when a.DocIDB<>0 then 1 else 0 end,
 			MsgLocked=case when @DocTyp in ('RE','IV') and a.DocIDO<>0 
-				then isnull(z.Doc,'')+' '+Convert(nvarchar(MAX), a.UpdDate, 3)
+				then isnull(a.DocO,'')+' '+Convert(nvarchar(MAX), a.UpdDate, 3)
 				when a.DocIDB>0 then 'CBX'+
 				Right('00000000'+Convert(varchar(8),a.DocIDB),8)+' '+
 				Convert(nvarchar(MAX), a.BankDate, 3)
 				else '' end
-			From [fin].[CheckTBook] a
-			Left Outer Join [fin].[Banks] b On a.BankID=b.BankID
-			Left Outer Join [gen].[Cities] c On a.CityID=c.CityID
-			Left Outer Join [fin].[Currencies] d On a.CurrencyID=d.CurrencyID
-			Left Outer Join [acc].[Accounts] e On d.AccountID=e.AccountID
-			Left Outer Join [gen].[Documents] z On a.DocIDO=z.DocID
+			From [fin].[vCheckTBook] a
 			Where (a.DocIDI=@DocID and @DocTyp in ('RE','IV')) or 
 				(a.DocIDO=@DocID and @DocTyp in ('OP','PG','DP'))
 		Set @Flag=@@Rowcount
@@ -149,21 +141,16 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.TBankID,a.BankID,a.CityID,BankName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
+		Select a.TBankID,a.BankID,a.CityID,a.BankName,
+			a.CityName,a.ProvCode,
 			a.CheckNum,a.CheckDate,a.Amount,a.Hsa,a.Own,
-			AccountID=isnull(d.AccountID,''),AccountName=isnull(e.Name,''),
-			a.CurrencyID,Currency=isnull(d.Currency,''),
-			CurrencyName=isnull(d.Name,''),MsgInvalid=isnull(z.Doc,''),
+			a.AccountID,a.AccountName,
+			a.CurrencyID,a.Currency,a.CurrencyName,
+			MsgInvalid=DocI,
 			CustomerID=case when isnull(f.CustomerID,0)=0 
 				then a.CustomerID else f.CustomerID end
-			From [fin].[CheckTBook] a
-			Left Outer Join [fin].[Banks] b On a.BankID=b.BankID
-			Left Outer Join [gen].[Cities] c On a.CityID=c.CityID
-			Left Outer Join [fin].[Currencies] d On a.CurrencyID=d.CurrencyID
-			Left Outer Join [acc].[Accounts] e On d.AccountID=e.AccountID
+			From [fin].[vCheckTBook] a
 			Left Outer Join [sal].[Payments] f On a.DocIDI=f.DocID
-			Left Outer Join [gen].[Documents] z On a.DocIDI=z.DocID
 			Where a.BankID=@BankID and a.CityID=@CityID
 				and a.CheckNum=@CheckNum
 				and a.CurrencyID=@CurrencyID

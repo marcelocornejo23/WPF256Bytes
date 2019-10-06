@@ -26,7 +26,7 @@ namespace EdlERP.Deudores
         public string AccAcrName { get; set; }
         public int OrdNum { get; set; }
     }
-    public class cmFacType : Edl256.cmCRUD
+    public class xcmFacType : Edl256.cmCRUD
     {
         private int _factypeid;
         private string _name;
