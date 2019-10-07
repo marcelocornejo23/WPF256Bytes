@@ -22,8 +22,8 @@ namespace DalERP.Deudores
 
         #region AddData
         public string AddData(string XmlPath, string XmlEntity, 
-            string XmlPathFacCommercial, string XmlPathFacAccounting,
-            string XmlPathFacDocuments, string XmlPathFacCommission, 
+            string XmlPathCommercial, string XmlPathAccounting,
+            string XmlPathDocuments, string XmlPathCommission, 
             string UserLog)
         {
             string RetVal = "";
@@ -36,10 +36,10 @@ namespace DalERP.Deudores
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
-                oCmd.Parameters.Add("@XmlPathFacCommercial", SqlDbType.VarChar).Value = XmlPathFacCommercial;
-                oCmd.Parameters.Add("@XmlPathFacAccounting", SqlDbType.VarChar).Value = XmlPathFacAccounting;
-                oCmd.Parameters.Add("@XmlPathFacDocuments", SqlDbType.VarChar).Value = XmlPathFacDocuments;
-                oCmd.Parameters.Add("@XmlPathFacCommission", SqlDbType.VarChar).Value = XmlPathFacCommission;
+                oCmd.Parameters.Add("@XmlPathCommercial", SqlDbType.VarChar).Value = XmlPathCommercial;
+                oCmd.Parameters.Add("@XmlPathAccounting", SqlDbType.VarChar).Value = XmlPathAccounting;
+                oCmd.Parameters.Add("@XmlPathDocuments", SqlDbType.VarChar).Value = XmlPathDocuments;
+                oCmd.Parameters.Add("@XmlPathCommission", SqlDbType.VarChar).Value = XmlPathCommission;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
                 parRetVal.Direction = ParameterDirection.Output;
@@ -76,8 +76,8 @@ namespace DalERP.Deudores
 
         #region UpdData
         public int UpdData(string XmlPath, string XmlEntity,
-            string XmlPathFacCommercial, string XmlPathFacAccounting,
-            string XmlPathFacDocuments, string XmlPathFacCommission,
+            string XmlPathCommercial, string XmlPathAccounting,
+            string XmlPathDocuments, string XmlPathCommission,
             string UserLog)
         {
             int Flag = -1;
@@ -89,10 +89,10 @@ namespace DalERP.Deudores
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
-                oCmd.Parameters.Add("@XmlPathFacCommercial", SqlDbType.VarChar).Value = XmlPathFacCommercial;
-                oCmd.Parameters.Add("@XmlPathFacAccounting", SqlDbType.VarChar).Value = XmlPathFacAccounting;
-                oCmd.Parameters.Add("@XmlPathFacDocuments", SqlDbType.VarChar).Value = XmlPathFacDocuments;
-                oCmd.Parameters.Add("@XmlPathFacCommission", SqlDbType.VarChar).Value = XmlPathFacCommission;
+                oCmd.Parameters.Add("@XmlPathCommercial", SqlDbType.VarChar).Value = XmlPathCommercial;
+                oCmd.Parameters.Add("@XmlPathAccounting", SqlDbType.VarChar).Value = XmlPathAccounting;
+                oCmd.Parameters.Add("@XmlPathDocuments", SqlDbType.VarChar).Value = XmlPathDocuments;
+                oCmd.Parameters.Add("@XmlPathCommission", SqlDbType.VarChar).Value = XmlPathCommission;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

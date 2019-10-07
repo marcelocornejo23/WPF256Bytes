@@ -273,6 +273,7 @@ namespace EdlERP.Deudores
         private int _facsalid;
         private bool? _active;
         private bool? _enabled;
+        private bool? _limcredctr;
         #endregion
 
         #region Properties
@@ -323,6 +324,11 @@ namespace EdlERP.Deudores
                 }
                 return retval;
             }
+        }
+        public bool? LimCredCtr
+        {
+            get { return _limcredctr; }
+            set { _limcredctr = value; RaisePropertyChanged("LimCredCtr"); }
         }
         #endregion
 
