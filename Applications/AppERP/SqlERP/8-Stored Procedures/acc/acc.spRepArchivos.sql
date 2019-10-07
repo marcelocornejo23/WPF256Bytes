@@ -31,7 +31,7 @@ As
 Begin
 	Begin Try
 		Select c.Doc,c.CbteTipo,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
-			c.DocDate,Tasa,e.AfipCode,
+			c.DocDate,RegDate=c.DocDate,Tasa,e.AfipCode,
 			AmountGrav=case when c.Doc='NC' then a.AmountGrav*-1 else a.AmountGrav end,
 			AmountTax=case when c.Doc='NC' then a.AmountTax*-1 else a.AmountTax end,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
@@ -67,7 +67,7 @@ As
 Begin
 	Begin Try
 		Select c.Doc,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
-			c.DocDate,e.AfipCode,
+			c.DocDate,c.RegDate,e.AfipCode,
 			AmountTax=case when c.Doc='NC' then a.AmountTax*-1 else a.AmountTax end,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FrePerAct,Aplicativo=z.AppPerAct
@@ -107,7 +107,7 @@ As
 Begin
 	Begin Try
 		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
-			c.DocDate,a.AmountGrav,a.Tasa,a.AmountTax,e.AfipCode,
+			c.DocDate,RegDate=c.DocDate,a.AmountGrav,a.Tasa,a.AmountTax,e.AfipCode,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetPas,Aplicativo=z.AppRetPas,
 			CerPto=isnull(f.DocPto,0),CerNum=isnull(f.DocNum,0)
@@ -140,7 +140,7 @@ As
 Begin
 	Begin Try
 		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
-			c.DocDate,a.AmountTax,e.AfipCode,
+			c.DocDate,RegDate=c.DocDate,a.AmountTax,e.AfipCode,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetAct,Aplicativo=z.AppRetAct,
 			CerPto=isnull(f.DocPto,0),CerNum=isnull(f.DocNum,0)
@@ -180,7 +180,8 @@ Begin
 		Declare @TaxID int=(Select Top 1 TaxID From [acc].[Taxes]
 			Where TaxGroupID=4 and TaxTypeID=9)
 		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
-			c.DocDate,b.AmountGrav,a.Tasa,AmountTax=a.AmountRet,AfipCode='',
+			c.DocDate,RegDate=c.DocDate,b.AmountGrav,a.Tasa,
+			AmountTax=a.AmountRet,AfipCode='',
 			d.IvaID,a.GciaTypeID,a.GciaInscID,
 			Frecuencia='M',Aplicativo='Sicore',
 			CerPto=a.DocPto,CerNum=a.DocNum

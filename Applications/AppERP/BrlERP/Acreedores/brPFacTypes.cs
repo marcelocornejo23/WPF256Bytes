@@ -36,27 +36,25 @@ namespace BrlERP.Acreedores
         #endregion
     }
 
-    public class brFacTypeSupp
+    public class brFacTypeEnt
     {
         #region GetList
-        public List<EdlERP.Acreedores.enFacTypeSupp> GetList(int EntityID, string UserLog)
+        public List<EdlERP.Acreedores.enFacTypeEnt> GetList(int EntityID, string UserLog)
         {
-            List<EdlERP.Acreedores.enFacTypeSupp> oEntities = new List<EdlERP.Acreedores.enFacTypeSupp>();
+            List<EdlERP.Acreedores.enFacTypeEnt> oEntities = new List<EdlERP.Acreedores.enFacTypeEnt>();
             try
             {
-                DalERP.Acreedores.daFacTypeSupp oDal = new DalERP.Acreedores.daFacTypeSupp();
+                DalERP.Acreedores.daFacTypeEnt oDal = new DalERP.Acreedores.daFacTypeEnt();
                 DataTable dt = oDal.GetList(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Acreedores.enFacTypeSupp oEntity = new EdlERP.Acreedores.enFacTypeSupp();
+                    EdlERP.Acreedores.enFacTypeEnt oEntity = new EdlERP.Acreedores.enFacTypeEnt();
                     oEntity.FacTypeID = Convert.ToInt32(dr["FacTypeID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.IsDefault = Bdl256.fnHelper.ConvertToBool(dr["IsDefault"]);
                     oEntity.InvTypeID = Convert.ToInt32(dr["InvTypeID"].ToString());
                     oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
-                    oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
-                    oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
                     oEntity.OrdNum = Convert.ToInt32(dr["OrdNum"].ToString());
                     oEntities.Add(oEntity);
                 }
@@ -115,6 +113,7 @@ namespace BrlERP.Acreedores
                     #region FacAccounting
                     oEntity.FacAccID = Convert.ToInt32(dr["FacAccID"].ToString());
                     oEntity.GciaTypeID = Convert.ToInt32(dr["GciaTypeID"].ToString());
+                    oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
                     oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
                     #endregion
@@ -181,6 +180,7 @@ namespace BrlERP.Acreedores
                     EdlERP.Acreedores.cmFacAccounting oEntity = new EdlERP.Acreedores.cmFacAccounting();
                     oEntity.FacAccID = Convert.ToInt32(dr["FacAccID"].ToString());
                     oEntity.GciaTypeID = Convert.ToInt32(dr["GciaTypeID"].ToString());
+                    oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
                     oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
                     oEntities.Add(oEntity);

@@ -365,28 +365,28 @@ namespace Edl256
         public static string DateToYYMM(DateTime Date)
         {
             string retval = "";
-            if (Date.Year > 2001)
+            if (Date.Year >= 2001)
                 retval = StrZero(Date.Year, 4).Substring(2, 2) + StrZero(Date.Month, 2);
             return retval;
         }
         public static string DateToDDMMYY(DateTime Date)
         {
             string retval = "";
-            if (Date.Year > 2001)
+            if (Date.Year >= 2001)
                 retval = StrZero(Date.Day, 2) + StrZero(Date.Month, 2) + StrZero(Date.Year, 4).Substring(2, 2);
             return retval;
         }
         public static string DateToDDMMYYYY(DateTime Date)
         {
             string retval = "";
-            if (Date.Year > 2001)
+            if (Date.Year >= 2001)
                 retval = StrZero(Date.Day, 2) + StrZero(Date.Month, 2) + StrZero(Date.Year, 4);
             return retval;
         }
         public static string DateToYYYYMMDD(DateTime Date)
         {
             string retval = "";
-            if (Date.Year > 2001)
+            if (Date.Year >= 2001)
                 retval = StrZero(Date.Year, 4) + StrZero(Date.Month, 2) + StrZero(Date.Day, 2);
             return retval;
         }
@@ -404,7 +404,7 @@ namespace Edl256
         public static string DateToDD_MM_YY(DateTime Date)
         {
             string retval = "";
-            if (Date != null && Date.Year > 2001)
+            if (Date != null && Date.Year >= 2001)
                 retval = StrZero(Date.Day, 2) + "/" + StrZero(Date.Month, 2) + "/" + StrZero(Date.Year, 4).Substring(2, 2);
             return retval;
         }

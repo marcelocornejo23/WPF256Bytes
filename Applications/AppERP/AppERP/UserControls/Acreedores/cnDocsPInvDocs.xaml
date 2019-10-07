@@ -47,7 +47,7 @@
             CntChild="AppERP.cnEntSupplierDet,AppERP"           
             HorizontalAlignment="Left" VerticalAlignment="Top"/>
 
-        <local:ccCboPFacTypeSupp Grid.Row="1" x:Name="FacTypeID" 
+        <local:ccCboPFacTypeEnt Grid.Row="1" x:Name="FacTypeID" 
                     Key="Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
                     valWidth="165" 
@@ -55,7 +55,7 @@
                     RaiseValueChanged="FacTypeID_RaiseValueChanged"     
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-        <local:ccCboPInvTypeSupp Grid.Row="2" x:Name="InvTypeID" 
+        <local:ccCboPInvTypeEnt Grid.Row="2" x:Name="InvTypeID" 
                     Key="Tipo:" cntTabOrder="2"
                     valBinding="true" cntIsRequired="true" 
                     cntIsReadOnly="True"

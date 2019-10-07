@@ -106,11 +106,11 @@ GO
 
 
 
-Insert Into sal.FacTypeCust
-	(CustomerID,FacTypeID,Active,AccAcrID,OrdNum)
-	Select a.CustomerID,a.FacTypeID,0,'',99
+Insert Into sal.FacTypeEnt
+	(EntityID,FacTypeID,Active,OrdNum)
+	Select a.CustomerID,a.FacTypeID,0,99
 		From sal.Invoices a
-		Left Outer Join sal.FacTypeCust b On a.CustomerID=b.CustomerID
+		Left Outer Join sal.FacTypeEnt b On a.CustomerID=b.EntityID
 			and a.FacTypeID=b.FacTypeID
 		Where b.CustomerID is null
 		Group By a.CustomerID,a.FacTypeID

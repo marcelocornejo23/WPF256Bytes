@@ -174,8 +174,8 @@
     <None Include="6-Views\qms\qms.vComplaintDocs.sql" />
     <None Include="6-Views\qms\qms.vTicketDocs.sql" />
     <None Include="9-Data\00-Menu\08-MenuCalidad.sql" />
-    <None Include="6-Views\pur\pur.vInvTypeSupp.sql" />
-    <None Include="6-Views\sal\sal.vInvTypeCust.sql" />
+    <None Include="6-Views\pur\pur.vInvTypeEnt.sql" />
+    <None Include="6-Views\sal\sal.vInvTypeEnt.sql" />
     <None Include="x-Testing\Auditoria.sql" />
     <None Include="6-Views\sal\sal.vAdmDocTypes.sql" />
     <None Include="2-Tables\fin\fin.tbBankBook.sql" />

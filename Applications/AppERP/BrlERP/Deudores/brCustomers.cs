@@ -271,24 +271,63 @@ namespace BrlERP
         #endregion
 
         #region GetFacTypes
-        public void GetFacTypes(Edl256.FullObservableCollection<EdlERP.dgFacTypeCust> oCollection, int EntityID, string UserLog)
+        public void GetFacTypes(Edl256.FullObservableCollection<EdlERP.Deudores.dgFacTypeEnt> oCollection, int EntityID, string UserLog)
         {
             DalERP.daCustomers oDal = new DalERP.daCustomers();
             try
             {
-                Edl256.FullObservableCollection<EdlERP.dgFacTypeCust> oEntities = new Edl256.FullObservableCollection<EdlERP.dgFacTypeCust>();
+                Edl256.FullObservableCollection<EdlERP.Deudores.dgFacTypeEnt> oEntities = new Edl256.FullObservableCollection<EdlERP.Deudores.dgFacTypeEnt>();
                 DataTable dt = oDal.GetFacTypes(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.dgFacTypeCust oEntity = new EdlERP.dgFacTypeCust();
+                    EdlERP.Deudores.dgFacTypeEnt oEntity = new EdlERP.Deudores.dgFacTypeEnt();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.FacTypeID = Bdl256.fnHelper.ConvertToInt32(dr["FacTypeID"]);
                     oEntity.FacTypeName = dr["FacTypeName"].ToString().Trim();
-                    oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
-                    oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
+                    oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.IsDefault = Bdl256.fnHelper.ConvertToBool(dr["IsDefault"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
+
+                    #region FacCommercial
+                    oEntity.FacComID = Convert.ToInt32(dr["FacComID"].ToString());
+                    oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
+                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                    oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
+                    oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
+                    oEntity.DiscExp = Bdl256.fnHelper.ConvertToDecimal(dr["DiscExp"]);
+                    oEntity.DaysFin = Bdl256.fnHelper.ConvertToInt32(dr["DaysFin"]);
+                    oEntity.DiscFin = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFin"]);
+                    oEntity.FDiscount = Bdl256.fnHelper.ConvertToBool(dr["FDiscount"]);
+                    oEntity.Discount1 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount1"]);
+                    oEntity.Discount2 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount2"]);
+                    oEntity.DiscountG = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
+                    #endregion
+
+                    #region FacAccounting
+                    oEntity.FacAccID = Convert.ToInt32(dr["FacAccID"].ToString());
+                    oEntity.ConceptoID = Convert.ToInt32(dr["ConceptoID"].ToString());
+                    oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
+                    oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
+                    #endregion
+
+                    #region FacDocuments
+                    oEntity.FacDocID = Convert.ToInt32(dr["FacDocID"].ToString());
+                    oEntity.DocTypeID = Bdl256.fnHelper.ConvertToInt32(dr["DocTypeID"]);
+                    oEntity.InvCopies = Bdl256.fnHelper.ConvertToInt32(dr["InvCopies"]);
+                    oEntity.InvCopDif = Bdl256.fnHelper.ConvertToInt32(dr["InvCopDif"]);
+                    oEntity.NoteDoc = dr["NoteDoc"].ToString().Trim();
+                    #endregion
+
+                    #region FacCommission
+                    oEntity.FacSalID = Convert.ToInt32(dr["FacSalID"].ToString());
+                    oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
+                    oEntity.PerSale = Bdl256.fnHelper.ConvertToDecimal(dr["PerSale"]);
+                    oEntity.PerPaid = Bdl256.fnHelper.ConvertToDecimal(dr["PerPaid"]);
+                    #endregion
+
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.OrdNum));
@@ -412,7 +451,7 @@ namespace BrlERP
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
                 string XmlPathAdmDocs = XmlPath + "/AdmDocs/dgAdmDocCust";
-                string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeCust";
+                string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeEnt";
                 string XmlPathPercepcionesIB = XmlPath + "/PercepcionesIB/dgPercepcionesIBCust";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
@@ -442,7 +481,7 @@ namespace BrlERP
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
                 string XmlPathAdmDocs = XmlPath + "/AdmDocs/dgAdmDocCust";
-                string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeCust";
+                string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeEnt";
                 string XmlPathPercepcionesIB = XmlPath + "/PercepcionesIB/dgPercepcionesIBCust";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";

@@ -115,6 +115,7 @@ namespace EdlERP.Contabilidad
         private int _gciatypeid;
         private int _gciainscid;
         private DateTime _docdate;
+        private DateTime _regdate;
         private decimal _amountgrav;
         private decimal _tasa;
         private decimal _amounttax;
@@ -188,10 +189,16 @@ namespace EdlERP.Contabilidad
         public DateTime DocDate
         {
             get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+
+        public DateTime RegDate
+        {
+            get { return _regdate; }
             set
             {
-                _docdate = value;
-                RaisePropertyChanged("DocDate");
+                _regdate = value;
+                RaisePropertyChanged("RegDate");
                 RaisePropertyChanged("Periodo");
             }
         }
@@ -220,8 +227,8 @@ namespace EdlERP.Contabilidad
         {
             get
             {
-                string RetVal = Edl256.Helper.DateToYYYYMMDD(DocDate);
-                RetVal = RetVal.Substring(0, 6) + (Frecuecia == "M" ? "00" : (DocDate.Day < 16 ? "01" : "02"));
+                string RetVal = Edl256.Helper.DateToYYYYMMDD(RegDate);
+                RetVal = RetVal.Substring(0, 6) + (Frecuecia == "M" ? "00" : (RegDate.Day < 16 ? "01" : "02"));
                 return RetVal;
             }
         }

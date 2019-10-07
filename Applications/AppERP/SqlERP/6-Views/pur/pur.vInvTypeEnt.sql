@@ -1,0 +1,12 @@
+﻿IF EXISTS(SELECT 1 from sys.views where name='vInvTypeEnt' and type='v')
+	DROP VIEW [pur].[vInvTypeEnt]
+GO
+
+Create View [pur].[vInvTypeEnt]
+As
+	Select b.InvTypeID,a.EntityID
+		From [pur].[FacTypeEnt] a
+		Left Outer Join [pur].[FacTypes] b On a.FacTypeID=b.FacTypeID
+		Where a.Active=1
+		Group By b.InvTypeID,a.EntityID
+GO

@@ -36,27 +36,25 @@ namespace BrlERP.Deudores
         #endregion
     }
 
-    public class brFacTypeCust
+    public class brFacTypeEnt
     {
         #region GetList
-        public List<EdlERP.Deudores.enFacTypeCust> GetList(int EntityID, string UserLog)
+        public List<EdlERP.Deudores.enFacTypeEnt> GetList(int EntityID, string UserLog)
         {
-            List<EdlERP.Deudores.enFacTypeCust> oEntities = new List<EdlERP.Deudores.enFacTypeCust>();
+            List<EdlERP.Deudores.enFacTypeEnt> oEntities = new List<EdlERP.Deudores.enFacTypeEnt>();
             try
             {
-                DalERP.Deudores.daFacTypeCust oDal = new DalERP.Deudores.daFacTypeCust();
+                DalERP.Deudores.daFacTypeEnt oDal = new DalERP.Deudores.daFacTypeEnt();
                 DataTable dt = oDal.GetList(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Deudores.enFacTypeCust oEntity = new EdlERP.Deudores.enFacTypeCust();
+                    EdlERP.Deudores.enFacTypeEnt oEntity = new EdlERP.Deudores.enFacTypeEnt();
                     oEntity.FacTypeID = Convert.ToInt32(dr["FacTypeID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.IsDefault = Bdl256.fnHelper.ConvertToBool(dr["IsDefault"]);
                     oEntity.InvTypeID = Convert.ToInt32(dr["InvTypeID"].ToString());
                     oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
-                    oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
-                    oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
                     oEntity.OrdNum = Convert.ToInt32(dr["OrdNum"].ToString());
                     oEntities.Add(oEntity);
                 }

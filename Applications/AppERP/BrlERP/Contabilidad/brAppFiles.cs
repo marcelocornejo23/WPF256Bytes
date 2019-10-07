@@ -50,6 +50,7 @@ namespace BrlERP.Contabilidad
                     EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
                     oEntity.FileTypeName = FileTypeName;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
@@ -89,6 +90,7 @@ namespace BrlERP.Contabilidad
                     EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
                     oEntity.FileTypeName = FileTypeName;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
                     oEntity.Doc = dr["Doc"].ToString().Trim();
@@ -136,6 +138,7 @@ namespace BrlERP.Contabilidad
                     EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
                     oEntity.FileTypeName = FileTypeName;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
@@ -177,6 +180,7 @@ namespace BrlERP.Contabilidad
                     EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
                     oEntity.FileTypeName = FileTypeName;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
@@ -219,6 +223,7 @@ namespace BrlERP.Contabilidad
                     EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
                     oEntity.FileTypeName = FileTypeName;
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);

@@ -63,7 +63,7 @@
                 <cc:ccLblTextBlock Grid.Row="0" Width="0"
                     Style="{DynamicResource LbvTextBlockStyle}"/>
                 
-                <local:ccCboSFacTypeCust Grid.Row="1" x:Name="FacTypeID" 
+                <local:ccCboSFacTypeEnt Grid.Row="1" x:Name="FacTypeID" 
                     Key="Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
                     valWidth="165" 
@@ -71,7 +71,7 @@
                     RaiseValueChanged="FacTypeID_RaiseValueChanged"     
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <local:ccCboSInvTypeCust Grid.Row="2" x:Name="InvTypeID" 
+                <local:ccCboSInvTypeEnt Grid.Row="2" x:Name="InvTypeID" 
                     Key="Tipo:" cntTabOrder="2"
                     valBinding="true" cntIsRequired="true" 
                     cntIsReadOnly="True"

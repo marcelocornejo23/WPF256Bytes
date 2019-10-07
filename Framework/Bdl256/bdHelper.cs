@@ -544,7 +544,7 @@ namespace Bdl256
         public static string DateToMM_DD_YYYY(DateTime Date)
         {
             string retval = "";
-            if (Date.Year > 2001)
+            if (Date.Year >= 2001)
                 retval = StrZero(Date.Month, 2) + "/" + StrZero(Date.Day, 2) + "/" + StrZero(Date.Year, 4);
             return retval;
         }

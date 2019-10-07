@@ -46,20 +46,20 @@ namespace AppERP
         #endregion
     }
 
-    public class ccCboPInvTypeSupp : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboPInvTypeEnt : Wpf256.CustomControls.ccLblComboBox
     {
         #region UpdList
         public void UpdList(int EntityID, int InvTypeID, bool UpdList)
         {
-            BrlERP.Acreedores.brInvTypeSupp oBrl = new BrlERP.Acreedores.brInvTypeSupp();
+            BrlERP.Acreedores.brInvTypeEnt oBrl = new BrlERP.Acreedores.brInvTypeEnt();
             try
             {
-                List<EdlERP.Acreedores.enInvTypeSupp> oEntities = oBrl.GetList(EntityID, Wpf256.bcApplication._UserLog);
+                List<EdlERP.Acreedores.enInvTypeEnt> oEntities = oBrl.GetList(EntityID, Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlERP.Acreedores.enInvTypeSupp oEntity in oEntities.OrderBy(x => x.Name))
+                    foreach (EdlERP.Acreedores.enInvTypeEnt oEntity in oEntities.OrderBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
@@ -102,15 +102,15 @@ namespace AppERP
         #region UpdList
         public void UpdList(int EntityID, bool UpdList)
         {
-            BrlERP.Acreedores.brInvTypeSupp oBrl = new BrlERP.Acreedores.brInvTypeSupp();
+            BrlERP.Acreedores.brInvTypeEnt oBrl = new BrlERP.Acreedores.brInvTypeEnt();
             try
             {
-                List<EdlERP.Acreedores.enInvTypeSupp> oEntities = oBrl.GetList(EntityID, Wpf256.bcApplication._UserLog);
+                List<EdlERP.Acreedores.enInvTypeEnt> oEntities = oBrl.GetList(EntityID, Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlERP.Acreedores.enInvTypeSupp oEntity in oEntities.OrderBy(x => x.Name))
+                    foreach (EdlERP.Acreedores.enInvTypeEnt oEntity in oEntities.OrderBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {

@@ -63,30 +63,30 @@ Insert Into [sal].[Customers]
 Set Identity_Insert [sal].[Customers] Off
 GO
 
-Delete From sal.FacTypeCust
-Insert Into sal.FacTypeCust
-	(CustomerID,FacTypeID,Active,AccAcrID,OrdNum)
-	Select a.CustomerID,1,1,'',0
+Delete From sal.FacTypeEnt
+Insert Into sal.FacTypeEnt
+	(EntityID,FacTypeID,Active,OrdNum)
+	Select a.CustomerID,1,1,0
 		From sal.Customers a
 		Where a.CustomerID not in (19,39)
-Insert Into sal.FacTypeCust
-	(CustomerID,FacTypeID,Active,IsDefault,AccAcrID,OrdNum)
-	Values (19,2,1,1,'',0)
-Insert Into sal.FacTypeCust
-	(CustomerID,FacTypeID,Active,IsDefault,AccAcrID,OrdNum)
-	Values (19,3,1,0,'',0)
-Insert Into sal.FacTypeCust
-	(CustomerID,FacTypeID,Active,IsDefault,AccAcrID,OrdNum)
-	Values (19,4,1,0,'',0)
-Insert Into sal.FacTypeCust
-	(CustomerID,FacTypeID,Active,IsDefault,AccAcrID,OrdNum)
-	Values (39,3,1,1,'',0)
-Insert Into sal.FacTypeCust
-	(CustomerID,FacTypeID,Active,IsDefault,AccAcrID,OrdNum)
-	Values (39,2,1,0,'',0)
-Insert Into sal.FacTypeCust
-	(CustomerID,FacTypeID,Active,IsDefault,AccAcrID,OrdNum)
-	Values (39,4,1,0,'',0)
+Insert Into sal.FacTypeEnt
+	(EntityID,FacTypeID,Active,IsDefault,OrdNum)
+	Values (19,2,1,1,0)
+Insert Into sal.FacTypeEnt
+	(EntityID,FacTypeID,Active,IsDefault,OrdNum)
+	Values (19,3,1,0,0)
+Insert Into sal.FacTypeEnt
+	(EntityID,FacTypeID,Active,IsDefault,OrdNum)
+	Values (19,4,1,0,0)
+Insert Into sal.FacTypeEnt
+	(EntityID,FacTypeID,Active,IsDefault,OrdNum)
+	Values (39,3,1,1,0)
+Insert Into sal.FacTypeEnt
+	(EntityID,FacTypeID,Active,IsDefault,OrdNum)
+	Values (39,2,1,0,0)
+Insert Into sal.FacTypeEnt
+	(EntityID,FacTypeID,Active,IsDefault,OrdNum)
+	Values (39,4,1,0,0)
 GO	
 
 Delete From sal.CustomerTypes

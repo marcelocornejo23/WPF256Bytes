@@ -14,13 +14,16 @@ namespace EdlERP.Acreedores
     }
     #endregion
 
-    #region enInvTypeCust
-    public class enInvTypeSupp
+    #region enInvTypeEnt
+    public class enInvTypeEnt
     {
         public int InvTypeID { get; set; }
         public string Name { get; set; }
         public bool Active { get; set; }
     }
+    #endregion
+
+    #region cmInvType
     public class cmInvType : Edl256.cmCRUD
     {
         private int _invtypeid;
