@@ -27,6 +27,11 @@ namespace AppERP
             _oBrl = new BrlERP.Acreedores.brCrudFacTypes();
             InitializeComponent();
         }
+
+        public override void Debug()
+        {
+            EdlERP.Acreedores.cmFacType obj = (EdlERP.Acreedores.cmFacType)_oEntContext;
+        }
     }
 }
 

@@ -28,53 +28,6 @@ namespace AppERP
             InitializeComponent();
         }
 
-        #region TabFocus
-        public override void TabFocus()
-        {
-            EdlERP.Deudores.cmFacType obj = (EdlERP.Deudores.cmFacType)_oEntContext;
-            switch (TabName)
-            {
-                case "Tab0":
-                    DataContext = obj;
-                    break;
-                case "Tab1":
-                    DataContext = obj.Commercial;
-                    break;
-                case "Tab2":
-                    DataContext = obj.Accounting;
-                    break;
-                case "Tab3":
-                    DataContext = obj.Documents;
-                    break;
-                case "Tab4":
-                    DataContext = obj.Commission;
-                    break;
-            }
-        }
-        #endregion
-
-        #region ItemDetailShow
-        public override void ItemDetailShow()
-        {
-            EdlERP.Deudores.cmFacType obj = (EdlERP.Deudores.cmFacType)_oEntContext;
-            if (obj.FacTypeID != 0)
-            {
-                try
-                {
-                    BrlERP.Deudores.brCrudFacTypes oBrl = new BrlERP.Deudores.brCrudFacTypes();
-                    obj.Commercial = oBrl.GetCommercial(obj.FacComID, Wpf256.bcApplication._UserLog);
-                    obj.Accounting = oBrl.GetAccounting(obj.FacAccID, Wpf256.bcApplication._UserLog);
-                    obj.Documents = oBrl.GetDocuments(obj.FacDocID, Wpf256.bcApplication._UserLog);
-                    obj.Commission = oBrl.GetCommission(obj.FacSalID, Wpf256.bcApplication._UserLog);
-                }
-                catch (Exception exCmd)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                }
-            }
-        }
-        #endregion
-
         public override void Debug()
         {
             EdlERP.Deudores.cmFacType obj = (EdlERP.Deudores.cmFacType)_oEntContext;

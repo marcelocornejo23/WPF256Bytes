@@ -21,6 +21,22 @@ namespace DalERP.Acreedores
         }
     }
 
+    public class daFacCommercials : Bdl256.bdINPC
+    {
+        public daFacCommercials()
+        {
+            spGetData = "[pur].[uspGetCrudFacCommercials]";
+            spUpdData = "[pur].[uspUpdCrudFacCommercials]";
+        }
+    }
+    public class daFacAccounting : Bdl256.bdINPC
+    {
+        public daFacAccounting()
+        {
+            spGetData = "[pur].[uspGetCrudFacAccounting]";
+            spUpdData = "[pur].[uspUpdCrudFacAccounting]";
+        }
+    }
     public class daFacTypeSupp
     {
         #region GetList
@@ -62,4 +78,5 @@ namespace DalERP.Acreedores
         #endregion
     }
 }
+
 

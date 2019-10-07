@@ -7,9 +7,8 @@
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:erp="clr-namespace:AppERP"          
              mc:Ignorable="d" 
-             cntAllowBtnState="True" cntAllowBtnAudit="True"         
              cntPrimaryKey="FacTypeID" cntEmptyCondition="FacTypeID NOT IN (999)"
-             cntQueryOrder="Name"
+             cntQueryOrder="Name" cntAllowBtnState="True" cntAllowBtnAudit="True"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
         <TabControl x:Name="tabChildForm" Background="Transparent">
@@ -25,29 +24,28 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="FacTypeID" 
-                        cntTabOrder="1" 
+                        cntTabOrder="1" cntMargin="50,0,0,0"
                         valWidth="25" txtMaxLength="2"
                         txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
                         Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
                     <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
-                        cntTabOrder="2" cntMargin="240,0,0,0"
+                        cntTabOrder="2" cntMargin="290,0,0,0"
                         Style="{DynamicResource wpfActiveStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
                         Key="Nombre:" cntTabOrder="2"
-                        cntIsGridQuery="true" cntMargin="0,0,120,0"
+                        cntIsGridQuery="true" 
                         valWidth="200" txtCharacterCasing="Upper" 
                         cntIsRequired="true" txtMaxLength="30"        
-                        valBinding="True"      
+                        valBinding="True" cntMargin="50,0,120,0"     
                         Style="{DynamicResource LbvTextBoxStyle}"/>
                     <erp:ccCboPInvTypes Grid.Row="3" x:Name="InvTypeID" 
                         Key="Tipo de Compra:" cntTabOrder="4"
-                        valBinding="true" 
-                        valWidth="200"
-                        cntIsRequired="true"
+                        valBinding="true" cntIsRequired="true"
+                        valWidth="200" cntMargin="50,0,0,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                 </Grid>
             </cc:bcTabItem>
-            <cc:bcTabItem x:Name="Tab1" Header="Comerciales"
+            <cc:bcTabItem x:Name="Tab1" Header="Comercial"
                 Style="{DynamicResource TamItemFormStyle}">
                 <Grid x:Name="grdChildForm1" Background="Transparent">
                     <Grid.RowDefinitions>
@@ -70,55 +68,54 @@
                     </Grid.RowDefinitions>
                     <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
                         Key="Condicion de Venta:" 
-                        valBinding="true" 
-                        valWidth="200" cntMargin="0,0,120,0"
+                        valBinding="true" cntIsRequired="True"
+                        valWidth="200" cntMargin="50,0,120,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
                         Key="Forma de Pago:" 
-                        valBinding="true" 
-                        valWidth="200"
+                        valBinding="true" cntIsRequired="True"
+                        valWidth="200" cntMargin="50,0,0,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
-                        lblWidth="135" cntMargin="135,0,0,0"
+                        lblWidth="135" cntMargin="185,0,0,0"
                         Key="Entrega de Valores (Dias):"
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     <cc:ccLblTextBox Grid.Row="4" x:Name="DaysExp" 
-                        Key="Primer Vto. (Dias):" 
+                        Key="Primer Vto. (Dias):" cntMargin="50,0,0,0"
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     <cc:ccLblTextBox Grid.Row="4" x:Name="DiscExp" 
                         Key="Descuento:" lblWidth="60"
-                        valBinding="True" cntMargin="140,0,0,0"     
+                        valBinding="True" cntMargin="190,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="5" x:Name="DaysFin" 
                         Key="Segundo Vto. (Dias):" 
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        lblWidth="120"
+                        lblWidth="120" cntMargin="30,0,0,0"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     <cc:ccLblTextBox Grid.Row="5" x:Name="DiscFin" 
                         Key="Descuento:" lblWidth="60"
-                        valBinding="True" cntMargin="140,0,0,0"     
+                        valBinding="True" cntMargin="190,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="Discount1" 
-                        Key="Descuentos:" 
-                        valBinding="True" 
-                        lblWidth="105" 
+                        Key="Descuentos:" valBinding="True" 
+                        cntMargin="50,0,0,0"
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="Discount2" 
                         Key=" + "  lblWidth="20"   
-                        valBinding="True" cntMargin="140,0,0,0"     
+                        valBinding="True" cntMargin="190,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="DiscountG" 
                         Key="Bonificacion General:" lblWidth="120"
-                        valBinding="True" cntMargin="220,0,10,0"     
+                        valBinding="True" cntMargin="270,0,10,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                 </Grid>
             </cc:bcTabItem>
-            <cc:bcTabItem x:Name="Tab2" Header="Adicionales"
+            <cc:bcTabItem x:Name="Tab2" Header="Contabilidad"
                 Style="{DynamicResource TamItemFormStyle}">
                 <Grid x:Name="grdChildForm2" Background="Transparent">
                     <Grid.RowDefinitions>
@@ -130,14 +127,14 @@
                     </Grid.RowDefinitions>
                     <erp:ccCboAccounts Grid.Row="1" x:Name="AccAcrID" 
                         Key="Cuenta Contable:" 
-                        valBinding="true" valWidth="200"         
-                        cntMargin="0,0,110,0"
+                        valBinding="true" 
+                        valWidth="215" cntMargin="50,0,105,0"        
                         Style="{DynamicResource accAccountStyle}"/>
                     <erp:ccCboGciasRegimenes Grid.Row="2" x:Name="GciaTypeID" 
-                        valBinding="true" valWidth="200"      
+                        valBinding="true" 
                         Key="Gcia. Concepto:" lblWidth="100"
-                        cntMargin="0,0,110,0" 
-                        Style="{DynamicResource accGciaTypeStyle}"/>
+                        valWidth="215" cntMargin="50,0,0,0" 
+                        Style="{DynamicResource accGciaTypeStyle}"/>                    
                 </Grid>
             </cc:bcTabItem>
         </TabControl>

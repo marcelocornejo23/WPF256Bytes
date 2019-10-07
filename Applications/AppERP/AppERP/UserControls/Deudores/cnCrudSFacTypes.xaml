@@ -24,25 +24,24 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="FacTypeID" 
-                        cntTabOrder="1" 
+                        cntTabOrder="1" cntMargin="50,0,0,0"
                         valWidth="25" txtMaxLength="2"
                         txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
                         Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
                     <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
-                        cntTabOrder="2" cntMargin="240,0,0,0"
+                        cntTabOrder="2" cntMargin="290,0,0,0"
                         Style="{DynamicResource wpfActiveStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
                         Key="Nombre:" cntTabOrder="2"
-                        cntIsGridQuery="true" cntMargin="0,0,120,0"
+                        cntIsGridQuery="true" 
                         valWidth="200" txtCharacterCasing="Upper" 
                         cntIsRequired="true" txtMaxLength="30"        
-                        valBinding="True"      
+                        valBinding="True" cntMargin="50,0,70,0"     
                         Style="{DynamicResource LbvTextBoxStyle}"/>
                     <erp:ccCboSInvTypes Grid.Row="3" x:Name="InvTypeID" 
                         Key="Tipo de Venta:" cntTabOrder="4"
-                        valBinding="true" 
-                        valWidth="200"
-                        cntIsRequired="true"
+                        valBinding="true" cntIsRequired="true"
+                        valWidth="200" cntMargin="50,0,70,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                 </Grid>
             </cc:bcTabItem>
@@ -70,50 +69,49 @@
                     <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
                         Key="Condicion de Venta:" 
                         valBinding="true" cntIsRequired="True"
-                        valWidth="200" cntMargin="0,0,120,0"
+                        valWidth="200" cntMargin="50,0,70,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
                         Key="Forma de Pago:" 
                         valBinding="true" cntIsRequired="True"
-                        valWidth="200"
+                        valWidth="200" cntMargin="50,0,0,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
-                        lblWidth="135" cntMargin="135,0,0,0"
+                        lblWidth="135" cntMargin="185,0,0,0"
                         Key="Entrega de Valores (Dias):"
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     <cc:ccLblTextBox Grid.Row="4" x:Name="DaysExp" 
-                        Key="Primer Vto. (Dias):" 
+                        Key="Primer Vto. (Dias):" cntMargin="50,0,0,0"
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     <cc:ccLblTextBox Grid.Row="4" x:Name="DiscExp" 
                         Key="Descuento:" lblWidth="60"
-                        valBinding="True" cntMargin="140,0,0,0"     
+                        valBinding="True" cntMargin="190,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="5" x:Name="DaysFin" 
                         Key="Segundo Vto. (Dias):" 
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        lblWidth="120"
+                        lblWidth="120" cntMargin="30,0,0,0"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     <cc:ccLblTextBox Grid.Row="5" x:Name="DiscFin" 
                         Key="Descuento:" lblWidth="60"
-                        valBinding="True" cntMargin="140,0,0,0"     
+                        valBinding="True" cntMargin="190,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="Discount1" 
-                        Key="Descuentos:" 
-                        valBinding="True" 
-                        lblWidth="105" 
+                        Key="Descuentos:" valBinding="True" 
+                        cntMargin="50,0,0,0"
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="Discount2" 
                         Key=" + "  lblWidth="20"   
-                        valBinding="True" cntMargin="140,0,0,0"     
+                        valBinding="True" cntMargin="190,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="DiscountG" 
                         Key="Bonificacion General:" lblWidth="120"
-                        valBinding="True" cntMargin="220,0,10,0"     
+                        valBinding="True" cntMargin="270,0,10,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                 </Grid>
             </cc:bcTabItem>
@@ -128,13 +126,14 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <erp:ccCboConceptos Grid.Row="1" x:Name="ConceptoID" 
-                        Key="Concepto:" valBinding="True"
-                        valWidth="215" 
+                        Key="Concepto:" valBinding="True" 
+                        cntIsRequired="True"
+                        valWidth="215" cntMargin="50,0,55,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <erp:ccCboAccounts Grid.Row="2" x:Name="AccAcrID" 
                         Key="Cuenta Contable:" 
                         valBinding="true" 
-                        valWidth="215"         
+                        valWidth="215" cntMargin="50,0,0,0"        
                         Style="{DynamicResource accAccountStyle}"/>                    
                 </Grid>
             </cc:bcTabItem>
@@ -151,16 +150,17 @@
                     <erp:ccCboDocPYSTypes Grid.Row="1" x:Name="DocTypeID" 
                         Key="Comprobantes:" cntIsRequired="True"
                         valBinding="true" 
-                        valWidth="215" cntMargin="0,0,105,0"
+                        valWidth="215" cntMargin="50,0,55,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="InvCopies" 
                         Key="Copias Facturas:" cntIsRequired="True"
-                        valBinding="True" valWidth="25" txtMaxLength="2"
+                        valBinding="True" cntMargin="50,0,0,0"
+                        valWidth="25" txtMaxLength="2"
                         txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="InvCopDif" 
                         Key="Nº de Copia Impresion Diferida:" 
-                        cntMargin="135,0,0,0" lblWidth="155"
+                        cntMargin="185,0,0,0" lblWidth="155"
                         valBinding="True" valWidth="25" txtMaxLength="2"
                         txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
@@ -168,7 +168,7 @@
                         Key="Disposicion de la Documentacion:"
                         valBinding="true" lblWidth="140" 
                         valWidth="320" txtHeight="40"
-                        cntMargin="40,0,0,0"
+                        cntMargin="90,0,0,0"
                         Style="{DynamicResource genNoteHStyle}"/>                    
                 </Grid>
             </cc:bcTabItem>
@@ -185,17 +185,17 @@
                     <erp:ccCboSalesPersons Grid.Row="1" x:Name="SPersonID" 
                         Key="Representante Comercial:" cntTabOrder="2" 
                         valBinding="true" valWidth="220" 
-                        cntMargin="20,0,35,0" lblWidth="135"
+                        cntMargin="50,0,05,0" lblWidth="135"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="PerSale" 
                         Key="Comision x Venta:" 
                         valBinding="True" 
-                        cntMargin="20,0,0,0" lblWidth="135" 
+                        cntMargin="50,0,0,0" lblWidth="135" 
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="3" x:Name="PerPaid" 
                         Key="Comision x Cobranza:" 
                         valBinding="True" 
-                        cntMargin="20,0,0,0" lblWidth="135" 
+                        cntMargin="50,0,0,0" lblWidth="135" 
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
                 </Grid>
             </cc:bcTabItem>            
