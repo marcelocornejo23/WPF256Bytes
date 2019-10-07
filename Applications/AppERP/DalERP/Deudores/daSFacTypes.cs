@@ -124,6 +124,38 @@ namespace DalERP.Deudores
         #endregion
     }
 
+    public class daFacCommercials : Bdl256.bdINPC
+    {
+        public daFacCommercials()
+        {
+            spGetData = "[sal].[uspGetCrudFacCommercials]";
+            spUpdData = "[sal].[uspUpdCrudFacCommercials]";
+        }
+    }
+    public class daFacAccounting : Bdl256.bdINPC
+    {
+        public daFacAccounting()
+        {
+            spGetData = "[sal].[uspGetCrudFacAccounting]";
+            spUpdData = "[sal].[uspUpdCrudFacAccounting]";
+        }
+    }
+    public class daFacDocuments : Bdl256.bdINPC
+    {
+        public daFacDocuments()
+        {
+            spGetData = "[sal].[uspGetCrudFacDocuments]";
+            spUpdData = "[sal].[uspUpdCrudFacDocuments]";
+        }
+    }
+    public class daFacCommissions : Bdl256.bdINPC
+    {
+        public daFacCommissions()
+        {
+            spGetData = "[sal].[uspGetCrudFacCommissions]";
+            spUpdData = "[sal].[uspUpdCrudFacCommissions]";
+        }
+    }
     public class daFacTypeCust
     {
         #region GetList

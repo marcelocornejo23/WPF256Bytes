@@ -109,7 +109,7 @@ namespace EdlERP.Deudores
         #endregion
     }
 
-    public class cmFacAccounting: Edl256.cmBaseINPC
+    public class cmFacAccounting : Edl256.cmBaseINPC
     {
         #region ID
         private int _facaccid;
@@ -130,7 +130,7 @@ namespace EdlERP.Deudores
 
         #region Fields
         private int _conceptoid;
-        private string _accacrid;
+        private string _accacrid = "";
         private string _accacrname;
         #endregion
 
@@ -176,7 +176,7 @@ namespace EdlERP.Deudores
         private int _doctypeid;
         private int _invcopies;
         private int _invcopdif;
-        private string _notedoc;
+        private string _notedoc = "";
         #endregion
 
         #region Properties
@@ -202,7 +202,7 @@ namespace EdlERP.Deudores
         }
         #endregion
     }
-    public class cmFacCommission: Edl256.cmBaseINPC
+    public class cmFacCommission : Edl256.cmBaseINPC
     {
         #region ID
         private int _facsalid;
@@ -273,7 +273,6 @@ namespace EdlERP.Deudores
         private int _facsalid;
         private bool? _active;
         private bool? _enabled;
-        private bool? _limcredctr;
         #endregion
 
         #region Properties
@@ -325,16 +324,21 @@ namespace EdlERP.Deudores
                 return retval;
             }
         }
-        public bool? LimCredCtr
-        {
-            get { return _limcredctr; }
-            set { _limcredctr = value; RaisePropertyChanged("LimCredCtr"); }
-        }
         #endregion
 
         public cmFacCommercial Commercial = new cmFacCommercial();
         public cmFacAccounting Accounting = new cmFacAccounting();
         public cmFacDocuments Documents = new cmFacDocuments();
         public cmFacCommission Commission = new cmFacCommission();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            Commercial = new cmFacCommercial();
+            Accounting = new cmFacAccounting();
+            Documents = new cmFacDocuments();
+            Commission = new cmFacCommission();
+        }
+        #endregion
     }
 }

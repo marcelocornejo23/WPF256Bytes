@@ -69,12 +69,12 @@
                     </Grid.RowDefinitions>
                     <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
                         Key="Condicion de Venta:" 
-                        valBinding="true" 
+                        valBinding="true" cntIsRequired="True"
                         valWidth="200" cntMargin="0,0,120,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
                         Key="Forma de Pago:" 
-                        valBinding="true" 
+                        valBinding="true" cntIsRequired="True"
                         valWidth="200"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
@@ -164,6 +164,12 @@
                         valBinding="True" valWidth="25" txtMaxLength="2"
                         txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="3" x:Name="NoteDoc" 
+                        Key="Disposicion de la Documentacion:"
+                        valBinding="true" lblWidth="140" 
+                        valWidth="320" txtHeight="40"
+                        cntMargin="40,0,0,0"
+                        Style="{DynamicResource genNoteHStyle}"/>                    
                 </Grid>
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab4" Header="Comisiones"
