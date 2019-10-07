@@ -151,18 +151,19 @@ namespace AppERP
 
         private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
+            //REVISAR//
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
-                if (FacTypeID.oEntity.AccAcrID != null)
-                {
-                    obj.AccAcrID = FacTypeID.oEntity.AccAcrID != "" ? obj.AccAcrID = FacTypeID.oEntity.AccAcrID : obj.AccAcrID;
-                    obj.AccAcrName = FacTypeID.oEntity.AccAcrName != "" ? obj.AccAcrName = FacTypeID.oEntity.AccAcrName : obj.AccAcrName;
-                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTypeID.oEntity.InvTypeID, true);
-                    obj.GciaTypeID = FacTypeID.oEntity.GciaTypeID;
-                    PayTypeID.UpdList(obj.SupplierID == 0 ? 0 : obj.PayTypeID, true);
-                    obj.UpdEntry();
-                }
+                //if (FacTypeID.oEntity.AccAcrID != null)
+                //{
+                //    obj.AccAcrID = FacTypeID.oEntity.AccAcrID != "" ? obj.AccAcrID = FacTypeID.oEntity.AccAcrID : obj.AccAcrID;
+                //    obj.AccAcrName = FacTypeID.oEntity.AccAcrName != "" ? obj.AccAcrName = FacTypeID.oEntity.AccAcrName : obj.AccAcrName;
+                //    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTypeID.oEntity.InvTypeID, true);
+                //    obj.GciaTypeID = FacTypeID.oEntity.GciaTypeID;
+                //    PayTypeID.UpdList(obj.SupplierID == 0 ? 0 : obj.PayTypeID, true);
+                //    obj.UpdEntry();
+                //}
             }
         }
         #endregion

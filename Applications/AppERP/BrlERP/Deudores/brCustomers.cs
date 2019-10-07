@@ -284,7 +284,7 @@ namespace BrlERP
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.FacTypeID = Bdl256.fnHelper.ConvertToInt32(dr["FacTypeID"]);
                     oEntity.FacTypeName = dr["FacTypeName"].ToString().Trim();
-                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.IsDefault = Bdl256.fnHelper.ConvertToBool(dr["IsDefault"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
