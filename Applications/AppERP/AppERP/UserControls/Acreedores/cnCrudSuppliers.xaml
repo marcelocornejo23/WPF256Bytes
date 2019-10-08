@@ -11,7 +11,7 @@
              cntAllowBtnState="True" cntAllowBtnAudit="True"
              d:DesignHeight="300" d:DesignWidth="300">
     <UserControl.Resources>
-        <DataTemplate x:Key="erpSFacTypeTemplate">
+        <DataTemplate x:Key="erpPFacTypeTemplate">
             <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
                 <TabControl x:Name="tabChildForm"  Background="Transparent">
                     <cc:bcTabItem x:Name="Tab0" Header="Comercial"
@@ -108,7 +108,7 @@
                                 <RowDefinition Height="5px"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <erp:ccCboSInvTypes Grid.Row="1" x:Name="InvTypeID" 
+                            <erp:ccCboPInvTypes Grid.Row="1" x:Name="InvTypeID" 
                                 Key="Tipo de Venta:" 
                                 valBinding="true" cntIsReadOnly="True"
                                 valWidth="200" cntMargin="20,0,90,0" 

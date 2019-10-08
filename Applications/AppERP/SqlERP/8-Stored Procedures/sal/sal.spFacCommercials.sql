@@ -66,7 +66,7 @@ Begin
 					and x.Discount1=y.Discount1 and x.Discount2=y.Discount2
 			If @RetVal is null
 				Begin
-					If @EntityID>0 and (Select count(FacTypeID) From [sal].[FacTypes] Where FacComID=7)=1
+					If @EntityID>0 and (Select count(FacTypeID) From [sal].[FacTypes] Where FacComID=@EntityID)=1
 						Begin
 							Update [sal].[FacCommercials]
 								Set PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,
