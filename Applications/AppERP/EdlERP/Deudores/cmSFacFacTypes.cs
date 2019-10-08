@@ -517,6 +517,41 @@ namespace EdlERP.Deudores
         public int InvTypeID { get; set; }
         public string InvTypeName { get; set; }
         public int OrdNum { get; set; }
+
+        #region FacCommercials
+        public int PayTypeID { get; set; }
+        public string PayTypeName { get; set; }
+        public int PayMethID { get; set; }
+        public string PayMethName { get; set; }
+        public int DaysVal { get; set; }
+        public int DaysExp { get; set; }
+        public decimal DiscExp { get; set; }
+        public int DaysFin { get; set; }
+        public decimal DiscFin { get; set; }
+        public bool FDiscount { get; set; }
+        public decimal DiscountG { get; set; }
+        public decimal Discount1 { get; set; }
+        public decimal Discount2 { get; set; }
+        #endregion
+
+        #region FacAccounting
+        public int ConceptoID { get; set; }
+        public string AccAcrID { get; set; }
+        public string AccAcrName { get; set; }
+        #endregion
+
+        #region FacDocuments
+        public int DocTypeID { get; set; }
+        public string NoteDoc { get; set; }
+        public int InvCopies { get; set; }
+        public int InvCopDif { get; set; }
+        #endregion
+
+        #region FacCommissions
+        public int SPersonID { get; set; }
+        public decimal PerSale { get; set; }
+        public decimal PerPaid { get; set; }
+        #endregion
     }
     #endregion
 

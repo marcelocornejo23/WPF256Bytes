@@ -249,18 +249,18 @@ namespace AppERP
         #region FacTypeID
         private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            //REVISAR//
+            //REVISAR VALORES POR DEFECTO//
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
-                //if (FacTypeID.oEntity.AccAcrID != null)
-                //{
-                //    obj.AccAcrID = FacTypeID.oEntity.AccAcrID != "" ? obj.AccAcrID = FacTypeID.oEntity.AccAcrID : obj.AccAcrID;
-                //    obj.AccAcrName = FacTypeID.oEntity.AccAcrName != "" ? obj.AccAcrName = FacTypeID.oEntity.AccAcrName : obj.AccAcrName;
-                //    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTypeID.oEntity.InvTypeID, true);
-                //    PayTypeID.UpdList(obj.CustomerID == 0 ? 0 : obj.PayTypeID, true);
-                //    obj.UpdEntry();
-                //}
+                if (FacTypeID.oEntity.AccAcrID != null)
+                {
+                    obj.AccAcrID = FacTypeID.oEntity.AccAcrID != "" ? obj.AccAcrID = FacTypeID.oEntity.AccAcrID : obj.AccAcrID;
+                    obj.AccAcrName = FacTypeID.oEntity.AccAcrName != "" ? obj.AccAcrName = FacTypeID.oEntity.AccAcrName : obj.AccAcrName;
+                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTypeID.oEntity.InvTypeID, true);
+                    PayTypeID.UpdList(obj.CustomerID == 0 ? 0 : obj.PayTypeID, true);
+                    obj.UpdEntry();
+                }
             }
         }
         #endregion

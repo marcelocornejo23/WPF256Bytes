@@ -366,6 +366,29 @@ namespace EdlERP.Acreedores
         public int InvTypeID { get; set; }
         public string InvTypeName { get; set; }
         public int OrdNum { get; set; }
+
+        #region FacCommercials
+        public int PayTypeID { get; set; }
+        public string PayTypeName { get; set; }
+        public int PayMethID { get; set; }
+        public string PayMethName { get; set; }
+        public int DaysVal { get; set; }
+        public int DaysExp { get; set; }
+        public decimal DiscExp { get; set; }
+        public int DaysFin { get; set; }
+        public decimal DiscFin { get; set; }
+        public bool FDiscount { get; set; }
+        public decimal DiscountG { get; set; }
+        public decimal Discount1 { get; set; }
+        public decimal Discount2 { get; set; }
+        #endregion
+
+        #region FacAccounting
+        public string AccAcrID { get; set; }
+        public string AccAcrName { get; set; }
+        public int GciaTypeID { get; set; }
+        public string GciaTypeName { get; set; }
+        #endregion
     }
     #endregion
 
