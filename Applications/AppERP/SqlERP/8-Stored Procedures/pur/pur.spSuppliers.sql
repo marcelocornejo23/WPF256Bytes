@@ -247,7 +247,7 @@ Begin
 			Exec sp_xml_removedocument @iDoc
 			Exec [pur].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudAdmDocSupp] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
-			Exec [pur].[uspUpdCrudFacTypeEnt] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
+			Exec [pur].[uspUpdCrudFacTypesEnt] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [gen].[uspUpdCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
@@ -347,7 +347,7 @@ Begin
 			Exec sp_xml_removedocument @iDoc
 			Exec [pur].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudAdmDocSupp] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
-			Exec [pur].[uspUpdCrudFacTypeEnt] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
+			Exec [pur].[uspUpdCrudFacTypesEnt] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [gen].[uspUpdCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog

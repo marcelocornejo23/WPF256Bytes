@@ -37,7 +37,7 @@ namespace DalERP.Acreedores
             spUpdData = "[pur].[uspUpdCrudFacAccounting]";
         }
     }
-    public class daFacTypeEnt
+    public class daFacTypesEnt
     {
         #region GetList
         public DataTable GetList(int EntityID, string UserLog)
@@ -46,7 +46,7 @@ namespace DalERP.Acreedores
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetFacTypeEnt]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetFacTypesEnt]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@EntityID", SqlDbType.Int).Value = EntityID;

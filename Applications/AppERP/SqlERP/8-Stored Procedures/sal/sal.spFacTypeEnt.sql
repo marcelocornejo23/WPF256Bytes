@@ -1,15 +1,15 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspUpdCrudFacTypeEnt]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspUpdCrudFacTypeEnt]
+	OBJECT_ID(N'[sal].[uspUpdCrudFacTypesEnt]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspUpdCrudFacTypesEnt]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetCrudFacTypeEnt]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetCrudFacTypeEnt]
+	OBJECT_ID(N'[sal].[uspGetCrudFacTypesEnt]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetCrudFacTypesEnt]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetInvTypeEnt]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetInvTypeEnt]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetFacTypeEnt]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetFacTypeEnt]	
+	OBJECT_ID(N'[sal].[uspGetFacTypesEnt]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetFacTypesEnt]	
 GO
 
 Create Procedure [sal].[uspGetInvTypeEnt] 
@@ -26,7 +26,7 @@ Begin
 				From [sal].[InvTypes] a
 		Else
 			Select a.EntityID,b.InvTypeID,Name=isnull(c.Name,''),c.Active
-				From [sal].[FacTypeEnt] a
+				From [sal].[FacTypesEnt] a
 				Left Outer Join [sal].[FacTypes] b On a.FacTypeID=b.FacTypeID
 				Left Outer Join [sal].[InvTypes] c On b.InvTypeID=c.InvTypeID
 				Where a.EntityID=@EntityID
@@ -43,7 +43,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspGetFacTypeEnt] 
+Create Procedure [sal].[uspGetFacTypesEnt] 
 	(
 		@EntityID int,@UserLog varchar(20)
 	)
@@ -78,7 +78,7 @@ Begin
 				a.FacAccID,e.ConceptoID,e.AccAcrID,AccAcrName=isnull(j.Name,''),
 				a.FacDocID,f.DocTypeID,f.NoteDoc,f.InvCopies,f.InvCopDif,
 				a.FacSalID,g.SPersonID,g.PerSale,g.PerPaid
-				From [sal].[FacTypeEnt] a
+				From [sal].[FacTypesEnt] a
 				Left Outer Join [sal].[FacTypes] b On a.FacTypeID=b.FacTypeID
 				Left Outer Join [sal].[InvTypes] c On b.InvTypeID=c.InvTypeID
 				Left Outer Join [sal].[FacCommercials] d On a.FacComID=d.FacComID
@@ -99,7 +99,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspGetCrudFacTypeEnt] 
+Create Procedure [sal].[uspGetCrudFacTypesEnt] 
 (
 		@EntityID int,@UserLog varchar(20)
 )
@@ -118,7 +118,7 @@ Begin
 			a.FacAccID,e.ConceptoID,e.AccAcrID,AccAcrName=isnull(j.Name,''),
 			a.FacDocID,f.DocTypeID,f.NoteDoc,f.InvCopies,f.InvCopDif,
 			a.FacSalID,g.SPersonID,g.PerSale,g.PerPaid
-			From [sal].[FacTypeEnt] a
+			From [sal].[FacTypesEnt] a
 			Left Outer Join [sal].[FacTypes] b On a.FacTypeID=b.FacTypeID
 			Left Outer Join [sal].[InvTypes] c On b.InvTypeID=c.InvTypeID
 			Left Outer Join [sal].[FacCommercials] d On a.FacComID=d.FacComID
@@ -139,7 +139,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdCrudFacTypeEnt]
+Create Procedure [sal].[uspUpdCrudFacTypesEnt]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -158,35 +158,35 @@ Begin
 			Exec [sal].[uspUpdCrudFacCommissionsEnt] @XmlPath,@XmlCollection,@UserLog
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete a From [sal].[FacTypeEnt] a
+			Delete a From [sal].[FacTypesEnt] a
 				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
 					With (FacTypeID int,Description varchar(30)) x
 					 On a.FacTypeID=x.FacTypeID
 						and a.Description=x.Description
 				Where a.EntityID=@EntityID and x.FacTypeID Is Null
-			Update [sal].[FacTypeEnt]
+			Update [sal].[FacTypesEnt]
 				Set Description=x.Description,Active=x.Active,IsDefault=x.IsDefault,
 					OrdNum=x.OrdNum,UpdUser=@UserLog,UpdDate=getdate()
-				From [sal].[FacTypeEnt] a,
+				From [sal].[FacTypesEnt] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (FacTypeID int,Description varchar(30),
 						Active bit,IsDefault bit,OrdNum tinyint) x
 				Where a.EntityID=@EntityID and a.FacTypeID=x.FacTypeID
-			Insert Into [sal].[FacTypeEnt]
+			Insert Into [sal].[FacTypesEnt]
 				(EntityID,FacTypeID,Description,Active,IsDefault,OrdNum,UpdUser)
 				Select @EntityID,x.FacTypeID,x.Description,x.Active,x.IsDefault,
 					x.OrdNum,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (FacTypeID int,Description varchar(30),
 						Active bit,IsDefault bit,OrdNum tinyint) x
-					Left Outer Join [sal].[FacTypeEnt] y On 
+					Left Outer Join [sal].[FacTypesEnt] y On 
 						@EntityID=y.EntityID and x.FacTypeID=y.FacTypeID
 							and x.Description=y.Description
 					Where y.EntityID Is Null
-			Update [sal].[FacTypeEnt]
+			Update [sal].[FacTypesEnt]
 				Set FacComID=isnull(b.FacComID,0),FacAccID=isnull(c.FacAccID,0),
 					FacDocID=isnull(d.FacDocID,0),FacSalID=isnull(e.FacSalID,0)
-				From [sal].[FacTypeEnt] a,
+				From [sal].[FacTypesEnt] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (FacTypeID int,Description varchar(30),
 						PayTypeID int,PayMethID int,DaysVal int,

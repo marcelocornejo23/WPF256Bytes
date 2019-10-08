@@ -47,7 +47,7 @@
             CntChild="AppERP.cnEntSupplierDet,AppERP"           
             HorizontalAlignment="Left" VerticalAlignment="Top"/>
 
-        <local:ccCboPFacTypeEnt Grid.Row="1" x:Name="FacTypeID" 
+        <local:ccCboPFacTypesEnt Grid.Row="1" x:Name="FacTypeID" 
                     Key="Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
                     valWidth="165" 

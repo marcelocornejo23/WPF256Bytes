@@ -356,8 +356,8 @@ namespace EdlERP.Acreedores
     }
     #endregion
 
-    #region enFacTypeEnt
-    public class enFacTypeEnt
+    #region enFacTypesEnt
+    public class enFacTypesEnt
     {
         public int FacTypeID { get; set; }
         public string Name { get; set; }
@@ -392,8 +392,8 @@ namespace EdlERP.Acreedores
     }
     #endregion
 
-    #region dgFacTypeEnt
-    public class dgFacTypeEnt : Edl256.dgRowCrud
+    #region dgFacTypesEnt
+    public class dgFacTypesEnt : Edl256.dgRowCrud
     {
         #region Fields
         private int _factypeid;

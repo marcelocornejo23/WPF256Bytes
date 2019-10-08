@@ -62,7 +62,7 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccLblTextBlock Grid.Row="0" Width="0"
                     Style="{DynamicResource LbvTextBlockStyle}"/>
-                <local:ccCboPFacTypeEnt Grid.Row="1" x:Name="FacTypeID" 
+                <local:ccCboPFacTypesEnt Grid.Row="1" x:Name="FacTypeID" 
                     Key="Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
                     valWidth="165" 

@@ -36,19 +36,19 @@ namespace BrlERP.Acreedores
         #endregion
     }
 
-    public class brFacTypeEnt
+    public class brFacTypesEnt
     {
         #region GetList
-        public List<EdlERP.Acreedores.enFacTypeEnt> GetList(int EntityID, string UserLog)
+        public List<EdlERP.Acreedores.enFacTypesEnt> GetList(int EntityID, string UserLog)
         {
-            List<EdlERP.Acreedores.enFacTypeEnt> oEntities = new List<EdlERP.Acreedores.enFacTypeEnt>();
+            List<EdlERP.Acreedores.enFacTypesEnt> oEntities = new List<EdlERP.Acreedores.enFacTypesEnt>();
             try
             {
-                DalERP.Acreedores.daFacTypeEnt oDal = new DalERP.Acreedores.daFacTypeEnt();
+                DalERP.Acreedores.daFacTypesEnt oDal = new DalERP.Acreedores.daFacTypesEnt();
                 DataTable dt = oDal.GetList(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Acreedores.enFacTypeEnt oEntity = new EdlERP.Acreedores.enFacTypeEnt();
+                    EdlERP.Acreedores.enFacTypesEnt oEntity = new EdlERP.Acreedores.enFacTypesEnt();
                     oEntity.FacTypeID = Convert.ToInt32(dr["FacTypeID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);

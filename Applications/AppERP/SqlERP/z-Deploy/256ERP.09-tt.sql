@@ -49,7 +49,7 @@ ALTER TABLE [pur].[AccRel] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [pur].[AdjustmentsAcc] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [pur].[AdmDocSupp] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [pur].[FacTypes] SET (SYSTEM_VERSIONING = OFF)
-ALTER TABLE [pur].[FacTypeEnt] SET (SYSTEM_VERSIONING = OFF)
+ALTER TABLE [pur].[FacTypesEnt] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [pur].[Invoices] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [pur].[InvDesDetail] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [pur].[Payments] SET (SYSTEM_VERSIONING = OFF)
@@ -66,7 +66,7 @@ ALTER TABLE [sal].[AccRel] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [sal].[AdjustmentsAcc] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [sal].[AdmDocCust] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [sal].[FacTypes] SET (SYSTEM_VERSIONING = OFF)
-ALTER TABLE [sal].[FacTypeEnt] SET (SYSTEM_VERSIONING = OFF)
+ALTER TABLE [sal].[FacTypesEnt] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [sal].[Invoices] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [sal].[InvDesDetail] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [sal].[Payments] SET (SYSTEM_VERSIONING = OFF)
@@ -109,7 +109,7 @@ DELETE FROM [his].[purAccRel]
 DELETE FROM [his].[purAdjustmentsAcc] 
 DELETE FROM [his].[purAdmDocSupp] 
 DELETE FROM [his].[purFacTypes] 
-DELETE FROM [his].[purFacTypeEnt] 
+DELETE FROM [his].[purFacTypesEnt] 
 DELETE FROM [his].[purInvoices] 
 DELETE FROM [his].[purInvDesDetail] 
 DELETE FROM [his].[purPayments] 
@@ -126,7 +126,7 @@ DELETE FROM [his].[salAccRel]
 DELETE FROM [his].[salAdjustmentsAcc] 
 DELETE FROM [his].[salAdmDocCust] 
 DELETE FROM [his].[salFacTypes] 
-DELETE FROM [his].[salFacTypeEnt] 
+DELETE FROM [his].[salFacTypesEnt] 
 DELETE FROM [his].[salInvoices] 
 DELETE FROM [his].[salInvDesDetail] 
 DELETE FROM [his].[salPayments] 
@@ -169,7 +169,7 @@ ALTER TABLE [pur].[AccRel] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purA
 ALTER TABLE [pur].[AdjustmentsAcc] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purAdjustmentsAcc))
 ALTER TABLE [pur].[AdmDocSupp] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purAdmDocSupp))
 ALTER TABLE [pur].[FacTypes] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purFacTypes))
-ALTER TABLE [pur].[FacTypeEnt] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purFacTypeEnt))
+ALTER TABLE [pur].[FacTypesEnt] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purFacTypesEnt))
 ALTER TABLE [pur].[Invoices] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purInvoices))
 ALTER TABLE [pur].[InvDesDetail] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purInvDesDetail))
 ALTER TABLE [pur].[Payments] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purPayments))
@@ -186,7 +186,7 @@ ALTER TABLE [sal].[AccRel] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salA
 ALTER TABLE [sal].[AdjustmentsAcc] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salAdjustmentsAcc))
 ALTER TABLE [sal].[AdmDocCust] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salAdmDocCust))
 ALTER TABLE [sal].[FacTypes] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salFacTypes))
-ALTER TABLE [sal].[FacTypeEnt] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salFacTypeEnt))
+ALTER TABLE [sal].[FacTypesEnt] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salFacTypesEnt))
 ALTER TABLE [sal].[Invoices] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salInvoices))
 ALTER TABLE [sal].[InvDesDetail] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salInvDesDetail))
 ALTER TABLE [sal].[Payments] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salPayments))

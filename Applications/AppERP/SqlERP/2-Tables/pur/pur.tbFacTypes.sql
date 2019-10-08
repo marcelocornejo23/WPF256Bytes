@@ -26,6 +26,7 @@ CREATE TABLE [pur].[FacTypes](
 	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[FacComID] [int] NOT NULL,
 	[FacAccID] [int] NOT NULL,
+	[FacExtID] [int] NOT NULL default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

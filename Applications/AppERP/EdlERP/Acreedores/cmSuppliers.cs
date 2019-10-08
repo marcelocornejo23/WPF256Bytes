@@ -490,7 +490,7 @@ namespace EdlERP
     public class cmCrudSupplier : cmSupplier
     {
         public Edl256.FullObservableCollection<EdlERP.Acreedores.dgSubAccount> SubAccounts = new Edl256.FullObservableCollection<EdlERP.Acreedores.dgSubAccount>();
-        public Edl256.FullObservableCollection<EdlERP.Acreedores.dgFacTypeEnt> FacTypes = new Edl256.FullObservableCollection<EdlERP.Acreedores.dgFacTypeEnt>();
+        public Edl256.FullObservableCollection<EdlERP.Acreedores.dgFacTypesEnt> FacTypes = new Edl256.FullObservableCollection<EdlERP.Acreedores.dgFacTypesEnt>();
         public Edl256.FullObservableCollection<dgAdmDocSupp> AdmDocs = new Edl256.FullObservableCollection<dgAdmDocSupp>();
         public Edl256.FullObservableCollection<dgTaxes> Taxes = new Edl256.FullObservableCollection<dgTaxes>();
         public Edl256.FullObservableCollection<dgRetencionesIBSupp> RetencionesIB = new Edl256.FullObservableCollection<dgRetencionesIBSupp>();

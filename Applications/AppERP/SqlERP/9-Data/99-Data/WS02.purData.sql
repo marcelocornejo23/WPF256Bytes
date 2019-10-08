@@ -24,7 +24,7 @@ Insert Into [pur].[FacTypes]
 Set Identity_Insert [pur].[FacTypes] Off
 GO
 
-Delete From pur.FacTypeEnt
+Delete From pur.FacTypesEnt
 Delete From [pur].[Suppliers]
 Set Identity_Insert [pur].[Suppliers] On
 Insert Into [pur].[Suppliers]
@@ -50,18 +50,18 @@ Insert Into [pur].[Suppliers]
 Set Identity_Insert [pur].[Suppliers] Off
 GO
 
-Delete From pur.FacTypeEnt
-Insert Into pur.FacTypeEnt
+Delete From pur.FacTypesEnt
+Insert Into pur.FacTypesEnt
 	(SupplierID,Active,IsDefault,FacTypeID)
 	Select a.SupplierID,1,1,FacTypeID=1
 		From pur.Suppliers a
 		Where a.AccDeuID='2110000'
-Insert Into pur.FacTypeEnt
+Insert Into pur.FacTypesEnt
 	(SupplierID,Active,IsDefault,FacTypeID)
 	Select a.SupplierID,1,0,FacTypeID=2
 		From pur.Suppliers a
 		Where a.AccDeuID='2110000'
-Insert Into pur.FacTypeEnt
+Insert Into pur.FacTypesEnt
 	(SupplierID,Active,IsDefault,FacTypeID)
 	Select a.SupplierID,1,1,
 		FacTypeID=case 

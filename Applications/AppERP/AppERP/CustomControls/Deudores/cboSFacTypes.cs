@@ -77,14 +77,14 @@ namespace AppERP
         #endregion
     }
 
-    public class ccCboSFacTypeEnt : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboSFacTypesEnt : Wpf256.CustomControls.ccLblComboBox
     {
-        List<EdlERP.Deudores.enFacTypeEnt> oEntities;
-        public EdlERP.Deudores.enFacTypeEnt oEntity = new EdlERP.Deudores.enFacTypeEnt();
+        List<EdlERP.Deudores.enFacTypesEnt> oEntities;
+        public EdlERP.Deudores.enFacTypesEnt oEntity = new EdlERP.Deudores.enFacTypesEnt();
 
         #region ValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(ccCboSFacTypeEnt));
+            typeof(RoutedEventHandler), typeof(ccCboSFacTypesEnt));
         public event RoutedEventHandler RaiseValueChanged
         {
             add { AddHandler(RaiseValueChangedEvent, value); }
@@ -96,7 +96,7 @@ namespace AppERP
             Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
             int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
             if (EntityID == 0)
-                oEntity = new EdlERP.Deudores.enFacTypeEnt();
+                oEntity = new EdlERP.Deudores.enFacTypesEnt();
             else
                 oEntity = oEntities.Where(x => x.FacTypeID == EntityID).Single();
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
@@ -106,7 +106,7 @@ namespace AppERP
         #region UpdList
         public void UpdList(int EntityID, bool UpdList, bool SelItem)
         {
-            BrlERP.Deudores.brFacTypeEnt oBrl = new BrlERP.Deudores.brFacTypeEnt();
+            BrlERP.Deudores.brFacTypesEnt oBrl = new BrlERP.Deudores.brFacTypesEnt();
             try
             {
                 oEntities = oBrl.GetList(EntityID, Wpf256.bcApplication._UserLog);
@@ -114,7 +114,7 @@ namespace AppERP
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlERP.Deudores.enFacTypeEnt oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.Name))
+                    foreach (EdlERP.Deudores.enFacTypesEnt oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {

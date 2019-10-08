@@ -271,16 +271,16 @@ namespace BrlERP
         #endregion
 
         #region GetFacTypes
-        public void GetFacTypes(Edl256.FullObservableCollection<EdlERP.Deudores.dgFacTypeEnt> oCollection, int EntityID, string UserLog)
+        public void GetFacTypes(Edl256.FullObservableCollection<EdlERP.Deudores.dgFacTypesEnt> oCollection, int EntityID, string UserLog)
         {
             DalERP.daCustomers oDal = new DalERP.daCustomers();
             try
             {
-                Edl256.FullObservableCollection<EdlERP.Deudores.dgFacTypeEnt> oEntities = new Edl256.FullObservableCollection<EdlERP.Deudores.dgFacTypeEnt>();
+                Edl256.FullObservableCollection<EdlERP.Deudores.dgFacTypesEnt> oEntities = new Edl256.FullObservableCollection<EdlERP.Deudores.dgFacTypesEnt>();
                 DataTable dt = oDal.GetFacTypes(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Deudores.dgFacTypeEnt oEntity = new EdlERP.Deudores.dgFacTypeEnt();
+                    EdlERP.Deudores.dgFacTypesEnt oEntity = new EdlERP.Deudores.dgFacTypesEnt();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                     oEntity.FacTypeID = Bdl256.fnHelper.ConvertToInt32(dr["FacTypeID"]);
                     oEntity.FacTypeName = dr["FacTypeName"].ToString().Trim();
@@ -452,7 +452,7 @@ namespace BrlERP
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
                 string XmlPathAdmDocs = XmlPath + "/AdmDocs/dgAdmDocCust";
-                string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeEnt";
+                string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypesEnt";
                 string XmlPathPercepcionesIB = XmlPath + "/PercepcionesIB/dgPercepcionesIBCust";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
@@ -482,7 +482,7 @@ namespace BrlERP
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathSubAccounts = XmlPath + "/SubAccounts/dgSubAccount";
                 string XmlPathAdmDocs = XmlPath + "/AdmDocs/dgAdmDocCust";
-                string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypeEnt";
+                string XmlPathFacTypes = XmlPath + "/FacTypes/dgFacTypesEnt";
                 string XmlPathPercepcionesIB = XmlPath + "/PercepcionesIB/dgPercepcionesIBCust";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
