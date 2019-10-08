@@ -376,6 +376,7 @@ namespace EdlERP.Acreedores
         private int _factypeid;
         private string _factypename;
         private string _description;
+        private int _invtypeid;
         private bool _active;
         private bool _isdefault;
         private int _ordnum;
@@ -386,6 +387,11 @@ namespace EdlERP.Acreedores
         {
             get { return _factypename; }
             set { _factypename = value; RaisePropertyChanged("FacTypeName"); }
+        }
+        public int InvTypeID
+        {
+            get { return _invtypeid; }
+            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
         }
         public bool Active
         {

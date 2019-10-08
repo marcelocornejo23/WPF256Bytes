@@ -148,7 +148,7 @@
     <None Include="8-Stored Procedures\pur\pur.spAdmDocSupp.sql" />
     <None Include="8-Stored Procedures\pur\pur.spInvTypes.sql" />
     <None Include="8-Stored Procedures\pur\pur.spFacTypes.sql" />
-    <None Include="8-Stored Procedures\pur\pur.spFacTypeSupp.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spFacTypeEnt.sql" />
     <None Include="8-Stored Procedures\pur\pur.spAdjustmentsAcc.sql" />
     <None Include="4-Triggers Foreing Key\acc\acc.trEntries.sql" />
     <None Include="8-Stored Procedures\pur\pur.spInvoices.sql" />
@@ -288,6 +288,20 @@
     <None Include="2-Tables\sal\sal.tbSalesPersons.sql" />
     <None Include="8-Stored Procedures\sal\sal.spSalesPersons.sql" />
     <None Include="9-Data\00-Menu\09-MenuEstadisticas.sql" />
+    <None Include="2-Tables\sal\sal.tbFacCommercials.sql" />
+    <None Include="2-Tables\sal\sal.tbFacAccounting.sql" />
+    <None Include="2-Tables\sal\sal.tbFacDocuments.sql" />
+    <None Include="2-Tables\sal\sal.tbFacCommissions.sql" />
+    <None Include="2-Tables\pur\pur.tbFacCommercials.sql" />
+    <None Include="2-Tables\pur\pur.tbFacAccounting.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacCommercials.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacAccounting.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacDocuments.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacCommissions.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spFacCommercials.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spFacAccounting.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacCommercialsEnt.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spFacCommercialsEnt.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -309,7 +323,7 @@
     <None Include="4-Triggers Foreing Key\pur\pur.trFacTypes.sql" />
     <None Include="4-Triggers Foreing Key\pur\pur.trInvoices.sql" />
     <None Include="4-Triggers Foreing Key\pur\pur.trSuppliers.sql" />
-    <None Include="8-Stored Procedures\sal\sal.spFacTypeCust.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacTypeEnt.sql" />
     <None Include="0-Data Base\256ERP.DBSize.sql" />
     <None Include="0-Data Base\256ERP.Schemas.sql" />
     <None Include="8-Stored Procedures\sal\sal.spAdjustmentsAcc.sql" />
@@ -473,7 +487,7 @@
     <None Include="2-Tables\pur\pur.tbFacTypes.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="2-Tables\pur\pur.tbFacTypeSupp.sql" />
+    <None Include="2-Tables\pur\pur.tbFacTypeEnt.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\pur\pur.tbInvDesDetail.sql" />
@@ -515,7 +529,7 @@
     <None Include="2-Tables\sal\sal.tbDocTypes.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="2-Tables\sal\sal.tbFacTypeCust.sql" />
+    <None Include="2-Tables\sal\sal.tbFacTypeEnt.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\sal\sal.tbFacTypes.sql" />

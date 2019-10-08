@@ -191,11 +191,16 @@ namespace AppERP
         #endregion
 
         #region dtgFacTypes_RowDetailsVisibilityChanged
+        private void dtgFacTypes_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+
+        }
         private void dtgFacTypes_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            DataGrid dtg = (DataGrid)sender;
-            dtg.SelectedIndex = -1;
+            DataGrid dgp = (DataGrid)sender;
+            dgp.SelectedIndex = -1;
         }
+
         private void dtgFacTypes_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             DataGrid dgp = (DataGrid)sender;

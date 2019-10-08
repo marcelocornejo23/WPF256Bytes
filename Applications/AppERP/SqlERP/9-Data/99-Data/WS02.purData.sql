@@ -24,7 +24,7 @@ Insert Into [pur].[FacTypes]
 Set Identity_Insert [pur].[FacTypes] Off
 GO
 
-Delete From pur.FacTypeSupp
+Delete From pur.FacTypeEnt
 Delete From [pur].[Suppliers]
 Set Identity_Insert [pur].[Suppliers] On
 Insert Into [pur].[Suppliers]
@@ -50,20 +50,20 @@ Insert Into [pur].[Suppliers]
 Set Identity_Insert [pur].[Suppliers] Off
 GO
 
-Delete From pur.FacTypeSupp
-Insert Into pur.FacTypeSupp
-	(SupplierID,Active,IsDefault,AccAcrID,FacTypeID)
-	Select a.SupplierID,1,1,'',FacTypeID=1
+Delete From pur.FacTypeEnt
+Insert Into pur.FacTypeEnt
+	(SupplierID,Active,IsDefault,FacTypeID)
+	Select a.SupplierID,1,1,FacTypeID=1
 		From pur.Suppliers a
 		Where a.AccDeuID='2110000'
-Insert Into pur.FacTypeSupp
-	(SupplierID,Active,IsDefault,AccAcrID,FacTypeID)
-	Select a.SupplierID,1,0,'',FacTypeID=2
+Insert Into pur.FacTypeEnt
+	(SupplierID,Active,IsDefault,FacTypeID)
+	Select a.SupplierID,1,0,FacTypeID=2
 		From pur.Suppliers a
 		Where a.AccDeuID='2110000'
-Insert Into pur.FacTypeSupp
-	(SupplierID,Active,IsDefault,AccAcrID,FacTypeID)
-	Select a.SupplierID,1,1,'',
+Insert Into pur.FacTypeEnt
+	(SupplierID,Active,IsDefault,FacTypeID)
+	Select a.SupplierID,1,1,
 		FacTypeID=case 
 			when a.AccAcrID in ('1530000','5210000') then 5
 			when a.AccAcrID in ('1530000','5250000','5270000','5302700','5340000','5350000','5390000') then 4

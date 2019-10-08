@@ -308,6 +308,7 @@ namespace Wpf256.CustomControls
             SetValidationRules();
         }
         #endregion
+
     }
 
     public class cmDataGrid : bcDataGrid

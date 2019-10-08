@@ -11,10 +11,10 @@
              cntAllowBtnState="True" cntAllowBtnAudit="True"
              d:DesignHeight="300" d:DesignWidth="300">
     <UserControl.Resources>
-        <DataTemplate x:Key="erpPFacTypeTemplate">
-            <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}"  HorizontalAlignment="Stretch">
+        <DataTemplate x:Key="erpSFacTypeTemplate">
+            <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
                 <TabControl x:Name="tabChildForm"  Background="Transparent">
-                    <cc:bcTabItem x:Name="Tab0" Header="Comercializacion"
+                    <cc:bcTabItem x:Name="Tab0" Header="Comercial"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
                             <Grid.RowDefinitions>
@@ -26,10 +26,10 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>                                
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
-                                Key="Condicion de Venta:" 
+                                Key="Condicion de Compra:" 
                                 valBinding="true" cntIsRequired="true" 
                                 cntMargin="20,0,0,0" lblWidth="105"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
@@ -79,7 +79,7 @@
                                 Style="{DynamicResource wpfDisc2DecStyle}"/>
                         </Grid>
                     </cc:bcTabItem>
-                    <cc:bcTabItem x:Name="Tab1" Header="Adicionales"
+                    <cc:bcTabItem x:Name="Tab1" Header="Contabilidad"
                         cntReadOnly="True"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
@@ -89,45 +89,29 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <erp:ccCboAccounts Grid.Row="2" x:Name="AccAcrID" 
-                                Key="Cuenta Contable:" 
-                                valBinding="true" valWidth="200"         
-                                cntMargin="20,0,0,0" lblWidth="105"
+                            <erp:ccCboAccounts Grid.Row="1" x:Name="AccAcrID" 
+                                Key="Cuenta Contable:" valBinding="true" 
+                                valWidth="215" cntMargin="20,0,75,0"        
                                 Style="{DynamicResource accAccountStyle}"/>
-                            <erp:ccCboGciasRegimenes Grid.Row="3" x:Name="GciaTypeID" 
-                                valBinding="true" valWidth="200"   
-                                Key="Gcia. Concepto:"
-                                cntMargin="20,0,0,0" lblWidth="105"
+                            <erp:ccCboGciasRegimenes Grid.Row="2" x:Name="GciaTypeID" 
+                                Key="Gcia. Concepto:" valBinding="true"  
+                                valWidth="215" cntMargin="20,0,0,0" 
                                 Style="{DynamicResource accGciaTypeStyle}"/>                            
                         </Grid>
                     </cc:bcTabItem>
-                    <cc:bcTabItem x:Name="Tab2" Header="Principal"
+                    <cc:bcTabItem x:Name="Tab3" Header="Tipo"
                         cntReadOnly="True"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="5px"/>
                                 <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
-                                Key="Nombre:" cntTabOrder="2"
-                                cntMargin="0,0,110,0" 
-                                valWidth="200" txtCharacterCasing="Upper" 
-                                cntIsRequired="true" txtMaxLength="30"        
-                                valBinding="True"      
-                                Style="{DynamicResource LbvTextBoxStyle}"/>
-                            <erp:ccCboPInvTypes Grid.Row="3" x:Name="InvTypeID" 
-                                Key="Tipo de Compra:" 
-                                valBinding="true" 
-                                valWidth="200"
-                                cntIsRequired="true"
+                            <erp:ccCboSInvTypes Grid.Row="1" x:Name="InvTypeID" 
+                                Key="Tipo de Venta:" 
+                                valBinding="true" cntIsReadOnly="True"
+                                valWidth="200" cntMargin="20,0,90,0" 
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
                         </Grid>
                     </cc:bcTabItem>                    

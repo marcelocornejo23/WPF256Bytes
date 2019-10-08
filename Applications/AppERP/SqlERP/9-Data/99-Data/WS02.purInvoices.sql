@@ -145,11 +145,11 @@ Insert Into acc.EntriesDetail
 GO
 
 
-Insert Into pur.FacTypeSupp
-	(SupplierID,FacTypeID,Active,AccAcrID,OrdNum)
-	Select a.SupplierID,a.FacTypeID,0,'',99
+Insert Into pur.FacTypeEnt
+	(SupplierID,FacTypeID,Active,OrdNum)
+	Select a.SupplierID,a.FacTypeID,0,99
 		From pur.Invoices a
-		Left Outer Join pur.FacTypeSupp b On a.SupplierID=b.SupplierID
+		Left Outer Join pur.FacTypeEnt b On a.SupplierID=b.SupplierID
 			and a.FacTypeID=b.FacTypeID
 		Where b.SupplierID is null
 		Group By a.SupplierID,a.FacTypeID

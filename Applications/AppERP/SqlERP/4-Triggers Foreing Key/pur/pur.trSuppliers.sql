@@ -42,7 +42,7 @@ Create Trigger [pur].[fdSuppliers] On [pur].[Suppliers] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [pur].[FacTypeSupp] Where SupplierID In 
+		Delete From [pur].[FacTypeEnt] Where EntityID In 
 			(Select SupplierID From Deleted)
 		Delete From [pur].[AdmDocSupp] Where SupplierID In 
 			(Select SupplierID From Deleted)

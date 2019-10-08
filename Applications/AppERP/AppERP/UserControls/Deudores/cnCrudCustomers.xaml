@@ -15,7 +15,7 @@
         <DataTemplate x:Key="erpSFacTypeTemplate">
             <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
                 <TabControl x:Name="tabChildForm"  Background="Transparent">
-                    <cc:bcTabItem x:Name="Tab0" Header="Comercializacion"
+                    <cc:bcTabItem x:Name="Tab0" Header="Comercial"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
                             <Grid.RowDefinitions>
@@ -27,7 +27,7 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>                                
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
                                 Key="Condicion de Venta:" 
@@ -80,7 +80,7 @@
                                 Style="{DynamicResource wpfDisc2DecStyle}"/>
                         </Grid>
                     </cc:bcTabItem>
-                    <cc:bcTabItem x:Name="Tab1" Header="Adicionales"
+                    <cc:bcTabItem x:Name="Tab1" Header="Contabilidad"
                         cntReadOnly="True"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
@@ -91,30 +91,55 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <erp:ccCboDocTypes Grid.Row="1" x:Name="DocTypeID" 
-                                Key="Comprobantes:" valBinding="true" 
-                                valWidth="235" cntMargin="20,0,70,0"
+                            <erp:ccCboConceptos Grid.Row="1" x:Name="ConceptoID" 
+                                Key="Concepto:" valBinding="True" 
+                                cntIsRequired="True"
+                                valWidth="215" cntMargin="20,0,75,0"
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                            <erp:ccCboAccounts Grid.Row="2" x:Name="AccAcrID" 
+                                Key="Cuenta Contable:" 
+                                valBinding="true" 
+                                valWidth="215" cntMargin="20,0,0,0"        
+                                Style="{DynamicResource accAccountStyle}"/>
+                        </Grid>
+                    </cc:bcTabItem>
+                    <cc:bcTabItem x:Name="Tab2" Header="Documentacion"
+                        cntReadOnly="True"
+                        Style="{DynamicResource TabItemRepsStyle}">
+                        <Grid Background="LightGray">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="5px"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <erp:ccCboDocPYSTypes Grid.Row="1" x:Name="DocTypeID" 
+                                Key="Comprobantes:" cntIsRequired="True"
+                                valBinding="true" 
+                                valWidth="225" cntMargin="20,0,65,0"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
                             <cc:ccLblTextBox Grid.Row="2" x:Name="InvCopies" 
                                 Key="Copias Facturas:" cntIsRequired="True"
-                                cntMargin="20,0,0,0" lblWidth="100"
-                                valBinding="True" valWidth="25" txtMaxLength="2"
+                                valBinding="True" cntMargin="20,0,0,0"
+                                valWidth="25" txtMaxLength="2"
                                 txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
                                 Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                             <cc:ccLblTextBox Grid.Row="2" x:Name="InvCopDif" 
                                 Key="Nº de Copia Impresion Diferida:" 
-                                cntMargin="155,0,0,0" lblWidth="175"
+                                cntMargin="145,0,0,0" lblWidth="175"
                                 valBinding="True" valWidth="25" txtMaxLength="2"
                                 txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
                                 Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                            <erp:ccCboAccounts Grid.Row="3" x:Name="AccAcrID" 
-                                Key="Cuenta Contable:" 
-                                valBinding="true" valWidth="235"      
-                                cntMargin="20,0,0,0" lblWidth="100"
-                                Style="{DynamicResource accAccountStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="3" x:Name="NoteDoc" 
+                                Key="Disposicion de la Documentacion:"
+                                valBinding="true" lblWidth="140" 
+                                valWidth="320" txtHeight="40"
+                                cntMargin="30,0,0,0"
+                                Style="{DynamicResource genNoteHStyle}"/>
                         </Grid>
                     </cc:bcTabItem>
-                    <cc:bcTabItem x:Name="Tab2" Header="Principal"
+                    <cc:bcTabItem x:Name="Tab3" Header="Comisiones"
                         cntReadOnly="True"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
@@ -125,21 +150,38 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
-                                Key="Nombre:" cntTabOrder="2"
-                                cntMargin="0,0,110,0" 
-                                valWidth="200" txtCharacterCasing="Upper" 
-                                cntIsRequired="true" txtMaxLength="30"        
-                                valBinding="True"      
-                                Style="{DynamicResource LbvTextBoxStyle}"/>
-                            <erp:ccCboSInvTypes Grid.Row="3" x:Name="InvTypeID" 
-                                Key="Tipo de Venta:" 
-                                valBinding="true" 
-                                valWidth="200"
-                                cntIsRequired="true"
+                            <erp:ccCboSalesPersons Grid.Row="1" x:Name="SPersonID" 
+                                Key="Representante Comercial:" cntTabOrder="2" 
+                                valBinding="true" valWidth="220" 
+                                cntMargin="20,0,35,0" lblWidth="135"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="2" x:Name="PerSale" 
+                                Key="Comision x Venta:" 
+                                valBinding="True" 
+                                cntMargin="20,0,0,0" lblWidth="135" 
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="3" x:Name="PerPaid" 
+                                Key="Comision x Cobranza:" 
+                                valBinding="True" 
+                                cntMargin="20,0,0,0" lblWidth="135" 
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>
                         </Grid>
                     </cc:bcTabItem>
+                    <cc:bcTabItem x:Name="Tab4" Header="Tipo"
+                        cntReadOnly="True"
+                        Style="{DynamicResource TabItemRepsStyle}">
+                        <Grid Background="LightGray">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="5px"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <erp:ccCboSInvTypes Grid.Row="1" x:Name="InvTypeID" 
+                                Key="Tipo de Venta:" 
+                                valBinding="true" cntIsReadOnly="True"
+                                valWidth="200" cntMargin="20,0,90,0" 
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                        </Grid>
+                    </cc:bcTabItem>                    
                 </TabControl>
             </Grid>
         </DataTemplate>
@@ -329,9 +371,10 @@
                             RowStyle="{StaticResource DataGridRowBaseStyle}"
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
                             DataGridRowDelete="dtgFacTypes_DataGridRowDelete"
+                            MouseDoubleClick="dtgFacTypes_MouseDoubleClick"
                             MouseRightButtonDown="dtgFacTypes_MouseRightButtonDown"
                             RowDetailsTemplate="{StaticResource erpSFacTypeTemplate}" 
-                            RowDetailsVisibilityMode="VisibleWhenSelected"   
+                            RowDetailsVisibilityMode="VisibleWhenSelected"
                             RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged"                                     
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>

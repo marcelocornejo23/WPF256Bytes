@@ -42,7 +42,7 @@ Create Trigger [sal].[fdCustomers] On [sal].[Customers] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [sal].[FacTypeCust] Where CustomerID In 
+		Delete From [sal].[FacTypeEnt] Where EntityID In 
 			(Select CustomerID From Deleted)
 		Delete From [sal].[AdmDocCust] Where CustomerID In 
 			(Select CustomerID From Deleted)
