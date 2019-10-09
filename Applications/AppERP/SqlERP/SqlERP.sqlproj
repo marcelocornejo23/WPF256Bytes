@@ -148,7 +148,7 @@
     <None Include="8-Stored Procedures\pur\pur.spAdmDocSupp.sql" />
     <None Include="8-Stored Procedures\pur\pur.spInvTypes.sql" />
     <None Include="8-Stored Procedures\pur\pur.spFacTypes.sql" />
-    <None Include="8-Stored Procedures\pur\pur.spFacTypeEnt.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spFacTypesEnt.sql" />
     <None Include="8-Stored Procedures\pur\pur.spAdjustmentsAcc.sql" />
     <None Include="4-Triggers Foreing Key\acc\acc.trEntries.sql" />
     <None Include="8-Stored Procedures\pur\pur.spInvoices.sql" />
@@ -323,7 +323,7 @@
     <None Include="4-Triggers Foreing Key\pur\pur.trFacTypes.sql" />
     <None Include="4-Triggers Foreing Key\pur\pur.trInvoices.sql" />
     <None Include="4-Triggers Foreing Key\pur\pur.trSuppliers.sql" />
-    <None Include="8-Stored Procedures\sal\sal.spFacTypeEnt.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacTypesEnt.sql" />
     <None Include="0-Data Base\256ERP.DBSize.sql" />
     <None Include="0-Data Base\256ERP.Schemas.sql" />
     <None Include="8-Stored Procedures\sal\sal.spAdjustmentsAcc.sql" />
