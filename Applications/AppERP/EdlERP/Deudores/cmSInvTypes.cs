@@ -14,8 +14,8 @@ namespace EdlERP.Deudores
     }
     #endregion
 
-    #region enInvTypeEnt
-    public class enInvTypeEnt
+    #region enInvTypesEnt
+    public class enInvTypesEnt
     {
         public int InvTypeID { get; set; }
         public string Name { get; set; }

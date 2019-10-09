@@ -5,14 +5,14 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sal].[uspGetCrudFacTypesEnt]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetCrudFacTypesEnt]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetInvTypeEnt]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetInvTypeEnt]
+	OBJECT_ID(N'[sal].[uspGetInvTypesEnt]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetInvTypesEnt]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetFacTypesEnt]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetFacTypesEnt]	
 GO
 
-Create Procedure [sal].[uspGetInvTypeEnt] 
+Create Procedure [sal].[uspGetInvTypesEnt] 
 (
 		@EntityID int,@UserLog varchar(20)
 )

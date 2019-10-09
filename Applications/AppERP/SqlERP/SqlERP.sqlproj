@@ -174,8 +174,8 @@
     <None Include="6-Views\qms\qms.vComplaintDocs.sql" />
     <None Include="6-Views\qms\qms.vTicketDocs.sql" />
     <None Include="9-Data\00-Menu\08-MenuCalidad.sql" />
-    <None Include="6-Views\pur\pur.vInvTypeEnt.sql" />
-    <None Include="6-Views\sal\sal.vInvTypeEnt.sql" />
+    <None Include="6-Views\pur\pur.vInvTypesEnt.sql" />
+    <None Include="6-Views\sal\sal.vInvTypesEnt.sql" />
     <None Include="x-Testing\Auditoria.sql" />
     <None Include="6-Views\sal\sal.vAdmDocTypes.sql" />
     <None Include="2-Tables\fin\fin.tbBankBook.sql" />
@@ -487,7 +487,7 @@
     <None Include="2-Tables\pur\pur.tbFacTypes.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="2-Tables\pur\pur.tbFacTypeEnt.sql" />
+    <None Include="2-Tables\pur\pur.tbFacTypesEnt.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\pur\pur.tbInvDesDetail.sql" />
@@ -529,7 +529,7 @@
     <None Include="2-Tables\sal\sal.tbDocTypes.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="2-Tables\sal\sal.tbFacTypeEnt.sql" />
+    <None Include="2-Tables\sal\sal.tbFacTypesEnt.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\sal\sal.tbFacTypes.sql" />

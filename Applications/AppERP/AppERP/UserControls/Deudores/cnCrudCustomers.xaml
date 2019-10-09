@@ -39,6 +39,10 @@
                                 valBinding="true" cntIsRequired="true"
                                 cntMargin="20,0,0,0" lblWidth="105"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
+                            <cc:ccLblCheckBox Grid.Row="3" x:Name="FDiscount" 
+                                Key="Descto. Financiero:" valBinding="True" 
+                                cntMargin="20,0,0,0"
+                                Style="{DynamicResource LblCheckBoxStyle}"/>
                             <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
                                 lblWidth="135" cntMargin="160,0,0,0"
                                 Key="Entrega de Valores (Dias):"

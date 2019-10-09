@@ -1,8 +1,8 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vInvTypeEnt' and type='v')
-	DROP VIEW [sal].[vInvTypeEnt]
+﻿IF EXISTS(SELECT 1 from sys.views where name='vInvTypesEnt' and type='v')
+	DROP VIEW [sal].[vInvTypesEnt]
 GO
 
-Create View [sal].[vInvTypeEnt]
+Create View [sal].[vInvTypesEnt]
 As
 	Select b.InvTypeID,a.EntityID
 		From [sal].[FacTypesEnt] a

@@ -21,7 +21,7 @@ namespace DalERP.Acreedores
         }
     }
 
-    public class daInvTypeEnt
+    public class daInvTypesEnt
     {
         #region GetList
         public DataTable GetList(int EntityID, string UserLog)
@@ -30,7 +30,7 @@ namespace DalERP.Acreedores
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetInvTypeEnt]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetInvTypesEnt]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@EntityID", SqlDbType.Int).Value = EntityID;

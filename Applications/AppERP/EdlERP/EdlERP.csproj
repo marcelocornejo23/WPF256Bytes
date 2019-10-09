@@ -51,7 +51,7 @@
     <Compile Include="Acreedores\cmPPayments.cs" />
     <Compile Include="Acreedores\cmPDocPayments.cs" />
     <Compile Include="Acreedores\cmPAccountControl.cs" />
-    <Compile Include="Acreedores\cmPFacFacTypes.cs" />
+    <Compile Include="Acreedores\cmPFacTypes.cs" />
     <Compile Include="Acreedores\cmSubAccounts.cs" />
     <Compile Include="Acreedores\cmSupplierGroups.cs" />
     <Compile Include="Contabilidad\cmAppFiles.cs" />
@@ -65,7 +65,7 @@
     <Compile Include="Deudores\cmSAccountControl.cs" />
     <Compile Include="Deudores\cmSalesPerson.cs" />
     <Compile Include="Deudores\cmSDocPayments.cs" />
-    <Compile Include="Deudores\cmSFacFacTypes.cs" />
+    <Compile Include="Deudores\cmSFacTypes.cs" />
     <Compile Include="Deudores\cmSubAccounts.cs" />
     <Compile Include="General\cmEntityGroupUserAcc.cs" />
     <Compile Include="General\cmEntityGroupProfAcc.cs" />

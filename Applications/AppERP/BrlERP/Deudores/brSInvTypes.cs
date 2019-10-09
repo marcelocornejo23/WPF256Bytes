@@ -34,19 +34,19 @@ namespace BrlERP.Deudores
         }
         #endregion
     }
-    public class brInvTypeEnt
+    public class brInvTypesEnt
     {
         #region GetList
-        public List<EdlERP.Deudores.enInvTypeEnt> GetList(int EntityID, string UserLog)
+        public List<EdlERP.Deudores.enInvTypesEnt> GetList(int EntityID, string UserLog)
         {
-            List<EdlERP.Deudores.enInvTypeEnt> oEntities = new List<EdlERP.Deudores.enInvTypeEnt>();
+            List<EdlERP.Deudores.enInvTypesEnt> oEntities = new List<EdlERP.Deudores.enInvTypesEnt>();
             try
             {
-                DalERP.Deudores.daInvTypeEnt oDal = new DalERP.Deudores.daInvTypeEnt();
+                DalERP.Deudores.daInvTypesEnt oDal = new DalERP.Deudores.daInvTypesEnt();
                 DataTable dt = oDal.GetList(EntityID,UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Deudores.enInvTypeEnt oEntity = new EdlERP.Deudores.enInvTypeEnt();
+                    EdlERP.Deudores.enInvTypesEnt oEntity = new EdlERP.Deudores.enInvTypesEnt();
                     oEntity.InvTypeID = Convert.ToInt32(dr["InvTypeID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);

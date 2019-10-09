@@ -70,7 +70,7 @@
                     RaiseValueChanged="FacTypeID_RaiseValueChanged"     
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <local:ccCboPInvTypeEnt Grid.Row="2" x:Name="InvTypeID" 
+                <local:ccCboPInvTypesEnt Grid.Row="2" x:Name="InvTypeID" 
                     Key="Tipo:" cntTabOrder="2"
                     valBinding="true" cntIsRequired="true" 
                     cntIsReadOnly="True"
