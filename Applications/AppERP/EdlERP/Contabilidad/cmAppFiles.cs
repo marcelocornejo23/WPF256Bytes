@@ -619,7 +619,8 @@ namespace EdlERP.Contabilidad
             DateFolderType = "M";
             DecimalSeparator = ",";
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Fecha", MaxLength = 10, Format = "ddMMyyyy" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteSucursal", MaxLength = 4, DecimalPrecision = 0, Format = "Z" });
+            // "format='C' strzero muestra todos ceros si el valor es cero //
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteSucursal", MaxLength = 4, DecimalPrecision = 0, Format = "C" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 16, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteRetenido", MaxLength = 11, DecimalPrecision = 2, Format = "Z" });
         }

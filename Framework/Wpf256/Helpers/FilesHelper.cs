@@ -467,6 +467,7 @@ namespace Wpf256
                                     ColumnValue = BaseHelper.DecimalFormat(BaseHelper.ConvertToDecimal(ColumnValue), MaxLength, sf[i].DecimalPrecision);
                                     break;
                                 case "Z":
+                                case "C":
                                     if (ColumnValue.Contains(","))
                                     {
                                         int partent = Convert.ToInt32(ColumnValue.Substring(0, ColumnValue.IndexOf(",")));
@@ -485,7 +486,7 @@ namespace Wpf256
                                         }
                                         else
                                         {
-                                            ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), MaxLength, true);
+                                            ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), MaxLength, Format == "Z" ? true : false);
                                         }
                                     }
                                     break;
