@@ -117,7 +117,7 @@ namespace EdlDRO
     public class cmCrudCustomer : cdCustomer
     {
         public Edl256.FullObservableCollection<EdlERP.Deudores.dgSubAccount> SubAccounts = new Edl256.FullObservableCollection<EdlERP.Deudores.dgSubAccount>();
-        public Edl256.FullObservableCollection<EdlERP.dgFacTypeCust> FacTypes = new Edl256.FullObservableCollection<EdlERP.dgFacTypeCust>();
+        public Edl256.FullObservableCollection<EdlDRO.Deudores.dgFacTypesEnt> FacTypes = new Edl256.FullObservableCollection<EdlDRO.Deudores.dgFacTypesEnt>();
         public Edl256.FullObservableCollection<EdlERP.dgAdmDocCust> AdmDocs = new Edl256.FullObservableCollection<EdlERP.dgAdmDocCust>();
         public Edl256.FullObservableCollection<EdlERP.dgPercepcionesIBCust> PercepcionesIB = new Edl256.FullObservableCollection<EdlERP.dgPercepcionesIBCust>();
         public Edl256.FullObservableCollection<EdlERP.dgTaxes> Taxes = new Edl256.FullObservableCollection<EdlERP.dgTaxes>();

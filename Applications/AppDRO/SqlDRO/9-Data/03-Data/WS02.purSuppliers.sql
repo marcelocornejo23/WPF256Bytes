@@ -1,4 +1,4 @@
-﻿Delete From pur.FacTypeSupp
+﻿Delete From pur.FacTypesEnt
 Delete From [pur].[Suppliers]
 Set Identity_Insert [pur].[Suppliers] On
 Insert Into [pur].[Suppliers]
@@ -8,7 +8,7 @@ Insert Into [pur].[Suppliers]
 		Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 		AddressNumber,AddressFloor,AddressNote,CityID,
 		PostalCode,Email,Phone,Fax,Contact,Schedule,
-		Note,Discount1,Discount2,DiscFinc,
+		Note,Discount1,Discount2,
 		VacationsDateIni,VacationsDateEnd,
 		ATypeID,Gln,GlnActive,CreUser,CreDate)
 	Select SupplierID,Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
@@ -18,7 +18,7 @@ Insert Into [pur].[Suppliers]
 		Cai,CaiExp,BankID=0,BankAccount='',CBU='',AddressStreet=Address,
 		AddressNumber='',AddressFloor='',AddressNote='',CityID,
 		PostalCode,Email,Phone,Fax,Contact='',Schedule='',
-		Note,Discount1=disc1,Discount2=disc2,DiscFinc=0,
+		Note,Discount1=disc1,Discount2=disc2,
 		VacationsDateIni=null,VacationsDateEnd=null,
 		ATypeID=AgentID,Gln=case when substring(gln,1,4)='1111' then '' else gln end,
 		GlnActie=case when Active=0 or gln='' or substring(gln,1,4)='1111' then 0 else 1 end,
@@ -31,9 +31,9 @@ Update [pur].[Suppliers] set atypeid=case when supplierid in (47,55,312,383) the
 	From [pur].[Suppliers]
 	Where gln<>'' and atypeid=0
 
-Insert Into pur.FacTypeSupp
-	(SupplierID,FacTypeID,Active,AccAcrID,OrdNum)
-	Values (443,1,1,'',0)	
+Insert Into pur.FacTypesEnt
+	(EntityID,FacTypeID,Active,OrdNum)
+	Values (443,1,1,0)	
 GO		
 
 Delete From pur.LogAgentSupp

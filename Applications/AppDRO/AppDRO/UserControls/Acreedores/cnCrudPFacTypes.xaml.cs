@@ -21,7 +21,10 @@ namespace AppDRO
         {
             EdlDRO.Acreedores.cdFacType def = new EdlDRO.Acreedores.cdFacType();
             Wpf256.InpcHelper.ResetProperties(def);
-            _oDefContext = def;
+            def.Active = true;
+            def.StockID = 1;
+            def.DecPrice = 2;
+            _oNewContext = def;
             _oEntContext = new EdlDRO.Acreedores.cdFacType();
             _oBrl = new BrlDRO.Acreedores.brCrudFacTypes();
             InitializeComponent();

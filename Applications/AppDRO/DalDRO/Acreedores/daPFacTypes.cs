@@ -21,7 +21,7 @@ namespace DalDRO.Acreedores
         }
     }
 
-    public class daFacTypeSupp
+    public class daFacTypesEnt
     {
         #region GetList
         public DataTable GetList(int EntityID, string UserLog)
@@ -30,7 +30,7 @@ namespace DalDRO.Acreedores
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetFacTypeSupp]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetFacTypesEnt]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@EntityID", SqlDbType.Int).Value = EntityID;

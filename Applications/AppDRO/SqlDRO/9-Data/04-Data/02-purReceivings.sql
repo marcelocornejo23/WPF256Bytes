@@ -85,11 +85,11 @@ Update pur.ReceivingsDetail
 		and y.BatchID=z.BatchID
 GO
 
-Insert Into pur.FacTypeSupp
-	(SupplierID,FacTypeID,Active)
+Insert Into pur.FacTypesEnt
+	(EntityID,FacTypeID,Active)
 	Select a.SupplierID,a.FacTypeID,1
 		From pur.Receivings a
-		Left Outer Join pur.FacTypeSupp b On a.SupplierID=b.SupplierID
+		Left Outer Join pur.FacTypesEnt b On a.SupplierID=b.EntityID
 			and a.FacTypeID=b.FacTypeID
 		Where b.SupplierID is null
 		Group By a.SupplierID,a.FacTypeID

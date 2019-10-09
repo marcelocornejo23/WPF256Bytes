@@ -5,78 +5,110 @@ using System.Text;
 
 namespace EdlDRO.Acreedores
 {
-    public class enFacType
+    public class enFacTypesEnt : EdlERP.Acreedores.enFacTypesEnt
     {
-        public int FacTypeID { get; set; }
-        public string Name { get; set; }
-        public bool Active { get; set; }
-        public int InvTypeID { get; set; }
-        public string AccAcrID { get; set; }
-    }
-
-    public class enFacTypeSupp
-    {
-        public int FacTypeID { get; set; }
-        public string Name { get; set; }
-        public bool Active { get; set; }
-        public bool IsDefault { get; set; }
-        public int InvTypeID { get; set; }
-        public string InvTypeName { get; set; }
-        public string AccAcrID { get; set; }
-        public string AccAcrName { get; set; }
-        public int OrdNum { get; set; }
+        #region Properties
+        public int StockID { get; set; }
+        public int TemplateID { get; set; }
         public int DecPrice { get; set; }
-        public bool DruPrice { get; set; }
         public bool UniPrice { get; set; }
-        public bool EnabledPBase { get; set; }
-        public bool EnabledDisc1 { get; set; }
-        public bool EnabledDisc2 { get; set; }
-        public bool EnabledPrice { get; set; }
-    }
-    public class cdFacType : EdlERP.Deudores.cmFacType
-    {
-        private int _decprice;
-        private bool? _druprice;
-        private bool? _uniprice;
-        private bool? _enabledpbase;
-        private bool? _enableddisc1;
-        private bool? _enableddisc2;
-        private bool? _enabledprice;
+        #endregion
 
+        #region FacCommercials
+        public decimal Discount3 { get; set; }
+        public decimal Discount4 { get; set; }
+        #endregion
+    }
+
+    public class cdFacType : EdlERP.Acreedores.cmFacType
+    {
+        #region Properties
+        private int _stockid;
+        private int _templateid;
+        private int _decprice;
+        private bool _uniprice;
+
+        public int StockID
+        {
+            get { return _stockid; }
+            set { _stockid = value; RaisePropertyChanged("StockID"); }
+        }
+        public int TemplateID
+        {
+            get { return _templateid; }
+            set { _templateid = value; RaisePropertyChanged("TemplateID"); }
+        }
         public int DecPrice
         {
             get { return _decprice; }
             set { _decprice = value; RaisePropertyChanged("DecPrice"); }
         }
-        public bool? DruPrice
-        {
-            get { return _druprice; }
-            set { _druprice = value; RaisePropertyChanged("DruPrice"); }
-        }
-        public bool? UniPrice
+        public bool UniPrice
         {
             get { return _uniprice; }
             set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
         }
-        public bool? EnabledPBase
+        #endregion
+
+        #region FacCommercials
+        private decimal _discount3;
+        private decimal _discount4;
+        public decimal Discount3
         {
-            get { return _enabledpbase; }
-            set { _enabledpbase = value; RaisePropertyChanged("EnabledPBase"); }
+            get { return _discount3; }
+            set { _discount3 = value; RaisePropertyChanged("Discount3"); }
         }
-        public bool? EnabledDisc1
+        public decimal Discount4
         {
-            get { return _enableddisc1; }
-            set { _enableddisc1 = value; RaisePropertyChanged("EnabledDisc1"); }
+            get { return _discount4; }
+            set { _discount4 = value; RaisePropertyChanged("Discount4"); }
         }
-        public bool? EnabledDisc2
+        #endregion
+    }
+
+    public class dgFacTypesEnt : EdlERP.Acreedores.dgFacTypesEnt
+    {
+        #region Properties
+        private int _stockid;
+        private int _templateid;
+        private int _decprice;
+        private bool _uniprice;
+
+        public int StockID
         {
-            get { return _enableddisc2; }
-            set { _enableddisc2 = value; RaisePropertyChanged("EnabledDisc2"); }
+            get { return _stockid; }
+            set { _stockid = value; RaisePropertyChanged("StockID"); }
         }
-        public bool? EnabledPrice
+        public int TemplateID
         {
-            get { return _enabledprice; }
-            set { _enabledprice = value; RaisePropertyChanged("EnabledPrice"); }
+            get { return _templateid; }
+            set { _templateid = value; RaisePropertyChanged("TemplateID"); }
         }
+        public int DecPrice
+        {
+            get { return _decprice; }
+            set { _decprice = value; RaisePropertyChanged("DecPrice"); }
+        }
+        public bool UniPrice
+        {
+            get { return _uniprice; }
+            set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
+        }
+        #endregion
+
+        #region FacCommercials
+        private decimal _discount3;
+        private decimal _discount4;
+        public decimal Discount3
+        {
+            get { return _discount3; }
+            set { _discount3 = value; RaisePropertyChanged("Discount3"); }
+        }
+        public decimal Discount4
+        {
+            get { return _discount4; }
+            set { _discount4 = value; RaisePropertyChanged("Discount4"); }
+        }
+        #endregion
     }
 }

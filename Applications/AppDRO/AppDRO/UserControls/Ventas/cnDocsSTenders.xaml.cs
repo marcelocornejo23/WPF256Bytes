@@ -95,6 +95,7 @@ namespace AppDRO
 
         private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
+            // REVISAR //
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 EdlDRO.Ventas.cmDocTender obj = (EdlDRO.Ventas.cmDocTender)_oEntContext;
@@ -103,15 +104,15 @@ namespace AppDRO
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTypeID.oEntity.InvTypeID, true);
                     PayTypeID.UpdList(obj.CustomerID == 0 ? 0 : obj.PayTypeID, true);
                     obj.DecPrice = obj.FacTypeID == 0 ? (int)3 : FacTypeID.oEntity.DecPrice;
-                    obj.DruPrice = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.DruPrice;
+                    //obj.DruPrice = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.DruPrice;
                     obj.UniPrice = obj.FacTypeID == 0 ? true : FacTypeID.oEntity.UniPrice;
-                    obj.UtiPrice = obj.FacTypeID == 0 ? true : FacTypeID.oEntity.UtiPrice;
-                    obj.EnabledPBase = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledPBase;
-                    obj.EnabledDisc1 = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledDisc1;
-                    obj.EnabledDisc2 = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledDisc2;
-                    obj.EnabledPrice = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledPrice;
-                    obj.EnabledPCost = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledPCost;
-                    obj.EnabledPUtil = obj.FacTypeID == 0 ? true : FacTypeID.oEntity.EnabledPUtil;
+                    //obj.UtiPrice = obj.FacTypeID == 0 ? true : FacTypeID.oEntity.UtiPrice;
+                    //obj.EnabledPBase = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledPBase;
+                    //obj.EnabledDisc1 = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledDisc1;
+                    //obj.EnabledDisc2 = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledDisc2;
+                    //obj.EnabledPrice = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledPrice;
+                    //obj.EnabledPCost = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledPCost;
+                    //obj.EnabledPUtil = obj.FacTypeID == 0 ? true : FacTypeID.oEntity.EnabledPUtil;
                     obj.Detail.Update(x => x.DecPrice = obj.DecPrice);
                     SetdViewP();
                     SetdViewD();

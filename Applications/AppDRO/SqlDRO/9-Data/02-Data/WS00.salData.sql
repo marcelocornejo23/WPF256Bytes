@@ -68,11 +68,11 @@ Insert Into sal.FacTypes
 (FacTypeID,Name,InvTypeID,Active,StockID,DocTypeID,RemCopies,InvCopies,TemplateID,FixPrice,DecPrice,FinPrice,PayTypeID,LimCredCtr,NoteDoc,PurTypeID)
 values (3,'LICITACIONES',2,1,1,6,3,2,2,2,3,1,1,0,'REMITO POR TRIPLICADO, ORIGINAL DENTRO DE LA CAJA DUPLICADO Y TRIPLICADO POR FUERA, VUELVE CONFORMADO',4)
 Set Identity_Insert sal.FacTypes Off
-Insert Into sal.FacTypeCust
+Insert Into sal.FacTypesEnt
 (CustomerID,FacTypeID,Active,OrdNum) Values (111,1,1,1)
-Insert Into sal.FacTypeCust
+Insert Into sal.FacTypesEnt
 (CustomerID,FacTypeID,Active,OrdNum) Values (111,2,1,2)
-Insert Into sal.FacTypeCust
+Insert Into sal.FacTypesEnt
 (CustomerID,FacTypeID,Active,OrdNum) Values (111,3,1,3)
 GO
 

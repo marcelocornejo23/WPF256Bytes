@@ -12,9 +12,9 @@ Begin
 	Begin Try
 		If Update(Active)
 			Begin
-				Update [pur].[FacTypeSupp]
+				Update [pur].[FacTypesEnt]
 					Set Active=0
-					From [pur].[FacTypeSupp]
+					From [pur].[FacTypesEnt]
 					Where FacTypeID In
 						(Select FacTypeID From Inserted Where Active=0)
 			End
@@ -32,7 +32,7 @@ Create Trigger [pur].[fdFacTypes] On [pur].[FacTypes] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [pur].[FacTypeSupp] Where FacTypeID In 
+		Delete From [pur].[FacTypesEnt] Where FacTypeID In 
 			(Select FacTypeID From Deleted)
 	End Try
 	Begin Catch

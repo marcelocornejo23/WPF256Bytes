@@ -199,66 +199,62 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[Suppliers]
 				(Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
-					PayTypeID,PayMethID,DaysVal,DaysExp,DiscExp,DaysFin,DiscFin,
-					GciaTypeID,GciaInsc,GciaInscID,GciaComm,GciaIvaE,GciaIvaM,
+					PayTypeID,DaysExp,DaysFin,
+					GciaTypeID,GciaInsc,GciaInscID,GciaComm,
+					GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
 					IngBTypeID,IngBInsc,
 					IngBExcIni,IngBExcEnd,IngBExcPer,
-					AccDeuID,AccAcrID,
+					AccDeuID,AccAcrID,PanelGroupID,
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
-					Note,Discount1,Discount2,DiscountG,NoteInv,SuppPayID,
-					VacationsDateIni,VacationsDateEnd,CreUser,
-					InvProd,InvTypeID,NoteDoc,ATypeID,Gln,GlnActive,
-					PanelGroupID,Discount3,Discount4)
+					Note,Discount1,Discount2,NoteInv,SuppPayID,
+					ATypeID,Gln,GlnActive,InvTypeID,InvProd,NoteDoc,
+					VacationsDateIni,VacationsDateEnd,CreUser)
 				Select Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
-					PayTypeID,PayMethID,DaysVal,DaysExp,DiscExp,DaysFin,DiscFin,
-					GciaTypeID,GciaInsc,GciaInscID,GciaComm,GciaIvaE,GciaIvaM,
+					PayTypeID,DaysExp,DaysFin,
+					GciaTypeID,GciaInsc,GciaInscID,GciaComm,
+					GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
 					IngBTypeID,IngBInsc,
 					IngBExcIni,IngBExcEnd,IngBExcPer,
-					AccDeuID,AccAcrID,
+					AccDeuID,AccAcrID,PanelGroupID,
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
-					Note,Discount1,Discount2,DiscountG,NoteInv,SuppPayID,
-					VacationsDateIni,VacationsDateEnd,@UserLog,
-					InvProd,InvTypeID,NoteDoc,ATypeID,Gln,GlnActive,
-					PanelGroupID,Discount3,Discount4
+					Note,Discount1,Discount2,NoteInv,SuppPayID,
+					ATypeID,Gln,GlnActive,InvTypeID,InvProd,NoteDoc,
+					VacationsDateIni,VacationsDateEnd,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,SuppTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
-						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
-						DaysExp int,DiscExp smallmoney,
-						DaysFin int,DiscFin smallmoney,
-						GciaTypeID int,GciaInsc char(10),
+						PayTypeID tinyint,GciaTypeID int,GciaInsc char(10),
 						GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),
+						IngBTypeID tinyint,IngBInsc char(10),DaysExp int,
 						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
-						AccDeuID char(7),AccAcrID char(7),
+						AccDeuID char(7),AccAcrID char(7),DaysFin int,
 						Cai char(14),CaiExp smalldatetime,BankID int,
-						BankAccount char(16),CBU char(22),
-						AddressStreet varchar(80),SuppPayID int,
+						BankAccount char(16),CBU char(22),SuppPayID int,
+						AddressStreet varchar(80),PanelGroupID int,
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),
 						Contact varchar(200),Schedule varchar(200),
-						Discount1 decimal,Discount2 decimal,DiscountG decimal,
+						Discount1 decimal,Discount2 decimal,
 						VacationsDateIni date,VacationsDateEnd date,
-						InvProd bit,InvTypeID int,NoteDoc varchar(250),
-						ATypeID int,Gln char(13),GlnActive bit,
-						PanelGroupID int,Discount3 smallmoney,Discount4 smallmoney)
+						InvTypeID tinyint,InvProd bit,NoteDoc varchar(250),
+						ATypeID int,Gln char(13),GlnActive bit)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
 			Exec [pur].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudAdmDocSupp] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
-			Exec [pur].[uspUpdCrudFacTypeSupp] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
+			Exec [pur].[uspUpdCrudFacTypesEnt] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [gen].[uspUpdCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
@@ -303,14 +299,11 @@ Begin
 			Update [pur].[Suppliers]
 				Set Name=x.Name,Active=x.Active,AdmDoc=x.AdmDoc,
 					SuppTypeID=x.SuppTypeID,TaxName=x.TaxName,
-					PayTypeID=x.PayTypeID,
-					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
-					DaysExp=x.DaysExp,DiscExp=x.DiscExp,
-					DaysFin=x.DaysFin,DiscFin=x.DiscFin,
-					Cuit=x.Cuit,IvaID=x.IvaID,GciaTypeID=x.GciaTypeID,
+					Cuit=x.Cuit,IvaID=x.IvaID,DaysExp=x.DaysExp,
+					PayTypeID=x.PayTypeID,GciaTypeID=x.GciaTypeID,
 					GciaInsc=x.GciaInsc,GciaInscID=x.GciaInscID,
-					GciaComm=x.GciaComm,GciaIvaE=x.GciaIvaE,
-					GciaIvaM=x.GciaIvaM,
+					GciaComm=x.GciaComm,
+					GciaIvaE=x.GciaIvaE,GciaIvaM=x.GciaIvaM,
 					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
 					GciaExcPer=x.GciaExcPer,
 					IngBTypeID=x.IngBTypeID,IngBInsc=x.IngBInsc,
@@ -319,8 +312,8 @@ Begin
 					AccDeuID=x.AccDeuID,AccAcrID=x.AccAcrID,
 					Cai=x.Cai,CaiExp=x.CaiExp,BankID=x.BankID,
 					BankAccount=x.BankAccount,CBU=x.CBU,
-					AddressStreet=x.AddressStreet,
-					AddressNumber=x.AddressNumber,
+					AddressStreet=x.AddressStreet,DaysFin=x.DaysFin,
+					AddressNumber=x.AddressNumber,SuppPayID=x.SuppPayID,
 					AddressFloor=x.AddressFloor,NoteInv=x.NoteInv,
 					CityID=x.CityID,PostalCode=x.PostalCode,
 					Phone=x.Phone,Fax=x.Fax,Contact=x.Contact,
@@ -328,39 +321,36 @@ Begin
 					Discount1=x.Discount1,Discount2=x.Discount2,
 					VacationsDateIni=x.VacationsDateIni,
 					VacationsDateEnd=x.VacationsDateEnd,
-					SuppPayID=x.SuppPayID,UpdUser=@UserLog,UpdDate=GETDATE(),
-					InvProd=x.InvProd,InvTypeID=x.InvTypeID,NoteDoc=x.NoteDoc,
-					ATypeID=x.ATypeID,Gln=x.Gln,GlnActive=x.GlnActive,
+					InvTypeID=x.InvTypeID,InvProd=x.InvProd,
+					NoteDoc=x.NoteDoc,ATypeID=x.ATypeID,
+					Gln=x.Gln,GlnActive=x.GlnActive,
 					PanelGroupID=x.PanelGroupID,
-					Discount3=x.Discount3,Discount4=x.Discount4
+					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Suppliers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,Name varchar(50),Active bit,AdmDoc bit,
-						SuppTypeID tinyint,TaxName varchar(50),Cuit char(11),
-						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
-						DaysExp int,DiscExp smallmoney,
-						DaysFin int,DiscFin smallmoney,
-						IvaID tinyint,GciaTypeID int,
+						GroupID tinyint,SuppTypeID tinyint,
+						TaxName varchar(50),Cuit char(11),
+						IvaID tinyint,PayTypeID tinyint,GciaTypeID int,
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
 						IngBTypeID tinyint,IngBInsc char(10),
 						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
-						AccDeuID char(7),AccAcrID char(7),
+						AccDeuID char(7),AccAcrID char(7),DaysExp int,
 						Cai char(14),CaiExp smalldatetime,BankID int,
-						BankAccount char(16),CBU char(22),
-						AddressStreet varchar(80),SuppPayID int,
+						BankAccount char(16),CBU char(22),DaysFin int,
+						AddressStreet varchar(80),PanelGroupID int,
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
-						AddressNote varchar(200),CityID int,
+						AddressNote varchar(200),CityID int,SuppPayID int,
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),
 						Contact varchar(200),Schedule varchar(200),
-						Discount1 decimal,Discount2 decimal,DiscountG decimal,
+						Discount1 decimal,Discount2 decimal,
 						VacationsDateIni date,VacationsDateEnd date,
-						InvProd bit,InvTypeID int,NoteDoc varchar(250),
-						ATypeID int,Gln char(13),GlnActive bit,
-						PanelGroupID int,Discount3 smallmoney,Discount4 smallmoney) x
+						InvTypeID tinyint,InvProd bit,NoteDoc varchar(250),
+						ATypeID int,Gln char(13),GlnActive bit) x
 				Where a.SupplierID=x.SupplierID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select SupplierID 
@@ -368,7 +358,7 @@ Begin
 			Exec sp_xml_removedocument @iDoc
 			Exec [pur].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudAdmDocSupp] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
-			Exec [pur].[uspUpdCrudFacTypeSupp] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
+			Exec [pur].[uspUpdCrudFacTypesEnt] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [gen].[uspUpdCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
@@ -390,6 +380,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Procedure [pur].[uspUpdDocsSuppliers]
 (

@@ -214,63 +214,57 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[Customers]
-				(Name,Active,AdmDoc,CustTypeID,PayTypeID,PayMethID,
-					DaysVal,DaysExp,DiscExp,DaysFin,DiscFin,
-					SPersonID,PerSale,PerPaid,
+				(Name,Active,AdmDoc,CustTypeID,
+					PayTypeID,DaysExp,DaysFin,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AccDeuID,AccAcrID,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
-					Discount1,Discount2,DiscountG,FDiscount,OwnChecks,
-					VacationsDateIni,VacationsDateEnd,NoteInv,CustPayID,
-					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,CreUser,
-					InvProd,InvTypeID,PListID,
-					FinPrice,DocTypeID,RemCopies,InvCopies,NoteDoc,NoteDel,
-					ATypeID,Gln,GlnActive,Discount3,Discount4,PanelGroupID)
-				Select Name,Active,AdmDoc,CustTypeID,PayTypeID,PayMethID,
-					DaysVal,DaysExp,DiscExp,DaysFin,DiscFin,
-					SPersonID,PerSale,PerPaid,
+					Discount1,Discount2,OwnChecks,
+					VacationsDateIni,VacationsDateEnd,CustPayID,
+					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
+					NoteInv,NoteDoc,NoteDel,ATypeID,Gln,GlnActive,InvTypeID,
+					SPersonID,SManagerID,AManagerID,PListID,PanelGroupID,
+					FinPrice,DocTypeID,RemCopies,InvCopies,CreUser)
+				Select Name,Active,AdmDoc,CustTypeID,
+					PayTypeID,DaysExp,DaysFin,OwnChecks,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AccDeuID,AccAcrID,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
-					Discount1,Discount2,DiscountG,FDiscount,OwnChecks,
-					VacationsDateIni,VacationsDateEnd,NoteInv,CustPayID,
-					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,@UserLog,
-					InvProd,InvTypeID,PListID,
-					FinPrice,DocTypeID,RemCopies,InvCopies,NoteDoc,NoteDel,
-					ATypeID,Gln,GlnActive,Discount3,Discount4,PanelGroupID
+					Discount1,Discount2,
+					VacationsDateIni,VacationsDateEnd,CustPayID,
+					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
+					NoteInv,NoteDoc,NoteDel,ATypeID,Gln,GlnActive,InvTypeID,
+					SPersonID,SManagerID,AManagerID,PListID,PanelGroupID,
+					FinPrice,DocTypeID,RemCopies,InvCopies,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,PayTypeID tinyint,
-						PayMethID tinyint,DaysVal int,
-						DaysExp int,DiscExp smallmoney,
-						DaysFin int,DiscFin smallmoney,
-						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
 						AccDeuID char(7),AccAcrID char(7),OwnChecks bit,
-						AddressStreet varchar(80),NoteInv varchar(250),
-						AddressNumber varchar(10),
+						AddressStreet varchar(80),CustPayID int,
+						AddressNumber varchar(10),DaysExp int,DaysFin int,
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
-						PostalCode char(8),Email varchar(200),
-						Phone varchar(200),Fax varchar(200),CustPayID int,
+						PostalCode char(8),Email varchar(200),PanelGroupID int,
+						Phone varchar(200),Fax varchar(200),InvProd bit,
 						Contact varchar(200),Schedule varchar(200),
-						Discount1 decimal,Discount2 decimal,DiscountG decimal,
-						FDiscount bit,VacationsDateIni date,VacationsDateEnd date,
+						Discount1 decimal,Discount2 decimal,
+						VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
-						InvProd bit,InvTypeID int,PListID int,FinPrice bit,DocTypeID int,
-						RemCopies int,InvCopies int,NoteDoc varchar(250),
-						NoteDel varchar(250),ATypeID int,Gln char(13),GlnActive bit,
-						Discount3 smallmoney,Discount4 smallmoney,PanelGroupID int)
+						NoteInv varchar(250),NoteDoc varchar(250),NoteDel varchar(250),
+						ATypeID int,Gln char(13),GlnActive bit,InvTypeID tinyint,
+						SPersonID int,SManagerID int,AManagerID int,PListID tinyint,
+						FinPrice bit,DocTypeID tinyint,RemCopies tinyint,InvCopies tinyint)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
 			Exec [sal].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [sal].[uspUpdCrudAdmDocCust] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
-			Exec [sal].[uspUpdCrudFacTypeCust] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
+			Exec [sal].[uspUpdCrudFacTypesEnt] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudPercepcionesIBCust] @XmlPathPercepcionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesCust] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [gen].[uspUpdCrudEmailsCust] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
@@ -315,60 +309,52 @@ Begin
 			Update [sal].[Customers]
 				Set Name=x.Name,Active=x.Active,AdmDoc=x.AdmDoc,
 					CustTypeID=x.CustTypeID,PayTypeID=x.PayTypeID,
-					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
-					DaysExp=x.DaysExp,DiscExp=x.DiscExp,
-					DaysFin=x.DaysFin,DiscFin=x.DiscFin,
-					SPersonID=x.SPersonID,PerSale=x.PerSale,PerPaid=x.PerPaid,
-					TaxName=x.TaxName,Cuit=x.Cuit,
+					TaxName=x.TaxName,Cuit=x.Cuit,DaysExp=x.DaysExp,
 					IvaID=x.IvaID,GciaTypeID=x.GciaTypeID,
 					GciaInsc=x.GciaInsc,IngBTypeID=x.IngBTypeID,
 					IngBInsc=x.IngBInsc,AccDeuID=x.AccDeuID,
 					AccAcrID=x.AccAcrID,
-					AddressStreet=x.AddressStreet,
-					AddressNumber=x.AddressNumber,CustPayID=x.CustPayID,
-					AddressFloor=x.AddressFloor,NoteInv=x.NoteInv,
+					AddressStreet=x.AddressStreet,DaysFin=x.DaysFin,
+					AddressNumber=x.AddressNumber,
+					AddressFloor=x.AddressFloor,InvProd=x.InvProd,
 					CityID=x.CityID,PostalCode=x.PostalCode,
 					Phone=x.Phone,Fax=x.Fax,Contact=x.Contact,
 					Schedule=x.Schedule,Note=x.Note,OwnChecks=x.OwnChecks,
 					Discount1=x.Discount1,Discount2=x.Discount2,
-					DiscountG=x.DiscountG,FDiscount=x.FDiscount,
 					VacationsDateIni=x.VacationsDateIni,
 					VacationsDateEnd=x.VacationsDateEnd,
 					LimCredCtr=x.LimCredInv,LimCredInv=x.LimCredInv,
 					LimCredVal=x.LimCredVal,LimCredDay=x.LimCredDay,
-					UpdUser=@UserLog,UpdDate=GETDATE(),
-					InvProd=x.InvProd,InvTypeID=x.InvTypeID,
-					PListID=x.PListID,FinPrice=x.FinPrice,DocTypeID=x.DocTypeID,
-					RemCopies=x.RemCopies,InvCopies=x.InvCopies,
-					NoteDoc=x.NoteDoc,NoteDel=x.NoteDel,ATypeID=x.ATypeID,
-					Gln=x.Gln,GlnActive=x.GlnActive,PanelGroupID=x.PanelGroupID,
-					Discount3=x.Discount3,Discount4=x.Discount4
+					NoteInv=x.NoteInv,NoteDoc=x.NoteDoc,NoteDel=x.NoteDel,
+					ATypeID=x.ATypeID,Gln=x.Gln,GlnActive=x.GlnActive,
+					InvTypeID=x.InvTypeID,SPersonID=x.SPersonID,
+					SManagerID=x.SManagerID,AManagerID=x.AManagerID,
+					PListID=x.PListID,FinPrice=x.FinPrice,
+					PanelGroupID=x.PanelGroupID,CustPayID=x.CustPayID,
+					DocTypeID=x.DocTypeID,RemCopies=x.RemCopies,
+					InvCopies=x.InvCopies,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[Customers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CustomerID int,Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,PayTypeID tinyint,
-						PayMethID tinyint,DaysVal int,
-						DaysExp int,DiscExp smallmoney,
-						DaysFin int,DiscFin smallmoney,
-						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
-						AccDeuID char(7),AccAcrID char(7),OwnChecks bit,
-						AddressStreet varchar(80),
-						AddressNumber varchar(10),
+						AccDeuID char(7),AccAcrID char(7),
+						AddressStreet varchar(80),DaysFin int,
+						AddressNumber varchar(10),DaysExp int,
 						AddressFloor tinyint,Note varchar(250),
-						AddressNote varchar(200),CityID int,CustPayID int,
-						PostalCode char(8),Email varchar(200),
-						Phone varchar(200),Fax varchar(200),NoteInv varchar(250),
-						Contact varchar(200),Schedule varchar(200),
-						Discount1 decimal,Discount2 decimal,DiscountG decimal,
-						FDiscount bit,VacationsDateIni date,VacationsDateEnd date,
+						AddressNote varchar(200),CityID int,OwnChecks bit,
+						PostalCode char(8),Email varchar(200),CustPayID int,
+						Phone varchar(200),Fax varchar(200),PanelGroupID int,
+						Contact varchar(200),Schedule varchar(200),InvProd bit,
+						Discount1 decimal,Discount2 decimal,
+						VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
-						InvProd bit,InvTypeID int,PListID int,FinPrice bit,DocTypeID int,
-						RemCopies int,InvCopies int,NoteDoc varchar(250),
-						NoteDel varchar(250),ATypeID int,Gln char(13),GlnActive bit,
-						Discount3 smallmoney,Discount4 smallmoney,PanelGroupID int) x
+						NoteInv varchar(250),NoteDoc varchar(250),NoteDel varchar(250),
+						ATypeID int,Gln char(13),GlnActive bit,InvTypeID tinyint,
+						SPersonID int,SManagerID int,AManagerID int,PListID tinyint,
+						FinPrice bit,DocTypeID tinyint,RemCopies tinyint,InvCopies tinyint) x
 				Where a.CustomerID=x.CustomerID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select CustomerID 
@@ -376,7 +362,7 @@ Begin
 			Exec sp_xml_removedocument @iDoc
 			Exec [sal].[uspUpdCrudSubAccounts] @XmlPathSubAccounts,@XmlEntity,@EntityID,@UserLog
 			Exec [sal].[uspUpdCrudAdmDocCust] @XmlPathAdmDocs,@XmlEntity,@EntityID,@UserLog
-			Exec [sal].[uspUpdCrudFacTypeCust] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
+			Exec [sal].[uspUpdCrudFacTypesEnt] @XmlPathFacTypes,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudPercepcionesIBCust] @XmlPathPercepcionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesCust] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [gen].[uspUpdCrudEmailsCust] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog

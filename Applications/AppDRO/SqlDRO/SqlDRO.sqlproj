@@ -246,6 +246,16 @@
     <None Include="8-Stored Procedures\sal\sal.spInvoices.sql" />
     <None Include="9-Data\00-Menu\09-MenuEstadisticas.sql" />
     <None Include="9-Data\00-Menu\08-MenuCalidad.sql" />
+    <None Include="2-Tables\sal\sal.tbFacCommercials.sql" />
+    <None Include="2-Tables\sal\sal.tbFacDocuments.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacCommercials.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacDocuments.sql" />
+    <None Include="2-Tables\pur\pur.tbFacCommercials.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spFacCommercials.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacCommercialsEnt.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacTypesEnt.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spFacCommercialsEnt.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spFacTypesEnt.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

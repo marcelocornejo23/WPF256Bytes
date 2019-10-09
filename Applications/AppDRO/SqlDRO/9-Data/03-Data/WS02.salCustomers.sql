@@ -38,7 +38,7 @@ Set Identity_Insert [sal].[DocTypes] Off
 GO
 
 Delete From acc.PercepcionesIBCust
-Delete From sal.FacTypeCust
+Delete From sal.FacTypesEnt
 Delete From [sal].[Customers]
 GO
 Set Identity_Insert [sal].[Customers] On
@@ -48,7 +48,7 @@ Insert Into [sal].[Customers]
 		IngBTypeID,IngBInsc,AccDeuID,AccAcrID,AddressStreet,
 		AddressNumber,AddressFloor,AddressNote,CityID,
 		PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
-		Discount1,Discount2,DiscFinc,
+		Discount1,Discount2,
 		VacationsDateIni,VacationsDateEnd,
 		LimCredCtr,LimCredInv,LimCredVal,LimCredDay,
 		ATypeID,Gln,GlnActive,CreUser,CreDate)
@@ -59,7 +59,7 @@ Insert Into [sal].[Customers]
 		AccDeuID='',AccAcrID='',AddressStreet=Address,
 		AddressNumber='',AddressFloor='',AddressNote='',CityID,
 		PostalCode,Email,Phone,Fax,Contact='',Schedule='',Note,
-		Discount1=disc1,Discount2=disc2,DiscFinc=0,
+		Discount1=disc1,Discount2=disc2,
 		VacationsDateIni=null,VacationsDateEnd=null,
 		LimCredCtr=CtrLimCred,LimCredInv=LimCreSal,
 		LimCredVal=limcreval,LimCredDay=limcreday,
@@ -81,16 +81,16 @@ Insert Into [sal].[LogAgentCust]
 			and b.LogAgentID is not null
 GO
 
-Delete From sal.FacTypeCust
-Insert Into sal.FacTypeCust
-	(CustomerID,FacTypeID,Active,AccAcrID,OrdNum)
-	Values (111,1,1,'',1)
-Insert Into sal.FacTypeCust
-	(CustomerID,FacTypeID,Active,AccAcrID,OrdNum)
-	Values (111,2,1,'',2)	
-Insert Into sal.FacTypeCust
-	(CustomerID,FacTypeID,Active,AccAcrID,OrdNum)
-	Values (11,2,1,'',1)
+Delete From sal.FacTypesEnt
+Insert Into sal.FacTypesEnt
+	(CustomerID,FacTypeID,Active,OrdNum)
+	Values (111,1,1,1)
+Insert Into sal.FacTypesEnt
+	(CustomerID,FacTypeID,Active,OrdNum)
+	Values (111,2,1,2)	
+Insert Into sal.FacTypesEnt
+	(CustomerID,FacTypeID,Active,OrdNum)
+	Values (11,2,1,1)
 GO		
 Delete From acc.PercepcionesIBCust
 Insert Into acc.PercepcionesIBCust

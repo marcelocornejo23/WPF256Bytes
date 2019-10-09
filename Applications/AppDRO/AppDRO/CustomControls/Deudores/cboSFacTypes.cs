@@ -11,49 +11,14 @@ using System.Windows.Controls;
 
 namespace AppDRO
 {
-    public class ccCboSFacTypes : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboSFacTypesEnt : Wpf256.CustomControls.ccLblComboBox
     {
-        #region GetList
-        public override void GetList(object sender, RoutedEventArgs e)
-        {
-            BrlDRO.Deudores.brFacTypes oBrl = new BrlDRO.Deudores.brFacTypes();
-            try
-            {
-                List<EdlDRO.Deudores.enFacType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-                if (val != null)
-                {
-                    foreach (EdlDRO.Deudores.enFacType oEntity in oEntities.OrderBy(x => x.Name))
-                    {
-                        val._oItems.Add(new Edl256.edComboBox()
-                        {
-                            IdInt = oEntity.FacTypeID,
-                            Name = oEntity.Name.ToString(),
-                            Active = oEntity.Active,
-                        });
-                    }
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-            }
-            finally
-            {
-                oBrl = null;
-            }
-        }
-        #endregion
-    }
-
-    public class ccCboSFacTypeCust : Wpf256.CustomControls.ccLblComboBox
-    {
-        List<EdlDRO.Deudores.enFacTypeCust> oEntities;
-        public EdlDRO.Deudores.enFacTypeCust oEntity = new EdlDRO.Deudores.enFacTypeCust();
+        List<EdlDRO.Deudores.enFacTypesEnt> oEntities;
+        public EdlDRO.Deudores.enFacTypesEnt oEntity = new EdlDRO.Deudores.enFacTypesEnt();
 
         #region ValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(ccCboSFacTypeCust));
+            typeof(RoutedEventHandler), typeof(ccCboSFacTypesEnt));
         public event RoutedEventHandler RaiseValueChanged
         {
             add { AddHandler(RaiseValueChangedEvent, value); }
@@ -65,7 +30,7 @@ namespace AppDRO
             Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
             int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
             if (EntityID == 0)
-                oEntity = new EdlDRO.Deudores.enFacTypeCust();
+                oEntity = new EdlDRO.Deudores.enFacTypesEnt();
             else
                 oEntity = oEntities.Where(x => x.FacTypeID == EntityID).Single();
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
@@ -75,7 +40,7 @@ namespace AppDRO
         #region UpdList
         public void UpdList(int EntityID, bool UpdList, bool SelItem)
         {
-            BrlDRO.Deudores.brFacTypeCust oBrl = new BrlDRO.Deudores.brFacTypeCust();
+            BrlDRO.Deudores.brFacTypesEnt oBrl = new BrlDRO.Deudores.brFacTypesEnt();
             try
             {
                 oEntities = oBrl.GetList(EntityID, Wpf256.bcApplication._UserLog);
@@ -83,7 +48,7 @@ namespace AppDRO
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlDRO.Deudores.enFacTypeCust oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.Name))
+                    foreach (EdlDRO.Deudores.enFacTypesEnt oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
