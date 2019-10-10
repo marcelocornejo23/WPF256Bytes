@@ -43,6 +43,7 @@ End
 Return @Flag
 GO
 
+--REVISAR
 Create Procedure [sal].[uspGetFacTypesEnt] 
 	(
 		@EntityID int,@UserLog varchar(20)
@@ -57,11 +58,12 @@ Begin
 				a.InvTypeID,InvTypeName=isnull(b.Name,''),
 				a.Active,IsDefault=0,OrdNum=0,
 				FacComID=0,PayTypeID=0,PayMethID=0,DaysVal=0,
+				PayTypeName='',PayMethName='',
 				DaysExp=0,DiscExp=0,DaysFin=0,DiscFin=0,
 				FDiscount=0,DiscountG=0,
 				Discount1=0,Discount2=0,
-				FacAccID=0,AccAcrID='',AccAcrName='',GciaTypeID=0,
-				FacDocID=0,DocTypeID=0,NoteDoc='',InvCopies=0,DifCopies=0,
+				FacAccID=0,ConceptoID=0,AccAcrID='',AccAcrName='',
+				FacDocID=0,DocTypeID=0,NoteDoc='',InvCopies=0,InvCopDif=0,
 				FacSalID=0,SPersonID=0,PerSale=0,PerPaid=0
 				From [sal].[FacTypes] a
 				Left Outer Join [sal].[InvTypes] b On a.InvTypeID=b.InvTypeID
@@ -72,20 +74,23 @@ Begin
 				Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
 				a.IsDefault,a.OrdNum,
 				a.FacComID,d.PayTypeID,d.PayMethID,d.DaysVal,
+				d.PayTypeName,d.PayMethName,
 				d.DaysExp,d.DiscExp,d.DaysFin,d.DiscFin,
 				d.FDiscount,d.DiscountG,
 				d.Discount1,d.Discount2,
-				a.FacAccID,e.ConceptoID,e.AccAcrID,AccAcrName=isnull(j.Name,''),
+				a.FacAccID,e.ConceptoID,e.AccAcrID,e.AccAcrName,
 				a.FacDocID,f.DocTypeID,f.NoteDoc,f.InvCopies,f.InvCopDif,
 				a.FacSalID,g.SPersonID,g.PerSale,g.PerPaid
 				From [sal].[FacTypesEnt] a
 				Left Outer Join [sal].[FacTypes] b On a.FacTypeID=b.FacTypeID
 				Left Outer Join [sal].[InvTypes] c On b.InvTypeID=c.InvTypeID
-				Left Outer Join [sal].[FacCommercials] d On a.FacComID=d.FacComID
-				Left Outer Join [sal].[FacAccounting] e On a.FacAccID=e.FacAccID
+				Left Outer Join [sal].[vFacCommercials] d On a.FacComID=d.FacComID
+				Left Outer Join [sal].[vFacAccounting] e On a.FacAccID=e.FacAccID
 				Left Outer Join [sal].[FacDocuments] f On a.FacDocID=f.FacDocID
 				Left Outer Join [sal].[FacCommissions] g On a.FacSalID=g.FacSalID
-				Left Outer Join [acc].[Accounts] j On e.AccAcrID=j.AccountID
+				Left Outer Join [sal].[Customers] x On x.CustomerID=@EntityID
+				Left Outer Join [gen].[Cities] y On x.CityID=y.CityID
+				Left Outer Join [acc].[ParIngBrutos] z On y.ProvinceID=z.ProvinceID
 				Where a.EntityID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try
