@@ -57,7 +57,9 @@ Begin
 					and x.PerSale=y.PerSale and x.PerPaid=y.PerPaid
 			If @RetVal is null
 				Begin
-					If @EntityID>0 and (Select count(FacTypeID) From [sal].[FacTypes] Where FacSalID=@EntityID)=1
+					If @EntityID>0 
+						and (Select count(FacTypeID) From [sal].[FacTypes] Where FacSalID=@EntityID)<2
+						and (Select count(FacTypeID) From [sal].[FacTypesEnt] Where FacSalID=@EntityID)<2
 						Begin
 							Update [sal].[FacCommissions]
 								Set SPersonID=x.SPersonID,PerSale=x.PerSale,PerPaid=x.PerPaid,
@@ -78,11 +80,6 @@ Begin
 									With (SPersonID int,PerSale smallmoney,PerPaid smallmoney)	
 							Set @RetVal=(Select Scope_Identity())
 						End
-				End
-			Else
-				Begin
-					If @RetVal<>@EntityID and (Select count(FacTypeID) From [sal].[FacTypes] Where FacSalID=@EntityID)=1
-						Delete [sal].[FacCommissions] Where FacSalID=@EntityID
 				End
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

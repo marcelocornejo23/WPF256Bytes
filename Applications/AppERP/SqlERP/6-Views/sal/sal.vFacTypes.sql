@@ -43,8 +43,11 @@ GO
 
 Create View [sal].[vFacAccounting]
 As
-	Select a.FacAccID,a.Name,a.ConceptoID,a.AccAcrID,AccAcrName=isnull(b.Name,''),
+	Select a.FacAccID,a.Name,a.ConceptoID,
+		a.AccDeuID,AccDeuName=isnull(b.Name,''),
+		a.AccAcrID,AccAcrName=isnull(c.Name,''),
 		a.UpdUser,a.UpdDate,a.CreUser,a.CreDate
 		From [sal].[FacAccounting] a
-		Left Outer Join [acc].[Accounts] b On a.AccAcrID=b.AccountID
+		Left Outer Join [acc].[Accounts] b On a.AccDeuID=b.AccountID
+		Left Outer Join [acc].[Accounts] c On a.AccAcrID=c.AccountID
 GO

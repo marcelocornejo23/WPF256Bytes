@@ -17,7 +17,8 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(1000),@Sql varchar(4000)
 		Set @Source='[sal].[vFacAccounting]'
-		Set @Columns='facaccid,name,conceptoid,accacrid,accacrname,
+		Set @Columns='facaccid,name,conceptoid,
+			accdeuid,accdeuname,accacrid,accacrname,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -52,37 +53,36 @@ Begin
 				From OpenXml (@iDoc,@XmlPath,2) With (FacAccID int))
 			Select Top 1 @RetVal=y.FacAccID
 				From OpenXml (@iDoc,@XmlPath,2) 
-				With (ConceptoID int,AccAcrID char(7)) x
+				With (ConceptoID int,AccDeuID char(7),AccAcrID char(7)) x
 				Left Outer Join [sal].[FacAccounting] y On x.ConceptoID=y.ConceptoID
+					and x.AccDeuID=y.AccDeuID
 					and x.AccAcrID=y.AccAcrID
 			If @RetVal is null
 				Begin
-					If @EntityID>0 and (Select count(FacTypeID) From [sal].[FacTypes] Where FacAccID=@EntityID)=1
+					If @EntityID>0 
+						and (Select count(FacTypeID) From [sal].[FacTypes] Where FacAccID=@EntityID)<2
+						and (Select count(FacTypeID) From [sal].[FacTypesEnt] Where FacAccID=@EntityID)<2
 						Begin
 							Update [sal].[FacAccounting]
-								Set ConceptoID=x.ConceptoID,AccAcrID=x.AccAcrID,
+								Set ConceptoID=x.ConceptoID,
+									AccDeuID=x.AccDeuID,AccAcrID=x.AccAcrID,
 									UpdUser=@UserLog,UpdDate=getdate()
 								From [sal].[FacAccounting] y,
-								(Select ConceptoID,AccAcrID
+								(Select ConceptoID,AccDeuID,AccAcrID
 									From OpenXml (@iDoc,@XmlPath,2) 
-									With (ConceptoID int,AccAcrID char(7))) x
+									With (ConceptoID int,AccDeuID char(7),AccAcrID char(7))) x
 								Where y.FacAccID=@EntityID
 							Set @RetVal=@EntityID
 						End
 					Else
 						Begin
 							Insert Into [sal].[FacAccounting]
-								(ConceptoID,AccAcrID,CreUser)
-								Select ConceptoID,AccAcrID,@UserLog
+								(ConceptoID,AccDeuID,AccAcrID,CreUser)
+								Select ConceptoID,AccDeuID,AccAcrID,@UserLog
 									From OpenXml (@iDoc,@XmlPath,2) 
-									With (ConceptoID int,AccAcrID char(7))	
+									With (ConceptoID int,AccDeuID char(7),AccAcrID char(7))	
 							Set @RetVal=(Select Scope_Identity())
 						End
-				End
-			Else
-				Begin
-					If @RetVal<>@EntityID and (Select count(FacTypeID) From [sal].[FacTypes] Where FacAccID=@EntityID)=1
-						Delete [sal].[FacAccounting] Where FacAccID=@EntityID
 				End
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -98,4 +98,3 @@ Begin
 End
 Return @Flag
 GO
-

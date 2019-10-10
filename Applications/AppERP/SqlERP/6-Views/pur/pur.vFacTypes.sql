@@ -40,11 +40,14 @@ GO
 Create View [pur].[vFacAccounting]
 As
 	Select a.FacAccID,a.Name,
-		a.GciaTypeID,GciaTypeName=isnull(b.Name,''),
+		a.GciaTypeID,GciaTypeName=isnull(d.Name,''),
+		a.AccDeuID,AccDeuName=isnull(b.Name,''),
 		a.AccAcrID,AccAcrName=isnull(c.Name,''),
 		a.UpdUser,a.UpdDate,a.CreUser,a.CreDate
 		From [pur].[FacAccounting] a
-		Left Outer Join [acc].[GciasRegimenes] b On a.GciaTypeID=b.GciaTypeID
+		Left Outer Join [acc].[Accounts] b On a.AccDeuID=b.AccountID
 		Left Outer Join [acc].[Accounts] c On a.AccAcrID=c.AccountID
+		Left Outer Join [acc].[GciasRegimenes] d On a.GciaTypeID=d.GciaTypeID
 GO
+
 
