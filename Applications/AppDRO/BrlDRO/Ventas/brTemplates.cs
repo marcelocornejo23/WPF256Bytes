@@ -5,7 +5,7 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 
-namespace BrlDRO
+namespace BrlDRO.Ventas
 {
     public class brTemplates
     {
@@ -15,7 +15,7 @@ namespace BrlDRO
             List<EdlDRO.enTemplate> oEntities = new List<EdlDRO.enTemplate>();
             try
             {
-                DalDRO.daTemplates oDal = new DalDRO.daTemplates();
+                DalDRO.Ventas.daTemplates oDal = new DalDRO.Ventas.daTemplates();
                 DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -39,7 +39,7 @@ namespace BrlDRO
     {
         public brCrudTemplates()
         {
-            _oDal = new DalDRO.daTemplates();
+            _oDal = new DalDRO.Ventas.daTemplates();
         }
 
         #region GetData

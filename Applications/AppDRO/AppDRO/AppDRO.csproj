@@ -133,6 +133,7 @@
     <Compile Include="CustomControls\Compras\cboCosts.cs" />
     <Compile Include="CustomControls\Compras\cboPanelGroups.cs" />
     <Compile Include="CustomControls\Compras\cboPPriceList.cs" />
+    <Compile Include="CustomControls\Compras\cboPTemplates.cs" />
     <Compile Include="CustomControls\Deudores\cboAccountsManagers.cs" />
     <Compile Include="CustomControls\Deudores\cboSalesManagers.cs" />
     <Compile Include="CustomControls\Deudores\cboSFacTypes.cs" />
@@ -160,7 +161,7 @@
     <Compile Include="CustomControls\Vendedores\cboBusinessAgentTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboPanelGroups.cs" />
     <Compile Include="CustomControls\Ventas\cboSDevOrderTypes.cs" />
-    <Compile Include="CustomControls\Ventas\cboTemplates.cs" />
+    <Compile Include="CustomControls\Ventas\cboSTemplates.cs" />
     <Compile Include="Reports\Acreedores\dsRepAcreedores.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -361,6 +362,9 @@
     </Compile>
     <Compile Include="UserControls\cnRepsSttPProducts.xaml.cs">
       <DependentUpon>cnRepsSttPProducts.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Compras\cnCrudPTemplates.xaml.cs">
+      <DependentUpon>cnCrudPTemplates.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Deudores\cnRepsSPayments.xaml.cs">
       <DependentUpon>cnRepsSPayments.xaml</DependentUpon>
@@ -647,8 +651,8 @@
     <Compile Include="UserControls\Ventas\cnCrudSDevOrderTypes.xaml.cs">
       <DependentUpon>cnCrudSDevOrderTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Ventas\cnCrudTemplates.xaml.cs">
-      <DependentUpon>cnCrudTemplates.xaml</DependentUpon>
+    <Compile Include="UserControls\Ventas\cnCrudSTemplates.xaml.cs">
+      <DependentUpon>cnCrudSTemplates.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Ventas\cnCrudTenderTypes.xaml.cs">
       <DependentUpon>cnCrudTenderTypes.xaml</DependentUpon>
@@ -843,6 +847,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\cnRepsSttPProducts.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Compras\cnCrudPTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1226,7 +1234,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Ventas\cnCrudTemplates.xaml">
+    <Page Include="UserControls\Ventas\cnCrudSTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -117,6 +117,8 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>                                
                             </Grid.RowDefinitions>
                             <erp:ccCboDocPROTypes Grid.Row="1" x:Name="DocTypeID" 
                                 Key="Comprobantes:" cntIsRequired="True"
@@ -135,7 +137,23 @@
                                 valBinding="True" valWidth="25" txtMaxLength="2"
                                 txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
                                 Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                            <cc:ccLblTextBox Grid.Row="3" x:Name="NoteDoc" 
+                            <cc:ccLblTextBox Grid.Row="3" x:Name="RemCopies" 
+                                Key="Copias Remitos:" cntIsRequired="True"
+                                valBinding="True" cntMargin="20,0,0,0"
+                                valWidth="25" txtMaxLength="2"
+                                txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
+                                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="3" x:Name="RemCopDif" 
+                                Key="Nº de Copia Impresion Diferida:" 
+                                cntMargin="145,0,0,0" lblWidth="175"
+                                valBinding="True" valWidth="25" txtMaxLength="2"
+                                txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  
+                                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                            <cc:ccLblCheckBox Grid.Row="4" x:Name="FinPrice" 
+                                Key="Precio Final"
+                                valBinding="True" cntMargin="20,0,0,0"
+                                Style="{DynamicResource LblCheckBoxStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="5" x:Name="NoteDoc" 
                                 Key="Disposicion de la Documentacion:"
                                 valBinding="true" lblWidth="140" 
                                 valWidth="320" txtHeight="40"
@@ -178,11 +196,40 @@
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="5px"/>
                                 <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>                                
                             </Grid.RowDefinitions>
                             <erp:ccCboSInvTypes Grid.Row="1" x:Name="InvTypeID" 
                                 Key="Tipo de Venta:" 
                                 valBinding="true" cntIsReadOnly="True"
-                                valWidth="200" cntMargin="20,0,90,0" 
+                                valWidth="210" cntMargin="30,0,80,0" 
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                            <dro:ccCboStocks Grid.Row="2" x:Name="StockID" 
+                                Key="Stock:" 
+                                valBinding="true" cntIsReadOnly="True"
+                                valWidth="210" cntMargin="30,0,0,0"
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                            <dro:ccCboSTemplates Grid.Row="3" x:Name="TemplateID" 
+                                Key="Datos Adicionales:" 
+                                valBinding="true" cntIsReadOnly="True"
+                                valWidth="210" cntMargin="30,0,0,0"
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="4" x:Name="DecPrice" 
+                                Key="Decimales:" cntIsReadOnly="True"
+                                cntMargin="30,0,0,0" 
+                                valBinding="True" valWidth="20" txtMaxLength="1"
+                                txtStringFormatEnabled="#" txtStringFormatDisabled="#;;#"  
+                                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                            <cc:ccLblCheckBox Grid.Row="4" x:Name="UniPrice" 
+                                Key="Precio Unitario" cntIsReadOnly="True"
+                                valBinding="True" cntMargin="225,0,0,0"
+                                Style="{DynamicResource LblCheckBoxStyle}"/>
+                            <dro:ccCboFixPrices Grid.Row="5" x:Name="FixPrice" 
+                                Key="Precio Valorizado:" 
+                                cntMargin="30,0,0,0" cntIsReadOnly="True"
+                                valBinding="true" valWidth="210"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
                         </Grid>
                     </cc:bcTabItem>

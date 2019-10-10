@@ -773,4 +773,10 @@
   <ItemGroup>
     <None Include="8-Stored Procedures\pro\pro.spProductGroupsAccess.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pur\pur.tbTemplates.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\pur\pur.spTemplates.sql" />
+  </ItemGroup>
 </Project>

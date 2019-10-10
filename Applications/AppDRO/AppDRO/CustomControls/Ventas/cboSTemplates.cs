@@ -11,12 +11,12 @@ using System.Windows.Controls;
 
 namespace AppDRO
 {
-    public class ccCboTemplates : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboSTemplates : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            BrlDRO.brTemplates oBrl = new BrlDRO.brTemplates();
+            BrlDRO.Ventas.brTemplates oBrl = new BrlDRO.Ventas.brTemplates();
             try
             {
                 List<EdlDRO.enTemplate> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);

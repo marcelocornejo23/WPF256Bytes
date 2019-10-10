@@ -6,7 +6,7 @@ using System.Data;
 using System.Data.SqlClient;
 
 
-namespace DalDRO
+namespace DalDRO.Ventas
 {
     public class daTemplates : Bdl256.bdINPC
     {

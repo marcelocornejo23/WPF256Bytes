@@ -5,14 +5,14 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[pur].[uspGetCrudFacTypesEnt]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspGetCrudFacTypesEnt]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetInvTypeEnt]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetInvTypeEnt]
+	OBJECT_ID(N'[pur].[uspGetInvTypesEnt]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetInvTypesEnt]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspGetFacTypesEnt]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspGetFacTypesEnt]	
 GO
 
-Create Procedure [pur].[uspGetInvTypeEnt] 
+Create Procedure [pur].[uspGetInvTypesEnt] 
 (
 		@EntityID int,@UserLog varchar(20)
 )
@@ -43,6 +43,7 @@ End
 Return @Flag
 GO
 
+--REVISAR
 Create Procedure [pur].[uspGetFacTypesEnt] 
 	(
 		@EntityID int,@UserLog varchar(20)
@@ -57,6 +58,7 @@ Begin
 				a.InvTypeID,InvTypeName=isnull(b.Name,''),
 				a.Active,IsDefault=0,OrdNum=0,
 				FacComID=0,PayTypeID=0,PayMethID=0,DaysVal=0,
+				PayTypeName='',PayMethName='',
 				DaysExp=0,DiscExp=0,DaysFin=0,DiscFin=0,
 				FDiscount=0,DiscountG=0,
 				Discount1=0,Discount2=0,
@@ -72,25 +74,18 @@ Begin
 				Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
 				a.IsDefault,a.OrdNum,
 				a.FacComID,d.PayTypeID,d.PayMethID,d.DaysVal,
+				d.PayTypeName,d.PayMethName,
 				d.DaysExp,d.DiscExp,d.DaysFin,d.DiscFin,
 				d.FDiscount,d.DiscountG,
 				d.Discount1,d.Discount2,
-				a.FacAccID,AccAcrID=case when e.AccAcrID='' then z.AccAcrID else e.AccAcrID end,
-				AccAcrName=isnull(j.Name,''),
-				GciaTypeID=case when e.GciaTypeID=0 then z.GciaTypeID else e.GciaTypeID end,
-				GciaTypeName=isnull(k.Name,''),
+				a.FacAccID,e.AccAcrID,e.AccAcrName,e.GciaTypeID,e.GciaTypeName,
 				b.StockID,b.TemplateID,b.DecPrice,b.UniPrice,
 				d.Discount3,d.Discount4
 				From [pur].[FacTypesEnt] a
 				Left Outer Join [pur].[FacTypes] b On a.FacTypeID=b.FacTypeID
 				Left Outer Join [pur].[InvTypes] c On b.InvTypeID=c.InvTypeID
-				Left Outer Join [pur].[FacCommercials] d On a.FacComID=d.FacComID
-				Left Outer Join [pur].[FacAccounting] e On a.FacAccID=e.FacAccID
-				Left Outer Join [pur].[Suppliers] z On z.SupplierID=@EntityID
-				Left Outer Join [acc].[Accounts] j
-					On case when e.AccAcrID='' then z.AccAcrID else e.AccAcrID end=j.AccountID
-				Left Outer Join [acc].[GciasRegimenes] k
-					On case when e.GciaTypeID=0 then z.GciaTypeID else e.GciaTypeID end=k.GciaTypeID
+				Left Outer Join [pur].[vFacCommercials] d On a.FacComID=d.FacComID
+				Left Outer Join [pur].[vFacAccounting] e On a.FacAccID=e.FacAccID
 				Where a.EntityID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try
