@@ -20,16 +20,10 @@ namespace EdlERP
     #region cmSupplier
     public class cmSupplier : Edl256.cmCRUD
     {
+        #region Fields
         private int _supplierid;
         private string _name;
         private int _supptypeid;
-        private int _paytypeid;
-        private int _paymethid;
-        private int _daysval;
-        private int _daysexp;
-        private decimal _discexp;
-        private int _daysfin;
-        private decimal _discfin;
         private bool? _active;
         private bool? _enabled;
         private bool? _admdoc;
@@ -38,7 +32,6 @@ namespace EdlERP
         private int _ivaid;
         private string _ivaname;
         private string _gciainsc;
-        private int _gciatypeid;
         private int _gciainscid;
         private decimal _gciacomm;
         private decimal _gciaivae;
@@ -51,10 +44,6 @@ namespace EdlERP
         private DateTime _ingbexcini;
         private DateTime _ingbexcend;
         private decimal _ingbexcper;
-        private string _accdeuid;
-        private string _accdeuname;
-        private string _accacrid;
-        private string _accacrname;
         private string _cai;
         private DateTime _caiexp;
         private int _bankid;
@@ -76,15 +65,15 @@ namespace EdlERP
         private string _contact;
         private string _schedule;
         private string _note;
-        private decimal _discount1;
-        private decimal _discount2;
-        private decimal _discountg;
         private bool? _vacations;
         private DateTime _vacationsdateini;
         private DateTime _vacationsdateend;
         private string _noteinv;
         private int _supppayid;
         private string _supppayname;
+        #endregion
+
+        #region Properties
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int SupplierID
@@ -101,41 +90,6 @@ namespace EdlERP
         {
             get { return _supptypeid; }
             set { _supptypeid = value; RaisePropertyChanged("SuppTypeID"); }
-        }
-        public int PayTypeID
-        {
-            get { return _paytypeid; }
-            set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
-        }
-        public int PayMethID
-        {
-            get { return _paymethid; }
-            set { _paymethid = value; RaisePropertyChanged("PayMethID"); }
-        }
-        public int DaysVal
-        {
-            get { return _daysval; }
-            set { _daysval = value; RaisePropertyChanged("DaysVal"); }
-        }
-        public int DaysExp
-        {
-            get { return _daysexp; }
-            set { _daysexp = value; RaisePropertyChanged("DaysExp"); }
-        }
-        public decimal DiscExp
-        {
-            get { return _discexp; }
-            set { _discexp = value; RaisePropertyChanged("DiscExp"); }
-        }
-        public int DaysFin
-        {
-            get { return _daysfin; }
-            set { _daysfin = value; RaisePropertyChanged("DaysFin"); }
-        }
-        public decimal DiscFin
-        {
-            get { return _discfin; }
-            set { _discfin = value; RaisePropertyChanged("DiscFin"); }
         }
         public bool? Active
         {
@@ -184,11 +138,6 @@ namespace EdlERP
         {
             get { return _cuit; }
             set { _cuit = value; RaisePropertyChanged("Cuit"); }
-        }
-        public int GciaTypeID
-        {
-            get { return _gciatypeid; }
-            set { _gciatypeid = value; RaisePropertyChanged("GciaTypeID"); }
         }
         public string GciaInsc
         {
@@ -255,26 +204,7 @@ namespace EdlERP
             get { return _ingbexcper; }
             set { _ingbexcper = value; RaisePropertyChanged("IngBExcPer"); }
         }
-        public string AccDeuID
-        {
-            get { return _accdeuid; }
-            set { _accdeuid = value; RaisePropertyChanged("AccDeuID"); }
-        }
-        public string AccDeuName
-        {
-            get { return _accdeuname; }
-            set { _accdeuname = value; RaisePropertyChanged("AccDeuName"); }
-        }
-        public string AccAcrID
-        {
-            get { return _accacrid; }
-            set { _accacrid = value; RaisePropertyChanged("AccAcrID"); }
-        }
-        public string AccAcrName
-        {
-            get { return _accacrname; }
-            set { _accacrname = value; RaisePropertyChanged("AccAcrName"); }
-        }
+
         public string Cai
         {
             get { return _cai; }
@@ -412,21 +342,6 @@ namespace EdlERP
             set { _note = value; RaisePropertyChanged("Note"); }
         }
 
-        public decimal Discount1
-        {
-            get { return _discount1; }
-            set { _discount1 = value; RaisePropertyChanged("Discount1"); }
-        }
-        public decimal Discount2
-        {
-            get { return _discount2; }
-            set { _discount2 = value; RaisePropertyChanged("Discount2"); }
-        }
-        public decimal DiscountG
-        {
-            get { return _discountg; }
-            set { _discountg = value; RaisePropertyChanged("DiscountG"); }
-        }
         public DateTime VacationsDateIni
         {
             get { return _vacationsdateini; }
@@ -483,6 +398,33 @@ namespace EdlERP
             get { return _supppayname; }
             set { _supppayname = value; RaisePropertyChanged("SuppPayName"); }
         }
+        #endregion
+
+
+        #region FacCommercials
+        public int PayTypeID { get; set; }
+        public string PayTypeName { get; set; }
+        public int PayMethID { get; set; }
+        public string PayMethName { get; set; }
+        public int DaysVal { get; set; }
+        public int DaysExp { get; set; }
+        public decimal DiscExp { get; set; }
+        public int DaysFin { get; set; }
+        public decimal DiscFin { get; set; }
+        public bool FDiscount { get; set; }
+        public decimal DiscountG { get; set; }
+        public decimal Discount1 { get; set; }
+        public decimal Discount2 { get; set; }
+        #endregion
+
+        #region FacAccounting
+        public int GciaTypeID { get; set; }
+        public string GciaTypeName { get; set; }
+        public string AccDeuID { get; set; }
+        public string AccDeuName { get; set; }
+        public string AccAcrID { get; set; }
+        public string AccAcrName { get; set; }
+        #endregion
     }
     #endregion
 
@@ -615,44 +557,19 @@ namespace EdlERP
         public int InvTypeID { get; set; }
         public int GroupID { get; set; }
         public int SuppTypeID { get; set; }
-        public int PayTypeID { get; set; }
         public int CityID { get; set; }
         public int ProvinceID { get; set; }
         public string ProvCode { get; set; }
         public int IvaID { get; set; }
-        public int IngBTypeID { get; set; }
-        public int GciaTypeID { get; set; }
     }
     #endregion
 
     #region rpSupplier
     public class rpSupplier : cmSupplier
     {
-        private string _supptypename;
-        private string _paytypename;
-        private string _ingbtypename;
-        private string _gciatypename;
         public int ProvinceID { get; set; }
-        public string SuppTypeName
-        {
-            get { return _supptypename; }
-            set { _supptypename = value; RaisePropertyChanged("SuppTypeName"); }
-        }
-        public string PayTypeName
-        {
-            get { return _paytypename; }
-            set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
-        }
-        public string GciaTypeName
-        {
-            get { return _gciatypename; }
-            set { _gciatypename = value; RaisePropertyChanged("GciaTypeName"); }
-        }
-        public string IngBTypeName
-        {
-            get { return _ingbtypename; }
-            set { _ingbtypename = value; RaisePropertyChanged("IngBTypeName"); }
-        }
+        public string SuppTypeName { get; set; }
+        public string IngBTypeName { get; set; }
     }
     #endregion
 }

@@ -8,6 +8,7 @@ namespace EdlDRO
     #region cdSupplier
     public class cdSupplier : EdlERP.cmSupplier
     {
+        #region Fields
         private int _atypeid;
         private string _gln;
         private bool? _glnactive;
@@ -15,6 +16,9 @@ namespace EdlDRO
         private int _invtypeid;
         private string _notedoc;
         private int _panelgroupid;
+        #endregion
+
+        #region Properties
         public int ATypeID
         {
             get { return _atypeid; }
@@ -50,6 +54,12 @@ namespace EdlDRO
             get { return _panelgroupid; }
             set { _panelgroupid = value; RaisePropertyChanged("PanelGroupID"); }
         }
+        #endregion
+
+        #region DroCommercials
+        public decimal Discount3 { get; set; }
+        public decimal Discount4 { get; set; }
+        #endregion
     }
     #endregion
 
@@ -211,48 +221,19 @@ namespace EdlDRO
         public int GroupID { get; set; }
         public int ATypeID { get; set; }
         public int SuppTypeID { get; set; }
-        public int PayTypeID { get; set; }
         public int CityID { get; set; }
         public int ProvinceID { get; set; }
         public int IvaID { get; set; }
-        public int IngBTypeID { get; set; }
-        public int GciaTypeID { get; set; }
     }
     #endregion
 
     #region rpSupplier
     public class rpSupplier : cdSupplier
     {
-        private string _atypename;
-        private string _supptypename;
-        private string _paytypename;
-        private string _ingbtypename;
-        private string _gciatypename;
-        public string ATypeName
-        {
-            get { return _atypename; }
-            set { _atypename = value; RaisePropertyChanged("ATypeName"); }
-        }
-        public string SuppTypeName
-        {
-            get { return _supptypename; }
-            set { _supptypename = value; RaisePropertyChanged("SuppTypeName"); }
-        }
-        public string PayTypeName
-        {
-            get { return _paytypename; }
-            set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
-        }
-        public string GciaTypeName
-        {
-            get { return _gciatypename; }
-            set { _gciatypename = value; RaisePropertyChanged("GciaTypeName"); }
-        }
-        public string IngBTypeName
-        {
-            get { return _ingbtypename; }
-            set { _ingbtypename = value; RaisePropertyChanged("IngBTypeName"); }
-        }
+        public int ProvinceID { get; set; }
+        public string SuppTypeName { get; set; }
+        public string ATypeName { get; set; }
+        public string IngBTypeName { get; set; }
     }
     #endregion
 }

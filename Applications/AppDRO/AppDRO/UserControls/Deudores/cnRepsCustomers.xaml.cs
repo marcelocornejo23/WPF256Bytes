@@ -40,10 +40,10 @@ namespace AppDRO
             {
                 EdlDRO.rfCustomer obj = (EdlDRO.rfCustomer)_oEntContext;
                 BrlDRO.brCustomers oBiz = new BrlDRO.brCustomers();
-                List<EdlDRO.rpCustomer> oCol = oBiz.RepData(obj.Filter, obj.IngBTypeID, obj.GroupID,
+                List<EdlDRO.rpCustomer> oCol = oBiz.RepData(obj.Filter, obj.InvTypeID, obj.GroupID,
                     obj.SPersonID, obj.SManagerID, obj.AManagerID, obj.PListID,
-                    obj.CustTypeID, obj.ATypeID, obj.PayTypeID, obj.ProvinceID, obj.CityID,
-                    obj.IvaID, obj.IngBTypeID, obj.GciaTypeID, Wpf256.bcApplication._UserLog);
+                    obj.CustTypeID, obj.ATypeID, obj.ProvinceID, obj.CityID,
+                    obj.IvaID, Wpf256.bcApplication._UserLog);
                 var SortedList = oCol.OrderBy(x => x.Name);
                 switch (obj.Orders)
                 {

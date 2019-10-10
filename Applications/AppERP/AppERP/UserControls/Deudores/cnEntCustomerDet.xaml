@@ -74,20 +74,6 @@
             cntMargin="300,0,10,0" lblWidth="85"
             valBinding="True"      
             Style="{DynamicResource LblCheckBoxStyle}"/>
-        <local:ccCboAccounts Grid.Row="7" x:Name="AccDeuID" 
-            Key="Cuenta Deudora:" 
-            cntTabOrder="6"
-            valBinding="true" 
-            valWidth="200"
-            cntIsRequired="true"
-            Style="{DynamicResource accAccountStyle}"/>
-        <local:ccCboAccounts Grid.Row="8" x:Name="AccAcrID" 
-            Key="Cuenta Acreedora:" 
-            cntTabOrder="7"
-            valBinding="true" 
-            valWidth="200"
-            cntIsRequired="true"
-            Style="{DynamicResource accAccountStyle}"/>
         <cc:ccLblTextBox Grid.Row="9" x:Name="Cuit" 
             cntTabOrder="9"
             cntIsRequired="true"  

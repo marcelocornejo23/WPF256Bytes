@@ -90,12 +90,17 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <erp:ccCboAccounts Grid.Row="1" x:Name="AccAcrID" 
-                                Key="Cuenta Contable:" valBinding="true" 
-                                valWidth="200" 
+                            <erp:ccCboAccounts Grid.Row="1" x:Name="AccDeuID" 
+                                Key="Cuenta Acreedora:" valBinding="true" 
+                                valWidth="200" cntIsRequired="true"
+                                cntMargin="20,0,75,0" lblWidth="115"
+                                Style="{DynamicResource accAccountStyle}"/>                            
+                            <erp:ccCboAccounts Grid.Row="2" x:Name="AccAcrID" 
+                                Key="Cuenta Deudora:" valBinding="true" 
+                                valWidth="200" cntIsRequired="true"
                                 cntMargin="20,0,75,0" lblWidth="115"
                                 Style="{DynamicResource accAccountStyle}"/>
-                            <erp:ccCboGciasRegimenes Grid.Row="2" x:Name="GciaTypeID" 
+                            <erp:ccCboGciasRegimenes Grid.Row="3" x:Name="GciaTypeID" 
                                 Key="Gcia. Concepto:" valBinding="true"  
                                 valWidth="200" 
                                 cntMargin="20,0,0,0" lblWidth="115"
@@ -475,17 +480,6 @@
                         Key="Porcentaje:" valBinding="true"
                         cntMargin="285,0,0,0"   
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
-
-
-
-
-                    <erp:ccCboAccounts Grid.Row="10" x:Name="AccAcrID" 
-                        Key="Cuenta Deudora:" 
-                        cntTabOrder="12"
-                        valBinding="true" 
-                        valWidth="205"         
-                        cntIsRequired="true"
-                        Style="{DynamicResource accAccountStyle}"/>
 
 
                     <cc:ccLblTextBox Grid.Row="11" x:Name="Cai" 

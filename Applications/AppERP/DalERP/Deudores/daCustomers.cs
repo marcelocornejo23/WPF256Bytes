@@ -396,8 +396,8 @@ namespace DalERP
 
         #region RepData
         public DataTable RepData(int Filter, int InvTypeID, int GroupID,
-            int CustTypeID, int PayTypeID, int ProvinceID,int CityID,
-            int IvaID, int IngBTypeID, int GciaTypeID, string UserLog)
+            int CustTypeID, int ProvinceID,int CityID,
+            int IvaID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -410,12 +410,9 @@ namespace DalERP
                 oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;
                 oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
                 oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
-                oCmd.Parameters.Add("@PayTypeID", SqlDbType.TinyInt).Value = PayTypeID;
                 oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
                 oCmd.Parameters.Add("@IvaID", SqlDbType.Int).Value = IvaID;
-                oCmd.Parameters.Add("@IngBTypeID", SqlDbType.Int).Value = IngBTypeID;
-                oCmd.Parameters.Add("@GciaTypeID", SqlDbType.Int).Value = GciaTypeID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

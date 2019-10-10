@@ -8,6 +8,7 @@ namespace EdlDRO
     #region cdCustomer
     public class cdCustomer : EdlERP.cmCustomer
     {
+        #region Fields
         private string _notedoc;
         private string _notedel;
         private int _atypeid;
@@ -17,14 +18,10 @@ namespace EdlDRO
         private int _invtypeid;
         private int _smanagerid;
         private int _amanagerid;
-        private int _plistid;
-        private bool? _finprice;
-        private int _doctypeid;
-        private int _remcopies;
-        private int _invcopies;
         private int _panelgroupid;
-        private decimal _discount3;
-        private decimal _discount4;
+        #endregion
+
+        #region Properties
         public string NoteDoc
         {
             get { return _notedoc; }
@@ -70,36 +67,17 @@ namespace EdlDRO
             get { return _amanagerid; }
             set { _amanagerid = value; RaisePropertyChanged("AManagerID"); }
         }
-        public int PListID
-        {
-            get { return _plistid; }
-            set { _plistid = value; RaisePropertyChanged("PistID"); }
-        }
-        public bool? FinPrice
-        {
-            get { return _finprice; }
-            set { _finprice = value; RaisePropertyChanged("FinPrice"); }
-        }
-        public int DocTypeID
-        {
-            get { return _doctypeid; }
-            set { _doctypeid = value; RaisePropertyChanged("DocTypeID"); }
-        }
-        public int RemCopies
-        {
-            get { return _remcopies; }
-            set { _remcopies = value; RaisePropertyChanged("RemCopies"); }
-        }
-        public int InvCopies
-        {
-            get { return _invcopies; }
-            set { _invcopies = value; RaisePropertyChanged("InvCopies"); }
-        }
         public int PanelGroupID
         {
             get { return _panelgroupid; }
             set { _panelgroupid = value; RaisePropertyChanged("PanelGroupID"); }
         }
+        #endregion
+
+        #region DroCommercials
+        private decimal _discount3;
+        private decimal _discount4;
+        private int _plistid;
         public decimal Discount3
         {
             get { return _discount3; }
@@ -110,6 +88,18 @@ namespace EdlDRO
             get { return _discount4; }
             set { _discount4 = value; RaisePropertyChanged("Discount4"); }
         }
+        public int PListID
+        {
+            get { return _plistid; }
+            set { _plistid = value; RaisePropertyChanged("PListID"); }
+        }
+        #endregion
+
+        #region DroDocuments
+        public int RemCopies { get; set; }
+        public int RemCopDif { get; set; }
+        public bool FinPrice { get; set; }
+        #endregion
     }
     #endregion
 
@@ -275,67 +265,24 @@ namespace EdlDRO
         public int PListID { get; set; }
         public int ATypeID { get; set; }
         public int CustTypeID { get; set; }
-        public int PayTypeID { get; set; }
         public int CityID { get; set; }
         public int ProvinceID { get; set; }
         public string ProvCode { get; set; }
         public int IvaID { get; set; }
-        public int IngBTypeID { get; set; }
-        public int GciaTypeID { get; set; }
     }
     #endregion
 
     #region rpCustomer
     public class rpCustomer : cdCustomer
     {
-        private string _spersonname;
-        private string _smanagername;
-        private string _amanagername;
-        private string _plistname;
-        private string _atypename;
-        private string _custtypename;
-        private string _ingbtypename;
-        private string _gciatypename;
-        public string SPersonName
-        {
-            get { return _spersonname; }
-            set { _spersonname = value; RaisePropertyChanged("SPersonName"); }
-        }
-        public string SManagerName
-        {
-            get { return _smanagername; }
-            set { _smanagername = value; RaisePropertyChanged("SManagerName"); }
-        }
-        public string AManagerName
-        {
-            get { return _amanagername; }
-            set { _amanagername = value; RaisePropertyChanged("AManagerName"); }
-        }
-        public string PListName
-        {
-            get { return _plistname; }
-            set { _plistname = value; RaisePropertyChanged("PListName"); }
-        }
-        public string ATypeName
-        {
-            get { return _atypename; }
-            set { _atypename = value; RaisePropertyChanged("ATypeName"); }
-        }
-        public string CustTypeName
-        {
-            get { return _custtypename; }
-            set { _custtypename = value; RaisePropertyChanged("CustTypeName"); }
-        }
-        public string GciaTypeName
-        {
-            get { return _gciatypename; }
-            set { _gciatypename = value; RaisePropertyChanged("GciaTypeName"); }
-        }
-        public string IngBTypeName
-        {
-            get { return _ingbtypename; }
-            set { _ingbtypename = value; RaisePropertyChanged("IngBTypeName"); }
-        }
+        public string SPersonName { get; set; }
+        public string PListName { get; set; }
+        public string GciaTypeName { get; set; }
+        public string IngBTypeName { get; set; }
+        public string SManagerName { get; set; }
+        public string AManagerName { get; set; }
+        public string CustTypeName { get; set; }
+        public string ATypeName { get; set; }
     }
     #endregion
 }

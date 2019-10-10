@@ -20,22 +20,10 @@ namespace EdlERP
     #region cmCustomer
     public class cmCustomer : Edl256.cmCRUD
     {
+        #region Fields
         private int _customerid;
         private string _name;
         private int _custtypeid;
-        private int _paytypeid;
-        private string _paytypename;
-        private int _paymethid;
-        private string _paymethname;
-        private int _daysval;
-        private int _daysexp;
-        private decimal _discexp;
-        private int _daysfin;
-        private decimal _discfin;
-        private bool? _fdiscount;
-        private int _spersonid;
-        private decimal _persale;
-        private decimal _perpaid;
         private bool? _active;
         private bool? _enabled;
         private bool? _admdoc;
@@ -47,10 +35,6 @@ namespace EdlERP
         private int _gciatypeid;
         private string _ingbinsc;
         private int _ingbtypeid;
-        private string _accdeuid;
-        private string _accdeuname;
-        private string _accacrid;
-        private string _accacrname;
         private int _cityid;
         private string _postalcode;
         private string _provcode;
@@ -67,9 +51,6 @@ namespace EdlERP
         private string _contact;
         private string _schedule;
         private string _note;
-        private decimal _discount1;
-        private decimal _discount2;
-        private decimal _discountg;
         private bool? _vacations;
         private DateTime _vacationsdateini;
         private DateTime _vacationsdateend;
@@ -81,6 +62,9 @@ namespace EdlERP
         private int _custpayid;
         private string _custpayname;
         private bool? _ownchecks;
+        #endregion
+
+        #region Properties
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int CustomerID
@@ -98,75 +82,10 @@ namespace EdlERP
             get { return _custtypeid; }
             set { _custtypeid = value; RaisePropertyChanged("CustTypeID"); }
         }
-        public int PayTypeID
-        {
-            get { return _paytypeid; }
-            set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
-        }
-        public string PayTypeName
-        {
-            get { return _paytypename; }
-            set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
-        }
-        public int PayMethID
-        {
-            get { return _paymethid; }
-            set { _paymethid = value; RaisePropertyChanged("PayMethID"); }
-        }
-        public string PayMethName
-        {
-            get { return _paymethname; }
-            set { _paymethname = value; RaisePropertyChanged("PayMethName"); }
-        }
-        public int DaysVal
-        {
-            get { return _daysval; }
-            set { _daysval = value; RaisePropertyChanged("DaysVal"); }
-        }
-        public int DaysExp
-        {
-            get { return _daysexp; }
-            set { _daysexp = value; RaisePropertyChanged("DaysExp"); }
-        }
-        public decimal DiscExp
-        {
-            get { return _discexp; }
-            set { _discexp = value; RaisePropertyChanged("DiscExp"); }
-        }
-        public int DaysFin
-        {
-            get { return _daysfin; }
-            set { _daysfin = value; RaisePropertyChanged("DaysFin"); }
-        }
-        public decimal DiscFin
-        {
-            get { return _discfin; }
-            set { _discfin = value; RaisePropertyChanged("DiscFin"); }
-        }
-        public bool? FDiscount
-        {
-            get { return _fdiscount; }
-            set { _fdiscount = value; RaisePropertyChanged("FDiscount"); }
-        }
         public bool? OwnChecks
         {
             get { return _ownchecks; }
             set { _ownchecks = value; RaisePropertyChanged("OwnChecks"); }
-        }
-        public int SPersonID
-        {
-            get { return _spersonid; }
-            set { _spersonid = value; RaisePropertyChanged("SPersonID"); }
-        }
-        public decimal PerSale
-        {
-            get { return _persale; }
-            set { _persale = value; RaisePropertyChanged("PerSale"); }
-        }
-        public decimal PerPaid
-        {
-            get { return _perpaid; }
-            set { _perpaid = value; RaisePropertyChanged("PerPaid"); }
         }
         public bool? Active
         {
@@ -235,26 +154,6 @@ namespace EdlERP
         {
             get { return _ingbinsc; }
             set { _ingbinsc = value; RaisePropertyChanged("IngBInsc"); }
-        }
-        public string AccDeuID
-        {
-            get { return _accdeuid; }
-            set { _accdeuid = value; RaisePropertyChanged("AccDeuID"); }
-        }
-        public string AccDeuName
-        {
-            get { return _accdeuname; }
-            set { _accdeuname = value; RaisePropertyChanged("AccDeuName"); }
-        }
-        public string AccAcrID
-        {
-            get { return _accacrid; }
-            set { _accacrid = value; RaisePropertyChanged("AccAcrID"); }
-        }
-        public string AccAcrName
-        {
-            get { return _accacrname; }
-            set { _accacrname = value; RaisePropertyChanged("AccAcrName"); }
         }
         public string AddressStreet
         {
@@ -366,21 +265,6 @@ namespace EdlERP
             get { return _note; }
             set { _note = value; RaisePropertyChanged("Note"); }
         }
-        public decimal Discount1
-        {
-            get { return _discount1; }
-            set { _discount1 = value; RaisePropertyChanged("Discount1"); }
-        }
-        public decimal Discount2
-        {
-            get { return _discount2; }
-            set { _discount2 = value; RaisePropertyChanged("Discount2"); }
-        }
-        public decimal DiscountG
-        {
-            get { return _discountg; }
-            set { _discountg = value; RaisePropertyChanged("DiscountG"); }
-        }
         public DateTime VacationsDateIni
         {
             get { return _vacationsdateini; }
@@ -458,6 +342,37 @@ namespace EdlERP
             get { return _custpayname; }
             set { _custpayname = value; RaisePropertyChanged("CustPayName"); }
         }
+        #endregion
+
+        #region FacCommercials
+        public int PayTypeID { get; set; }
+        public string PayTypeName { get; set; }
+        public int PayMethID { get; set; }
+        public string PayMethName { get; set; }
+        public int DaysVal { get; set; }
+        public int DaysExp { get; set; }
+        public decimal DiscExp { get; set; }
+        public int DaysFin { get; set; }
+        public decimal DiscFin { get; set; }
+        public bool FDiscount { get; set; }
+        public decimal DiscountG { get; set; }
+        public decimal Discount1 { get; set; }
+        public decimal Discount2 { get; set; }
+        #endregion
+
+        #region FacAccounting
+        public int ConceptoID { get; set; }
+        public string AccDeuID { get; set; }
+        public string AccDeuName { get; set; }
+        public string AccAcrID { get; set; }
+        public string AccAcrName { get; set; }
+        #endregion
+
+        #region FacCommissions
+        public int SPersonID { get; set; }
+        public decimal PerSale { get; set; }
+        public decimal PerPaid { get; set; }
+        #endregion
     }
     #endregion
 
@@ -590,38 +505,20 @@ namespace EdlERP
         public int InvTypeID { get; set; }
         public int GroupID { get; set; }
         public int CustTypeID { get; set; }
-        public int PayTypeID { get; set; }
         public int CityID { get; set; }
         public int ProvinceID { get; set; }
         public string ProvCode { get; set; }
         public int IvaID { get; set; }
-        public int IngBTypeID { get; set; }
-        public int GciaTypeID { get; set; }
     }
     #endregion
 
     #region rpCustomer
     public class rpCustomer: cmCustomer
     {
-        private string _custtypename;
-        private string _ingbtypename;
-        private string _gciatypename;
         public int ProvinceID { get; set; }
-        public string CustTypeName
-        {
-            get { return _custtypename; }
-            set { _custtypename = value; RaisePropertyChanged("CustTypeName"); }
-        }
-        public string GciaTypeName
-        {
-            get { return _gciatypename; }
-            set { _gciatypename = value; RaisePropertyChanged("GciaTypeName"); }
-        }
-        public string IngBTypeName
-        {
-            get { return _ingbtypename; }
-            set { _ingbtypename = value; RaisePropertyChanged("IngBTypeName"); }
-        }
+        public string CustTypeName { get; set; }
+        public string GciaTypeName { get; set; }
+        public string IngBTypeName { get; set; }
     }
     #endregion
 }

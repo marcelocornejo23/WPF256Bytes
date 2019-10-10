@@ -131,6 +131,8 @@ namespace EdlERP.Acreedores
         #region Fields
         private int _gciatypeid;
         private string _gciatypename;
+        private string _accdeuid;
+        private string _accdeuname;
         private string _accacrid;
         private string _accacrname;
         #endregion
@@ -145,6 +147,16 @@ namespace EdlERP.Acreedores
         {
             get { return _gciatypename; }
             set { _gciatypename = value; RaisePropertyChanged("GciaTypeName"); }
+        }
+        public string AccDeuID
+        {
+            get { return _accdeuid; }
+            set { _accdeuid = value; RaisePropertyChanged("AccDeuID"); }
+        }
+        public string AccDeuName
+        {
+            get { return _accdeuname; }
+            set { _accdeuname = value; RaisePropertyChanged("AccDeuName"); }
         }
         public string AccAcrID
         {
@@ -384,6 +396,8 @@ namespace EdlERP.Acreedores
         #endregion
 
         #region FacAccounting
+        public string AccDeuID { get; set; }
+        public string AccDeuName { get; set; }
         public string AccAcrID { get; set; }
         public string AccAcrName { get; set; }
         public int GciaTypeID { get; set; }
@@ -530,6 +544,8 @@ namespace EdlERP.Acreedores
         private int _facaccid;
         private int _gciatypeid;
         private string _gciatypename;
+        private string _accdeuid;
+        private string _accdeuname;
         private string _accacrid;
         private string _accacrname;
         #endregion
@@ -549,6 +565,16 @@ namespace EdlERP.Acreedores
         {
             get { return _gciatypename; }
             set { _gciatypename = value; RaisePropertyChanged("GciaTypeName"); }
+        }
+        public string AccDeuID
+        {
+            get { return _accdeuid; }
+            set { _accdeuid = value; RaisePropertyChanged("AccDeuID"); }
+        }
+        public string AccDeuName
+        {
+            get { return _accdeuname; }
+            set { _accdeuname = value; RaisePropertyChanged("AccDeuName"); }
         }
         public string AccAcrID
         {

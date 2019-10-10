@@ -95,16 +95,21 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <erp:ccCboConceptos Grid.Row="1" x:Name="ConceptoID" 
+                            <erp:ccCboAccounts Grid.Row="1" x:Name="AccDeuID" 
+                                Key="Cuenta Deudora:" 
+                                valBinding="true" cntIsRequired="true"
+                                valWidth="215" cntMargin="20,0,0,0"        
+                                Style="{DynamicResource accAccountStyle}"/>
+                            <erp:ccCboAccounts Grid.Row="2" x:Name="AccAcrID" 
+                                Key="Cuenta Acreedora:" 
+                                valBinding="true" cntIsRequired="true"
+                                valWidth="215" cntMargin="20,0,0,0"        
+                                Style="{DynamicResource accAccountStyle}"/>
+                            <erp:ccCboConceptos Grid.Row="3" x:Name="ConceptoID" 
                                 Key="Concepto:" valBinding="True" 
                                 cntIsRequired="True"
                                 valWidth="215" cntMargin="20,0,75,0"
-                                Style="{DynamicResource LbvComboBoxStyle}"/>
-                            <erp:ccCboAccounts Grid.Row="2" x:Name="AccAcrID" 
-                                Key="Cuenta Contable:" 
-                                valBinding="true" 
-                                valWidth="215" cntMargin="20,0,0,0"        
-                                Style="{DynamicResource accAccountStyle}"/>
+                                Style="{DynamicResource LbvComboBoxStyle}"/>                            
                         </Grid>
                     </cc:bcTabItem>
                     <cc:bcTabItem x:Name="Tab2" Header="Documentacion"
@@ -532,12 +537,6 @@
                         cntTabOrder="7"
                         valBinding="true" 
                         Style="{DynamicResource accGciaTypeStyle}"/>
-                    <erp:ccCboAccounts Grid.Row="5" x:Name="AccDeuID" 
-                        Key="Cuenta Deudora:" 
-                        cntTabOrder="11"
-                        valBinding="true" 
-                        val1Width="200"         
-                        Style="{DynamicResource accAccountStyle}"/>
 
                     <cc:ceDataGrid x:Name="dtgPercepcionesIB" Grid.Row="8" Margin="10,10,10,10" 
                             CanUserAddRows="False" CanUserDeleteRows="False"

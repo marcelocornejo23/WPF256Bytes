@@ -130,6 +130,8 @@ namespace EdlERP.Deudores
 
         #region Fields
         private int _conceptoid;
+        private string _accdeuid;
+        private string _accdeuname;
         private string _accacrid;
         private string _accacrname;
         #endregion
@@ -139,6 +141,16 @@ namespace EdlERP.Deudores
         {
             get { return _conceptoid; }
             set { _conceptoid = value; RaisePropertyChanged("ConceptoID"); }
+        }
+        public string AccDeuID
+        {
+            get { return _accdeuid; }
+            set { _accdeuid = value; RaisePropertyChanged("AccDeuID"); }
+        }
+        public string AccDeuName
+        {
+            get { return _accdeuname; }
+            set { _accdeuname = value; RaisePropertyChanged("AccDeuName"); }
         }
         public string AccAcrID
         {
@@ -398,6 +410,8 @@ namespace EdlERP.Deudores
         #region Fields
         private int _facaccid;
         private int _conceptoid;
+        private string _accdeuid;
+        private string _accdeuname;
         private string _accacrid;
         private string _accacrname;
         #endregion
@@ -412,6 +426,16 @@ namespace EdlERP.Deudores
         {
             get { return _conceptoid; }
             set { _conceptoid = value; RaisePropertyChanged("ConceptoID"); }
+        }
+        public string AccDeuID
+        {
+            get { return _accdeuid; }
+            set { _accdeuid = value; RaisePropertyChanged("AccDeuID"); }
+        }
+        public string AccDeuName
+        {
+            get { return _accdeuname; }
+            set { _accdeuname = value; RaisePropertyChanged("AccDeuName"); }
         }
         public string AccAcrID
         {
@@ -536,6 +560,8 @@ namespace EdlERP.Deudores
 
         #region FacAccounting
         public int ConceptoID { get; set; }
+        public string AccDeuID { get; set; }
+        public string AccDeuName { get; set; }
         public string AccAcrID { get; set; }
         public string AccAcrName { get; set; }
         #endregion
@@ -692,6 +718,8 @@ namespace EdlERP.Deudores
         #region Fields
         private int _facaccid;
         private int _conceptoid;
+        private string _accdeuid;
+        private string _accdeuname;
         private string _accacrid;
         private string _accacrname;
         #endregion
@@ -706,6 +734,16 @@ namespace EdlERP.Deudores
         {
             get { return _conceptoid; }
             set { _conceptoid = value; RaisePropertyChanged("ConceptoID"); }
+        }
+        public string AccDeuID
+        {
+            get { return _accdeuid; }
+            set { _accdeuid = value; RaisePropertyChanged("AccDeuID"); }
+        }
+        public string AccDeuName
+        {
+            get { return _accdeuname; }
+            set { _accdeuname = value; RaisePropertyChanged("AccDeuName"); }
         }
         public string AccAcrID
         {

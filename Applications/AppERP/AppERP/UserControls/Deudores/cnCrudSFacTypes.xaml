@@ -129,16 +129,21 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <erp:ccCboConceptos Grid.Row="1" x:Name="ConceptoID" 
+                    <erp:ccCboAccounts Grid.Row="1" x:Name="AccDeuID" 
+                        Key="Cuenta Deudora:" 
+                        valBinding="true" 
+                        valWidth="215" cntMargin="50,0,0,0"        
+                        Style="{DynamicResource accAccountStyle}"/>
+                    <erp:ccCboAccounts Grid.Row="2" x:Name="AccAcrID" 
+                        Key="Cuenta Acreedora:" 
+                        valBinding="true" 
+                        valWidth="215" cntMargin="50,0,0,0"        
+                        Style="{DynamicResource accAccountStyle}"/>
+                    <erp:ccCboConceptos Grid.Row="3" x:Name="ConceptoID" 
                         Key="Concepto:" valBinding="True" 
                         cntIsRequired="True"
                         valWidth="215" cntMargin="50,0,55,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <erp:ccCboAccounts Grid.Row="2" x:Name="AccAcrID" 
-                        Key="Cuenta Contable:" 
-                        valBinding="true" 
-                        valWidth="215" cntMargin="50,0,0,0"        
-                        Style="{DynamicResource accAccountStyle}"/>                    
                 </Grid>
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab3" Header="Documentacion"

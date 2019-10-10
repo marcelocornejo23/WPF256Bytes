@@ -148,12 +148,17 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <erp:ccCboAccounts Grid.Row="1" x:Name="AccAcrID" 
-                        Key="Cuenta Contable:" 
+                    <erp:ccCboAccounts Grid.Row="1" x:Name="AccDeuD" 
+                        Key="Cuenta Acreedora:" 
                         valBinding="true" 
                         valWidth="215" cntMargin="50,0,105,0"        
                         Style="{DynamicResource accAccountStyle}"/>
-                    <erp:ccCboGciasRegimenes Grid.Row="2" x:Name="GciaTypeID" 
+                    <erp:ccCboAccounts Grid.Row="2" x:Name="AccAcrID" 
+                        Key="Cuenta Deudora:" 
+                        valBinding="true" 
+                        valWidth="215" cntMargin="50,0,105,0"        
+                        Style="{DynamicResource accAccountStyle}"/>
+                    <erp:ccCboGciasRegimenes Grid.Row="3" x:Name="GciaTypeID" 
                         valBinding="true" 
                         Key="Gcia. Concepto:" lblWidth="100"
                         valWidth="215" cntMargin="50,0,0,0" 
