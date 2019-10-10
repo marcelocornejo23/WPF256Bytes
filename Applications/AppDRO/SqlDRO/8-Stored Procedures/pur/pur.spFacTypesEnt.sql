@@ -43,7 +43,6 @@ End
 Return @Flag
 GO
 
---REVISAR
 Create Procedure [pur].[uspGetFacTypesEnt] 
 	(
 		@EntityID int,@UserLog varchar(20)
@@ -62,7 +61,8 @@ Begin
 				DaysExp=0,DiscExp=0,DaysFin=0,DiscFin=0,
 				FDiscount=0,DiscountG=0,
 				Discount1=0,Discount2=0,
-				AccAcrID='',AccAcrName='',GciaTypeID=0,GciaTypeName='',
+				FacAccID=0,GciaTypeID=0,GciaTypeName='',
+				AccDeuID=0,AccDeuName='',AccAcrID='',AccAcrName='',
 				StockID=1,TemplateID=0,DecPrice=2,UniPrice=0,
 				Discount3=0,Discount4=0
 				From [pur].[FacTypes] a
@@ -78,7 +78,8 @@ Begin
 				d.DaysExp,d.DiscExp,d.DaysFin,d.DiscFin,
 				d.FDiscount,d.DiscountG,
 				d.Discount1,d.Discount2,
-				a.FacAccID,e.AccAcrID,e.AccAcrName,e.GciaTypeID,e.GciaTypeName,
+				a.FacAccID,e.GciaTypeID,e.GciaTypeName,
+				e.AccDeuID,e.AccDeuName,e.AccAcrID,e.AccAcrName,
 				b.StockID,b.TemplateID,b.DecPrice,b.UniPrice,
 				d.Discount3,d.Discount4
 				From [pur].[FacTypesEnt] a
@@ -110,19 +111,19 @@ Begin
 	Begin Try
 		Select a.EntityID,a.FacTypeID,FacTypeName=isnull(b.Name,''),a.Description,
 			Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
-			a.IsDefault,a.OrdNum,b.InvTypeID,
+			a.IsDefault,a.OrdNum,
 			b.FacComID,d.PayTypeID,d.PayMethID,d.DaysVal,d.DaysExp,d.DiscExp,
 			d.DaysFin,d.DiscFin,d.FDiscount,d.DiscountG,
 			d.Discount1,d.Discount2,
-			b.FacAccID,e.GciaTypeID,e.AccAcrID,AccAcrName=isnull(j.Name,''),
+			b.FacAccID,e.GciaTypeID,
+			e.AccDeuID,e.AccDeuName,e.AccAcrID,AccAcrName,
 			b.StockID,b.TemplateID,b.DecPrice,b.UniPrice,
 			d.Discount3,d.Discount4
 			From [pur].[FacTypesEnt] a
 			Left Outer Join [pur].[FacTypes] b On a.FacTypeID=b.FacTypeID
 			Left Outer Join [pur].[InvTypes] c On b.InvTypeID=c.InvTypeID
 			Left Outer Join [pur].[FacCommercials] d On b.FacComID=d.FacComID
-			Left Outer Join [pur].[FacAccounting] e On b.FacAccID=e.FacAccID
-			Left Outer Join [acc].[Accounts] j On e.AccAcrID=J.AccountID
+			Left Outer Join [pur].[vFacAccounting] e On b.FacAccID=e.FacAccID
 			Where a.EntityID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try
@@ -188,7 +189,7 @@ Begin
 						DaysFin int,DiscFin smallmoney,
 						FDiscount bit,DiscountG smallmoney,
 						Discount1 smallmoney,Discount2 smallmoney,
-						GciaTypeID int,AccAcrID char(7),
+						GciaTypeID int,AccDeuID char(7),AccAcrID char(7),
 						Discount3 smallmoney,Discount4 smallmoney) x
 				Left Outer Join [pur].[FacCommercials] b On x.PayTypeID=b.PayTypeID
 					and x.PayMethID=b.PayMethID and x.DaysVal=b.DaysVal
@@ -198,6 +199,7 @@ Begin
 					and x.Discount1=b.Discount1 and x.Discount2=b.Discount2
 					and x.Discount3=b.Discount3 and x.Discount4=b.Discount4
 				Left Outer Join [pur].[FacAccounting] c On x.GciaTypeID=c.GciaTypeID
+					and x.AccDeuID=c.AccDeuID
 					and x.AccAcrID=c.AccAcrID
 				Where a.EntityID=@EntityID 
 					and a.FacTypeID=x.FacTypeID
@@ -217,3 +219,4 @@ Begin
 End
 Return @Flag
 GO
+
