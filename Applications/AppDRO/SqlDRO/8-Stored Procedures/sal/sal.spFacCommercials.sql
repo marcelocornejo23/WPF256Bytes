@@ -70,7 +70,9 @@ Begin
 					and x.PListID=y.PListID
 			If @RetVal is null
 				Begin
-					If @EntityID>0 and (Select count(FacTypeID) From [sal].[FacTypes] Where FacComID=@EntityID)=1
+					If @EntityID>0 
+						and (Select count(FacTypeID) From [sal].[FacTypes] Where FacComID=@EntityID)<2
+						and (Select count(FacTypeID) From [sal].[FacTypesEnt] Where FacComID=@EntityID)<2
 						Begin
 							Update [sal].[FacCommercials]
 								Set PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,
@@ -118,11 +120,6 @@ Begin
 							Set @RetVal=(Select Scope_Identity())
 						End
 				End
-			--Else
-			--	Begin
-			--		If @RetVal<>@EntityID and (Select count(FacTypeID) From [sal].[FacTypes] Where FacComID=@EntityID)=1
-			--			Delete [sal].[FacCommercials] Where FacComID=@EntityID
-			--	End
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
