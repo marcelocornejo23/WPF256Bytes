@@ -43,7 +43,6 @@ End
 Return @Flag
 GO
 
---REVISAR
 Create Procedure [sal].[uspGetFacTypesEnt] 
 	(
 		@EntityID int,@UserLog varchar(20)
@@ -62,7 +61,8 @@ Begin
 				DaysExp=0,DiscExp=0,DaysFin=0,DiscFin=0,
 				FDiscount=0,DiscountG=0,
 				Discount1=0,Discount2=0,
-				FacAccID=0,ConceptoID=0,AccAcrID='',AccAcrName='',
+				FacAccID=0,ConceptoID=0,AccDeuID=0,AccDeuName='',
+				AccAcrID='',AccAcrName='',
 				FacDocID=0,DocTypeID=0,NoteDoc='',InvCopies=0,InvCopDif=0,
 				FacSalID=0,SPersonID=0,PerSale=0,PerPaid=0
 				From [sal].[FacTypes] a
@@ -78,7 +78,9 @@ Begin
 				d.DaysExp,d.DiscExp,d.DaysFin,d.DiscFin,
 				d.FDiscount,d.DiscountG,
 				d.Discount1,d.Discount2,
-				a.FacAccID,e.ConceptoID,e.AccAcrID,e.AccAcrName,
+				a.FacAccID,e.ConceptoID,e.AccDeuID,e.AccDeuName,
+				AccAcrID=case when e.AccAcrID='' then y.AccVtaID else e.AccAcrID end,
+				AccAcrName=case when e.AccAcrID='' then isnull(z.Name,'') else e.AccAcrName end,
 				a.FacDocID,f.DocTypeID,f.NoteDoc,f.InvCopies,f.InvCopDif,
 				a.FacSalID,g.SPersonID,g.PerSale,g.PerPaid
 				From [sal].[FacTypesEnt] a
@@ -88,9 +90,10 @@ Begin
 				Left Outer Join [sal].[vFacAccounting] e On a.FacAccID=e.FacAccID
 				Left Outer Join [sal].[FacDocuments] f On a.FacDocID=f.FacDocID
 				Left Outer Join [sal].[FacCommissions] g On a.FacSalID=g.FacSalID
-				Left Outer Join [sal].[Customers] x On x.CustomerID=@EntityID
-				Left Outer Join [gen].[Cities] y On x.CityID=y.CityID
-				Left Outer Join [acc].[ParIngBrutos] z On y.ProvinceID=z.ProvinceID
+				Left Outer Join [sal].[Customers] w On w.CustomerID=@EntityID
+				Left Outer Join [gen].[Cities] x On w.CityID=x.CityID
+				Left Outer Join [acc].[ParIngBrutos] y On x.ProvinceID=y.ProvinceID
+				Left Outer Join [acc].[Accounts] z On y.AccVtaID=z.AccountID
 				Where a.EntityID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try
@@ -120,17 +123,17 @@ Begin
 			d.DaysExp,d.DiscExp,d.DaysFin,d.DiscFin,
 			d.FDiscount,d.DiscountG,
 			d.Discount1,d.Discount2,
-			a.FacAccID,e.ConceptoID,e.AccAcrID,AccAcrName=isnull(j.Name,''),
+			a.FacAccID,e.ConceptoID,
+			e.AccDeuID,e.AccDeuName,e.AccAcrID,e.AccAcrName,
 			a.FacDocID,f.DocTypeID,f.NoteDoc,f.InvCopies,f.InvCopDif,
 			a.FacSalID,g.SPersonID,g.PerSale,g.PerPaid
 			From [sal].[FacTypesEnt] a
 			Left Outer Join [sal].[FacTypes] b On a.FacTypeID=b.FacTypeID
 			Left Outer Join [sal].[InvTypes] c On b.InvTypeID=c.InvTypeID
 			Left Outer Join [sal].[FacCommercials] d On a.FacComID=d.FacComID
-			Left Outer Join [sal].[FacAccounting] e On a.FacAccID=e.FacAccID
+			Left Outer Join [sal].[vFacAccounting] e On a.FacAccID=e.FacAccID
 			Left Outer Join [sal].[FacDocuments] f On a.FacDocID=f.FacDocID
 			Left Outer Join [sal].[FacCommissions] g On a.FacSalID=g.FacSalID
-			Left Outer Join [acc].[Accounts] j On e.AccAcrID=j.AccountID
 			Where a.EntityID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try
@@ -199,7 +202,7 @@ Begin
 						DaysFin int,DiscFin smallmoney,
 						FDiscount bit,DiscountG smallmoney,
 						Discount1 smallmoney,Discount2 smallmoney,
-						ConceptoID int,AccAcrID char(7),
+						ConceptoID int,AccDeuID char(7),AccAcrID char(7),
 						DocTypeID int,NoteDoc varchar(250),
 						InvCopies int,InvCopDif int,
 						SPersonID int,PerSale smallmoney,PerPaid smallmoney) x
@@ -210,6 +213,7 @@ Begin
 					and x.FDiscount=b.FDiscount and x.DiscountG=b.DiscountG
 					and x.Discount1=b.Discount1 and x.Discount2=b.Discount2
 				Left Outer Join [sal].[FacAccounting] c On x.ConceptoID=c.ConceptoID
+					and x.AccDeuID=c.AccDeuID
 					and x.AccAcrID=c.AccAcrID
 				Left Outer Join [sal].[FacDocuments] d On x.DocTypeID=d.DocTypeID
 					and x.NoteDoc=d.NoteDoc and x.InvCopies=d.InvCopies
