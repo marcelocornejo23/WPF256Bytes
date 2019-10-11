@@ -129,6 +129,9 @@ namespace AppERP
             obj.IvaName = oEntity.IvaName;
             obj.PayTypeID = oEntity.PayTypeID;
             obj.PayTypeName = oEntity.PayTypeName;
+            //REVISAR
+            //obj.PayMethID = oEntity.PayMethID;
+            //obj.PayMethName = oEntity.PayMethName;
             if (FormAction != Wpf256.Forms.Action.Update)
             {
                 BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();

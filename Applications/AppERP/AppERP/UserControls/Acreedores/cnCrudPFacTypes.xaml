@@ -67,7 +67,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
-                        Key="Condicion de Venta:" 
+                        Key="Condicion de Compra:" 
                         valBinding="true" cntIsRequired="True"
                         valWidth="200" cntMargin="50,0,120,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
@@ -125,7 +125,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <erp:ccCboAccounts Grid.Row="1" x:Name="AccDeuD" 
+                    <erp:ccCboAccounts Grid.Row="1" x:Name="AccDeuID" 
                         Key="Cuenta Acreedora:" 
                         valBinding="true" 
                         valWidth="215" cntMargin="50,0,105,0"        

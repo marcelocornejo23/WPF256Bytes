@@ -58,19 +58,11 @@ namespace BrlERP
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.AdmDoc = Bdl256.fnHelper.ConvertToBoolean(dr["AdmDoc"]);
                     oEntity.CustTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CustTypeID"]);
-                    oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
-                    oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
-                    oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
-                    oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
-                    oEntity.DiscExp = Bdl256.fnHelper.ConvertToDecimal(dr["DiscExp"]);
-                    oEntity.DaysFin = Bdl256.fnHelper.ConvertToInt32(dr["DaysFin"]);
-                    oEntity.DiscFin = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFin"]);
                     oEntity.TaxName = dr["TaxName"].ToString().Trim();
                     oEntity.IvaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaID"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
                     oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
-                    oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
+                    oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
                     oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
                     oEntity.IngBTypeName = dr["IngBTypeName"].ToString().Trim();
@@ -91,12 +83,6 @@ namespace BrlERP
                     oEntity.Schedule = dr["Schedule"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.NoteInv = dr["NoteInv"].ToString().Trim();
-                    oEntity.Discount1 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount1"]);
-                    oEntity.Discount2 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount2"]);
-                    oEntity.DiscountG = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
-                    oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
-                    oEntity.PerSale = Bdl256.fnHelper.ConvertToDecimal(dr["PerSale"]);
-                    oEntity.PerPaid = Bdl256.fnHelper.ConvertToDecimal(dr["PerPaid"]);
                     oEntity.VacationsDateIni = Bdl256.fnHelper.ConvertToDateTime(dr["VacationsDateIni"]);
                     oEntity.VacationsDateEnd = Bdl256.fnHelper.ConvertToDateTime(dr["VacationsDateEnd"]);
                     oEntity.LimCredCtr = Bdl256.fnHelper.ConvertToBoolean(dr["LimCredCtr"]);
@@ -105,11 +91,37 @@ namespace BrlERP
                     oEntity.LimCredDay = Bdl256.fnHelper.ConvertToInt32(dr["LimCredDay"]);
                     oEntity.OwnChecks = Bdl256.fnHelper.ConvertToBoolean(dr["OwnChecks"]);
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
-                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
-                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.IngBTypeName = dr["IngBTypeName"].ToString().Trim();
-                    oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
+
+                    #region FacCommercials
+                    oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
+                    oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
+                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                    oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
+                    oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
+                    oEntity.DiscExp = Bdl256.fnHelper.ConvertToDecimal(dr["DiscExp"]);
+                    oEntity.DaysFin = Bdl256.fnHelper.ConvertToInt32(dr["DaysFin"]);
+                    oEntity.DiscFin = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFin"]);
+                    oEntity.Discount1 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount1"]);
+                    oEntity.Discount2 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount2"]);
+                    oEntity.DiscountG = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
+                    #endregion
+
+                    #region FacAccounting
+                    oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
+                    oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
+                    oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
+                    oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
+                    #endregion
+
+                    #region FacCommissions
+                    oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
+                    oEntity.PerSale = Bdl256.fnHelper.ConvertToDecimal(dr["PerSale"]);
+                    oEntity.PerPaid = Bdl256.fnHelper.ConvertToDecimal(dr["PerPaid"]);
+                    #endregion
+
                     oEntities.Add(oEntity);
                 }
             }
@@ -288,6 +300,8 @@ namespace BrlERP
                     #region FacAccounting
                     oEntity.FacAccID = Convert.ToInt32(dr["FacAccID"].ToString());
                     oEntity.ConceptoID = Convert.ToInt32(dr["ConceptoID"].ToString());
+                    oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
+                    oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
                     oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
                     #endregion
@@ -543,6 +557,27 @@ namespace BrlERP
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+
+                    #region FacCommercials
+                    oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
+                    oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
+                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                    oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
+                    #endregion
+
+                    #region FacAccounting
+                    oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
+                    oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
+                    oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
+                    oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
+                    #endregion
+
+                    #region FacCommissions
+                    oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
+                    oEntity.PerSale = Bdl256.fnHelper.ConvertToDecimal(dr["PerSale"]);
+                    oEntity.PerPaid = Bdl256.fnHelper.ConvertToDecimal(dr["PerPaid"]);
+                    #endregion
                 }
             }
             catch (Exception ex)

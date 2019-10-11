@@ -148,7 +148,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <erp:ccCboAccounts Grid.Row="1" x:Name="AccDeuD" 
+                    <erp:ccCboAccounts Grid.Row="1" x:Name="AccDeuID" 
                         Key="Cuenta Acreedora:" 
                         valBinding="true" 
                         valWidth="215" cntMargin="50,0,105,0"        

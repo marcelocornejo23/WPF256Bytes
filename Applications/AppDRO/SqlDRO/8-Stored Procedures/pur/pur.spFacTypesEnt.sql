@@ -111,7 +111,7 @@ Begin
 	Begin Try
 		Select a.EntityID,a.FacTypeID,FacTypeName=isnull(b.Name,''),a.Description,
 			Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
-			a.IsDefault,a.OrdNum,
+			a.IsDefault,a.OrdNum,b.InvTypeID,
 			b.FacComID,d.PayTypeID,d.PayMethID,d.DaysVal,d.DaysExp,d.DiscExp,
 			d.DaysFin,d.DiscFin,d.FDiscount,d.DiscountG,
 			d.Discount1,d.Discount2,

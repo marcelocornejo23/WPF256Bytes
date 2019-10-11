@@ -28,6 +28,8 @@ namespace EdlDRO.Compras
         private DateTime _docdate;
         private int _supppayid;
         private int _paytypeid;
+        private int _paymethid;
+        private int _daysval;
         private int _daysexp;
         private decimal _discount1;
         private decimal _discount2;
@@ -63,6 +65,16 @@ namespace EdlDRO.Compras
         {
             get { return _paytypeid; }
             set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
+        }
+        public int PayMethID
+        {
+            get { return _paymethid; }
+            set { _paymethid = value; RaisePropertyChanged("PayMethID"); }
+        }
+        public int DaysVal
+        {
+            get { return _daysval; }
+            set { _daysval = value; RaisePropertyChanged("DaysVal"); }
         }
         public int Priority
         {

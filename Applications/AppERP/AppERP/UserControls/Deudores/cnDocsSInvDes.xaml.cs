@@ -116,22 +116,6 @@ namespace AppERP
                 obj.AccAcrID = oEntity.AccAcrID;
                 obj.AccAcrName = oEntity.AccAcrName;
                 obj.Note = oEntity.NoteInv;
-                obj.PayTypeID = oEntity.PayTypeID;
-                obj.PayMethID = oEntity.PayMethID;
-                obj.DaysVal = oEntity.DaysVal;
-                obj.DaysExp = oEntity.DaysExp;
-                obj.DiscExp = oEntity.DiscExp;
-                obj.DaysFin = oEntity.DaysFin;
-                obj.DiscFin = oEntity.DiscFin;
-                obj.ExpDate = obj.DocDate.AddDays(oEntity.DaysExp);
-                obj.FinDate = obj.DocDate.AddDays(oEntity.DaysFin == 0 ? oEntity.DaysExp : oEntity.DaysFin);
-                obj.DiscountG = oEntity.DiscountG;
-                obj.PayTypeName = oEntity.PayTypeName;
-                obj.PayMethName = oEntity.PayMethName;
-                obj.FDiscount = (bool)oEntity.FDiscount;
-                obj.SPersonID = oEntity.SPersonID;
-                obj.PerSale = oEntity.PerSale;
-                obj.PerPaid = oEntity.PerPaid;
                 obj.Cuit = oEntity.Cuit;
                 obj.IvaID = oEntity.IvaID;
                 obj.Address = oEntity.Address;
@@ -249,14 +233,32 @@ namespace AppERP
         #region FacTypeID
         private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            //REVISAR VALORES POR DEFECTO//
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
-                if (FacTypeID.oEntity.AccAcrID != null)
+                if (!String.IsNullOrEmpty(FacTypeID.oEntity.AccAcrID))
                 {
-                    obj.AccAcrID = FacTypeID.oEntity.AccAcrID != "" ? obj.AccAcrID = FacTypeID.oEntity.AccAcrID : obj.AccAcrID;
-                    obj.AccAcrName = FacTypeID.oEntity.AccAcrName != "" ? obj.AccAcrName = FacTypeID.oEntity.AccAcrName : obj.AccAcrName;
+                    obj.AccAcrID = FacTypeID.oEntity.AccAcrID;
+                    obj.AccAcrName = FacTypeID.oEntity.AccAcrName;
+                    obj.AccDeuID = FacTypeID.oEntity.AccDeuID;
+                    obj.AccDeuName = FacTypeID.oEntity.AccDeuName;
+
+                    obj.DiscountG = FacTypeID.oEntity.DiscountG;
+                    obj.PayTypeID = FacTypeID.oEntity.PayTypeID;
+                    obj.PayMethID = FacTypeID.oEntity.PayMethID;
+                    obj.PayTypeName = FacTypeID.oEntity.PayTypeName;
+                    obj.PayMethName = FacTypeID.oEntity.PayMethName;
+                    obj.DaysVal = FacTypeID.oEntity.DaysVal;
+                    obj.DaysExp = FacTypeID.oEntity.DaysExp;
+                    obj.DiscExp = FacTypeID.oEntity.DiscExp;
+                    obj.DaysFin = FacTypeID.oEntity.DaysFin;
+                    obj.DiscFin = FacTypeID.oEntity.DiscFin;
+                    obj.ExpDate = obj.DocDate.AddDays(FacTypeID.oEntity.DaysExp);
+                    obj.FinDate = obj.DocDate.AddDays(FacTypeID.oEntity.DaysFin == 0 ? FacTypeID.oEntity.DaysExp : FacTypeID.oEntity.DaysFin);
+                    obj.SPersonID = FacTypeID.oEntity.SPersonID;
+                    obj.PerSale = FacTypeID.oEntity.PerSale;
+                    obj.PerPaid = FacTypeID.oEntity.PerPaid;
+
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTypeID.oEntity.InvTypeID, true);
                     PayTypeID.UpdList(obj.CustomerID == 0 ? 0 : obj.PayTypeID, true);
                     obj.UpdEntry();

@@ -400,23 +400,6 @@ namespace EdlERP
         }
         #endregion
 
-
-        #region FacCommercials
-        public int PayTypeID { get; set; }
-        public string PayTypeName { get; set; }
-        public int PayMethID { get; set; }
-        public string PayMethName { get; set; }
-        public int DaysVal { get; set; }
-        public int DaysExp { get; set; }
-        public decimal DiscExp { get; set; }
-        public int DaysFin { get; set; }
-        public decimal DiscFin { get; set; }
-        public bool FDiscount { get; set; }
-        public decimal DiscountG { get; set; }
-        public decimal Discount1 { get; set; }
-        public decimal Discount2 { get; set; }
-        #endregion
-
         #region FacAccounting
         public int GciaTypeID { get; set; }
         public string GciaTypeName { get; set; }
@@ -424,6 +407,14 @@ namespace EdlERP
         public string AccDeuName { get; set; }
         public string AccAcrID { get; set; }
         public string AccAcrName { get; set; }
+        #endregion
+
+        #region FacCommercials
+        public int PayTypeID { get; set; }
+        public string PayTypeName { get; set; }
+        public int PayMethID { get; set; }
+        public string PayMethName { get; set; }
+        public int DaysExp { get; set; }
         #endregion
     }
     #endregion
@@ -570,6 +561,17 @@ namespace EdlERP
         public int ProvinceID { get; set; }
         public string SuppTypeName { get; set; }
         public string IngBTypeName { get; set; }
+
+        #region FacCommercials
+        public int DaysVal { get; set; }
+        public decimal DiscExp { get; set; }
+        public int DaysFin { get; set; }
+        public decimal DiscFin { get; set; }
+        public bool? FDiscount { get; set; }
+        public decimal DiscountG { get; set; }
+        public decimal Discount1 { get; set; }
+        public decimal Discount2 { get; set; }
+        #endregion
     }
     #endregion
 }

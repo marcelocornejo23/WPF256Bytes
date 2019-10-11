@@ -62,8 +62,6 @@ namespace AppDRO
                 {
                     obj.SupplierID = oSupplier.SupplierID;
                     obj.SuppPayID = oSupplier.SupplierID;
-                    obj.Discount1 = oSupplier.Discount1;
-                    obj.Discount2 = oSupplier.Discount2;
                     obj.PayTypeID = oSupplier.PayTypeID;
                     obj.DaysExp = oSupplier.DaysExp;
                 }
@@ -80,14 +78,22 @@ namespace AppDRO
                 FacTypeID.UpdList(obj.SupplierID, true, false);
             }
         }
+        #endregion
 
+        #region FacTypeID
         private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 EdlDRO.Compras.cmDocQuoteRequest obj = (EdlDRO.Compras.cmDocQuoteRequest)_oEntContext;
-                if (FacTypeID.oEntity.AccAcrID != null)
+                if (!String.IsNullOrEmpty(FacTypeID.oEntity.AccAcrID))
                 {
+                    obj.PayTypeID = FacTypeID.oEntity.PayTypeID;
+                    obj.PayMethID = FacTypeID.oEntity.PayMethID;
+                    obj.DaysVal = FacTypeID.oEntity.DaysVal;
+                    obj.DaysExp = FacTypeID.oEntity.DaysExp;
+                    obj.Discount1 = FacTypeID.oEntity.Discount1;
+                    obj.Discount2 = FacTypeID.oEntity.Discount2;
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTypeID.oEntity.InvTypeID, true);
                     PayTypeID.UpdList(obj.SupplierID == 0 ? 0 : obj.PayTypeID, true);
                 }

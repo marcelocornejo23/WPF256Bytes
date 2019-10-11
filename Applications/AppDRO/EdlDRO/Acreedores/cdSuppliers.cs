@@ -234,6 +234,17 @@ namespace EdlDRO
         public string SuppTypeName { get; set; }
         public string ATypeName { get; set; }
         public string IngBTypeName { get; set; }
+
+        #region FacCommercials
+        public int DaysVal { get; set; }
+        public decimal DiscExp { get; set; }
+        public int DaysFin { get; set; }
+        public decimal DiscFin { get; set; }
+        public bool? FDiscount { get; set; }
+        public decimal DiscountG { get; set; }
+        public decimal Discount1 { get; set; }
+        public decimal Discount2 { get; set; }
+        #endregion
     }
     #endregion
 }

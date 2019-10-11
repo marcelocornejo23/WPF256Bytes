@@ -11,7 +11,8 @@ As
 		c.PayTypeID,c.PayTypeName,c.PayMethID,c.PayMethName,c.DaysVal,
 		c.DaysExp,c.DiscExp,c.DaysFin,c.DiscFin,
 		c.FDiscount,c.DiscountG,c.Discount1,c.Discount2,
-		d.GciaTypeID,d.GciaTypeName,d.AccAcrID,d.AccAcrName,
+		d.GciaTypeID,d.GciaTypeName,
+		d.AccDeuID,d.AccDeuName,d.AccAcrID,d.AccAcrName,
 		a.StockID,a.TemplateID,a.DecPrice,a.UniPrice,
 		c.Discount3,c.Discount4
 		From [pur].[FacTypes] a

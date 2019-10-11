@@ -324,6 +324,8 @@ namespace EdlERP.Acreedores
         private int _facaccid;
         private int _gciatypeid;
         private string _gciatypename;
+        private string _accdeuid;
+        private string _accdeuname;
         private string _accacrid;
         private string _accacrname;
         #endregion
@@ -343,6 +345,16 @@ namespace EdlERP.Acreedores
         {
             get { return _gciatypename; }
             set { _gciatypename = value; RaisePropertyChanged("GciaTypeName"); }
+        }
+        public string AccDeuID
+        {
+            get { return _accdeuid; }
+            set { _accdeuid = value; RaisePropertyChanged("AccDeuID"); }
+        }
+        public string AccDeuName
+        {
+            get { return _accdeuname; }
+            set { _accdeuname = value; RaisePropertyChanged("AccDeuName"); }
         }
         public string AccAcrID
         {
