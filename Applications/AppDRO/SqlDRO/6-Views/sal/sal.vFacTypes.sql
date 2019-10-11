@@ -41,3 +41,28 @@ As
 		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] c On a.PayMethID=c.PayMethID
 GO
+
+IF EXISTS(SELECT 1 from sys.views where name='vFacTypesEnt' and type='v')
+	DROP VIEW [sal].[vFacTypesEnt]
+GO
+
+Create View [sal].[vFacTypesEnt]
+As
+	Select a.EntityID,a.FacTypeID,a.Description,a.Active,a.IsDefault,
+		a.FacAccID,a.FacComID,a.FacExtID,
+		b.Name,b.Enabled,
+		b.InvTypeID,InvTypeName=isnull(c.Name,''),
+		b.UpdUser,b.UpdDate,b.CreUser,b.CreDate,
+		d.PayTypeID,d.PayTypeName,d.PayMethID,d.PayMethName,d.DaysVal,
+		d.DaysExp,d.DiscExp,d.DaysFin,d.DiscFin,
+		d.FDiscount,d.DiscountG,d.Discount1,d.Discount2,
+		e.AccDeuID,e.AccDeuName,e.AccAcrID,e.AccAcrName,
+		f.SPersonID,f.PerSale,f.PerPaid,
+		d.PListID,d.Discount3,d.Discount4
+		From [sal].[FacTypesEnt] a
+		Left Outer Join  [sal].[FacTypes] b On a.FacTypeID=b.FacTypeID
+		Left Outer Join [sal].[InvTypes] c On b.InvTypeID=c.InvTypeID
+		Left Outer Join [sal].[vFacCommercials] d On a.FacComID=d.FacComID
+		Left Outer Join [sal].[vFacAccounting] e On a.FacAccID=e.FacAccID
+		Left Outer Join [sal].[FacCommissions] f On a.FacSalID=f.FacSalID
+GO

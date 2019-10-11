@@ -12,8 +12,7 @@ Returns Table
 As
 Return
 (	
-	Select a.CustomerID From [sal].[Customers] a
-		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+	Select a.CustomerID From [sal].[vCustomersBase] a
 		Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
 			and ((z.GroupName='CLIENTES' and a.CustomerID=z.EntityID) or  
 				(z.GroupName='FORMAS DE PAGO' and a.PayTypeID=z.EntityID) or 
@@ -23,12 +22,11 @@ Return
 				(z.GroupName='AGENTES DE VENTA' and a.SManagerID=z.EntityID) or 
 				(z.GroupName='AGENTES DE CUENTA' and a.AManagerID=z.EntityID) or 
 				(z.GroupName='LOCALIDADES' and a.CityID=z.EntityID) or
-				(z.GroupName='PROVINCIAS' and b.ProvinceID=z.EntityID))
+				(z.GroupName='PROVINCIAS' and a.ProvinceID=z.EntityID))
 			and z.Include=1
 		Where (z.Include Is Not Null OR (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and Include=1)=0)
 			and a.CustomerID Not In 
-			(Select a.CustomerID From [sal].[Customers] a
-				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+			(Select a.CustomerID From [sal].[vCustomersBase] a
 				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
 					and ((z.GroupName='CLIENTES' and a.CustomerID=z.EntityID) or  
 						(z.GroupName='FORMAS DE PAGO' and a.PayTypeID=z.EntityID) or 
@@ -38,11 +36,11 @@ Return
 						(z.GroupName='AGENTES DE VENTA' and a.SManagerID=z.EntityID) or 
 						(z.GroupName='AGENTES DE CUENTA' and a.AManagerID=z.EntityID) or 
 						(z.GroupName='LOCALIDADES' and a.CityID=z.EntityID) or
-						(z.GroupName='PROVINCIAS' and b.ProvinceID=z.EntityID))
+						(z.GroupName='PROVINCIAS' and a.ProvinceID=z.EntityID))
 					and z.Include=0
 				Where z.Include Is Not Null
 			Union
-			Select a.CustomerID From [sal].[Customers] a
+			Select a.CustomerID From [sal].[vCustomersBase] a
 				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
 					and z.GroupName='FORMAS DE PAGOS' and a.PayTypeID=z.EntityID and z.Include=1
 				Where z.Include Is Null
@@ -60,7 +58,7 @@ Return
 				Where z.Include Is Null
 					and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='TIPOS DE VENTAS' and Include=1)>0
 			Union
-			Select a.CustomerID From [sal].[Customers] a
+			Select a.CustomerID From [sal].[vCustomersBase] a
 				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
 					and z.GroupName='REPRESENTANTES COMERCIALES' and a.SPersonID=z.EntityID and z.Include=1
 				Where z.Include Is Null
@@ -84,10 +82,9 @@ Return
 				Where z.Include Is Null
 					and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='LOCALIDADES' and Include=1)>0
 			Union
-			Select a.CustomerID From [sal].[Customers] a
-				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+			Select a.CustomerID From [sal].[vCustomersBase] a
 				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
-					and z.GroupName='PROVINCIAS' and b.ProvinceID=z.EntityID and z.Include=1
+					and z.GroupName='PROVINCIAS' and a.ProvinceID=z.EntityID and z.Include=1
 				Where z.Include Is Null
 					and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='PROVINCIAS' and Include=1)>0
 			Group By a.CustomerID
@@ -98,8 +95,6 @@ Return
 		Where GroupName='CLIENTES' and GroupID=@GroupID	and Include=1
 )
 GO
-
-
 
 IF EXISTS (SELECT * FROM sysobjects WHERE id = 
 	object_id(N'[sal].[ufnGetCustomerGroupsDetail]') 

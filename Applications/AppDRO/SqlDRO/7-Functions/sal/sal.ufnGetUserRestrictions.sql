@@ -20,6 +20,104 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
     DROP FUNCTION [sal].[ufnGetUserAManRestrictions]
 GO
 
+Create Function [sal].[ufnGetCustomerGroups]
+(
+	@GroupID int
+)
+Returns Table
+As
+Return
+(	
+	Select a.CustomerID From [sal].[vCustomersBase] a
+		Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+			and ((z.GroupName='CLIENTES' and a.CustomerID=z.EntityID) or  
+				(z.GroupName='FORMAS DE PAGO' and a.PayTypeID=z.EntityID) or 
+				(z.GroupName='TIPOS DE CLIENTES' and a.CustTypeID=z.EntityID) or 
+				(z.GroupName='TIPOS DE VENTAS' and a.InvTypeID=z.EntityID) or 
+				(z.GroupName='REPRESENTANTES COMERCIALES' and a.SPersonID=z.EntityID) or 
+				(z.GroupName='AGENTES DE VENTA' and a.SManagerID=z.EntityID) or 
+				(z.GroupName='AGENTES DE CUENTA' and a.AManagerID=z.EntityID) or 
+				(z.GroupName='LOCALIDADES' and a.CityID=z.EntityID) or
+				(z.GroupName='PROVINCIAS' and a.ProvinceID=z.EntityID))
+			and z.Include=1
+		Where (z.Include Is Not Null OR (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and Include=1)=0)
+			and a.CustomerID Not In 
+			(Select a.CustomerID From [sal].[vCustomersBase] a
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and ((z.GroupName='CLIENTES' and a.CustomerID=z.EntityID) or  
+						(z.GroupName='FORMAS DE PAGO' and a.PayTypeID=z.EntityID) or 
+						(z.GroupName='TIPOS DE CLIENTES' and a.CustTypeID=z.EntityID) or 
+						(z.GroupName='TIPOS DE VENTAS' and a.InvTypeID=z.EntityID) or 
+						(z.GroupName='REPRESENTANTES COMERCIALES' and a.SPersonID=z.EntityID) or 
+						(z.GroupName='AGENTES DE VENTA' and a.SManagerID=z.EntityID) or 
+						(z.GroupName='AGENTES DE CUENTA' and a.AManagerID=z.EntityID) or 
+						(z.GroupName='LOCALIDADES' and a.CityID=z.EntityID) or
+						(z.GroupName='PROVINCIAS' and a.ProvinceID=z.EntityID))
+					and z.Include=0
+				Where z.Include Is Not Null
+			Union
+			Select a.CustomerID From [sal].[vCustomersBase] a
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='FORMAS DE PAGOS' and a.PayTypeID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+					and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='FORMAS DE PAGOS' and Include=1)>0
+			Union
+			Select a.CustomerID From [sal].[Customers] a
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='TIPOS DE CLIENTES' and a.CustTypeID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+					and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='TIPOS DE CLIENTES' and Include=1)>0
+			Union 
+			Select a.CustomerID From [sal].[Customers] a
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='TIPOS DE VENTAS' and a.InvTypeID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+					and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='TIPOS DE VENTAS' and Include=1)>0
+			Union
+			Select a.CustomerID From [sal].[vCustomersBase] a
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='REPRESENTANTES COMERCIALES' and a.SPersonID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+					and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='REPRESENTANTES COMERCIALES' and Include=1)>0
+			Union
+			Select a.CustomerID From [sal].[Customers] a
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='AGENTES DE VENTA' and a.SManagerID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+					and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='AGENTES DE VENTA' and Include=1)>0
+			Union
+			Select a.CustomerID From [sal].[Customers] a
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='AGENTES DE CUENTA' and a.AManagerID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+					and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='AGENTES DE CUENTA' and Include=1)>0
+			Union
+			Select a.CustomerID From [sal].[Customers] a
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='LOCALIDADES' and a.CityID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+					and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='LOCALIDADES' and Include=1)>0
+			Union
+			Select a.CustomerID From [sal].[vCustomersBase] a
+				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
+					and z.GroupName='PROVINCIAS' and a.ProvinceID=z.EntityID and z.Include=1
+				Where z.Include Is Null
+					and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='PROVINCIAS' and Include=1)>0
+			Group By a.CustomerID
+					)
+	Group By a.CustomerID
+	Union
+	Select EntityID	From [sal].[CustomerGroupsDetail] 
+		Where GroupName='CLIENTES' and GroupID=@GroupID	and Include=1
+)
+GO
+
+IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[sal].[ufnGetUserCustRestrictions]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION [sal].[ufnGetUserCustRestrictions]
+GO
+
 Create Function [sal].[ufnGetUserCustRestrictions]
 	(
 		@UserLog varchar(20)
@@ -63,7 +161,7 @@ Return
 					and c.UnLocked=1
 				Where b.UserName Is Null and c.UnLocked=1)
 		Union
-		Select Distinct CustomerID From [sal].[Customers] Where SPersonID In 
+		Select Distinct CustomerID From [sal].[vCustomersBase] Where SPersonID In 
 			(Select SPersonID From [sal].[SalesPersons] a
 				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='REPRESENTANTES COMERCIALES' 
@@ -80,7 +178,7 @@ Return
 					and c.UnLocked=1
 				Where b.UserName Is Null and c.UnLocked=1)
 		Union
-		Select Distinct CustomerID From [sal].[Customers] Where SPersonID In 
+		Select Distinct CustomerID From [sal].[Customers] Where SManagerID In 
 			(Select UserID From [sal].[SalesManagers] a
 				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='AGENTES DE VENTA' 
@@ -97,7 +195,7 @@ Return
 					and c.UnLocked=1
 				Where b.UserName Is Null and c.UnLocked=1)
 		Union
-		Select Distinct CustomerID From [sal].[Customers] Where SPersonID In 
+		Select Distinct CustomerID From [sal].[Customers] Where AManagerID In 
 			(Select UserID From [sal].[AccountsManagers] a
 				Left Outer Join [sal].[UserAccess] b On b.UserName=@UserLog
 					and b.GroupName='AGENTES DE CUENTA' 
