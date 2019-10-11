@@ -51,4 +51,38 @@ As
 		Left Outer Join [acc].[GciasRegimenes] d On a.GciaTypeID=d.GciaTypeID
 GO
 
+IF EXISTS(SELECT 1 from sys.views where name='vFacTypesDef' and type='v')
+	DROP VIEW [pur].[vFacTypesDef]
+IF EXISTS(SELECT 1 from sys.views where name='vFacTypesEnt' and type='v')
+	DROP VIEW [pur].[vFacTypesEnt]
+GO
 
+Create View [pur].[vFacTypesEnt]
+As
+	Select a.EntityID,a.FacTypeID,a.Description,a.Active,a.IsDefault,
+		a.FacAccID,a.FacComID,a.FacExtID,
+		b.Name,b.Enabled,
+		b.InvTypeID,InvTypeName=isnull(c.Name,''),
+		b.UpdUser,b.UpdDate,b.CreUser,b.CreDate,
+		d.PayTypeID,d.PayTypeName,d.PayMethID,d.PayMethName,d.DaysVal,
+		d.DaysExp,d.DiscExp,d.DaysFin,d.DiscFin,
+		d.FDiscount,d.DiscountG,d.Discount1,d.Discount2,
+		e.GciaTypeID,e.GciaTypeName,
+		e.AccDeuID,e.AccDeuName,e.AccAcrID,e.AccAcrName
+		From [pur].[FacTypesEnt] a
+		Left Outer Join  [pur].[FacTypes] b On a.FacTypeID=b.FacTypeID
+		Left Outer Join [pur].[InvTypes] c On b.InvTypeID=c.InvTypeID
+		Left Outer Join [pur].[vFacCommercials] d On a.FacComID=d.FacComID
+		Left Outer Join [pur].[vFacAccounting] e On a.FacAccID=e.FacAccID
+GO
+
+Create View [pur].[vFacTypesDef]
+As
+	Select EntityID,FacTypeID,Description
+	From (
+	Select a.EntityID,a.FacTypeID,a.Description,
+		row_number() over (partition by a.EntityID Order By a.IsDefault Desc,a.Active Desc,a.OrdNum) RowNum
+		From [pur].[FacTypesEnt] a
+		Group By a.EntityID,a.FacTypeID,a.Description,a.IsDefault,a.Active,a.OrdNum) x
+	Where x.RowNum=1
+GO
