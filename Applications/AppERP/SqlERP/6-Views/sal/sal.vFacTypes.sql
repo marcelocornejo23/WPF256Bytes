@@ -11,7 +11,7 @@ As
 		c.PayTypeID,c.PayTypeName,c.PayMethID,c.PayMethName,c.DaysVal,
 		c.DaysExp,c.DiscExp,c.DaysFin,c.DiscFin,
 		c.FDiscount,c.DiscountG,c.Discount1,c.Discount2,
-		d.ConceptoID,d.AccAcrID,d.AccAcrName,
+		d.ConceptoID,d.AccDeuID,d.AccDeuName,d.AccAcrID,d.AccAcrName,
 		e.DocTypeID,e.NoteDoc,e.InvCopies,e.InvCopDif,
 		f.SPersonID,f.PerSale,f.PerPaid
 		From [sal].[FacTypes] a
