@@ -1,4 +1,21 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vSuppliers' and type='v')
+﻿IF EXISTS(SELECT 1 from sys.views where name='vSuppliersBase' and type='v')
+	DROP VIEW [pur].[vSuppliersBase]
+GO
+
+Create View [pur].[vSuppliersBase]
+As
+	Select a.Supplierid,a.Name,a.SuppTypeID,
+		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
+		PayTypeID=isnull(z.PayTypeID,0),
+		PayMethID=isnull(z.PayMethID,0)
+		From [pur].[Suppliers] a
+		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+		Left Outer Join [pur].[vFacTypesDef] y On a.SupplierID=y.EntityID
+		Left Outer Join [pur].[vFacTypesEnt] z On y.EntityID=z.EntityID 
+			and y.FacTypeID=z.FacTypeID and y.Description=z.Description
+GO
+
+IF EXISTS(SELECT 1 from sys.views where name='vSuppliers' and type='v')
 	DROP VIEW [pur].[vSuppliers]
 GO
 

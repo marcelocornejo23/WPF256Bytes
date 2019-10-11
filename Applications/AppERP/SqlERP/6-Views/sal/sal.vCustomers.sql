@@ -1,4 +1,22 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vCustomers' and type='v')
+﻿IF EXISTS(SELECT 1 from sys.views where name='vCustomersBase' and type='v')
+	DROP VIEW [sal].[vCustomersBase]
+GO
+
+Create View [sal].[vCustomersBase]
+As
+	Select a.Customerid,a.Name,a.CustTypeid,
+		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
+		PayTypeID=isnull(z.PayTypeID,0),
+		PayMethID=isnull(z.PayMethID,0),
+		SPersonID=isnull(z.SPersonID,0)
+		From [sal].[Customers] a
+		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+		Left Outer Join [sal].[vFacTypesDef] y On a.CustomerID=y.EntityID
+		Left Outer Join [sal].[vFacTypesEnt] z On y.EntityID=z.EntityID 
+			and y.FacTypeID=z.FacTypeID and y.Description=z.Description
+GO
+
+IF EXISTS(SELECT 1 from sys.views where name='vCustomers' and type='v')
 	DROP VIEW [sal].[vCustomers]
 GO
 

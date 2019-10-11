@@ -12,27 +12,25 @@ Returns Table
 As
 Return
 (	
-	Select a.CustomerID From [sal].[Customers] a
-		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+	Select a.CustomerID From [sal].[vCustomersBase] a
 		Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
 			and ((z.GroupName='CLIENTES' and a.CustomerID=z.EntityID) or  
 				(z.GroupName='FORMAS DE PAGO' and a.PayTypeID=z.EntityID) or 
 				(z.GroupName='TIPOS DE CLIENTES' and a.CustTypeID=z.EntityID) or 
 				(z.GroupName='LOCALIDADES' and a.CityID=z.EntityID) or
-				(z.GroupName='PROVINCIAS' and b.ProvinceID=z.EntityID))
+				(z.GroupName='PROVINCIAS' and a.ProvinceID=z.EntityID))
 			and z.Include=1
 		Where (z.Include Is Not Null OR (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and Include=1)=0)
-			and a.CustomerID Not In (Select a.CustomerID From [sal].[Customers] a
-				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+			and a.CustomerID Not In (Select a.CustomerID From [sal].[vCustomersBase] a
 				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
 					and ((z.GroupName='CLIENTES' and a.CustomerID=z.EntityID) or  
 						(z.GroupName='FORMAS DE PAGO' and a.PayTypeID=z.EntityID) or 
 						(z.GroupName='TIPOS DE CLIENTES' and a.CustTypeID=z.EntityID) or 
 						(z.GroupName='LOCALIDADES' and a.CityID=z.EntityID) or
-						(z.GroupName='PROVINCIAS' and b.ProvinceID=z.EntityID))
+						(z.GroupName='PROVINCIAS' and a.ProvinceID=z.EntityID))
 					and z.Include=0
 				Where z.Include Is Not Null)
-			and a.CustomerID Not In (Select a.CustomerID From [sal].[Customers] a
+			and a.CustomerID Not In (Select a.CustomerID From [sal].[vCustomersBase] a
 				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
 					and z.GroupName='FORMAS DE PAGOS' and a.PayTypeID=z.EntityID and z.Include=1
 				Where z.Include Is Null
@@ -47,10 +45,9 @@ Return
 					and z.GroupName='LOCALIDADES' and a.CityID=z.EntityID and z.Include=1
 				Where z.Include Is Null
 				and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='LOCALIDADES' and Include=1)>0)
-			and a.CustomerID Not In (Select a.CustomerID From [sal].[Customers] a
-				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+			and a.CustomerID Not In (Select a.CustomerID From [sal].[vCustomersBase] a
 				Left Outer Join [sal].[CustomerGroupsDetail] z On z.GroupID=@GroupID
-					and z.GroupName='PROVINCIAS' and b.ProvinceID=z.EntityID and z.Include=1
+					and z.GroupName='PROVINCIAS' and a.ProvinceID=z.EntityID and z.Include=1
 				Where z.Include Is Null
 				and (Select Count(EntityID) From [sal].[CustomerGroupsDetail] Where GroupID=@GroupID and GroupName='PROVINCIAS' and Include=1)>0)
 	Group By a.CustomerID
