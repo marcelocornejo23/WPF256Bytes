@@ -225,6 +225,11 @@ namespace AppERP
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+        }
     }
 }
 

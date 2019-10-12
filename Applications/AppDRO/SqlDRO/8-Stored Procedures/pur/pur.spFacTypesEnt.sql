@@ -122,8 +122,8 @@ Begin
 			From [pur].[FacTypesEnt] a
 			Left Outer Join [pur].[FacTypes] b On a.FacTypeID=b.FacTypeID
 			Left Outer Join [pur].[InvTypes] c On b.InvTypeID=c.InvTypeID
-			Left Outer Join [pur].[FacCommercials] d On b.FacComID=d.FacComID
-			Left Outer Join [pur].[vFacAccounting] e On b.FacAccID=e.FacAccID
+			Left Outer Join [pur].[FacCommercials] d On a.FacComID=d.FacComID
+			Left Outer Join [pur].[vFacAccounting] e On a.FacAccID=e.FacAccID
 			Where a.EntityID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try

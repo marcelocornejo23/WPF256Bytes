@@ -51,7 +51,7 @@ Begin
 			PayTypeID,PayTypeName,PayMethID,PayMethName,DaysVal,
 			DaysExp,DiscExp,DaysFin,DiscFin,FDiscount,DiscountG,
 			DisCount1,Discount2,
-			ConceptoID,AccAcrID,AccAcrName,
+			ConceptoID,AccDeuID,AccDeuName,AccAcrID,AccAcrName,
 			DocTypeID,NoteDoc,InvCopies,InvCopDif,
 			SPersonID,PerSale,PerPaid,
 			StockID,CustInvID,CustPayID,TemplateID,
