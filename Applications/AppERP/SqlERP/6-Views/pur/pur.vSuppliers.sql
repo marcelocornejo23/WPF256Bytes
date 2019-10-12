@@ -5,6 +5,7 @@ GO
 Create View [pur].[vSuppliersBase]
 As
 	Select a.Supplierid,a.Name,a.SuppTypeID,
+		GciaTypeID=isnull(z.GciaTypeID,0),
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
 		PayTypeID=isnull(z.PayTypeID,0),
 		PayMethID=isnull(z.PayMethID,0)
