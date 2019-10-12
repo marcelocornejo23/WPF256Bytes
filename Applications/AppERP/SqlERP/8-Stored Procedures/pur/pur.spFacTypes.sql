@@ -51,7 +51,7 @@ Begin
 			PayTypeID,PayTypeName,PayMethID,PayMethName,DaysVal,
 			DaysExp,DiscExp,DaysFin,DiscFin,FDiscount,DiscountG,
 			DisCount1,Discount2,
-			GciaTypeID,GciaTypeName,AccAcrID,AccAcrName' 
+			GciaTypeID,GciaTypeName,AccDeuID,AccDeuName,AccAcrID,AccAcrName' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
