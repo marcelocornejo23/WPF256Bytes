@@ -50,7 +50,7 @@ As
 		FDiscount=isnull(z.FDiscount,0),
 		AccDeuID=isnull(z.AccDeuID,''),AccDeuName=isnull(z.AccDeuName,''),
 		AccAcrID=isnull(z.AccAcrID,''),AccAcrName=isnull(z.AccAcrName,''),
-		GciaTypeID=isnull(z.GciaTypeID,0)
+		GciaTypeID=isnull(z.GciaTypeID,0),GciaTypeName=isnull(z.GciaTypeName,'')
 		From [pur].[Suppliers] a
 		Left Outer Join [gen].[vCities] b On a.CityID=b.CityID
 		Left Outer Join [pur].[Suppliers] c On a.SuppPayID=c.SupplierID 

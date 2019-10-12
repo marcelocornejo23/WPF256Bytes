@@ -117,19 +117,18 @@ Begin
 			a.ProvCode,a.ProvinceName,
 			a.IvaID,IvaName=isnull(e.Name,''),a.Cuit,
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,''),
-			a.GciaInsc,GciaTypeName=isnull(g.Name,''),
-			a.GciaInscID,GciaInscName=isnull(h.Name,''),a.GciaComm,a.GciaIvaE,a.GciaIvaM,
+			a.GciaInsc,a.GciaInscID,GciaInscName=isnull(h.Name,''),
+			a.GciaComm,a.GciaIvaE,a.GciaIvaM,
 			a.GciaExcIni,a.GciaExcEnd,a.GciaExcPer,
 			a.IngBExcIni,a.IngBExcEnd,a.IngBExcPer,			
 			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
 			a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,
 			a.Discount1,a.Discount2,a.FDiscount,
-			a.GciaTypeID,a.AccDeuID,a.AccDeuName,a.AccAcrID,a.AccAcrName
+			a.GciaTypeID,a.GciaTypeName,a.AccDeuID,a.AccDeuName,a.AccAcrID,a.AccAcrName
 			From [pur].[vSuppliers] a
 			Left Outer Join [pur].[SupplierTypes] b On a.SuppTypeID=b.SuppTypeID
 			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
 			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
-			Left Outer Join [acc].[GciasRegimenes] g On a.GciaTypeID=g.GciaTypeID
 			Left Outer Join [acc].[GciasInscTypes] h On a.GciaInscID=h.GciaInscID
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
