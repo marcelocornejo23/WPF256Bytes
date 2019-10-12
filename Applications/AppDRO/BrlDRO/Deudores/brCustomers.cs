@@ -13,8 +13,7 @@ namespace BrlDRO
         #region RepData
         public List<EdlDRO.rpCustomer> RepData(int Filter, int InvTypeID, int GroupID,
             int SPersonID, int SManagerID, int AManagerID, int PListID,
-            int CustTypeID, int ATypeID, int ProvinceID, int CityID,
-            int IvaID, string UserLog)
+            int CustTypeID, int ATypeID, int ProvinceID, int CityID, string UserLog)
         {
             List<EdlDRO.rpCustomer> oEntities = new List<EdlDRO.rpCustomer>();
             try
@@ -22,8 +21,7 @@ namespace BrlDRO
                 DalDRO.daCustomers oDal = new DalDRO.daCustomers();
                 DataTable dt = oDal.RepData(Filter, InvTypeID, GroupID,
                     SPersonID, SManagerID, AManagerID, PListID,
-                    CustTypeID, ATypeID, ProvinceID, CityID,
-                    IvaID, UserLog);
+                    CustTypeID, ATypeID, ProvinceID, CityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpCustomer oEntity = new EdlDRO.rpCustomer();
@@ -109,6 +107,7 @@ namespace BrlDRO
 
                     #region FacCommissions
                     oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
+                    oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
                     oEntity.PerSale = Bdl256.fnHelper.ConvertToDecimal(dr["PerSale"]);
                     oEntity.PerPaid = Bdl256.fnHelper.ConvertToDecimal(dr["PerPaid"]);
                     #endregion

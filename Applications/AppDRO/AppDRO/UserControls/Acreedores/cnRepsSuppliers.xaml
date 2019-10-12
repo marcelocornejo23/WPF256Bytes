@@ -38,10 +38,6 @@
                 Key="Tipo de Agente:" valBinding="true" 
                 valWidth="250" cboUnClassifiedID="100"
                 Style="{DynamicResource RbvComboBoxStyle}"/>        
-        <erp:ccCboPaymentTypes Grid.Row="5" x:Name="PayTypeID" 
-                Key="Forma de Pago:" valBinding="true" 
-                valWidth="250" cboUnClassifiedID="100"
-                Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboProvinces Grid.Row="6" x:Name="ProvinceID" 
                 Key="Provincia:" valBinding="true" 
                 valWidth="250" cboUnClassifiedID="100"
@@ -49,16 +45,5 @@
         <erp:ccCboCities Grid.Row="7" x:Name="CityID" 
            valBinding="true" valWidth="185" cboUnClassifiedID="100000"
            Style="{DynamicResource genCities1Style}"/>
-        <erp:ccCboIva Grid.Row="8" x:Name="IvaID" cboUnClassifiedID="100"
-                Key="Condicion de Iva:" valBinding="true" valWidth="250"
-                Style="{DynamicResource RbvComboBoxStyle}"/>
-        <erp:ccCboIngBrutosTypes Grid.Row="9" x:Name="IngBTypeID" 
-                Key="Condicion de I.B.:" valBinding="true" 
-                valWidth="250" cboUnClassifiedID="100"
-                Style="{DynamicResource RbvComboBoxStyle}"/>
-        <erp:ccCboGciasRegimenes Grid.Row="10" x:Name="GciaTypeID" 
-                Key="Condicion de Gcias:" valBinding="true" 
-                valWidth="250" cboUnClassifiedID="100"
-                Style="{DynamicResource RbvComboBoxStyle}"/>
     </Grid>
 </ui:cnReps>

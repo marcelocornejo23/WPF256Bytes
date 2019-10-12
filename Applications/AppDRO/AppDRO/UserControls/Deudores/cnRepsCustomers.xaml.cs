@@ -28,7 +28,7 @@ namespace AppDRO
             _oEntContext = new EdlDRO.rfCustomer();
             ReportTypes.Add(new Edl256.edReportType { Name = "CLIENTES", VerticalOrientation = false });
             ReportOrders = "RAZON SOCIAL,CODIGO,REPRESENTANTE COMERCIAL,AGENTE DE VENTA,AGENTE DE CUENTA,LISTA DE PRECIO," +
-                "TIPO DE CLIENTE,TIPO DE AGENTE,PROVINCIA,CONDICION DE IVA,CONDICION DE I.B.,CONDICION DE GCIAS";
+                "TIPO DE CLIENTE,TIPO DE AGENTE,PROVINCIA";
             ReportFilter = "ACTIVOS,INACTIVOS,TODOS";
             InitializeComponent();
         }
@@ -43,7 +43,7 @@ namespace AppDRO
                 List<EdlDRO.rpCustomer> oCol = oBiz.RepData(obj.Filter, obj.InvTypeID, obj.GroupID,
                     obj.SPersonID, obj.SManagerID, obj.AManagerID, obj.PListID,
                     obj.CustTypeID, obj.ATypeID, obj.ProvinceID, obj.CityID,
-                    obj.IvaID, Wpf256.bcApplication._UserLog);
+                    Wpf256.bcApplication._UserLog);
                 var SortedList = oCol.OrderBy(x => x.Name);
                 switch (obj.Orders)
                 {
@@ -70,15 +70,6 @@ namespace AppDRO
                         break;
                     case 8:
                         SortedList = oCol.OrderBy(x => x.ProvinceName).ThenBy(x => x.Name);
-                        break;
-                    case 9:
-                        SortedList = oCol.OrderBy(x => x.IvaID).ThenBy(x => x.Name);
-                        break;
-                    case 10:
-                        SortedList = oCol.OrderBy(x => x.IngBTypeID).ThenBy(x => x.Name);
-                        break;
-                    case 11:
-                        SortedList = oCol.OrderBy(x => x.GciaTypeID).ThenBy(x => x.Name);
                         break;
                 }
                 Reports.Deudores.dsRepDeudores.dtCustomersDataTable dt = new Reports.Deudores.dsRepDeudores.dtCustomersDataTable();
@@ -107,15 +98,6 @@ namespace AppDRO
                             break;
                         case 8:
                             Grupo = oEnt.ProvinceName;
-                            break;
-                        case 9:
-                            Grupo = oEnt.IvaName;
-                            break;
-                        case 10:
-                            Grupo = oEnt.IngBTypeName;
-                            break;
-                        case 11:
-                            Grupo = oEnt.GciaTypeName;
                             break;
                     }
                     dt.AdddtCustomersRow(Wpf256.BaseHelper.StrZero(oEnt.CustomerID, 5),

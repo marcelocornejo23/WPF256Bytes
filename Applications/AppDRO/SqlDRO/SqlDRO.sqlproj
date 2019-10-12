@@ -236,7 +236,6 @@
     <None Include="7-Functions\sal\sal.ufnGetUserAccess.sql" />
     <None Include="7-Functions\sal\sal.ufnGetUserRestrictions.sql" />
     <None Include="z-Deploy\256DRO.02.spWpf.sql" />
-    <None Include="8-Stored Procedures\zzz\dro.spGetListNOseUSA.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRepDocsInv.sql" />
     <None Include="7-Functions\sal\pur.ufnGetUserAccess.sql" />
     <None Include="7-Functions\sal\pur.ufnGetUserRestrictions.sql" />

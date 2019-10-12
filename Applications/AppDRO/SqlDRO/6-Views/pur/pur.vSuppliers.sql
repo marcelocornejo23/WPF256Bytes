@@ -29,6 +29,7 @@ As
 		a.cai,a.caiexp,a.bankid,a.bankaccount,a.cbu,
 		a.addressstreet,a.addressnumber,a.addressfloor,
 		a.addressnote,a.cityid,a.postalcode,
+		ProvinceID=isnull(b.ProvinceID,0),
 		ProvCode=isnull(b.ProvCode,''),
 		ProvinceName=isnull(b.ProvinceName,''),
 		CityName=isnull(b.name,''),
@@ -44,10 +45,15 @@ As
 		a.ATypeID,a.Gln,a.GlnActive,a.PanelGroupID,
 		PayTypeID=isnull(z.PayTypeID,0),PayTypeName=isnull(z.PayTypeName,''),
 		PayMethID=isnull(z.PayMethID,0),PayMethName=isnull(z.PayMethName,''),
-		DaysExp=isnull(z.DaysExp,0),
+		DaysVal=isnull(z.DaysVal,0),
+		DaysExp=isnull(z.DaysExp,0),DiscExp=isnull(z.DiscExp,0),
+		DaysFin=isnull(z.DaysFin,0),DiscFin=isnull(z.DiscFin,0),
+		Discount1=isnull(z.Discount1,0),Discount2=isnull(z.Discount2,0),
+		FDiscount=isnull(z.FDiscount,0),
 		AccDeuID=isnull(z.AccDeuID,''),AccDeuName=isnull(z.AccDeuName,''),
 		AccAcrID=isnull(z.AccAcrID,''),AccAcrName=isnull(z.AccAcrName,''),
-		GciaTypeID=isnull(z.GciaTypeID,0)
+		GciaTypeID=isnull(z.GciaTypeID,0),GciaTypeName=isnull(z.GciaTypeName,''),
+		Discount3=isnull(z.Discount3,0),Discount4=isnull(z.Discount4,0)
 		From [pur].[Suppliers] a
 		Left Outer Join [gen].[vCities] b On a.CityID=b.CityID
 		Left Outer Join [pur].[Suppliers] c On a.SuppPayID=c.SupplierID 

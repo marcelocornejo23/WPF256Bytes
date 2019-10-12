@@ -13,16 +13,14 @@ namespace BrlDRO
     {
         #region RepData
         public List<EdlDRO.rpSupplier> RepData(int Filter, int InvTypeID, int GroupID,
-            int SuppTypeID, int ATypeID, int ProvinceID, int CityID,
-            int IvaID, string UserLog)
+            int SuppTypeID, int ATypeID, int ProvinceID, int CityID, string UserLog)
         {
             List<EdlDRO.rpSupplier> oEntities = new List<EdlDRO.rpSupplier>();
             try
             {
                 DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
                 DataTable dt = oDal.RepData(Filter, InvTypeID, GroupID,
-                    SuppTypeID, ATypeID, ProvinceID, CityID,
-                    IvaID, UserLog);
+                    SuppTypeID, ATypeID, ProvinceID, CityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpSupplier oEntity = new EdlDRO.rpSupplier();
@@ -36,7 +34,6 @@ namespace BrlDRO
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
                     oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
-                    oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
                     oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
                     oEntity.AddressStreet = dr["AddressStreet"].ToString().Trim();
@@ -59,13 +56,18 @@ namespace BrlDRO
                     oEntity.VacationsDateIni = Bdl256.fnHelper.ConvertToDateTime(dr["VacationsDateIni"]);
                     oEntity.VacationsDateEnd = Bdl256.fnHelper.ConvertToDateTime(dr["VacationsDateEnd"]);
                     oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
-                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.IngBTypeName = dr["IngBTypeName"].ToString().Trim();
+                    oEntity.ATypeID = Bdl256.fnHelper.ConvertToInt32(dr["ATypeID"]);
+                    oEntity.Gln = dr["Gln"].ToString().Trim();
+                    oEntity.GlnActive = Bdl256.fnHelper.ConvertToBoolean(dr["GlnActive"]);
+                    oEntity.ATypeName = dr["ATypeName"].ToString().Trim();
 
                     #region FacCommercial
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
                     oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
+                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
                     oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
                     oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
                     oEntity.DiscExp = Bdl256.fnHelper.ConvertToDecimal(dr["DiscExp"]);
@@ -79,6 +81,7 @@ namespace BrlDRO
 
                     #region FacAccounting
                     oEntity.GciaTypeID = Convert.ToInt32(dr["GciaTypeID"].ToString());
+                    oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
                     oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
                     oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();

@@ -484,8 +484,7 @@ namespace DalDRO
         public DataTable RepData(int Filter, int InvTypeID, int GroupID,
             int SPersonID, int SManagerID, int AManagerID, int PListID,
             int CustTypeID, int ATypeID,  
-            int ProvinceID, int CityID,
-            int IvaID, string UserLog)
+            int ProvinceID, int CityID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -505,7 +504,6 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ATypeID", SqlDbType.TinyInt).Value = ATypeID;
                 oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
-                oCmd.Parameters.Add("@IvaID", SqlDbType.Int).Value = IvaID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

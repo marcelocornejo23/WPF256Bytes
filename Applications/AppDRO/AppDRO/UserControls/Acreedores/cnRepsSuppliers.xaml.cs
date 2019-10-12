@@ -40,8 +40,7 @@ namespace AppDRO
                 EdlDRO.rfSupplier obj = (EdlDRO.rfSupplier)_oEntContext;
                 BrlDRO.brSuppliers oBiz = new BrlDRO.brSuppliers();
                 List<EdlDRO.rpSupplier> oCol = oBiz.RepData(obj.Filter, obj.InvTypeID, obj.GroupID,
-                    obj.SuppTypeID, obj.ATypeID, obj.ProvinceID, obj.CityID,
-                    obj.IvaID, Wpf256.bcApplication._UserLog);
+                    obj.SuppTypeID, obj.ATypeID, obj.ProvinceID, obj.CityID, Wpf256.bcApplication._UserLog);
                 var SortedList = oCol.OrderBy(x => x.Name);
                 switch (obj.Orders)
                 {
@@ -56,15 +55,6 @@ namespace AppDRO
                         break;
                     case 4:
                         SortedList = oCol.OrderBy(x => x.ProvinceName).ThenBy(x => x.Name);
-                        break;
-                    case 5:
-                        SortedList = oCol.OrderBy(x => x.IvaID).ThenBy(x => x.Name);
-                        break;
-                    case 6:
-                        SortedList = oCol.OrderBy(x => x.IngBTypeID).ThenBy(x => x.Name);
-                        break;
-                    case 7:
-                        SortedList = oCol.OrderBy(x => x.GciaTypeID).ThenBy(x => x.Name);
                         break;
                 }
                 Reports.Acreedores.dsRepAcreedores.dtSuppliersDataTable dt = new Reports.Acreedores.dsRepAcreedores.dtSuppliersDataTable();
@@ -81,15 +71,6 @@ namespace AppDRO
                             break;
                         case 4:
                             Grupo = oEnt.ProvinceName;
-                            break;
-                        case 5:
-                            Grupo = oEnt.IvaName;
-                            break;
-                        case 6:
-                            Grupo = oEnt.IngBTypeName;
-                            break;
-                        case 7:
-                            Grupo = oEnt.GciaTypeName;
                             break;
                     }
                     dt.AdddtSuppliersRow(Wpf256.BaseHelper.StrZero(oEnt.SupplierID, 5),

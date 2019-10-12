@@ -72,17 +72,17 @@ Begin
 		Declare @Filter varchar(200)=' and SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions]('''+@UserLog+'''))'
 		Set @Source='[pur].[vSuppliers]'
 		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,cuit,ivaid,
-			paytypeid,paymethid,daysval,daysexp,discexp,daysfin,discfin,
-			gciatypeid,gciainsc,gciainscid,gciacomm,gciaivae,
+			gciainsc,gciainscid,gciacomm,gciaivae,
 			gciaexcini,gciaexcend,gciaexcper,gciaivam,
 			ingbtypeid,ingbinsc,ingbexcini,ingbexcend,ingbexcper,
 			accdeuid,accacrid,cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provcode,provincename,
 			schedule,note,upduser,upddate,creuser,credate,noteinv,supppayid,supppayname,
-			accdeuname,accacrname,discount1,discount2,discountg,
 			vacations,VacationsDateIni,VacationsDateEnd,
-			invprod,invtypeid,notedoc,atypeid,gln,glnactive,panelgroupid,discount3,discount4' 
+			invprod,invtypeid,notedoc,atypeid,gln,glnactive,panelgroupid,
+			paytypeid,paytypename,paymethid,paymethname,daysexp,
+			gciatypeid,accdeuid,accdeuname,accacrid,accacrname'			
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -101,10 +101,8 @@ Create Procedure [pur].[uspRepSuppliers]
 (
 	@Filter int,
 	@InvTypeID tinyint,@GroupID tinyint,
-	@SuppTypeID tinyint,@PayTypeID tinyint,
+	@SuppTypeID tinyint,@ATypeID tinyint,
 	@ProvinceID tinyint,@CityID int,
-	@IvaID int,@IngBTypeID tinyint,
-	@GciaTypeID tinyint,
 	@UserLog varchar(20)
 )
 As
@@ -113,41 +111,37 @@ Begin
 		Select a.SupplierID,a.Name,a.Active,a.AdmDoc,a.TaxName,
 			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
 			a.Email,a.Phone,a.Fax,a.Contact,a.Schedule,a.Note,
-			a.Discount1,a.Discount2,a.DiscountG,
 			a.VacationsDateIni,a.VacationsDateEnd,a.NoteInv,
-			a.SuppTypeID,SuppTypeName=isnull(b.Name,'SIN ASIGNAR'),a.PostalCode,
-			a.PayTypeID,PayTypeName=isnull(c.Name,'SIN ASIGNAR'),a.PayMethID,a.DaysVal,
-			a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,
-			a.CityID,CityName=isnull(d.Name,'SIN ASIGNAR'),CityPostalCode=isnull(d.PostalCode,''),
-			ProvCode=isnull(d.ProvCode,''),ProvinceName=isnull(d.ProvinceName,'SIN ASIGNAR'),
-			a.IvaID,IvaName=isnull(e.Name,'SIN ASIGNAR'),a.Cuit,
-			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,'SIN ASIGNAR'),
-			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,'SIN ASIGNAR'),
-			a.GciaInscID,GciaInscName=isnull(h.Name,''),a.GciaComm,a.GciaIvaE,a.GciaIvaM,
+			a.SuppTypeID,SuppTypeName=isnull(b.Name,''),a.PostalCode,
+			a.CityID,a.CityName,a.CityPostalCode,
+			a.ProvCode,a.ProvinceName,
+			a.IvaID,IvaName=isnull(e.Name,''),a.Cuit,
+			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,''),
+			a.GciaInsc,a.GciaInscID,GciaInscName=isnull(h.Name,''),
+			a.GciaComm,a.GciaIvaE,a.GciaIvaM,
 			a.GciaExcIni,a.GciaExcEnd,a.GciaExcPer,
-			a.IngBExcIni,a.IngBExcEnd,a.IngBExcPer,
-			a.InvProd,a.InvTypeID,a.NoteDoc,a.ATypeID,a.Gln,a.GlnActive,
-			a.PanelGroupID,a.Discount3,a.Discount4
-			From [pur].[Suppliers] a
+			a.IngBExcIni,a.IngBExcEnd,a.IngBExcPer,			
+			a.InvProd,a.InvTypeID,a.ATypeID,ATypeName=isnull(z.Name,''),a.Gln,a.GlnActive,
+			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
+			a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,
+			a.Discount1,a.Discount2,a.FDiscount,
+			a.GciaTypeID,a.GciaTypeName,a.AccDeuID,a.AccDeuName,a.AccAcrID,a.AccAcrName,
+			a.Discount3,a.Discount4
+			From [pur].[vSuppliers] a
 			Left Outer Join [pur].[SupplierTypes] b On a.SuppTypeID=b.SuppTypeID
-			Left Outer Join [acc].[PaymentTypes] c On a.PayTypeID=c.PayTypeID
-			Left Outer Join [gen].[vCities] d On a.CityID=d.CityID
 			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
 			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
-			Left Outer Join [acc].[GciasRegimenes] g On a.GciaTypeID=g.GciaTypeID
 			Left Outer Join [acc].[GciasInscTypes] h On a.GciaInscID=h.GciaInscID
+			Left Outer Join [snt].[AgentTypes] z On a.ATypeID=z.ATypeID
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
 				and (@InvTypeID=0 or a.SupplierID In 
-					(Select SupplierID From [pur].[vInvTypeSupp] Where InvTypeID=@InvTypeID))
+					(Select SupplierID From [pur].[vInvTypesEnt] Where InvTypeID=@InvTypeID))
 				and (@SuppTypeID=0 or @SuppTypeID=a.SuppTypeID or (@SuppTypeID=100 and b.Name Is Null))
-				and (@PayTypeID=0 or @PayTypeID=a.PayTypeID or (@PayTypeID=100 and c.Name Is Null))
-				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and d.Name Is Null))
-				and (@ProvinceID=0 or @ProvinceID=d.ProvinceID or (@ProvinceID=100 and d.Name Is Null))
-				and (@IvaID=0 or @IvaID=a.IvaID or (@IvaID=100 and f.Name Is Null))
-				and (@IngBTypeID=0 or @IngBTypeID=a.IngBTypeID or (@IngBTypeID=100 and f.Name Is Null))
-				and (@GciaTypeID=0 or @GciaTypeID=a.GciaTypeID or (@GciaTypeID=1000 and g.Name Is Null))
+				and (@ATypeID=0 or @ATypeID=a.ATypeID or (@ATypeID=100 and z.Name Is Null))
+				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and a.CityName=''))
+				and (@ProvinceID=0 or @ProvinceID=a.ProvinceID or (@ProvinceID=100 and a.ProvinceName=''))
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.Enabled=1
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
@@ -167,12 +161,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspUpdCrudSuppliers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspUpdCrudSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspDelCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspDelCrudSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspActCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspActCrudSuppliers]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspUpdDocsSuppliers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspUpdDocsSuppliers]
@@ -199,43 +187,37 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[Suppliers]
 				(Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
-					PayTypeID,DaysExp,DaysFin,
-					GciaTypeID,GciaInsc,GciaInscID,GciaComm,
+					GciaInsc,GciaInscID,GciaComm,
 					GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
 					IngBTypeID,IngBInsc,
-					IngBExcIni,IngBExcEnd,IngBExcPer,
-					AccDeuID,AccAcrID,PanelGroupID,
+					IngBExcIni,IngBExcEnd,IngBExcPer,PanelGroupID,
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
-					Note,Discount1,Discount2,NoteInv,SuppPayID,
+					Note,NoteInv,SuppPayID,
 					ATypeID,Gln,GlnActive,InvTypeID,InvProd,NoteDoc,
 					VacationsDateIni,VacationsDateEnd,CreUser)
 				Select Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
-					PayTypeID,DaysExp,DaysFin,
-					GciaTypeID,GciaInsc,GciaInscID,GciaComm,
+					GciaInsc,GciaInscID,GciaComm,
 					GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
 					IngBTypeID,IngBInsc,
-					IngBExcIni,IngBExcEnd,IngBExcPer,
-					AccDeuID,AccAcrID,PanelGroupID,
+					IngBExcIni,IngBExcEnd,IngBExcPer,PanelGroupID,
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
-					Note,Discount1,Discount2,NoteInv,SuppPayID,
+					Note,NoteInv,SuppPayID,
 					ATypeID,Gln,GlnActive,InvTypeID,InvProd,NoteDoc,
 					VacationsDateIni,VacationsDateEnd,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,SuppTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
-						PayTypeID tinyint,GciaTypeID int,GciaInsc char(10),
-						GciaInscID tinyint,GciaComm smallmoney,
+						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),DaysExp int,
+						IngBTypeID tinyint,IngBInsc char(10),
 						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
-						AccDeuID char(7),AccAcrID char(7),DaysFin int,
 						Cai char(14),CaiExp smalldatetime,BankID int,
 						BankAccount char(16),CBU char(22),SuppPayID int,
 						AddressStreet varchar(80),PanelGroupID int,
@@ -245,7 +227,6 @@ Begin
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),
 						Contact varchar(200),Schedule varchar(200),
-						Discount1 decimal,Discount2 decimal,
 						VacationsDateIni date,VacationsDateEnd date,
 						InvTypeID tinyint,InvProd bit,NoteDoc varchar(250),
 						ATypeID int,Gln char(13),GlnActive bit)
@@ -299,8 +280,7 @@ Begin
 			Update [pur].[Suppliers]
 				Set Name=x.Name,Active=x.Active,AdmDoc=x.AdmDoc,
 					SuppTypeID=x.SuppTypeID,TaxName=x.TaxName,
-					Cuit=x.Cuit,IvaID=x.IvaID,DaysExp=x.DaysExp,
-					PayTypeID=x.PayTypeID,GciaTypeID=x.GciaTypeID,
+					Cuit=x.Cuit,IvaID=x.IvaID,
 					GciaInsc=x.GciaInsc,GciaInscID=x.GciaInscID,
 					GciaComm=x.GciaComm,
 					GciaIvaE=x.GciaIvaE,GciaIvaM=x.GciaIvaM,
@@ -309,16 +289,14 @@ Begin
 					IngBTypeID=x.IngBTypeID,IngBInsc=x.IngBInsc,
 					IngBExcIni=x.IngBExcIni,IngBExcEnd=x.IngBExcEnd,
 					IngBExcPer=x.IngBExcPer,
-					AccDeuID=x.AccDeuID,AccAcrID=x.AccAcrID,
 					Cai=x.Cai,CaiExp=x.CaiExp,BankID=x.BankID,
 					BankAccount=x.BankAccount,CBU=x.CBU,
-					AddressStreet=x.AddressStreet,DaysFin=x.DaysFin,
+					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,SuppPayID=x.SuppPayID,
 					AddressFloor=x.AddressFloor,NoteInv=x.NoteInv,
 					CityID=x.CityID,PostalCode=x.PostalCode,
 					Phone=x.Phone,Fax=x.Fax,Contact=x.Contact,
 					Schedule=x.Schedule,Note=x.Note,
-					Discount1=x.Discount1,Discount2=x.Discount2,
 					VacationsDateIni=x.VacationsDateIni,
 					VacationsDateEnd=x.VacationsDateEnd,
 					InvTypeID=x.InvTypeID,InvProd=x.InvProd,
@@ -330,16 +308,15 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,Name varchar(50),Active bit,AdmDoc bit,
 						GroupID tinyint,SuppTypeID tinyint,
-						TaxName varchar(50),Cuit char(11),
-						IvaID tinyint,PayTypeID tinyint,GciaTypeID int,
+						TaxName varchar(50),Cuit char(11),IvaID tinyint,
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
 						IngBTypeID tinyint,IngBInsc char(10),
 						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
-						AccDeuID char(7),AccAcrID char(7),DaysExp int,
+						AccDeuID char(7),AccAcrID char(7),
 						Cai char(14),CaiExp smalldatetime,BankID int,
-						BankAccount char(16),CBU char(22),DaysFin int,
+						BankAccount char(16),CBU char(22),
 						AddressStreet varchar(80),PanelGroupID int,
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
@@ -347,7 +324,6 @@ Begin
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),
 						Contact varchar(200),Schedule varchar(200),
-						Discount1 decimal,Discount2 decimal,
 						VacationsDateIni date,VacationsDateEnd date,
 						InvTypeID tinyint,InvProd bit,NoteDoc varchar(250),
 						ATypeID int,Gln char(13),GlnActive bit) x
@@ -381,7 +357,6 @@ End
 Return @Flag
 GO
 
-
 Create Procedure [pur].[uspUpdDocsSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -400,11 +375,7 @@ Begin
 			Update [pur].[Suppliers]
 				Set Name=x.Name,Active=x.Active,
 					SuppTypeID=x.SuppTypeID,SuppPayID=x.SuppPayID,
-					PayTypeID=x.PayTypeID,
-					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
-					DaysExp=x.DaysExp,DiscExp=x.DiscExp,
-					DaysFin=x.DaysFin,DiscFin=x.DiscFin,
-					Cuit=x.Cuit,IvaID=x.IvaID,GciaTypeID=x.GciaTypeID,
+					Cuit=x.Cuit,IvaID=x.IvaID,
 					GciaInsc=x.GciaInsc,GciaInscID=x.GciaInscID,
 					GciaComm=x.GciaComm,GciaIvaE=x.GciaIvaE,
 					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
@@ -412,35 +383,26 @@ Begin
 					IngBTypeID=x.IngBTypeID,IngBInsc=x.IngBInsc,
 					IngBExcIni=x.IngBExcIni,IngBExcEnd=x.IngBExcEnd,
 					IngBExcPer=x.IngBExcPer,
-					AccDeuID=isnull(x.AccDeuID,''),
-					AccAcrID=isnull(x.AccAcrID,''),
 					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,Phone=x.Phone,
 					AddressFloor=x.AddressFloor,
 					CityID=x.CityID,PostalCode=x.PostalCode,
-					Discount1=x.Discount1,Discount2=x.Discount2,
-					DiscountG=x.DiscountG,
 					VacationsDateIni=x.VacationsDateIni,
 					VacationsDateEnd=x.VacationsDateEnd,
 					UpdUser=@UserLog,UpdDate=GETDATE(),
 					InvProd=x.InvProd,InvTypeID=x.InvTypeID,NoteDoc=x.NoteDoc,
-					ATypeID=x.ATypeID,Gln=x.Gln,GlnActive=x.GlnActive,
-					Discount3=x.Discount3,Discount4=x.Discount4
+					ATypeID=x.ATypeID,Gln=x.Gln,GlnActive=x.GlnActive
 				From [pur].[Suppliers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,Name varchar(50),Active bit,
 						GroupID tinyint,SuppTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),SuppPayID int,
-						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
-						DaysExp int,DiscExp smallmoney,
-						DaysFin int,DiscFin smallmoney,
-						IvaID tinyint,GciaTypeID int,
+						IvaID tinyint,
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
 						IngBTypeID tinyint,IngBInsc char(10),
 						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
-						AccDeuID char(7),AccAcrID char(7),
 						Cai char(14),CaiExp smalldatetime,BankID int,
 						BankAccount char(16),CBU char(22),
 						AddressStreet varchar(80),
@@ -448,11 +410,9 @@ Begin
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
 						PostalCode char(8),Phone varchar(200),
-						Discount1 decimal,Discount2 decimal,DiscountG decimal,
 						VacationsDateIni date,VacationsDateEnd date,
 						InvProd bit,InvTypeID int,NoteDoc varchar(250),
-						ATypeID int,Gln char(13),GlnActive bit,
-						Discount3 smallmoney,Discount4 smallmoney) x
+						ATypeID int,Gln char(13),GlnActive bit) x
 				Where a.SupplierID=x.SupplierID	
 			Set @Flag=@@Rowcount
 		Commit Transaction
@@ -470,6 +430,14 @@ Begin
 	End Catch
 End
 Return @Flag
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspDelCrudSuppliers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspDelCrudSuppliers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pur].[uspActCrudSuppliers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspActCrudSuppliers]
 GO
 
 Create Procedure [pur].[uspDelCrudSuppliers] 
