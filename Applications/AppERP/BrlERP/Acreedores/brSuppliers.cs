@@ -40,16 +40,14 @@ namespace BrlERP
 
         #region RepData
         public List<EdlERP.rpSupplier> RepData(int Filter, int InvTypeID, int GroupID,
-            int SuppTypeID, int ProvinceID, int CityID,
-            int IvaID, string UserLog)
+            int SuppTypeID, int ProvinceID, int CityID, string UserLog)
         {
             List<EdlERP.rpSupplier> oEntities = new List<EdlERP.rpSupplier>();
             try
             {
                 DalERP.daSuppliers oDal = new DalERP.daSuppliers();
                 DataTable dt = oDal.RepData(Filter, InvTypeID, GroupID,
-                    SuppTypeID, ProvinceID, CityID,
-                    IvaID, UserLog);
+                    SuppTypeID, ProvinceID, CityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpSupplier oEntity = new EdlERP.rpSupplier();

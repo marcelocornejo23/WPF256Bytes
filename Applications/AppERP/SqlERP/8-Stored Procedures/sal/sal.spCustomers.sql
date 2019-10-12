@@ -72,15 +72,16 @@ Begin
 		Declare @Filter varchar(200)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions]('''+@UserLog+'''))'
 		Set @Source='[sal].[vCustomers]'
 		Set @Columns='CustomerID,name,active,enabled,admdoc,CustTypeID,
-			paytypeid,paymethid,daysval,daysexp,discexp,daysfin,discfin,
-			spersonid,persale,perpaid,
 			taxname,cuit,ivaid,gciatypeid,gciainsc,ingbtypeid,ingbinsc,
 			accdeuid,accacrid,addressstreet,addressnumber,addressfloor,addressnote,
 			postalcode,cityid,cityname,citypostalcode,provcode,provincename,email,
 			phone,fax,contact,schedule,note,upduser,upddate,creuser,credate,
-			accdeuname,accacrname,discount1,discount2,discountg,fdiscount,ownchecks,
-			vacations,vacationsdateini,vacationsdateend,noteinv,custpayid,custpayname,
-			limcredctr,limcredinv,limcredval,limcredday,ivaname,paytypename,paymethname' 
+			ownchecks,noteinv,custpayid,custpayname,
+			vacations,vacationsdateini,vacationsdateend,
+			limcredctr,limcredinv,limcredval,limcredday,ivaname,
+			paytypeid,paytypename,paymethid,paymethname,daysexp,
+			accdeuid,accdeuname,accacrid,accacrname,
+			spersonid,persale,perpaid' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -99,10 +100,8 @@ Create Procedure [sal].[uspRepCustomers]
 (
 	@Filter int,
 	@InvTypeID tinyint,@GroupID int,
-	@CustTypeID tinyint,@PayTypeID tinyint,
+	@CustTypeID tinyint,
 	@ProvinceID tinyint,@CityID int,
-	@IvaID int,@IngBTypeID tinyint,
-	@GciaTypeID tinyint,
 	@UserLog varchar(20)
 )
 As
@@ -111,21 +110,22 @@ Begin
 		Select a.CustomerID,a.Name,a.Active,a.AdmDoc,a.TaxName,
 			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
 			a.Email,a.Phone,a.Fax,a.Contact,a.Schedule,a.Note,
-			a.Discount1,a.Discount2,a.DiscountG,a.FDiscount,a.OwnChecks,
-			a.SPersonID,a.PerSale,a.PerPaid,a.VacationsDateIni,a.VacationsDateEnd,
-			a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,a.NoteInv,
-			a.CustTypeID,CustTypeName=isnull(b.Name,'SIN ASIGNAR'),a.PostalCode,
-			a.PayTypeID,PayTypeName=isnull(c.Name,'SIN ASIGNAR'),a.PayMethID,a.DaysVal,
-			a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,a.SPersonID,a.PerSale,a.PerPaid,
-			a.CityID,CityName=isnull(d.Name,'SIN ASIGNAR'),CityPostalCode=isnull(d.PostalCode,''),
-			ProvCode=isnull(d.ProvCode,''),ProvinceName=isnull(d.ProvinceName,'SIN ASIGNAR'),
-			a.IvaID,IvaName=isnull(e.Name,'SIN ASIGNAR'),a.Cuit,
-			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,'SIN ASIGNAR'),
-			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,'SIN ASIGNAR')
-			From [sal].[Customers] a
+			a.VacationsDateIni,a.VacationsDateEnd,a.NoteInv,
+			a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,a.OwnChecks,
+			a.CustTypeID,CustTypeName=isnull(b.Name,''),a.PostalCode,
+			a.CityID,a.CityName,a.CityPostalCode,
+			a.ProvCode,a.ProvinceName,
+			a.IvaID,IvaName=isnull(e.Name,''),a.Cuit,
+			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,''),
+			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,''),
+			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
+			a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,
+			a.Discount1,a.Discount2,a.FDiscount,
+			a.AccDeuID,a.AccDeuName,a.AccAcrID,a.AccAcrName,
+			a.SPersonID,a.PerSale,a.PerPaid,SPersonName=isnull(c.Name,'')
+			From [sal].[vCustomers] a
 			Left Outer Join [sal].[CustomerTypes] b On a.CustTypeID=b.CustTypeID
-			Left Outer Join [acc].[PaymentTypes] c On a.PayTypeID=c.PayTypeID
-			Left Outer Join [gen].[vCities] d On a.CityID=d.CityID
+			Left Outer Join [sal].[SalesPersons] c On a.SPersonID=c.SPersonID
 			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
 			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
 			Left Outer Join [acc].[GciasRegimenes] g On a.GciaTypeID=g.GciaTypeID
@@ -133,14 +133,10 @@ Begin
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
 				and (@InvTypeID=0 or a.CustomerID In 
-					(Select CustomerID From [sal].[vInvTypeCust] Where InvTypeID=@InvTypeID))
+					(Select CustomerID From [sal].[vInvTypesEnt] Where InvTypeID=@InvTypeID))
 				and (@CustTypeID=0 or @CustTypeID=a.CustTypeID or (@CustTypeID=100 and b.Name Is Null))
-				and (@PayTypeID=0 or @PayTypeID=a.PayTypeID or (@PayTypeID=100 and c.Name Is Null))
-				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and d.Name Is Null))
-				and (@ProvinceID=0 or @ProvinceID=d.ProvinceID or (@ProvinceID=100 and d.Name Is Null))
-				and (@IvaID=0 or @IvaID=a.IvaID or (@IvaID=100 and f.Name Is Null))
-				and (@IngBTypeID=0 or @IngBTypeID=a.IngBTypeID or (@IngBTypeID=100 and f.Name Is Null))
-				and (@GciaTypeID=0 or @GciaTypeID=a.GciaTypeID or (@GciaTypeID=1000 and g.Name Is Null))
+				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and a.CityName=''))
+				and (@ProvinceID=0 or @ProvinceID=a.ProvinceID or (@ProvinceID=100 and a.ProvinceName=''))
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.Enabled=1
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
@@ -160,13 +156,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspUpdCrudCustomers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspUpdCrudCustomers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspDelCrudCustomers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspDelCrudCustomers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspActCrudCustomers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspActCrudCustomers]
-
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspUpdDocsCustomers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspUpdDocsCustomers]
@@ -192,37 +181,29 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[Customers]
-				(Name,Active,AdmDoc,CustTypeID,PayTypeID,PayMethID,
-					DaysVal,DaysExp,DiscExp,DaysFin,DiscFin,
-					SPersonID,PerSale,PerPaid,
+				(Name,Active,AdmDoc,CustTypeID,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
-					IngBTypeID,IngBInsc,AccDeuID,AccAcrID,AddressStreet,
+					IngBTypeID,IngBInsc,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
-					Discount1,Discount2,DiscountG,FDiscount,OwnChecks,
+					OwnChecks,
 					VacationsDateIni,VacationsDateEnd,NoteInv,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,CreUser)
-				Select Name,Active,AdmDoc,CustTypeID,PayTypeID,PayMethID,
-					DaysVal,DaysExp,DiscExp,DaysFin,DiscFin,
-					SPersonID,PerSale,PerPaid,
+				Select Name,Active,AdmDoc,CustTypeID,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
-					IngBTypeID,IngBInsc,AccDeuID,AccAcrID,AddressStreet,
+					IngBTypeID,IngBInsc,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
-					Discount1,Discount2,DiscountG,FDiscount,OwnChecks,
+					OwnChecks,
 					VacationsDateIni,VacationsDateEnd,NoteInv,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,
-						CustTypeID tinyint,PayTypeID tinyint,
-						PayMethID tinyint,DaysVal int,
-						DaysExp int,DiscExp smallmoney,
-						DaysFin int,DiscFin smallmoney,
-						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
+						CustTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
-						AccDeuID char(7),AccAcrID char(7),OwnChecks bit,
+						OwnChecks bit,
 						AddressStreet varchar(80),NoteInv varchar(250),
 						AddressNumber varchar(10),
 						AddressFloor tinyint,Note varchar(250),
@@ -230,8 +211,7 @@ Begin
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),CustPayID int,
 						Contact varchar(200),Schedule varchar(200),
-						Discount1 decimal,Discount2 decimal,DiscountG decimal,
-						FDiscount bit,VacationsDateIni date,VacationsDateEnd date,
+						VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
@@ -279,24 +259,17 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [sal].[Customers]
 				Set Name=x.Name,Active=x.Active,AdmDoc=x.AdmDoc,
-					CustTypeID=x.CustTypeID,PayTypeID=x.PayTypeID,
-					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
-					DaysExp=x.DaysExp,DiscExp=x.DiscExp,
-					DaysFin=x.DaysFin,DiscFin=x.DiscFin,
-					SPersonID=x.SPersonID,PerSale=x.PerSale,PerPaid=x.PerPaid,
+					CustTypeID=x.CustTypeID,
 					TaxName=x.TaxName,Cuit=x.Cuit,
 					IvaID=x.IvaID,GciaTypeID=x.GciaTypeID,
 					GciaInsc=x.GciaInsc,IngBTypeID=x.IngBTypeID,
-					IngBInsc=x.IngBInsc,AccDeuID=x.AccDeuID,
-					AccAcrID=x.AccAcrID,
+					IngBInsc=x.IngBInsc,
 					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,CustPayID=x.CustPayID,
 					AddressFloor=x.AddressFloor,NoteInv=x.NoteInv,
 					CityID=x.CityID,PostalCode=x.PostalCode,
 					Phone=x.Phone,Fax=x.Fax,Contact=x.Contact,
 					Schedule=x.Schedule,Note=x.Note,OwnChecks=x.OwnChecks,
-					Discount1=x.Discount1,Discount2=x.Discount2,
-					DiscountG=x.DiscountG,FDiscount=x.FDiscount,
 					VacationsDateIni=x.VacationsDateIni,
 					VacationsDateEnd=x.VacationsDateEnd,
 					LimCredCtr=x.LimCredInv,LimCredInv=x.LimCredInv,
@@ -305,15 +278,11 @@ Begin
 				From [sal].[Customers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CustomerID int,Name varchar(50),Active bit,AdmDoc bit,
-						CustTypeID tinyint,PayTypeID tinyint,
-						PayMethID tinyint,DaysVal int,
-						DaysExp int,DiscExp smallmoney,
-						DaysFin int,DiscFin smallmoney,
-						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
+						CustTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
-						AccDeuID char(7),AccAcrID char(7),OwnChecks bit,
+						OwnChecks bit,
 						AddressStreet varchar(80),
 						AddressNumber varchar(10),
 						AddressFloor tinyint,Note varchar(250),
@@ -321,8 +290,7 @@ Begin
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),NoteInv varchar(250),
 						Contact varchar(200),Schedule varchar(200),
-						Discount1 decimal,Discount2 decimal,DiscountG decimal,
-						FDiscount bit,VacationsDateIni date,VacationsDateEnd date,
+						VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int) x
 				Where a.CustomerID=x.CustomerID	
 			Set @Flag=@@Rowcount
@@ -369,22 +337,15 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [sal].[Customers]
 				Set Name=x.Name,Active=x.Active,
-					CustTypeID=x.CustTypeID,PayTypeID=x.PayTypeID,
-					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
-					DaysExp=x.DaysExp,DiscExp=x.DiscExp,
-					DaysFin=x.DaysFin,DiscFin=x.DiscFin,
-					SPersonID=x.SPersonID,PerSale=x.PerSale,PerPaid=x.PerPaid,
+					CustTypeID=x.CustTypeID,
 					Cuit=x.Cuit,OwnChecks=x.OwnChecks,
 					IvaID=x.IvaID,GciaTypeID=x.GciaTypeID,
 					GciaInsc=x.GciaInsc,IngBTypeID=x.IngBTypeID,
-					IngBInsc=x.IngBInsc,AccDeuID=isnull(x.AccDeuID,''),
-					AccAcrID=isnull(x.AccAcrID,''),
+					IngBInsc=x.IngBInsc,
 					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,
 					AddressFloor=x.AddressFloor,Phone=x.Phone,
 					CityID=x.CityID,PostalCode=x.PostalCode,
-					Discount1=x.Discount1,Discount2=x.Discount2,
-					DiscountG=x.DiscountG,FDiscount=x.FDiscount,
 					VacationsDateIni=x.VacationsDateIni,
 					VacationsDateEnd=x.VacationsDateEnd,
 					LimCredCtr=x.LimCredInv,LimCredInv=x.LimCredInv,
@@ -393,11 +354,7 @@ Begin
 				From [sal].[Customers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CustomerID int,Name varchar(50),Active bit,
-						CustTypeID tinyint,PayTypeID tinyint,
-						PayMethID tinyint,DaysVal int,
-						DaysExp int,DiscExp smallmoney,
-						DaysFin int,DiscFin smallmoney,
-						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
+						CustTypeID tinyint,
 						Cuit char(11),IvaID tinyint,CustPayID int,
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
@@ -407,8 +364,7 @@ Begin
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
 						PostalCode char(8),Phone varchar(200),
-						Discount1 decimal,Discount2 decimal,DiscountG decimal,
-						FDiscount bit,VacationsDateIni date,VacationsDateEnd date,
+						VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int) x
 				Where a.CustomerID=x.CustomerID	
 			Set @Flag=@@Rowcount
@@ -427,6 +383,15 @@ Begin
 	End Catch
 End
 Return @Flag
+GO
+
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspDelCrudCustomers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspDelCrudCustomers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspActCrudCustomers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspActCrudCustomers]
 GO
 
 Create Procedure [sal].[uspDelCrudCustomers] 
