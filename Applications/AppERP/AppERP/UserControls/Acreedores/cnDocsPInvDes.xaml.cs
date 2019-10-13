@@ -162,7 +162,8 @@ namespace AppERP
                     obj.FinDate = obj.RecDate.AddDays(FacTypeID.oEntity.DaysFin == 0 ? FacTypeID.oEntity.DaysExp : FacTypeID.oEntity.DaysFin);
 
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTypeID.oEntity.InvTypeID, true);
-                    PayTypeID.UpdList(obj.SupplierID == 0 ? 0 : obj.PayTypeID, true);
+                    PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayTypeID, true);
+                    PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayMethID, true);
                     obj.UpdEntry();
                 }
             }

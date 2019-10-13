@@ -149,10 +149,12 @@ namespace AppERP
                 EdlERP.Acreedores.cmDocInvDocs obj = (EdlERP.Acreedores.cmDocInvDocs)_oEntContext;
                 if (FacTypeID.oEntity.AccAcrID != null)
                 {
-                    obj.AccAcrID = FacTypeID.oEntity.AccAcrID != "" ? obj.AccAcrID = FacTypeID.oEntity.AccAcrID : obj.AccAcrID;
-                    obj.AccAcrName = FacTypeID.oEntity.AccAcrName != "" ? obj.AccAcrName = FacTypeID.oEntity.AccAcrName : obj.AccAcrName;
-                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTypeID.oEntity.InvTypeID, true);
+                    obj.AccDeuID = FacTypeID.oEntity.AccDeuID;
+                    obj.AccDeuName = FacTypeID.oEntity.AccDeuName;
+                    obj.AccAcrID = FacTypeID.oEntity.AccAcrID;
+                    obj.AccAcrName = FacTypeID.oEntity.AccAcrName;
                     obj.GciaTypeID = FacTypeID.oEntity.GciaTypeID;
+                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTypeID.oEntity.InvTypeID, true);
 
                     obj.DiscountG = FacTypeID.oEntity.DiscountG;
                     obj.PayTypeID = FacTypeID.oEntity.PayTypeID;
@@ -164,8 +166,8 @@ namespace AppERP
                     obj.DiscFin = FacTypeID.oEntity.DiscFin;
                     obj.ExpDate = obj.RecDate.AddDays(FacTypeID.oEntity.DaysExp);
                     obj.FinDate = obj.RecDate.AddDays(FacTypeID.oEntity.DaysFin == 0 ? FacTypeID.oEntity.DaysExp : FacTypeID.oEntity.DaysFin);
-
-                    PayTypeID.UpdList(obj.SupplierID == 0 ? 0 : obj.PayTypeID, true);
+                    PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayTypeID, true);
+                    PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayMethID, true);
                     obj.UpdEntry();
                 }
             }

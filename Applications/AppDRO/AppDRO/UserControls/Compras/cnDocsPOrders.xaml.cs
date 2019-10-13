@@ -95,7 +95,8 @@ namespace AppDRO
                     obj.Discount1 = FacTypeID.oEntity.Discount1;
                     obj.Discount2 = FacTypeID.oEntity.Discount2;
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTypeID.oEntity.InvTypeID, true);
-                    PayTypeID.UpdList(obj.SupplierID == 0 ? 0 : obj.PayTypeID, true);
+                    //PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayTypeID, true);
+                    //PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayMethID, true);
                 }
             }
         }

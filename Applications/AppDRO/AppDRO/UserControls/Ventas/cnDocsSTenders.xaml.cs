@@ -102,7 +102,8 @@ namespace AppDRO
                 if (FacTypeID.oEntity.AccAcrID != null)
                 {
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTypeID.oEntity.InvTypeID, true);
-                    PayTypeID.UpdList(obj.CustomerID == 0 ? 0 : obj.PayTypeID, true);
+                    PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayTypeID, true);
+                    //PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayMethID, true);
                     obj.DecPrice = obj.FacTypeID == 0 ? (int)3 : FacTypeID.oEntity.DecPrice;
                     //obj.DruPrice = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.DruPrice;
                     obj.UniPrice = obj.FacTypeID == 0 ? true : FacTypeID.oEntity.UniPrice;
