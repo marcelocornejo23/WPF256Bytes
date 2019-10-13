@@ -345,7 +345,6 @@ namespace EdlERP
         #endregion
 
         #region FacAccounting
-        public int ConceptoID { get; set; }
         public string AccDeuID { get; set; }
         public string AccDeuName { get; set; }
         public string AccAcrID { get; set; }

@@ -193,9 +193,10 @@ namespace AppERP
         }
         #endregion
 
-        #region GetList
-        public override void GetList(object sender, RoutedEventArgs e)
+        #region UpdList
+        public void UpdList(int EntityID, bool UpdList)
         {
+            BrlERP.brPaymentTypes oBrl = new BrlERP.brPaymentTypes();
             try
             {
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
@@ -215,12 +216,38 @@ namespace AppERP
                     val._oItems.Add(oEntity3);
                     val.SelectedValuePath = "IdInt";
                     val.DisplayMemberPath = "Name";
+                    if (UpdList)
+                    {
+                        val.UpdList();
+                        if (EntityID != 0)
+                        {
+                            val.SelectedIndex = -1;
+                            for (int i = 0; i < val._oItems.Count; i++)
+                            {
+                                if (val._oItems[i].IdInt == EntityID)
+                                {
+                                    val.SelectedIndex = i;
+                                }
+                            }
+                        }
+                    }
                 }
             }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
             }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            UpdList(0, false);
         }
         #endregion
     }

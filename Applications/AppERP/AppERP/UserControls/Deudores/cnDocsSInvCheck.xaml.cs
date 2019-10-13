@@ -518,8 +518,11 @@ namespace AppERP
                 try
                 {
                     EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
-                    BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
-                    RetVal = oBiz.GetCae(obj, Wpf256.bcApplication._UserLog);
+                    if (String.IsNullOrEmpty(obj.Cai))
+                    {
+                        BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+                        RetVal = oBiz.GetCae(obj, Wpf256.bcApplication._UserLog);
+                    }
                 }
                 catch (Exception ex)
                 {

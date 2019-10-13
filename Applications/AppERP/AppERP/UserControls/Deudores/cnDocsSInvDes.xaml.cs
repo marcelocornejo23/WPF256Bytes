@@ -262,6 +262,7 @@ namespace AppERP
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTypeID.oEntity.InvTypeID, true);
                     PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayTypeID, true);
                     PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayMethID, true);
+                    Concepto.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.ConceptoID, true);
                     obj.UpdEntry();
                 }
             }
@@ -484,8 +485,14 @@ namespace AppERP
                 try
                 {
                     EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
-                    BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
-                    RetVal = oBiz.GetCae(obj, Wpf256.bcApplication._UserLog);
+                    //obj.Cai = "69419007632803";
+                    //obj.CaiExp = obj.DocDate.AddDays(10);
+                    //obj.CbteTipo = 6;
+                    if (String.IsNullOrEmpty(obj.Cai))
+                    {
+                        BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+                        RetVal = oBiz.GetCae(obj, Wpf256.bcApplication._UserLog);
+                    }
                 }
                 catch (Exception ex)
                 {

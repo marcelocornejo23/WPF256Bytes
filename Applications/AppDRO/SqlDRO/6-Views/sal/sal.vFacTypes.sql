@@ -49,7 +49,7 @@ GO
 Create View [sal].[vFacTypesEnt]
 As
 	Select a.EntityID,a.FacTypeID,a.Description,a.Active,a.IsDefault,
-		a.FacAccID,a.FacComID,a.FacExtID,
+		a.FacAccID,a.FacComID,a.FacExtID,a.OrdNum,
 		b.Name,b.Enabled,
 		b.InvTypeID,InvTypeName=isnull(c.Name,''),
 		b.UpdUser,b.UpdDate,b.CreUser,b.CreDate,

@@ -719,8 +719,11 @@ namespace AppERP
                     {
                         try
                         {
-                            BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
-                            RetVal = oBiz.GetCae(objNC, Wpf256.bcApplication._UserLog);
+                            if (String.IsNullOrEmpty(objNC.Cai))
+                            {
+                                BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+                                RetVal = oBiz.GetCae(objNC, Wpf256.bcApplication._UserLog);
+                            }
                         }
                         catch (Exception ex)
                         {

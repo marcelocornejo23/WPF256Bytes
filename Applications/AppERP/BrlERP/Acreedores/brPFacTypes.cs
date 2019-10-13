@@ -76,6 +76,8 @@ namespace BrlERP.Acreedores
                     #region FacAccounting
                     oEntity.GciaTypeID = Convert.ToInt32(dr["GciaTypeID"].ToString());
                     oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
+                    oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
+                    oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
                     oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
                     #endregion
@@ -138,6 +140,8 @@ namespace BrlERP.Acreedores
                     oEntity.FacAccID = Convert.ToInt32(dr["FacAccID"].ToString());
                     oEntity.GciaTypeID = Convert.ToInt32(dr["GciaTypeID"].ToString());
                     oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
+                    oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
+                    oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
                     oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
                     #endregion
