@@ -282,6 +282,7 @@ namespace BrlERP
 
                     #region FacCommercial
                     oEntity.FacComID = Convert.ToInt32(dr["FacComID"].ToString());
+                    oEntity.FacComRO = Bdl256.fnHelper.ConvertToBool(dr["FacComRO"]);
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
                     oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
                     oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
@@ -297,6 +298,7 @@ namespace BrlERP
 
                     #region FacAccounting
                     oEntity.FacAccID = Convert.ToInt32(dr["FacAccID"].ToString());
+                    oEntity.FacAccRO = Bdl256.fnHelper.ConvertToBool(dr["FacAccRO"]);
                     oEntity.ConceptoID = Convert.ToInt32(dr["ConceptoID"].ToString());
                     oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
                     oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
@@ -306,6 +308,7 @@ namespace BrlERP
 
                     #region FacDocuments
                     oEntity.FacDocID = Convert.ToInt32(dr["FacDocID"].ToString());
+                    oEntity.FacDocRO = Bdl256.fnHelper.ConvertToBool(dr["FacDocRO"]);
                     oEntity.DocTypeID = Bdl256.fnHelper.ConvertToInt32(dr["DocTypeID"]);
                     oEntity.InvCopies = Bdl256.fnHelper.ConvertToInt32(dr["InvCopies"]);
                     oEntity.InvCopDif = Bdl256.fnHelper.ConvertToInt32(dr["InvCopDif"]);
@@ -314,6 +317,7 @@ namespace BrlERP
 
                     #region FacCommission
                     oEntity.FacSalID = Convert.ToInt32(dr["FacSalID"].ToString());
+                    oEntity.FacSalRO = Bdl256.fnHelper.ConvertToBool(dr["FacSalRO"]);
                     oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
                     oEntity.PerSale = Bdl256.fnHelper.ConvertToDecimal(dr["PerSale"]);
                     oEntity.PerPaid = Bdl256.fnHelper.ConvertToDecimal(dr["PerPaid"]);

@@ -47,7 +47,9 @@ Begin
 		Set @Source='[sal].[vFacTypes]'
 		Set @Columns='FacTypeID,Name,InvTypeID,InvTypeName,Active,Enabled,
 			upduser,upddate,creuser,credate,
-			FacComID,FacAccID,FacDocID,FacSalID,
+			FacComID,FacComRO,FacAccID,FacAccRO,
+			FacDocID,FacDocRO,FacSalID,FacSalRO,
+			FacExtID,FacExtRO,
 			PayTypeID,PayTypeName,PayMethID,PayMethName,DaysVal,
 			DaysExp,DiscExp,DaysFin,DiscFin,FDiscount,DiscountG,
 			DisCount1,Discount2,
@@ -88,12 +90,13 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[FacTypes]
-				(Name,Active,InvTypeID,CreUser,
-					FacComID,FacAccID,FacDocID,FacSalID)
-				Select Name,Active,InvTypeID,@UserLog,
-					@FacComID,@FacAccID,@FacDocID,@FacSalID
+				(Name,Active,InvTypeID,FacComRO,FacAccRO,FacDocRO,FacSalRO,
+					CreUser,FacComID,FacAccID,FacDocID,FacSalID)
+				Select Name,Active,InvTypeID,FacComRO,FacAccRO,FacDocRO,FacSalRO,
+					@UserLog,@FacComID,@FacAccID,@FacDocID,@FacSalID
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),Active bit,InvTypeID tinyint)
+					With (Name char(30),Active bit,InvTypeID tinyint,
+						FacComRO bit,FacAccRO bit,FacDocRO bit,FacSalRO bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -135,13 +138,16 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [sal].[FacTypes]
 				Set Name=x.Name,Active=x.Active,InvTypeID=x.InvTypeID,
+					FacComRO=x.FacComRO,FacAccRO=x.FacAccRO,
+					FacDocRO=x.FacDocRO,FacSalRO=x.FacSalRO,
 					FacComID=@FacComID,FacAccID=@FacAccID,
 					FacDocID=@FacDocID,FacSalID=@FacSalID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[FacTypes] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (FacTypeID int,Name char(30),
-					Active bit,InvTypeID tinyint) x
+					Active bit,InvTypeID tinyint,
+					FacComRO bit,FacAccRO bit,FacDocRO bit,FacSalRO bit) x
 				Where a.FacTypeID=x.FacTypeID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

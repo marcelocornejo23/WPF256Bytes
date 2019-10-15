@@ -79,8 +79,8 @@ namespace AppERP
 
     public class ccCboSFacTypesEnt : Wpf256.CustomControls.ccLblComboBox
     {
-        List<EdlERP.Deudores.enFacTypesEnt> oEntities;
-        public EdlERP.Deudores.enFacTypesEnt oEntity = new EdlERP.Deudores.enFacTypesEnt();
+        List<EdlERP.Deudores.cmFacTypesEnt> oEntities;
+        public EdlERP.Deudores.cmFacTypesEnt oEntity = new EdlERP.Deudores.cmFacTypesEnt();
 
         #region ValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
@@ -94,11 +94,11 @@ namespace AppERP
         public override void ValueChanged(object sender, RoutedEventArgs e)
         {
             Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-            int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
-            if (EntityID == 0)
-                oEntity = new EdlERP.Deudores.enFacTypesEnt();
+            string EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? "" : val.SelectedValue.ToString();
+            if (EntityID == "")
+                oEntity = new EdlERP.Deudores.cmFacTypesEnt();
             else
-                oEntity = oEntities.Where(x => x.FacTypeID == EntityID).Single();
+                oEntity = oEntities.Where(x => x.FacTipoID == EntityID).Single();
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
@@ -113,19 +113,19 @@ namespace AppERP
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
                     val._oItems.Clear();
-                    foreach (EdlERP.Deudores.enFacTypesEnt oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.Name))
+                    foreach (EdlERP.Deudores.cmFacTypesEnt oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.FacTypeID,
+                            IdStr = oEntity.FacTipoID,
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
-                            ValLog1 = oEntity.IsDefault
+                            ValLog1 = oEntity.IsDefault,
                         });
                     }
-                    val.SelectedValuePath = "IdInt";
-                    val.DisplayMemberPath = "Name";
                     if (UpdList)
                     {
                         val.UpdList();

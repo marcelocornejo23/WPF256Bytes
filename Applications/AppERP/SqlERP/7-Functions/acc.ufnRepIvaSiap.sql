@@ -34,7 +34,7 @@ Return
 				Iva=sum(a.ImporteIva+a.ImpIvaDif),
 				Importe=SUM(a.Gravado+a.ImporteIva+a.GravDif+a.ImpIvaDif)
 			From [acc].[vIvaCompras] a
-			Left Outer Join [pur].[Suppliers] b On a.Codigo=b.SupplierID
+			Left Outer Join [pur].[vSuppliers] b On a.Codigo=b.SupplierID
 			Left Outer Join [dbo].[Parameters] c On b.AccDeuID=c.AccAcrID
 			Where (a.Gravado<>0 Or a.GravDif<>0)
 				and a.FechaReg>=@DateIni and a.FechaReg<DATEADD(dd,1,@DateEnd)

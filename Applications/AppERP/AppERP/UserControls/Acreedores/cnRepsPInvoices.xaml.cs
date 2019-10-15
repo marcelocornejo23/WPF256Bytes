@@ -112,7 +112,7 @@ namespace AppERP
                                     break;
                             }
                             dt0.AdddtInvoicesDetRow(item.DocDate,
-                                item.Doc + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 4) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
+                                item.Doc + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 5) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
                                 item.StdID,
                                 Wpf256.BaseHelper.StrZero(item.SupplierID, 5),
                                 item.SupplierName,

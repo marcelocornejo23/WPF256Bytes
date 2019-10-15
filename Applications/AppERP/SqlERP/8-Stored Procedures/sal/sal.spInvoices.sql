@@ -15,7 +15,8 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(1900),@Sql varchar(2000)
 		Declare @Filter varchar(200)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions]('''+@UserLog+'''))'
 		Set @Source='[sal].[vDocInvoices]'
-		Set @Columns='docid,doctyp,invtypeid,factypeid,doctypeid,doclet,doc,docpto,docnum,
+		Set @Columns='docid,doctyp,invtypeid,factypeid,facitemid,
+			doctypeid,doclet,doc,docpto,docnum,
 			trans,docdate,expdate,daysexp,discexp,findate,daysfin,discfin,
 			spersonid,persale,perpaid,concepto,perserini,perserend,
 			CustomerID,CustPayID,customername,paytypeid,paymethid,daysval,
@@ -96,7 +97,7 @@ Begin
 				End
 			Exec [gen].[uspAddDocuments] @Doc,@DocLet,@DocPto,@DocNum,@CbteTipo,@EntityID,@DocID output
 			Insert Into [sal].[Invoices]
-				(DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
+				(DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
 					CustomerID,CustPayID,DocDate,ExpDate,FinDate,DiscExp,DiscFin,
 					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
 					Concepto,PerSerIni,PerSerEnd,
@@ -104,7 +105,7 @@ Begin
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
 					DiscountG,DiscFinc,Cai,CaiExp,StdDocID,StdID,AsocDocID,
 					Note,NoteHeader,NoteFooter,Copies,CreUser)
-				Select @DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
+				Select @DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
 					CustomerID,CustPayID,DocDate,ExpDate,FinDate,DiscExp,DiscFin,
 					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
 					Concepto,PerSerIni,PerSerEnd,
@@ -114,7 +115,7 @@ Begin
 					StdId=case when StdDocID>0 then 'C' else StdID end,AsocDocID,
 					Note,NoteHeader,NoteFooter,Copies,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,InvTypeID tinyint,FacTypeID int,DocTypeID tinyint,
+					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,DocTypeID tinyint,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,CbteTipo int,Trans int,
 						DocDate smalldatetime,ExpDate smalldatetime,FinDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
@@ -168,7 +169,8 @@ Begin
 			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int))
 			Update [sal].[Invoices]
-				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,DocTypeID=x.DocTypeID,
+				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,
+					FacItemID=x.FacItemID,DocTypeID=x.DocTypeID,
 					DocLet=x.DocLet,Doc=x.Doc,DocPto=x.DocPto,DocNum=x.DocNum,
 					Trans=x.Trans,CustomerID=x.CustomerID,CustPayID=x.CustPayID,
 					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,
@@ -187,7 +189,7 @@ Begin
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[Invoices] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,InvTypeID tinyint,FacTypeID int,DocTypeID tinyint,
+					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,DocTypeID tinyint,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,CbteTipo int,Trans int,
 						DocDate smalldatetime,ExpDate smalldatetime,FinDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,

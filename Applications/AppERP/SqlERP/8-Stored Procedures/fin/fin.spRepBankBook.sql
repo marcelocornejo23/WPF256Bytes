@@ -15,7 +15,7 @@ Create Procedure [fin].[uspRepBankBookBal]
 As
 Begin
 	Begin Try
-		Select TTypeID=0,TTypeName='SIN',Descrip='SALDO ANTERIOR',
+		Select TypeID=0,TypeName='SIN',Descrip='SALDO ANTERIOR',
 			BankDate=dateadd(dd,-1,@DateIni),a.BankID,a.BankName,
 			AmountDeb=sum(case when a.IsDebit=1 then a.Amount else 0 end),
 			AmountCre=sum(case when a.IsDebit=0 then a.Amount else 0 end)

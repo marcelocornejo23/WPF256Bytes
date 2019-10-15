@@ -63,24 +63,31 @@ namespace AppERP
                 EdlERP.Finanzas.cmDocFincBase objDoc = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
                 if (objDoc.ChecPBook.Count > 0 & dtgDetail.SelectedIndex > -1)
                 {
-                    dtgDetail.ValidErrorMsg = "";
-                    if (!objDoc.ChecPBook[dtgDetail.SelectedIndex].IsLocked &&
-                        objDoc.ChecPBook[dtgDetail.SelectedIndex].TBankID == 0 &&
-                        objDoc.ChecPBook[dtgDetail.SelectedIndex].BankID != 0 &&
-                        !String.IsNullOrEmpty(objDoc.ChecPBook[dtgDetail.SelectedIndex].CheckNum))
+                    try
                     {
-                        objDoc.ChecPBook[dtgDetail.SelectedIndex].IsInvalid = false;
-                        objDoc.ChecPBook[dtgDetail.SelectedIndex].MsgInvalid = "";
-                        BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
-                        EdlERP.Finanzas.dgChecPBook oChe = oBiz.GetChecP(objDoc.ChecPBook[dtgDetail.SelectedIndex].BankID,
-                            objDoc.ChecPBook[dtgDetail.SelectedIndex].CheckNum,
-                            Wpf256.bcApplication._UserLog);
-                        if (!String.IsNullOrEmpty(oChe.CheckNum))
+                        dtgDetail.ValidErrorMsg = "";
+                        if (!objDoc.ChecPBook[dtgDetail.SelectedIndex].IsLocked &&
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].TBankID == 0 &&
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].BankID != 0 &&
+                            !String.IsNullOrEmpty(objDoc.ChecPBook[dtgDetail.SelectedIndex].CheckNum))
                         {
-                            objDoc.ChecPBook[dtgDetail.SelectedIndex].IsInvalid = true;
-                            objDoc.ChecPBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
-                            //dtgDetail.ValidErrorMsg = "ESTE CHEQUE YA FUE REGISTRADO EN EL COMPROBANTE " + oChe.MsgInvalid;
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].IsInvalid = false;
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].MsgInvalid = "";
+                            BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
+                            EdlERP.Finanzas.dgChecPBook oChe = oBiz.GetChecP(objDoc.ChecPBook[dtgDetail.SelectedIndex].BankID,
+                                objDoc.ChecPBook[dtgDetail.SelectedIndex].CheckNum,
+                                Wpf256.bcApplication._UserLog);
+                            if (!String.IsNullOrEmpty(oChe.CheckNum))
+                            {
+                                objDoc.ChecPBook[dtgDetail.SelectedIndex].IsInvalid = true;
+                                objDoc.ChecPBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                                //dtgDetail.ValidErrorMsg = "ESTE CHEQUE YA FUE REGISTRADO EN EL COMPROBANTE " + oChe.MsgInvalid;
+                            }
                         }
+                    }
+                    catch (Exception ex)
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowException(ex);
                     }
                 }
             }
@@ -95,22 +102,29 @@ namespace AppERP
                 EdlERP.Finanzas.cmDocFincBase objDoc = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
                 if (dtgDetail.SelectedIndex <= objDoc.ChecPBook.Count - 1)
                 {
-                    if (!objDoc.ChecPBook[dtgDetail.SelectedIndex].IsLocked &&
-                        objDoc.ChecPBook[dtgDetail.SelectedIndex].TBankID == 0 &&
-                        objDoc.ChecPBook[dtgDetail.SelectedIndex].BankID != 0 &&
-                        !String.IsNullOrEmpty(objDoc.ChecPBook[dtgDetail.SelectedIndex].CheckNum))
+                    try
                     {
-                        objDoc.ChecPBook[dtgDetail.SelectedIndex].IsInvalid = false;
-                        objDoc.ChecPBook[dtgDetail.SelectedIndex].MsgInvalid = "";
-                        BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
-                        EdlERP.Finanzas.dgChecPBook oChe = oBiz.GetChecP(objDoc.ChecPBook[dtgDetail.SelectedIndex].BankID,
-                            objDoc.ChecPBook[dtgDetail.SelectedIndex].CheckNum,
-                            Wpf256.bcApplication._UserLog);
-                        if (!String.IsNullOrEmpty(oChe.CheckNum))
+                        if (!objDoc.ChecPBook[dtgDetail.SelectedIndex].IsLocked &&
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].TBankID == 0 &&
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].BankID != 0 &&
+                            !String.IsNullOrEmpty(objDoc.ChecPBook[dtgDetail.SelectedIndex].CheckNum))
                         {
-                            objDoc.ChecPBook[dtgDetail.SelectedIndex].IsInvalid = true;
-                            objDoc.ChecPBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].IsInvalid = false;
+                            objDoc.ChecPBook[dtgDetail.SelectedIndex].MsgInvalid = "";
+                            BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
+                            EdlERP.Finanzas.dgChecPBook oChe = oBiz.GetChecP(objDoc.ChecPBook[dtgDetail.SelectedIndex].BankID,
+                                objDoc.ChecPBook[dtgDetail.SelectedIndex].CheckNum,
+                                Wpf256.bcApplication._UserLog);
+                            if (!String.IsNullOrEmpty(oChe.CheckNum))
+                            {
+                                objDoc.ChecPBook[dtgDetail.SelectedIndex].IsInvalid = true;
+                                objDoc.ChecPBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                            }
                         }
+                    }
+                    catch (Exception ex)
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowException(ex);
                     }
                 }
             }

@@ -1072,7 +1072,7 @@ namespace EdlERP.Finanzas
                 string RetVal = "";
                 if (!String.IsNullOrEmpty(DocTyp) & !String.IsNullOrEmpty(_doclet))
                 {
-                    RetVal = DocTyp + _doclet + Edl256.Helper.StrZero(_docpto, 4) + Edl256.Helper.StrZero(DocNum, 8);
+                    RetVal = DocTyp + _doclet + Edl256.Helper.StrZero(_docpto, 5) + Edl256.Helper.StrZero(DocNum, 8);
                 }
                 return RetVal;
             }
@@ -1493,7 +1493,7 @@ namespace EdlERP.Finanzas
             {
                 SubDiaID = 2;
                 EntDate = DocDate;
-                EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
+                EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 5) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
                 if (DocTyp != "" & Amount != 0)
                 {
                     SetEntry(DocTyp, 0, 0, null, ValEntry());

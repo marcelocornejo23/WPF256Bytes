@@ -11,6 +11,7 @@ namespace EdlERP
     {
         public int BankID { get; set; }
         public int CustomerID { get; set; }
+        public int SPersonID { get; set; }
     }
     #endregion
 
@@ -38,6 +39,8 @@ namespace EdlERP
         public string CustomerName { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }
+        public int SPersonID { get; set; }
+        public string SPersonName { get; set; }
     }
     #endregion
 

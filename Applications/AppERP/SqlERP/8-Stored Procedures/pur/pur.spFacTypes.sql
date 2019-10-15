@@ -47,7 +47,7 @@ Begin
 		Set @Source='[pur].[vFacTypes]'
 		Set @Columns='FacTypeID,Name,InvTypeID,InvTypeName,Active,Enabled,
 			upduser,upddate,creuser,credate,
-			FacComID,FacAccID,
+			FacComID,FacComRO,FacAccID,FacAccRO,FacExtID,FacExtRO,
 			PayTypeID,PayTypeName,PayMethID,PayMethName,DaysVal,
 			DaysExp,DiscExp,DaysFin,DiscFin,FDiscount,DiscountG,
 			DisCount1,Discount2,
@@ -84,12 +84,13 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[FacTypes]
-				(Name,Active,InvTypeID,CreUser,
-					FacComID,FacAccID)
-				Select Name,Active,InvTypeID,@UserLog,
-					@FacComID,@FacAccID
+				(Name,Active,InvTypeID,FacComRO,FacAccRO,
+					CreUser,FacComID,FacAccID)
+				Select Name,Active,InvTypeID,FacComRO,FacAccRO,
+					@UserLog,@FacComID,@FacAccID
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),Active bit,InvTypeID tinyint)
+					With (Name char(30),Active bit,InvTypeID tinyint,
+						FacComRO bit,FacAccRO bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -129,12 +130,14 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pur].[FacTypes]
 				Set Name=x.Name,Active=x.Active,InvTypeID=x.InvTypeID,
+					FacComRO=x.FacComRO,FacAccRO=x.FacAccRO,
 					FacComID=@FacComID,FacAccID=@FacAccID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[FacTypes] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (FacTypeID int,Name char(30),
-					Active bit,InvTypeID tinyint) x
+					Active bit,InvTypeID tinyint,
+					FacComRO bit,FacAccRO bit) x
 				Where a.FacTypeID=x.FacTypeID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

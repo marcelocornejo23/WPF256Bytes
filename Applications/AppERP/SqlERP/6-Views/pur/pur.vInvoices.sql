@@ -6,7 +6,7 @@ GO
 
 Create View [pur].[vInvoices]
 As
-	Select a.docid,a.doctyp,a.invtypeid,a.factypeid,
+	Select a.docid,a.doctyp,a.invtypeid,a.factypeid,a.facitemid,
 		a.doclet,a.doc,a.docpto,a.docnum,a.trans,
 		a.docdate,a.expdate,a.findate,a.regdate,a.recdate,
 		a.Supplierid,a.SuppPayid,a.GciaTypeID,

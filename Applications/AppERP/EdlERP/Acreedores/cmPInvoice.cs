@@ -29,6 +29,8 @@ namespace EdlERP.Acreedores
 
         private int _invtypeid;
         private int _factypeid;
+        private int _facitemid;
+        private string _factipoid;
         private string _doclet;
         private string _doc;
         private int _docpto;
@@ -79,6 +81,38 @@ namespace EdlERP.Acreedores
         {
             get { return _factypeid; }
             set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
+        }
+        public int FacItemID
+        {
+            get { return _facitemid; }
+            set
+            {
+                _facitemid = value;
+                RaisePropertyChanged("FacItemID");
+                if (String.IsNullOrEmpty(_factipoid))
+                {
+                    _factipoid = Edl256.Helper.StrZero(_factypeid, 3) + Edl256.Helper.StrZero(_facitemid, 3);
+                    RaisePropertyChanged("FacTipoID");
+                }
+            }
+        }
+
+        [Edl256.Help(HelpText = "NoQuery")]
+        public string FacTipoID
+        {
+            get { return _factipoid; }
+            set
+            {
+                _factipoid = value;
+                RaisePropertyChanged("FacTipoID");
+                if (!String.IsNullOrEmpty(_factipoid) && _factipoid.Length == 6)
+                {
+                    _factypeid = Edl256.Helper.ConvertToInt32(_factipoid.Substring(0, 3));
+                    _facitemid = Edl256.Helper.ConvertToInt32(_factipoid.Substring(3, 3));
+                    RaisePropertyChanged("FacTypeID");
+                    RaisePropertyChanged("FacItemID");
+                }
+            }
         }
         public string DocLet
         {

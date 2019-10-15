@@ -7,7 +7,7 @@ As
 	Select a.FacTypeID,a.Name,a.Active,a.Enabled,
 		a.InvTypeID,InvTypeName=isnull(b.Name,''),
 		a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,
-		a.FacComID,a.FacAccID,
+		a.FacComID,a.FacComRO,a.FacAccID,a.FacAccRO,a.FacExtID,a.FacExtRO,
 		c.PayTypeID,c.PayTypeName,c.PayMethID,c.PayMethName,c.DaysVal,
 		c.DaysExp,c.DiscExp,c.DaysFin,c.DiscFin,
 		c.FDiscount,c.DiscountG,c.Discount1,c.Discount2,
@@ -60,8 +60,8 @@ GO
 Create View [pur].[vFacTypesEnt]
 As
 	Select a.EntityID,a.FacTypeID,a.Description,a.Active,a.IsDefault,
-		a.FacAccID,a.FacComID,a.FacExtID,
-		b.Name,b.Enabled,
+		a.FacComID,b.FacComRO,a.FacAccID,b.FacAccRO,a.FacExtID,b.FacExtRO,
+		a.OrdNum,b.Name,b.Enabled,
 		b.InvTypeID,InvTypeName=isnull(c.Name,''),
 		b.UpdUser,b.UpdDate,b.CreUser,b.CreDate,
 		d.PayTypeID,d.PayTypeName,d.PayMethID,d.PayMethName,d.DaysVal,

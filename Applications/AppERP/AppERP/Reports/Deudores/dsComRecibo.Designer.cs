@@ -1859,7 +1859,7 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnFecha);
                 this.columnImporte = new global::System.Data.DataColumn("Importe", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporte);
-                this.columnComprobante.MaxLength = 15;
+                this.columnComprobante.MaxLength = 16;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

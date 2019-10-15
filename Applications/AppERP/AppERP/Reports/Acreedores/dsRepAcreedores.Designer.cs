@@ -1108,7 +1108,7 @@ namespace AppERP.Reports.Acreedores {
                 base.Columns.Add(this.columnImporte);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
-                this.columnComprobante.MaxLength = 15;
+                this.columnComprobante.MaxLength = 16;
                 this.columnEstado.MaxLength = 1;
                 this.columnCodigo.MaxLength = 5;
                 this.columnRazonSocial.MaxLength = 50;
@@ -1603,7 +1603,7 @@ namespace AppERP.Reports.Acreedores {
                 base.Columns.Add(this.columnAcumulado);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
-                this.columnComprobante.MaxLength = 15;
+                this.columnComprobante.MaxLength = 16;
                 this.columnObservaciones.MaxLength = 10;
                 this.columnCodigo.MaxLength = 5;
                 this.columnRazonSocial.MaxLength = 50;
@@ -2041,7 +2041,7 @@ namespace AppERP.Reports.Acreedores {
                 base.Columns.Add(this.columnSaldo);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
-                this.columnComprobante.MaxLength = 15;
+                this.columnComprobante.MaxLength = 16;
                 this.columnObservaciones.MaxLength = 10;
                 this.columnCodigo.MaxLength = 5;
                 this.columnRazonSocial.MaxLength = 50;
@@ -2731,7 +2731,7 @@ namespace AppERP.Reports.Acreedores {
                 base.Columns.Add(this.columnImporte);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
-                this.columnComprobante.MaxLength = 15;
+                this.columnComprobante.MaxLength = 16;
                 this.columnEstado.MaxLength = 1;
                 this.columnCodigo.MaxLength = 5;
                 this.columnRazonSocial.MaxLength = 50;

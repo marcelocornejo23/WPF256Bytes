@@ -24,7 +24,22 @@ namespace Brl256
                 BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
             foreach (PropertyInfo item in properties)
             {
-                if (item.GetValue(obj) != null)
+                // se utiliza para salterar campos que no se usen 
+                // como parametro de las busquedas ej: cminvoices paytipoid
+                bool NoQuery = false;
+                object[] attrs = item.GetCustomAttributes(true);
+                foreach (object attr in attrs)
+                {
+                    Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
+                    if (helpAttr != null && helpAttr.HelpText=="NoQuery")
+                    {
+                        NoQuery = true;
+                        break;
+                    }
+                }
+                ///////////////////////////////////////////////////////
+
+                if (item.GetValue(obj) != null && !NoQuery)
                 {
                     string Value = "";
                     string Type = "";

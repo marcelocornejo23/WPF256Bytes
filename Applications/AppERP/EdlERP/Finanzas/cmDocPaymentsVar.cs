@@ -127,7 +127,7 @@ namespace EdlERP.Finanzas
             {
                 SubDiaID = 2;
                 EntDate = DocDate;
-                EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " " + Description;
+                EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 5) + Edl256.Helper.StrZero(DocNum, 8) + " " + Description;
                 if (DocTyp != "" & Amount != 0)
                 {
                     List<enTaxBook> oTaxBook = Expenses.GroupBy(x => new { x.AccountID, x.AccountName })

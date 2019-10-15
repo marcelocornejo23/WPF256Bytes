@@ -317,6 +317,7 @@ namespace EdlERP.Deudores
         #region FacCommercial
         #region Fields
         private int _faccomid;
+        private bool? _faccomro;
         private int _paytypeid;
         private string _paytypename;
         private int _paymethid;
@@ -337,6 +338,11 @@ namespace EdlERP.Deudores
         {
             get { return _faccomid; }
             set { _faccomid = value; RaisePropertyChanged("FacComID"); }
+        }
+        public bool? FacComRO
+        {
+            get { return _faccomro; }
+            set { _faccomro = value; RaisePropertyChanged("FacComRO"); }
         }
         public int PayTypeID
         {
@@ -409,6 +415,7 @@ namespace EdlERP.Deudores
         #region FacAccounting
         #region Fields
         private int _facaccid;
+        private bool? _facaccro;
         private int _conceptoid;
         private string _accdeuid;
         private string _accdeuname;
@@ -421,6 +428,11 @@ namespace EdlERP.Deudores
         {
             get { return _facaccid; }
             set { _facaccid = value; RaisePropertyChanged("FacAccID"); }
+        }
+        public bool? FacAccRO
+        {
+            get { return _facaccro; }
+            set { _facaccro = value; RaisePropertyChanged("FacAccRO"); }
         }
         public int ConceptoID
         {
@@ -453,6 +465,7 @@ namespace EdlERP.Deudores
         #region FacDocuments
         #region Fields
         private int _facdocid;
+        private bool? _facdocro;
         private int _doctypeid;
         private int _invcopies;
         private int _invcopdif;
@@ -464,6 +477,11 @@ namespace EdlERP.Deudores
         {
             get { return _facdocid; }
             set { _facdocid = value; RaisePropertyChanged("FacDocID"); }
+        }
+        public bool? FacDocRO
+        {
+            get { return _facdocro; }
+            set { _facdocro = value; RaisePropertyChanged("FacDocRO"); }
         }
         public int DocTypeID
         {
@@ -491,6 +509,7 @@ namespace EdlERP.Deudores
         #region FacCommission
         #region Fields
         private int _facsalid;
+        private bool? _facsalro;
         private int _spersonid;
         private decimal _persale;
         private decimal _perpaid;
@@ -501,6 +520,11 @@ namespace EdlERP.Deudores
         {
             get { return _facsalid; }
             set { _facsalid = value; RaisePropertyChanged("FacSalID"); }
+        }
+        public bool? FacSalRO
+        {
+            get { return _facsalro; }
+            set { _facsalro = value; RaisePropertyChanged("FacSalRO"); }
         }
         public int SPersonID
         {
@@ -531,10 +555,38 @@ namespace EdlERP.Deudores
     }
     #endregion
 
-    #region enFacTypesEnt
-    public class enFacTypesEnt
+    #region cmFacTypesEnt
+    public class cmFacTypesEnt : Edl256.cmBaseINPC
     {
-        public int FacTypeID { get; set; }
+        private int _factypeid;
+        private int _facitemid;
+        public int FacTypeID
+        {
+            get { return _factypeid; }
+            set
+            {
+                _factypeid = value;
+                RaisePropertyChanged("FacTypeID");
+                RaisePropertyChanged("FacTipoID");
+            }
+        }
+        public int FacItemID
+        {
+            get { return _facitemid; }
+            set
+            {
+                _facitemid = value;
+                RaisePropertyChanged("FacItemID");
+                RaisePropertyChanged("FacTipoID");
+            }
+        }
+        public string FacTipoID
+        {
+            get
+            {
+                return Edl256.Helper.StrZero(FacTypeID, 3) + Edl256.Helper.StrZero(FacItemID, 3);
+            }
+        }
         public string Name { get; set; }
         public bool Active { get; set; }
         public bool IsDefault { get; set; }
@@ -646,6 +698,7 @@ namespace EdlERP.Deudores
             get { return _faccomid; }
             set { _faccomid = value; RaisePropertyChanged("FacComID"); }
         }
+        public bool FacComRO { get; set; }
         public int PayTypeID
         {
             get { return _paytypeid; }
@@ -730,6 +783,7 @@ namespace EdlERP.Deudores
             get { return _facaccid; }
             set { _facaccid = value; RaisePropertyChanged("FacAccID"); }
         }
+        public bool FacAccRO { get; set; }
         public int ConceptoID
         {
             get { return _conceptoid; }
@@ -773,6 +827,7 @@ namespace EdlERP.Deudores
             get { return _facdocid; }
             set { _facdocid = value; RaisePropertyChanged("FacDocID"); }
         }
+        public bool FacDocRO { get; set; }
         public int DocTypeID
         {
             get { return _doctypeid; }
@@ -810,6 +865,7 @@ namespace EdlERP.Deudores
             get { return _facsalid; }
             set { _facsalid = value; RaisePropertyChanged("FacSalID"); }
         }
+        public bool FacSalRO { get; set; }
         public int SPersonID
         {
             get { return _spersonid; }

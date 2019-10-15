@@ -93,7 +93,7 @@ namespace AppERP
             }
             else
             {
-                FacTypeID.UpdList(obj.CustomerID, true, false);
+                FacTipoID.UpdList(obj.CustomerID, true, false);
             }
         }
         #endregion
@@ -127,13 +127,14 @@ namespace AppERP
             {
                 obj.InvTypeID = 0;
                 obj.FacTypeID = 0;
+                obj.FacItemID = 0;
                 obj.PayTypeID = 0;
                 obj.PayMethID = 0;
                 obj.SPersonID = 0;
                 obj.PerSale = 0;
                 obj.PerPaid = 0;
             }
-            FacTypeID.UpdList(obj.CustomerID, true, true);
+            FacTipoID.UpdList(obj.CustomerID, true, true);
             BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
             List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, Wpf256.bcApplication._UserLog);
             for (int i = 0; i < _Taxes.Count; i++)
@@ -228,39 +229,46 @@ namespace AppERP
         }
         #endregion
 
-        #region FacTypeID
+        #region FacTipoID
         private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
+            EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
-                if (!String.IsNullOrEmpty(FacTypeID.oEntity.AccAcrID))
+                if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
                 {
-                    obj.AccAcrID = FacTypeID.oEntity.AccAcrID;
-                    obj.AccAcrName = FacTypeID.oEntity.AccAcrName;
-                    obj.AccDeuID = FacTypeID.oEntity.AccDeuID;
-                    obj.AccDeuName = FacTypeID.oEntity.AccDeuName;
+                    obj.AccAcrID = FacTipoID.oEntity.AccAcrID;
+                    obj.AccAcrName = FacTipoID.oEntity.AccAcrName;
+                    obj.AccDeuID = FacTipoID.oEntity.AccDeuID;
+                    obj.AccDeuName = FacTipoID.oEntity.AccDeuName;
 
-                    obj.DiscountG = FacTypeID.oEntity.DiscountG;
-                    obj.PayTypeID = FacTypeID.oEntity.PayTypeID;
-                    obj.PayMethID = FacTypeID.oEntity.PayMethID;
-                    obj.PayTypeName = FacTypeID.oEntity.PayTypeName;
-                    obj.PayMethName = FacTypeID.oEntity.PayMethName;
-                    obj.DaysVal = FacTypeID.oEntity.DaysVal;
-                    obj.DaysExp = FacTypeID.oEntity.DaysExp;
-                    obj.DiscExp = FacTypeID.oEntity.DiscExp;
-                    obj.DaysFin = FacTypeID.oEntity.DaysFin;
-                    obj.DiscFin = FacTypeID.oEntity.DiscFin;
-                    obj.ExpDate = obj.DocDate.AddDays(FacTypeID.oEntity.DaysExp);
-                    obj.FinDate = obj.DocDate.AddDays(FacTypeID.oEntity.DaysFin == 0 ? FacTypeID.oEntity.DaysExp : FacTypeID.oEntity.DaysFin);
-                    obj.SPersonID = FacTypeID.oEntity.SPersonID;
-                    obj.PerSale = FacTypeID.oEntity.PerSale;
-                    obj.PerPaid = FacTypeID.oEntity.PerPaid;
+                    obj.DiscountG = FacTipoID.oEntity.DiscountG;
+                    obj.PayTypeID = FacTipoID.oEntity.PayTypeID;
+                    obj.PayMethID = FacTipoID.oEntity.PayMethID;
+                    obj.PayTypeName = FacTipoID.oEntity.PayTypeName;
+                    obj.PayMethName = FacTipoID.oEntity.PayMethName;
+                    obj.DaysVal = FacTipoID.oEntity.DaysVal;
+                    obj.DaysExp = FacTipoID.oEntity.DaysExp;
+                    obj.DiscExp = FacTipoID.oEntity.DiscExp;
+                    obj.DaysFin = FacTipoID.oEntity.DaysFin;
+                    obj.DiscFin = FacTipoID.oEntity.DiscFin;
+                    obj.ExpDate = obj.DocDate.AddDays(FacTipoID.oEntity.DaysExp);
+                    obj.FinDate = obj.DocDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysExp : FacTipoID.oEntity.DaysFin);
+                    obj.SPersonID = FacTipoID.oEntity.SPersonID;
+                    obj.PerSale = FacTipoID.oEntity.PerSale;
+                    obj.PerPaid = FacTipoID.oEntity.PerPaid;
 
-                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTypeID.oEntity.InvTypeID, true);
-                    PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayTypeID, true);
-                    PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayMethID, true);
+                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTipoID.oEntity.InvTypeID, true);
+                    PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
+                    PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
                     obj.UpdEntry();
+                }
+            }
+            else
+            {
+                if (String.IsNullOrEmpty(obj.FacTipoID))
+                {
+                    obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
                 }
             }
         }
@@ -301,30 +309,36 @@ namespace AppERP
         private void dtgParent_DataGridCellValid(object sender, RoutedEventArgs e)
         {
             EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
-
-            if (obj.Detail.Count > 0 && dtgParent.SelectedIndex > -1 && obj.Detail.Count > dtgParent.SelectedIndex)
+            try
             {
-                if (!obj.Detail[dtgParent.SelectedIndex].IsLocked &&
-                    obj.Detail[dtgParent.SelectedIndex].TBankID == 0 &&
-                    obj.Detail[dtgParent.SelectedIndex].BankID != 0 &&
-                    obj.Detail[dtgParent.SelectedIndex].CityID != 0 &&
-                    !String.IsNullOrEmpty(obj.Detail[dtgParent.SelectedIndex].CheckNum))
+                if (obj.Detail.Count > 0 && dtgParent.SelectedIndex > -1 && obj.Detail.Count > dtgParent.SelectedIndex)
                 {
-                    obj.Detail[dtgParent.SelectedIndex].CustomerID = obj.CustomerID;
-                    BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
-                    EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(obj.Detail[dtgParent.SelectedIndex].BankID,
-                        obj.Detail[dtgParent.SelectedIndex].CityID,
-                        obj.Detail[dtgParent.SelectedIndex].CheckNum,
-                        obj.Detail[dtgParent.SelectedIndex].CurrencyID,
-                        Wpf256.bcApplication._UserLog);
-                    if (!String.IsNullOrEmpty(oChe.CheckNum))
+                    if (!obj.Detail[dtgParent.SelectedIndex].IsLocked &&
+                        obj.Detail[dtgParent.SelectedIndex].TBankID == 0 &&
+                        obj.Detail[dtgParent.SelectedIndex].BankID != 0 &&
+                        obj.Detail[dtgParent.SelectedIndex].CityID != 0 &&
+                        !String.IsNullOrEmpty(obj.Detail[dtgParent.SelectedIndex].CheckNum))
                     {
-                        obj.Detail[dtgParent.SelectedIndex].TBankID = oChe.TBankID;
-                        obj.Detail[dtgParent.SelectedIndex].CheckDate = oChe.CheckDate;
-                        obj.Detail[dtgParent.SelectedIndex].Amount = oChe.Amount;
-                        obj.Detail[dtgParent.SelectedIndex].CustChecID = oChe.CustChecID;
+                        obj.Detail[dtgParent.SelectedIndex].CustomerID = obj.CustomerID;
+                        BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
+                        EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(obj.Detail[dtgParent.SelectedIndex].BankID,
+                            obj.Detail[dtgParent.SelectedIndex].CityID,
+                            obj.Detail[dtgParent.SelectedIndex].CheckNum,
+                            obj.Detail[dtgParent.SelectedIndex].CurrencyID,
+                            Wpf256.bcApplication._UserLog);
+                        if (!String.IsNullOrEmpty(oChe.CheckNum))
+                        {
+                            obj.Detail[dtgParent.SelectedIndex].TBankID = oChe.TBankID;
+                            obj.Detail[dtgParent.SelectedIndex].CheckDate = oChe.CheckDate;
+                            obj.Detail[dtgParent.SelectedIndex].Amount = oChe.Amount;
+                            obj.Detail[dtgParent.SelectedIndex].CustChecID = oChe.CustChecID;
+                        }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(ex);
             }
         }
         #endregion

@@ -28,7 +28,7 @@ namespace BrlERP
                     oEntity.Descrip = dr["Descrip"].ToString().Trim();
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();
-                    oEntity.TypeID = Bdl256.fnHelper.ConvertToInt32(dr["TTypeID"]);
+                    oEntity.TypeID = Bdl256.fnHelper.ConvertToInt32(dr["TypeID"]);
                     oEntity.TypeName = dr["TypeName"].ToString().Trim();
                     oEntity.AmountDeb = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeb"]);
                     oEntity.AmountCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountCre"]);

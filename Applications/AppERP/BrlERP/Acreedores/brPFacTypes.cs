@@ -39,17 +39,18 @@ namespace BrlERP.Acreedores
     public class brFacTypesEnt
     {
         #region GetList
-        public List<EdlERP.Acreedores.enFacTypesEnt> GetList(int EntityID, string UserLog)
+        public List<EdlERP.Acreedores.cmFacTypesEnt> GetList(int EntityID, string UserLog)
         {
-            List<EdlERP.Acreedores.enFacTypesEnt> oEntities = new List<EdlERP.Acreedores.enFacTypesEnt>();
+            List<EdlERP.Acreedores.cmFacTypesEnt> oEntities = new List<EdlERP.Acreedores.cmFacTypesEnt>();
             try
             {
                 DalERP.Acreedores.daFacTypesEnt oDal = new DalERP.Acreedores.daFacTypesEnt();
                 DataTable dt = oDal.GetList(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Acreedores.enFacTypesEnt oEntity = new EdlERP.Acreedores.enFacTypesEnt();
+                    EdlERP.Acreedores.cmFacTypesEnt oEntity = new EdlERP.Acreedores.cmFacTypesEnt();
                     oEntity.FacTypeID = Convert.ToInt32(dr["FacTypeID"].ToString());
+                    oEntity.FacItemID = Convert.ToInt32(dr["FacItemID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.IsDefault = Bdl256.fnHelper.ConvertToBool(dr["IsDefault"]);
@@ -121,6 +122,7 @@ namespace BrlERP.Acreedores
 
                     #region FacCommercial
                     oEntity.FacComID = Convert.ToInt32(dr["FacComID"].ToString());
+                    oEntity.FacComRO = Bdl256.fnHelper.ConvertToBoolean(dr["FacComRO"]);
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
                     oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
@@ -138,6 +140,7 @@ namespace BrlERP.Acreedores
 
                     #region FacAccounting
                     oEntity.FacAccID = Convert.ToInt32(dr["FacAccID"].ToString());
+                    oEntity.FacAccRO = Bdl256.fnHelper.ConvertToBoolean(dr["FacAccRO"]);
                     oEntity.GciaTypeID = Convert.ToInt32(dr["GciaTypeID"].ToString());
                     oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
                     oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();

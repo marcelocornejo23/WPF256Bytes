@@ -306,6 +306,8 @@
     <None Include="0-Scripts Copados\ProdutosMasVendidosporAño.sql" />
     <None Include="0-Scripts Copados\DosFacturasdeMayorImporteporMes.sql" />
     <None Include="0-Scripts Copados\TipodeFacturaporDefault.sql" />
+    <None Include="4-Triggers Foreing Key\sal\sal.trFacTypesEnt.sql" />
+    <None Include="4-Triggers Foreing Key\pur\pur.trFacTypesEnt.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

@@ -39,17 +39,18 @@ namespace BrlERP.Deudores
     public class brFacTypesEnt
     {
         #region GetList
-        public List<EdlERP.Deudores.enFacTypesEnt> GetList(int EntityID, string UserLog)
+        public List<EdlERP.Deudores.cmFacTypesEnt> GetList(int EntityID, string UserLog)
         {
-            List<EdlERP.Deudores.enFacTypesEnt> oEntities = new List<EdlERP.Deudores.enFacTypesEnt>();
+            List<EdlERP.Deudores.cmFacTypesEnt> oEntities = new List<EdlERP.Deudores.cmFacTypesEnt>();
             try
             {
                 DalERP.Deudores.daFacTypesEnt oDal = new DalERP.Deudores.daFacTypesEnt();
                 DataTable dt = oDal.GetList(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Deudores.enFacTypesEnt oEntity = new EdlERP.Deudores.enFacTypesEnt();
+                    EdlERP.Deudores.cmFacTypesEnt oEntity = new EdlERP.Deudores.cmFacTypesEnt();
                     oEntity.FacTypeID = Convert.ToInt32(dr["FacTypeID"].ToString());
+                    oEntity.FacItemID = Convert.ToInt32(dr["FacItemID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.IsDefault = Bdl256.fnHelper.ConvertToBool(dr["IsDefault"]);
@@ -133,6 +134,7 @@ namespace BrlERP.Deudores
 
                     #region FacCommercial
                     oEntity.FacComID = Convert.ToInt32(dr["FacComID"].ToString());
+                    oEntity.FacComRO = Bdl256.fnHelper.ConvertToBoolean(dr["FacComRO"]);
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
                     oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
@@ -150,6 +152,7 @@ namespace BrlERP.Deudores
 
                     #region FacAccounting
                     oEntity.FacAccID = Convert.ToInt32(dr["FacAccID"].ToString());
+                    oEntity.FacAccRO = Bdl256.fnHelper.ConvertToBoolean(dr["FacAccRO"]);
                     oEntity.ConceptoID = Convert.ToInt32(dr["ConceptoID"].ToString());
                     oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
                     oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
@@ -159,6 +162,7 @@ namespace BrlERP.Deudores
 
                     #region FacDocuments
                     oEntity.FacDocID = Convert.ToInt32(dr["FacDocID"].ToString());
+                    oEntity.FacDocRO = Bdl256.fnHelper.ConvertToBoolean(dr["FacDocRO"]);
                     oEntity.DocTypeID = Bdl256.fnHelper.ConvertToInt32(dr["DocTypeID"]);
                     oEntity.InvCopies = Bdl256.fnHelper.ConvertToInt32(dr["InvCopies"]);
                     oEntity.InvCopDif = Bdl256.fnHelper.ConvertToInt32(dr["InvCopDif"]);
@@ -167,6 +171,7 @@ namespace BrlERP.Deudores
 
                     #region FacCommission
                     oEntity.FacSalID = Convert.ToInt32(dr["FacSalID"].ToString());
+                    oEntity.FacSalRO = Bdl256.fnHelper.ConvertToBoolean(dr["FacSalRO"]);
                     oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
                     oEntity.PerSale = Bdl256.fnHelper.ConvertToDecimal(dr["PerSale"]);
                     oEntity.PerPaid = Bdl256.fnHelper.ConvertToDecimal(dr["PerPaid"]);

@@ -120,7 +120,7 @@ Begin
 			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,''),
 			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
 			a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,
-			a.Discount1,a.Discount2,a.FDiscount,
+			a.Discount1,a.Discount2,a.DiscountG,a.FDiscount,
 			a.AccDeuID,a.AccDeuName,a.AccAcrID,a.AccAcrName,
 			a.SPersonID,a.PerSale,a.PerPaid,SPersonName=isnull(c.Name,'')
 			From [sal].[vCustomers] a

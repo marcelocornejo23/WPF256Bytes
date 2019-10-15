@@ -123,7 +123,7 @@ Begin
 			a.IngBExcIni,a.IngBExcEnd,a.IngBExcPer,			
 			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
 			a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,
-			a.Discount1,a.Discount2,a.FDiscount,
+			a.Discount1,a.Discount2,a.DiscountG,a.FDiscount,
 			a.GciaTypeID,a.GciaTypeName,a.AccDeuID,a.AccDeuName,a.AccAcrID,a.AccAcrName
 			From [pur].[vSuppliers] a
 			Left Outer Join [pur].[SupplierTypes] b On a.SuppTypeID=b.SuppTypeID

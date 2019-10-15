@@ -107,7 +107,7 @@ namespace AppERP
                                     break;
                             }
                             dt0.AdddtPaymentsDetRow(item.DocDate,
-                                item.DocTyp + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 4) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
+                                item.DocTyp + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 5) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
                                 item.StdID,
                                 Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
                                 item.CustomerName,

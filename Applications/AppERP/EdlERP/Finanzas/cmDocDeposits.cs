@@ -62,7 +62,7 @@ namespace EdlERP.Finanzas
             {
                 SubDiaID = 2;
                 EntDate = DocDate;
-                EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
+                EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 5) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(BankID, 5) + ") " + BankName;
                 if (DocTyp != "" & Amount != 0)
                 {
                     SetEntry(DocTyp, Amount, 0, null, ValEntry());

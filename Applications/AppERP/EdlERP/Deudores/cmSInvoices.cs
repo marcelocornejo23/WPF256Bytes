@@ -25,6 +25,8 @@ namespace EdlERP.Deudores
         #region Fields
         private int _invtypeid;
         private int _factypeid;
+        private int _facitemid;
+        private string _factipoid;
         private int _doctypeid;
         private string _doc;
         private string _doclet;
@@ -88,6 +90,39 @@ namespace EdlERP.Deudores
             get { return _factypeid; }
             set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
         }
+        public int FacItemID
+        {
+            get { return _facitemid; }
+            set
+            {
+                _facitemid = value;
+                RaisePropertyChanged("FacItemID");
+                if (String.IsNullOrEmpty(_factipoid))
+                {
+                    _factipoid = Edl256.Helper.StrZero(_factypeid, 3) + Edl256.Helper.StrZero(_facitemid, 3);
+                    RaisePropertyChanged("FacTipoID");
+                }
+            }
+        }
+
+        [Edl256.Help(HelpText = "NoQuery")]
+        public string FacTipoID
+        {
+            get { return _factipoid; }
+            set
+            {
+                _factipoid = value;
+                RaisePropertyChanged("FacTipoID");
+                if (!String.IsNullOrEmpty(_factipoid) && _factipoid.Length==6)
+                {
+                    _factypeid = Edl256.Helper.ConvertToInt32(_factipoid.Substring(0, 3));
+                    _facitemid = Edl256.Helper.ConvertToInt32(_factipoid.Substring(3, 3));
+                    RaisePropertyChanged("FacTypeID");
+                    RaisePropertyChanged("FacItemID");
+                }
+            }
+        }
+
         public int DocTypeID
         {
             get { return _doctypeid; }
@@ -121,7 +156,7 @@ namespace EdlERP.Deudores
                 string RetVal = "";
                 if(!String.IsNullOrEmpty(_doc) & !String.IsNullOrEmpty(_doclet))
                 {
-                    RetVal = _doc + _doclet + Edl256.Helper.StrZero(_docpto, 4) + Edl256.Helper.StrZero(DocNum, 8);
+                    RetVal = _doc + _doclet + Edl256.Helper.StrZero(_docpto, 5) + Edl256.Helper.StrZero(DocNum, 8);
                 }
                 return RetVal;
             }

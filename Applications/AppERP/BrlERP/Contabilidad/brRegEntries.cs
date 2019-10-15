@@ -30,7 +30,7 @@ namespace BrlERP
                     switch (item.SubDiaID)
                     {
                         case 3:
-                            entdesc = item.Doc + item.DocLet + Bdl256.fnHelper.StrZero(item.DocPto, 4) + Bdl256.fnHelper.StrZero(item.DocNum, 8) +
+                            entdesc = item.Doc + item.DocLet + Bdl256.fnHelper.StrZero(item.DocPto, 5) + Bdl256.fnHelper.StrZero(item.DocNum, 8) +
                                 " (" + Bdl256.fnHelper.StrZero(item.EntityID, 5) + ") " + item.EntityName;
                             amount = item.Doc == "NC" ? item.Amount * -1 : item.Amount;
                             IsDebit = item.Doc == "NC" ? true : false;

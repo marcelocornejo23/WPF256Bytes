@@ -48,7 +48,7 @@ As
 		DaysExp=isnull(z.DaysExp,0),DiscExp=isnull(z.DiscExp,0),
 		DaysFin=isnull(z.DaysFin,0),DiscFin=isnull(z.DiscFin,0),
 		Discount1=isnull(z.Discount1,0),Discount2=isnull(z.Discount2,0),
-		FDiscount=isnull(z.FDiscount,0),
+		DiscountG=isnull(z.DiscountG,0),FDiscount=isnull(z.FDiscount,0),
 		AccDeuID=isnull(z.AccDeuID,''),AccDeuName=isnull(z.AccDeuName,''),
 		AccAcrID=isnull(z.AccAcrID,''),AccAcrName=isnull(z.AccAcrName,''),
 		GciaTypeID=isnull(z.GciaTypeID,0),GciaTypeName=isnull(z.GciaTypeName,'')

@@ -21,6 +21,7 @@ GO
 CREATE TABLE [pur].[FacTypesEnt](
 	[EntityID] [int] NOT NULL,
 	[FacTypeID] [gen].[FacTypeID] NOT NULL,
+	[FacItemID] [gen].[FacItemID] NOT NULL DEFAULT(0),
 	[Description] [varchar](30) NOT NULL,
 	[Active] [dbo].[Active],
 	IsDefault [bit] NOT NULL DEFAULT(0),

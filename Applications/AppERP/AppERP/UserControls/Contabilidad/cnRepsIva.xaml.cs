@@ -62,7 +62,7 @@ namespace AppERP
                         foreach (EdlERP.rpIvaDet item in SortedList0)
                         {
                             dt0.AdddtIvaDetRow(item.Periodo, item.RegDate, item.DocDate,
-                                item.Doc + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 4) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
+                                item.Doc + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 5) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
                                 item.Cuit, item.TaxName,
                                 item.AmountGrav, item.AmountIva,
                                 item.AmountExe, item.AmountOTri,
@@ -136,7 +136,7 @@ namespace AppERP
                         foreach (EdlERP.rpIvaDet item in SortedList7)
                         {
                             dt7.AdddtIvaInsRow(item.Periodo, item.RegDate, item.DocDate,
-                                item.Doc + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 4) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
+                                item.Doc + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 5) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
                                 item.Cuit, item.TaxName,
                                 item.IvaTas1Grav, item.IvaTas1Tax,
                                 item.IvaTas2Grav, item.IvaTas2Tax,

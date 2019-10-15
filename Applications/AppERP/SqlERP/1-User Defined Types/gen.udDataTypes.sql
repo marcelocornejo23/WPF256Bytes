@@ -18,6 +18,7 @@ CREATE TYPE [gen].[DocTypeID] FROM [tinyint] NOT NULL
 CREATE TYPE [gen].[Amount] FROM [money] NOT NULL 
 CREATE TYPE [gen].[InvTypeID] FROM [tinyint] NOT NULL
 CREATE TYPE [gen].[FacTypeID] FROM [int] NOT NULL
+CREATE TYPE [gen].[FacItemID] FROM [tinyint] NOT NULL
 CREATE TYPE [gen].[Closed] FROM [bit] NOT NULL 
 CREATE TYPE [gen].[ManageID] FROM [int] NOT NULL
 CREATE TYPE [gen].[AmountID] FROM [tinyint] NOT NULL

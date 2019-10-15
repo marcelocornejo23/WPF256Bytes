@@ -46,14 +46,14 @@ namespace BrlERP
         #endregion
 
         #region RepDataBook
-        public List<EdlERP.rpTransTBook> RepDataBook(int BankID, int CustomerID,
+        public List<EdlERP.rpTransTBook> RepDataBook(int BankID, int CustomerID, int SPersonID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpTransTBook> oCollection = new List<EdlERP.rpTransTBook>();
             try
             {
                 DalERP.daTransTBook oDal = new DalERP.daTransTBook();
-                DataTable dt = oDal.RepDataBook(BankID, CustomerID,
+                DataTable dt = oDal.RepDataBook(BankID, CustomerID, SPersonID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -72,6 +72,8 @@ namespace BrlERP
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
+                    oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
                     oCollection.Add(oEntity);
                 }
             }

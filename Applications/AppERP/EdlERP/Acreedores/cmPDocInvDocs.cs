@@ -275,7 +275,7 @@ namespace EdlERP.Acreedores
                 // Subdiario Compras
                 SubDiaID = 1;
                 EntDate = RegDate;
-                EntDesc = Doc + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(SupplierID, 5) + ") " + SupplierName;
+                EntDesc = Doc + DocLet + Edl256.Helper.StrZero(DocPto, 5) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(SupplierID, 5) + ") " + SupplierName;
                 if (Doc != "" & Amount != 0 & TaxBook != null)
                 {
                     SetEntry(Doc, Amount, Amount - TaxBook.Where(x => !String.IsNullOrEmpty(x.AccountID)).Sum(x => x.AmountTax), TaxBook);

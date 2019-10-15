@@ -91,9 +91,10 @@ namespace AppERP
                 {
                     obj.InvTypeID = 0;
                     obj.FacTypeID = 0;
+                    obj.FacItemID = 0;
                     obj.PayTypeID = 0;
                 }
-                FacTypeID.UpdList(obj.SupplierID, true, true);
+                FacTipoID.UpdList(obj.SupplierID, true, true);
                 #region Impuestos
                 /// Solo permitira los impuestos generales (ej iva) y agregando 
                 /// solo los que estan asignados en la ficha del proveedor
@@ -131,40 +132,47 @@ namespace AppERP
                     obj.AccAcrID = oSupplier.AccAcrID;
                     obj.AccAcrName = oSupplier.AccAcrName;
                 }
-                FacTypeID.UpdList(obj.SupplierID, true, false);
+                FacTipoID.UpdList(obj.SupplierID, true, false);
             }
         }
         #endregion
 
-        #region FacTypeID
-        private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        #region FacTipoID
+        private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
+            EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
-                if(!String.IsNullOrEmpty(FacTypeID.oEntity.AccAcrID))
+                if(!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
                 {
-                    obj.AccAcrID = FacTypeID.oEntity.AccAcrID;
-                    obj.AccAcrName = FacTypeID.oEntity.AccAcrName;
-                    obj.AccDeuID = FacTypeID.oEntity.AccDeuID;
-                    obj.AccDeuName = FacTypeID.oEntity.AccDeuName;
-                    obj.GciaTypeID = FacTypeID.oEntity.GciaTypeID;
+                    obj.AccAcrID = FacTipoID.oEntity.AccAcrID;
+                    obj.AccAcrName = FacTipoID.oEntity.AccAcrName;
+                    obj.AccDeuID = FacTipoID.oEntity.AccDeuID;
+                    obj.AccDeuName = FacTipoID.oEntity.AccDeuName;
+                    obj.GciaTypeID = FacTipoID.oEntity.GciaTypeID;
 
-                    obj.DiscountG =FacTypeID.oEntity.DiscountG;
-                    obj.PayTypeID = FacTypeID.oEntity.PayTypeID;
-                    obj.PayMethID = FacTypeID.oEntity.PayMethID;
-                    obj.DaysVal = FacTypeID.oEntity.DaysVal;
-                    obj.DaysExp = FacTypeID.oEntity.DaysExp;
-                    obj.DiscExp = FacTypeID.oEntity.DiscExp;
-                    obj.DaysFin = FacTypeID.oEntity.DaysFin;
-                    obj.DiscFin = FacTypeID.oEntity.DiscFin;
-                    obj.ExpDate = obj.RecDate.AddDays(FacTypeID.oEntity.DaysExp);
-                    obj.FinDate = obj.RecDate.AddDays(FacTypeID.oEntity.DaysFin == 0 ? FacTypeID.oEntity.DaysExp : FacTypeID.oEntity.DaysFin);
+                    obj.DiscountG =FacTipoID.oEntity.DiscountG;
+                    obj.PayTypeID = FacTipoID.oEntity.PayTypeID;
+                    obj.PayMethID = FacTipoID.oEntity.PayMethID;
+                    obj.DaysVal = FacTipoID.oEntity.DaysVal;
+                    obj.DaysExp = FacTipoID.oEntity.DaysExp;
+                    obj.DiscExp = FacTipoID.oEntity.DiscExp;
+                    obj.DaysFin = FacTipoID.oEntity.DaysFin;
+                    obj.DiscFin = FacTipoID.oEntity.DiscFin;
+                    obj.ExpDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysExp);
+                    obj.FinDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysExp : FacTipoID.oEntity.DaysFin);
 
-                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTypeID.oEntity.InvTypeID, true);
-                    PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayTypeID, true);
-                    PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayMethID, true);
+                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTipoID.oEntity.InvTypeID, true);
+                    PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
+                    PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
                     obj.UpdEntry();
+                }
+            }
+            else
+            {
+                if (String.IsNullOrEmpty(obj.FacTipoID))
+                {
+                    obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
                 }
             }
         }

@@ -23,6 +23,7 @@ CREATE TABLE [pur].[Invoices](
 	[DocTyp] [gen].[Doc] NOT NULL default('FC'),
 	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[FacTypeID] [gen].[FacTypeID] NOT NULL,
+	[FacItemID] [gen].[FacItemID] NOT NULL,
 	[DocLet] [gen].[DocLet] NOT NULL,
 	[Doc] [gen].[Doc] NOT NULL,
 	[DocPto] [gen].[DocPto] NOT NULL,

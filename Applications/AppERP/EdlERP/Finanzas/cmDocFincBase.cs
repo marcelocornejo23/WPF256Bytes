@@ -977,7 +977,7 @@ namespace EdlERP.Finanzas
                 string RetVal = "";
                 if (!String.IsNullOrEmpty(DocTyp) & !String.IsNullOrEmpty(_doclet))
                 {
-                    RetVal = DocTyp + _doclet + Edl256.Helper.StrZero(_docpto, 4) + Edl256.Helper.StrZero(DocNum, 8);
+                    RetVal = DocTyp + _doclet + Edl256.Helper.StrZero(_docpto, 5) + Edl256.Helper.StrZero(DocNum, 8);
                 }
                 return RetVal;
             }

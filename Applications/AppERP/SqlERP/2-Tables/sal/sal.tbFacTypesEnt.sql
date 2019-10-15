@@ -21,6 +21,7 @@ GO
 CREATE TABLE [sal].[FacTypesEnt](
 	[EntityID] [int] NOT NULL,
 	[FacTypeID] [gen].[FacTypeID] NOT NULL,
+	[FacItemID] [gen].[FacItemID] NOT NULL DEFAULT(0),
 	[Description] [varchar](30) NOT NULL,
 	[Active] [dbo].[Active],
 	[IsDefault] [bit] NOT NULL DEFAULT(0),
@@ -34,6 +35,10 @@ CREATE TABLE [sal].[FacTypesEnt](
 	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.FacTypesEnt] PRIMARY KEY CLUSTERED 
+	([EntityID] ASC, [FacTypeID] ASC, [Description] ASC)
+	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
+ CONSTRAINT [UQ_sal.FacTypesDes] UNIQUE NONCLUSTERED 
 	([EntityID] ASC, [FacTypeID] ASC, [Description] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],

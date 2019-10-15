@@ -50,7 +50,7 @@ namespace DalERP
         #endregion
 
         #region RepDataBook
-        public DataTable RepDataBook(int BankID, int CustomerID,
+        public DataTable RepDataBook(int BankID, int CustomerID, int SPersonID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -62,6 +62,7 @@ namespace DalERP
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@BankID", SqlDbType.Int).Value = BankID;
                 oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
+                oCmd.Parameters.Add("@SPersonID", SqlDbType.Int).Value = SPersonID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

@@ -73,30 +73,37 @@ namespace AppERP
             if (this.DataContext != null)
             {
                 EdlERP.Finanzas.cmDocFincBase objDoc = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
-                if (objDoc.ChecTBook.Count > 0 & dtgDetail.SelectedIndex > -1)
+                try
                 {
-                    dtgDetail.ValidErrorMsg = "";
-                    if (!objDoc.ChecTBook[dtgDetail.SelectedIndex].IsLocked &&
-                        objDoc.ChecTBook[dtgDetail.SelectedIndex].TBankID == 0 &&
-                        objDoc.ChecTBook[dtgDetail.SelectedIndex].BankID != 0 &&
-                        objDoc.ChecTBook[dtgDetail.SelectedIndex].CityID != 0 &&
-                        !String.IsNullOrEmpty(objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckNum))
+                    if (objDoc.ChecTBook.Count > 0 & dtgDetail.SelectedIndex > -1)
                     {
-                        objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = false;
-                        objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = "";
-                        BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
-                        EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(objDoc.ChecTBook[dtgDetail.SelectedIndex].BankID,
-                            objDoc.ChecTBook[dtgDetail.SelectedIndex].CityID,
-                            objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckNum,
-                            objDoc.ChecTBook[dtgDetail.SelectedIndex].CurrencyID,
-                            Wpf256.bcApplication._UserLog);
-                        if (!String.IsNullOrEmpty(oChe.CheckNum))
+                        dtgDetail.ValidErrorMsg = "";
+                        if (!objDoc.ChecTBook[dtgDetail.SelectedIndex].IsLocked &&
+                            objDoc.ChecTBook[dtgDetail.SelectedIndex].TBankID == 0 &&
+                            objDoc.ChecTBook[dtgDetail.SelectedIndex].BankID != 0 &&
+                            objDoc.ChecTBook[dtgDetail.SelectedIndex].CityID != 0 &&
+                            !String.IsNullOrEmpty(objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckNum))
                         {
-                            objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = true;
-                            objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
-                            //dtgDetail.ValidErrorMsg = "ESTE CHEQUE YA FUE REGISTRADO EN EL COMPROBANTE " + oChe.MsgInvalid;
+                            objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = false;
+                            objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = "";
+                            BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
+                            EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(objDoc.ChecTBook[dtgDetail.SelectedIndex].BankID,
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].CityID,
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckNum,
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].CurrencyID,
+                                Wpf256.bcApplication._UserLog);
+                            if (!String.IsNullOrEmpty(oChe.CheckNum))
+                            {
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = true;
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                                //dtgDetail.ValidErrorMsg = "ESTE CHEQUE YA FUE REGISTRADO EN EL COMPROBANTE " + oChe.MsgInvalid;
+                            }
                         }
                     }
+                }
+                catch (Exception ex)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(ex);
                 }
             }
         }
@@ -110,29 +117,36 @@ namespace AppERP
                 EdlERP.Finanzas.cmDocFincBase objDoc = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
                 if (dtgDetail.SelectedIndex <= objDoc.ChecTBook.Count - 1)
                 {
-                    if (!objDoc.ChecTBook[dtgDetail.SelectedIndex].IsLocked &&
-                        objDoc.ChecTBook[dtgDetail.SelectedIndex].TBankID == 0 &&
-                        objDoc.ChecTBook[dtgDetail.SelectedIndex].BankID != 0 &&
-                        objDoc.ChecTBook[dtgDetail.SelectedIndex].CityID != 0 &&
-                        !String.IsNullOrEmpty(objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckNum))
+                    try
                     {
-                        objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = false;
-                        objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = "";
-                        BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
-                        EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(objDoc.ChecTBook[dtgDetail.SelectedIndex].BankID,
-                            objDoc.ChecTBook[dtgDetail.SelectedIndex].CityID,
-                            objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckNum,
-                            objDoc.ChecTBook[dtgDetail.SelectedIndex].CurrencyID,
-                            Wpf256.bcApplication._UserLog);
-                        if (!String.IsNullOrEmpty(oChe.CheckNum))
+                        if (!objDoc.ChecTBook[dtgDetail.SelectedIndex].IsLocked &&
+                            objDoc.ChecTBook[dtgDetail.SelectedIndex].TBankID == 0 &&
+                            objDoc.ChecTBook[dtgDetail.SelectedIndex].BankID != 0 &&
+                            objDoc.ChecTBook[dtgDetail.SelectedIndex].CityID != 0 &&
+                            !String.IsNullOrEmpty(objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckNum))
                         {
-                            objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = true;
-                            objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                            objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = false;
+                            objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = "";
+                            BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
+                            EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(objDoc.ChecTBook[dtgDetail.SelectedIndex].BankID,
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].CityID,
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckNum,
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].CurrencyID,
+                                Wpf256.bcApplication._UserLog);
+                            if (!String.IsNullOrEmpty(oChe.CheckNum))
+                            {
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = true;
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                            }
                         }
+                    }
+                    catch (Exception ex)
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowException(ex);
                     }
                 }
             }
         }
-        #endregion
     }
+    #endregion
 }

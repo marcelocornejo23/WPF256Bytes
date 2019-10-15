@@ -230,6 +230,7 @@ namespace EdlERP.Acreedores
         #region FacCommercial
         #region Fields
         private int _faccomid;
+        private bool? _faccomro;
         private int _paytypeid;
         private string _paytypename;
         private int _paymethid;
@@ -250,6 +251,11 @@ namespace EdlERP.Acreedores
         {
             get { return _faccomid; }
             set { _faccomid = value; RaisePropertyChanged("FacComID"); }
+        }
+        public bool? FacComRO
+        {
+            get { return _faccomro; }
+            set { _faccomro = value; RaisePropertyChanged("FacComRO"); }
         }
         public int PayTypeID
         {
@@ -322,6 +328,7 @@ namespace EdlERP.Acreedores
         #region FacAccounting
         #region Fields
         private int _facaccid;
+        private bool? _facaccro;
         private int _gciatypeid;
         private string _gciatypename;
         private string _accdeuid;
@@ -335,6 +342,11 @@ namespace EdlERP.Acreedores
         {
             get { return _facaccid; }
             set { _facaccid = value; RaisePropertyChanged("FacAccID"); }
+        }
+        public bool? FacAccRO
+        {
+            get { return _facaccro; }
+            set { _facaccro = value; RaisePropertyChanged("FacAccRO"); }
         }
         public int GciaTypeID
         {
@@ -380,10 +392,38 @@ namespace EdlERP.Acreedores
     }
     #endregion
 
-    #region enFacTypesEnt
-    public class enFacTypesEnt
+    #region cmFacTypesEnt
+    public class cmFacTypesEnt: Edl256.cmBaseINPC
     {
-        public int FacTypeID { get; set; }
+        private int _factypeid;
+        private int _facitemid;
+        public int FacTypeID
+        {
+            get { return _factypeid; }
+            set
+            {
+                _factypeid = value;
+                RaisePropertyChanged("FacTypeID");
+                RaisePropertyChanged("FacTipoID");
+            }
+        }
+        public int FacItemID
+        {
+            get { return _facitemid; }
+            set
+            {
+                _facitemid = value;
+                RaisePropertyChanged("FacItemID");
+                RaisePropertyChanged("FacTipoID");
+            }
+        }
+        public string FacTipoID
+        {
+            get
+            {
+                return Edl256.Helper.StrZero(FacTypeID, 3) + "*" + Edl256.Helper.StrZero(FacItemID, 3);
+            }
+        }
         public string Name { get; set; }
         public bool Active { get; set; }
         public bool IsDefault { get; set; }
@@ -483,6 +523,7 @@ namespace EdlERP.Acreedores
             get { return _faccomid; }
             set { _faccomid = value; RaisePropertyChanged("FacComID"); }
         }
+        public bool FacComRO { get; set; }
         public int PayTypeID
         {
             get { return _paytypeid; }
@@ -568,6 +609,7 @@ namespace EdlERP.Acreedores
             get { return _facaccid; }
             set { _facaccid = value; RaisePropertyChanged("FacAccID"); }
         }
+        public bool FacAccRO { get; set; }
         public int GciaTypeID
         {
             get { return _gciatypeid; }

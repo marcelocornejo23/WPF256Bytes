@@ -935,7 +935,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnAmount = new global::System.Data.DataColumn("Amount", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnAmount);
                 this.columnPeriodo.MaxLength = 6;
-                this.columnDoc.MaxLength = 15;
+                this.columnDoc.MaxLength = 16;
                 this.columnCuit.MaxLength = 11;
                 this.columnRazonSocial.MaxLength = 50;
             }
@@ -1502,7 +1502,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnAmount = new global::System.Data.DataColumn("Amount", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnAmount);
                 this.columnPeriodo.MaxLength = 6;
-                this.columnDoc.MaxLength = 15;
+                this.columnDoc.MaxLength = 16;
                 this.columnCuit.MaxLength = 11;
                 this.columnRazonSocial.MaxLength = 50;
             }

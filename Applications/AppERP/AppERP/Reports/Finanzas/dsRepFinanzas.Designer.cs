@@ -582,7 +582,7 @@ namespace AppERP.Reports.Finanzas {
                 base.Columns.Add(this.columnObservaciones);
                 this.columnImporte = new global::System.Data.DataColumn("Importe", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporte);
-                this.columnComprobante.MaxLength = 15;
+                this.columnComprobante.MaxLength = 16;
                 this.columnEstado.MaxLength = 1;
                 this.columnCodigo.MaxLength = 5;
                 this.columnDescripcion.MaxLength = 100;
@@ -1313,7 +1313,7 @@ namespace AppERP.Reports.Finanzas {
                 this.columnCuentaID.MaxLength = 5;
                 this.columnCuenta.MaxLength = 100;
                 this.columnTipo.MaxLength = 30;
-                this.columnComprobante.MaxLength = 15;
+                this.columnComprobante.MaxLength = 16;
                 this.columnEntidadID.MaxLength = 5;
                 this.columnEntidad.MaxLength = 100;
                 this.columnNote.MaxLength = 250;
@@ -1667,8 +1667,8 @@ namespace AppERP.Reports.Finanzas {
                 this.columnBanco.MaxLength = 70;
                 this.columnEntidadID.MaxLength = 5;
                 this.columnEntidad.MaxLength = 100;
-                this.columnComprobante1.MaxLength = 15;
-                this.columnComprobante2.MaxLength = 15;
+                this.columnComprobante1.MaxLength = 16;
+                this.columnComprobante2.MaxLength = 16;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
