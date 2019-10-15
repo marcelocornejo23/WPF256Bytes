@@ -62,7 +62,8 @@ GO
 
 Create View [sal].[vFacTypesEnt]
 As
-	Select a.EntityID,a.FacTypeID,a.Description,a.Active,a.IsDefault,
+	Select a.EntityID,a.FacTypeID,a.FacItemID,
+		a.Description,a.Active,a.IsDefault,
 		a.FacComID,b.FacComRO,a.FacAccID,b.FacAccRO,
 		a.FacDocID,b.FacDocRO,a.FacSalID,b.FacSalRO,
 		a.FacExtID,b.FacExtRO,

@@ -8,7 +8,8 @@ As
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
 		PayTypeID=isnull(z.PayTypeID,0),
 		PayMethID=isnull(z.PayMethID,0),
-		SPersonID=isnull(z.SPersonID,0)
+		SPersonID=isnull(z.SPersonID,0),
+		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0)
 		From [sal].[Customers] a
 		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 		Left Outer Join [sal].[vFacTypesDef] y On a.CustomerID=y.EntityID
@@ -40,6 +41,7 @@ As
 			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),a.VacationsDateEnd,112)
 			then 1 else 0 end,a.VacationsDateIni,a.VacationsDateEnd,
 		a.NoteInv,a.CustPayID,CustPayName=isnull(c.Name,''),
+		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		PayTypeID=isnull(z.PayTypeID,0),PayTypeName=isnull(z.PayTypeName,''),
 		PayMethID=isnull(z.PayMethID,0),PayMethName=isnull(z.PayMethName,''),
 		DaysVal=isnull(z.DaysVal,0),

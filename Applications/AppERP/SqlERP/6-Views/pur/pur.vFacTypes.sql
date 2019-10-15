@@ -59,7 +59,7 @@ GO
 
 Create View [pur].[vFacTypesEnt]
 As
-	Select a.EntityID,a.FacTypeID,a.Description,a.Active,a.IsDefault,
+	Select a.EntityID,a.FacTypeID,a.FacItemID,a.Description,a.Active,a.IsDefault,
 		a.FacComID,b.FacComRO,a.FacAccID,b.FacAccRO,a.FacExtID,b.FacExtRO,
 		a.OrdNum,b.Name,b.Enabled,
 		b.InvTypeID,InvTypeName=isnull(c.Name,''),
