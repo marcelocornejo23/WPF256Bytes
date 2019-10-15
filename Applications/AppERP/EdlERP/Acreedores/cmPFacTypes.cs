@@ -421,7 +421,7 @@ namespace EdlERP.Acreedores
         {
             get
             {
-                return Edl256.Helper.StrZero(FacTypeID, 3) + "*" + Edl256.Helper.StrZero(FacItemID, 3);
+                return Edl256.Helper.StrZero(FacTypeID, 3) + Edl256.Helper.StrZero(FacItemID, 3);
             }
         }
         public string Name { get; set; }

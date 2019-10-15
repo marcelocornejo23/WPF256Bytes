@@ -84,7 +84,7 @@ namespace AppERP
 
         #region ValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(ccCboPFacTypesEnt));
+            typeof(RoutedEventHandler), typeof(ccCboSFacTypesEnt));
         public event RoutedEventHandler RaiseValueChanged
         {
             add { AddHandler(RaiseValueChangedEvent, value); }
@@ -113,6 +113,8 @@ namespace AppERP
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
                     val._oItems.Clear();
                     foreach (EdlERP.Acreedores.cmFacTypesEnt oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.Name))
                     {
@@ -121,11 +123,9 @@ namespace AppERP
                             IdStr = oEntity.FacTipoID,
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
-                            ValLog1 = oEntity.IsDefault
+                            ValLog1 = oEntity.IsDefault,
                         });
                     }
-                    val.SelectedValuePath = "IdStr";
-                    val.DisplayMemberPath = "Name";
                     if (UpdList)
                     {
                         val.UpdList();
