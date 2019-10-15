@@ -115,16 +115,16 @@ Begin
 			Declare @DocID int
 			Insert Into [pur].[Orders]
 				(StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
-					LaboratoryID,PayTypeID,DaysExp,DocDate,Priority,
+					LaboratoryID,PayTypeID,PayMethID,DaysVal,DaysExp,DocDate,Priority,
 					Discount1,Discount2,DiscFinc,DecPrice,Note,CreUser)
 				Select StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
-					LaboratoryID,PayTypeID,DaysExp,DocDate,Priority,
+					LaboratoryID,PayTypeID,PayMethID,DaysVal,DaysExp,DocDate,Priority,
 					Discount1,Discount2,DiscFinc,DecPrice,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (StockID int,InvTypeID tinyint,
 						FacTypeID int,FacItemID tinyint,
 						SupplierID int,SuppPayID int,LaboratoryID int,
-						PayTypeID tinyint,DaysExp int,
+						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysExp int,
 						DocDate smalldatetime,Priority tinyint,
 						Discount1 smallmoney,Discount2 smallmoney,
 						DiscFinc smallmoney,DecPrice tinyint,Note varchar(250))		
@@ -172,6 +172,7 @@ Begin
 					FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
 					SupplierID=x.SupplierID,SuppPayID=x.SuppPayID,
 					LaboratoryID=x.LaboratoryID,PayTypeID=x.PayTypeID,
+					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
 					DaysExp=x.DaysExp,DocDate=x.DocDate,
 					Discount1=x.Discount1,Discount2=x.Discount2,
 					DiscFinc=x.DiscFinc,StdID=x.StdID,Note=x.Note,
@@ -181,7 +182,7 @@ Begin
 					With (DocID int,StockID int,InvTypeID tinyint,
 						FacTypeID int,FacItemID tinyint,
 						SupplierID int,SuppPayID int,LaboratoryID int,
-						PayTypeID tinyint,DaysExp int,
+						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysExp int,
 						DocDate smalldatetime,Priority tinyint,DecPrice tinyint,
 						Discount1 smallmoney,Discount2 smallmoney,
 						DiscFinc smallmoney,Note varchar(250),StdID char(1))  x

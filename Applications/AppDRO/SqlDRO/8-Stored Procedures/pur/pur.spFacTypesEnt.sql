@@ -115,7 +115,7 @@ Begin
 			a.FacComID,b.FacComRO,d.PayTypeID,d.PayMethID,d.DaysVal,d.DaysExp,d.DiscExp,
 			d.DaysFin,d.DiscFin,d.FDiscount,d.DiscountG,
 			d.Discount1,d.Discount2,
-			a.FacAccID,b.FacAcrRO,e.GciaTypeID,
+			a.FacAccID,b.FacAccRO,e.GciaTypeID,
 			e.AccDeuID,e.AccDeuName,e.AccAcrID,AccAcrName,
 			b.StockID,b.TemplateID,b.DecPrice,b.UniPrice,
 			d.Discount3,d.Discount4

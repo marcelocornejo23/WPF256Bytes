@@ -8,7 +8,8 @@ As
 		GciaTypeID=isnull(z.GciaTypeID,0),
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
 		PayTypeID=isnull(z.PayTypeID,0),
-		PayMethID=isnull(z.PayMethID,0)
+		PayMethID=isnull(z.PayMethID,0),
+		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0)
 		From [pur].[Suppliers] a
 		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 		Left Outer Join [pur].[vFacTypesDef] y On a.SupplierID=y.EntityID
@@ -44,6 +45,7 @@ As
 		a.NoteInv,a.SuppPayID,SuppPayName=isnull(c.Name,''),
 		a.InvTypeID,a.InvProd,
 		a.ATypeID,a.Gln,a.GlnActive,a.PanelGroupID,
+		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		PayTypeID=isnull(z.PayTypeID,0),PayTypeName=isnull(z.PayTypeName,''),
 		PayMethID=isnull(z.PayMethID,0),PayMethName=isnull(z.PayMethName,''),
 		DaysVal=isnull(z.DaysVal,0),
