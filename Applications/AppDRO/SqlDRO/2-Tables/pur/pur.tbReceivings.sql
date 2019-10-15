@@ -38,6 +38,7 @@ CREATE TABLE [pur].[Receivings](
 	[StockID] [sto].[StockID] NOT NULL,
 	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[FacTypeID] [gen].[FacTypeID] NOT NULL,
+	[FacItemID] [gen].[FacItemID] NOT NULL,
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[SupplierID] [pur].[SupplierID] NOT NULL,
 	[SuppPayID] [pur].[SupplierID] NOT NULL,	

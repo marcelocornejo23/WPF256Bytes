@@ -6,7 +6,7 @@ GO
 
 Create View [sal].[vInvoices]
 As
-	Select a.docid,a.doctyp,a.invtypeid,a.factypeid,a.doctypeid,
+	Select a.docid,a.doctyp,a.invtypeid,a.factypeid,a.facitemid,a.doctypeid,
 		a.doclet,a.doc,a.docpto,a.docnum,a.trans,
 		a.docdate,a.expdate,a.findate,a.concepto,a.perserini,a.perserend,
 		daysexp=case when a.docdate is not null and a.expdate is not null 

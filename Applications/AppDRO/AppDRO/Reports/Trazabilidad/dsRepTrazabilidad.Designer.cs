@@ -895,7 +895,7 @@ namespace AppDRO.Reports.Trazabilidad {
                 this.columnErrState = new global::System.Data.DataColumn("ErrState", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnErrState);
                 this.columnDoc.MaxLength = 2;
-                this.columnDocPto.MaxLength = 4;
+                this.columnDocPto.MaxLength = 5;
                 this.columnDocNum.MaxLength = 8;
                 this.columnConvenio.MaxLength = 40;
                 this.columnf_evento.MaxLength = 10;

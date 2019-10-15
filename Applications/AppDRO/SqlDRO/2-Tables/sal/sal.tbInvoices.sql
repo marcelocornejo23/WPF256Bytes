@@ -24,6 +24,7 @@ CREATE TABLE [sal].[Invoices](
 	[DocTyp] [gen].[Doc] NOT NULL default('FV'),
 	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[FacTypeID] [gen].[FacTypeID] NOT NULL,
+	[FacItemID] [gen].[FacItemID] NOT NULL,
 	[DocTypeID] [gen].[DocTypeID] NOT NULL,
 	[DocLet] [gen].[DocLet] NOT NULL,
 	[Doc] [gen].[Doc] NOT NULL,

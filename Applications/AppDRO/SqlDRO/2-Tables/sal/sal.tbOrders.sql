@@ -36,6 +36,7 @@ CREATE TABLE [sal].[Orders](
 	[DocID] [gen].[DocID] IDENTITY(1,1) NOT NULL,
 	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[FacTypeID] [gen].[FacTypeID] NOT NULL,
+	[FacItemID] [gen].[FacItemID] NOT NULL,
 	[DocTypeID] [gen].[DocTypeID] NOT NULL,
 	[DocTyp] [gen].[DocTyp] NOT NULL default('PV'),
 	[CustomerID] [sal].[CustomerID] NOT NULL,

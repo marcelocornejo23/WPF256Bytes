@@ -276,6 +276,7 @@ namespace BrlDRO
 
                     #region FacCommercial
                     oEntity.FacComID = Convert.ToInt32(dr["FacComID"].ToString());
+                    oEntity.FacComRO = Bdl256.fnHelper.ConvertToBool(dr["FacComRO"]);
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
                     oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
                     oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
@@ -296,6 +297,7 @@ namespace BrlDRO
 
                     #region FacAccounting
                     oEntity.FacAccID = Convert.ToInt32(dr["FacAccID"].ToString());
+                    oEntity.FacAccRO = Bdl256.fnHelper.ConvertToBool(dr["FacAccRO"]);
                     oEntity.GciaTypeID = Convert.ToInt32(dr["GciaTypeID"].ToString());
                     oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
                     oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();

@@ -13,8 +13,8 @@ namespace AppDRO
 {
     public class ccCboPFacTypesEnt : Wpf256.CustomControls.ccLblComboBox
     {
-        List<EdlDRO.Acreedores.enFacTypesEnt> oEntities;
-        public EdlDRO.Acreedores.enFacTypesEnt oEntity = new EdlDRO.Acreedores.enFacTypesEnt();
+        List<EdlDRO.Acreedores.cmFacTypesEnt> oEntities;
+        public EdlDRO.Acreedores.cmFacTypesEnt oEntity = new EdlDRO.Acreedores.cmFacTypesEnt();
 
         #region ValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
@@ -30,7 +30,7 @@ namespace AppDRO
             Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
             int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
             if (EntityID == 0)
-                oEntity = new EdlDRO.Acreedores.enFacTypesEnt();
+                oEntity = new EdlDRO.Acreedores.cmFacTypesEnt();
             else
                 oEntity = oEntities.Where(x => x.FacTypeID == EntityID).Single();
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
@@ -48,7 +48,7 @@ namespace AppDRO
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlDRO.Acreedores.enFacTypesEnt oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.Name))
+                    foreach (EdlDRO.Acreedores.cmFacTypesEnt oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {

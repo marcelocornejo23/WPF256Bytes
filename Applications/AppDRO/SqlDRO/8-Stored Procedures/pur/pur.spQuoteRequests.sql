@@ -112,14 +112,15 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [pur].[QuoteRequests]
-				(StockID,InvTypeID,FacTypeID,SupplierID,
+				(StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,
 					LaboratoryID,PayTypeID,DaysExp,DocDate,Priority,
 					DiscFinc,DecPrice,Note,CreUser)
-				Select StockID,InvTypeID,FacTypeID,SupplierID,
+				Select StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,
 					LaboratoryID,PayTypeID,DaysExp,DocDate,Priority,
 					DiscFinc,DecPrice,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (StockID int,InvTypeID tinyint,FacTypeID int,
+					With (StockID int,InvTypeID tinyint,
+						FacTypeID int,FacItemID tinyint,
 						SupplierID int,LaboratoryID int,DecPrice tinyint,
 						PayTypeID tinyint,DaysExp int,
 						DocDate smalldatetime,Priority tinyint,
@@ -164,7 +165,8 @@ Begin
 			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int))
 			Update [pur].[QuoteRequests]
-				Set StockID=x.StockID,InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,
+				Set StockID=x.StockID,InvTypeID=x.InvTypeID,
+					FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
 					SupplierID=x.SupplierID,DecPrice=x.DecPrice,
 					LaboratoryID=x.LaboratoryID,PayTypeID=x.PayTypeID,
 					DaysExp=x.DaysExp,DocDate=x.DocDate,
@@ -172,7 +174,8 @@ Begin
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[QuoteRequests] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,StockID int,InvTypeID tinyint,FacTypeID int,
+					With (DocID int,StockID int,InvTypeID tinyint,
+						FacTypeID int,FacItemID tinyint,
 						SupplierID int,SuppPayID int,LaboratoryID int,
 						PayTypeID tinyint,DaysExp int,DecPrice tinyint,
 						DocDate smalldatetime,Priority tinyint,

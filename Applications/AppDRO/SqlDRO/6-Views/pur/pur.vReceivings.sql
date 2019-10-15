@@ -8,7 +8,7 @@ GO
 
 Create View [pur].[vReceivings]
 As
-	Select a.DocID,a.DocTyp,a.StockID,a.InvTypeID,a.FacTypeID,a.DocDate,
+	Select a.DocID,a.DocTyp,a.StockID,a.InvTypeID,a.FacTypeID,a.FacItemID,a.DocDate,
 		a.RemLet,a.RemPto,a.RemNum,a.InvLet,a.InvPto,a.InvNum,
 		a.Supplierid,a.SuppPayID,a.LaboratoryID,a.LogAgentID,
 		a.CarrierID,a.EventTypeID,a.Priority,

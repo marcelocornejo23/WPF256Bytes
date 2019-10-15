@@ -73,7 +73,7 @@ namespace AppDRO
                     obj.SuppPayID = oSupplier.SupplierID;
                     btnSearch.IsEnabled = true;
                 }
-                FacTypeID.IsEnabled = obj.SupplierID == 0 ? false : true;
+                FacTipoID.IsEnabled = obj.SupplierID == 0 ? false : true;
                 LaboratoryID.IsEnabled = obj.SupplierID == 0 ? false : true;
                 LogAgentID.IsEnabled = obj.SupplierID == 0 ? false : true;
             }
@@ -85,17 +85,29 @@ namespace AppDRO
                 obj.LaboratoryID = 0;
                 obj.LogAgentID = 0;
             }
-            FacTypeID.UpdList(obj.SupplierID, true, true);
+            FacTipoID.UpdList(obj.SupplierID, true, true);
             LaboratoryID.UpdList(obj.SupplierID, true);
             LogAgentID.UpdList(obj.SupplierID, true);
         }
+        #endregion
 
-        private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        #region FacTipoID
+        private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
-            if (FacTypeID.oEntity.AccAcrID != null)
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTypeID.oEntity.InvTypeID, true);
+                if (FacTipoID.oEntity.AccAcrID != null)
+                {
+                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTipoID.oEntity.InvTypeID, true);
+                }
+            }
+            else
+            {
+                if (String.IsNullOrEmpty(obj.FacTipoID))
+                {
+                    obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
+                }
             }
         }
         private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)

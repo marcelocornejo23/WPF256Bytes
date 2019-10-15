@@ -14,19 +14,20 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(2000),@Sql varchar(8000)
 		Set @Source='[sal].[vDocInvoices]'
-		Set @Columns='docid,doctyp,invtypeid,factypeid,doctypeid,doclet,doc,docpto,docnum,
-			trans,docdate,expdate,daysexp,daysval,
+		Set @Columns='docid,doctyp,invtypeid,factypeid,facitemid,doctypeid,doclet,doc,docpto,docnum,
+			trans,docdate,expdate,daysexp,discexp,findate,daysfin,discfin,
 			concepto,perserini,perserend,
-			CustomerID,CustPayID,paytypeid,customername,
+			CustomerID,CustPayID,paytypeid,paymethid,daysval,customername,
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
-			discountg,discfinc,cbtetipo,cai,caiexp,note,noteheader,notefooter,copies,
+			discountg,discfinc,spersonid,persale,perpaid,
+			cbtetipo,cai,caiexp,note,noteheader,notefooter,copies,
 			detourid,detour,complaintid,complaint,ticketid,ticket,stddocid,stddoc,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate,
 			gln,cuit,ivaname,paytypename,paymethname,address,postalcode,provincename,
 			obsadicionales1,obsadicionales2,obsadicionales3,
 			obsadicionales4,obsadicionales5,obsadicionales6,
-			spersonid,persale,perpaid,tmpnum'  
+			asocdocid,asocdoc,asocdoclet,asocdocpto,asocdocnum,asoccbtetipo,tmpnum'  
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

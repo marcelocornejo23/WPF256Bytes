@@ -114,14 +114,15 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [pur].[Orders]
-				(StockID,InvTypeID,FacTypeID,SupplierID,SuppPayID,
+				(StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
 					LaboratoryID,PayTypeID,DaysExp,DocDate,Priority,
 					Discount1,Discount2,DiscFinc,DecPrice,Note,CreUser)
-				Select StockID,InvTypeID,FacTypeID,SupplierID,SuppPayID,
+				Select StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
 					LaboratoryID,PayTypeID,DaysExp,DocDate,Priority,
 					Discount1,Discount2,DiscFinc,DecPrice,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (StockID int,InvTypeID tinyint,FacTypeID int,
+					With (StockID int,InvTypeID tinyint,
+						FacTypeID int,FacItemID tinyint,
 						SupplierID int,SuppPayID int,LaboratoryID int,
 						PayTypeID tinyint,DaysExp int,
 						DocDate smalldatetime,Priority tinyint,
@@ -167,7 +168,8 @@ Begin
 			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int))
 			Update [pur].[Orders]
-				Set StockID=x.StockID,InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,
+				Set StockID=x.StockID,InvTypeID=x.InvTypeID,
+					FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
 					SupplierID=x.SupplierID,SuppPayID=x.SuppPayID,
 					LaboratoryID=x.LaboratoryID,PayTypeID=x.PayTypeID,
 					DaysExp=x.DaysExp,DocDate=x.DocDate,
@@ -176,7 +178,8 @@ Begin
 					DecPrice=x.DecPrice,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Orders] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,StockID int,InvTypeID tinyint,FacTypeID int,
+					With (DocID int,StockID int,InvTypeID tinyint,
+						FacTypeID int,FacItemID tinyint,
 						SupplierID int,SuppPayID int,LaboratoryID int,
 						PayTypeID tinyint,DaysExp int,
 						DocDate smalldatetime,Priority tinyint,DecPrice tinyint,

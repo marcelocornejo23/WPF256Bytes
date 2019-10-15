@@ -30,6 +30,7 @@ CREATE TABLE [sal].[DispatchNotes](
 	[DocID] [gen].[DocID] IDENTITY(1,1) NOT NULL,
 	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[FacTypeID] [gen].[FacTypeID] NOT NULL,
+	[FacItemID] [gen].[FacItemID] NOT NULL,
 	[DocTypeID] [gen].[DocTypeID] NOT NULL,
 	[DocTyp] [gen].[DocTyp] NOT NULL default('RV'),
 	[DocLet] [gen].[DocLet] NOT NULL default('R'),

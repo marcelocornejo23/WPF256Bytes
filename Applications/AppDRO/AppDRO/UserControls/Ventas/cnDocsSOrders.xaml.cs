@@ -73,21 +73,23 @@ namespace AppDRO
                     obj.PayTypeID = 0;
                 }
                 LogAgentID.IsEnabled = obj.CustomerID == 0 ? false : true;
-                FacTypeID.UpdList(obj.CustomerID, true, true);
+                FacTipoID.UpdList(obj.CustomerID, true, true);
                 LogAgentID.UpdList(obj.CustomerID, true);
             }
         }
+        #endregion
 
-        private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        #region FacTipoID
+        private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Ventas.cmDocOrder obj = (EdlDRO.Ventas.cmDocOrder)_oEntContext;
-            if (FacTypeID.oEntity.AccAcrID != null)
+            if (FacTipoID.oEntity.AccAcrID != null)
             {
-                InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTypeID.oEntity.InvTypeID, true);
-                //PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayTypeID, true);
-                //PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayMethID, true);
+                InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTipoID.oEntity.InvTypeID, true);
+                //PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
+                //PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
 
-                obj.TemplateID = FacTypeID.oEntity.TemplateID;
+                obj.TemplateID = FacTipoID.oEntity.TemplateID;
                 switch (obj.FacTypeID)
                 {
                     case 1:
@@ -107,6 +109,10 @@ namespace AppDRO
                         break;
                 }
                 Template.Setup();
+                if (String.IsNullOrEmpty(obj.FacTipoID))
+                {
+                    obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
+                }
             }
         }
         private void LogAgentID_RaiseValueChanged(object sender, RoutedEventArgs e)

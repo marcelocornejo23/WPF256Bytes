@@ -111,17 +111,18 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [pur].[Receivings]
-				(StockID,InvTypeID,FacTypeID,SupplierID,SuppPayID,
+				(StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
 					LaboratoryID,LogAgentID,CarrierID,EventTypeID,DocDate,
 					RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,
 					StdID,StdCauseID,StdNote,Priority,Note,CreUser)
-				Select StockID,InvTypeID,FacTypeID,SupplierID,SuppPayID,
+				Select StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
 					LaboratoryID,LogAgentID,CarrierID,EventTypeID,DocDate,
 					RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,
 					StdID,StdCauseID,StdNote,
 					Priority,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (StockID int,InvTypeID tinyint,FacTypeID int,SupplierID int,
+					With (StockID int,InvTypeID tinyint,
+						FacTypeID int,FacItemID int,SupplierID int,
 						SuppPayID int,LaboratoryID int,LogAgentID int,CarrierID int,
 						EventTypeID int,DocDate smalldatetime,Priority int,
 						RemLet char(1),RemPto int,RemNum int,
@@ -167,7 +168,8 @@ Begin
 			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int))
 			Update [pur].[Receivings]
-				Set StockID=x.StockID,InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,
+				Set StockID=x.StockID,InvTypeID=x.InvTypeID,
+					FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
 					SupplierID=x.SupplierID,SuppPayID=x.SuppPayID,
 					LaboratoryID=x.LaboratoryID,LogAgentID=x.LogAgentID,
 					EventTypeID=x.EventTypeID,Priority=x.Priority,DocDate=x.DocDate,
@@ -178,7 +180,8 @@ Begin
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Receivings] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,StockID int,WareHID int,InvTypeID tinyint,FacTypeID int,
+					With (DocID int,StockID int,WareHID int,InvTypeID tinyint,
+						FacTypeID int,FacItemID tinyint,
 						SupplierID int,SuppPayID int,LaboratoryID int,LogAgentID int,
 						CarrierID int,EventTypeID int,DocDate smalldatetime,Priority int,
 						RemLet char(1),RemPto int,RemNum int,

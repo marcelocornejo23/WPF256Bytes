@@ -53,7 +53,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		If @EntityID=0
-			Select EntityID=0,a.FacTypeID,a.Name,
+			Select EntityID=0,a.FacTypeID,FacItemID=0,a.Name,
 				a.InvTypeID,InvTypeName=isnull(b.Name,''),
 				a.Active,IsDefault=0,OrdNum=0,
 				FacComID=0,PayTypeID=0,PayMethID=0,DaysVal=0,
@@ -72,7 +72,7 @@ Begin
 				From [sal].[FacTypes] a
 				Left Outer Join [sal].[InvTypes] b On a.InvTypeID=b.InvTypeID
 		Else
-			Select a.EntityID,a.FacTypeID,
+			Select a.EntityID,a.FacTypeID,a.FacItemID,
 				Name=case when a.Description<>'' then a.Description else isnull(b.Name,'') end,
 				InvTypeID=isnull(b.InvTypeID,0),InvTypeName=isnull(b.Name,''),
 				Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
@@ -127,14 +127,14 @@ Begin
 		Select a.EntityID,a.FacTypeID,FacTypeName=isnull(b.Name,''),a.Description,
 			Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
 			a.IsDefault,a.OrdNum,b.InvTypeID,
-			a.FacComID,d.PayTypeID,d.PayMethID,d.DaysVal,
+			a.FacComID,b.FacComRO,d.PayTypeID,d.PayMethID,d.DaysVal,
 			d.DaysExp,d.DiscExp,d.DaysFin,d.DiscFin,
 			d.FDiscount,d.DiscountG,
 			d.Discount1,d.Discount2,
-			a.FacAccID,e.ConceptoID,
+			a.FacAccID,b.FacAccRO,e.ConceptoID,
 			e.AccDeuID,e.AccDeuName,e.AccAcrID,e.AccAcrName,
-			a.FacDocID,f.DocTypeID,f.NoteDoc,f.InvCopies,f.InvCopDif,
-			a.FacSalID,g.SPersonID,g.PerSale,g.PerPaid,
+			a.FacDocID,b.FacDocRO,f.DocTypeID,f.NoteDoc,f.InvCopies,f.InvCopDif,
+			a.FacSalID,b.FacSalRO,g.SPersonID,g.PerSale,g.PerPaid,
 			b.StockID,b.CustInvID,b.CustPayID,b.TemplateID,
 			b.DecPrice,b.UniPrice,b.FixPrice,b.PurTypeID,
 			d.Discount3,d.Discount4,d.PListID,

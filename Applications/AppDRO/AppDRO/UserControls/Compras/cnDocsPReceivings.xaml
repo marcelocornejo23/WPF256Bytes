@@ -59,11 +59,11 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccLblTextBlock Grid.Row="0" Width="0"
                     Style="{DynamicResource LbvTextBlockStyle}"/>                
-                <dro:ccCboPFacTypesEnt Grid.Row="1" x:Name="FacTypeID" 
+                <dro:ccCboPFacTypesEnt Grid.Row="1" x:Name="FacTipoID" 
                     Key="Tipo de Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
                     valWidth="200" cntMargin="70,0,0,0" 
-                    RaiseValueChanged="FacTypeID_RaiseValueChanged"                     
+                    RaiseValueChanged="FacTipoID_RaiseValueChanged"                     
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboPInvTypesEnt Grid.Row="2" x:Name="InvTypeID" 
                     Key="Tipo de Compra:" cntTabOrder="1"

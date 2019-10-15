@@ -8,7 +8,7 @@ GO
 
 Create View [pur].[vOrders]
 As
-	Select a.docid,a.doctyp,a.stockid,a.invtypeid,a.factypeid,a.docdate,
+	Select a.docid,a.doctyp,a.stockid,a.invtypeid,a.factypeid,a.facitemid,a.docdate,
 		a.Supplierid,a.SuppPayid,a.LaboratoryID,a.Priority,
 		a.paytypeid,a.DaysExp,a.paymethid,a.daysval,a.DecPrice,
 		SupplierName=isnull(b.Name,''),

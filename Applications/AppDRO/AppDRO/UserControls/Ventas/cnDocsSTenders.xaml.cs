@@ -85,38 +85,44 @@ namespace AppDRO
                     obj.FacTypeID = 0;
                     obj.PayTypeID = 0;
                 }
-                FacTypeID.UpdList(obj.CustomerID, true, true);
+                FacTipoID.UpdList(obj.CustomerID, true, true);
             }
             else
             {
-                FacTypeID.UpdList(obj.CustomerID, true, false);
+                FacTipoID.UpdList(obj.CustomerID, true, false);
             }
         }
+        #endregion
 
-        private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        #region FacTipoID
+        private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             // REVISAR //
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 EdlDRO.Ventas.cmDocTender obj = (EdlDRO.Ventas.cmDocTender)_oEntContext;
-                if (FacTypeID.oEntity.AccAcrID != null)
+                if (FacTipoID.oEntity.AccAcrID != null)
                 {
-                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTypeID.oEntity.InvTypeID, true);
-                    PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayTypeID, true);
-                    //PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTypeID.oEntity.PayMethID, true);
-                    obj.DecPrice = obj.FacTypeID == 0 ? (int)3 : FacTypeID.oEntity.DecPrice;
-                    //obj.DruPrice = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.DruPrice;
-                    obj.UniPrice = obj.FacTypeID == 0 ? true : FacTypeID.oEntity.UniPrice;
-                    //obj.UtiPrice = obj.FacTypeID == 0 ? true : FacTypeID.oEntity.UtiPrice;
-                    //obj.EnabledPBase = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledPBase;
-                    //obj.EnabledDisc1 = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledDisc1;
-                    //obj.EnabledDisc2 = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledDisc2;
-                    //obj.EnabledPrice = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledPrice;
-                    //obj.EnabledPCost = obj.FacTypeID == 0 ? false : FacTypeID.oEntity.EnabledPCost;
-                    //obj.EnabledPUtil = obj.FacTypeID == 0 ? true : FacTypeID.oEntity.EnabledPUtil;
+                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTipoID.oEntity.InvTypeID, true);
+                    PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
+                    //PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
+                    obj.DecPrice = obj.FacTypeID == 0 ? (int)3 : FacTipoID.oEntity.DecPrice;
+                    //obj.DruPrice = obj.FacTypeID == 0 ? false : FacTipoID.oEntity.DruPrice;
+                    obj.UniPrice = obj.FacTypeID == 0 ? true : FacTipoID.oEntity.UniPrice;
+                    //obj.UtiPrice = obj.FacTypeID == 0 ? true : FacTipoID.oEntity.UtiPrice;
+                    //obj.EnabledPBase = obj.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPBase;
+                    //obj.EnabledDisc1 = obj.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc1;
+                    //obj.EnabledDisc2 = obj.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc2;
+                    //obj.EnabledPrice = obj.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPrice;
+                    //obj.EnabledPCost = obj.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPCost;
+                    //obj.EnabledPUtil = obj.FacTypeID == 0 ? true : FacTipoID.oEntity.EnabledPUtil;
                     obj.Detail.Update(x => x.DecPrice = obj.DecPrice);
                     SetdViewP();
                     SetdViewD();
+                }
+                if (String.IsNullOrEmpty(obj.FacTipoID))
+                {
+                    obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
                 }
             }
         }

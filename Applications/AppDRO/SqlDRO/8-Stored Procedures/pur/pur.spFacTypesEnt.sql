@@ -53,7 +53,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		If @EntityID=0
-			Select EntityID=0,a.FacTypeID,a.Name,
+			Select EntityID=0,a.FacTypeID,FacItemID=0,a.Name,
 				a.InvTypeID,InvTypeName=isnull(b.Name,''),
 				a.Active,IsDefault=0,OrdNum=0,
 				FacComID=0,PayTypeID=0,PayMethID=0,DaysVal=0,
@@ -68,7 +68,7 @@ Begin
 				From [pur].[FacTypes] a
 				Left Outer Join [pur].[InvTypes] b On a.InvTypeID=b.InvTypeID
 		Else
-			Select a.EntityID,a.FacTypeID,
+			Select a.EntityID,a.FacTypeID,a.FacItemID,
 				Name=case when a.Description<>'' then a.Description else isnull(b.Name,'') end,
 				InvTypeID=isnull(b.InvTypeID,0),InvTypeName=isnull(b.Name,''),
 				Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
@@ -112,10 +112,10 @@ Begin
 		Select a.EntityID,a.FacTypeID,FacTypeName=isnull(b.Name,''),a.Description,
 			Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
 			a.IsDefault,a.OrdNum,b.InvTypeID,
-			b.FacComID,d.PayTypeID,d.PayMethID,d.DaysVal,d.DaysExp,d.DiscExp,
+			a.FacComID,b.FacComRO,d.PayTypeID,d.PayMethID,d.DaysVal,d.DaysExp,d.DiscExp,
 			d.DaysFin,d.DiscFin,d.FDiscount,d.DiscountG,
 			d.Discount1,d.Discount2,
-			b.FacAccID,e.GciaTypeID,
+			a.FacAccID,b.FacAcrRO,e.GciaTypeID,
 			e.AccDeuID,e.AccDeuName,e.AccAcrID,AccAcrName,
 			b.StockID,b.TemplateID,b.DecPrice,b.UniPrice,
 			d.Discount3,d.Discount4

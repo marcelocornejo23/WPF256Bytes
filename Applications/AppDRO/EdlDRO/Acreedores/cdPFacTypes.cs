@@ -5,7 +5,7 @@ using System.Text;
 
 namespace EdlDRO.Acreedores
 {
-    public class enFacTypesEnt : EdlERP.Acreedores.enFacTypesEnt
+    public class cmFacTypesEnt : EdlERP.Acreedores.cmFacTypesEnt
     {
         #region Properties
         public int StockID { get; set; }

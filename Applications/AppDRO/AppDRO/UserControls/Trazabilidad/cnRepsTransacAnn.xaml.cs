@@ -48,7 +48,7 @@ namespace AppDRO
                         Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable dt0 = new Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable();
                         foreach (EdlDRO.Trazabilidad.rpTransacInfDet item in SortedList0)
                         {
-                            dt0.AdddtTransacInfDetRow(item.Doc, item.DocID, Wpf256.BaseHelper.StrZero(item.DocPto, 4),
+                            dt0.AdddtTransacInfDetRow(item.Doc, item.DocID, Wpf256.BaseHelper.StrZero(item.DocPto, 5),
                                 Wpf256.BaseHelper.StrZero(item.DocNum, 8), item.DocDate, item.TransNum,
                                 item.CreDate, item.Convenio, item.f_evento, item.h_evento, item.id_evento, item.evento, item.ErrMsg, item.State,
                                 Wpf256.BaseHelper.StrZero(item.OperadorID, 5, true), item.Operador, item.GLN, item.CUIT,

@@ -323,7 +323,7 @@ namespace EdlDRO.Ventas
             // Subdiario Ventas
             SubDiaID = 3;
             EntDate = DocDate;
-            EntDesc = Doc + DocLet + Edl256.Helper.StrZero(DocPto, 4) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(CustomerID, 5) + ") " + CustomerName;
+            EntDesc = Doc + DocLet + Edl256.Helper.StrZero(DocPto, 5) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(CustomerID, 5) + ") " + CustomerName;
             if (Doc != "" & Amount != 0)
             {
                 SetEntry(Doc, Amount, subtotal, TaxBook);

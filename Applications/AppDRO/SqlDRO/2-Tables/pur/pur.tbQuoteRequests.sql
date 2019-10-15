@@ -32,6 +32,7 @@ CREATE TABLE [pur].[QuoteRequests](
 	[StockID] [sto].[StockID] NOT NULL,
 	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[FacTypeID] [gen].[FacTypeID] NOT NULL,
+	[FacItemID] [gen].[FacItemID] NOT NULL,
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[SupplierID] [pur].[SupplierID] NOT NULL,
 	[LaboratoryID] [alf].[LaboratoryID] NOT NULL,

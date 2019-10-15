@@ -121,10 +121,10 @@ namespace SntDRO
                     }
                     oEntity.id_evento = dr["EventID"].ToString().Trim();
                     oEntity.n_remito = dr["RemLet"].ToString().Trim() == "" ? "" : dr["RemLet"].ToString().Trim() +
-                        Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["RemPto"]), 4) +
+                        Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["RemPto"]), 5) +
                         Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["RemNum"]), 8);
                     oEntity.n_factura = dr["InvLet"].ToString().Trim() == "" ? "" : dr["InvLet"].ToString().Trim() +
-                        Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["InvPto"]), 4) +
+                        Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["InvPto"]), 5) +
                         Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["InvNum"]), 8);
                     oEntity.gtin = dr["Gtin"].ToString().Trim();
                     oEntity.numero_serial = dr["SerialNum"].ToString().Trim();

@@ -65,12 +65,13 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccLblTextBlock Grid.Row="0" Width="0"
                     Style="{DynamicResource LbvTextBlockStyle}"/>
-                <local:ccCboSFacTypesEnt Grid.Row="1" x:Name="FacTypeID" 
+                <local:ccCboSFacTypesEnt Grid.Row="1" x:Name="FacTipoID" 
                     Key="Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
                     valWidth="165" 
                     cntMargin="0,0,0,0" lblWidth="60"
                     cboIsEnabledDoubleClickClearText="True"
+                    RaiseValueChanged="FacTipoID_RaiseValueChanged" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboSInvTypesEnt Grid.Row="2" x:Name="InvTypeID" 
                     Key="Tipo:" cntTabOrder="2"

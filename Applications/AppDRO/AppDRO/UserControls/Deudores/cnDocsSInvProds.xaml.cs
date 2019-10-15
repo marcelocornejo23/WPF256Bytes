@@ -60,7 +60,7 @@ namespace AppDRO
             }
             else
             {
-                FacTypeID.UpdList(obj.CustomerID, true, false);
+                FacTipoID.UpdList(obj.CustomerID, true, false);
             }
         }
         #endregion
@@ -109,13 +109,36 @@ namespace AppDRO
                 obj.FacTypeID = 0;
                 obj.PayTypeID = 0;
             }
-            FacTypeID.UpdList(obj.CustomerID, true, true);
+            FacTipoID.UpdList(obj.CustomerID, true, true);
             BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
             List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, Wpf256.bcApplication._UserLog);
             for (int i = 0; i < _Taxes.Count; i++)
             {
                 if (_Taxes[i].TaxTypeID == 3)
                     _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
+            }
+        }
+        #endregion
+
+        #region FacTipoID
+        private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            {
+                EdlDRO.Ventas.cmDocOrder obj = (EdlDRO.Ventas.cmDocOrder)_oEntContext;
+                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+                {
+                    //InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTipoID.oEntity.InvTypeID, true);
+                    //PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
+                    //PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
+                }
+                else
+                {
+                    if (String.IsNullOrEmpty(obj.FacTipoID))
+                    {
+                        obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
+                    }
+                }
             }
         }
         #endregion

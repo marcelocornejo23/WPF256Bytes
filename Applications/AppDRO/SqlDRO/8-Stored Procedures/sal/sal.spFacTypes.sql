@@ -47,7 +47,9 @@ Begin
 		Set @Source='[sal].[vFacTypes]'
 		Set @Columns='FacTypeID,Name,InvTypeID,InvTypeName,Active,Enabled,
 			upduser,upddate,creuser,credate,
-			FacComID,FacAccID,FacDocID,FacSalID,
+			FacComID,FacComRO,FacAccID,FacAccRO,
+			FacDocID,FacDocRO,FacSalID,FacSalRO,
+			FacExtID,FacExtRO,
 			PayTypeID,PayTypeName,PayMethID,PayMethName,DaysVal,
 			DaysExp,DiscExp,DaysFin,DiscFin,FDiscount,DiscountG,
 			DisCount1,Discount2,
@@ -93,15 +95,18 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[FacTypes]
 				(Name,Active,InvTypeID,CreUser,
+					FacComRO,FacAccRO,FacDocRO,FacSalRO,
 					FacComID,FacAccID,FacDocID,FacSalID,
 					StockID,CustInvID,CustPayID,TemplateID,
 					DecPrice,UniPrice,FixPrice,PurTypeID)
 				Select Name,Active,InvTypeID,@UserLog,
+					FacComRO,FacAccRO,FacDocRO,FacSalRO,
 					@FacComID,@FacAccID,@FacDocID,@FacSalID,
 					StockID,CustInvID,CustPayID,TemplateID,
 					DecPrice,UniPrice,FixPrice,PurTypeID
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),Active bit,InvTypeID tinyint,
+						FacComRO bit,FacAccRO bit,FacDocRO bit,FacSalRO bit,
 						StockID int,CustInvID int,CustPayID int,TemplateID int,
 						DecPrice smallmoney,UniPrice bit,FixPrice int,PurTypeID int)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
@@ -145,6 +150,8 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [sal].[FacTypes]
 				Set Name=x.Name,Active=x.Active,InvTypeID=x.InvTypeID,
+					FacComRO=x.FacComRO,FacAccRO=x.FacAccRO,
+					FacDocRO=x.FacDocRO,FacSalRO=x.FacSalRO,
 					FacComID=@FacComID,FacAccID=@FacAccID,
 					FacDocID=@FacDocID,FacSalID=@FacSalID,
 					UpdUser=@UserLog,UpdDate=GETDATE(),
@@ -156,6 +163,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (FacTypeID int,Name char(30),
 					Active bit,InvTypeID tinyint,
+					FacComRO bit,FacAccRO bit,FacDocRO bit,FacSalRO bit,
 					StockID int,CustInvID int,CustPayID int,TemplateID int,
 					DecPrice smallmoney,UniPrice bit,FixPrice int,PurTypeID int) x
 				Where a.FacTypeID=x.FacTypeID	
