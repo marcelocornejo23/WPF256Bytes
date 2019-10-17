@@ -12,7 +12,7 @@ As
 		Right('00'+Convert(varchar(3),b.DaysExp),3)+
 		Right('00'+Convert(varchar(2),b.PListID),2),
 		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
-		' - VTO: '+Convert(char(3),b.DaysExp)+' DIAS'+
+		' - VTO: '+str(b.DaysExp,3)+' DIAS'+
 		case when b.FDiscount=1 then ' - DTOFINC' else '' end+
 		case when b.PListID>0 then ' - LISTA '+Right('00'+Convert(varchar(2),b.PListID),2) else '' end+
 		' - '+rtrim(b.PayMethName),
