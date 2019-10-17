@@ -873,11 +873,6 @@
                         valBinding="true" lblWidth="140" 
                         valWidth="340" txtHeight="40"
                         Style="{DynamicResource genNoteHStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="NoteDoc" 
-                        cntTabOrder="18" Key="Disposicion de la Documentacion:"
-                        valBinding="true" lblWidth="140" 
-                        valWidth="340" txtHeight="40"
-                        Style="{DynamicResource genNoteHStyle}"/>
                     <cc:ccLblTextBox Grid.Row="7" x:Name="NoteDel" 
                         cntTabOrder="18" Key="Nota en Etiqueta de Despacho:"
                         valBinding="true" lblWidth="140" 

@@ -9,7 +9,6 @@ namespace EdlDRO
     public class cdCustomer : EdlERP.cmCustomer
     {
         #region Fields
-        private string _notedoc;
         private string _notedel;
         private int _atypeid;
         private string _gln;
@@ -22,11 +21,6 @@ namespace EdlDRO
         #endregion
 
         #region Properties
-        public string NoteDoc
-        {
-            get { return _notedoc; }
-            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
-        }
         public string NoteDel
         {
             get { return _notedel; }
