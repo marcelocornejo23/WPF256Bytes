@@ -124,10 +124,10 @@ namespace AppDRO
                     oEntity4.IdInt = 4;
                     oEntity4.Name = "EN EL REGISTRO DEL PRESUPUESTO";
                     val._oItems.Add(oEntity4);
-                    Edl256.edComboBox oEntity5 = new Edl256.edComboBox();
-                    oEntity5.IdInt = 5;
-                    oEntity5.Name = "EN EL REGISTRO DE LA LICITACION";
-                    val._oItems.Add(oEntity5);
+                    //Edl256.edComboBox oEntity5 = new Edl256.edComboBox();
+                    //oEntity5.IdInt = 5;
+                    //oEntity5.Name = "EN EL REGISTRO DE LA LICITACION";
+                    //val._oItems.Add(oEntity5);
                     val.SelectedValuePath = "IdInt";
                     val.DisplayMemberPath = "Name";
                 }

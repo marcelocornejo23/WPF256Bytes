@@ -80,7 +80,7 @@ Begin
 			cityid,cityname,citypostalcode,provcode,provincename,
 			schedule,note,upduser,upddate,creuser,credate,noteinv,supppayid,supppayname,
 			vacations,VacationsDateIni,VacationsDateEnd,
-			invprod,invtypeid,notedoc,atypeid,gln,glnactive,panelgroupid,
+			invprod,invtypeid,atypeid,gln,glnactive,panelgroupid,
 			paytypeid,paytypename,paymethid,paymethname,daysexp,
 			gciatypeid,accdeuid,accdeuname,accacrid,accacrname'			
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter

@@ -20,7 +20,6 @@ GO
 
 CREATE TABLE [pur].[FacCommercials](
 	[FacComID] [int] IDENTITY(1,1) NOT NULL,
-	[Name] [varchar](50) NOT NULL Default(''),
 	[PayTypeID] [acc].[PayTypeID] NOT NULL,
 	[PayMethID] [acc].[PayMethID] NOT NULL,
 	[DaysVal] [int] NOT NULL Default(0),

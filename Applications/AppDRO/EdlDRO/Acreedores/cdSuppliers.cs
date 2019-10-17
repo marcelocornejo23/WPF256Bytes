@@ -14,7 +14,6 @@ namespace EdlDRO
         private bool? _glnactive;
         private bool? _invprod;
         private int _invtypeid;
-        private string _notedoc;
         private int _panelgroupid;
         #endregion
 
@@ -44,11 +43,6 @@ namespace EdlDRO
             get { return _invtypeid; }
             set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
         }
-        public string NoteDoc
-        {
-            get { return _notedoc; }
-            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
-        }
         public int PanelGroupID
         {
             get { return _panelgroupid; }
@@ -57,8 +51,8 @@ namespace EdlDRO
         #endregion
 
         #region DroCommercials
-        public decimal Discount3 { get; set; }
-        public decimal Discount4 { get; set; }
+        public decimal Discount3;
+        public decimal Discount4;
         #endregion
     }
     #endregion
@@ -230,20 +224,20 @@ namespace EdlDRO
     #region rpSupplier
     public class rpSupplier : cdSupplier
     {
-        public int ProvinceID { get; set; }
-        public string SuppTypeName { get; set; }
-        public string ATypeName { get; set; }
-        public string IngBTypeName { get; set; }
+        public int ProvinceID;
+        public string SuppTypeName;
+        public string ATypeName;
+        public string IngBTypeName;
 
         #region FacCommercials
-        public int DaysVal { get; set; }
-        public decimal DiscExp { get; set; }
-        public int DaysFin { get; set; }
-        public decimal DiscFin { get; set; }
-        public bool? FDiscount { get; set; }
-        public decimal DiscountG { get; set; }
-        public decimal Discount1 { get; set; }
-        public decimal Discount2 { get; set; }
+        public int DaysVal;
+        public decimal DiscExp;
+        public int DaysFin;
+        public decimal DiscFin;
+        public bool? FDiscount;
+        public decimal DiscountG;
+        public decimal Discount1;
+        public decimal Discount2;
         #endregion
     }
     #endregion

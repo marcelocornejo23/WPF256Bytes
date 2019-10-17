@@ -20,7 +20,6 @@ GO
 
 CREATE TABLE [sal].[FacDocuments](
 	[FacDocID] [int] IDENTITY(1,1) NOT NULL,
-	[Name] [varchar](50) NOT NULL Default(''),
 	[DocTypeID] [gen].[DocTypeID] NOT NULL,
 	[NoteDoc] [gen].[Note] NOT NULL,
 	[InvCopies] [tinyint] NOT NULL Default(2),

@@ -75,30 +75,15 @@ namespace EdlDRO
         #endregion
 
         #region DroCommercials
-        private decimal _discount3;
-        private decimal _discount4;
-        private int _plistid;
-        public decimal Discount3
-        {
-            get { return _discount3; }
-            set { _discount3 = value; RaisePropertyChanged("Discount3"); }
-        }
-        public decimal Discount4
-        {
-            get { return _discount4; }
-            set { _discount4 = value; RaisePropertyChanged("Discount4"); }
-        }
-        public int PListID
-        {
-            get { return _plistid; }
-            set { _plistid = value; RaisePropertyChanged("PListID"); }
-        }
+        public decimal Discount3;
+        public decimal Discount4;
+        public int PListID;
         #endregion
 
         #region DroDocuments
-        public int RemCopies { get; set; }
-        public int RemCopDif { get; set; }
-        public bool FinPrice { get; set; }
+        public int RemCopies;
+        public int RemCopDif;
+        public bool FinPrice;
         #endregion
     }
     #endregion
@@ -275,24 +260,24 @@ namespace EdlDRO
     #region rpCustomer
     public class rpCustomer : cdCustomer
     {
-        public string SPersonName { get; set; }
-        public string PListName { get; set; }
-        public string GciaTypeName { get; set; }
-        public string IngBTypeName { get; set; }
-        public string SManagerName { get; set; }
-        public string AManagerName { get; set; }
-        public string CustTypeName { get; set; }
-        public string ATypeName { get; set; }
+        public string SPersonName;
+        public string PListName;
+        public string GciaTypeName;
+        public string IngBTypeName;
+        public string SManagerName;
+        public string AManagerName;
+        public string CustTypeName;
+        public string ATypeName;
 
         #region FacCommercials
-        public int DaysVal { get; set; }
-        public decimal DiscExp { get; set; }
-        public int DaysFin { get; set; }
-        public decimal DiscFin { get; set; }
-        public bool FDiscount { get; set; }
-        public decimal DiscountG { get; set; }
-        public decimal Discount1 { get; set; }
-        public decimal Discount2 { get; set; }
+        public int DaysVal;
+        public decimal DiscExp;
+        public int DaysFin;
+        public decimal DiscFin;
+        public bool FDiscount;
+        public decimal DiscountG;
+        public decimal Discount1;
+        public decimal Discount2;
         #endregion
     }
     #endregion
