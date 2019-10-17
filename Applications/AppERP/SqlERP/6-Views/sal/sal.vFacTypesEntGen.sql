@@ -34,7 +34,7 @@ GO
 Create View [sal].[vFacTypesEntPayTypeDaysExp]
 As
 	Select FilterID=Right('00'+Convert(varchar(2),b.PayTypeID),2)+
-		Right('00'+Convert(varchar(3),b.DaysExp),3)+
+		Right('00'+str(b.DaysExp,3),3)+
 		Convert(char(1),b.FDiscount),
 		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
 		' - VTO: '+Convert(char(3),b.DaysExp)+' DIAS'+
@@ -133,7 +133,7 @@ As
 	Select FilterID=Right('00000'+Convert(varchar(5),a.FacComID),5)+
 		Right('00'+Convert(varchar(2),b.PayTypeID),2)+
 		Right('00'+Convert(varchar(2),b.PayMethID),2)+
-		Right('00'+Convert(varchar(3),b.DaysExp),3),
+		Right('00'+str(b.DaysExp,3),3),
 		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
 		' - VTO: '+Convert(char(3),b.DaysExp)+' DIAS'+
 		case when b.FDiscount=1 then ' - DTOFINC' else '' end+

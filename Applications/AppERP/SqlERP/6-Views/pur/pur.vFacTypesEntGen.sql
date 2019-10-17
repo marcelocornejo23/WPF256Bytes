@@ -33,7 +33,7 @@ As
 		Right('00'+Convert(varchar(2),b.PayMethID),2)+
 		Right('00'+Convert(varchar(3),b.DaysExp),3),
 		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
-		' - VTO: '+Convert(char(3),b.DaysExp)+' DIAS'+
+		' - VTO: '+str(b.DaysExp,3)+' DIAS'+
 		' - '+rtrim(b.PayMethName),
 		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
 		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
@@ -51,7 +51,7 @@ As
 		Right('00'+Convert(varchar(3),b.DaysExp),3)+
 		Convert(char(1),b.FDiscount),
 		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
-		' - VTO: '+Convert(char(3),b.DaysExp)+' DIAS',
+		' - VTO: '+str(b.DaysExp,3)+' DIAS',
 		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
 		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
 	From [pur].[FacTypesEnt] a
@@ -87,7 +87,7 @@ GO
 
 Create View [pur].[vFacTypesEntDaysExp]
 As
-	Select b.DaysExp,Name='PLAZO: '+Convert(char(3),b.DaysExp)+' DIAS',
+	Select b.DaysExp,Name='PLAZO: '+str(b.DaysExp,3)+' DIAS',
 		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
 		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
 	From [pur].[FacTypesEnt] a
