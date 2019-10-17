@@ -215,18 +215,17 @@ namespace Wpf256
                             tbStateRefresh();
                             windowRefresh = true;
                         }
-                        if (_IsCnDocs)
+                    }
+                    if (_IsCnDocs)
+                    {
+                        bool itemClosed = Wpf256.InpcHelper.GetValuePropertyBool(_oEntContext, "Closed");
+                        if (!_ItemEnable != itemClosed)
                         {
-                            bool itemClosed = Wpf256.InpcHelper.GetValuePropertyBool(_oEntContext, "Closed");
-                            if (!_ItemEnable != itemClosed)
-                            {
-                                _ItemEnable = !itemClosed;
-                                windowRefresh = true;
-                            }
+                            _ItemEnable = !itemClosed;
+                            windowRefresh = true;
                         }
                     }
-                    // actualiza el boton tbEnable si cambio el valor de Enabled
-                    if (cntAllowBtnDelete)
+                    else
                     {
                         bool itemEnable = Wpf256.InpcHelper.GetValuePropertyBool(_oEntContext, "Enabled");
                         if (_ItemEnable != itemEnable)
@@ -278,10 +277,13 @@ namespace Wpf256
                     ItemCount = _oBrl.GetData(_oEntCollection, Condition, bcApplication._UserLog);
                     if (ItemCount == 0)
                         Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVO NINGUN REGISTRO QUE COINCIDA CON LOS PARAMETROS DE BUSQUEDA INGRESADOS");
-                    else if (ItemCount > 1)
+                    else
                     {
-                        _oEntCollection = Wpf256.InpcHelper.SortObj(_oEntCollection, cntQueryOrder);
-                        QueryShow(ItemCount);
+                        if (ItemCount > 1)
+                        {
+                            _oEntCollection = Wpf256.InpcHelper.SortObj(_oEntCollection, cntQueryOrder);
+                            QueryShow(ItemCount);
+                        }
                     }
                 }
             }

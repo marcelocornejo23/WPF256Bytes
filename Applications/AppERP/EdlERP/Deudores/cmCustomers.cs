@@ -345,24 +345,24 @@ namespace EdlERP
         #endregion
 
         #region FacAccounting
-        public string AccDeuID { get; set; }
-        public string AccDeuName { get; set; }
-        public string AccAcrID { get; set; }
-        public string AccAcrName { get; set; }
+        public string AccDeuID;
+        public string AccDeuName;
+        public string AccAcrID;
+        public string AccAcrName;
         #endregion
 
         #region FacCommissions
-        public int SPersonID { get; set; }
-        public decimal PerSale { get; set; }
-        public decimal PerPaid { get; set; }
+        public int SPersonID;
+        public decimal PerSale;
+        public decimal PerPaid;
         #endregion
 
         #region FacCommercials
-        public int PayTypeID { get; set; }
-        public string PayTypeName { get; set; }
-        public int PayMethID { get; set; }
-        public string PayMethName { get; set; }
-        public int DaysExp { get; set; }
+        public int PayTypeID;
+        public string PayTypeName;
+        public int PayMethID;
+        public string PayMethName;
+        public int DaysExp;
         #endregion
     }
     #endregion
@@ -506,20 +506,20 @@ namespace EdlERP
     #region rpCustomer
     public class rpCustomer: cmCustomer
     {
-        public int ProvinceID { get; set; }
-        public string CustTypeName { get; set; }
-        public string GciaTypeName { get; set; }
-        public string IngBTypeName { get; set; }
+        public int ProvinceID;
+        public string CustTypeName;
+        public string GciaTypeName;
+        public string IngBTypeName;
 
         #region FacCommercials
-        public int DaysVal { get; set; }
-        public decimal DiscExp { get; set; }
-        public int DaysFin { get; set; }
-        public decimal DiscFin { get; set; }
-        public bool FDiscount { get; set; }
-        public decimal DiscountG { get; set; }
-        public decimal Discount1 { get; set; }
-        public decimal Discount2 { get; set; }
+        public int DaysVal;
+        public decimal DiscExp;
+        public int DaysFin;
+        public decimal DiscFin;
+        public bool FDiscount;
+        public decimal DiscountG;
+        public decimal Discount1;
+        public decimal Discount2;
         #endregion
     }
     #endregion

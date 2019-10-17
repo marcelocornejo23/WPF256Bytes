@@ -20,7 +20,6 @@ GO
 
 CREATE TABLE [sal].[FacCommissions](
 	[FacSalID] [int] IDENTITY(1,1) NOT NULL,
-	[Name] [varchar](50) NOT NULL Default(''),
 	[SPersonID] [sal].[SPersonID] NOT NULL default(0),
 	[PerSale] [smallmoney] NOT NULL default(0),
 	[PerPaid] [smallmoney] NOT NULL default(0),

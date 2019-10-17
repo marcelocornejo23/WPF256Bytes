@@ -141,20 +141,19 @@ namespace AppERP
         }
         #endregion
 
-        #region FacTypeID
-        private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        #region FacTipoID
+        private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlERP.Acreedores.cmDocInvDocs obj = (EdlERP.Acreedores.cmDocInvDocs)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                if (FacTipoID.oEntity.AccAcrID != null)
+                if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
                 {
-                    obj.AccDeuID = FacTipoID.oEntity.AccDeuID;
-                    obj.AccDeuName = FacTipoID.oEntity.AccDeuName;
                     obj.AccAcrID = FacTipoID.oEntity.AccAcrID;
                     obj.AccAcrName = FacTipoID.oEntity.AccAcrName;
+                    obj.AccDeuID = FacTipoID.oEntity.AccDeuID;
+                    obj.AccDeuName = FacTipoID.oEntity.AccDeuName;
                     obj.GciaTypeID = FacTipoID.oEntity.GciaTypeID;
-                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTipoID.oEntity.InvTypeID, true);
 
                     obj.DiscountG = FacTipoID.oEntity.DiscountG;
                     obj.PayTypeID = FacTipoID.oEntity.PayTypeID;
@@ -166,6 +165,8 @@ namespace AppERP
                     obj.DiscFin = FacTipoID.oEntity.DiscFin;
                     obj.ExpDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysExp);
                     obj.FinDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysExp : FacTipoID.oEntity.DaysFin);
+
+                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTipoID.oEntity.InvTypeID, true);
                     PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
                     PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
                     obj.UpdEntry();

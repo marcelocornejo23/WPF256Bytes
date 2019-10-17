@@ -93,13 +93,20 @@ namespace AppERP
 
         public override void ValueChanged(object sender, RoutedEventArgs e)
         {
-            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-            string EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? "" : val.SelectedValue.ToString();
-            if (EntityID == "")
-                oEntity = new EdlERP.Deudores.cmFacTypesEnt();
-            else
-                oEntity = oEntities.Where(x => x.FacTipoID == EntityID).Single();
-            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                string EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? "" : val.SelectedValue.ToString();
+                if (EntityID == "")
+                    oEntity = new EdlERP.Deudores.cmFacTypesEnt();
+                else
+                    oEntity = oEntities.Where(x => x.FacTipoID == EntityID).Single();
+                RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
         }
         #endregion
 

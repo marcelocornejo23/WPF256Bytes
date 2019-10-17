@@ -44,7 +44,7 @@
     <Style x:Key="DocsWindowStyle" TargetType="my:bcChildWindow">
         <Style.Triggers>
             <Trigger Property="cntItemEnable" Value="False">
-                <Setter Property="Background" Value="LightGray"/>
+                <Setter Property="Background" Value="SlateGray"/>
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -58,7 +58,7 @@
                     <Condition Property="cntItemActive" Value="False" />
                     <Condition Property="cntItemEnable" Value="True" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Background" Value="SlateGray"/>
+                <Setter Property="Background" Value="LightGray"/>
             </MultiTrigger>
         </Style.Triggers>
     </Style>    

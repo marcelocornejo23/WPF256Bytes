@@ -20,7 +20,6 @@ GO
 
 CREATE TABLE [pur].[FacAccounting](
 	[FacAccID] [int] IDENTITY(1,1) NOT NULL,
-	[Name] [varchar](50) NOT NULL Default(''),
 	[GciaTypeID] [tinyint] NOT NULL,
 	[AccDeuID] [acc].[AccountID] NOT NULL,
 	[AccAcrID] [acc].[AccountID] NOT NULL,

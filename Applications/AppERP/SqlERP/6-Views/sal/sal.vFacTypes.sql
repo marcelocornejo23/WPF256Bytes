@@ -1,4 +1,34 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vFacTypes' and type='v')
+﻿IF EXISTS(SELECT 1 from sys.views where name='vFacCommercials' and type='v')
+	DROP VIEW [sal].[vFacCommercials]
+GO
+
+Create View [sal].[vFacCommercials]
+As
+	Select a.FacComID,a.PayTypeID,PayTypeName=isnull(b.Name,''),
+		a.PayMethID,PayMethName=isnull(c.Name,''),a.DaysVal,
+		a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,a.FDiscount,a.DiscountG,
+		a.Discount1,a.Discount2,a.UpdUser,a.UpdDate,a.CreUser,a.CreDate
+		From [sal].[FacCommercials] a
+		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
+		Left Outer Join [acc].[PaymentMethods] c On a.PayMethID=c.PayMethID
+GO
+
+IF EXISTS(SELECT 1 from sys.views where name='vFacAccounting' and type='v')
+	DROP VIEW [sal].[vFacAccounting]
+GO
+
+Create View [sal].[vFacAccounting]
+As
+	Select a.FacAccID,a.ConceptoID,
+		a.AccDeuID,AccDeuName=isnull(b.Name,''),
+		a.AccAcrID,AccAcrName=isnull(c.Name,''),
+		a.UpdUser,a.UpdDate,a.CreUser,a.CreDate
+		From [sal].[FacAccounting] a
+		Left Outer Join [acc].[Accounts] b On a.AccDeuID=b.AccountID
+		Left Outer Join [acc].[Accounts] c On a.AccAcrID=c.AccountID
+GO
+
+IF EXISTS(SELECT 1 from sys.views where name='vFacTypes' and type='v')
 	DROP VIEW [sal].[vFacTypes]
 GO
 
@@ -22,36 +52,6 @@ As
 		Left Outer Join [sal].[vFacAccounting] d On a.FacAccID=d.FacAccID
 		Left Outer Join [sal].[FacDocuments] e On a.FacDocID=e.FacDocID
 		Left Outer Join [sal].[FacCommissions] f On a.FacSalID=f.FacSalID
-GO
-
-IF EXISTS(SELECT 1 from sys.views where name='vFacCommercials' and type='v')
-	DROP VIEW [sal].[vFacCommercials]
-GO
-
-Create View [sal].[vFacCommercials]
-As
-	Select a.FacComID,a.Name,a.PayTypeID,PayTypeName=isnull(b.Name,''),
-		a.PayMethID,PayMethName=isnull(c.Name,''),a.DaysVal,
-		a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,a.FDiscount,a.DiscountG,
-		a.Discount1,a.Discount2,a.UpdUser,a.UpdDate,a.CreUser,a.CreDate
-		From [sal].[FacCommercials] a
-		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
-		Left Outer Join [acc].[PaymentMethods] c On a.PayMethID=c.PayMethID
-GO
-
-IF EXISTS(SELECT 1 from sys.views where name='vFacAccounting' and type='v')
-	DROP VIEW [sal].[vFacAccounting]
-GO
-
-Create View [sal].[vFacAccounting]
-As
-	Select a.FacAccID,a.Name,a.ConceptoID,
-		a.AccDeuID,AccDeuName=isnull(b.Name,''),
-		a.AccAcrID,AccAcrName=isnull(c.Name,''),
-		a.UpdUser,a.UpdDate,a.CreUser,a.CreDate
-		From [sal].[FacAccounting] a
-		Left Outer Join [acc].[Accounts] b On a.AccDeuID=b.AccountID
-		Left Outer Join [acc].[Accounts] c On a.AccAcrID=c.AccountID
 GO
 
 IF EXISTS(SELECT 1 from sys.views where name='vFacTypesDef' and type='v')

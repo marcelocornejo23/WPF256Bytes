@@ -308,6 +308,8 @@
     <None Include="0-Scripts Copados\TipodeFacturaporDefault.sql" />
     <None Include="4-Triggers Foreing Key\sal\sal.trFacTypesEnt.sql" />
     <None Include="4-Triggers Foreing Key\pur\pur.trFacTypesEnt.sql" />
+    <None Include="6-Views\pur\pur.vFacTypesEntGen.sql" />
+    <None Include="6-Views\sal\sal.vFacTypesEntGen.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
