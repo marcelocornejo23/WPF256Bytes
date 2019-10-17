@@ -10,9 +10,9 @@ As
 		a.doclet,a.doc,a.docpto,a.docnum,a.trans,
 		a.docdate,a.expdate,a.findate,a.concepto,a.perserini,a.perserend,
 		daysexp=case when a.docdate is not null and a.expdate is not null 
-			then datediff(dd,a.expdate,a.docdate) else 0 end,
+			then datediff(dd,a.docdate,a.expdate) else 0 end,
 		daysfin=case when a.docdate is not null and a.findate is not null 
-			then datediff(dd,a.findate,a.docdate) else 0 end,
+			then datediff(dd,a.docdate,a.findate) else 0 end,
 		a.customerid,a.custpayid,a.SPersonID,a.PerSale,a.PerPaid,
 		a.paytypeid,a.paymethid,a.daysval,a.discexp,a.discfin,
 		CustomerName=isnull(b.Name,''),

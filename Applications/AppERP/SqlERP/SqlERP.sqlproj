@@ -310,6 +310,8 @@
     <None Include="4-Triggers Foreing Key\pur\pur.trFacTypesEnt.sql" />
     <None Include="6-Views\pur\pur.vFacTypesEntGen.sql" />
     <None Include="6-Views\sal\sal.vFacTypesEntGen.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spFacTypesEntGen.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacTypesEntGen.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

@@ -48,6 +48,7 @@
     <Compile Include="Acreedores\cmPAccountManagement.cs" />
     <Compile Include="Acreedores\cmPAccounts.cs" />
     <Compile Include="Acreedores\cmPDocInvDocs.cs" />
+    <Compile Include="General\cmFacTypesEntGen.cs" />
     <Compile Include="Acreedores\cmPPayments.cs" />
     <Compile Include="Acreedores\cmPDocPayments.cs" />
     <Compile Include="Acreedores\cmPAccountControl.cs" />

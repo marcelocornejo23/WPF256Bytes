@@ -17,21 +17,29 @@ GO
 
 Create View [pur].[vFacTypesEntGeneral]
 As
-	Select FacTypeID,FacComID,FacAccID,FacExtID,Items=count(EntityID)
-	From [pur].[FacTypesEnt]
-	Group By FacTypeID,FacComID,FacAccID,FacExtID
+	Select a.FacTypeID,a.FacComID,a.FacAccID,a.FacExtID,
+		ItemsA=sum(case when b.Active=0 then 0 else 1 end),
+		ItemsI=sum(case when b.Active=1 then 0 else 1 end)
+	From [pur].[FacTypesEnt] a
+	Left Outer Join [pur].[Suppliers] b On a.EntityID=b.SupplierID
+	Group By a.FacTypeID,a.FacComID,a.FacAccID,a.FacExtID
 	Having count(EntityID)>0
 GO
 
 Create View [pur].[vFacTypesEntCommercials]
 As
-	Select a.FacComID,b.PayTypeID,b.PayMethID,b.DaysExp,
-		Name=rtrim(b.PayTypeName)+
+	Select FilterID=Right('00000'+Convert(varchar(5),a.FacComID),5)+
+		Right('00'+Convert(varchar(2),b.PayTypeID),2)+
+		Right('00'+Convert(varchar(2),b.PayMethID),2)+
+		Right('00'+Convert(varchar(3),b.DaysExp),3),
+		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
 		' - VTO: '+Convert(char(3),b.DaysExp)+' DIAS'+
 		' - '+rtrim(b.PayMethName),
-		Items=count(a.EntityID)
+		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
+		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
 	From [pur].[FacTypesEnt] a
 	Left Outer Join [pur].[vFacCommercials] b On a.FacComID=b.FacComID
+	Left Outer Join [pur].[Suppliers] c On a.EntityID=c.SupplierID
 	Group By a.FacComID,b.PayTypeID,b.PayTypeName,
 		b.PayMethID,b.PayMethName,b.DaysExp
 	Having count(EntityID)>0
@@ -39,55 +47,68 @@ GO
 
 Create View [pur].[vFacTypesEntPayTypeDaysExp]
 As
-	Select b.PayTypeID,b.DaysExp,b.FDiscount,
-		Name=rtrim(b.PayTypeName)+
+	Select FilterID=Right('00'+Convert(varchar(2),b.PayTypeID),2)+
+		Right('00'+Convert(varchar(3),b.DaysExp),3)+
+		Convert(char(1),b.FDiscount),
+		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
 		' - VTO: '+Convert(char(3),b.DaysExp)+' DIAS',
-		Items=count(a.EntityID)
+		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
+		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
 	From [pur].[FacTypesEnt] a
 	Left Outer Join [pur].[vFacCommercials] b On a.FacComID=b.FacComID
+	Left Outer Join [pur].[Suppliers] c On a.EntityID=c.SupplierID
 	Group By b.PayTypeID,b.PayTypeName,b.DaysExp,b.FDiscount
 	Having count(EntityID)>0
 GO
 
 Create View [pur].[vFacTypesEntPayType]
 As
-	Select b.PayTypeID,Name=rtrim(b.PayTypeName),
-		Items=count(a.EntityID)
+	Select b.PayTypeID,Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end,
+		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
+		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
 	From [pur].[FacTypesEnt] a
 	Left Outer Join [pur].[vFacCommercials] b On a.FacComID=b.FacComID
+	Left Outer Join [pur].[Suppliers] c On a.EntityID=c.SupplierID
 	Group By b.PayTypeID,b.PayTypeName
 	Having count(EntityID)>0
 GO
 
 Create View [pur].[vFacTypesEntPayMeth]
 As
-	Select b.PayMethID,Name=rtrim(b.PayMethName),
-		Items=count(a.EntityID)
+	Select b.PayMethID,Name=case when rtrim(b.PayMethName)='' then 'SIN DEFINIR' else + rtrim(b.PayMethName) end,
+		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
+		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
 	From [pur].[FacTypesEnt] a
 	Left Outer Join [pur].[vFacCommercials] b On a.FacComID=b.FacComID
+	Left Outer Join [pur].[Suppliers] c On a.EntityID=c.SupplierID
 	Group By b.PayMethID,b.PayMethName
 	Having count(EntityID)>0
 GO
 
 Create View [pur].[vFacTypesEntDaysExp]
 As
-	Select Name='PLAZO: '+Convert(char(3),b.DaysExp)+' DIAS',
-		b.DaysExp,
-		Items=count(a.EntityID)
+	Select b.DaysExp,Name='PLAZO: '+Convert(char(3),b.DaysExp)+' DIAS',
+		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
+		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
 	From [pur].[FacTypesEnt] a
 	Left Outer Join [pur].[vFacCommercials] b On a.FacComID=b.FacComID
+	Left Outer Join [pur].[Suppliers] c On a.EntityID=c.SupplierID
 	Group By b.DaysExp
 	Having count(EntityID)>0
 GO
 
 Create View [pur].[vFacTypesEntAccounting]
 As
-	Select a.FacAccID,b.AccDeuID,b.AccAcrID,
-		Name=rtrim(b.AccDeuName)+' - '+rtrim(b.AccAcrName)+
-		' - GCIA: '+Convert(char(3),b.GciaTypeID),
-		Items=count(a.EntityID)
+	Select FilterID=Right('00000'+Convert(varchar(5),a.FacAccID),5)+
+		b.AccAcrID+b.AccDeuID,
+		Name=rtrim(b.AccAcrName)+
+		' - GCIA: '+Convert(char(3),b.GciaTypeID)+
+		' - '+rtrim(b.AccDeuName),
+		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
+		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
 	From [pur].[FacTypesEnt] a
 	Left Outer Join [pur].[vFacAccounting] b On a.FacAccID=b.FacAccID
+	Left Outer Join [pur].[Suppliers] c On a.EntityID=c.SupplierID
 	Group By a.FacAccID,b.GciaTypeID,
 		b.AccDeuID,b.AccDeuName,b.AccAcrID,b.AccAcrName
 	Having count(EntityID)>0

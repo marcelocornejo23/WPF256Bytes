@@ -15,9 +15,9 @@ As
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
 		daysexp=case when a.recdate is not null and a.expdate is not null 
-			then datediff(dd,a.expdate,a.recdate) else 0 end,
+			then datediff(dd,a.recdate,a.expdate) else 0 end,
 		daysfin=case when a.recdate is not null and a.findate is not null 
-			then datediff(dd,a.findate,a.recdate) else 0 end,
+			then datediff(dd,a.recdate,a.findate) else 0 end,
 		a.amount,a.amountgrav,a.amountngra,a.amountiva,a.ivatasas,
 		a.amountpiva,a.amountpibr,a.amountpmun,a.amountiint,
 		a.amountotri,a.amountifac,a.discountg,a.discfinc,

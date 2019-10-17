@@ -17,7 +17,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(1000),@Sql varchar(4000)
 		Set @Source='[sal].[FacCommissions]'
-		Set @Columns='FacSalID,name,SPersonID,persale,perpaid,
+		Set @Columns='FacSalID,SPersonID,persale,perpaid,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

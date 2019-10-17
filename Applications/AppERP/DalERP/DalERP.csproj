@@ -44,6 +44,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Acreedores\daPFacTypesEntGen.cs" />
     <Compile Include="Acreedores\daSupplierGroupsAccess.cs" />
     <Compile Include="Acreedores\daPAccountManagement.cs" />
     <Compile Include="Acreedores\daPAdmDocTypes.cs" />
@@ -81,6 +82,7 @@
     <Compile Include="Contabilidad\daTaxTypes.cs" />
     <Compile Include="Contabilidad\daAppFiles.cs" />
     <Compile Include="Deudores\daCustomerGroups.cs" />
+    <Compile Include="Deudores\daSFacTypesEntGen.cs" />
     <Compile Include="Deudores\daSAccountControl.cs" />
     <Compile Include="Deudores\daSAccountManagement.cs" />
     <Compile Include="Deudores\daSAdmDocTypes.cs" />
