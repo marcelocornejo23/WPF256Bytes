@@ -123,21 +123,19 @@ namespace AppDRO
         #region FacTipoID
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
+            EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                EdlDRO.Ventas.cmDocOrder obj = (EdlDRO.Ventas.cmDocOrder)_oEntContext;
-                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+                obj.AccAcrID = FacTipoID.oEntity.AccAcrID;
+                obj.AccAcrName = FacTipoID.oEntity.AccAcrName;
+                obj.AccDeuID = FacTipoID.oEntity.AccDeuID;
+                obj.AccDeuName = FacTipoID.oEntity.AccDeuName;
+            }
+            else
+            {
+                if (String.IsNullOrEmpty(obj.FacTipoID))
                 {
-                    //InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTipoID.oEntity.InvTypeID, true);
-                    //PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
-                    //PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
-                }
-                else
-                {
-                    if (String.IsNullOrEmpty(obj.FacTipoID))
-                    {
-                        obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
-                    }
+                    obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
                 }
             }
         }

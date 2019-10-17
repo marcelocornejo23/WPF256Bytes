@@ -137,6 +137,7 @@
     <Compile Include="CustomControls\Deudores\cboAccountsManagers.cs" />
     <Compile Include="CustomControls\Deudores\cboSalesManagers.cs" />
     <Compile Include="CustomControls\Deudores\cboSFacTypes.cs" />
+    <Compile Include="CustomControls\Deudores\cboFixPrices.cs" />
     <Compile Include="CustomControls\Deudores\cboSLogAgents.cs" />
     <Compile Include="CustomControls\General\cboColdTypes.cs" />
     <Compile Include="CustomControls\Logistica\cboBoxes.cs" />

@@ -44,7 +44,7 @@ Begin
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
 			SPersonID=x.SPersonID,SPersonName=isnull(w.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Invoices] x On a.DocID=x.DocID
@@ -78,7 +78,7 @@ Begin
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
 			SPersonID=b.SPersonID,SPersonName=isnull(w.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
@@ -107,7 +107,7 @@ Begin
 			SubAccount='',CustTypeName=isnull(d.Name,''),
 			SPersonID=b.SPersonID,SPersonName=isnull(w.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Payments] x On a.DocID=x.DocID
@@ -158,7 +158,7 @@ Begin
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
 			SPersonID=x.SPersonID,SPersonName=isnull(w.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Invoices] x On a.DocID=x.DocID
@@ -192,7 +192,7 @@ Begin
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
 			SPersonID=b.SPersonID,SPersonName=isnull(w.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
@@ -221,7 +221,7 @@ Begin
 			SubAccount='',CustTypeName=isnull(d.Name,''),
 			SPersonID=b.SPersonID,SPersonName=isnull(w.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Payments] x On a.DocID=x.DocID
@@ -265,7 +265,7 @@ Begin
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
 			SPersonID=x.SPersonID,SPersonName=isnull(w.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Invoices] x On a.DocID=x.DocID
@@ -295,7 +295,7 @@ Begin
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
 			SPersonID=x.SPersonID,SPersonName=isnull(w.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Invoices] x On a.DocID=x.DocID
@@ -321,7 +321,7 @@ Begin
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
 			SPersonID=b.SPersonID,SPersonName=isnull(w.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
@@ -346,7 +346,7 @@ Begin
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
 			SPersonID=b.SPersonID,SPersonName=isnull(w.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Payments] x On a.DocID=x.DocID
@@ -390,7 +390,7 @@ Return
 			AmountSal=sum(case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc-a.AmountPay-a.AmountPan else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end)
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Invoices] x On a.DocID=x.DocID
@@ -418,7 +418,7 @@ Return
 			AmountSal=sum(case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc-a.AmountPay-a.AmountPan else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end)
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
@@ -445,7 +445,7 @@ Return
 			SPersonID=b.SPersonID,SPersonName=isnull(w.name,''),
 			AmountSal=sum((a.AmountDoc-a.AmountPay-a.AmountPan)*-1)
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[Payments] x On a.DocID=x.DocID

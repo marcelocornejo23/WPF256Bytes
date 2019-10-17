@@ -78,7 +78,7 @@ Begin
 			phone,fax,contact,schedule,note,upduser,upddate,creuser,credate,ownchecks,
 			vacations,vacationsdateini,vacationsdateend,noteinv,custpayid,custpayname,
 			limcredctr,limcredinv,limcredval,limcredday,ivaname,paytypename,paymethname,
-			invprod,invtypeid,smanagerid,amanagerid,atypeid,gln,glnactive,panelgroupid,
+			invprod,invtypeid,notedel,smanagerid,amanagerid,atypeid,gln,glnactive,panelgroupid,
 			paytypeid,paytypename,paymethid,paymethname,daysexp,
 			accdeuid,accdeuname,accacrid,accacrname,
 			spersonid,persale,perpaid'			
@@ -121,17 +121,23 @@ Begin
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,''),
 			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,''),
 			a.Gln,a.GlnActive,a.ATypeID,ATypeName=isnull(z.Name,''),
+			a.SManagerID,SManagerName=isnull(w.UserName,''),
+			a.AManagerID,AManagerName=isnull(x.UserName,''),
 			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
 			a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,
 			a.Discount1,a.Discount2,a.DiscountG,a.FDiscount,
 			a.AccDeuID,a.AccDeuName,a.AccAcrID,a.AccAcrName,
-			a.SPersonID,a.PerSale,a.PerPaid,SPersonName=isnull(c.Name,'')
+			a.SPersonID,a.PerSale,a.PerPaid,SPersonName=isnull(c.Name,''),
+			a.Discount3,a.Discount4,a.PListID,PListName=isnull(y.Name,'')
 			From [sal].[vCustomers] a
 			Left Outer Join [sal].[CustomerTypes] b On a.CustTypeID=b.CustTypeID
 			Left Outer Join [sal].[SalesPersons] c On a.SPersonID=c.SPersonID
 			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
 			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
 			Left Outer Join [acc].[GciasRegimenes] g On a.GciaTypeID=g.GciaTypeID
+			Left Outer Join [dbo].[Users] w On a.SManagerID=w.UserID
+			Left Outer Join [dbo].[Users] x On a.AManagerID=x.UserID
+			Left Outer Join [sal].[PriceList] y On a.PListID=y.PListID
 			Left Outer Join [snt].[AgentTypes] z On a.ATypeID=z.ATypeID
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1

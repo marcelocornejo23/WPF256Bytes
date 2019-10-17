@@ -25,7 +25,7 @@ Begin
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),CustTypeName=isnull(d.Name,'')
 			From [sal].[Payments] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
@@ -61,7 +61,7 @@ Begin
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),Amount=sum(a.Amount)
 			From [sal].[Payments] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID
@@ -116,7 +116,7 @@ Begin
 				ProvinceName=isnull(c.ProvinceName,''),
 				MesNum=DATEPART(MONTH,a.DocDate),Amount=sum(a.Amount)
 				From [sal].[Payments] a
-				Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+				Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 				Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 				Left Outer Join [sal].[SalesPersons] w On b.SPersonID=w.SPersonID

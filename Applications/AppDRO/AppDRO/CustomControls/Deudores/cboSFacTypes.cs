@@ -27,13 +27,20 @@ namespace AppDRO
 
         public override void ValueChanged(object sender, RoutedEventArgs e)
         {
-            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-            int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
-            if (EntityID == 0)
-                oEntity = new EdlDRO.Deudores.cmFacTypesEnt();
-            else
-                oEntity = oEntities.Where(x => x.FacTypeID == EntityID).Single();
-            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                string EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? "" : val.SelectedValue.ToString();
+                if (EntityID == "")
+                    oEntity = new EdlDRO.Deudores.cmFacTypesEnt();
+                else
+                    oEntity = oEntities.Where(x => x.FacTipoID == EntityID).Single();
+                RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
         }
         #endregion
 
@@ -47,19 +54,19 @@ namespace AppDRO
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
                     val._oItems.Clear();
                     foreach (EdlDRO.Deudores.cmFacTypesEnt oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.FacTypeID,
+                            IdStr = oEntity.FacTipoID,
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
-                            ValLog1 = oEntity.IsDefault
+                            ValLog1 = oEntity.IsDefault,
                         });
                     }
-                    val.SelectedValuePath = "IdInt";
-                    val.DisplayMemberPath = "Name";
                     if (UpdList)
                     {
                         val.UpdList();
@@ -94,48 +101,6 @@ namespace AppDRO
         public override void GetList(object sender, RoutedEventArgs e)
         {
             UpdList(0, false, false);
-        }
-        #endregion
-    }
-
-    public class ccCboFixPrices : Wpf256.CustomControls.ccLblComboBox
-    {
-        #region GetList
-        public override void GetList(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-                if (val != null)
-                {
-                    Edl256.edComboBox oEntity1 = new Edl256.edComboBox();
-                    oEntity1.IdInt = 1;
-                    oEntity1.Name = "EN LA EMISION DE LA FACTURA";
-                    val._oItems.Add(oEntity1);
-                    Edl256.edComboBox oEntity2 = new Edl256.edComboBox();
-                    oEntity2.IdInt = 2;
-                    oEntity2.Name = "EN LA EMISION DEL REMITO";
-                    val._oItems.Add(oEntity2);
-                    Edl256.edComboBox oEntity3 = new Edl256.edComboBox();
-                    oEntity3.IdInt = 3;
-                    oEntity3.Name = "EN EL REGISTRO DEL PEDIDO";
-                    val._oItems.Add(oEntity3);
-                    Edl256.edComboBox oEntity4 = new Edl256.edComboBox();
-                    oEntity4.IdInt = 4;
-                    oEntity4.Name = "EN EL REGISTRO DEL PRESUPUESTO";
-                    val._oItems.Add(oEntity4);
-                    //Edl256.edComboBox oEntity5 = new Edl256.edComboBox();
-                    //oEntity5.IdInt = 5;
-                    //oEntity5.Name = "EN EL REGISTRO DE LA LICITACION";
-                    //val._oItems.Add(oEntity5);
-                    val.SelectedValuePath = "IdInt";
-                    val.DisplayMemberPath = "Name";
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-            }
         }
         #endregion
     }
