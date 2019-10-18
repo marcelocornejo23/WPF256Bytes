@@ -202,4 +202,38 @@ namespace BrlDRO.Deudores
         }
         #endregion
     }
+
+    public class brFacTypesEntCommercials
+    {
+        #region GetList
+        public List<EdlDRO.Deudores.enFacTypesEntCommercials> GetList(string UserLog)
+        {
+            List<EdlDRO.Deudores.enFacTypesEntCommercials> oEntities = new List<EdlDRO.Deudores.enFacTypesEntCommercials>();
+            try
+            {
+                DalDRO.Deudores.daFacTypesEntCommercials oDal = new DalDRO.Deudores.daFacTypesEntCommercials();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Deudores.enFacTypesEntCommercials oEntity = new EdlDRO.Deudores.enFacTypesEntCommercials();
+                    oEntity.FilterID = dr["FilterID"].ToString().Trim();
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.ItemsA = Convert.ToInt32(dr["ItemsA"].ToString());
+                    oEntity.ItemsI = Convert.ToInt32(dr["ItemsI"].ToString());
+                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                    oEntity.DaysExp = Convert.ToInt32(dr["DaysExp"].ToString());
+                    oEntity.FDiscount = Bdl256.fnHelper.ConvertToBool(dr["FDiscount"]);
+                    oEntity.PListID = Convert.ToInt32(dr["PListID"].ToString());
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
 }

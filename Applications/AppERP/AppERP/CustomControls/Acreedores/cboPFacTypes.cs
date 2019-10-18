@@ -190,11 +190,11 @@ namespace AppERP
                             IdStr = oEntity.FilterID,
                             Name = oEntity.Name.ToString(),
                             ValStr0 = oEntity.PayTypeName,
-                            ValStr1 = oEntity.DaysExp.ToString("###"),
-                            ValStr2=oEntity.PayMethName,
-                            ValStr3 = oEntity.ItemsA.ToString("####"),
-                            ValStr4 = oEntity.ItemsI.ToString("####"),
-                            ValStr5 = oEntity.ItemsT.ToString("####")
+                            ValStr1 = oEntity.DaysExp.ToString().Trim().PadLeft(4, ' ')+" DIAS",
+                            ValStr2 = oEntity.PayMethName,
+                            ValStr3 = oEntity.ItemsA.ToString().Trim().PadLeft(4, ' '),
+                            ValStr4 = oEntity.ItemsI.ToString().Trim().PadLeft(4, ' '),
+                            ValStr5 = oEntity.ItemsT.ToString().Trim().PadLeft(4, ' ')
                         });
                     }
                 }

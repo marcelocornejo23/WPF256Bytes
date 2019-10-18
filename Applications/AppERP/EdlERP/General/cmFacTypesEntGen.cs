@@ -45,6 +45,7 @@ namespace EdlERP
         public string PayTypeName { get; set; }
         public string PayMethName { get; set; }
         public int DaysExp { get; set; }
+        public bool FDiscount { get; set; }
     }
     #endregion
 

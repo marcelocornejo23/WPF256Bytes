@@ -42,7 +42,7 @@
            valBinding="true" valWidth="185" cboUnClassifiedID="100000"
            Style="{DynamicResource genCities1Style}"/>
         <erp:ccCboPFacTypesEntCommercials Grid.Row="7" x:Name="FilComID" 
-           Key="Comercial:"
-           Style="{DynamicResource genFacTypesEntStyle}"/>        
+           Key="Comercial:" 
+           Style="{DynamicResource genFacTypesEntCommercialsStyle}"/>        
     </Grid>
 </ui:cnReps>

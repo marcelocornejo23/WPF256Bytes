@@ -61,5 +61,15 @@ namespace DalDRO.Deudores
         }
         #endregion
     }
+
+    #region FacTypesEntCommercials
+    public class daFacTypesEntCommercials : Bdl256.bdGetCollection
+    {
+        public daFacTypesEntCommercials()
+        {
+            spGetList = "[sal].[uspGetFacTypesEntCommercials]";
+        }
+    }
+    #endregion
 }
 

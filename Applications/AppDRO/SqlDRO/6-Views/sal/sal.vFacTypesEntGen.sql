@@ -13,11 +13,12 @@ As
 		Right('00'+Convert(varchar(2),b.PListID),2),
 		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
 		' - VTO: '+str(b.DaysExp,3)+' DIAS'+
-		case when b.FDiscount=1 then ' - DTOFINC' else '' end+
+		case when b.FDiscount=1 then ' - (DF)' else '' end+
 		case when b.PListID>0 then ' - LISTA '+Right('00'+Convert(varchar(2),b.PListID),2) else '' end+
 		' - '+rtrim(b.PayMethName),
 		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
-		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
+		ItemsI=sum(case when c.Active=1 then 0 else 1 end),
+		b.PayTypeName,b.PayMethName,b.DaysExp,b.FDiscount,b.PListID
 	From [sal].[FacTypesEnt] a
 	Left Outer Join [sal].[vFacCommercials] b On a.FacComID=b.FacComID
 	Left Outer Join [sal].[Customers] c On a.EntityID=c.CustomerID

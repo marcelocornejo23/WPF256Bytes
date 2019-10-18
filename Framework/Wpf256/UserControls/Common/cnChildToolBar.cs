@@ -358,6 +358,10 @@ namespace Wpf256
                                     ComboMulQuery(cbo.ValQuery.Substring(1, 1), cbo);
                                     ComboMulQuery(cbo.ValQuery.Substring(2, 1), cbo);
                                     ComboMulQuery(cbo.ValQuery.Substring(3, 1), cbo);
+                                    ComboMulQuery(cbo.ValQuery.Substring(4, 1), cbo);
+                                    ComboMulQuery(cbo.ValQuery.Substring(5, 1), cbo);
+                                    ComboMulQuery(cbo.ValQuery.Substring(6, 1), cbo);
+                                    ComboMulQuery(cbo.ValQuery.Substring(7, 1), cbo);
                                     AddColumn = false;
                                 }
                             }
@@ -409,6 +413,26 @@ namespace Wpf256
                     colHeader = cbo.col3Header;
                     colWidth = cbo.Name.Replace("ID", "Name").ToLower() == cbo.value3Path.ToLower() ? cntValWidth : cbo.val3Width;
                     colName = cbo.value3Path;
+                    break;
+                case "4":
+                    colHeader = cbo.col4Header;
+                    colWidth = cbo.Name.Replace("ID", "Name").ToLower() == cbo.value4Path.ToLower() ? cntValWidth : cbo.val4Width;
+                    colName = cbo.value4Path;
+                    break;
+                case "5":
+                    colHeader = cbo.col5Header;
+                    colWidth = cbo.Name.Replace("ID", "Name").ToLower() == cbo.value5Path.ToLower() ? cntValWidth : cbo.val5Width;
+                    colName = cbo.value5Path;
+                    break;
+                case "6":
+                    colHeader = cbo.col6Header;
+                    colWidth = cbo.Name.Replace("ID", "Name").ToLower() == cbo.value6Path.ToLower() ? cntValWidth : cbo.val6Width;
+                    colName = cbo.value6Path;
+                    break;
+                case "7":
+                    colHeader = cbo.col7Header;
+                    colWidth = cbo.Name.Replace("ID", "Name").ToLower() == cbo.value7Path.ToLower() ? cntValWidth : cbo.val7Width;
+                    colName = cbo.value7Path;
                     break;
             }
             if (colName != "")

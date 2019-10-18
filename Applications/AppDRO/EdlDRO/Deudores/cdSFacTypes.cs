@@ -222,4 +222,11 @@ namespace EdlDRO.Deudores
         }
         #endregion
     }
+
+    #region enFacTypesEntCommercials
+    public class enFacTypesEntCommercials : EdlERP.enFacTypesEntCommercials
+    {
+        public int PListID { get; set; }
+    }
+    #endregion
 }

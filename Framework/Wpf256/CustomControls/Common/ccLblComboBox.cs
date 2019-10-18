@@ -570,14 +570,26 @@ namespace Wpf256.CustomControls
                     val.col1Header = col1Header;
                     val.col2Header = col2Header;
                     val.col3Header = col3Header;
+                    val.col4Header = col4Header;
+                    val.col5Header = col5Header;
+                    val.col6Header = col6Header;
+                    val.col7Header = col7Header;
                     val.col0Width = col0Width;
                     val.col1Width = col1Width;
                     val.col2Width = col2Width;
                     val.col3Width = col3Width;
+                    val.col4Width = col4Width;
+                    val.col5Width = col5Width;
+                    val.col6Width = col6Width;
+                    val.col7Width = col7Width;
                     val.value0Path = value0Path;
                     val.value1Path = value1Path;
                     val.value2Path = value2Path;
                     val.value3Path = value3Path;
+                    val.value4Path = value4Path;
+                    val.value5Path = value5Path;
+                    val.value6Path = value6Path;
+                    val.value7Path = value7Path;
                     if (valBinding)
                     {
                         Binding myBinding = new Binding();

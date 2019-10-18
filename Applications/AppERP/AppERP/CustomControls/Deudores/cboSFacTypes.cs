@@ -170,4 +170,44 @@ namespace AppERP
         }
         #endregion
     }
+
+    public class ccCboSFacTypesEntCommercials : Wpf256.CustomControls.ccLblComboMul
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlERP.Deudores.brFacTypesEntCommercials oBrl = new BrlERP.Deudores.brFacTypesEntCommercials();
+            try
+            {
+                List<EdlERP.enFacTypesEntCommercials> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    foreach (EdlERP.enFacTypesEntCommercials oEntity in oEntities.OrderBy(x => x.Name))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdStr = oEntity.FilterID,
+                            Name = oEntity.Name.ToString(),
+                            ValStr0 = oEntity.PayTypeName,
+                            ValStr1 = oEntity.DaysExp.ToString().Trim().PadLeft(4, ' ') + " DIAS",
+                            ValStr2 = oEntity.PayMethName,
+                            ValStr3 = oEntity.ItemsA.ToString().Trim().PadLeft(4, ' '),
+                            ValStr4 = oEntity.ItemsI.ToString().Trim().PadLeft(4, ' '),
+                            ValStr5 = oEntity.ItemsT.ToString().Trim().PadLeft(4, ' ')
+                        });
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
 }
