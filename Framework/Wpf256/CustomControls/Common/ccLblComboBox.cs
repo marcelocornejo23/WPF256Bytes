@@ -1090,6 +1090,13 @@ namespace Wpf256.CustomControls
             get { return (string)base.GetValue(val6PathProperty); }
             set { SetValue(val6PathProperty, value); }
         }
+        public static DependencyProperty val7PathProperty =
+            DependencyProperty.Register("val7Path", typeof(string), typeof(ccLblComboMul));
+        public string val7Path
+        {
+            get { return (string)base.GetValue(val7PathProperty); }
+            set { SetValue(val7PathProperty, value); }
+        }
         public static DependencyProperty flagPathProperty =
             DependencyProperty.Register("flagPath", typeof(string), typeof(ccLblComboMul));
         public string flagPath
@@ -1142,6 +1149,13 @@ namespace Wpf256.CustomControls
             get { return (double)base.GetValue(lbl6WidthProperty); }
             set { SetValue(lbl6WidthProperty, value); }
         }
+        public static DependencyProperty lbl7WidthProperty =
+            DependencyProperty.Register("lbl7Width", typeof(double), typeof(ccLblComboMul), new UIPropertyMetadata(0.0));
+        public double lbl7Width
+        {
+            get { return (double)base.GetValue(lbl7WidthProperty); }
+            set { SetValue(lbl7WidthProperty, value); }
+        }
         #endregion
 
         #region valWidth
@@ -1186,6 +1200,13 @@ namespace Wpf256.CustomControls
         {
             get { return (double)base.GetValue(val6WidthProperty); }
             set { SetValue(val6WidthProperty, value); }
+        }
+        public static DependencyProperty val7WidthProperty =
+            DependencyProperty.Register("val7Width", typeof(double), typeof(ccLblComboMul), new UIPropertyMetadata(0.0));
+        public double val7Width
+        {
+            get { return (double)base.GetValue(val7WidthProperty); }
+            set { SetValue(val7WidthProperty, value); }
         }
         #endregion
 
@@ -1269,6 +1290,34 @@ namespace Wpf256.CustomControls
             get { return (string)base.GetValue(col3HeaderProperty); }
             set { SetValue(col3HeaderProperty, value); }
         }
+        public static DependencyProperty col4HeaderProperty =
+            DependencyProperty.Register("col4Header", typeof(string), typeof(ccLblComboMul), new PropertyMetadata(""));
+        public string col4Header
+        {
+            get { return (string)base.GetValue(col4HeaderProperty); }
+            set { SetValue(col4HeaderProperty, value); }
+        }
+        public static DependencyProperty col5HeaderProperty =
+            DependencyProperty.Register("col5Header", typeof(string), typeof(ccLblComboMul), new PropertyMetadata(""));
+        public string col5Header
+        {
+            get { return (string)base.GetValue(col5HeaderProperty); }
+            set { SetValue(col5HeaderProperty, value); }
+        }
+        public static DependencyProperty col6HeaderProperty =
+            DependencyProperty.Register("col6Header", typeof(string), typeof(ccLblComboMul), new PropertyMetadata(""));
+        public string col6Header
+        {
+            get { return (string)base.GetValue(col6HeaderProperty); }
+            set { SetValue(col6HeaderProperty, value); }
+        }
+        public static DependencyProperty col7HeaderProperty =
+            DependencyProperty.Register("col7Header", typeof(string), typeof(ccLblComboMul), new PropertyMetadata(""));
+        public string col7Header
+        {
+            get { return (string)base.GetValue(col7HeaderProperty); }
+            set { SetValue(col7HeaderProperty, value); }
+        }
         #endregion
 
         #region colWidth
@@ -1299,6 +1348,34 @@ namespace Wpf256.CustomControls
         {
             get { return (double)base.GetValue(col3WidthProperty); }
             set { SetValue(col3WidthProperty, value); }
+        }
+        public static DependencyProperty col4WidthProperty =
+            DependencyProperty.Register("col4Width", typeof(double), typeof(ccLblComboMul), new PropertyMetadata(0.0));
+        public double col4Width
+        {
+            get { return (double)base.GetValue(col4WidthProperty); }
+            set { SetValue(col4WidthProperty, value); }
+        }
+        public static DependencyProperty col5WidthProperty =
+            DependencyProperty.Register("col5Width", typeof(double), typeof(ccLblComboMul), new PropertyMetadata(0.0));
+        public double col5Width
+        {
+            get { return (double)base.GetValue(col5WidthProperty); }
+            set { SetValue(col5WidthProperty, value); }
+        }
+        public static DependencyProperty col6WidthProperty =
+            DependencyProperty.Register("col6Width", typeof(double), typeof(ccLblComboMul), new PropertyMetadata(0.0));
+        public double col6Width
+        {
+            get { return (double)base.GetValue(col6WidthProperty); }
+            set { SetValue(col6WidthProperty, value); }
+        }
+        public static DependencyProperty col7WidthProperty =
+            DependencyProperty.Register("col7Width", typeof(double), typeof(ccLblComboMul), new PropertyMetadata(0.0));
+        public double col7Width
+        {
+            get { return (double)base.GetValue(col7WidthProperty); }
+            set { SetValue(col7WidthProperty, value); }
         }
         #endregion
 
@@ -1351,6 +1428,13 @@ namespace Wpf256.CustomControls
         {
             get { return (string)base.GetValue(value6PathProperty); }
             set { SetValue(value6PathProperty, value); }
+        }
+        public static DependencyProperty value7PathProperty =
+            DependencyProperty.Register("value7Path", typeof(string), typeof(ccLblComboMul), new PropertyMetadata(""));
+        public string value7Path
+        {
+            get { return (string)base.GetValue(value7PathProperty); }
+            set { SetValue(value7PathProperty, value); }
         }
         #endregion
 

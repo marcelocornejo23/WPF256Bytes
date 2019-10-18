@@ -171,7 +171,7 @@ namespace AppERP
         #endregion
     }
 
-    public class ccCboPFacTypesEntCommercials : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboPFacTypesEntCommercials : Wpf256.CustomControls.ccLblComboMul
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
@@ -189,9 +189,12 @@ namespace AppERP
                         {
                             IdStr = oEntity.FilterID,
                             Name = oEntity.Name.ToString(),
-                            ValStr1 = oEntity.ItemsA.ToString("####"),
-                            ValStr2 = oEntity.ItemsI.ToString("####"),
-                            ValStr3 = oEntity.ItemsT.ToString("####")
+                            ValStr0 = oEntity.PayTypeName,
+                            ValStr1 = oEntity.DaysExp.ToString("###"),
+                            ValStr2=oEntity.PayMethName,
+                            ValStr3 = oEntity.ItemsA.ToString("####"),
+                            ValStr4 = oEntity.ItemsI.ToString("####"),
+                            ValStr5 = oEntity.ItemsT.ToString("####")
                         });
                     }
                 }

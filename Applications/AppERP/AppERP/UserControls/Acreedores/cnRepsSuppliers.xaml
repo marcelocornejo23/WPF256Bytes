@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
-             xmlns:my="clr-namespace:AppERP"          
+             xmlns:erp="clr-namespace:AppERP"          
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildProc" 
@@ -22,24 +22,27 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <my:ccCboPInvTypes Grid.Row="1" x:Name="InvTypeID" 
+        <erp:ccCboPInvTypes Grid.Row="1" x:Name="InvTypeID" 
                 Key="Tipo de Compra:" valBinding="true" valWidth="250"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboSupplierGroups Grid.Row="2" x:Name="GroupID" 
+        <erp:ccCboSupplierGroups Grid.Row="2" x:Name="GroupID" 
                 Key="Grupo:" valBinding="true" valWidth="250"
                 cboMaxItemsCollection="99"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboSupplierTypes Grid.Row="3" x:Name="SuppTypeID" 
+        <erp:ccCboSupplierTypes Grid.Row="3" x:Name="SuppTypeID" 
                 Key="Tipo de Proveedor:" valBinding="true" 
                 cboMaxItemsCollection="99"
                 valWidth="250" cboUnClassifiedID="100"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboProvinces Grid.Row="5" x:Name="ProvinceID" 
+        <erp:ccCboProvinces Grid.Row="5" x:Name="ProvinceID" 
                 Key="Provincia:" valBinding="true" 
                 valWidth="250" cboUnClassifiedID="100"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboCities Grid.Row="6" x:Name="CityID" 
+        <erp:ccCboCities Grid.Row="6" x:Name="CityID" 
            valBinding="true" valWidth="185" cboUnClassifiedID="100000"
            Style="{DynamicResource genCities1Style}"/>
+        <erp:ccCboPFacTypesEntCommercials Grid.Row="7" x:Name="FilComID" 
+           Key="Comercial:"
+           Style="{DynamicResource genFacTypesEntStyle}"/>        
     </Grid>
 </ui:cnReps>

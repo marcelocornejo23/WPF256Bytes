@@ -34,13 +34,14 @@ GO
 Create View [sal].[vFacTypesEntPayTypeDaysExp]
 As
 	Select FilterID=Right('00'+Convert(varchar(2),b.PayTypeID),2)+
-		Right('00'+str(b.DaysExp,3),3)+
+		Right('00'+Convert(varchar(3),b.DaysExp),3)+
 		Convert(char(1),b.FDiscount),
 		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
-		' - VTO: '+Convert(char(3),b.DaysExp)+' DIAS'+
+		' - VTO: '+str(b.DaysExp,3)+' DIAS'+
 		case when b.FDiscount=1 then ' - DTOFINC' else '' end,
 		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
-		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
+		ItemsI=sum(case when c.Active=1 then 0 else 1 end),
+		b.PayTypeName,b.DaysExp,b.FDiscount
 	From [sal].[FacTypesEnt] a
 	Left Outer Join [sal].[vFacCommercials] b On a.FacComID=b.FacComID
 	Left Outer Join [sal].[Customers] c On a.EntityID=c.CustomerID
@@ -74,7 +75,7 @@ GO
 
 Create View [sal].[vFacTypesEntDaysExp]
 As
-	Select b.DaysExp,Name='PLAZO: '+Convert(char(3),b.DaysExp)+' DIAS',
+	Select b.DaysExp,Name='PLAZO: '+str(b.DaysExp,3)+' DIAS',
 		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
 		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
 	From [sal].[FacTypesEnt] a
@@ -128,18 +129,25 @@ As
 	Having count(EntityID)>0
 GO
 
+IF EXISTS(SELECT 1 from sys.views where name='vFacTypesEntCommercials' and type='v')
+	DROP VIEW [sal].[vFacTypesEntCommercials]
+IF EXISTS(SELECT 1 from sys.views where name='vFacTypesEntPriceList' and type='v')
+	DROP VIEW [sal].[vFacTypesEntPriceList]
+GO
+
 Create View [sal].[vFacTypesEntCommercials]
 As
 	Select FilterID=Right('00000'+Convert(varchar(5),a.FacComID),5)+
 		Right('00'+Convert(varchar(2),b.PayTypeID),2)+
 		Right('00'+Convert(varchar(2),b.PayMethID),2)+
-		Right('00'+str(b.DaysExp,3),3),
+		Right('00'+Convert(varchar(3),b.DaysExp),3),
 		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
-		' - VTO: '+Convert(char(3),b.DaysExp)+' DIAS'+
+		' - VTO: '+str(b.DaysExp,3)+' DIAS'+
 		case when b.FDiscount=1 then ' - DTOFINC' else '' end+
 		' - '+rtrim(b.PayMethName),
 		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
-		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
+		ItemsI=sum(case when c.Active=1 then 0 else 1 end),
+		b.PayTypeName,b.PayMethName,b.DaysExp,b.FDiscount
 	From [sal].[FacTypesEnt] a
 	Left Outer Join [sal].[vFacCommercials] b On a.FacComID=b.FacComID
 	Left Outer Join [sal].[Customers] c On a.EntityID=c.CustomerID
@@ -147,7 +155,4 @@ As
 		b.DaysExp,b.FDiscount
 	Having count(EntityID)>0
 GO
-
-
-
 

@@ -22,6 +22,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetFacTypesEntAccounting]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetFacTypesEntAccounting]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetFacTypesEntPriceList]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetFacTypesEntPriceList]
 GO
 
 Create Procedure [sal].[uspGetFacTypesEntCommercials]
@@ -33,7 +36,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select FilterID,Name,ItemsA,ItemsI
+		Select FilterID,Name,ItemsA,ItemsI,
+			PayTypeName,PayMethName,DaysExp,FDiscount
 			From [sal].[vFacTypesEntCommercials]
 	End Try
 	Begin Catch
@@ -54,7 +58,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select FilterID,Name,ItemsA,ItemsI
+		Select FilterID,Name,ItemsA,ItemsI,
+			PayTypeName,DaysExp
 			From [sal].[vFacTypesEntPayTypeDaysExp]
 	End Try
 	Begin Catch
@@ -191,3 +196,4 @@ Begin
 	End Catch
 End	
 GO
+

@@ -27,7 +27,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select FilterID,Name,ItemsA,ItemsI
+		Select FilterID,Name,ItemsA,ItemsI,
+			PayTypeName,PayMethName,DaysExp
 			From [pur].[vFacTypesEntCommercials]
 	End Try
 	Begin Catch

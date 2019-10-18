@@ -285,6 +285,25 @@
         <Setter Property="lblWidth" Value="55"/>
         <Setter Property="valWidth" Value="45"/>
         <Setter Property="cntIsReadOnly" Value="True"/>
-    </Style>    
+    </Style>
+
+    <Style x:Key="genFacTypesEntStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="valWidth" Value="250"/>
+        <Setter Property="cboIsPreLoaded" Value="True"/>
+        <Setter Property="col0Header" Value="condicion de compra"/>
+        <Setter Property="col1Header" Value="vto"/>
+        <Setter Property="col2Header" Value="forma de pago"/>
+        <Setter Property="col3Header" Value="act"/>
+        <Setter Property="col4Header" Value="ina"/>
+        <Setter Property="col5Header" Value="tot"/>        
+        <Setter Property="col0Width" Value="150"/>
+        <Setter Property="col1Width" Value="30"/>
+        <Setter Property="col2Width" Value="150"/>        
+        <Setter Property="col3Width" Value="40"/>
+        <Setter Property="col4Width" Value="40"/>
+        <Setter Property="col5Width" Value="40"/>        
+    </Style>
 
 </ResourceDictionary>

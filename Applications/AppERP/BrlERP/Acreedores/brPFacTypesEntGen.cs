@@ -24,6 +24,9 @@ namespace BrlERP.Acreedores
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.ItemsA = Convert.ToInt32(dr["ItemsA"].ToString());
                     oEntity.ItemsI = Convert.ToInt32(dr["ItemsI"].ToString());
+                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                    oEntity.DaysExp = Convert.ToInt32(dr["DaysExp"].ToString());
                     oEntities.Add(oEntity);
                 }
             }
@@ -166,7 +169,7 @@ namespace BrlERP.Acreedores
                     oEntity.FilterID = dr["FilterID"].ToString().Trim();
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.ItemsA = Convert.ToInt32(dr["ItemsA"].ToString());
-                    oEntity.ItemsI = Convert.ToInt32(dr["ItemsI"].ToString()); g());
+                    oEntity.ItemsI = Convert.ToInt32(dr["ItemsI"].ToString());
                     oEntities.Add(oEntity);
                 }
             }

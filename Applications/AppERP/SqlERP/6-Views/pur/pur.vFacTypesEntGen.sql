@@ -36,7 +36,8 @@ As
 		' - VTO: '+str(b.DaysExp,3)+' DIAS'+
 		' - '+rtrim(b.PayMethName),
 		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
-		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
+		ItemsI=sum(case when c.Active=1 then 0 else 1 end),
+		b.PayTypeName,b.PayMethName,b.DaysExp
 	From [pur].[FacTypesEnt] a
 	Left Outer Join [pur].[vFacCommercials] b On a.FacComID=b.FacComID
 	Left Outer Join [pur].[Suppliers] c On a.EntityID=c.SupplierID
@@ -44,7 +45,7 @@ As
 		b.PayMethID,b.PayMethName,b.DaysExp
 	Having count(EntityID)>0
 GO
-
+                   
 Create View [pur].[vFacTypesEntPayTypeDaysExp]
 As
 	Select FilterID=Right('00'+Convert(varchar(2),b.PayTypeID),2)+
@@ -53,7 +54,8 @@ As
 		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
 		' - VTO: '+str(b.DaysExp,3)+' DIAS',
 		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
-		ItemsI=sum(case when c.Active=1 then 0 else 1 end)
+		ItemsI=sum(case when c.Active=1 then 0 else 1 end),
+		b.PayTypeName,b.DaysExp
 	From [pur].[FacTypesEnt] a
 	Left Outer Join [pur].[vFacCommercials] b On a.FacComID=b.FacComID
 	Left Outer Join [pur].[Suppliers] c On a.EntityID=c.SupplierID
@@ -113,4 +115,3 @@ As
 		b.AccDeuID,b.AccDeuName,b.AccAcrID,b.AccAcrName
 	Having count(EntityID)>0
 GO
-
