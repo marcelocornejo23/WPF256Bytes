@@ -74,7 +74,7 @@ Begin
 			PayTypeName=isnull(f.Name,''),PayMethName=isnull(g.Name,''),
 			a.NoteHeader,a.NoteFooter,a.Cai,a.CaiExp,a.DocTypeID,a.Amount,
 			a.AmountIInt,a.AmountIva,a.AmountOTri,a.AmountPIBr,
-			a.AmountPIva,a.AmountPMun,a.DiscFinc,a.Discount1,a.Discount2,
+			a.AmountPIva,a.AmountPMun,a.DiscFinc,a.DiscountG,
 			z.ObsAdicionales1,z.ObsAdicionales2,z.ObsAdicionales3,
 			z.ObsAdicionales4,z.ObsAdicionales5,z.ObsAdicionales6
 			From [sal].[Invoices] a
