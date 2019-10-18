@@ -38,7 +38,7 @@ As
 		Convert(char(1),b.FDiscount),
 		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
 		' - VTO: '+str(b.DaysExp,3)+' DIAS'+
-		case when b.FDiscount=1 then ' - DTOFINC' else '' end,
+		case when b.FDiscount=1 then ' - (DF)' else '' end,
 		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
 		ItemsI=sum(case when c.Active=1 then 0 else 1 end),
 		b.PayTypeName,b.DaysExp,b.FDiscount
@@ -143,7 +143,7 @@ As
 		Right('00'+Convert(varchar(3),b.DaysExp),3),
 		Name=case when rtrim(b.PayTypeName)='' then 'SIN DEFINIR' else + rtrim(b.PayTypeName) end+
 		' - VTO: '+str(b.DaysExp,3)+' DIAS'+
-		case when b.FDiscount=1 then ' - DTOFINC' else '' end+
+		case when b.FDiscount=1 then ' - (DF)' else '' end+
 		' - '+rtrim(b.PayMethName),
 		ItemsA=sum(case when c.Active=0 then 0 else 1 end),
 		ItemsI=sum(case when c.Active=1 then 0 else 1 end),

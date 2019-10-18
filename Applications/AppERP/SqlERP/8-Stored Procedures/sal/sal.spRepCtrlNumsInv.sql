@@ -6,7 +6,7 @@ GO
 Create Procedure [sal].[uspRepCtrlNumsInv]
 (
 	@DateIni char(8),@DateEnd char(8),
-	@Doc char(2),@DocPto tinyint,
+	@CbteTipo int,@DocPto tinyint,
 	@UserLog varchar(20)
 )
 As
@@ -14,23 +14,27 @@ Begin
 	Begin Try
 		Declare @Contador int,@MaxNum int
 		Select @Contador=MIN(DocNum)-1,@MaxNum=MAX(DocNum) 
-			From [sal].[Invoices] Where DocPto=@DocPto and (@Doc='' or  Doc=@Doc)
+			From [sal].[Invoices] Where DocPto=@DocPto and (@CbteTipo=0 or  CbteTipo=@CbteTipo)
 				and DocDate>=@DateIni and DocDate<DATEADD(dd,1,@DateEnd)
 		If @Contador Is Null Set @Contador=0
 		If @MaxNum Is Null Set @MaxNum=99999999
 		Create Table #FindNums (DocNum int null)
 		While (@Contador<@MaxNum)
 			Begin
+				If @Contador>0
+					Insert Into #FindNums Values (@Contador)
 				Select @Contador=@Contador+1
-				Insert Into #FindNums Values (@Contador)
 			End
 		Select DocDate=isnull((Select Top 1 DocDate From [sal].[Invoices] 
-			Where DocPto=@DocPto and (@Doc='' or  Doc=@Doc)
+			Where DocPto=@DocPto and (@CbteTipo=0 or  CbteTipo=@CbteTipo)
 				and DocNum<a.DocNum Order By DocNum Desc),'19000101'),
-			Doc=@Doc,DocPto=@DocPto,a.DocNum 
+			Doc=case when @CbteTipo in (1,201,6,206,11,211,19) then 'FC'
+				when @CbteTipo in (2,202,7,207,12,212,20) then 'ND'
+				when @CbteTipo in (3,203,8,208,13,213,21) then 'NC' else 'XX' end,
+			CbteTipo=@CbteTipo,DocPto=@DocPto,a.DocNum 
 			From #FindNums a
 			Where Not a.DocNum=any(Select DocNum From [sal].[Invoices] 
-				Where DocPto=@DocPto and (@Doc='' or  Doc=@Doc)
+				Where DocPto=@DocPto and (@CbteTipo=0 or  CbteTipo=@CbteTipo)
 				and DocDate>=@DateIni and DocDate<DATEADD(dd,1,@DateEnd))
 			Order By a.DocNum Asc
 	End Try
@@ -41,5 +45,3 @@ Begin
 	End Catch
 End	
 GO
-
---exec [sal].[uspRepCtrlNumsInv] '20181031','20181231','FC',3,'MC'
