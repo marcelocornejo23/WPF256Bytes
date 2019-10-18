@@ -110,69 +110,71 @@ namespace FacEClip
                 WslAfipFElect.enFacturas Facturas = new WslAfipFElect.enFacturas();
                 Facturas.Cab.CantReg = 1;
                 Facturas.Cab.PtoVta = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipPtoVta"));
-
+                Brl256.brAfipFCE oBiz = new Brl256.brAfipFCE();
+                Facturas.Cab.FCE = oBiz.GetValid(Invoice.Cuit.ToString(), Invoice.DocDate, Invoice.Amount, "WS");
                 #region TipoComprobante
-                switch (wsIvaID)
-                {
-                    case 1: // Responsable Inscripto
-                        if (Invoice.IvaID < 3)
-                        {
-                            switch (Invoice.Doc)
-                            {
-                                case "FC":
-                                    Facturas.Cab.CbteTipo = 1;
-                                    break;
-                                case "ND":
-                                    Facturas.Cab.CbteTipo = 2;
-                                    break;
-                                case "NC":
-                                    Facturas.Cab.CbteTipo = 3;
-                                    break;
-                                case "RE":
-                                    Facturas.Cab.CbteTipo = 4;
-                                    break;
-                                case "NV":
-                                    Facturas.Cab.CbteTipo = 5;
-                                    break;
-                            }
-                        }
-                        else
-                        {
-                            switch (Invoice.Doc)
-                            {
-                                case "FC":
-                                    Facturas.Cab.CbteTipo = 6;
-                                    break;
-                                case "ND":
-                                    Facturas.Cab.CbteTipo = 7;
-                                    break;
-                                case "NC":
-                                    Facturas.Cab.CbteTipo = 8;
-                                    break;
-                                case "RE":
-                                    Facturas.Cab.CbteTipo = 9;
-                                    break;
-                                case "NV":
-                                    Facturas.Cab.CbteTipo = 10;
-                                    break;
-                            }
-                        }
-                        break;
-                    case 4: // Exento
-                        switch (Invoice.Doc)
-                        {
-                            case "FC":
-                                Facturas.Cab.CbteTipo = 11;
-                                break;
-                            case "ND":
-                                Facturas.Cab.CbteTipo = 12;
-                                break;
-                            case "NC":
-                                Facturas.Cab.CbteTipo = 13;
-                                break;
-                        }
-                        break;
-                }
+                Facturas.Cab.CbteTipo = GetCbteTipo(Facturas.Cab.FCE, Invoice.DocLet, Invoice.Doc);
+                //switch (wsIvaID)
+                //{
+                //    case 1: // Responsable Inscripto
+                //        if (Invoice.IvaID < 3)
+                //        {
+                //            switch (Invoice.Doc)
+                //            {
+                //                case "FC":
+                //                    Facturas.Cab.CbteTipo = 1;
+                //                    break;
+                //                case "ND":
+                //                    Facturas.Cab.CbteTipo = 2;
+                //                    break;
+                //                case "NC":
+                //                    Facturas.Cab.CbteTipo = 3;
+                //                    break;
+                //                case "RE":
+                //                    Facturas.Cab.CbteTipo = 4;
+                //                    break;
+                //                case "NV":
+                //                    Facturas.Cab.CbteTipo = 5;
+                //                    break;
+                //            }
+                //        }
+                //        else
+                //        {
+                //            switch (Invoice.Doc)
+                //            {
+                //                case "FC":
+                //                    Facturas.Cab.CbteTipo = 6;
+                //                    break;
+                //                case "ND":
+                //                    Facturas.Cab.CbteTipo = 7;
+                //                    break;
+                //                case "NC":
+                //                    Facturas.Cab.CbteTipo = 8;
+                //                    break;
+                //                case "RE":
+                //                    Facturas.Cab.CbteTipo = 9;
+                //                    break;
+                //                case "NV":
+                //                    Facturas.Cab.CbteTipo = 10;
+                //                    break;
+                //            }
+                //        }
+                //        break;
+                //    case 4: // Exento
+                //        switch (Invoice.Doc)
+                //        {
+                //            case "FC":
+                //                Facturas.Cab.CbteTipo = 11;
+                //                break;
+                //            case "ND":
+                //                Facturas.Cab.CbteTipo = 12;
+                //                break;
+                //            case "NC":
+                //                Facturas.Cab.CbteTipo = 13;
+                //                break;
+                //        }
+                //        break;
+                //}
                 #endregion
 
                 WslAfipFElect.enFacturaDet Det = new WslAfipFElect.enFacturaDet();
@@ -207,16 +209,123 @@ namespace FacEClip
                 }
                 #endregion
 
+                #region Opcionales
+                if (Facturas.Cab.FCE)
+                {
+                    WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
+                    Opc1.Id = "2101";
+                    Opc1.Valor = "3300004410040004121063";
+                    Det.Opcionales.Add(Opc1);
+                    WslAfipFElect.enFacturaOpcionales Opc2 = new WslAfipFElect.enFacturaOpcionales();
+                    Opc2.Id = "2102";
+                    Opc2.Valor = "GRUPO.BOSCH.BSF";
+                    Det.Opcionales.Add(Opc2);
+                }
+                #endregion
+
+
                 Facturas.Det.Add(Det);
 
                 if (Program.Service.Testing)
                     RetVal = clienttest.GetCae(Facturas);
                 else
                     RetVal = client.GetCae(Facturas);
+
+
+                //RetVal.Autorizado = true;
+                //RetVal.CAE = "69429183109561";
+                //RetVal.CAEVto = "20191018";
+                //RetVal.CbteTipo = 211;
+                //RetVal.CbteNro = 2;
             }
             catch (Exception ex)
             {
                 RetVal.Errores.Add(new WslAfipFElect.enRespuestaError() { Code = "99", Msg = ex.Message });
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region GetCbteTipo
+        private int GetCbteTipo(bool FCE, string ComprobanteLetra, string Comprobante)
+        {
+            int RetVal = 0;
+            switch (ComprobanteLetra)
+            {
+                case "A":
+                    switch (Comprobante)
+                    {
+                        case "FC":
+                            RetVal = FCE ? 201 : 1;
+                            break;
+                        case "ND":
+                            RetVal = FCE ? 202 : 2;
+                            break;
+                        case "NC":
+                            RetVal = FCE ? 203 : 3;
+                            break;
+                        case "RE":
+                            RetVal = 4;
+                            break;
+                        case "VC":
+                            RetVal = 5;
+                            break;
+                    }
+                    break;
+                case "B":
+                    switch (Comprobante)
+                    {
+                        case "FC":
+                            RetVal = FCE ? 206 : 6;
+                            break;
+                        case "ND":
+                            RetVal = FCE ? 207 : 7;
+                            break;
+                        case "NC":
+                            RetVal = FCE ? 208 : 8;
+                            break;
+                        case "RE":
+                            RetVal = 9;
+                            break;
+                        case "VC":
+                            RetVal = 10;
+                            break;
+                    }
+                    break;
+                case "C":
+                    switch (Comprobante)
+                    {
+                        case "FC":
+                            RetVal = FCE ? 211 : 11;
+                            break;
+                        case "ND":
+                            RetVal = FCE ? 212 : 12;
+                            break;
+                        case "NC":
+                            RetVal = FCE ? 213 : 13;
+                            break;
+                        case "RE":
+                            RetVal = 15;
+                            break;
+                    }
+                    break;
+                case "E":
+                    switch (Comprobante)
+                    {
+                        case "FC":
+                            RetVal = 19;
+                            break;
+                        case "ND":
+                            RetVal = 20;
+                            break;
+                        case "NC":
+                            RetVal = 21;
+                            break;
+                    }
+                    break;
+                case "R":
+                    RetVal = 91;
+                    break;
             }
             return RetVal;
         }

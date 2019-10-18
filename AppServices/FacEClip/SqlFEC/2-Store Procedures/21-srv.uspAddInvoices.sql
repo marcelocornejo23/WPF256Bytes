@@ -70,14 +70,14 @@ Begin
 
 			Set Identity_Insert [256DRO].[sal].[Customers] On
 			Insert Into [256DRO].[sal].[Customers]
-				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,PayTypeID,SPersonID,CustTypeID,CityID)
-				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID,isnull(x.SPersonID,0),0,0
+				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,CustTypeID,CityID)
+				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,0,0
 				From OpenXml (@iDoc,@XmlPathCustomers,2) 
 					With (CustomerID int,Name varchar(50),AddressStreet varchar(200),
-						CityName varchar(30),IvaID int,Cuit char(11),PayTypeID int,SPersonID int) x
+						CityName varchar(30),IvaID int,Cuit char(11)) x
 				Left Outer Join [256DRO].[sal].[Customers] y On x.CustomerID=y.CustomerID
 				Where y.CustomerID Is Null
-				Group By x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.PayTypeID,x.SPersonID
+				Group By x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit
 			Set Identity_Insert [256DRO].[sal].[Customers] Off
 
 			Insert Into [256DRO].[gen].[Documents]
@@ -96,22 +96,24 @@ Begin
 					Where z.DocID Is Null and rtrim(x.Cai)<>'' and x.Repeat=0
 
 			Insert Into [256DRO].[sal].[Invoices]
-				(DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
-					CustomerID,CustPayID,DocDate,SPersonID,PerSale,PerPaid,
+				(DocID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
+					CustomerID,CustPayID,DocDate,
+
+					InvTypeID,FacTypeID,FacItemID,SPersonID,PerSale,PerPaid,
 					PayTypeID,PayMethID,DaysVal,ExpDate,FinDate,
+
 					Concepto,Amount,AmountPIBr,DiscFinc,Cai,CaiExp,AmountCost,
 					Note,NoteHeader,NoteFooter,CreUser,CreDate,IvaTasas,
 					AmountGrav,AmountIFac,AmountIInt,AmountIva,AmountNGra,
 					AmountOTri,AmountPIva,AmountPMun,TmpPto,TmpNum,Printed)
-				Select z.DocID,
-					InvTypeID=case when w.InvTypeID is null then x.InvTypeID else w.InvTypeID end,
-					FacTypeID=case when w.InvTypeID is null then x.FacTypeID else 
-						case when w.InvTypeID=1 then 1 else 4 end end,
-					x.DocTypeID,x.DocLet,x.Doc,x.DocPto,x.DocNum,x.CbteTipo,x.Trans,
-					x.CustomerID,case when w.CustPayID<>0 then w.CustPayID else x.CustomerID end,
-					x.DocDate,w.SPersonID,w.PerSale,w.PerPaid,w.PayTypeID,w.PayMethID,w.DaysVal,
+				Select z.DocID,x.DocTypeID,x.DocLet,x.Doc,x.DocPto,x.DocNum,x.CbteTipo,x.Trans,
+
+					x.CustomerID,case when w.CustPayID<>0 then w.CustPayID else x.CustomerID end,x.DocDate,
+					w.InvTypeID,w.FacTypeID,w.FacItemID,w.SPersonID,w.PerSale,w.PerPaid,
+					w.PayTypeID,w.PayMethID,w.DaysVal,
 					ExpDate=dateadd(dd,w.DaysExp,x.DocDate),
 					FinDate=dateadd(dd,case when w.DaysFin>0 then w.DaysFin else w.DaysExp end,x.DocDate),
+
 					x.Concepto,x.Amount,x.AmountPIBr,x.DiscFinc,x.Cai,x.CaiExp,x.AmountCost,
 					x.Note,x.NoteHeader,x.NoteFooter,x.CreUser,CreDate=getdate(),
 					IvaTasas=0,AmountGrav=0,AmountIFac=0,AmountIInt=0,
@@ -119,7 +121,7 @@ Begin
 				    x.TmpPto,x.TmpNum,
 					Printed=case when x.DocPto=2 then 1 else 0 end
 					From OpenXml (@iDoc,@XmlPathInvoices,2) 
-					With (InvTypeID tinyint,FacTypeID int,DocTypeID tinyint,CbteTipo int,
+					With (InvTypeID tinyint,DocTypeID tinyint,CbteTipo int,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
 						DocDate smalldatetime,CustomerID int,CustPayID int,
 						Amount money,AmountPIBr money,DiscFinc smallmoney,AmountCost money,
@@ -132,7 +134,7 @@ Begin
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate
 						and x.CbteTipo=z.CbteTipo
 					Left Outer Join [256DRO].[sal].[Invoices] y On z.DocID=y.DocID
-					Left Outer Join [256DRO].[sal].[Customers] w On x.CustomerID=w.CustomerID
+					Left Outer Join [256DRO].[sal].[vCustomers] w On x.CustomerID=w.CustomerID
 					Where z.DocID Is Not Null and y.DocID Is Null
 						 and x.Repeat=0 and rtrim(x.Cai)<>''
 			Set @Flag=@@Rowcount
@@ -271,15 +273,6 @@ Begin
 					Group By a.DisID,b.DocTypeID,b.FacTypeID) z
 				Where y.DocID=z.DisID
 
-			Insert Into [256DRO].[sal].[FacTypeCust]
-				(CustomerID,FacTypeID,Active,AccAcrID,OrdNum)
-				Select a.CustomerID,a.FacTypeID,0,'',99
-					From [256DRO].[sal].[Invoices] a
-					Left Outer Join [256DRO].[sal].[FacTypeCust] b On a.CustomerID=b.CustomerID
-						and a.FacTypeID=b.FacTypeID
-					Where b.CustomerID Is Null
-					Group By a.CustomerID,a.FacTypeID
-
 			-- Percepciones Ingresos Brutos Entre Rios 
 			Insert Into [256DRO].[acc].[TaxBook]
 				(DocID,TaxID,Tasa,AmountGrav,AmountTax,Coeficiente)
@@ -306,4 +299,5 @@ Begin
 End
 Return @Flag
 GO
+
 

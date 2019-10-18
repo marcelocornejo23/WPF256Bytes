@@ -27,6 +27,7 @@ namespace FacEClip
 
                 Program.SrvLog.Params = "GetInvoices";
                 string Path = Program.Service.InitParams.Where(x => x.ParamName == "PathClipperData").First().ParamValue.ToString();
+                ///////////////Path= "C:\\BOSCHCLIP\\DBF\\";
                 string CTC = Path + "CTCBOS";
                 string CLI = Path + "CLIBOS";
                 string sBase = CTC;
