@@ -88,7 +88,7 @@ Return
 (
 	Select a.TBankID,a.BankID,a.CheckNum,a.CheckDate,a.DepoDate,a.Amount,a.Hsa,a.Own,
 		BankName=isnull(c.Name,''),CheckType='T'
-		From [fin].[CheckTBook] a
+		From [fin].[vCheckTBook] a
 		Left Outer Join [fin].[Deposits] b On a.DocIDO=b.DocID and substring(a.DocO,1,2)='DP'
 		Left Outer Join [fin].[Banks] c On a.BankID=c.BankID
 		Where b.BankID=@BankID and a.DepoDate<dateadd(dd,1,@Date)
@@ -103,7 +103,6 @@ Return
 			and a.BankDate is null
 )
 GO
-
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspGetBSCheckTBankID]') AND type in (N'P', N'PC'))
