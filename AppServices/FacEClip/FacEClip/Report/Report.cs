@@ -69,11 +69,12 @@ namespace FacEClip
                 #region DataTables
                 foreach (Report.enDocFactura item in Comprobantes.Cabecera)
                 {
-                    string condicionventa = item.CondicionVenta;
-                    int daysdiff = Bdl256.fnHelper.DaysDiff(item.FechaEmision, item.FechaVencimiento);
-                    if (item.Comprobante == "FC" & daysdiff > 0)
-                        condicionventa = daysdiff.ToString().Trim() + " DIAS FECHA DE FACTURA";
-                    item.CondicionVenta = condicionventa;
+                    //string condicionventa = item.CondicionVenta;
+                    //int daysdiff = Bdl256.fnHelper.DaysDiff(item.FechaEmision, item.FechaVencimiento);
+                    //if (item.Comprobante == "FC" & daysdiff > 0)
+                    //    condicionventa = daysdiff.ToString().Trim() + " DIAS FECHA DE FACTURA";
+                    //item.CondicionVenta = condicionventa;
+
                     oDocPrn.Add(new Report.enDocPrinted()
                     {
                         DocID = item.DocID,
