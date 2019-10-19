@@ -1,5 +1,7 @@
 ﻿IF EXISTS(SELECT 1 from sys.views where name='vFacCommercials' and type='v')
 	DROP VIEW [sal].[vFacCommercials]
+IF EXISTS(SELECT 1 from sys.views where name='vFacComPayTypeDays' and type='v')
+	DROP VIEW [sal].[vFacComPayTypeDays]
 GO
 
 Create View [sal].[vFacCommercials]
@@ -18,6 +20,20 @@ As
 		From [sal].[FacCommercials] a
 		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] c On a.PayMethID=c.PayMethID
+GO
+
+Create View [sal].[vFacTypestPayTypeDays]
+As
+	Select IdStr=Right('00'+Convert(varchar(2),a.PayTypeID),2)+
+		Right('00'+Convert(varchar(3),a.DaysExp),3)+
+		Convert(char(1),a.FDiscount),
+		Name=case when rtrim(b.Name)='' then 'SIN DEFINIR' else + rtrim(b.Name) end+
+		' - VTO: '+str(a.DaysExp,3)+' DIAS'+
+		case when a.FDiscount=1 then ' - (DF)' else '' end,
+		a.DaysExp,a.FDiscount,PayTypeName=isnull(b.Name,'SIN DEFINIR')
+		From [sal].[FacCommercials] a
+		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
+		Group By a.PayTypeID,a.DaysExp,a.FDiscount,b.Name
 GO
 
 IF EXISTS(SELECT 1 from sys.views where name='vFacTypes' and type='v')
@@ -75,3 +91,4 @@ As
 		Left Outer Join [sal].[vFacAccounting] e On a.FacAccID=e.FacAccID
 		Left Outer Join [sal].[FacCommissions] f On a.FacSalID=f.FacSalID
 GO
+
