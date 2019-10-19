@@ -113,7 +113,8 @@ namespace AppDRO
             BrlDRO.Deudores.brFacTypesEntCommercials oBrl = new BrlDRO.Deudores.brFacTypesEntCommercials();
             try
             {
-                List<EdlDRO.Deudores.enFacTypesEntCommercials> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                Edl256.cmReps oContext = (Edl256.cmReps)DataContext;
+                List<EdlDRO.Deudores.enFacTypesEntCommercials> oEntities = oBrl.GetList(oContext.Filter,Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -121,16 +122,14 @@ namespace AppDRO
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdStr = oEntity.FilterID,
+                            IdInt = oEntity.IdInt,
                             Name = oEntity.Name.ToString(),
                             ValStr0 = oEntity.PayTypeName,
                             ValStr1 = oEntity.DaysExp.ToString().Trim().PadLeft(4, ' ') + " DIAS",
                             ValStr2 = oEntity.FDiscount ? "(S)" : "",
                             ValStr3 = Wpf256.BaseHelper.StrZero(oEntity.PListID, 2, true),
                             ValStr4 = oEntity.PayMethName,
-                            ValStr5 = oEntity.ItemsA.ToString().Trim().PadLeft(4, ' '),
-                            ValStr6 = oEntity.ItemsI.ToString().Trim().PadLeft(4, ' '),
-                            ValStr7 = oEntity.ItemsT.ToString().Trim().PadLeft(4, ' ')
+                            ValStr5 = oEntity.Items.ToString().Trim().PadLeft(4, ' ')
                         });
                     }
                 }

@@ -522,6 +522,7 @@ namespace Wpf256.CustomControls
         private bool IsCanUserAddRows;
         public bool IsCanUserDeleteRows;
         public int RowIndex;
+        public bool RowDetailVisible;
 
         #region Properties
         public static DependencyProperty cntColSetColumnEditProperty =
@@ -636,7 +637,13 @@ namespace Wpf256.CustomControls
                 IsCanUserAddRows = CanUserAddRows;
                 SelectionChanged += OnSelectionChanged;
                 MouseRightButtonDown += OnMouseRightButtonDown;
+                RowDetailsVisibilityChanged += OnRowDetailsVisibilityChanged;
             }
+        }
+
+        private void OnRowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            RowDetailVisible = !RowDetailVisible;
         }
 
         #region OnMouseRightButtonDown

@@ -4,7 +4,13 @@ GO
 
 Create View [sal].[vFacCommercials]
 As
-	Select a.FacComID,a.PayTypeID,PayTypeName=isnull(b.Name,''),
+	Select a.FacComID,
+		Name=isnull(b.Name,'SIN DEFINIR')+' - VTO: '+str(a.DaysExp,3)+' DIAS'+
+		case when a.FDiscount=1 then ' - (DF)' else '' end+
+		case when a.PListID>0 then ' - LISTA '+
+			Right('00'+Convert(varchar(2),a.PListID),2) else '' end+
+		' - '+isnull(c.Name,''),
+		a.PayTypeID,PayTypeName=isnull(b.Name,''),
 		a.PayMethID,PayMethName=isnull(c.Name,''),a.DaysVal,
 		a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,a.FDiscount,a.DiscountG,
 		a.Discount1,a.Discount2,a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,

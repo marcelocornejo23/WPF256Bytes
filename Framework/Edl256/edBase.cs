@@ -8,6 +8,16 @@ using System.Threading.Tasks;
 
 namespace Edl256
 {
+    #region enCollectionItems
+    public class enCollectionItems
+    {
+        public int IdInt { get; set; }
+        public string IdStr { get; set; }
+        public string Name { get; set; }
+        public int Items { get; set; }
+    }
+    #endregion
+
     #region edComboBox
     public class edComboBox
     {

@@ -39,9 +39,8 @@ namespace EdlERP
     }
 
     #region enFacTypesEntCommercials
-    public class enFacTypesEntCommercials: enFacTypesEntGen
+    public class enFacTypesEntCommercials: Edl256.enCollectionItems
     {
-        public string FilterID { get; set; }
         public string PayTypeName { get; set; }
         public string PayMethName { get; set; }
         public int DaysExp { get; set; }

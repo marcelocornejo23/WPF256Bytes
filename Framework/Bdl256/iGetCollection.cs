@@ -75,7 +75,9 @@ namespace Bdl256
             }
             return dt;
         }
+        #endregion
 
+        #region GetListUserLog
         public DataTable GetList(string UserLog)
         {
             DataTable dt = new DataTable();
@@ -85,6 +87,44 @@ namespace Bdl256
                 SqlCommand oCmd = new SqlCommand(spGetList, oCon);
                 oCmd.CommandTimeout = bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
+        #region GetListFilter
+        public DataTable GetList(int Filter, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand(spGetList, oCon);
+                oCmd.CommandTimeout = bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@Filter", SqlDbType.Int).Value = Filter;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

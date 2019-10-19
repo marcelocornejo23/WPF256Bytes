@@ -256,7 +256,7 @@
     <None Include="8-Stored Procedures\pur\pur.spFacTypesEnt.sql" />
     <None Include="4-Triggers\pur\pur.trFacTypesEnt.sql" />
     <None Include="4-Triggers\sal\sal.trFacTypesEnt.sql" />
-    <None Include="6-Views\sal\sal.vFacTypesEntGen.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spFacTypesEntGen.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

@@ -187,14 +187,14 @@ namespace AppERP
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdStr = oEntity.FilterID,
-                            Name = oEntity.Name.ToString(),
-                            ValStr0 = oEntity.PayTypeName,
-                            ValStr1 = oEntity.DaysExp.ToString().Trim().PadLeft(4, ' ') + " DIAS",
-                            ValStr2 = oEntity.PayMethName,
-                            ValStr3 = oEntity.ItemsA.ToString().Trim().PadLeft(4, ' '),
-                            ValStr4 = oEntity.ItemsI.ToString().Trim().PadLeft(4, ' '),
-                            ValStr5 = oEntity.ItemsT.ToString().Trim().PadLeft(4, ' ')
+                            //IdStr = oEntity.FilterID,
+                            //Name = oEntity.Name.ToString(),
+                            //ValStr0 = oEntity.PayTypeName,
+                            //ValStr1 = oEntity.DaysExp.ToString().Trim().PadLeft(4, ' ') + " DIAS",
+                            //ValStr2 = oEntity.PayMethName,
+                            //ValStr3 = oEntity.ItemsA.ToString().Trim().PadLeft(4, ' '),
+                            //ValStr4 = oEntity.ItemsI.ToString().Trim().PadLeft(4, ' '),
+                            //ValStr5 = oEntity.ItemsT.ToString().Trim().PadLeft(4, ' ')
                         });
                     }
                 }

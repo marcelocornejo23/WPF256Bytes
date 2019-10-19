@@ -20,10 +20,9 @@ namespace BrlERP.Deudores
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enFacTypesEntCommercials oEntity = new EdlERP.enFacTypesEntCommercials();
-                    oEntity.FilterID = dr["FilterID"].ToString().Trim();
+                    oEntity.IdStr = dr["FilterID"].ToString().Trim();
                     oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.ItemsA = Convert.ToInt32(dr["ItemsA"].ToString());
-                    oEntity.ItemsI = Convert.ToInt32(dr["ItemsI"].ToString());
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
                     oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
                     oEntity.DaysExp = Convert.ToInt32(dr["DaysExp"].ToString());

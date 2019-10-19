@@ -316,17 +316,13 @@
         <Setter Property="col2Header" Value="dtofin"/>
         <Setter Property="col3Header" Value="lista"/>
         <Setter Property="col4Header" Value="forma de pago"/>
-        <Setter Property="col5Header" Value="act"/>
-        <Setter Property="col6Header" Value="ina"/>
-        <Setter Property="col7Header" Value="tot"/>
+        <Setter Property="col5Header" Value="items"/>
         <Setter Property="col0Width" Value="150"/>
         <Setter Property="col1Width" Value="60"/>
         <Setter Property="col2Width" Value="50"/>
         <Setter Property="col3Width" Value="50"/>        
         <Setter Property="col4Width" Value="150"/>
         <Setter Property="col5Width" Value="40"/>
-        <Setter Property="col6Width" Value="40"/>
-        <Setter Property="col7Width" Value="40"/>
     </Style>
 
 </ResourceDictionary>
