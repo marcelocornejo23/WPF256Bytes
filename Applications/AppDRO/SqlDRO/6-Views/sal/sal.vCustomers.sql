@@ -6,8 +6,8 @@ Create View [sal].[vCustomersBase]
 As
 	Select a.Customerid,a.Name,a.Active,a.CustTypeid,
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
-		PayTypeID=isnull(z.PayTypeID,0),
-		PayMethID=isnull(z.PayMethID,0),
+		PayTypeID=isnull(z.PayTypeID,0),DaysExp=isnull(z.DaysExp,0),
+		PayMethID=isnull(z.PayMethID,0),FDiscount=isnull(z.FDiscount,0),
 		SPersonID=isnull(z.SPersonID,0),
 		PListID=isnull(z.PListID,0),
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),

@@ -67,7 +67,7 @@ namespace DalDRO.Deudores
     {
         public daFacTypesEntCommercials()
         {
-            spGetList = "[sal].[uspGetFacTypesEntCommercials]";
+            spGetList = "[sal].[uspGetFacTypesEntPayTypeMethDays]";
         }
     }
     #endregion

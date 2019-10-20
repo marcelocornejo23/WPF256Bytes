@@ -216,7 +216,7 @@ namespace BrlDRO.Deudores
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Deudores.enFacTypesEntCommercials oEntity = new EdlDRO.Deudores.enFacTypesEntCommercials();
-                    oEntity.IdInt = Convert.ToInt32(dr["FacComID"].ToString());
+                    oEntity.IdStr = dr["IdStr"].ToString().Trim();
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();

@@ -1,5 +1,7 @@
 ﻿IF EXISTS(SELECT 1 from sys.views where name='vFacCommercials' and type='v')
 	DROP VIEW [sal].[vFacCommercials]
+IF EXISTS(SELECT 1 from sys.views where name='vFacComPayTypeMethDays' and type='v')
+	DROP VIEW [sal].[vFacComPayTypeMethDays]
 IF EXISTS(SELECT 1 from sys.views where name='vFacComPayTypeDays' and type='v')
 	DROP VIEW [sal].[vFacComPayTypeDays]
 GO
@@ -7,11 +9,6 @@ GO
 Create View [sal].[vFacCommercials]
 As
 	Select a.FacComID,
-		Name=isnull(b.Name,'SIN DEFINIR')+' - VTO: '+str(a.DaysExp,3)+' DIAS'+
-		case when a.FDiscount=1 then ' - (DF)' else '' end+
-		case when a.PListID>0 then ' - LISTA '+
-			Right('00'+Convert(varchar(2),a.PListID),2) else '' end+
-		' - '+isnull(c.Name,''),
 		a.PayTypeID,PayTypeName=isnull(b.Name,''),
 		a.PayMethID,PayMethName=isnull(c.Name,''),a.DaysVal,
 		a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,a.FDiscount,a.DiscountG,
@@ -22,15 +19,37 @@ As
 		Left Outer Join [acc].[PaymentMethods] c On a.PayMethID=c.PayMethID
 GO
 
-Create View [sal].[vFacTypestPayTypeDays]
+Create View [sal].[vFacComPayTypeMethDays]
+As
+	Select IdStr=Right('00'+Convert(varchar(2),a.PayTypeID),2)+
+			Right('00'+Convert(varchar(2),a.PayMethID),2)+
+			Right('00'+Convert(varchar(3),a.DaysExp),3)+
+			Convert(char(1),a.FDiscount),
+		Name=rtrim(isnull(b.Name,'SIN DEFINIR'))+
+			' - VTO: '+str(a.DaysExp,3)+' DIAS'+
+			case when a.FDiscount=1 then ' - (DF)' else '' end+
+			case when a.PListID>0 then ' - LISTA '+
+			Right('00'+Convert(varchar(2),a.PListID),2) else '' end+
+			' - '+isnull(c.Name,''),
+		a.PayTypeID,PayTypeName=isnull(b.Name,''),
+		a.PayMethID,PayMethName=isnull(c.Name,''),
+		a.DaysExp,a.FDiscount,a.PListID
+		From [sal].[FacCommercials] a
+		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
+		Left Outer Join [acc].[PaymentMethods] c On a.PayMethID=c.PayMethID
+		Group By a.PayTypeID,a.PayMethID,a.DaysExp,a.FDiscount,
+			a.PListID,b.Name,c.Name
+GO
+
+Create View [sal].[vFacComPayTypeDays]
 As
 	Select IdStr=Right('00'+Convert(varchar(2),a.PayTypeID),2)+
 		Right('00'+Convert(varchar(3),a.DaysExp),3)+
 		Convert(char(1),a.FDiscount),
-		Name=case when rtrim(b.Name)='' then 'SIN DEFINIR' else + rtrim(b.Name) end+
+		Name=rtrim(isnull(b.Name,'SIN DEFINIR'))+
 		' - VTO: '+str(a.DaysExp,3)+' DIAS'+
 		case when a.FDiscount=1 then ' - (DF)' else '' end,
-		a.DaysExp,a.FDiscount,PayTypeName=isnull(b.Name,'SIN DEFINIR')
+		a.PayTypeID,a.DaysExp,a.FDiscount,PayTypeName=isnull(b.Name,'SIN DEFINIR')
 		From [sal].[FacCommercials] a
 		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
 		Group By a.PayTypeID,a.DaysExp,a.FDiscount,b.Name
@@ -53,11 +72,7 @@ As
 		c.FDiscount,c.DiscountG,c.Discount1,c.Discount2,
 		d.ConceptoID,d.AccDeuID,d.AccDeuName,d.AccAcrID,d.AccAcrName,
 		e.DocTypeID,e.NoteDoc,e.InvCopies,e.InvCopDif,
-		f.SPersonID,f.PerSale,f.PerPaid,
-		a.StockID,a.CustInvID,a.CustPayID,a.TemplateID,
-		a.DecPrice,a.UniPrice,a.FixPrice,a.PurTypeID,
-		c.Discount3,c.Discount4,c.PListID,
-		e.RemCopies,e.RemCopDif,e.FinPrice
+		f.SPersonID,f.PerSale,f.PerPaid
 		From [sal].[FacTypes] a
 		Left Outer Join [sal].[InvTypes] b On a.InvTypeID=b.InvTypeID
 		Left Outer Join [sal].[vFacCommercials] c On a.FacComID=c.FacComID
@@ -66,15 +81,19 @@ As
 		Left Outer Join [sal].[FacCommissions] f On a.FacSalID=f.FacSalID
 GO
 
+IF EXISTS(SELECT 1 from sys.views where name='vFacTypesDef' and type='v')
+	DROP VIEW [sal].[vFacTypesDef]
 IF EXISTS(SELECT 1 from sys.views where name='vFacTypesEnt' and type='v')
 	DROP VIEW [sal].[vFacTypesEnt]
 GO
 
 Create View [sal].[vFacTypesEnt]
 As
-	Select a.EntityID,a.FacTypeID,a.FacItemID,a.Description,a.Active,a.IsDefault,
+	Select a.EntityID,a.FacTypeID,a.FacItemID,
+		a.Description,a.Active,a.IsDefault,
 		a.FacComID,b.FacComRO,a.FacAccID,b.FacAccRO,
 		a.FacDocID,b.FacDocRO,a.FacSalID,b.FacSalRO,
+		a.FacExtID,b.FacExtRO,
 		a.OrdNum,b.Name,b.Enabled,
 		b.InvTypeID,InvTypeName=isnull(c.Name,''),
 		b.UpdUser,b.UpdDate,b.CreUser,b.CreDate,
@@ -83,7 +102,7 @@ As
 		d.FDiscount,d.DiscountG,d.Discount1,d.Discount2,
 		e.AccDeuID,e.AccDeuName,e.AccAcrID,e.AccAcrName,
 		f.SPersonID,f.PerSale,f.PerPaid,
-		d.PListID,d.Discount3,d.Discount4
+		d.Discount3,d.Discount4,d.PListID
 		From [sal].[FacTypesEnt] a
 		Left Outer Join  [sal].[FacTypes] b On a.FacTypeID=b.FacTypeID
 		Left Outer Join [sal].[InvTypes] c On b.InvTypeID=c.InvTypeID
@@ -92,3 +111,13 @@ As
 		Left Outer Join [sal].[FacCommissions] f On a.FacSalID=f.FacSalID
 GO
 
+Create View [sal].[vFacTypesDef]
+As
+	Select EntityID,FacTypeID,Description
+	From (
+	Select a.EntityID,a.FacTypeID,a.Description,
+		row_number() over (partition by a.EntityID Order By a.IsDefault Desc,a.Active Desc,a.OrdNum) RowNum
+		From [sal].[FacTypesEnt] a
+		Group By a.EntityID,a.FacTypeID,a.Description,a.IsDefault,a.Active,a.OrdNum) x
+	Where x.RowNum=1
+GO

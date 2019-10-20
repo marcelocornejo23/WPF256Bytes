@@ -122,7 +122,7 @@ namespace AppDRO
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.IdInt,
+                            IdStr = oEntity.IdStr,
                             Name = oEntity.Name.ToString(),
                             ValStr0 = oEntity.PayTypeName,
                             ValStr1 = oEntity.DaysExp.ToString().Trim().PadLeft(4, ' ') + " DIAS",
