@@ -1,44 +1,51 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetFacTypesEntCommercials]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetFacTypesEntCommercials]
+	OBJECT_ID(N'[sal].[uspGetFacTypesEntAccounting]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetFacTypesEntAccounting]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetFacTypesEntPayTypeDaysExp]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetFacTypesEntPayTypeDaysExp]
+	OBJECT_ID(N'[sal].[uspGetFacTypesEntPayTypeMethDays]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetFacTypesEntPayTypeMethDays]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetFacTypesEntPayType]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetFacTypesEntPayType]
+	OBJECT_ID(N'[sal].[uspGetFacTypesEntPayTypeDays]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetFacTypesEntPayTypeDays]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetFacTypesEntPayMeth]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetFacTypesEntPayMeth]
+	OBJECT_ID(N'[sal].[uspGetFacTypesEntPayTypes]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetFacTypesEntPayTypes]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetFacTypesEntPayMeths]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetFacTypesEntPayMeths]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetFacTypesEntDaysExp]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetFacTypesEntDaysExp]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetFacTypesEntFDiscount]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetFacTypesEntFDiscount]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetFacTypesEntCommissions]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetFacTypesEntCommissions]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetFacTypesEntAccounting]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetFacTypesEntAccounting]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetFacTypesEntPriceList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetFacTypesEntPriceList]
 GO
 
-Create Procedure [sal].[uspGetFacTypesEntCommercials]
+Create Procedure [sal].[uspGetFacTypesEntAccounting]
 (
-	@UserLog varchar(20)
+	@Filter int,@UserLog varchar(20)
 )
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select FilterID,Name,ItemsA,ItemsI,
-			PayTypeName,PayMethName,DaysExp,FDiscount
-			From [sal].[vFacTypesEntCommercials]
+		Select a.FacAccID,
+			Name=case when rtrim(b.AccAcrName)<>'' then b.AccAcrName else z.AccAcrName end,
+			Items=count(a.EntityID),
+			AccAcrID=case when rtrim(b.AccAcrID)<>'' then b.AccAcrID else z.AccAcrID end,
+			AccAcrName=case when rtrim(b.AccAcrName)<>'' then b.AccAcrName else z.AccAcrName end,
+			b.AccDeuID,b.AccDeuName
+			From [sal].[FacTypesEnt] a
+			Left Outer Join [sal].[vFacAccounting] b On a.FacAccID=b.FacAccID
+			Left Outer Join [sal].[vCustomers] z On a.EntityID=z.CustomerID
+			Where case 
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.FacAccID,b.AccDeuID,b.AccDeuName,
+				b.AccAcrID,b.AccAcrName,z.AccAcrID,z.AccAcrName
+			Having count(a.EntityID)>0
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -49,18 +56,25 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspGetFacTypesEntPayTypeDaysExp]
+Create Procedure [sal].[uspGetFacTypesEntPayTypeMethDays]
 (
-	@UserLog varchar(20)
+	@Filter int,@UserLog varchar(20)
 )
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select FilterID,Name,ItemsA,ItemsI,
-			PayTypeName,DaysExp
-			From [sal].[vFacTypesEntPayTypeDaysExp]
+		Select a.IdStr,a.Name,Items=count(z.CustomerID)
+			From [sal].[vFacComPayTypeMethDays] a
+			Left Outer Join [sal].[vCustomersBase] z On a.PayTypeID=z.PayTypeID
+				and a.DaysExp=z.DaysExp and a.PayMethID=z.PayMethID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.IdStr,a.Name
+			Having count(z.CustomerID)>0
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -71,17 +85,25 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspGetFacTypesEntPayType]
+Create Procedure [sal].[uspGetFacTypesEntPayTypeDays]
 (
-	@UserLog varchar(20)
+	@Filter int,@UserLog varchar(20)
 )
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select PayTypeID,Name,ItemsA,ItemsI
-			From [sal].[vFacTypesEntPayType]
+		Select a.IdStr,a.Name,Items=count(z.CustomerID)
+			From [sal].[vFacComPayTypeDays] a
+			Left Outer Join [sal].[vCustomersBase] z On a.PayTypeID=z.PayTypeID
+				and a.DaysExp=z.DaysExp
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.IdStr,a.Name
+			Having count(z.CustomerID)>0
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -92,17 +114,52 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspGetFacTypesEntPayMeth]
+Create Procedure [sal].[uspGetFacTypesEntPayTypes]
 (
-	@UserLog varchar(20)
+	@Filter int,@UserLog varchar(20)
 )
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select PayMethID,Name,ItemsA,ItemsI
-			From [sal].[vFacTypesEntPayMeth]
+		Select a.PayTypeID,a.Name,Items=count(z.CustomerID)
+			From [sal].[vFacComPayTypes] a
+			Left Outer Join [sal].[vCustomersBase] z On a.PayTypeID=z.PayTypeID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.PayTypeID,a.Name
+			Having count(z.CustomerID)>0
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [sal].[uspGetFacTypesEntPayMeths]
+(
+	@Filter int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.PayMethID,a.Name,Items=count(z.CustomerID)
+			From [sal].[vFacComPayMeths] a
+			Left Outer Join [sal].[vCustomersBase] z On a.PayMethID=z.PayTypeID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.PayMethID,a.Name
+			Having count(z.CustomerID)>0
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -115,36 +172,22 @@ GO
 
 Create Procedure [sal].[uspGetFacTypesEntDaysExp]
 (
-	@UserLog varchar(20)
+	@Filter int,@UserLog varchar(20)
 )
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select DaysExp,Name,ItemsA,ItemsI
-			From [sal].[vFacTypesEntDaysExp]
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-Create Procedure [sal].[uspGetFacTypesEntAccounting]
-(
-	@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Select FilterID,Name,ItemsA,ItemsI
-			From [sal].[vFacTypesEntAccounting]
+		Select a.DaysExp,a.Name,Items=count(z.CustomerID)
+			From [sal].[vFacComDaysExp] a
+			Left Outer Join [sal].[vCustomersBase] z On a.DaysExp=z.DaysExp
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.DaysExp,a.Name
+			Having count(z.CustomerID)>0
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -157,15 +200,22 @@ GO
 
 Create Procedure [sal].[uspGetFacTypesEntFDiscount]
 (
-	@UserLog varchar(20)
+	@Filter int,@UserLog varchar(20)
 )
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select FilterID,Name,ItemsA,ItemsI
-			From [sal].[vFacTypesEntFDiscount]
+		Select a.IdInt,a.Name,Items=count(z.CustomerID)
+			From [sal].[vFacComFDiscount] a
+			Left Outer Join [sal].[vCustomersBase] z On a.FDiscount=z.FDiscount
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.IdInt,a.Name
+			Having count(z.CustomerID)>0
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -175,25 +225,3 @@ Begin
 	End Catch
 End	
 GO
-
-Create Procedure [sal].[uspGetFacTypesEntCommissions]
-(
-	@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Select FilterID,Name,ItemsA,ItemsI
-			From [sal].[vFacTypesEntCommissions]
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
