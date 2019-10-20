@@ -118,7 +118,7 @@ As
 		' - '+isnull(c.Name,''),
 		a.PayTypeID,a.PayMethID,a.DaysExp,
 		PayTypeName=isnull(b.Name,'SIN DEFINIR'),
-		PayTypeMeth=isnull(c.Name,'SIN DEFINIR')
+		PayMethName=isnull(c.Name,'SIN DEFINIR')
 		From [sal].[FacCommercials] a
 		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] c On a.PayMethID=c.PayMethID

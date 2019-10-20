@@ -60,7 +60,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.IdStr,a.Name,Items=count(z.SupplierID)
+		Select a.IdStr,a.Name,Items=count(z.SupplierID),
+			a.PayTypeName,a.PayMethName,a.DaysExp
 			From [pur].[vFacComPayTypeMethDays] a
 			Left Outer Join [pur].[vSuppliersBase] z On a.PayTypeID=z.PayTypeID
 				and a.DaysExp=z.DaysExp and a.PayMethID=z.PayMethID
@@ -68,7 +69,8 @@ Begin
 					when @Filter=0 and z.Active=1 then 1
 					when @Filter=1 and z.Active=0 then 1
 					when @Filter=2 then 1 else 0 end=1
-			Group By a.IdStr,a.Name
+			Group By a.IdStr,a.Name,
+				a.PayTypeName,a.PayMethName,a.DaysExp
 			Having count(z.SupplierID)>0
 	End Try
 	Begin Catch
@@ -89,7 +91,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.IdStr,a.Name,Items=count(z.SupplierID)
+		Select a.IdStr,a.Name,Items=count(z.SupplierID),
+			a.PayTypeName,a.DaysExp
 			From [pur].[vFacComPayTypeDays] a
 			Left Outer Join [pur].[vSuppliersBase] z On a.PayTypeID=z.PayTypeID
 				and a.DaysExp=z.DaysExp
@@ -97,7 +100,8 @@ Begin
 					when @Filter=0 and z.Active=1 then 1
 					when @Filter=1 and z.Active=0 then 1
 					when @Filter=2 then 1 else 0 end=1
-			Group By a.IdStr,a.Name
+			Group By a.IdStr,a.Name,
+				a.PayTypeName,a.DaysExp
 			Having count(z.SupplierID)>0
 	End Try
 	Begin Catch
