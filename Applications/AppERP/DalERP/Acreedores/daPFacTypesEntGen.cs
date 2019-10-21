@@ -13,37 +13,37 @@ namespace DalERP.Acreedores
     {
         public daFacTypesEntCommercials()
         {
-            spGetList = "[pur].[uspGetFacTypesEntCommercials]";
+            spGetList = "[pur].[uspGetFacTypesEntPayTypeMethDays]";
         }
     }
     #endregion
 
-    #region FacTypesEntPayTypeDaysExp
-    public class daFacTypesEntPayTypeDaysExp : Bdl256.bdGetCollection
+    #region FacTypesEntPayTypeDays
+    public class daFacTypesEntPayTypeDays : Bdl256.bdGetCollection
     {
-        public daFacTypesEntPayTypeDaysExp()
+        public daFacTypesEntPayTypeDays()
         {
-            spGetList = "[pur].[uspGetFacTypesEntPayTypeDaysExp]";
+            spGetList = "[pur].[uspGetFacTypesEntPayTypeDays]";
         }
     }
     #endregion
 
-    #region FacTypesEntPayType
-    public class daFacTypesEntPayType : Bdl256.bdGetCollection
+    #region FacTypesEntPayTypes
+    public class daFacTypesEntPayTypes : Bdl256.bdGetCollection
     {
-        public daFacTypesEntPayType()
+        public daFacTypesEntPayTypes()
         {
-            spGetList = "[pur].[uspGetFacTypesEntPayType]";
+            spGetList = "[pur].[uspGetFacTypesEntPayTypes]";
         }
     }
     #endregion
 
-    #region FacTypesEntPayMeth
-    public class daFacTypesEntPayMeth : Bdl256.bdGetCollection
+    #region FacTypesEntPayMeths
+    public class daFacTypesEntPayMeths : Bdl256.bdGetCollection
     {
-        public daFacTypesEntPayMeth()
+        public daFacTypesEntPayMeths()
         {
-            spGetList = "[pur].[uspGetFacTypesEntPayMeth]";
+            spGetList = "[pur].[uspGetFacTypesEntPayMeths]";
         }
     }
     #endregion
@@ -54,6 +54,16 @@ namespace DalERP.Acreedores
         public daFacTypesEntDaysExp()
         {
             spGetList = "[pur].[uspGetFacTypesEntDaysExp]";
+        }
+    }
+    #endregion
+
+    #region FacTypesEntFDiscount
+    public class daFacTypesEntFDiscount : Bdl256.bdGetCollection
+    {
+        public daFacTypesEntFDiscount()
+        {
+            spGetList = "[pur].[uspGetFacTypesEntFDiscount]";
         }
     }
     #endregion

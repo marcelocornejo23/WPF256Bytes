@@ -10,23 +10,22 @@ namespace BrlERP.Acreedores
     public class brFacTypesEntCommercials
     {
         #region GetList
-        public List<EdlERP.enFacTypesEntCommercials> GetList(string UserLog)
+        public List<EdlERP.enFacTypesEntCommercials> GetList(string Filter, string UserLog)
         {
             List<EdlERP.enFacTypesEntCommercials> oEntities = new List<EdlERP.enFacTypesEntCommercials>();
             try
             {
                 DalERP.Acreedores.daFacTypesEntCommercials oDal = new DalERP.Acreedores.daFacTypesEntCommercials();
-                DataTable dt = oDal.GetList(UserLog);
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enFacTypesEntCommercials oEntity = new EdlERP.enFacTypesEntCommercials();
-                    //oEntity.FilterID = dr["FilterID"].ToString().Trim();
-                    //oEntity.Name = dr["Name"].ToString().Trim();
-                    //oEntity.ItemsA = Convert.ToInt32(dr["ItemsA"].ToString());
-                    //oEntity.ItemsI = Convert.ToInt32(dr["ItemsI"].ToString());
-                    //oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
-                    //oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
-                    //oEntity.DaysExp = Convert.ToInt32(dr["DaysExp"].ToString());
+                    oEntity.IdStr = dr["IdStr"].ToString().Trim();
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
+                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                    oEntity.DaysExp = Convert.ToInt32(dr["DaysExp"].ToString());
                     oEntities.Add(oEntity);
                 }
             }
@@ -38,52 +37,24 @@ namespace BrlERP.Acreedores
         }
         #endregion
     }
-    public class brFacTypesEntPayTypeDaysExp
+    public class brFacTypesEntPayTypeDays
     {
         #region GetList
-        public List<EdlERP.enFacTypesEntPayTypeDaysExp> GetList(string UserLog)
+        public List<EdlERP.enFacTypesEntCommercials> GetList(string Filter, string UserLog)
         {
-            List<EdlERP.enFacTypesEntPayTypeDaysExp> oEntities = new List<EdlERP.enFacTypesEntPayTypeDaysExp>();
+            List<EdlERP.enFacTypesEntCommercials> oEntities = new List<EdlERP.enFacTypesEntCommercials>();
             try
             {
-                DalERP.Acreedores.daFacTypesEntPayTypeDaysExp oDal = new DalERP.Acreedores.daFacTypesEntPayTypeDaysExp();
-                DataTable dt = oDal.GetList(UserLog);
+                DalERP.Acreedores.daFacTypesEntPayTypeDays oDal = new DalERP.Acreedores.daFacTypesEntPayTypeDays();
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.enFacTypesEntPayTypeDaysExp oEntity = new EdlERP.enFacTypesEntPayTypeDaysExp();
-                    oEntity.FilterID = dr["FilterID"].ToString().Trim();
+                    EdlERP.enFacTypesEntCommercials oEntity = new EdlERP.enFacTypesEntCommercials();
+                    oEntity.IdStr = dr["IdStr"].ToString().Trim();
                     oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.ItemsA = Convert.ToInt32(dr["ItemsA"].ToString());
-                    oEntity.ItemsI = Convert.ToInt32(dr["ItemsI"].ToString());
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
-
-    public class brFacTypesEntPayType
-    {
-        #region GetList
-        public List<EdlERP.enFacTypesEntPayType> GetList(string UserLog)
-        {
-            List<EdlERP.enFacTypesEntPayType> oEntities = new List<EdlERP.enFacTypesEntPayType>();
-            try
-            {
-                DalERP.Acreedores.daFacTypesEntPayType oDal = new DalERP.Acreedores.daFacTypesEntPayType();
-                DataTable dt = oDal.GetList(UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.enFacTypesEntPayType oEntity = new EdlERP.enFacTypesEntPayType();
-                    oEntity.PayTypeID = Convert.ToInt32(dr["PayTypeID"].ToString());
-                    oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.ItemsA = Convert.ToInt32(dr["ItemsA"].ToString());
-                    oEntity.ItemsI = Convert.ToInt32(dr["ItemsI"].ToString());
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
+                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.DaysExp = Convert.ToInt32(dr["DaysExp"].ToString());
                     oEntities.Add(oEntity);
                 }
             }
@@ -96,23 +67,50 @@ namespace BrlERP.Acreedores
         #endregion
     }
 
-    public class brFacTypesEntPayMeth
+    public class brFacTypesEntPayTypes
     {
         #region GetList
-        public List<EdlERP.enFacTypesEntPayMeth> GetList(string UserLog)
+        public List<EdlERP.enFacTypesEntCommercials> GetList(string Filter, string UserLog)
         {
-            List<EdlERP.enFacTypesEntPayMeth> oEntities = new List<EdlERP.enFacTypesEntPayMeth>();
+            List<EdlERP.enFacTypesEntCommercials> oEntities = new List<EdlERP.enFacTypesEntCommercials>();
             try
             {
-                DalERP.Acreedores.daFacTypesEntPayMeth oDal = new DalERP.Acreedores.daFacTypesEntPayMeth();
-                DataTable dt = oDal.GetList(UserLog);
+                DalERP.Acreedores.daFacTypesEntPayTypes oDal = new DalERP.Acreedores.daFacTypesEntPayTypes();
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.enFacTypesEntPayMeth oEntity = new EdlERP.enFacTypesEntPayMeth();
-                    oEntity.PayMethID = Convert.ToInt32(dr["PayMethID"].ToString());
+                    EdlERP.enFacTypesEntCommercials oEntity = new EdlERP.enFacTypesEntCommercials();
+                    oEntity.IdInt = Convert.ToInt32(dr["PayTypeID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.ItemsA = Convert.ToInt32(dr["ItemsA"].ToString());
-                    oEntity.ItemsI = Convert.ToInt32(dr["ItemsI"].ToString());
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
+    public class brFacTypesEntPayMeths
+    {
+        #region GetList
+        public List<EdlERP.enFacTypesEntCommercials> GetList(string Filter, string UserLog)
+        {
+            List<EdlERP.enFacTypesEntCommercials> oEntities = new List<EdlERP.enFacTypesEntCommercials>();
+            try
+            {
+                DalERP.Acreedores.daFacTypesEntPayMeths oDal = new DalERP.Acreedores.daFacTypesEntPayMeths();
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enFacTypesEntCommercials oEntity = new EdlERP.enFacTypesEntCommercials();
+                    oEntity.IdInt = Convert.ToInt32(dr["PayMethID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
                     oEntities.Add(oEntity);
                 }
             }
@@ -128,20 +126,47 @@ namespace BrlERP.Acreedores
     public class brFacTypesEntDaysExp
     {
         #region GetList
-        public List<EdlERP.enFacTypesEntDaysExp> GetList(string UserLog)
+        public List<EdlERP.enFacTypesEntCommercials> GetList(string Filter, string UserLog)
         {
-            List<EdlERP.enFacTypesEntDaysExp> oEntities = new List<EdlERP.enFacTypesEntDaysExp>();
+            List<EdlERP.enFacTypesEntCommercials> oEntities = new List<EdlERP.enFacTypesEntCommercials>();
             try
             {
                 DalERP.Acreedores.daFacTypesEntDaysExp oDal = new DalERP.Acreedores.daFacTypesEntDaysExp();
-                DataTable dt = oDal.GetList(UserLog);
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.enFacTypesEntDaysExp oEntity = new EdlERP.enFacTypesEntDaysExp();
-                    oEntity.DaysExp = Convert.ToInt32(dr["DaysExp"].ToString());
+                    EdlERP.enFacTypesEntCommercials oEntity = new EdlERP.enFacTypesEntCommercials();
+                    oEntity.IdInt = Convert.ToInt32(dr["DaysExp"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.ItemsA = Convert.ToInt32(dr["ItemsA"].ToString());
-                    oEntity.ItemsI = Convert.ToInt32(dr["ItemsI"].ToString());
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
+    public class brFacTypesEntFDiscount
+    {
+        #region GetList
+        public List<EdlERP.enFacTypesEntCommercials> GetList(string Filter, string UserLog)
+        {
+            List<EdlERP.enFacTypesEntCommercials> oEntities = new List<EdlERP.enFacTypesEntCommercials>();
+            try
+            {
+                DalERP.Acreedores.daFacTypesEntFDiscount oDal = new DalERP.Acreedores.daFacTypesEntFDiscount();
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enFacTypesEntCommercials oEntity = new EdlERP.enFacTypesEntCommercials();
+                    oEntity.IdInt = Convert.ToInt32(dr["IdInt"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
                     oEntities.Add(oEntity);
                 }
             }
@@ -156,20 +181,23 @@ namespace BrlERP.Acreedores
     public class brFacTypesEntAccounting
     {
         #region GetList
-        public List<EdlERP.enFacTypesEntAccounting> GetList(string UserLog)
+        public List<EdlERP.enFacTypesEntAccounting> GetList(string Filter, string UserLog)
         {
             List<EdlERP.enFacTypesEntAccounting> oEntities = new List<EdlERP.enFacTypesEntAccounting>();
             try
             {
                 DalERP.Acreedores.daFacTypesEntAccounting oDal = new DalERP.Acreedores.daFacTypesEntAccounting();
-                DataTable dt = oDal.GetList(UserLog);
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enFacTypesEntAccounting oEntity = new EdlERP.enFacTypesEntAccounting();
-                    oEntity.FilterID = dr["FilterID"].ToString().Trim();
+                    oEntity.IdInt = Convert.ToInt32(dr["FacAccID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.ItemsA = Convert.ToInt32(dr["ItemsA"].ToString());
-                    oEntity.ItemsI = Convert.ToInt32(dr["ItemsI"].ToString());
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
+                    oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
+                    oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
+                    oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
+                    oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

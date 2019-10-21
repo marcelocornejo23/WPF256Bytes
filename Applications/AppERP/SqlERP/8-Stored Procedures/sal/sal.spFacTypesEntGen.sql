@@ -1,4 +1,7 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetFacTypesEntCommissions]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetFacTypesEntCommission]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetFacTypesEntAccounting]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetFacTypesEntAccounting]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -19,6 +22,34 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetFacTypesEntFDiscount]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetFacTypesEntFDiscount]
+GO
+
+Create Procedure [sal].[uspGetFacTypesEntCommissions]
+(
+	@Filter int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.SPersonID,a.Name,Items=count(z.CustomerID)
+			From [sal].[SalesPersons] a
+			Left Outer Join [sal].[vCustomersBase] z On a.SPersonID=z.SPersonID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.SPersonID,a.Name
+			Having count(z.CustomerID)>0
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
 GO
 
 Create Procedure [sal].[uspGetFacTypesEntAccounting]

@@ -13,37 +13,37 @@ namespace DalERP.Deudores
     {
         public daFacTypesEntCommercials()
         {
-            spGetList = "[sal].[uspGetFacTypesEntCommercials]";
+            spGetList = "[sal].[uspGetFacTypesEntPayTypeMethDays]";
         }
     }
     #endregion
 
-    #region FacTypesEntPayTypeDaysExp
-    public class daFacTypesEntPayTypeDaysExp : Bdl256.bdGetCollection
+    #region FacTypesEntPayTypeDays
+    public class daFacTypesEntPayTypeDays : Bdl256.bdGetCollection
     {
-        public daFacTypesEntPayTypeDaysExp()
+        public daFacTypesEntPayTypeDays()
         {
-            spGetList = "[sal].[uspGetFacTypesEntPayTypeDaysExp]";
+            spGetList = "[sal].[uspGetFacTypesEntPayTypeDays]";
         }
     }
     #endregion
 
-    #region FacTypesEntPayType
-    public class daFacTypesEntPayType : Bdl256.bdGetCollection
+    #region FacTypesEntPayTypes
+    public class daFacTypesEntPayTypes : Bdl256.bdGetCollection
     {
-        public daFacTypesEntPayType()
+        public daFacTypesEntPayTypes()
         {
-            spGetList = "[sal].[uspGetFacTypesEntPayType]";
+            spGetList = "[sal].[uspGetFacTypesEntPayTypes]";
         }
     }
     #endregion
 
-    #region FacTypesEntPayMeth
-    public class daFacTypesEntPayMeth : Bdl256.bdGetCollection
+    #region FacTypesEntPayMeths
+    public class daFacTypesEntPayMeths : Bdl256.bdGetCollection
     {
-        public daFacTypesEntPayMeth()
+        public daFacTypesEntPayMeths()
         {
-            spGetList = "[sal].[uspGetFacTypesEntPayMeth]";
+            spGetList = "[sal].[uspGetFacTypesEntPayMeths]";
         }
     }
     #endregion
@@ -73,8 +73,7 @@ namespace DalERP.Deudores
     {
         public daFacTypesEntCommissions()
         {
-            spGetList = "[sal].[uspGetFacTypesEntCommissions" +
-                "]";
+            spGetList = "[sal].[uspGetFacTypesEntCommissions]";
         }
     }
     #endregion
