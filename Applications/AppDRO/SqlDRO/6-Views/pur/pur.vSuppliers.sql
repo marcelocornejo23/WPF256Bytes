@@ -4,12 +4,13 @@ GO
 
 Create View [pur].[vSuppliersBase]
 As
-	Select a.Supplierid,a.Name,a.SuppTypeID,a.Active,a.InvTypeID,
+	Select a.Supplierid,a.Name,a.SuppTypeID,a.Active,
 		GciaTypeID=isnull(z.GciaTypeID,0),
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
 		PayTypeID=isnull(z.PayTypeID,0),DaysExp=isnull(z.DaysExp,0),
 		PayMethID=isnull(z.PayMethID,0),
-		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0)
+		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
+		a.InvTypeID,a.ATypeID
 		From [pur].[Suppliers] a
 		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 		Left Outer Join [pur].[vFacTypesDef] y On a.SupplierID=y.EntityID

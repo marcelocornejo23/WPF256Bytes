@@ -20,5 +20,15 @@ namespace DalDRO
             spActData = "[sal].[uspActCrudPriceList]";
         }
     }
+
+    #region PriceListCust
+    public class daPriceListCust : Bdl256.bdGetCollection
+    {
+        public daPriceListCust()
+        {
+            spGetList = "[sal].[uspGetPriceListCust]";
+        }
+    }
+    #endregion
 }
 

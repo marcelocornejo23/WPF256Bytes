@@ -63,6 +63,7 @@
         <erp:ccCboCities Grid.Row="9" x:Name="CityID" 
            valBinding="true" valWidth="185" cboUnClassifiedID="100000"
            Style="{DynamicResource genCities1Style}"/>
+        
         <dro:ccCboSFacTypesEntCommercials Grid.Row="10" 
            x:Name="FilComID" Key="Cond. Comercial:" 
            Style="{DynamicResource droFacTypesEntCommercialsStyle}"/>
@@ -71,20 +72,20 @@
            Style="{DynamicResource droFacTypesEntPayTypeDaysStyle}"/>
         <erp:ccCboSFacTypesEntPayTypes Grid.Row="12" 
            x:Name="PayTypeID" Key="Cond. Venta:" 
-           Style="{DynamicResource genFacTypesEntGeneralStyle}"/>
+           Style="{DynamicResource genActGeneralStyle}"/>
         <erp:ccCboSFacTypesEntPayMeths Grid.Row="13" 
            x:Name="PayMethID" Key="Forma de Pago:" 
-           Style="{DynamicResource genFacTypesEntGeneralStyle}"/>
+           Style="{DynamicResource genActGeneralStyle}"/>
         <erp:ccCboSFacTypesEntDaysExp Grid.Row="14" 
            x:Name="DaysExp" Key="Plazo:" 
-           Style="{DynamicResource genFacTypesEntGeneralStyle}"/>
+           Style="{DynamicResource genActGeneralStyle}"/>
         <erp:ccCboSFacTypesEntFDiscount Grid.Row="15" 
            x:Name="FDiscount" Key="Forma de Pago:" 
-           Style="{DynamicResource genFacTypesEntGeneralStyle}"/>
+           Style="{DynamicResource genActGeneralStyle}"/>
         <dro:ccCboSFacTypesEntPriceList Grid.Row="16" 
            x:Name="PListID" Key="Lista de Precios:" 
            cboUnClassifiedID="100"
-           Style="{DynamicResource genFacTypesEntGeneralStyle}"/>
+           Style="{DynamicResource genActGeneralStyle}"/>
     </Grid>
 </ui:cnReps>
 

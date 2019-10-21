@@ -16,7 +16,17 @@ namespace DalERP
             spAddData = "[sal].[uspAddCrudSalesPersons]";
             spUpdData = "[sal].[uspUpdCrudSalesPersons]";
             spDelData = "[sal].[uspDelCrudSalesPersons]";
-            spActData = "[sal].[uspActCrudSalesPersons]";
+            spActData = "[sal].[uspCustCrudSalesPersons]";
         }
     }
+
+    #region SalesPersonsCust
+    public class daSalesPersonsCust : Bdl256.bdGetCollection
+    {
+        public daSalesPersonsCust()
+        {
+            spGetList = "[sal].[uspGetSalesPersonsCust]";
+        }
+    }
+    #endregion
 }

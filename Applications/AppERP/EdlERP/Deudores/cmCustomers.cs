@@ -499,7 +499,14 @@ namespace EdlERP
         public int CityID { get; set; }
         public int ProvinceID { get; set; }
         public string ProvCode { get; set; }
-        public int IvaID { get; set; }
+        public string FilAccID { get; set; }
+        public string FilComID { get; set; }
+        public string FilPayID { get; set; }
+        public int PayTypeID { get; set; }
+        public int PayMethID { get; set; }
+        public int DaysExp { get; set; }
+        public int FDiscount { get; set; }
+        public int SPersonID { get; set; }
     }
     #endregion
 

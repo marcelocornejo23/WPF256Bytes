@@ -19,5 +19,15 @@ namespace DalERP
             spDelData = "[pur].[uspDelCrudSupplierTypes]";
         }
     }
+
+    #region SupplierTypesSupp
+    public class daSupplierTypesSupp : Bdl256.bdGetCollection
+    {
+        public daSupplierTypesSupp()
+        {
+            spGetList = "[pur].[uspGetSupplierTypesSupp]";
+        }
+    }
+    #endregion
 }
 

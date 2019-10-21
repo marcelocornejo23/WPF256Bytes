@@ -21,6 +21,15 @@ namespace DalERP.Deudores
         }
     }
 
+    #region InvTypesCust
+    public class daInvTypesCust : Bdl256.bdGetCollection
+    {
+        public daInvTypesCust()
+        {
+            spGetList = "[sal].[uspGetInvTypesCust]";
+        }
+    }
+    #endregion
     public class daInvTypesEnt
     {
         #region GetList

@@ -287,7 +287,7 @@
         <Setter Property="cntIsReadOnly" Value="True"/>
     </Style>
 
-    <Style x:Key="genFacTypesEntGeneralStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+    <Style x:Key="genActGeneralStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC0Style}">
         <Setter Property="cboMaxItemsCollection" Value="999"/>
         <Setter Property="valBinding" Value="True"/>

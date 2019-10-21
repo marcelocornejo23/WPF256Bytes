@@ -61,5 +61,15 @@ namespace DalERP.Acreedores
         }
         #endregion
     }
+
+    #region InvTypesSupp
+    public class daInvTypesSupp : Bdl256.bdGetCollection
+    {
+        public daInvTypesSupp()
+        {
+            spGetList = "[pur].[uspGetInvTypesSupp]";
+        }
+    }
+    #endregion
 }
 

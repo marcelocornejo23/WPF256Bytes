@@ -234,20 +234,12 @@ namespace EdlDRO
     #endregion
 
     #region rfCustomer
-    public class rfCustomer : Edl256.cmReps
+    public class rfCustomer : EdlERP.rfCustomer
     {
-        public int InvTypeID { get; set; }
-        public int GroupID { get; set; }
-        public int SPersonID { get; set; }
         public int SManagerID { get; set; }
         public int AManagerID { get; set; }
-        public int PListID { get; set; }
         public int ATypeID { get; set; }
-        public int CustTypeID { get; set; }
-        public int CityID { get; set; }
-        public int ProvinceID { get; set; }
-        public string ProvCode { get; set; }
-        public int IvaID { get; set; }
+        public int PListID { get; set; }
     }
     #endregion
 

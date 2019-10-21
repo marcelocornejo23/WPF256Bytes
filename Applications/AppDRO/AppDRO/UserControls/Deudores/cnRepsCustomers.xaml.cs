@@ -26,9 +26,9 @@ namespace AppDRO
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfCustomer();
-            ReportTypes.Add(new Edl256.edReportType { Name = "CLIENTES", VerticalOrientation = false });
-            ReportOrders = "RAZON SOCIAL,CODIGO,REPRESENTANTE COMERCIAL,AGENTE DE VENTA,AGENTE DE CUENTA,LISTA DE PRECIO," +
-                "TIPO DE CLIENTE,TIPO DE AGENTE,PROVINCIA";
+            ReportTypes.Add(new Edl256.edReportType { Name = "CONDICIONES COMERCIALES", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "DATOS GENERALES", VerticalOrientation = false });
+            ReportOrders = "RAZON SOCIAL,CODIGO,TIPO DE CLIENTE,TIPO DE AGENTE,PROVINCIA";
             ReportFilter = "ACTIVOS,INACTIVOS,TODOS";
             InitializeComponent();
         }
@@ -124,6 +124,11 @@ namespace AppDRO
         public override void SetFilter()
         {
             FilComID.UpdList();
+            FilPayID.UpdList();
+            PayTypeID.UpdList();
+            PayMethID.UpdList();
+            DaysExp.UpdList();
+            FDiscount.UpdList();
         }
     }
 }

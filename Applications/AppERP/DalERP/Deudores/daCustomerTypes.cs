@@ -19,5 +19,15 @@ namespace DalERP
             spDelData = "[sal].[uspDelCrudCustomerTypes]";
         }
     }
+
+    #region CustomerTypesCust
+    public class daCustomerTypesCust : Bdl256.bdGetCollection
+    {
+        public daCustomerTypesCust()
+        {
+            spGetList = "[sal].[uspGetCustomerTypesCust]";
+        }
+    }
+    #endregion
 }
 

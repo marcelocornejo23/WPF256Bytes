@@ -15,4 +15,14 @@ namespace DalDRO
             spUpdData = "[sal].[uspUpdRegsSalesManagers]";
         }
     }
+
+    #region SalesMangersCust
+    public class daSalesMangersCust : Bdl256.bdGetCollection
+    {
+        public daSalesMangersCust()
+        {
+            spGetList = "[sal].[uspGetSalesMangersCust]";
+        }
+    }
+    #endregion
 }

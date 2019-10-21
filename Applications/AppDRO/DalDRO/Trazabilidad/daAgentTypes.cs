@@ -20,5 +20,25 @@ namespace DalDRO
             spActData = "[snt].[uspDelCrudAgentTypes]";
         }
     }
+
+    #region AgentTypesCust
+    public class daAgentTypesCust : Bdl256.bdGetCollection
+    {
+        public daAgentTypesCust()
+        {
+            spGetList = "[sal].[uspGetAgentTypesCust]";
+        }
+    }
+    #endregion
+
+    #region AgentTypesSupp
+    public class daAgentTypesSupp : Bdl256.bdGetCollection
+    {
+        public daAgentTypesSupp()
+        {
+            spGetList = "[pur].[uspGetAgentTypesSupp]";
+        }
+    }
+    #endregion
 }
 
