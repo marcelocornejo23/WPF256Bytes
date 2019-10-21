@@ -71,5 +71,25 @@ namespace DalDRO.Deudores
         }
     }
     #endregion
+
+    #region FacTypesEntPayTypeDays
+    public class daFacTypesEntPayTypeDays : Bdl256.bdGetCollection
+    {
+        public daFacTypesEntPayTypeDays()
+        {
+            spGetList = "[sal].[uspGetFacTypesEntPayTypeDays]";
+        }
+    }
+    #endregion
+
+    #region FacTypesEntPriceList
+    public class daFacTypesEntPriceList : Bdl256.bdGetCollection
+    {
+        public daFacTypesEntPriceList()
+        {
+            spGetList = "[sal].[uspGetFacTypesEntPriceList]";
+        }
+    }
+    #endregion
 }
 

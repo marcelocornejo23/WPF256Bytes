@@ -19,7 +19,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.IdStr,a.Name,Items=count(z.CustomerID),
-			a.PayTypeName,a.PayMethName,a.DaysExp,a.FDiscount,a.PListID
+			PayTypeName=case when a.PayTypeName='' then 'SIN CLASIFICAR' else a.PayTypeName end,
+			a.PayMethName,a.DaysExp,a.FDiscount,a.PListID
 			From [sal].[vFacComPayTypeMethDays] a
 			Left Outer Join [sal].[vCustomersBase] z On a.PayTypeID=z.PayTypeID
 				and a.DaysExp=z.DaysExp and a.PayMethID=z.PayMethID
@@ -50,7 +51,9 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.IdStr,a.Name,Items=count(z.CustomerID)
+		Select a.IdStr,a.Name,Items=count(z.CustomerID),
+			PayTypeName=case when a.PayTypeName='' then 'SIN CLASIFICAR' else a.PayTypeName end,
+			a.DaysExp,a.FDiscount
 			From [sal].[vFacComPayTypeDays] a
 			Left Outer Join [sal].[vCustomersBase] z On a.PayTypeID=z.PayTypeID
 				and a.DaysExp=z.DaysExp and a.FDiscount=z.FDiscount
@@ -58,7 +61,8 @@ Begin
 					when @Filter=0 and z.Active=1 then 1
 					when @Filter=1 and z.Active=0 then 1
 					when @Filter=2 then 1 else 0 end=1
-			Group By a.IdStr,a.Name
+			Group By a.IdStr,a.Name,
+				a.PayTypeName,a.DaysExp,a.FDiscount
 			Having count(z.CustomerID)>0
 	End Try
 	Begin Catch

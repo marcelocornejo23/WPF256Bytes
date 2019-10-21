@@ -30,7 +30,7 @@ As
 			case when a.FDiscount=1 then ' - (DF)' else '' end+
 			case when a.PListID>0 then ' - LISTA '+
 			Right('00'+Convert(varchar(2),a.PListID),2) else '' end+
-			' - '+isnull(c.Name,''),
+			case when isnull(c.Name,'')='' then '' else ' - '+isnull(c.Name,'') end,
 		a.PayTypeID,PayTypeName=isnull(b.Name,''),
 		a.PayMethID,PayMethName=isnull(c.Name,''),
 		a.DaysExp,a.FDiscount,a.PListID

@@ -120,5 +120,10 @@ namespace AppDRO
             }
         }
         #endregion
+
+        public override void SetFilter()
+        {
+            FilComID.UpdList();
+        }
     }
 }
