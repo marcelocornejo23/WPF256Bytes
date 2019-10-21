@@ -106,12 +106,12 @@ As
 	Select IdStr=Right('00'+Convert(varchar(2),a.PayTypeID),2)+
 		Right('00'+Convert(varchar(2),a.PayMethID),2)+
 		Right('00'+Convert(varchar(3),a.DaysExp),3),
-		Name=rtrim(isnull(b.Name,'SIN DEFINIR'))+
+		Name=rtrim(isnull(b.Name,'SIN CLASIFICAR'))+
 		' - VTO: '+str(a.DaysExp,3)+' DIAS'+
 		case when isnull(c.Name,'')='' then '' else ' - '+isnull(c.Name,'') end,
 		a.PayTypeID,a.PayMethID,a.DaysExp,
-		PayTypeName=isnull(b.Name,'SIN DEFINIR'),
-		PayMethName=isnull(c.Name,'SIN DEFINIR')
+		PayTypeName=isnull(b.Name,'SIN CLASIFICAR'),
+		PayMethName=isnull(c.Name,'SIN CLASIFICAR')
 		From [pur].[FacCommercials] a
 		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] c On a.PayMethID=c.PayMethID
@@ -122,9 +122,9 @@ Create View [pur].[vFacComPayTypeDays]
 As
 	Select IdStr=Right('00'+Convert(varchar(2),a.PayTypeID),2)+
 		Right('00'+Convert(varchar(3),a.DaysExp),3),
-		Name=rtrim(isnull(b.Name,'SIN DEFINIR'))+
+		Name=rtrim(isnull(b.Name,'SIN CLASIFICAR'))+
 		' - VTO: '+str(a.DaysExp,3)+' DIAS',
-		a.PayTypeID,a.DaysExp,PayTypeName=isnull(b.Name,'SIN DEFINIR')
+		a.PayTypeID,a.DaysExp,PayTypeName=isnull(b.Name,'SIN CLASIFICAR')
 		From [pur].[FacCommercials] a
 		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
 		Group By a.PayTypeID,a.DaysExp,b.Name
@@ -141,7 +141,7 @@ GO
 Create View [pur].[vFacComPayTypes]
 As
 	Select a.PayTypeID,
-		Name=isnull(b.Name,'SIN DEFINIR')
+		Name=isnull(b.Name,'SIN CLASIFICAR')
 		From [pur].[FacCommercials] a
 		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
 		Group By a.PayTypeID,b.Name
@@ -150,7 +150,7 @@ GO
 Create View [pur].[vFacComPayMeths]
 As
 	Select a.PayMethID,
-		Name=isnull(b.Name,'SIN DEFINIR')
+		Name=isnull(b.Name,'SIN CLASIFICAR')
 		From [pur].[FacCommercials] a
 		Left Outer Join [acc].[PaymentMethods] b On a.PayMethID=b.PayMethID
 		Group By a.PayMethID,b.Name

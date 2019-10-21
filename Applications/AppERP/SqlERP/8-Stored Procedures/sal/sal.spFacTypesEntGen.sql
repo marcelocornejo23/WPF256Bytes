@@ -97,7 +97,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.IdStr,a.Name,Items=count(z.CustomerID),
-			PayTypeName=case when a.PayTypeName='' then 'SIN DEFINIR' else a.PayTypeName end,
+			PayTypeName=case when a.PayTypeName='' then 'SIN CLASIFICAR' else a.PayTypeName end,
 			a.PayMethName,a.DaysExp
 			From [sal].[vFacComPayTypeMethDays] a
 			Left Outer Join [sal].[vCustomersBase] z On a.PayTypeID=z.PayTypeID
@@ -129,7 +129,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.IdStr,a.Name,Items=count(z.CustomerID),
-			PayTypeName=case when a.PayTypeName='' then 'SIN DEFINIR' else a.PayTypeName end,
+			PayTypeName=case when a.PayTypeName='' then 'SIN CLASIFICAR' else a.PayTypeName end,
 			a.DaysExp
 			From [sal].[vFacComPayTypeDays] a
 			Left Outer Join [sal].[vCustomersBase] z On a.PayTypeID=z.PayTypeID
