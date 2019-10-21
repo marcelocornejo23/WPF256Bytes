@@ -308,10 +308,11 @@
 
     <Style x:Key="droFacTypesEntCommercialsStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="cboMaxItemsCollection" Value="999"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="valWidth" Value="250"/>
         <Setter Property="cboIsPreLoaded" Value="True"/>
-        <Setter Property="col0Header" Value="condicion de vemta"/>
+        <Setter Property="col0Header" Value="condicion de venta"/>
         <Setter Property="col1Header" Value="plazo"/>
         <Setter Property="col2Header" Value="dtofin"/>
         <Setter Property="col3Header" Value="lista"/>

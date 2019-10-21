@@ -174,6 +174,7 @@ namespace Wpf256.CustomControls
             get { return (string)base.GetValue(cboParameterProperty); }
             set { SetValue(cboParameterProperty, value); }
         }
+
         public static DependencyProperty cboStringCollectionProperty =
             DependencyProperty.Register("cboStringCollection", typeof(string), typeof(ccLblComboBox), new PropertyMetadata(""));
         public string cboStringCollection
@@ -188,6 +189,15 @@ namespace Wpf256.CustomControls
         {
             get { return (bool)GetValue(cboIsEnabledDoubleClickClearTextProperty); }
             set { SetValue(cboIsEnabledDoubleClickClearTextProperty, value); }
+        }
+        #endregion
+
+        #region PropertyEvents
+        private string _filter;
+        public string Filter
+        {
+            get { return _filter; }
+            set { _filter = value; }
         }
         #endregion
 
@@ -209,7 +219,7 @@ namespace Wpf256.CustomControls
         public override void OnApplyTemplate()
         {
             GotFocus += OnGotFocus;
-            if(ApplyBaseTemplate)
+            if (ApplyBaseTemplate)
                 base.OnApplyTemplate();
             SetControl();
         }
@@ -323,7 +333,7 @@ namespace Wpf256.CustomControls
             {
                 _lblVerticalHeight = cntHeight;
                 _valHeight = cntHeight;
-                _cntVerticalHeight = cntHeight+5;
+                _cntVerticalHeight = cntHeight + 5;
 
                 ApplyBaseTemplate = false;
                 base.OnApplyTemplate();

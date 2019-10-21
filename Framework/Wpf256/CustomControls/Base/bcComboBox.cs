@@ -1080,6 +1080,20 @@ namespace Wpf256.CustomControls
         }
         #endregion
         public virtual void AddHeader() { }
+
+        public void FilterList()
+        {
+            Items.Clear();
+            int i = 0;
+            foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
+            {
+                i++;
+                if (i > MaxItemsCollection)
+                    break;
+                if (Items.Count == 0) AddHeader();
+                Items.Add(oEntity);
+            }
+        }
     }
 
     public class bcComboMul : bcComboBox

@@ -108,7 +108,7 @@ As
 		Right('00'+Convert(varchar(3),a.DaysExp),3),
 		Name=rtrim(isnull(b.Name,'SIN DEFINIR'))+
 		' - VTO: '+str(a.DaysExp,3)+' DIAS'+
-		' - '+isnull(c.Name,''),
+		case when isnull(c.Name,'')='' then '' else ' - '+isnull(c.Name,'') end,
 		a.PayTypeID,a.PayMethID,a.DaysExp,
 		PayTypeName=isnull(b.Name,'SIN DEFINIR'),
 		PayMethName=isnull(c.Name,'SIN DEFINIR')
@@ -141,7 +141,7 @@ GO
 Create View [pur].[vFacComPayTypes]
 As
 	Select a.PayTypeID,
-		Name=case when rtrim(b.Name)='' then 'SIN DEFINIR' else + rtrim(b.Name) end
+		Name=isnull(b.Name,'SIN DEFINIR')
 		From [pur].[FacCommercials] a
 		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
 		Group By a.PayTypeID,b.Name
@@ -150,7 +150,7 @@ GO
 Create View [pur].[vFacComPayMeths]
 As
 	Select a.PayMethID,
-		Name=case when rtrim(b.Name)='' then 'SIN DEFINIR' else + rtrim(b.Name) end
+		Name=isnull(b.Name,'SIN DEFINIR')
 		From [pur].[FacCommercials] a
 		Left Outer Join [acc].[PaymentMethods] b On a.PayMethID=b.PayMethID
 		Group By a.PayMethID,b.Name

@@ -643,6 +643,16 @@ namespace Wpf256
         //    rpt.Subreports[0].SetDataSource(dt);
         //}
         #endregion
+
+        #region SetFilter
+        private void Filter_HandlerValueChanged(object sender, RoutedEventArgs e)
+        {
+            foreach (cnReps rep in ControlsHelper.FindVisualChildren<cnReps>(this))
+            {
+                rep.SetFilter();
+            }
+        }
+        #endregion
     }
 }
 

@@ -197,7 +197,8 @@
                 <DockPanel Grid.Row="5" Name="dkpFilter">
                     <cc:ccLblComboLis x:Name="Filter" 
                         Key="Filtrado Por:"
-                        valWidth="250"
+                        valWidth="250" 
+                        HandlerValueChanged="Filter_HandlerValueChanged"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>
                 <DockPanel Grid.Row="6" Name="dkpContainer" 
