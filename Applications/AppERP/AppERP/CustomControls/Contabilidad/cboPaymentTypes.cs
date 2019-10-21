@@ -69,6 +69,100 @@ namespace AppERP
         }
         #endregion
     }
+
+    public class ccCboPaymentTypesCust : Wpf256.CustomControls.ccLblComboMul
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            UpdList();
+        }
+        #endregion
+
+        #region UpdList
+        public void UpdList()
+        {
+            BrlERP.brPaymentTypesCust oBrl = new BrlERP.brPaymentTypesCust();
+            try
+            {
+                Edl256.cmReps oContext = (Edl256.cmReps)DataContext;
+                Filter = oContext.Filter.ToString();
+                List<Edl256.enCollectionItems> oEntities = oBrl.GetList(Filter, Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val._oItems.Clear();
+                    foreach (Edl256.enCollectionItems oEntity in oEntities.OrderBy(x => x.Name))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.IdInt,
+                            Name = oEntity.Name.ToString(),
+                            ValStr0 = oEntity.Name,
+                            ValStr1 = oEntity.Items.ToString().Trim().PadLeft(5, ' ')
+                        });
+                    }
+                    val.FilterList();
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+
+    public class ccCboPaymentTypesSupp : Wpf256.CustomControls.ccLblComboMul
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            UpdList();
+        }
+        #endregion
+
+        #region UpdList
+        public void UpdList()
+        {
+            BrlERP.brPaymentTypesSupp oBrl = new BrlERP.brPaymentTypesSupp();
+            try
+            {
+                Edl256.cmReps oContext = (Edl256.cmReps)DataContext;
+                Filter = oContext.Filter.ToString();
+                List<Edl256.enCollectionItems> oEntities = oBrl.GetList(Filter, Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val._oItems.Clear();
+                    foreach (Edl256.enCollectionItems oEntity in oEntities.OrderBy(x => x.Name))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.IdInt,
+                            Name = oEntity.Name.ToString(),
+                            ValStr0 = oEntity.Name,
+                            ValStr1 = oEntity.Items.ToString().Trim().PadLeft(5, ' ')
+                        });
+                    }
+                    val.FilterList();
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
     public class dgCboPaymentTypes : Wpf256.CustomControls.dgComboBox
     {
         #region GetList

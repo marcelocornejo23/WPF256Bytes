@@ -26,7 +26,7 @@ namespace DalDRO
     {
         public daAgentTypesCust()
         {
-            spGetList = "[sal].[uspGetAgentTypesCust]";
+            spGetList = "[snt].[uspGetAgentTypesCust]";
         }
     }
     #endregion
@@ -36,7 +36,7 @@ namespace DalDRO
     {
         public daAgentTypesSupp()
         {
-            spGetList = "[pur].[uspGetAgentTypesSupp]";
+            spGetList = "[snt].[uspGetAgentTypesSupp]";
         }
     }
     #endregion

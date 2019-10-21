@@ -81,15 +81,5 @@ namespace DalDRO.Deudores
         }
     }
     #endregion
-
-    #region FacTypesEntPriceList
-    public class daFacTypesEntPriceList : Bdl256.bdGetCollection
-    {
-        public daFacTypesEntPriceList()
-        {
-            spGetList = "[sal].[uspGetFacTypesEntPriceList]";
-        }
-    }
-    #endregion
 }
 

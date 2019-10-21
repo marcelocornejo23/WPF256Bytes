@@ -34,6 +34,34 @@ namespace BrlERP.Deudores
         }
         #endregion
     }
+
+    public class brInvTypesCust
+    {
+        #region GetList
+        public List<Edl256.enCollectionItems> GetList(string Filter, string UserLog)
+        {
+            List<Edl256.enCollectionItems> oEntities = new List<Edl256.enCollectionItems>();
+            try
+            {
+                DalERP.Deudores.daInvTypesCust oDal = new DalERP.Deudores.daInvTypesCust();
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    Edl256.enCollectionItems oEntity = new Edl256.enCollectionItems();
+                    oEntity.IdInt = Convert.ToInt32(dr["InvTypeID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
     public class brInvTypesEnt
     {
         #region GetList

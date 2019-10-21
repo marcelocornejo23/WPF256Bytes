@@ -189,4 +189,11 @@ namespace EdlERP
         #endregion
     }
     #endregion
+
+    #region enCitiesItems
+    public class enCitiesItems : Edl256.enCollectionItems
+    {
+        public string ProvCode { get; set; }
+    }
+    #endregion
 }

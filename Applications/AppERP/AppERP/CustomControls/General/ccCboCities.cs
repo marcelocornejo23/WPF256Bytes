@@ -53,6 +53,101 @@ namespace AppERP
         #endregion
     }
 
+    public class ccCboCitiesCust : Wpf256.CustomControls.ccLblComboMul
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            UpdList();
+        }
+        #endregion
+
+        #region UpdList
+        public void UpdList()
+        {
+            BrlERP.brCitiesCust oBrl = new BrlERP.brCitiesCust();
+            try
+            {
+                Edl256.cmReps oContext = (Edl256.cmReps)DataContext;
+                Filter = oContext.Filter.ToString();
+                List<EdlERP.enCitiesItems> oEntities = oBrl.GetList(Filter, Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val._oItems.Clear();
+                    foreach (EdlERP.enCitiesItems oEntity in oEntities.OrderBy(x => x.Name))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.IdInt,
+                            Name = oEntity.Name.ToString(),
+                            ValStr0 = oEntity.Name,
+                            ValStr1 = oEntity.ProvCode,
+                            ValStr2 = oEntity.Items.ToString().Trim().PadLeft(5, ' ')
+                        });
+                    }
+                    val.FilterList();
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+
+    public class ccCboCitiesSupp : Wpf256.CustomControls.ccLblComboMul
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            UpdList();
+        }
+        #endregion
+
+        #region UpdList
+        public void UpdList()
+        {
+            BrlERP.brCitiesSupp oBrl = new BrlERP.brCitiesSupp();
+            try
+            {
+                Edl256.cmReps oContext = (Edl256.cmReps)DataContext;
+                Filter = oContext.Filter.ToString();
+                List<EdlERP.enCitiesItems> oEntities = oBrl.GetList(Filter, Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val._oItems.Clear();
+                    foreach (EdlERP.enCitiesItems oEntity in oEntities.OrderBy(x => x.Name))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.IdInt,
+                            Name = oEntity.Name.ToString(),
+                            ValStr0 = oEntity.Name,
+                            ValStr1 = oEntity.ProvCode,
+                            ValStr2 = oEntity.Items.ToString().Trim().PadLeft(5, ' ')
+                        });
+                    }
+                    val.FilterList();
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
     public class dgCboCities : Wpf256.CustomControls.dgComboMul
     {
         #region GetList

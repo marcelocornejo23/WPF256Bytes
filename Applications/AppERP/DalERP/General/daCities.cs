@@ -59,5 +59,26 @@ namespace DalERP
         }
         #endregion
     }
+
+    #region daCitiesCust
+    public class daCitiesCust : Bdl256.bdGetCollection
+    {
+        public daCitiesCust()
+        {
+            spGetList = "[gen].[uspGetCitiesCust]";
+        }
+    }
+    #endregion
+
+    #region daCitiesSupp
+    public class daCitiesSupp : Bdl256.bdGetCollection
+    {
+        public daCitiesSupp()
+        {
+            spGetList = "[gen].[uspGetCitiesSupp]";
+        }
+    }
+    #endregion
+
 }
 

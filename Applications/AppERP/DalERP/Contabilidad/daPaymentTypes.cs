@@ -19,5 +19,25 @@ namespace DalERP
             spDelData = "[acc].[uspDelCrudPaymentTypes]";
         }
     }
+
+    #region daPaymentTypesCust
+    public class daPaymentTypesCust : Bdl256.bdGetCollection
+    {
+        public daPaymentTypesCust()
+        {
+            spGetList = "[acc].[uspGetPaymentTypesCust]";
+        }
+    }
+    #endregion
+
+    #region daPaymentTypesSupp
+    public class daPaymentTypesSupp : Bdl256.bdGetCollection
+    {
+        public daPaymentTypesSupp()
+        {
+            spGetList = "[acc].[uspGetPaymentTypesSupp]";
+        }
+    }
+    #endregion
 }
 

@@ -34,6 +34,33 @@ namespace BrlERP
         #endregion
     }
 
+    public class brCustomerTypesCust
+    {
+        #region GetList
+        public List<Edl256.enCollectionItems> GetList(string Filter, string UserLog)
+        {
+            List<Edl256.enCollectionItems> oEntities = new List<Edl256.enCollectionItems>();
+            try
+            {
+                DalERP.daCustomerTypesCust oDal = new DalERP.daCustomerTypesCust();
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    Edl256.enCollectionItems oEntity = new Edl256.enCollectionItems();
+                    oEntity.IdInt = Convert.ToInt32(dr["CustTypeID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
     public class brCrudCustomerTypes : Brl256.brINPC
     {
         public brCrudCustomerTypes()

@@ -38,6 +38,63 @@ namespace BrlERP
         #endregion
     }
 
+    public class brCitiesCust
+    {
+        #region GetList
+        public List<EdlERP.enCitiesItems> GetList(string Filter, string UserLog)
+        {
+            List<EdlERP.enCitiesItems> oEntities = new List<EdlERP.enCitiesItems>();
+            try
+            {
+                DalERP.daCitiesCust oDal = new DalERP.daCitiesCust();
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enCitiesItems oEntity = new EdlERP.enCitiesItems();
+                    oEntity.IdInt = Convert.ToInt32(dr["CityID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
+    public class brCitiesSupp
+    {
+        #region GetList
+        public List<EdlERP.enCitiesItems> GetList(string Filter, string UserLog)
+        {
+            List<EdlERP.enCitiesItems> oEntities = new List<EdlERP.enCitiesItems>();
+            try
+            {
+                DalERP.daCitiesSupp oDal = new DalERP.daCitiesSupp();
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enCitiesItems oEntity = new EdlERP.enCitiesItems();
+                    oEntity.IdInt = Convert.ToInt32(dr["CityID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
     public class brCrudCities : Brl256.brINPC
     {
         public brCrudCities()

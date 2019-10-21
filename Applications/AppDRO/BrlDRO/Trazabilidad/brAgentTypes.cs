@@ -34,6 +34,61 @@ namespace BrlDRO
         #endregion
     }
 
+    public class brAgentTypesCust
+    {
+        #region GetList
+        public List<Edl256.enCollectionItems> GetList(string Filter, string UserLog)
+        {
+            List<Edl256.enCollectionItems> oEntities = new List<Edl256.enCollectionItems>();
+            try
+            {
+                DalDRO.daAgentTypesCust oDal = new DalDRO.daAgentTypesCust();
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    Edl256.enCollectionItems oEntity = new Edl256.enCollectionItems();
+                    oEntity.IdInt = Convert.ToInt32(dr["ATypeID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
+    public class brAgentTypesSupp
+    {
+        #region GetList
+        public List<Edl256.enCollectionItems> GetList(string Filter, string UserLog)
+        {
+            List<Edl256.enCollectionItems> oEntities = new List<Edl256.enCollectionItems>();
+            try
+            {
+                DalDRO.daAgentTypesSupp oDal = new DalDRO.daAgentTypesSupp();
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    Edl256.enCollectionItems oEntity = new Edl256.enCollectionItems();
+                    oEntity.IdInt = Convert.ToInt32(dr["ATypeID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
     public class brCrudAgentTypes : Brl256.brINPC
     {
         public brCrudAgentTypes()

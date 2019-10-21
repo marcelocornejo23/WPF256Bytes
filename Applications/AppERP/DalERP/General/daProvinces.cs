@@ -19,5 +19,25 @@ namespace DalERP
             spDelData = "[gen].[uspDelCrudProvinces]";
         }
     }
+
+    #region daProvincesCust
+    public class daProvincesCust : Bdl256.bdGetCollection
+    {
+        public daProvincesCust()
+        {
+            spGetList = "[gen].[uspGetProvincesCust]";
+        }
+    }
+    #endregion
+
+    #region daProvincesSupp
+    public class daProvincesSupp : Bdl256.bdGetCollection
+    {
+        public daProvincesSupp()
+        {
+            spGetList = "[gen].[uspGetProvincesSupp]";
+        }
+    }
+    #endregion
 }
 

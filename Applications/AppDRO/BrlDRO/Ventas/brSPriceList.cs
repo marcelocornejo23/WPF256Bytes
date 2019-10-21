@@ -35,6 +35,33 @@ namespace BrlDRO
         #endregion
     }
 
+    public class brPriceListCust
+    {
+        #region GetList
+        public List<Edl256.enCollectionItems> GetList(string Filter, string UserLog)
+        {
+            List<Edl256.enCollectionItems> oEntities = new List<Edl256.enCollectionItems>();
+            try
+            {
+                DalDRO.daPriceListCust oDal = new DalDRO.daPriceListCust();
+                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    Edl256.enCollectionItems oEntity = new Edl256.enCollectionItems();
+                    oEntity.IdInt = Convert.ToInt32(dr["PListID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
     public class brCrudSPriceList : Brl256.brINPC
     {
         public brCrudSPriceList()

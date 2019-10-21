@@ -266,32 +266,4 @@ namespace BrlDRO.Deudores
         }
         #endregion
     }
-
-    public class brFacTypesEntPriceList
-    {
-        #region GetList
-        public List<EdlDRO.Deudores.enFacTypesEntCommercials> GetList(string Filter, string UserLog)
-        {
-            List<EdlDRO.Deudores.enFacTypesEntCommercials> oEntities = new List<EdlDRO.Deudores.enFacTypesEntCommercials>();
-            try
-            {
-                DalDRO.Deudores.daFacTypesEntPriceList oDal = new DalDRO.Deudores.daFacTypesEntPriceList();
-                DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.Deudores.enFacTypesEntCommercials oEntity = new EdlDRO.Deudores.enFacTypesEntCommercials();
-                    oEntity.IdInt = Convert.ToInt32(dr["PListID"].ToString());
-                    oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
 }
