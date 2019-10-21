@@ -1,6 +1,6 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetFacTypesEntCommissions]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetFacTypesEntCommission]
+	DROP PROCEDURE [sal].[uspGetFacTypesEntCommissions]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetFacTypesEntAccounting]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetFacTypesEntAccounting]
