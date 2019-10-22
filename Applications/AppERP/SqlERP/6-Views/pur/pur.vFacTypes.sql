@@ -105,7 +105,7 @@ Create View [pur].[vFacComPayTypeMethDays]
 As
 	Select IdStr=Right('00'+Convert(varchar(2),a.PayTypeID),2)+
 		Right('00'+Convert(varchar(2),a.PayMethID),2)+
-		Right('00'+Convert(varchar(3),a.DaysExp),3),
+		Right('000'+Convert(varchar(3),a.DaysExp),3),
 		Name=rtrim(isnull(b.Name,'SIN CLASIFICAR'))+
 		' - VTO: '+str(a.DaysExp,3)+' DIAS'+
 		case when isnull(c.Name,'')='' then '' else ' - '+isnull(c.Name,'') end,
@@ -121,7 +121,7 @@ GO
 Create View [pur].[vFacComPayTypeDays]
 As
 	Select IdStr=Right('00'+Convert(varchar(2),a.PayTypeID),2)+
-		Right('00'+Convert(varchar(3),a.DaysExp),3),
+		Right('000'+Convert(varchar(3),a.DaysExp),3),
 		Name=rtrim(isnull(b.Name,'SIN CLASIFICAR'))+
 		' - VTO: '+str(a.DaysExp,3)+' DIAS',
 		a.PayTypeID,a.DaysExp,PayTypeName=isnull(b.Name,'SIN CLASIFICAR')

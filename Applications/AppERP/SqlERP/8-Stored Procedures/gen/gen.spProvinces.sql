@@ -1,4 +1,69 @@
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspGetProvincesSupp]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspGetProvincesSupp]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspGetProvincesCust]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspGetProvincesCust]
+GO
+
+Create Procedure [gen].[uspGetProvincesCust]
+(
+	@Filter int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select ProvinceID=isnull(a.ProvinceID,100),Name=isnull(a.Name,'SIN CLASIFICAR'),
+			Items=count(z.CustomerID)
+			From [sal].[vCustomersBase] z
+			Left Outer Join [gen].[Provinces] a On a.ProvinceID=z.ProvinceID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.ProvinceID,a.Name
+			Having count(z.CustomerID)>0
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+Create Procedure [gen].[uspGetProvincesSupp]
+(
+	@Filter int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select ProvinceID=isnull(a.ProvinceID,100),Name=isnull(a.Name,'SIN CLASIFICAR'),
+			Items=count(z.SupplierID)
+			From [pur].[vSuppliersBase] z
+			Left Outer Join [gen].[Provinces] a On a.ProvinceID=z.ProvinceID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.ProvinceID,a.Name
+			Having count(z.SupplierID)>0
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[gen].[uspAddCrudProvinces]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [gen].[uspAddCrudProvinces]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 

@@ -1,4 +1,70 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspGetPaymentMethodsCust]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspGetPaymentMethodsCust]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspGetPaymentMethodsSupp]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspGetPaymentMethodsSupp]
+GO
+
+Create Procedure [acc].[uspGetPaymentMethodsCust]
+(
+	@Filter int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select PayMethID=isnull(a.PayMethID,100),Name=isnull(a.Name,'SIN CLASIFICAR'),
+			Items=count(z.CustomerID)
+			From [sal].[vCustomersBase] z
+			Left Outer Join [acc].[PaymentMethods] a On a.PayMethID=z.PayMethID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.PayMethID,a.Name
+			Having count(z.CustomerID)>0
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [acc].[uspGetPaymentMethodsSupp]
+(
+	@Filter int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select PayMethID=isnull(a.PayMethID,100),Name=isnull(a.Name,'SIN CLASIFICAR'),
+			Items=count(z.SupplierID)
+			From [pur].[vSuppliersBase] z
+			Left Outer Join [acc].[PaymentMethods] a On a.PayMethID=z.PayMethID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.PayMethID,a.Name
+			Having count(z.SupplierID)>0
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[acc].[uspGetPaymentMethods]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [acc].[uspGetPaymentMethods]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 

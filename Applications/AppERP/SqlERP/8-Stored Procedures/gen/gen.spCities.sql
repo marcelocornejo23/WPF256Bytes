@@ -1,4 +1,73 @@
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspGetCitiesSupp]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspGetCitiesSupp]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[gen].[uspGetCitiesCust]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [gen].[uspGetCitiesCust]
+GO
+
+Create Procedure [gen].[uspGetCitiesCust]
+(
+	@Filter int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select CityID=isnull(a.CityID,100000),Name=isnull(a.Name,'SIN CLASIFICAR'),
+			Items=count(z.CustomerID),
+			ProvCode=isnull(a.ProvCode,'')
+			From [sal].[vCustomersBase] z
+			Left Outer Join [gen].[vCities] a On a.CityID=z.CityID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.CityID,a.Name,
+				a.ProvCode
+			Having count(z.CustomerID)>0
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+Create Procedure [gen].[uspGetCitiesSupp]
+(
+	@Filter int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select CityID=isnull(a.CityID,100000),Name=isnull(a.Name,'SIN CLASIFICAR'),
+			Items=count(z.SupplierID),
+			ProvCode=isnull(a.ProvCode,'')
+			From [pur].[vSuppliersBase] z
+			Left Outer Join [gen].[vCities] a On a.CityID=z.CityID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.CityID,a.Name,
+				a.ProvCode
+			Having count(z.SupplierID)>0
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[gen].[uspAddCrudCities]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [gen].[uspAddCrudCities]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
