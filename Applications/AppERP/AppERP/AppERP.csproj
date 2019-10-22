@@ -281,8 +281,8 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Deudores\rpUsers.cs">
-      <DependentUpon>rpUsers.rpt</DependentUpon>
+    <Compile Include="Reports\Deudores\rpCustomersCom.cs">
+      <DependentUpon>rpCustomersCom.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1627,9 +1627,9 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSInvoicesDet.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Deudores\rpUsers.rpt">
+    <EmbeddedResource Include="Reports\Deudores\rpCustomersCom.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpUsers.cs</LastGenOutput>
+      <LastGenOutput>rpCustomersCom.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Estadisticas\rpSttMonthly.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AppWPF.Reports {
+namespace AppERP.Reports.Deudores {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace AppWPF.Reports {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpUsers : ReportClass {
+    public class rpCustomersCom : ReportClass {
         
-        public rpUsers() {
+        public rpCustomersCom() {
         }
         
         public override string ResourceName {
             get {
-                return "rpUsers.rpt";
+                return "rpCustomersCom.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppWPF.Reports {
         
         public override string FullResourceName {
             get {
-                return "AppWPF.Reports.rpUsers.rpt";
+                return "AppERP.Reports.Deudores.rpCustomersCom.rpt";
             }
             set {
                 // Do nothing
@@ -106,9 +106,9 @@ namespace AppWPF.Reports {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpUsers : Component, ICachedReport {
+    public class CachedrpCustomersCom : Component, ICachedReport {
         
-        public CachedrpUsers() {
+        public CachedrpCustomersCom() {
         }
         
         [Browsable(false)]
@@ -145,7 +145,7 @@ namespace AppWPF.Reports {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpUsers rpt = new rpUsers();
+            rpCustomersCom rpt = new rpCustomersCom();
             rpt.Site = this.Site;
             return rpt;
         }

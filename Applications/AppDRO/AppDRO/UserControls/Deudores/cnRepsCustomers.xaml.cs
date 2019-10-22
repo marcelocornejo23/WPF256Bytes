@@ -28,7 +28,7 @@ namespace AppDRO
             _oEntContext = new EdlDRO.rfCustomer();
             ReportTypes.Add(new Edl256.edReportType { Name = "CONDICIONES COMERCIALES", VerticalOrientation = false });
             ReportTypes.Add(new Edl256.edReportType { Name = "DATOS GENERALES", VerticalOrientation = false });
-            ReportOrders = "RAZON SOCIAL,CODIGO,REPRESENTANTE COMERCIAL,TIPO DE CLIENTE";
+            ReportOrders = "CONDICION COMERCIAL";
             ReportFilter = "ACTIVOS,INACTIVOS,TODOS";
             InitializeComponent();
         }
@@ -55,8 +55,7 @@ namespace AppDRO
             switch(obj.Report)
             {
                 case 0:
-                    ReportOrders = "RAZON SOCIAL,TIPO DE VENTA,REPRESENTANTE COMERCIAL,TIPO DE CLIENTE," +
-                        "CONDICION COMERCIAL,CONDICION Y PLAZO,CONDICION DE VENTA,FORMA DE PAGO,PLAZO,DESCTO FINANCIERO,LISTA DE PRECIO";
+                    ReportOrders = "CONDICION COMERCIAL,CONDICION Y PLAZO,CONDICION DE VENTA,FORMA DE PAGO,PLAZO,DESCTO FINANCIERO,LISTA DE PRECIO";
                     break;
                 default:
                     ReportOrders = "RAZON SOCIAL,TIPO DE VENTA,REPRESENTANTE COMERCIAL,TIPO DE CLIENTE," +
@@ -104,37 +103,25 @@ namespace AppDRO
                             Wpf256.bcApplication._UserLog);
 
                         #region Orders
-                        var SortedList0 = oCol0.OrderBy(x => x.Name);
+                        var SortedList0 = oCol0.OrderBy(x => x.FilComName).ThenBy(x => x.Name);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.Name);
-                                break;
-                            case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.SPersonName).ThenBy(x => x.Name);
-                                break;
-                            case 3:
-                                SortedList0 = oCol0.OrderBy(x => x.CustTypeName).ThenBy(x => x.Name);
-                                break;
-                            case 4:
-                                SortedList0 = oCol0.OrderBy(x => x.FilComName).ThenBy(x => x.Name);
-                                break;
-                            case 5:
                                 SortedList0 = oCol0.OrderBy(x => x.FilPayName).ThenBy(x => x.Name);
                                 break;
-                            case 6:
+                            case 2:
                                 SortedList0 = oCol0.OrderBy(x => x.PayTypeName).ThenBy(x => x.Name);
                                 break;
-                            case 7:
+                            case 3:
                                 SortedList0 = oCol0.OrderBy(x => x.PayMethName).ThenBy(x => x.Name);
                                 break;
-                            case 8:
+                            case 4:
                                 SortedList0 = oCol0.OrderBy(x => x.DaysExp).ThenBy(x => x.Name);
                                 break;
-                            case 9:
+                            case 5:
                                 SortedList0 = oCol0.OrderBy(x => x.FDiscount).ThenBy(x => x.Name);
                                 break;
-                            case 10:
+                            case 6:
                                 SortedList0 = oCol0.OrderBy(x => x.PListName).ThenBy(x => x.Name);
                                 break;
                         }
@@ -147,34 +134,25 @@ namespace AppDRO
                             string Grupo = "";
                             switch (obj.Orders)
                             {
-                                case 1:
-                                    Grupo = oEnt.InvTypeName;
-                                    break;
-                                case 2:
-                                    Grupo = oEnt.SPersonName;
-                                    break;
-                                case 3:
-                                    Grupo = oEnt.CustTypeName;
-                                    break;
-                                case 4:
+                                case 0:
                                     Grupo = oEnt.FilComName;
                                     break;
-                                case 5:
+                                case 1:
                                     Grupo = oEnt.FilPayName;
                                     break;
-                                case 6:
+                                case 2:
                                     Grupo = oEnt.PayTypeName;
                                     break;
-                                case 7:
+                                case 3:
                                     Grupo = oEnt.PayMethName;
                                     break;
-                                case 8:
-                                    Grupo = oEnt.DaysExp.ToString();
+                                case 4:
+                                    Grupo = oEnt.DaysExpName;
                                     break;
-                                case 9:
-                                    Grupo = oEnt.FDiscount.ToString();
+                                case 5:
+                                    Grupo = oEnt.FDiscountName;
                                     break;
-                                case 11:
+                                case 6:
                                     Grupo = oEnt.PListName;
                                     break;
                             }

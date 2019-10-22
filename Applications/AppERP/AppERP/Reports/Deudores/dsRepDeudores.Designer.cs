@@ -3258,8 +3258,8 @@ namespace AppERP.Reports.Deudores {
                 this.columnCondVentaPlazo.MaxLength = 100;
                 this.columnCondVenta.MaxLength = 30;
                 this.columnFormaPago.MaxLength = 30;
-                this.columnPlazo.MaxLength = 20;
-                this.columnDtoFinanciero.MaxLength = 20;
+                this.columnPlazo.MaxLength = 30;
+                this.columnDtoFinanciero.MaxLength = 30;
                 this.columnListaPrecio.MaxLength = 30;
                 this.columnGrupo.MaxLength = 100;
             }
