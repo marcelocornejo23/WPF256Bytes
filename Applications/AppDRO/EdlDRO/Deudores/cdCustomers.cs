@@ -251,17 +251,17 @@ namespace EdlDRO
         public string InvTypeName;
         public string SPersonName;
         public string CustTypeName;
-
         public string FilComName;
         public string FilPayName;
+        public string DaysExpName;
+        public string FDiscountName;
+        public string GciaTypeName;
+        public string IngBTypeName;
 
         public string PListName;
-
         public string SManagerName;
         public string AManagerName;
         public string ATypeName;
-        public string GciaTypeName;
-        public string IngBTypeName;
 
         #region FacCommercials
         public int DaysVal;

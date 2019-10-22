@@ -181,14 +181,19 @@ namespace AppDRO
                             dt0.AdddtCustomersComRow(Wpf256.BaseHelper.StrZero(oEnt.CustomerID, 5),
                                 oEnt.Name,
                                 Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
-                                oEnt.ProvCode, oEnt.CityName,
-                                oEnt.Cuit, oEnt.IvaName,
-                                oEnt.IngBInsc, oEnt.IngBTypeName,
-                                oEnt.GciaInsc, oEnt.GciaTypeName,
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc),
-                                oEnt.Gln,
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.GlnActive),
-                                oEnt.ATypeName, Grupo);
+                                oEnt.ProvCode, 
+                                oEnt.CityName,
+                                oEnt.InvTypeName,
+                                oEnt.SPersonName,
+                                oEnt.CustTypeName,
+                                oEnt.FilComName,
+                                oEnt.FilPayName,
+                                oEnt.PayTypeName,
+                                oEnt.PayMethName,
+                                oEnt.DaysExpName,
+                                oEnt.FDiscountName,
+                                oEnt.PListName,
+                                Grupo);
                         }
                         #endregion
 
