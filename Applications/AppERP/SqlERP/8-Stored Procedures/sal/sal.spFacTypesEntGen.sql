@@ -11,12 +11,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sal].[uspGetFacTypesEntPayTypeDays]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetFacTypesEntPayTypeDays]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetFacTypesEntPayTypes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetFacTypesEntPayTypes]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetFacTypesEntPayMeths]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetFacTypesEntPayMeths]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetFacTypesEntDaysExp]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetFacTypesEntDaysExp]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
