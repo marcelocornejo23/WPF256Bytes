@@ -1,4 +1,70 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[snt].[uspGetAgentTypesCust]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [snt].[uspGetAgentTypesCust]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[snt].[uspGetAgentTypesSupp]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [snt].[uspGetAgentTypesSupp]
+GO
+
+Create Procedure [snt].[uspGetAgentTypesCust]
+(
+	@Filter int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select ATypeID=isnull(a.ATypeID,100),Name=isnull(a.Name,'SIN CLASIFICAR'),
+			Items=count(z.CustomerID)
+			From [sal].[vCustomersBase] z 
+			Left Outer Join [snt].[AgentTypes] a On a.ATypeID=z.ATypeID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.ATypeID,a.Name
+			Having count(z.CustomerID)>0
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [snt].[uspGetAgentTypesSupp]
+(
+	@Filter int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select ATypeID=isnull(a.ATypeID,0),Name=isnull(a.Name,'SIN CLASIFICAR'),
+			Items=count(z.SupplierID)
+			From [pur].[vSuppliersBase] z 
+			Left Outer Join [snt].[AgentTypes] a On a.ATypeID=z.ATypeID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.ATypeID,a.Name
+			Having count(z.SupplierID)>0
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[snt].[uspGetAgentTypes]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [snt].[uspGetAgentTypes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 

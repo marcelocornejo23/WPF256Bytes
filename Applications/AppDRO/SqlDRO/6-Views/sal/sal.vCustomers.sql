@@ -4,7 +4,7 @@ GO
 
 Create View [sal].[vCustomersBase]
 As
-	Select a.Customerid,a.Name,a.Active,a.CustTypeid,
+	Select a.Customerid,a.Name,a.Active,a.CustTypeid,a.ATypeID,
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
 		PayTypeID=isnull(z.PayTypeID,0),DaysExp=isnull(z.DaysExp,0),
 		PayMethID=isnull(z.PayMethID,0),FDiscount=isnull(z.FDiscount,0),
@@ -13,7 +13,7 @@ As
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		FacComID=isnull(z.FacComID,0),FacIAccID=isnull(z.FacAccID,0),
 		FalDocID=isnull(z.FacDocID,0),FacISalID=isnull(z.FacSalID,0),
-		a.InvTypeID,a.ATypeID,a.SManagerID,a.AManagerID
+		a.InvTypeID,a.SManagerID,a.AManagerID
 		From [sal].[Customers] a
 		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 		Left Outer Join [sal].[vFacTypesDef] y On a.CustomerID=y.EntityID

@@ -1,4 +1,38 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[sal].[uspGetSalesManagersCust]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetSalesManagersCust]
+GO
+
+Create Procedure [sal].[uspGetSalesManagersCust]
+(
+	@Filter int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select SManagerID=isnull(a.SManagerID,100),Name=isnull(a.Name,'SIN CLASIFICAR'),
+			Items=count(z.CustomerID)
+			From [sal].[vCustomersBase] z 
+			Left Outer Join [sal].[vSalesManagers] a On a.SManagerID=z.SManagerID
+			Where case
+					when @Filter=0 and z.Active=1 then 1
+					when @Filter=1 and z.Active=0 then 1
+					when @Filter=2 then 1 else 0 end=1
+			Group By a.SManagerID,a.Name
+			Having count(z.CustomerID)>0
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetSalesManagers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetSalesManagers]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
