@@ -281,6 +281,12 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Deudores\rpUsers.cs">
+      <DependentUpon>rpUsers.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\Estadisticas\rpSttMonthly.cs">
       <DependentUpon>rpSttMonthly.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -480,12 +486,6 @@
     </Compile>
     <Compile Include="Reports\Contabilidad\rpRetIngBrutos.cs">
       <DependentUpon>rpRetIngBrutos.rpt</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <Compile Include="Reports\Deudores\rpCustomersCom.cs">
-      <DependentUpon>rpCustomersCom.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1627,6 +1627,10 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSInvoicesDet.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Deudores\rpUsers.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpUsers.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\Estadisticas\rpSttMonthly.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSttMonthly.cs</LastGenOutput>
@@ -1734,10 +1738,6 @@
     <EmbeddedResource Include="Reports\Contabilidad\rpRetIngBrutos.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpRetIngBrutos.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Deudores\rpCustomersCom.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpCustomersCom.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="AppERP_TemporaryKey.pfx" />
     <None Include="packages.config" />
