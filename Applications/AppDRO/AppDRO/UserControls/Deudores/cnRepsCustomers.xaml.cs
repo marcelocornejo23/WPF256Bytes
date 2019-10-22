@@ -141,7 +141,7 @@ namespace AppDRO
                         #endregion
 
                         #region Groups
-                        Reports.Deudores.dsRepDeudores.dtCustomersDataTable dt0 = new Reports.Deudores.dsRepDeudores.dtCustomersDataTable();
+                        AppERP.Reports.Deudores.dsRepDeudores.dtCustomersComDataTable dt0 = new AppERP.Reports.Deudores.dsRepDeudores.dtCustomersComDataTable();
                         foreach (EdlDRO.rpCustomer oEnt in SortedList0)
                         {
                             string Grupo = "";
@@ -178,7 +178,7 @@ namespace AppDRO
                                     Grupo = oEnt.PListName;
                                     break;
                             }
-                            dt0.AdddtCustomersRow(Wpf256.BaseHelper.StrZero(oEnt.CustomerID, 5),
+                            dt0.AdddtCustomersComRow(Wpf256.BaseHelper.StrZero(oEnt.CustomerID, 5),
                                 oEnt.Name,
                                 Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
                                 oEnt.ProvCode, oEnt.CityName,
