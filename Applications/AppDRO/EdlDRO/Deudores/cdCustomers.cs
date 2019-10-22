@@ -72,6 +72,8 @@ namespace EdlDRO
         public decimal Discount3;
         public decimal Discount4;
         public int PListID;
+        public string FilComID;
+        public string FilPayID;
         #endregion
 
         #region DroDocuments
@@ -246,14 +248,20 @@ namespace EdlDRO
     #region rpCustomer
     public class rpCustomer : cdCustomer
     {
+        public string InvTypeName;
         public string SPersonName;
+        public string CustTypeName;
+
+        public string FilComName;
+        public string FilPayName;
+
         public string PListName;
-        public string GciaTypeName;
-        public string IngBTypeName;
+
         public string SManagerName;
         public string AManagerName;
-        public string CustTypeName;
         public string ATypeName;
+        public string GciaTypeName;
+        public string IngBTypeName;
 
         #region FacCommercials
         public int DaysVal;

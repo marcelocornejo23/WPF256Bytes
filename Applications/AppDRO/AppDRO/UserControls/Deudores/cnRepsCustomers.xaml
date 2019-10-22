@@ -40,50 +40,54 @@
         <erp:ccCboSalesPersonsCust Grid.Row="3" x:Name="SPersonID" 
             Key="Rep. Comercial:"
             valWidth="250" valBinding="true" 
-            Style="{DynamicResource genActGeneralStyle}"/>                               
-        <dro:ccCboSalesManagersCust Grid.Row="4" x:Name="SManagerID" 
-            Key="Agente de Venta:" 
-            valWidth="250" valBinding="true" 
-            Style="{DynamicResource genActGeneralStyle}"/>                                
-        <dro:ccCboAccountsManagersCust Grid.Row="5" x:Name="AManagerID" 
-            Key="Agente de Cuenta:" 
-            valWidth="250" valBinding="true" 
-            Style="{DynamicResource genActGeneralStyle}"/>                                
-        <erp:ccCboCustomerTypesCust Grid.Row="6" x:Name="CustTypeID" 
+            Style="{DynamicResource genActGeneralStyle}"/>
+        <erp:ccCboCustomerTypesCust Grid.Row="4" x:Name="CustTypeID" 
             Key="Tipo de Cliente:" 
             valWidth="250" valBinding="true" 
             Style="{DynamicResource genActGeneralStyle}"/>
-        <dro:ccCboAgentTypesCust Grid.Row="7" x:Name="ATypeID" 
-            Key="Tipo de Agente:" 
-            valWidth="250" valBinding="true" 
-            Style="{DynamicResource genActGeneralStyle}"/>                             
-        <erp:ccCboProvincesCust Grid.Row="8" x:Name="ProvinceID" 
+
+
+        <erp:ccCboProvincesCust Grid.Row="5" x:Name="ProvinceID" 
             Key="Provincia:" 
             valWidth="250" valBinding="true" 
-            Style="{DynamicResource genActGeneralStyle}"/>                            
-        <erp:ccCboCities Grid.Row="9" x:Name="CityID" 
+            Style="{DynamicResource genActGeneralStyle}"/>
+        <erp:ccCboCities Grid.Row="6" x:Name="CityID" 
            valBinding="true" valWidth="185" cboUnClassifiedID="100000"
            Style="{DynamicResource genCities1Style}"/>
+        <dro:ccCboSalesManagersCust Grid.Row="7" x:Name="SManagerID" 
+            Key="Agente de Venta:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>                                
+        <dro:ccCboAccountsManagersCust Grid.Row="8" x:Name="AManagerID" 
+            Key="Agente de Cuenta:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>                                
+        <dro:ccCboAgentTypesCust Grid.Row="9" x:Name="ATypeID" 
+            Key="Agente Logistico:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>                             
+
         
-        <dro:ccCboSFacTypesEntCommercials Grid.Row="10" 
-           x:Name="FilComID" Key="Cond. Comercial:" 
+
+        <dro:ccCboSFacTypesEntCommercials Grid.Row="5" 
+           x:Name="FilComID" Key="CondicionComercial:" 
            Style="{DynamicResource droFacTypesEntCommercialsStyle}"/>
-        <dro:ccCboSFacTypesEntPayTypeDays Grid.Row="11" 
+        <dro:ccCboSFacTypesEntPayTypeDays Grid.Row="6" 
            x:Name="FilPayID" Key="Condicion y Plazo:" 
            Style="{DynamicResource droFacTypesEntPayTypeDaysStyle}"/>
-        <erp:ccCboPaymentTypesCust Grid.Row="12" 
-           x:Name="PayTypeID" Key="Cond. Venta:" 
+        <erp:ccCboPaymentTypesCust Grid.Row="7" 
+           x:Name="PayTypeID" Key="Condicion Venta:" 
            Style="{DynamicResource genActGeneralStyle}"/>
-        <erp:ccCboPaymentMethodsCust Grid.Row="13" 
+        <erp:ccCboPaymentMethodsCust Grid.Row="8" 
            x:Name="PayMethID" Key="Forma de Pago:" 
            Style="{DynamicResource genActGeneralStyle}"/>
-        <erp:ccCboSFacTypesEntDaysExp Grid.Row="14" 
+        <erp:ccCboSFacTypesEntDaysExp Grid.Row="9" 
            x:Name="DaysExp" Key="Plazo:" 
            Style="{DynamicResource genActGeneralStyle}"/>
-        <erp:ccCboSFacTypesEntFDiscount Grid.Row="15" 
-           x:Name="FDiscount" Key="Forma de Pago:" 
+        <erp:ccCboSFacTypesEntFDiscount Grid.Row="10" 
+           x:Name="FDiscount" Key="Descto.Financiero:" 
            Style="{DynamicResource genActGeneralStyle}"/>
-        <dro:ccCboPriceListCust Grid.Row="16" 
+        <dro:ccCboPriceListCust Grid.Row="11" 
            x:Name="PListID" Key="Lista de Precios:" 
            Style="{DynamicResource genActGeneralStyle}"/>
     </Grid>

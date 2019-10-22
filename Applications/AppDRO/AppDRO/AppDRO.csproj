@@ -177,13 +177,16 @@
     <Compile Include="Reports\Deudores\dsComFactura.cs">
       <DependentUpon>dsComFactura.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Reports\Deudores\dsRepDeudores.cs">
+      <DependentUpon>dsRepDeudores.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Reports\Deudores\dsRepDeudores.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
     </Compile>
-    <Compile Include="Reports\Deudores\rpCustomers.cs">
-      <DependentUpon>rpCustomers.rpt</DependentUpon>
+    <Compile Include="Reports\Deudores\rpCustomersGen.cs">
+      <DependentUpon>rpCustomersGen.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1383,9 +1386,9 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSuppliers.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Deudores\rpCustomers.rpt">
+    <EmbeddedResource Include="Reports\Deudores\rpCustomersGen.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpCustomers.cs</LastGenOutput>
+      <LastGenOutput>rpCustomersGen.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Deudores\rpDocFactura.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
