@@ -16,12 +16,12 @@ namespace DalDRO
         }
     }
 
-    #region SalesMangersCust
-    public class daSalesMangersCust : Bdl256.bdGetCollection
+    #region SalesManagersCust
+    public class daSalesManagersCust : Bdl256.bdGetCollection
     {
-        public daSalesMangersCust()
+        public daSalesManagersCust()
         {
-            spGetList = "[sal].[uspGetSalesMangersCust]";
+            spGetList = "[sal].[uspGetSalesManagersCust]";
         }
     }
     #endregion

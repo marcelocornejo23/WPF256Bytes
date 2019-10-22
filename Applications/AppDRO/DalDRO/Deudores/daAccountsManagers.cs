@@ -15,12 +15,12 @@ namespace DalDRO
         }
     }
 
-    #region AccountsMangersCust
-    public class daAccountsMangersCust : Bdl256.bdGetCollection
+    #region AccountsManagersCust
+    public class daAccountsManagersCust : Bdl256.bdGetCollection
     {
-        public daAccountsMangersCust()
+        public daAccountsManagersCust()
         {
-            spGetList = "[sal].[uspGetAccountsMangersCust]";
+            spGetList = "[sal].[uspGetAccountsManagersCust]";
         }
     }
     #endregion

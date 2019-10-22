@@ -34,7 +34,7 @@ namespace BrlERP
         }
         #endregion
     }
-    public class brSalesPersonCust
+    public class brSalesPersonsCust
     {
         #region GetList
         public List<Edl256.enCollectionItems> GetList(string Filter, string UserLog)

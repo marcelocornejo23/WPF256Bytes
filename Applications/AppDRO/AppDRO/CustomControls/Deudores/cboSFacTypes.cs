@@ -142,6 +142,8 @@ namespace AppDRO
                         });
                     }
                     val.FilterList();
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
                 }
             }
             catch (Exception exCmd)
@@ -191,6 +193,8 @@ namespace AppDRO
                         });
                     }
                     val.FilterList();
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
                 }
             }
             catch (Exception exCmd)

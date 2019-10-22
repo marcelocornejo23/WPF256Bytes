@@ -207,6 +207,8 @@ namespace AppERP
                         });
                     }
                     val.FilterList();
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
                 }
             }
             catch (Exception exCmd)
@@ -255,6 +257,8 @@ namespace AppERP
                         });
                     }
                     val.FilterList();
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
                 }
             }
             catch (Exception exCmd)
@@ -295,13 +299,15 @@ namespace AppERP
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.IdInt,
+                            IdStr = oEntity.IdInt.ToString(),
                             Name = oEntity.Name.ToString(),
                             ValStr0 = oEntity.Name,
                             ValStr1 = oEntity.Items.ToString().Trim().PadLeft(5, ' ')
                         });
                     }
                     val.FilterList();
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
                 }
             }
             catch (Exception exCmd)
@@ -342,13 +348,15 @@ namespace AppERP
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.IdInt,
+                            IdStr = oEntity.IdInt.ToString(),
                             Name = oEntity.Name.ToString(),
                             ValStr0 = oEntity.Name,
                             ValStr1 = oEntity.Items.ToString().Trim().PadLeft(5, ' ')
                         });
                     }
                     val.FilterList();
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
                 }
             }
             catch (Exception exCmd)
@@ -399,6 +407,8 @@ namespace AppERP
                         });
                     }
                     val.FilterList();
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
                 }
             }
             catch (Exception exCmd)

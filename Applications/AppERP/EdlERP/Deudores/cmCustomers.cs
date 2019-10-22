@@ -498,14 +498,38 @@ namespace EdlERP
         public int CustTypeID { get; set; }
         public int CityID { get; set; }
         public int ProvinceID { get; set; }
-        public string ProvCode { get; set; }
-        public string FilAccID { get; set; }
-        public string FilComID { get; set; }
-        public string FilPayID { get; set; }
+        private string _filaccid = "";
+        public string FilAccID
+        {
+            get { return _filaccid; }
+            set { _filaccid = value; RaisePropertyChanged("FilAccID"); }
+        }
+        private string _filcomid = "";
+        public string FilComID
+        {
+            get { return _filcomid; }
+            set { _filcomid = value; RaisePropertyChanged("FilComID"); }
+        }
+        private string _filpayid = "";
+        public string FilPayID
+        {
+            get { return _filpayid; }
+            set { _filpayid = value; RaisePropertyChanged("FilPayID"); }
+        }
         public int PayTypeID { get; set; }
         public int PayMethID { get; set; }
-        public int DaysExp { get; set; }
-        public int FDiscount { get; set; }
+        private string _daysexp = "";
+        public string DaysExp
+        {
+            get { return _daysexp; }
+            set { _daysexp = value; RaisePropertyChanged("DaysExp"); }
+        }
+        private string _fdiscount = "";
+        public string FDiscount
+        {
+            get { return _fdiscount; }
+            set { _fdiscount = value; RaisePropertyChanged("FDiscount"); }
+        }
         public int SPersonID { get; set; }
     }
     #endregion

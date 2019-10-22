@@ -130,5 +130,10 @@ namespace AppDRO
             DaysExp.UpdList();
             FDiscount.UpdList();
         }
+
+        public override void Debug()
+        {
+            EdlDRO.rfCustomer obj = (EdlDRO.rfCustomer)_oEntContext;
+        }
     }
 }

@@ -30,36 +30,37 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <erp:ccCboSInvTypes Grid.Row="1" x:Name="InvTypeID" 
-            Key="Tipo de Venta:" valBinding="true" valWidth="250"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <erp:ccCboInvTypesCust Grid.Row="1" x:Name="InvTypeID" 
+            Key="Tipo de Venta:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>                            
         <erp:ccCboCustomerGroups Grid.Row="2" x:Name="GroupID" 
             Key="Grupo:" valBinding="true" valWidth="250" 
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <erp:ccCboSalesPersons Grid.Row="3" x:Name="SPersonID" 
-            Key="Rep. Comercial:" valBinding="true" 
-            valWidth="250" cboUnClassifiedID="100"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
-        <dro:ccCboSalesManagers Grid.Row="4" x:Name="SManagerID" 
-            Key="Agente de Venta:" valBinding="true" 
-            valWidth="250" cboUnClassifiedID="100"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
-        <dro:ccCboSalesManagers Grid.Row="5" x:Name="AManagerID" 
-            Key="Agente de Cuenta:" valBinding="true" 
-            valWidth="250" cboUnClassifiedID="100"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
-        <erp:ccCboCustomerTypes Grid.Row="6" x:Name="CustTypeID" 
-            Key="Tipo de Cliente:" valBinding="true" 
-            valWidth="250" cboUnClassifiedID="100"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
-        <dro:ccCboAgentTypes Grid.Row="7" x:Name="ATypeID" 
-            Key="Tipo de Agente:" valBinding="true" 
-            valWidth="250" cboUnClassifiedID="100"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
-        <erp:ccCboProvinces Grid.Row="8" x:Name="ProvinceID" 
-            Key="Provincia:" valBinding="true" 
-            valWidth="250" cboUnClassifiedID="100"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <erp:ccCboSalesPersonsCust Grid.Row="3" x:Name="SPersonID" 
+            Key="Rep. Comercial:"
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>                               
+        <dro:ccCboSalesManagersCust Grid.Row="4" x:Name="SManagerID" 
+            Key="Agente de Venta:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>                                
+        <dro:ccCboAccountsManagersCust Grid.Row="5" x:Name="AManagerID" 
+            Key="Agente de Cuenta:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>                                
+        <erp:ccCboCustomerTypesCust Grid.Row="6" x:Name="CustTypeID" 
+            Key="Tipo de Cliente:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>
+        <dro:ccCboAgentTypesCust Grid.Row="7" x:Name="ATypeID" 
+            Key="Tipo de Agente:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>                             
+        <erp:ccCboProvincesCust Grid.Row="8" x:Name="ProvinceID" 
+            Key="Provincia:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>                            
         <erp:ccCboCities Grid.Row="9" x:Name="CityID" 
            valBinding="true" valWidth="185" cboUnClassifiedID="100000"
            Style="{DynamicResource genCities1Style}"/>
@@ -84,7 +85,6 @@
            Style="{DynamicResource genActGeneralStyle}"/>
         <dro:ccCboPriceListCust Grid.Row="16" 
            x:Name="PListID" Key="Lista de Precios:" 
-           cboUnClassifiedID="100"
            Style="{DynamicResource genActGeneralStyle}"/>
     </Grid>
 </ui:cnReps>
