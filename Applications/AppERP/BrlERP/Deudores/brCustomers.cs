@@ -38,16 +38,65 @@ namespace BrlERP
         }
         #endregion
 
-        #region RepData
-        public List<EdlERP.rpCustomer> RepData(int Filter, int InvTypeID, int GroupID,
-            int CustTypeID, int ProvinceID, int CityID, string UserLog)
+        #region RepDataCom
+        public List<EdlERP.rpCustomer> RepDataCom(int Filter,
+             int GroupID, int SPersonID, int CustTypeID,
+             string FilComID, string FilPayID, int PayTypeID,
+             int PayMethID, string DaysExp,
+             string UserLog)
         {
             List<EdlERP.rpCustomer> oEntities = new List<EdlERP.rpCustomer>();
             try
             {
                 DalERP.daCustomers oDal = new DalERP.daCustomers();
-                DataTable dt = oDal.RepData(Filter, InvTypeID, GroupID,
-                    CustTypeID, ProvinceID, CityID, UserLog);
+                DataTable dt = oDal.RepDataCom(Filter, GroupID,
+                    SPersonID, CustTypeID, FilComID, FilPayID,
+                    PayTypeID, PayMethID, DaysExp,
+                    UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.rpCustomer oEntity = new EdlERP.rpCustomer();
+                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
+                    oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
+                    oEntity.CustTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CustTypeID"]);
+                    oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
+                    oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
+                    oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
+                    oEntity.FDiscount = Bdl256.fnHelper.ConvertToBool(dr["FDiscount"]);
+                    oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
+                    oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
+                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+
+        #region RepDataGen
+        public List<EdlERP.rpCustomer> RepDataGen(int Filter,
+             int GroupID, int SPersonID, int CustTypeID,
+             int ProvinceID, int CityID,
+             string UserLog)
+        {
+            List<EdlERP.rpCustomer> oEntities = new List<EdlERP.rpCustomer>();
+            try
+            {
+                DalERP.daCustomers oDal = new DalERP.daCustomers();
+                DataTable dt = oDal.RepDataGen(Filter, GroupID,
+                    SPersonID, CustTypeID, ProvinceID, CityID,
+                    UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpCustomer oEntity = new EdlERP.rpCustomer();
@@ -59,11 +108,11 @@ namespace BrlERP
                     oEntity.TaxName = dr["TaxName"].ToString().Trim();
                     oEntity.IvaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaID"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
                     oEntity.GciaTypeID = Bdl256.fnHelper.ConvertToInt32(dr["GciaTypeID"]);
+                    oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();
+                    oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
                     oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
-                    oEntity.IngBTypeName = dr["IngBTypeName"].ToString().Trim();
                     oEntity.AddressStreet = dr["AddressStreet"].ToString().Trim();
                     oEntity.AddressNumber = dr["AddressNumber"].ToString().Trim();
                     oEntity.AddressFloor = Bdl256.fnHelper.ConvertToInt32(dr["AddressFloor"]);
@@ -91,6 +140,7 @@ namespace BrlERP
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.IngBTypeName = dr["IngBTypeName"].ToString().Trim();
+                    oEntity.GciaTypeName = dr["GciaTypeName"].ToString().Trim();
 
                     #region FacCommercials
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
@@ -116,6 +166,7 @@ namespace BrlERP
 
                     #region FacCommissions
                     oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
+                    oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
                     oEntity.PerSale = Bdl256.fnHelper.ConvertToDecimal(dr["PerSale"]);
                     oEntity.PerPaid = Bdl256.fnHelper.ConvertToDecimal(dr["PerPaid"]);
                     #endregion

@@ -547,11 +547,41 @@ namespace EdlERP
     {
         public int InvTypeID { get; set; }
         public int GroupID { get; set; }
-        public int SuppTypeID { get; set; }
+        public int CustTypeID { get; set; }
         public int CityID { get; set; }
         public int ProvinceID { get; set; }
-        public string ProvCode { get; set; }
-        public int IvaID { get; set; }
+        private string _filaccid = "";
+        public string FilAccID
+        {
+            get { return _filaccid; }
+            set { _filaccid = value == null ? "" : value; RaisePropertyChanged("FilAccID"); }
+        }
+        private string _filcomid = "";
+        public string FilComID
+        {
+            get { return _filcomid; }
+            set { _filcomid = value == null ? "" : value; RaisePropertyChanged("FilComID"); }
+        }
+        private string _filpayid = "";
+        public string FilPayID
+        {
+            get { return _filpayid; }
+            set { _filpayid = value == null ? "" : value; RaisePropertyChanged("FilPayID"); }
+        }
+        public int PayTypeID { get; set; }
+        public int PayMethID { get; set; }
+        private string _daysexp = "";
+        public string DaysExp
+        {
+            get { return _daysexp; }
+            set { _daysexp = value == null ? "" : value; RaisePropertyChanged("DaysExp"); }
+        }
+        private string _fdiscount = "";
+        public string FDiscount
+        {
+            get { return _fdiscount; }
+            set { _fdiscount = value == null ? "" : value; RaisePropertyChanged("FDiscount"); }
+        }
     }
     #endregion
 

@@ -193,8 +193,8 @@ namespace EdlERP
                 if (!String.IsNullOrEmpty(_addressstreet))
                     retval = retval + _addressstreet.Trim();
                 if (!String.IsNullOrEmpty(_addressnumber))
-                    retval = retval + " "+_addressnumber.Trim();
-                if (_addressfloor!=0)
+                    retval = retval + " " + _addressnumber.Trim();
+                if (_addressfloor != 0)
                     retval = retval + " " + _addressfloor.ToString().Trim();
                 return retval.Trim();
             }
@@ -368,7 +368,7 @@ namespace EdlERP
     #endregion
 
     #region cmCrudCustomer
-    public class cmCrudCustomer: cmCustomer
+    public class cmCrudCustomer : cmCustomer
     {
         public Edl256.FullObservableCollection<EdlERP.Deudores.dgSubAccount> SubAccounts = new Edl256.FullObservableCollection<EdlERP.Deudores.dgSubAccount>();
         public Edl256.FullObservableCollection<EdlERP.Deudores.dgFacTypesEnt> FacTypes = new Edl256.FullObservableCollection<EdlERP.Deudores.dgFacTypesEnt>();
@@ -502,19 +502,19 @@ namespace EdlERP
         public string FilAccID
         {
             get { return _filaccid; }
-            set { _filaccid = value; RaisePropertyChanged("FilAccID"); }
+            set { _filaccid = value == null ? "" : value; RaisePropertyChanged("FilAccID"); }
         }
         private string _filcomid = "";
         public string FilComID
         {
             get { return _filcomid; }
-            set { _filcomid = value; RaisePropertyChanged("FilComID"); }
+            set { _filcomid = value == null ? "" : value; RaisePropertyChanged("FilComID"); }
         }
         private string _filpayid = "";
         public string FilPayID
         {
             get { return _filpayid; }
-            set { _filpayid = value; RaisePropertyChanged("FilPayID"); }
+            set { _filpayid = value == null ? "" : value; RaisePropertyChanged("FilPayID"); }
         }
         public int PayTypeID { get; set; }
         public int PayMethID { get; set; }
@@ -522,23 +522,24 @@ namespace EdlERP
         public string DaysExp
         {
             get { return _daysexp; }
-            set { _daysexp = value; RaisePropertyChanged("DaysExp"); }
+            set { _daysexp = value == null ? "" : value; RaisePropertyChanged("DaysExp"); }
         }
         private string _fdiscount = "";
         public string FDiscount
         {
             get { return _fdiscount; }
-            set { _fdiscount = value; RaisePropertyChanged("FDiscount"); }
+            set { _fdiscount = value == null ? "" : value; RaisePropertyChanged("FDiscount"); }
         }
         public int SPersonID { get; set; }
     }
     #endregion
 
     #region rpCustomer
-    public class rpCustomer: cmCustomer
+    public class rpCustomer : cmCustomer
     {
         public int ProvinceID;
         public string CustTypeName;
+        public string SPersonName;
         public string GciaTypeName;
         public string IngBTypeName;
 

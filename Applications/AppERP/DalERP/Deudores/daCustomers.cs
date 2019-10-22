@@ -394,23 +394,73 @@ namespace DalERP
         }
         #endregion
 
-        #region RepData
-        public DataTable RepData(int Filter, int InvTypeID, int GroupID,
-            int CustTypeID, int ProvinceID,int CityID, string UserLog)
+        #region RepDataGen
+        public DataTable RepDataGen(int Filter, int GroupID,
+            int SPersonID, int CustTypeID, int ProvinceID, int CityID,
+            string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand(spRepData, oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspRepCustomersGen]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
-                oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;
                 oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
+                oCmd.Parameters.Add("@SPersonID", SqlDbType.TinyInt).Value = SPersonID;
                 oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
                 oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
+        #region RepDataCom
+        public DataTable RepDataCom(int Filter, int GroupID,
+            int SPersonID, int CustTypeID, string FilComID, string FilPayID,
+            int PayTypeID, int PayMethID, string DaysExp,
+            string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[sal].[uspRepCustomersCom]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
+                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
+                oCmd.Parameters.Add("@SPersonID", SqlDbType.TinyInt).Value = SPersonID;
+                oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
+                oCmd.Parameters.Add("@FilComID", SqlDbType.Char).Value = FilComID;
+                oCmd.Parameters.Add("@FilPayID", SqlDbType.Char).Value = FilPayID;
+                oCmd.Parameters.Add("@PayTypeID", SqlDbType.TinyInt).Value = PayTypeID;
+                oCmd.Parameters.Add("@PayMethID", SqlDbType.TinyInt).Value = PayMethID;
+                oCmd.Parameters.Add("@DaysExp", SqlDbType.Char).Value = DaysExp;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
