@@ -171,6 +171,9 @@ namespace AppDRO
                                 oEnt.DaysExpName,
                                 oEnt.FDiscountName,
                                 oEnt.PListName,
+                                oEnt.LimCredInv,
+                                oEnt.LimCredVal,
+                                oEnt.LimCredDay,
                                 Grupo);
                         }
                         #endregion

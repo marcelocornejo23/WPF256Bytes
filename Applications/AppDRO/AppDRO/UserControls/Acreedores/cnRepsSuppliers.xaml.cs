@@ -155,11 +155,12 @@ namespace AppDRO
                                 oEnt.DaysExpName,
                                 "",
                                 "",
+                                0,0,0,
                                 Grupo);
                         }
                         #endregion
 
-                        FormRep.BuildReport(new AppERP.Reports.Deudores.rpCustomersCom(), dt0, oCF);
+                        FormRep.BuildReport(new AppERP.Reports.Acreedores.rpSuppliersCom(), dt0, oCF);
                         break;
                     default:
                         List<EdlDRO.rpSupplier> oCol1 = oBiz.RepDataGen(obj.Filter,
