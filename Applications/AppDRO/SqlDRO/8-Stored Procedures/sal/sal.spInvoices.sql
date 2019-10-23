@@ -23,7 +23,7 @@ Begin
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
 			discountg,discfinc,
-			cbtetipo,cai,caiexp,note,noteheader,notefooter,copies,
+			cbtetipo,fce,cai,caiexp,note,noteheader,notefooter,copies,
 			detourid,detour,complaintid,complaint,ticketid,ticket,stddocid,stddoc,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate,
 			gln,cuit,ivaname,paytypename,paymethname,address,postalcode,provincename,
@@ -110,7 +110,8 @@ Begin
 					DiscountG,DiscFinc,Cai,CaiExp,StdDocID,
 					StdId=case when StdDocID>0 then 'C' else StdID end,AsocDocID,
 					Note,NoteHeader,NoteFooter,Copies,@UserLog,
-					WorkID,StockID,EventTypeID,LogAgentID,TemplateID
+					isnull(WorkID,0),isnull(StockID,0),isnull(EventTypeID,0),
+					isnull(LogAgentID,0),isnull(TemplateID,0)
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,DocTypeID tinyint,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
@@ -184,8 +185,9 @@ Begin
 					Note=x.Note,NoteHeader=x.NoteHeader,NoteFooter=x.NoteFooter,
 					Concepto=x.Concepto,PerSerIni=x.PerSerIni,PerSerEnd=x.PerSerEnd,
 					UpdUser=@UserLog,UpdDate=GETDATE(),
-					WorkID=x.WorkID,StockID=x.StockID,EventTypeID=x.EventTypeID,
-					LogAgentID=x.LogAgentID,TemplateID=x.TemplateID
+					WorkID=isnull(x.WorkID,0),StockID=isnull(x.StockID,0),
+					EventTypeID=isnull(x.EventTypeID,0),
+					LogAgentID=isnull(x.LogAgentID,0),TemplateID=isnull(x.TemplateID,0)
 				From [sal].[Invoices] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,DocTypeID tinyint,

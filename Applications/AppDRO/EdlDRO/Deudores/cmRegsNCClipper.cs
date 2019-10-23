@@ -11,6 +11,7 @@ namespace EdlDRO.Deudores
     {
         private int _itemnum;
         private string _ncdoc;
+        private int _nccbtetipo;
         private int _ncdocnum;
         private string _nccai;
         private DateTime _nccaiexp;
@@ -24,6 +25,11 @@ namespace EdlDRO.Deudores
         {
             get { return _ncdoc; }
             set { _ncdoc = value; RaisePropertyChanged("NCDoc"); }
+        }
+        public int NCCbteTipo
+        {
+            get { return _nccbtetipo; }
+            set { _nccbtetipo = value; RaisePropertyChanged("NCCbteTipo"); }
         }
         public int NCDocNum
         {

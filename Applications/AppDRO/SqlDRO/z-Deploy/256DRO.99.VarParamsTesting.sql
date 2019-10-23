@@ -2,7 +2,7 @@
 Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
 Insert Into [gen].[VarParams]
 	(ParamGroup,ParamName,ParamValue)
-	Values ('Clipper','PathData',EncryptByPassPhrase(@ClaveEncriptacion,'C:\BOSCHCLIP\'))
+	Values ('Clipper','PathData',EncryptByPassPhrase(@ClaveEncriptacion,'C:\BOSCHCLIP\DBF\'))
 Insert Into [gen].[VarParams]
 	(ParamGroup,ParamName,ParamValue)
 	Values ('Clipper','RunClipper',EncryptByPassPhrase('Xochiyáoyotl, Guerra Florida','NO'))

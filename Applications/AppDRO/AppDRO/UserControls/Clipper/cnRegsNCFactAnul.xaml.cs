@@ -172,6 +172,7 @@ namespace AppDRO
                     obj.Invoices[Counter].NCDocNum = Invoice.DocNum;
                     obj.Invoices[Counter].NCCai = Invoice.Cai;
                     obj.Invoices[Counter].NCCaiExp = Invoice.CaiExp;
+                    obj.Invoices[Counter].NCCbteTipo = Invoice.CbteTipo;
                     if (String.IsNullOrEmpty(Invoice.Cai))
                     {
                         RetVal += item.DocFull + (String.IsNullOrEmpty(AfipMsg) ? " " : " " + AfipMsg + Environment.NewLine);

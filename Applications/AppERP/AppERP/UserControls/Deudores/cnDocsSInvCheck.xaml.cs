@@ -230,11 +230,12 @@ namespace AppERP
         #endregion
 
         #region FacTipoID
-        private void FacTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
+            EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
+
                 if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
                 {
                     obj.AccAcrID = FacTipoID.oEntity.AccAcrID;
@@ -261,6 +262,7 @@ namespace AppERP
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTipoID.oEntity.InvTypeID, true);
                     PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
                     PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
+                    Concepto.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.ConceptoID, true);
                     obj.UpdEntry();
                 }
             }
