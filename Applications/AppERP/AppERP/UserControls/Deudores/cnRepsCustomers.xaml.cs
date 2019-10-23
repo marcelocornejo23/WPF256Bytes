@@ -154,6 +154,9 @@ namespace AppERP
                                 oEnt.DaysExpName,
                                 "",
                                 "",
+                                oEnt.LimCredInv,
+                                oEnt.LimCredVal,
+                                oEnt.LimCredDay,
                                 Grupo);
                         }
                         #endregion

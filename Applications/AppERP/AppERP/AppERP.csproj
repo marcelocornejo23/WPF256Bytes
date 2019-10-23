@@ -137,6 +137,12 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>dsRepAcreedores.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Reports\Acreedores\rpSuppliersCom.cs">
+      <DependentUpon>rpSuppliersCom.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\Acreedores\rpPAccountBal.cs">
       <DependentUpon>rpPAccountBal.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -1550,6 +1556,10 @@
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Acreedores\rpSuppliersCom.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpSuppliersCom.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Acreedores\rpPAccountBal.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

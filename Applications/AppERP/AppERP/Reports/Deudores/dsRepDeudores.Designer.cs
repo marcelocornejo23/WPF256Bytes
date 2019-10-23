@@ -2936,6 +2936,12 @@ namespace AppERP.Reports.Deudores {
             
             private global::System.Data.DataColumn columnListaPrecio;
             
+            private global::System.Data.DataColumn columnLimCredFac;
+            
+            private global::System.Data.DataColumn columnLimCredVal;
+            
+            private global::System.Data.DataColumn columnLimCredPlz;
+            
             private global::System.Data.DataColumn columnGrupo;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3093,6 +3099,30 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn LimCredFacColumn {
+                get {
+                    return this.columnLimCredFac;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn LimCredValColumn {
+                get {
+                    return this.columnLimCredVal;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn LimCredPlzColumn {
+                get {
+                    return this.columnLimCredPlz;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn GrupoColumn {
                 get {
                     return this.columnGrupo;
@@ -3152,6 +3182,9 @@ namespace AppERP.Reports.Deudores {
                         string Plazo, 
                         string DtoFinanciero, 
                         string ListaPrecio, 
+                        decimal LimCredFac, 
+                        decimal LimCredVal, 
+                        int LimCredPlz, 
                         string Grupo) {
                 dtCustomersComRow rowdtCustomersComRow = ((dtCustomersComRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
@@ -3170,6 +3203,9 @@ namespace AppERP.Reports.Deudores {
                         Plazo,
                         DtoFinanciero,
                         ListaPrecio,
+                        LimCredFac,
+                        LimCredVal,
+                        LimCredPlz,
                         Grupo};
                 rowdtCustomersComRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtCustomersComRow);
@@ -3208,6 +3244,9 @@ namespace AppERP.Reports.Deudores {
                 this.columnPlazo = base.Columns["Plazo"];
                 this.columnDtoFinanciero = base.Columns["DtoFinanciero"];
                 this.columnListaPrecio = base.Columns["ListaPrecio"];
+                this.columnLimCredFac = base.Columns["LimCredFac"];
+                this.columnLimCredVal = base.Columns["LimCredVal"];
+                this.columnLimCredPlz = base.Columns["LimCredPlz"];
                 this.columnGrupo = base.Columns["Grupo"];
             }
             
@@ -3244,6 +3283,12 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnDtoFinanciero);
                 this.columnListaPrecio = new global::System.Data.DataColumn("ListaPrecio", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnListaPrecio);
+                this.columnLimCredFac = new global::System.Data.DataColumn("LimCredFac", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnLimCredFac);
+                this.columnLimCredVal = new global::System.Data.DataColumn("LimCredVal", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnLimCredVal);
+                this.columnLimCredPlz = new global::System.Data.DataColumn("LimCredPlz", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnLimCredPlz);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
                 this.columnCodigo.MaxLength = 5;
@@ -5638,6 +5683,54 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal LimCredFac {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtCustomersCom.LimCredFacColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'LimCredFac\' in table \'dtCustomersCom\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtCustomersCom.LimCredFacColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal LimCredVal {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtCustomersCom.LimCredValColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'LimCredVal\' in table \'dtCustomersCom\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtCustomersCom.LimCredValColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int LimCredPlz {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtCustomersCom.LimCredPlzColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'LimCredPlz\' in table \'dtCustomersCom\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtCustomersCom.LimCredPlzColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string Grupo {
                 get {
                     try {
@@ -5830,6 +5923,42 @@ namespace AppERP.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetListaPrecioNull() {
                 this[this.tabledtCustomersCom.ListaPrecioColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsLimCredFacNull() {
+                return this.IsNull(this.tabledtCustomersCom.LimCredFacColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetLimCredFacNull() {
+                this[this.tabledtCustomersCom.LimCredFacColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsLimCredValNull() {
+                return this.IsNull(this.tabledtCustomersCom.LimCredValColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetLimCredValNull() {
+                this[this.tabledtCustomersCom.LimCredValColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsLimCredPlzNull() {
+                return this.IsNull(this.tabledtCustomersCom.LimCredPlzColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetLimCredPlzNull() {
+                this[this.tabledtCustomersCom.LimCredPlzColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
