@@ -29,7 +29,7 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
-                                Key="Condicion de Compra:" 
+                                Key="CondiciondeCompra:" 
                                 valBinding="true" cntIsRequired="true" 
                                 cntMargin="20,0,0,0" lblWidth="115"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
@@ -102,7 +102,7 @@
                                 Style="{DynamicResource accAccountStyle}"/>
                             <erp:ccCboGciasRegimenes Grid.Row="3" x:Name="GciaTypeID" 
                                 Key="Gcia. Concepto:" valBinding="true"  
-                                valWidth="200" 
+                                valWidth="200" cntIsRequired="true"
                                 cntMargin="20,0,0,0" lblWidth="115"
                                 Style="{DynamicResource accGciaTypeStyle}"/>                            
                         </Grid>
