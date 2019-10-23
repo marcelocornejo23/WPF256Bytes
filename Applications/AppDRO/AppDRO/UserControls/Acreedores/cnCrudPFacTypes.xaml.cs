@@ -30,6 +30,11 @@ namespace AppDRO
             _oBrl = new BrlDRO.Acreedores.brCrudFacTypes();
             InitializeComponent();
         }
+
+        public override void Debug()
+        {
+            EdlDRO.Acreedores.cdFacType obj = (EdlDRO.Acreedores.cdFacType)_oEntContext;
+        }
     }
 }
 

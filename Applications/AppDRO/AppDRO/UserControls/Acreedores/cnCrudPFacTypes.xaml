@@ -91,14 +91,14 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
-                        Key="Condicion de Compra:" 
-                        valBinding="true" cntIsRequired="True"
+                        Key="CondiciondeCompra:" 
+                        valBinding="true" 
                         valWidth="200" 
                         cntMargin="40,0,110,0" lblWidth="115"
                         Style="{DynamicResource LbvComboBoxStyle}"/>                    
                     <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
                         Key="Forma de Pago:" 
-                        valBinding="true" cntIsRequired="True"
+                        valBinding="true" 
                         valWidth="200" 
                         cntMargin="40,0,70,0" lblWidth="115"
                         Style="{DynamicResource LbvComboBoxStyle}"/>

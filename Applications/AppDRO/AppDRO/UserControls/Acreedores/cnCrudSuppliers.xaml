@@ -31,7 +31,7 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
-                                Key="Condicion de Compra:" 
+                                Key="CondiciondeCompra:" 
                                 valBinding="true" cntIsRequired="true" 
                                 cntMargin="20,0,70,0" lblWidth="115"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>

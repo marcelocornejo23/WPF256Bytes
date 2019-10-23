@@ -95,12 +95,12 @@
                     </Grid.RowDefinitions>
                     <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
                         Key="Condicion de Venta:" 
-                        valBinding="true" cntIsRequired="True"
+                        valBinding="true" 
                         valWidth="200" cntMargin="55,0,65,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
                         Key="Forma de Pago:" 
-                        valBinding="true" cntIsRequired="True"
+                        valBinding="true"
                         valWidth="200" cntMargin="55,0,0,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblCheckBox Grid.Row="3" x:Name="FDiscount" 
@@ -169,7 +169,6 @@
                         Style="{DynamicResource accAccountStyle}"/>
                     <erp:ccCboConceptos Grid.Row="3" x:Name="ConceptoID" 
                         Key="Concepto:" valBinding="True" 
-                        cntIsRequired="True"
                         valWidth="215" cntMargin="50,0,55,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                 </Grid>
