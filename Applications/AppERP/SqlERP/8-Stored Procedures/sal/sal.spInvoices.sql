@@ -23,7 +23,7 @@ Begin
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
 			discountg,discfinc,spersonid,persale,perpaid,
-			cbtetipo,cai,caiexp,note,noteheader,notefooter,copies,
+			cbtetipo,fce,cai,caiexp,note,noteheader,notefooter,copies,
 			detourid,detour,complaintid,complaint,ticketid,ticket,stddocid,stddoc,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate,
 			cuit,ivaname,paytypename,paymethname,address,postalcode,provincename,
