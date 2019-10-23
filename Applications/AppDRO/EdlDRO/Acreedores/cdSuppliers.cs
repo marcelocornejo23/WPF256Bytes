@@ -209,25 +209,25 @@ namespace EdlDRO
     #endregion
 
     #region rfSupplier
-    public class rfSupplier : Edl256.cmReps
+    public class rfSupplier : EdlERP.rfSupplier
     {
         public int InvTypeID { get; set; }
-        public int GroupID { get; set; }
         public int ATypeID { get; set; }
-        public int SuppTypeID { get; set; }
-        public int CityID { get; set; }
-        public int ProvinceID { get; set; }
-        public int IvaID { get; set; }
     }
     #endregion
 
     #region rpSupplier
     public class rpSupplier : cdSupplier
     {
-        public int ProvinceID;
+        public string InvTypeName;
         public string SuppTypeName;
-        public string ATypeName;
+        public string FilComName;
+        public string FilPayName;
+        public string DaysExpName;
         public string IngBTypeName;
+
+        public int ProvinceID;
+        public string ATypeName;
 
         #region FacCommercials
         public int DaysVal;

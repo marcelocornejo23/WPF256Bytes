@@ -238,6 +238,7 @@ namespace EdlDRO
     #region rfCustomer
     public class rfCustomer : EdlERP.rfCustomer
     {
+        public int InvTypeID { get; set; }
         public int SManagerID { get; set; }
         public int AManagerID { get; set; }
         public int ATypeID { get; set; }

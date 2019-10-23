@@ -44,7 +44,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select ATypeID=isnull(a.ATypeID,0),Name=isnull(a.Name,'SIN CLASIFICAR'),
+		Select ATypeID=isnull(a.ATypeID,100),Name=isnull(a.Name,'SIN CLASIFICAR'),
 			Items=count(z.SupplierID)
 			From [pur].[vSuppliersBase] z 
 			Left Outer Join [snt].[AgentTypes] a On a.ATypeID=z.ATypeID

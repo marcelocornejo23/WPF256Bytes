@@ -11,16 +11,69 @@ namespace BrlDRO
 
     public class brSuppliers
     {
-        #region RepData
-        public List<EdlDRO.rpSupplier> RepData(int Filter, int InvTypeID, int GroupID,
-            int SuppTypeID, int ATypeID, int ProvinceID, int CityID, string UserLog)
+        #region RepDataCom
+        public List<EdlDRO.rpSupplier> RepDataCom(int Filter,
+             int InvTypeID, int GroupID, int SuppTypeID,
+             string FilComID, string FilPayID, int PayTypeID,
+             int PayMethID, string DaysExp, 
+             string UserLog)
         {
             List<EdlDRO.rpSupplier> oEntities = new List<EdlDRO.rpSupplier>();
             try
             {
                 DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
-                DataTable dt = oDal.RepData(Filter, InvTypeID, GroupID,
-                    SuppTypeID, ATypeID, ProvinceID, CityID, UserLog);
+                DataTable dt = oDal.RepDataCom(Filter, InvTypeID, GroupID,
+                    SuppTypeID, FilComID, FilPayID,
+                    PayTypeID, PayMethID, DaysExp,
+                    UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.rpSupplier oEntity = new EdlDRO.rpSupplier();
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
+                    oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
+                    oEntity.SuppTypeID = Bdl256.fnHelper.ConvertToInt32(dr["SuppTypeID"]);
+                    oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
+                    oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
+                    oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
+                    oEntity.FDiscount = Bdl256.fnHelper.ConvertToBool(dr["FDiscount"]);
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
+                    oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
+                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                    oEntity.FilComName = dr["FilComName"].ToString().Trim();
+                    oEntity.FilPayName = dr["FilPayName"].ToString().Trim();
+                    oEntity.DaysExpName = dr["DaysExpName"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+
+        #region RepDataGen
+        public List<EdlDRO.rpSupplier> RepDataGen(int Filter,
+             int InvTypeID, int GroupID, int SuppTypeID,
+             int ProvinceID, int CityID,
+             int ATypeID, string UserLog)
+        {
+            List<EdlDRO.rpSupplier> oEntities = new List<EdlDRO.rpSupplier>();
+            try
+            {
+                DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
+                DataTable dt = oDal.RepDataGen(Filter, InvTypeID, GroupID,
+                    SuppTypeID, ProvinceID, CityID,
+                    ATypeID,
+                    UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpSupplier oEntity = new EdlDRO.rpSupplier();

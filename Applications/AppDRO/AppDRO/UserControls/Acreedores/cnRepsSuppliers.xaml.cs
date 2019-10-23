@@ -26,11 +26,61 @@ namespace AppDRO
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfSupplier();
-            ReportTypes.Add(new Edl256.edReportType { Name = "PROVEEDORES", VerticalOrientation = false });
-            ReportOrders = "RAZON SOCIAL,CODIGO,TIPO DE PROVEEDOR,TIPO DE AGENTE,PROVINCIA,CONDICION DE IVA,CONDICION DE I.B.,CONDICION DE GCIAS";
+            ReportTypes.Add(new Edl256.edReportType { Name = "CONDICIONES COMERCIALES", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "DATOS GENERALES", VerticalOrientation = false });
+            ReportOrders = "CONDICION COMERCIAL";
             ReportFilter = "ACTIVOS,INACTIVOS,TODOS";
             InitializeComponent();
         }
+
+        #region SelReport
+        public override void SelReport(Wpf256.ucReps FormRep)
+        {
+            EdlDRO.rfSupplier obj = (EdlDRO.rfSupplier)_oEntContext;
+
+            ProvinceID.Visibility = obj.Report == 0 ? Visibility.Collapsed : Visibility.Visible;
+            CityID.Visibility = obj.Report == 0 ? Visibility.Collapsed : Visibility.Visible;
+            ATypeID.Visibility = obj.Report == 0 ? Visibility.Collapsed : Visibility.Visible;
+
+            FilComID.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
+            FilPayID.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
+            PayTypeID.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
+            PayMethID.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
+            DaysExp.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+            switch (obj.Report)
+            {
+                case 0:
+                    ReportOrders = "CONDICION COMERCIAL,CONDICION Y PLAZO,CONDICION DE COMPRA,FORMA DE PAGO,PLAZO";
+                    break;
+                default:
+                    ReportOrders = "RAZON SOCIAL,TIPO DE COMPRA,TIPO DE PROVEEDOR," +
+                        "CODIGO,CUIT,PROVINCIA,AGENTE LOGISTICO";
+                    break;
+            }
+
+            DockPanel dpParent = Wpf256.ControlsHelper.FindParent<DockPanel>(this);
+            if (dpParent != null)
+            {
+                Wpf256.bcChildWindow ucParent = Wpf256.ControlsHelper.FindParent<Wpf256.bcChildWindow>(dpParent);
+                if (ucParent != null)
+                {
+                    DockPanel dko = (DockPanel)ucParent.FindName("dkpOrders");
+                    if (dko != null)
+                    {
+                        Wpf256.CustomControls.ccLblComboLis ctr = (Wpf256.CustomControls.ccLblComboLis)dko.FindName("Orders");
+                        if (ctr != null)
+                        {
+                            if (String.IsNullOrEmpty(ReportOrders))
+                                ctr.Visibility = Visibility.Collapsed;
+                            else
+                                ctr.StrLoaded(ReportOrders.Split(','));
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
 
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
@@ -39,53 +89,147 @@ namespace AppDRO
             {
                 EdlDRO.rfSupplier obj = (EdlDRO.rfSupplier)_oEntContext;
                 BrlDRO.brSuppliers oBiz = new BrlDRO.brSuppliers();
-                List<EdlDRO.rpSupplier> oCol = oBiz.RepData(obj.Filter, obj.InvTypeID, obj.GroupID,
-                    obj.SuppTypeID, obj.ATypeID, obj.ProvinceID, obj.CityID, Wpf256.bcApplication._UserLog);
-                var SortedList = oCol.OrderBy(x => x.Name);
-                switch (obj.Orders)
+                switch (obj.Report)
                 {
-                    case 1:
-                        SortedList = oCol.OrderBy(x => x.SupplierID);
+                    case 0:
+                        List<EdlDRO.rpSupplier> oCol0 = oBiz.RepDataCom(obj.Filter,
+                            obj.InvTypeID, obj.GroupID, obj.SuppTypeID,
+                            obj.FilComID, obj.FilPayID, obj.PayTypeID, obj.PayMethID,
+                            obj.DaysExp, 
+                            Wpf256.bcApplication._UserLog);
+
+                        #region Orders
+                        var SortedList0 = oCol0.OrderBy(x => x.FilComName).ThenBy(x => x.Name);
+                        switch (obj.Orders)
+                        {
+                            case 1:
+                                SortedList0 = oCol0.OrderBy(x => x.FilPayName).ThenBy(x => x.Name);
+                                break;
+                            case 2:
+                                SortedList0 = oCol0.OrderBy(x => x.PayTypeName).ThenBy(x => x.Name);
+                                break;
+                            case 3:
+                                SortedList0 = oCol0.OrderBy(x => x.PayMethName).ThenBy(x => x.Name);
+                                break;
+                            case 4:
+                                SortedList0 = oCol0.OrderBy(x => x.DaysExp).ThenBy(x => x.Name);
+                                break;
+                        }
+                        #endregion
+
+                        #region Groups
+                        AppERP.Reports.Deudores.dsRepDeudores.dtCustomersComDataTable dt0 = new AppERP.Reports.Deudores.dsRepDeudores.dtCustomersComDataTable();
+                        foreach (EdlDRO.rpSupplier oEnt in SortedList0)
+                        {
+                            string Grupo = "";
+                            switch (obj.Orders)
+                            {
+                                case 0:
+                                    Grupo = oEnt.FilComName;
+                                    break;
+                                case 1:
+                                    Grupo = oEnt.FilPayName;
+                                    break;
+                                case 2:
+                                    Grupo = oEnt.PayTypeName;
+                                    break;
+                                case 3:
+                                    Grupo = oEnt.PayMethName;
+                                    break;
+                                case 4:
+                                    Grupo = oEnt.DaysExpName;
+                                    break;
+                            }
+                            dt0.AdddtCustomersComRow(Wpf256.BaseHelper.StrZero(oEnt.SupplierID, 5),
+                                oEnt.Name,
+                                Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
+                                oEnt.ProvCode,
+                                oEnt.CityName,
+                                oEnt.InvTypeName,
+                                "",
+                                oEnt.SuppTypeName,
+                                oEnt.FilComName,
+                                oEnt.FilPayName,
+                                oEnt.PayTypeName,
+                                oEnt.PayMethName,
+                                oEnt.DaysExpName,
+                                "",
+                                "",
+                                Grupo);
+                        }
+                        #endregion
+
+                        FormRep.BuildReport(new AppERP.Reports.Deudores.rpCustomersCom(), dt0, oCF);
                         break;
-                    case 2:
-                        SortedList = oCol.OrderBy(x => x.SuppTypeName).ThenBy(x => x.Name);
-                        break;
-                    case 3:
-                        SortedList = oCol.OrderBy(x => x.ATypeName).ThenBy(x => x.Name);
-                        break;
-                    case 4:
-                        SortedList = oCol.OrderBy(x => x.ProvinceName).ThenBy(x => x.Name);
+                    default:
+                        List<EdlDRO.rpSupplier> oCol1 = oBiz.RepDataGen(obj.Filter,
+                            obj.InvTypeID, obj.GroupID, obj.SuppTypeID,
+                            obj.ProvinceID, obj.CityID,
+                            obj.ATypeID,
+                            Wpf256.bcApplication._UserLog);
+
+                        #region Orders
+                        var SortedList1 = oCol1.OrderBy(x => x.Name);
+                        switch (obj.Orders)
+                        {
+                            case 1:
+                                SortedList1 = oCol1.OrderBy(x => x.InvTypeName).ThenBy(x => x.Name);
+                                break;
+                            case 2:
+                                SortedList1 = oCol1.OrderBy(x => x.SuppTypeName).ThenBy(x => x.Name);
+                                break;
+                            case 3:
+                                SortedList1 = oCol1.OrderBy(x => x.SupplierID);
+                                break;
+                            case 4:
+                                SortedList1 = oCol1.OrderBy(x => x.Cuit);
+                                break;
+                            case 5:
+                                SortedList1 = oCol1.OrderBy(x => x.ProvinceName).ThenBy(x => x.Name);
+                                break;
+                            case 6:
+                                SortedList1 = oCol1.OrderBy(x => x.ATypeName).ThenBy(x => x.Name);
+                                break;
+                        }
+                        #endregion
+
+                        #region Groups
+                        Reports.Acreedores.dsRepAcreedores.dtSuppliersDataTable dt1 = new Reports.Acreedores.dsRepAcreedores.dtSuppliersDataTable();
+                        foreach (EdlDRO.rpSupplier oEnt in SortedList1)
+                        {
+                            string Grupo = "";
+                            switch (obj.Orders)
+                            {
+                                case 1:
+                                    Grupo = oEnt.InvTypeName;
+                                    break;
+                                case 2:
+                                    Grupo = oEnt.SuppTypeName;
+                                    break;
+                                case 5:
+                                    Grupo = oEnt.ProvinceName;
+                                    break;
+                                case 6:
+                                    Grupo = oEnt.ATypeName;
+                                    break;
+                            }
+                            dt1.AdddtSuppliersRow(Wpf256.BaseHelper.StrZero(oEnt.SupplierID, 5),
+                                oEnt.Name,
+                                Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
+                                oEnt.ProvCode, oEnt.CityName,
+                                oEnt.Cuit, oEnt.IvaName,
+                                oEnt.IngBInsc, oEnt.IngBTypeName,
+                                oEnt.GciaInsc, oEnt.GciaTypeName,
+                                Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc),
+                                oEnt.Gln,
+                                Wpf256.BaseHelper.BoolToString((bool)oEnt.GlnActive),
+                                oEnt.ATypeName, Grupo);
+                        }
+                        #endregion
+
+                        FormRep.BuildReport(new Reports.Acreedores.rpSuppliersGen(), dt1, oCF);
                         break;
                 }
-                Reports.Acreedores.dsRepAcreedores.dtSuppliersDataTable dt = new Reports.Acreedores.dsRepAcreedores.dtSuppliersDataTable();
-                foreach (EdlDRO.rpSupplier oEnt in SortedList)
-                {
-                    string Grupo = "";
-                    switch (obj.Orders)
-                    {
-                        case 2:
-                            Grupo = oEnt.SuppTypeName;
-                            break;
-                        case 3:
-                            Grupo = oEnt.ATypeName;
-                            break;
-                        case 4:
-                            Grupo = oEnt.ProvinceName;
-                            break;
-                    }
-                    dt.AdddtSuppliersRow(Wpf256.BaseHelper.StrZero(oEnt.SupplierID, 5),
-                        oEnt.Name,
-                        Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
-                        oEnt.ProvCode, oEnt.CityName,
-                        oEnt.Cuit, oEnt.IvaName,
-                        oEnt.IngBInsc, oEnt.IngBTypeName,
-                        oEnt.GciaInsc, oEnt.GciaTypeName,
-                        Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc),
-                        oEnt.Gln,
-                        Wpf256.BaseHelper.BoolToString((bool)oEnt.GlnActive),
-                        oEnt.ATypeName, Grupo);
-                }
-                FormRep.BuildReport(new Reports.Acreedores.rpSuppliers(), dt, oCF);
             }
             catch (Exception exCmd)
             {
@@ -93,5 +237,27 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region SetFilter
+        public override void SetFilter()
+        {
+            InvTypeID.UpdList();
+            SuppTypeID.UpdList();
+
+            ATypeID.UpdList();
+            ProvinceID.UpdList();
+
+            FilComID.UpdList();
+            FilPayID.UpdList();
+            PayTypeID.UpdList();
+            PayMethID.UpdList();
+            DaysExp.UpdList();
+        }
+        #endregion
+
+        public override void Debug()
+        {
+            EdlDRO.rfSupplier obj = (EdlDRO.rfSupplier)_oEntContext;
+        }
     }
 }

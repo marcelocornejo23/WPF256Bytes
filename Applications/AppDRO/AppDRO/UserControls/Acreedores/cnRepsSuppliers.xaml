@@ -24,29 +24,46 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <erp:ccCboPInvTypes Grid.Row="1" x:Name="InvTypeID" 
-                Key="Tipo de Compra:" valBinding="true" valWidth="250"
-                Style="{DynamicResource RbvComboBoxStyle}"/>
-        <erp:ccCboSupplierGroups Grid.Row="2" x:Name="GroupID" 
-                Key="Grupo:" valBinding="true" valWidth="250"
-                Style="{DynamicResource RbvComboBoxStyle}"/>
-        <erp:ccCboSupplierTypes Grid.Row="3" x:Name="SuppTypeID" 
-                Key="Tipo de Proveedor:" valBinding="true" 
-                valWidth="250" cboUnClassifiedID="100"
-                Style="{DynamicResource RbvComboBoxStyle}"/>
-        <dro:ccCboAgentTypes Grid.Row="4" x:Name="ATypeID" 
-                Key="Tipo de Agente:" valBinding="true" 
-                valWidth="250" cboUnClassifiedID="100"
-                Style="{DynamicResource RbvComboBoxStyle}"/>        
-        <erp:ccCboProvinces Grid.Row="6" x:Name="ProvinceID" 
-                Key="Provincia:" valBinding="true" 
-                valWidth="250" cboUnClassifiedID="100"
-                Style="{DynamicResource RbvComboBoxStyle}"/>
-        <erp:ccCboCities Grid.Row="7" x:Name="CityID" 
+        <erp:ccCboInvTypesSupp Grid.Row="1" x:Name="InvTypeID" 
+            Key="Tipo de Compra:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>
+        <erp:ccCboCustomerGroups Grid.Row="2" x:Name="GroupID" 
+            Key="Grupo:" valBinding="true" valWidth="250" 
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <erp:ccCboSupplierTypesSupp Grid.Row="4" x:Name="SuppTypeID" 
+            Key="Tipo de Proveedor:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>
+
+
+        <erp:ccCboProvincesSupp Grid.Row="5" x:Name="ProvinceID" 
+            Key="Provincia:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>
+        <erp:ccCboCities Grid.Row="6" x:Name="CityID" 
            valBinding="true" valWidth="185" cboUnClassifiedID="100000"
            Style="{DynamicResource genCities1Style}"/>
-        <erp:ccCboPFacTypesEntCommercials Grid.Row="8" x:Name="FilComID" 
-           Key="Comercial:" 
-           Style="{DynamicResource genFacTypesEntCommercialsStyle}"/>
+        <dro:ccCboAgentTypesSupp Grid.Row="9" x:Name="ATypeID" 
+            Key="Agente Logistico:" 
+            valWidth="250" valBinding="true" 
+            Style="{DynamicResource genActGeneralStyle}"/>
+
+
+        <erp:ccCboPFacTypesEntCommercials Grid.Row="5" 
+           x:Name="FilComID" Key="CondicionComercial:" 
+           Style="{DynamicResource droFacTypesEntCommercialsStyle}"/>
+        <erp:ccCboPFacTypesEntPayTypeDays Grid.Row="6" 
+           x:Name="FilPayID" Key="Condicion y Plazo:" 
+           Style="{DynamicResource droFacTypesEntPayTypeDaysStyle}"/>
+        <erp:ccCboPaymentTypesSupp Grid.Row="7" 
+           x:Name="PayTypeID" Key="CondiciondeCompra:" 
+           Style="{DynamicResource genActGeneralStyle}"/>
+        <erp:ccCboPaymentMethodsSupp Grid.Row="8" 
+           x:Name="PayMethID" Key="Forma de Pago:" 
+           Style="{DynamicResource genActGeneralStyle}"/>
+        <erp:ccCboPFacTypesEntDaysExp Grid.Row="9" 
+           x:Name="DaysExp" Key="Plazo:" 
+           Style="{DynamicResource genActGeneralStyle}"/>
     </Grid>
 </ui:cnReps>

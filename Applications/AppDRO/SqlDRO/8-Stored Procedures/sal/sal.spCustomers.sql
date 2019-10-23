@@ -23,6 +23,7 @@ Begin
 			a.CityID,a.CityName,a.ProvCode,a.ProvinceID,a.ProvinceName,
 			a.InvTypeID,a.SPersonID,a.CustTypeID,
 			a.PayTypeID,a.PayMethID,a.DaysExp,a.FDiscount,a.PListID,
+			a.LimCredInv,a.LimCredVal,a.LimCredDay,
 			InvTypeName=isnull(b.Name,''),SPersonName=isnull(c.Name,''),
 			CustTypeName=isnull(d.Name,''),FilComName=isnull(e.Name,''),
 			FilPayName=isnull(f.Name,''),PayTypeName=isnull(g.Name,''),
@@ -50,9 +51,11 @@ Begin
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
-				and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
-				and (@SPersonID=0 or @SPersonID=a.SPersonID)
-				and (@CustTypeID=0 or @CustTypeID=a.CustTypeID)
+				and (@InvTypeID=0 or a.CustomerID In 
+					(Select CustomerID From [sal].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
+					 or (@InvTypeID=100 and b.Name Is Null))
+				and (@CustTypeID=0 or @CustTypeID=a.CustTypeID or (@CustTypeID=100 and d.Name Is Null))
+				and (@SPersonID=0 or @SPersonID=a.SPersonID or (@SPersonID=100 and c.Name Is Null))
 				and (@FilComID='' or @FilComID=
 					Right('00'+Convert(varchar(2),a.PayTypeID),2)+
 					Right('00'+Convert(varchar(2),a.PayMethID),2)+
@@ -122,13 +125,16 @@ Begin
 			Left Outer Join [dbo].[Users] w On a.SManagerID=w.UserID
 			Left Outer Join [dbo].[Users] x On a.AManagerID=x.UserID
 			Left Outer Join [sal].[PriceList] y On a.PListID=y.PListID
+			Left Outer Join [sal].[InvTypes] h On a.InvTypeID=h.InvTypeID
 			Left Outer Join [snt].[AgentTypes] z On a.ATypeID=z.ATypeID
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
 				and (@InvTypeID=0 or a.CustomerID In 
-					(Select CustomerID From [sal].[vInvTypesEnt] Where InvTypeID=@InvTypeID))
+					(Select CustomerID From [sal].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
+					 or (@InvTypeID=100 and h.Name Is Null))
 				and (@CustTypeID=0 or @CustTypeID=a.CustTypeID or (@CustTypeID=100 and b.Name Is Null))
+				and (@SPersonID=0 or @SPersonID=a.SPersonID or (@SPersonID=100 and c.Name Is Null))
 				and (@ATypeID=0 or @ATypeID=a.ATypeID or (@ATypeID=100 and z.Name Is Null))
 				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and a.CityName=''))
 				and (@ProvinceID=0 or @ProvinceID=a.ProvinceID or (@ProvinceID=100 and a.ProvinceName=''))
