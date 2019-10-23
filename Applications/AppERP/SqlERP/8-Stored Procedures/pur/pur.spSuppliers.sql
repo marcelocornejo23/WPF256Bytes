@@ -43,7 +43,7 @@ Begin
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
-				and (@SuppTypeID=0 or @SuppTypeID=a.SuppTypeID)
+				and (@SuppTypeID=0 or @SuppTypeID=a.SuppTypeID or (@SuppTypeID=100 and d.Name Is Null))
 				and (@FilComID='' or @FilComID=
 					Right('00'+Convert(varchar(2),a.PayTypeID),2)+
 					Right('00'+Convert(varchar(2),a.PayMethID),2)+

@@ -493,7 +493,6 @@ namespace EdlERP
     #region rfCustomer
     public class rfCustomer : Edl256.cmReps
     {
-        public int InvTypeID { get; set; }
         public int GroupID { get; set; }
         public int CustTypeID { get; set; }
         public int CityID { get; set; }
@@ -542,6 +541,9 @@ namespace EdlERP
         public string SPersonName;
         public string GciaTypeName;
         public string IngBTypeName;
+        public string FilComName;
+        public string FilPayName;
+        public string DaysExpName;
 
         #region FacCommercials
         public int DaysVal;

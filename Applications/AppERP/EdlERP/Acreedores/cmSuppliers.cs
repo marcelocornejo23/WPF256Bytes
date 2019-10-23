@@ -545,9 +545,8 @@ namespace EdlERP
     #region rfSupplier
     public class rfSupplier : Edl256.cmReps
     {
-        public int InvTypeID { get; set; }
         public int GroupID { get; set; }
-        public int CustTypeID { get; set; }
+        public int SuppTypeID { get; set; }
         public int CityID { get; set; }
         public int ProvinceID { get; set; }
         private string _filaccid = "";
@@ -576,21 +575,19 @@ namespace EdlERP
             get { return _daysexp; }
             set { _daysexp = value == null ? "" : value; RaisePropertyChanged("DaysExp"); }
         }
-        private string _fdiscount = "";
-        public string FDiscount
-        {
-            get { return _fdiscount; }
-            set { _fdiscount = value == null ? "" : value; RaisePropertyChanged("FDiscount"); }
-        }
     }
     #endregion
 
     #region rpSupplier
     public class rpSupplier : cmSupplier
     {
-        public int ProvinceID;
         public string SuppTypeName;
+        public string FilComName;
+        public string FilPayName;
+        public string DaysExpName;
         public string IngBTypeName;
+
+        public int ProvinceID;
 
         #region FacCommercials
         public int DaysVal;

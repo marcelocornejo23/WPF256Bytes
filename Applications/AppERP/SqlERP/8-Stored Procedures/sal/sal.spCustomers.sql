@@ -23,6 +23,7 @@ Begin
 			a.CityID,a.CityName,a.ProvCode,a.ProvinceID,a.ProvinceName,
 			a.SPersonID,a.CustTypeID,
 			a.PayTypeID,a.PayMethID,a.DaysExp,a.FDiscount,
+			a.LimCredInv,a.LimCredVal,a.LimCredDay,
 			SPersonName=isnull(c.Name,''),
 			CustTypeName=isnull(d.Name,''),FilComName=isnull(e.Name,''),
 			FilPayName=isnull(f.Name,''),PayTypeName=isnull(g.Name,''),
@@ -43,8 +44,8 @@ Begin
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
-				and (@SPersonID=0 or @SPersonID=a.SPersonID)
-				and (@CustTypeID=0 or @CustTypeID=a.CustTypeID)
+				and (@CustTypeID=0 or @CustTypeID=a.CustTypeID or (@CustTypeID=100 and d.Name Is Null))
+				and (@SPersonID=0 or @SPersonID=a.SPersonID or (@SPersonID=100 and c.Name Is Null))
 				and (@FilComID='' or @FilComID=
 					Right('00'+Convert(varchar(2),a.PayTypeID),2)+
 					Right('00'+Convert(varchar(2),a.PayMethID),2)+
@@ -106,6 +107,7 @@ Begin
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
 				and (@CustTypeID=0 or @CustTypeID=a.CustTypeID or (@CustTypeID=100 and b.Name Is Null))
+				and (@SPersonID=0 or @SPersonID=a.SPersonID or (@SPersonID=100 and c.Name Is Null))
 				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and a.CityName=''))
 				and (@ProvinceID=0 or @ProvinceID=a.ProvinceID or (@ProvinceID=100 and a.ProvinceName=''))
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))

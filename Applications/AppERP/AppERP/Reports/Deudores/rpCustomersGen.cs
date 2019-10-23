@@ -16,14 +16,14 @@ namespace AppERP.Reports.Deudores {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpCustomers : ReportClass {
+    public class rpCustomersGen : ReportClass {
         
-        public rpCustomers() {
+        public rpCustomersGen() {
         }
         
         public override string ResourceName {
             get {
-                return "rpCustomers.rpt";
+                return "rpCustomersGen.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppERP.Reports.Deudores {
         
         public override string FullResourceName {
             get {
-                return "AppERP.Reports.Deudores.rpCustomers.rpt";
+                return "AppERP.Reports.Deudores.rpCustomersGen.rpt";
             }
             set {
                 // Do nothing
@@ -106,9 +106,9 @@ namespace AppERP.Reports.Deudores {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpCustomers : Component, ICachedReport {
+    public class CachedrpCustomersGen : Component, ICachedReport {
         
-        public CachedrpCustomers() {
+        public CachedrpCustomersGen() {
         }
         
         [Browsable(false)]
@@ -145,7 +145,7 @@ namespace AppERP.Reports.Deudores {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpCustomers rpt = new rpCustomers();
+            rpCustomersGen rpt = new rpCustomersGen();
             rpt.Site = this.Site;
             return rpt;
         }

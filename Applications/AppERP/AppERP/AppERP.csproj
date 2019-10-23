@@ -299,10 +299,10 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Acreedores\rpSuppliers.cs">
+    <Compile Include="Reports\Acreedores\rpSuppliersGen.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>rpSuppliers.rpt</DependentUpon>
+      <DependentUpon>rpSuppliersGen.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\Acreedores\rpPInvoicesDet.cs">
@@ -340,10 +340,10 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
     </Compile>
-    <Compile Include="Reports\Deudores\rpCustomers1.cs">
+    <Compile Include="Reports\Deudores\rpCustomersGen.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>rpCustomers.rpt</DependentUpon>
+      <DependentUpon>rpCustomersGen.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\Deudores\rpDocFactura.cs">
@@ -1639,9 +1639,9 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSttSumm.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Acreedores\rpSuppliers.rpt">
+    <EmbeddedResource Include="Reports\Acreedores\rpSuppliersGen.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpSuppliers.cs</LastGenOutput>
+      <LastGenOutput>rpSuppliersGen.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Acreedores\rpPInvoicesDet.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
@@ -1651,9 +1651,9 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpFactCopia.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Deudores\rpCustomers.rpt">
+    <EmbeddedResource Include="Reports\Deudores\rpCustomersGen.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpCustomers1.cs</LastGenOutput>
+      <LastGenOutput>rpCustomersGen.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Deudores\rpDocFactura.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

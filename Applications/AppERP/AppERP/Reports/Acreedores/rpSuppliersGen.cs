@@ -16,14 +16,14 @@ namespace AppERP.Reports.Acreedores {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpSuppliers : ReportClass {
+    public class rpSuppliersGen : ReportClass {
         
-        public rpSuppliers() {
+        public rpSuppliersGen() {
         }
         
         public override string ResourceName {
             get {
-                return "rpSuppliers.rpt";
+                return "rpSuppliersGen.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppERP.Reports.Acreedores {
         
         public override string FullResourceName {
             get {
-                return "AppERP.Reports.Acreedores.rpSuppliers.rpt";
+                return "AppERP.Reports.Acreedores.rpSuppliersGen.rpt";
             }
             set {
                 // Do nothing
@@ -106,9 +106,9 @@ namespace AppERP.Reports.Acreedores {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpSuppliers : Component, ICachedReport {
+    public class CachedrpSuppliersGen : Component, ICachedReport {
         
-        public CachedrpSuppliers() {
+        public CachedrpSuppliersGen() {
         }
         
         [Browsable(false)]
@@ -145,7 +145,7 @@ namespace AppERP.Reports.Acreedores {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpSuppliers rpt = new rpSuppliers();
+            rpSuppliersGen rpt = new rpSuppliersGen();
             rpt.Site = this.Site;
             return rpt;
         }
