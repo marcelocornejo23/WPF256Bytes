@@ -27,6 +27,8 @@ namespace BrlERP.Deudores
                 string wsCertificatePath = ColVarParams.Where(x => x.ParamName == "CertificatePath").First().ParamValue.ToString();
                 string wsCertificatePathTest = ColVarParams.Where(x => x.ParamName == "CertificatePathTest").First().ParamValue.ToString();
                 bool wsAfipFCE = ColVarParams.Where(x => x.ParamName == "FCE").First().ParamValue.ToString() == "1" ? true : false;
+                string wsFCECBU = ColVarParams.Where(x => x.ParamName == "FCECBU").First().ParamValue.ToString();
+                string wsFCECBUAlias = ColVarParams.Where(x => x.ParamName == "FCECBUAlias").First().ParamValue.ToString();
                 oPar = null;
                 #endregion
 
@@ -39,69 +41,71 @@ namespace BrlERP.Deudores
                 Facturas.Cab.PtoVta = Invoice.DocPto;
                 Facturas.Cab.ComprobanteLetra = Invoice.DocLet;
                 Facturas.Cab.Comprobante = Invoice.Doc;
+                Invoice.FCE = Invoice.FCE == null ? false : Invoice.FCE;
+                Facturas.Cab.CbteTipo = GetCbteTipo((bool)Invoice.FCE, Invoice.DocLet, Invoice.Doc);
 
                 #region TipoComprobante
-                switch (wsIvaID)
-                {
-                    case 1: // Responsable Inscripto
-                        if (Invoice.IvaID < 3)
-                        {
-                            switch (Invoice.Doc)
-                            {
-                                case "FC":
-                                    Facturas.Cab.CbteTipo = 1;
-                                    break;
-                                case "ND":
-                                    Facturas.Cab.CbteTipo = 2;
-                                    break;
-                                case "NC":
-                                    Facturas.Cab.CbteTipo = 3;
-                                    break;
-                                case "RE":
-                                    Facturas.Cab.CbteTipo = 4;
-                                    break;
-                                case "NV":
-                                    Facturas.Cab.CbteTipo = 5;
-                                    break;
-                            }
-                        }
-                        else
-                        {
-                            switch (Invoice.Doc)
-                            {
-                                case "FC":
-                                    Facturas.Cab.CbteTipo = 6;
-                                    break;
-                                case "ND":
-                                    Facturas.Cab.CbteTipo = 7;
-                                    break;
-                                case "NC":
-                                    Facturas.Cab.CbteTipo = 8;
-                                    break;
-                                case "RE":
-                                    Facturas.Cab.CbteTipo = 9;
-                                    break;
-                                case "NV":
-                                    Facturas.Cab.CbteTipo = 10;
-                                    break;
-                            }
-                        }
-                        break;
-                    case 4: // Exento
-                        switch (Invoice.Doc)
-                        {
-                            case "FC":
-                                Facturas.Cab.CbteTipo = 11;
-                                break;
-                            case "ND":
-                                Facturas.Cab.CbteTipo = 12;
-                                break;
-                            case "NC":
-                                Facturas.Cab.CbteTipo = 13;
-                                break;
-                        }
-                        break;
-                }
+                //switch (wsIvaID)
+                //{
+                //    case 1: // Responsable Inscripto
+                //        if (Invoice.IvaID < 3)
+                //        {
+                //            switch (Invoice.Doc)
+                //            {
+                //                case "FC":
+                //                    Facturas.Cab.CbteTipo = 1;
+                //                    break;
+                //                case "ND":
+                //                    Facturas.Cab.CbteTipo = 2;
+                //                    break;
+                //                case "NC":
+                //                    Facturas.Cab.CbteTipo = 3;
+                //                    break;
+                //                case "RE":
+                //                    Facturas.Cab.CbteTipo = 4;
+                //                    break;
+                //                case "NV":
+                //                    Facturas.Cab.CbteTipo = 5;
+                //                    break;
+                //            }
+                //        }
+                //        else
+                //        {
+                //            switch (Invoice.Doc)
+                //            {
+                //                case "FC":
+                //                    Facturas.Cab.CbteTipo = 6;
+                //                    break;
+                //                case "ND":
+                //                    Facturas.Cab.CbteTipo = 7;
+                //                    break;
+                //                case "NC":
+                //                    Facturas.Cab.CbteTipo = 8;
+                //                    break;
+                //                case "RE":
+                //                    Facturas.Cab.CbteTipo = 9;
+                //                    break;
+                //                case "NV":
+                //                    Facturas.Cab.CbteTipo = 10;
+                //                    break;
+                //            }
+                //        }
+                //        break;
+                //    case 4: // Exento
+                //        switch (Invoice.Doc)
+                //        {
+                //            case "FC":
+                //                Facturas.Cab.CbteTipo = 11;
+                //                break;
+                //            case "ND":
+                //                Facturas.Cab.CbteTipo = 12;
+                //                break;
+                //            case "NC":
+                //                Facturas.Cab.CbteTipo = 13;
+                //                break;
+                //        }
+                //        break;
+                //}
                 #endregion
 
                 WslAfipFElect.enFacturaDet Det = new WslAfipFElect.enFacturaDet();
@@ -165,29 +169,43 @@ namespace BrlERP.Deudores
                 #region FCE
                 if (wsAfipFCE)
                 {
-                    if (Invoice.Doc != "FC" & Invoice.CbteTipo > 200)
+                    if (Invoice.Doc != "FC" & Facturas.Cab.CbteTipo > 200)
                         Facturas.Cab.FCE = true;
                     else
                     {
-                    if (Invoice.Doc == "FC")
-                    {
-                        decimal Amount = Invoice.Amount - Invoice.AmountIva - Invoice.AmountPIBr - Invoice.AmountPIva - Invoice.AmountPMun - Invoice.AmountIInt;
-                        Brl256.brAfipFCE oBiz = new Brl256.brAfipFCE();
-                        Facturas.Cab.FCE = oBiz.GetValid(Invoice.Cuit, Invoice.DocDate, Amount, UserLog);
-                        if (Facturas.Cab.FCE)
+                        if (Invoice.Doc == "FC")
                         {
-                            List<Edl256.enFCEOpcionales> Opcionales = oBiz.GetOpcionales(UserLog);
-                            foreach (Edl256.enFCEOpcionales item in Opcionales)
+                            decimal Amount = Invoice.Amount - Invoice.AmountIva - Invoice.AmountPIBr - Invoice.AmountPIva - Invoice.AmountPMun - Invoice.AmountIInt;
+                            Brl256.brAfipFCE oBiz = new Brl256.brAfipFCE();
+                            Facturas.Cab.FCE = oBiz.GetValid(Invoice.Cuit, Invoice.DocDate, Amount, UserLog);
+                            if (Facturas.Cab.FCE)
                             {
-                                Det.Opcionales.Add(new WslAfipFElect.enFacturaOpcionales()
+                                List<Edl256.enFCEOpcionales> Opcionales = oBiz.GetOpcionales(UserLog);
+                                foreach (Edl256.enFCEOpcionales item in Opcionales)
                                 {
-                                    Id = item.id,
-                                    Valor = item.valor
-                                });
+                                    Det.Opcionales.Add(new WslAfipFElect.enFacturaOpcionales()
+                                    {
+                                        Id = item.id,
+                                        Valor = item.valor
+                                    });
+                                }
                             }
                         }
                     }
-                    }
+                }
+                #endregion
+
+                #region Opcionales
+                if (Facturas.Cab.FCE)
+                {
+                    WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
+                    Opc1.Id = "2101";
+                    Opc1.Valor = wsFCECBU;
+                    Det.Opcionales.Add(Opc1);
+                    WslAfipFElect.enFacturaOpcionales Opc2 = new WslAfipFElect.enFacturaOpcionales();
+                    Opc2.Id = "2102";
+                    Opc2.Valor = wsFCECBUAlias;
+                    Det.Opcionales.Add(Opc2);
                 }
                 #endregion
 
@@ -257,6 +275,91 @@ namespace BrlERP.Deudores
                     RetVal = "AFIP - NO SE PUDO AUTORIZAR ESTE COMPROBANTE│";
                 }
                 RetVal += ex.Message;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region GetCbteTipo
+        private int GetCbteTipo(bool FCE, string ComprobanteLetra, string Comprobante)
+        {
+            int RetVal = 0;
+            switch (ComprobanteLetra)
+            {
+                case "A":
+                    switch (Comprobante)
+                    {
+                        case "FC":
+                            RetVal = FCE ? 201 : 1;
+                            break;
+                        case "ND":
+                            RetVal = FCE ? 202 : 2;
+                            break;
+                        case "NC":
+                            RetVal = FCE ? 203 : 3;
+                            break;
+                        case "RE":
+                            RetVal = 4;
+                            break;
+                        case "VC":
+                            RetVal = 5;
+                            break;
+                    }
+                    break;
+                case "B":
+                    switch (Comprobante)
+                    {
+                        case "FC":
+                            RetVal = FCE ? 206 : 6;
+                            break;
+                        case "ND":
+                            RetVal = FCE ? 207 : 7;
+                            break;
+                        case "NC":
+                            RetVal = FCE ? 208 : 8;
+                            break;
+                        case "RE":
+                            RetVal = 9;
+                            break;
+                        case "VC":
+                            RetVal = 10;
+                            break;
+                    }
+                    break;
+                case "C":
+                    switch (Comprobante)
+                    {
+                        case "FC":
+                            RetVal = FCE ? 211 : 11;
+                            break;
+                        case "ND":
+                            RetVal = FCE ? 212 : 12;
+                            break;
+                        case "NC":
+                            RetVal = FCE ? 213 : 13;
+                            break;
+                        case "RE":
+                            RetVal = 15;
+                            break;
+                    }
+                    break;
+                case "E":
+                    switch (Comprobante)
+                    {
+                        case "FC":
+                            RetVal = 19;
+                            break;
+                        case "ND":
+                            RetVal = 20;
+                            break;
+                        case "NC":
+                            RetVal = 21;
+                            break;
+                    }
+                    break;
+                case "R":
+                    RetVal = 91;
+                    break;
             }
             return RetVal;
         }
