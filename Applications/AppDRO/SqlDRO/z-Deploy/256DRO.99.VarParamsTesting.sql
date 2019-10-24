@@ -31,6 +31,12 @@ Insert Into [gen].[VarParams]
 Insert Into [gen].[VarParams]
 	(ParamGroup,ParamName,ParamValue)
 	Values ('WsAfip','FCE',EncryptByPassPhrase(@ClaveEncriptacion,'1'))
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('WsAfip','FCECBU',EncryptByPassPhrase(@ClaveEncriptacion,'3300004410040004121063'))
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('WsAfip','FCECBUAlias',EncryptByPassPhrase(@ClaveEncriptacion,'GRUPO.BOSCH.BSF'))
 GO
 
 

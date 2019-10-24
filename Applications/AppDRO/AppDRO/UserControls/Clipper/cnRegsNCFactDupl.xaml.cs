@@ -69,6 +69,7 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
+            btnSearch.IsEnabled = false;
             EdlDRO.Deudores.cmRegsNCClipper obj = (EdlDRO.Deudores.cmRegsNCClipper)_oEntContext;
             BrlDRO.Deudores.brRegsNCClipper oBrl = new BrlDRO.Deudores.brRegsNCClipper();
             try
@@ -78,12 +79,14 @@ namespace AppDRO
                 oBrl.GetInvoices(obj.Invoices, obj.ProcID, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                 pgbUpdate(3);
                 if (obj.Invoices.Count == 0)
+                {
                     Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES PENDIENTES DE CREDITO");
+                    btnSearch.IsEnabled = true;
+                }
                 else
                 {
                     DateIni.IsEnabled = false;
                     DateEnd.IsEnabled = false;
-                    btnSearch.IsEnabled = false;
                     dtgParent.IsEnabled = true;
                     dtgParent.SelectedIndex = 0;
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
@@ -133,6 +136,7 @@ namespace AppDRO
                     Invoice.CustPayID = item.CustomerID;
                     Invoice.DaysExp = item.DaysExp;
                     Invoice.Doc = item.NCDoc;
+                    Invoice.FCE = item.FCE;
                     Invoice.DocLet = item.DocLet;
                     Invoice.DocPto = item.DocPto;
                     Invoice.DocDate = DateTime.Now;
@@ -172,12 +176,20 @@ namespace AppDRO
                     obj.Invoices[Counter].NCDocNum = Invoice.DocNum;
                     obj.Invoices[Counter].NCCai = Invoice.Cai;
                     obj.Invoices[Counter].NCCaiExp = Invoice.CaiExp;
+                    obj.Invoices[Counter].NCCbteTipo = Invoice.CbteTipo;
                     if (String.IsNullOrEmpty(Invoice.Cai))
                     {
                         RetVal += item.DocFull + (String.IsNullOrEmpty(AfipMsg) ? " " : " " + AfipMsg + Environment.NewLine);
                     }
                     else
                     {
+                        if (Invoice.CbteTipo > 200)
+                        {
+                            Invoice.PayTypeID = 1;
+                            Invoice.PayTypeName = "CUENTA CORRIENTE";
+                            Invoice.PayMethID = 98;
+                            Invoice.PayMethName = "TRANSFERENCIAS FCE/CNV";
+                        }
                         oBrl.AddData(Invoice, Wpf256.bcApplication._UserLog);
                     }
                     Dispatcher.Invoke(() =>

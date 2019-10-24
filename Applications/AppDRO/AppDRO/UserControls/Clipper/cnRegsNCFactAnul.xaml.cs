@@ -69,6 +69,7 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
+            btnSearch.IsEnabled = false;
             EdlDRO.Deudores.cmRegsNCClipper obj = (EdlDRO.Deudores.cmRegsNCClipper)_oEntContext;
             BrlDRO.Deudores.brRegsNCClipper oBrl = new BrlDRO.Deudores.brRegsNCClipper();
             try
@@ -78,12 +79,14 @@ namespace AppDRO
                 oBrl.GetInvoices(obj.Invoices, obj.ProcID, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                 pgbUpdate(3);
                 if (obj.Invoices.Count == 0)
+                {
                     Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES PENDIENTES DE CREDITO");
+                    btnSearch.IsEnabled = true;
+                }
                 else
                 {
                     DateIni.IsEnabled = false;
                     DateEnd.IsEnabled = false;
-                    btnSearch.IsEnabled = false;
                     dtgParent.IsEnabled = true;
                     dtgParent.SelectedIndex = 0;
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
@@ -132,6 +135,7 @@ namespace AppDRO
                     Invoice.CustomerID = item.CustomerID;
                     Invoice.CustPayID = item.CustomerID;
                     Invoice.DaysExp = item.DaysExp;
+                    Invoice.FCE = item.FCE;
                     Invoice.Doc = item.NCDoc;
                     Invoice.DocLet = item.DocLet;
                     Invoice.DocPto = item.DocPto;
@@ -179,6 +183,13 @@ namespace AppDRO
                     }
                     else
                     {
+                        if(Invoice.CbteTipo>200)
+                        {
+                            Invoice.PayTypeID = 1;
+                            Invoice.PayTypeName = "CUENTA CORRIENTE";
+                            Invoice.PayMethID = 98;
+                            Invoice.PayMethName = "TRANSFERENCIAS FCE/CNV";
+                        }
                         oBrl.AddData(Invoice, Wpf256.bcApplication._UserLog);
                     }
                     Dispatcher.Invoke(() =>

@@ -223,13 +223,14 @@ namespace AppDRO
         }
         private void dtgFacTypes_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            DataGrid dgp = (DataGrid)sender;
+            Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
             int ctrEn = 0;
             foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
             {
                 ctrEn++;
                 Wpf256.ControlsHelper.SetCtrEnabled(FormAction, !dgp.IsReadOnly, ctrl, ctrEn);
             }
+            dgp.IsReadOnly = dgp.RowDetailVisible;
         }
         #endregion
 

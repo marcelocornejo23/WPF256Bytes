@@ -30,7 +30,7 @@
                 Style="{DynamicResource wpfDateNowStyle}"/>
             <cc:ccButton  Grid.Column="2" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
-                Width="70" Margin="520,0,0,10"
+                Width="70" Margin="610,0,0,10"
                 Click="btnSearch_Click"            
                 Style="{DynamicResource ButtonStyle}"/>
         </Grid>
@@ -39,7 +39,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="830" Height="500" 
+            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="920" Height="500" 
                 IsReadOnly="True"
                 Style="{DynamicResource DataGridStyle}">
                 <DataGrid.Columns>
@@ -50,13 +50,16 @@
                         Header="FECHA" Width="55" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DocFull}" 
-                        Header="COMPROBANTE" Width="110" IsReadOnly="True"
+                        Header="COMPROBANTE" Width="120" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding CbteTipo, StringFormat='{}{0:000;;#}'}"
+                        Header="TIP" Width="30" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding CustomerID, StringFormat='{}{0:00000;;#}'}"
                         Header="CODIGO" Width="50" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding CustomerName}" 
-                        Header="CLIENTE" Width="225" IsReadOnly="True"
+                        Header="CLIENTE" Width="215" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Amount, StringFormat={}{0:0.00;;#}}" 
                         Header="IMPORTE" Width="100" IsReadOnly="True"
@@ -64,15 +67,24 @@
                     <DataGridTextColumn Binding="{Binding NCDoc}" 
                         Header="DOC" Width="25" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridCheckBoxColumn Header="FCE" Width="30" 
+                         Binding="{Binding FCE, UpdateSourceTrigger=PropertyChanged}"/>
+                    <DataGridTextColumn Binding="{Binding NCCbteTipo, StringFormat='{}{0:000;;#}'}"
+                        Header="TIP" Width="30" IsReadOnly="True"  
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding NCDocNum, StringFormat='{}{0:00000000;;#}'}"
                         Header="NUMERO" Width="60" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding NCCai}" 
                         Header="CAE" Width="95" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding NCCaiExp, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="CAEVTO" Width="55" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <cc:dgDatePickerColumn Header="CAEVTO" Width="55">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{DynamicResource TextBlockNCCaiExpStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgDatePickerColumn>
                     <DataGridTextColumn Binding="{Binding Flag2}" 
                         Header="E" Width="8" IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlag2Style}"/>
