@@ -6,10 +6,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspRepSuppliersCom]
 GO
 
-
---Exec [pur].[uspRepSuppliersCom] 0,0,0,100,'','',0,0,0,'mc'
-
-
 Create Procedure [pur].[uspRepSuppliersCom]
 (
 	@Filter int,
@@ -273,7 +269,7 @@ Begin
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
 					Note,NoteInv,SuppPayID,
-					ATypeID,Gln,GlnActive,InvTypeID,InvProd,
+					ATypeID,Gln,GlnActive,InvProd,
 					VacationsDateIni,VacationsDateEnd,CreUser)
 				Select Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
 					GciaInsc,GciaInscID,GciaComm,
@@ -285,7 +281,7 @@ Begin
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
 					Note,NoteInv,SuppPayID,
-					ATypeID,Gln,GlnActive,InvTypeID,InvProd,
+					ATypeID,Gln,GlnActive,InvProd,
 					VacationsDateIni,VacationsDateEnd,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,SuppTypeID tinyint,
@@ -305,8 +301,8 @@ Begin
 						Phone varchar(200),Fax varchar(200),
 						Contact varchar(200),Schedule varchar(200),
 						VacationsDateIni date,VacationsDateEnd date,
-						InvTypeID tinyint,InvProd bit,
-						ATypeID int,Gln char(13),GlnActive bit)
+						InvProd bit,ATypeID int,
+						Gln char(13),GlnActive bit)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -376,8 +372,7 @@ Begin
 					Schedule=x.Schedule,Note=x.Note,
 					VacationsDateIni=x.VacationsDateIni,
 					VacationsDateEnd=x.VacationsDateEnd,
-					InvTypeID=x.InvTypeID,InvProd=x.InvProd,
-					ATypeID=x.ATypeID,
+					InvProd=x.InvProd,ATypeID=x.ATypeID,
 					Gln=x.Gln,GlnActive=x.GlnActive,
 					PanelGroupID=x.PanelGroupID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
@@ -402,8 +397,7 @@ Begin
 						Phone varchar(200),Fax varchar(200),
 						Contact varchar(200),Schedule varchar(200),
 						VacationsDateIni date,VacationsDateEnd date,
-						InvTypeID tinyint,InvProd bit,
-						ATypeID int,Gln char(13),GlnActive bit) x
+						InvProd bit,ATypeID int,Gln char(13),GlnActive bit) x
 				Where a.SupplierID=x.SupplierID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select SupplierID 
@@ -467,8 +461,8 @@ Begin
 					VacationsDateIni=x.VacationsDateIni,
 					VacationsDateEnd=x.VacationsDateEnd,
 					UpdUser=@UserLog,UpdDate=GETDATE(),
-					InvProd=x.InvProd,InvTypeID=x.InvTypeID,
-					ATypeID=x.ATypeID,Gln=x.Gln,GlnActive=x.GlnActive
+					InvProd=x.InvProd,ATypeID=x.ATypeID,
+					Gln=x.Gln,GlnActive=x.GlnActive
 				From [pur].[Suppliers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,Name varchar(50),Active bit,
@@ -488,8 +482,8 @@ Begin
 						AddressNote varchar(200),CityID int,
 						PostalCode char(8),Phone varchar(200),
 						VacationsDateIni date,VacationsDateEnd date,
-						InvProd bit,InvTypeID int,
-						ATypeID int,Gln char(13),GlnActive bit) x
+						InvProd bit,ATypeID int,
+						Gln char(13),GlnActive bit) x
 				Where a.SupplierID=x.SupplierID	
 			Set @Flag=@@Rowcount
 		Commit Transaction

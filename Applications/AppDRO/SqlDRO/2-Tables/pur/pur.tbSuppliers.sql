@@ -80,7 +80,6 @@ CREATE TABLE [pur].[Suppliers](
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
 	[InvProd] [bit] NOT NULL Default(0),
-	[InvTypeID] [tinyint] NOT NULL Default(0),
 	[NoteDoc] [gen].[Note] NOT NULL,
 	[ATypeID] [snt].[ATypeID] NOT NULL Default(0),
 	[Gln] [snt].[Gln] NOT NULL,

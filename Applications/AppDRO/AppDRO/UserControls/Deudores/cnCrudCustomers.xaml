@@ -701,12 +701,6 @@
                         valBinding="True" 
                         lblWidth="130" cntMargin="10,0,0,0" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-                    <erp:ccCboSInvTypes Grid.Row="2" x:Name="InvTypeID" 
-                        Key="Tipo de Venta:" cntTabOrder="1" 
-                        valBinding="true" valWidth="200"
-                        lblWidth="130" cntMargin="10,0,0,0"                                        
-                        cntIsRequired="true"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblCheckBox Grid.Row="4" x:Name="InvProd" 
                         Key="Facturacion:" lblWidth="90"
                         valBinding="True" cntMargin="335,0,0,0"     

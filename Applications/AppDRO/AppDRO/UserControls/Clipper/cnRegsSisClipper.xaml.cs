@@ -126,8 +126,8 @@ namespace AppDRO
                     if (!String.IsNullOrEmpty(item.StdDoc))
                     {
                         cantip = item.StdDoc.Substring(0, 2);
-                        cannum = Convert.ToInt32(item.StdDoc.Substring(7, 8));
-                        candate= "{d'" +item.StdDoc.Substring(22,4)+"-"+item.StdDoc.Substring(19,2)+"-"+item.StdDoc.Substring(16,2) + "'}";
+                        cannum = Convert.ToInt32(item.StdDoc.Substring(8, 8));
+                        candate= "{d'" +item.StdDoc.Substring(23,4)+"-"+item.StdDoc.Substring(20,2)+"-"+item.StdDoc.Substring(17,2) + "'}";
                     }
                     oSQLClip.Add(new EdlDRO.Deudores.enSQLClipper()
                     {

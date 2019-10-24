@@ -60,7 +60,6 @@ CREATE TABLE [sal].[Customers](
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
 	[InvProd] [bit] NOT NULL Default(0),
-	[InvTypeID] [tinyint] NOT NULL Default(0),
 	[SManagerID] [int] NOT NULL Default(0),
 	[AManagerID] [int] NOT NULL Default(0),
 	[NoteDel] [gen].[Note] NOT NULL,

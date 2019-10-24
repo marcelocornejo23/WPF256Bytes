@@ -284,7 +284,7 @@ Begin
 					PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
 					VacationsDateIni,VacationsDateEnd,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
-					NoteInv,NoteDel,ATypeID,Gln,GlnActive,InvTypeID,
+					NoteInv,NoteDel,ATypeID,Gln,GlnActive,
 					SManagerID,AManagerID,PanelGroupID,CreUser)
 				Select Name,Active,AdmDoc,CustTypeID,OwnChecks,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
@@ -293,7 +293,7 @@ Begin
 					PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
 					VacationsDateIni,VacationsDateEnd,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
-					NoteInv,NoteDel,ATypeID,Gln,GlnActive,InvTypeID,
+					NoteInv,NoteDel,ATypeID,Gln,GlnActive,
 					SManagerID,AManagerID,PanelGroupID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,
@@ -311,7 +311,7 @@ Begin
 						VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
 						NoteInv varchar(250),NoteDel varchar(250),
-						ATypeID int,Gln char(13),GlnActive bit,InvTypeID tinyint,
+						ATypeID int,Gln char(13),GlnActive bit,
 						SManagerID int,AManagerID int)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
@@ -379,7 +379,6 @@ Begin
 					LimCredVal=x.LimCredVal,LimCredDay=x.LimCredDay,
 					NoteInv=x.NoteInv,NoteDel=x.NoteDel,
 					ATypeID=x.ATypeID,Gln=x.Gln,GlnActive=x.GlnActive,
-					InvTypeID=x.InvTypeID,
 					SManagerID=x.SManagerID,AManagerID=x.AManagerID,
 					PanelGroupID=x.PanelGroupID,CustPayID=x.CustPayID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
@@ -400,7 +399,7 @@ Begin
 						VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
 						NoteInv varchar(250),NoteDel varchar(250),
-						ATypeID int,Gln char(13),GlnActive bit,InvTypeID tinyint,
+						ATypeID int,Gln char(13),GlnActive bit,
 						SManagerID int,AManagerID int) x
 				Where a.CustomerID=x.CustomerID	
 			Set @Flag=@@Rowcount
@@ -463,14 +462,13 @@ Begin
 					LimCredCtr=x.LimCredInv,LimCredInv=x.LimCredInv,
 					LimCredVal=x.LimCredVal,LimCredDay=x.LimCredDay,
 					CustPayID=x.CustPayID,UpdUser=@UserLog,UpdDate=GETDATE(),
-					InvTypeID=x.InvTypeID,
 					NoteDel=x.NoteDel,ATypeID=x.ATypeID,
 					Gln=x.Gln,GlnActive=x.GlnActive,PanelGroupID=x.PanelGroupID
 				From [sal].[Customers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CustomerID int,Name varchar(50),Active bit,
 						CustTypeID tinyint,Cuit char(11),IvaID tinyint,CustPayID int,
-						GciaTypeID int,GciaInsc char(10),InvTypeID int,
+						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),OwnChecks bit,
 						AddressStreet varchar(80),
 						AddressNumber varchar(10),

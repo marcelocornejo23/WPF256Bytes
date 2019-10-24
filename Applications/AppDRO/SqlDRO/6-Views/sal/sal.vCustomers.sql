@@ -6,6 +6,7 @@ Create View [sal].[vCustomersBase]
 As
 	Select a.Customerid,a.Name,a.Active,a.CustTypeid,a.ATypeID,
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
+		InvTypeID=isnull(z.InvTypeID,0),
 		PayTypeID=isnull(z.PayTypeID,0),DaysExp=isnull(z.DaysExp,0),
 		PayMethID=isnull(z.PayMethID,0),FDiscount=isnull(z.FDiscount,0),
 		SPersonID=isnull(z.SPersonID,0),
@@ -13,7 +14,7 @@ As
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		FacComID=isnull(z.FacComID,0),FacIAccID=isnull(z.FacAccID,0),
 		FalDocID=isnull(z.FacDocID,0),FacISalID=isnull(z.FacSalID,0),
-		a.InvTypeID,a.SManagerID,a.AManagerID
+		a.SManagerID,a.AManagerID
 		From [sal].[Customers] a
 		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 		Left Outer Join [sal].[vFacTypesDef] y On a.CustomerID=y.EntityID
@@ -46,7 +47,8 @@ As
 			then 1 else 0 end,a.VacationsDateIni,a.VacationsDateEnd,
 		a.NoteInv,a.CustPayID,CustPayName=isnull(c.Name,''),
 		a.InvProd,a.PanelGroupID,a.NoteDel,
-		a.ATypeID,a.Gln,a.GlnActive,a.InvTypeID,a.SManagerID,a.AManagerID,
+		a.ATypeID,a.Gln,a.GlnActive,a.SManagerID,a.AManagerID,
+		InvTypeID=isnull(z.InvTypeID,0),
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		PayTypeID=isnull(z.PayTypeID,0),PayTypeName=isnull(z.PayTypeName,''),
 		PayMethID=isnull(z.PayMethID,0),PayMethName=isnull(z.PayMethName,''),
