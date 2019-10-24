@@ -113,7 +113,6 @@ namespace EdlWPF
         public string AssemblyName { get; set; }
         public string ParentControl { get; set; }
         public string Icon { get; set; }
-        public int OrdNum { get; set; }
 
         private string _submenu = "";
         public string SubMenu

@@ -468,7 +468,6 @@ namespace EdlERP.Acreedores
         private int _invtypeid;
         private bool _active;
         private bool _isdefault;
-        private int _ordnum;
         #endregion
 
         #region Properties
@@ -491,11 +490,6 @@ namespace EdlERP.Acreedores
         {
             get { return _isdefault; }
             set { _isdefault = value; RaisePropertyChanged("IsDefault"); }
-        }
-        public int OrdNum
-        {
-            get { return _ordnum; }
-            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
         }
         #endregion
 

@@ -129,8 +129,8 @@ namespace BrlDRO.Deudores
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
-                    oEntity.CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
                     oEntity.FCE = Bdl256.fnHelper.ConvertToBoolean(dr["FCE"]);
+                    oEntity.CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Trans = Bdl256.fnHelper.ConvertToInt32(dr["Trans"]);
@@ -318,21 +318,24 @@ namespace BrlDRO.Deudores
                         oDel.ExecuteNonQuery();
                         foreach (EdlDRO.Deudores.enSQLClipper item in oCollection)
                         {
-                            string dbCmd = CMDBase +
-                                item.CodCli.ToString() + "," +
-                                "'"+item.DocTip.ToString() + "'," +
-                                item.DocPto.ToString() + "," +
-                                item.DocNum.ToString() + "," +
-                                item.DocFec.ToString() + "," +
-                                item.ImpTop.ToString().Replace(",",".") + "," +
-                                item.ImpPib.ToString().Replace(",", ".") + "," +
-                                item.TmpNum.ToString() + "," +
-                                "'"+item.CanTip.ToString() + "'," +
-                                item.CanNum.ToString() + "," +
-                                item.CanFec.ToString() + "," +
-                                "'"+item.NotDes.ToString() + "',0)";
-                            System.Data.Odbc.OdbcCommand oCmd = new System.Data.Odbc.OdbcCommand(dbCmd, dbConn);
-                            oCmd.ExecuteNonQuery();
+                            if (item.DocNum > 0)
+                            {
+                                string dbCmd = CMDBase +
+                                    item.CodCli.ToString() + "," +
+                                    "'" + item.DocTip.ToString() + "'," +
+                                    item.DocPto.ToString() + "," +
+                                    item.DocNum.ToString() + "," +
+                                    item.DocFec.ToString() + "," +
+                                    item.ImpTop.ToString().Replace(",", ".") + "," +
+                                    item.ImpPib.ToString().Replace(",", ".") + "," +
+                                    item.TmpNum.ToString() + "," +
+                                    "'" + item.CanTip.ToString() + "'," +
+                                    item.CanNum.ToString() + "," +
+                                    item.CanFec.ToString() + "," +
+                                    "'" + item.NotDes.ToString() + "',0)";
+                                System.Data.Odbc.OdbcCommand oCmd = new System.Data.Odbc.OdbcCommand(dbCmd, dbConn);
+                                oCmd.ExecuteNonQuery();
+                            }
                         }
                         dbConn.Close();
                     }

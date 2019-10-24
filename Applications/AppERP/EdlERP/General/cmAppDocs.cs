@@ -116,7 +116,6 @@ namespace EdlERP
         private int _stdwflowid;
         private string _name;
         private bool _active;
-        private int _ordnum;
 
         #region Properties
         public string Name
@@ -128,11 +127,6 @@ namespace EdlERP
         {
             get { return _active; }
             set { _active = value; RaisePropertyChanged("Active"); }
-        }
-        public int OrdNum
-        {
-            get { return _ordnum; }
-            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
         }
         #endregion
 

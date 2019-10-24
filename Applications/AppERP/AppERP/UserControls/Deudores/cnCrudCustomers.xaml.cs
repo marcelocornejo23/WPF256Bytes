@@ -214,27 +214,42 @@ namespace AppERP
         }
         #endregion
 
+        #region dtgFacTypes_DataGridRowMove
+        private void dtgFacTypes_DataGridRowMove(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+                EdlERP.Deudores.dgFacTypesEnt objRow = obj.FacTypes[dtgFacTypes.prevRowIndex];
+                obj.FacTypes.RemoveAt(dtgFacTypes.prevRowIndex);
+                obj.FacTypes.Insert(dtgFacTypes.currRowIndex, objRow);
+            }
+            catch { }
+        }
+        #endregion
+
         #region dtgAppEmails_RowDetailsVisibilityChanged
         private void dtgAppEmails_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            DataGrid dtg = (DataGrid)sender;
-            dtg.SelectedIndex = -1;
+            //DataGrid dtg = (DataGrid)sender;
+            //dtg.SelectedIndex = -1;
         }
         private void dtgAppEmails_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            DataGrid dgp = (DataGrid)sender;
-            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
-            foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
-            {
-                try
-                {
-                    dtg.SetCtrls(FormAction, dgp.IsReadOnly);
-                    dtg.ItemsSource = obj.Notifications[dtgAppEmails.SelectedIndex].Emails;
-                }
-                catch { }
-            }
+            //DataGrid dgp = (DataGrid)sender;
+            //EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+            //foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+            //{
+            //    try
+            //    {
+            //        dtg.SetCtrls(FormAction, dgp.IsReadOnly);
+            //        dtg.ItemsSource = obj.Notifications[dtgAppEmails.SelectedIndex].Emails;
+            //    }
+            //    catch { }
+            //}
         }
         #endregion
+
         public override void Debug()
         {
             EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;

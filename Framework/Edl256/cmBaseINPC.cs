@@ -109,7 +109,6 @@ namespace Edl256
         #region ItemsList
         public virtual void ItemsList() { }
         public virtual void ResetList() { }
-
         public virtual void RemoveInvalidItems() { }
         #endregion
 
@@ -777,6 +776,12 @@ namespace Edl256
     #region dgRow 
     public class dgRow : cmBaseINPC
     {
+        private int _ordnum;
+        public int OrdNum
+        {
+            get { return _ordnum; }
+            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
+        }
         private int _alternationindex;
         public int AlternationIndex
         {

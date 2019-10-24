@@ -89,7 +89,6 @@ namespace EdlERP.Deudores
         private string _cityname;
         private string _provcode;
         private bool _isdefault;
-        private int _ordnum;
 
         #region Properties
         public string CustPayName
@@ -138,11 +137,6 @@ namespace EdlERP.Deudores
         {
             get { return _isdefault; }
             set { _isdefault = value; RaisePropertyChanged("IsDefault"); }
-        }
-        public int OrdNum
-        {
-            get { return _ordnum; }
-            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
         }
         #endregion
 

@@ -34,7 +34,6 @@ namespace EdlDRO
         private string _gln;
         private string _city;
         private bool _active;
-        private int _ordnum;
 
         #region Properties
         public string LogAgentName
@@ -56,11 +55,6 @@ namespace EdlDRO
         {
             get { return _active; }
             set { _active = value; RaisePropertyChanged("Active"); }
-        }
-        public int OrdNum
-        {
-            get { return _ordnum; }
-            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
         }
         #endregion
 

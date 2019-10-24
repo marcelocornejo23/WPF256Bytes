@@ -18,6 +18,7 @@ using System.Resources;
 
 namespace Wpf256.CustomControls
 {
+    public delegate Point GetDragDropPosition(IInputElement theElement);
     public class bcDataGrid : DataGrid
     {
         #region Properties
@@ -523,8 +524,18 @@ namespace Wpf256.CustomControls
         public bool IsCanUserDeleteRows;
         public int RowIndex;
         public bool RowDetailVisible;
+        public int prevRowIndex = -1;
+        public int currRowIndex = -1;
 
         #region Properties
+        public static DependencyProperty cntCanUserDropRowProperty =
+            DependencyProperty.Register("cntCanUserDropRow", typeof(bool), typeof(ceDataGrid), new UIPropertyMetadata(false));
+        public bool cntCanUserDropRow
+        {
+            get { return (bool)base.GetValue(cntCanUserDropRowProperty); }
+            set { SetValue(cntCanUserDropRowProperty, value); }
+        }
+
         public static DependencyProperty cntColSetColumnEditProperty =
             DependencyProperty.Register("cntColSetColumnEdit", typeof(int), typeof(bcDataGrid), new UIPropertyMetadata(-1));
         public int cntColSetColumnEdit
@@ -621,6 +632,13 @@ namespace Wpf256.CustomControls
             add { AddHandler(DataGridCellValidEvent, value); }
             remove { RemoveHandler(DataGridCellValidEvent, value); }
         }
+        public static readonly RoutedEvent DataGridRowMoveEvent = EventManager.RegisterRoutedEvent("DataGridRowMove", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ceDataGrid));
+        public event RoutedEventHandler DataGridRowMove
+        {
+            add { AddHandler(DataGridRowMoveEvent, value); }
+            remove { RemoveHandler(DataGridRowMoveEvent, value); }
+        }
         #endregion
         public ceDataGrid()
         {
@@ -638,13 +656,77 @@ namespace Wpf256.CustomControls
                 SelectionChanged += OnSelectionChanged;
                 MouseRightButtonDown += OnMouseRightButtonDown;
                 RowDetailsVisibilityChanged += OnRowDetailsVisibilityChanged;
+                Drop += OnDrop;
+                PreviewMouseLeftButtonDown += OnPreviewMouseLeftButtonDown;
             }
         }
 
+        #region OnPreviewMouseLeftButtonDown
+        private void OnPreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            prevRowIndex = GetDataGridItemCurrentRowIndex(e.GetPosition);
+            if (prevRowIndex < 0)
+                return;
+            SelectedIndex = prevRowIndex;
+            Edl256.dgRow obj = Items[prevRowIndex] as Edl256.dgRow;
+            if (obj == null)
+                return;
+            DragDropEffects dragdropeffects = DragDropEffects.Move;
+            if (DragDrop.DoDragDrop(this, obj, dragdropeffects)
+                                != DragDropEffects.None)
+            {
+                SelectedItem = obj;
+            }
+        }
+        private int GetDataGridItemCurrentRowIndex(GetDragDropPosition pos)
+        {
+            int currIndex = -1;
+            for (int i = 0; i < Items.Count; i++)
+            {
+                DataGridRow itm = GetDataGridRowItem(i);
+                if (IsTheMouseOnTargetRow(itm, pos))
+                {
+                    currIndex = i;
+                    break;
+                }
+            }
+            return currIndex;
+        }
+        private DataGridRow GetDataGridRowItem(int index)
+        {
+            if (ItemContainerGenerator.Status
+                    != GeneratorStatus.ContainersGenerated)
+                return null;
+            return ItemContainerGenerator.ContainerFromIndex(index) as DataGridRow;
+        }
+        private bool IsTheMouseOnTargetRow(Visual theTarget, GetDragDropPosition pos)
+        {
+            Rect posBounds = VisualTreeHelper.GetDescendantBounds(theTarget);
+            Point theMousePos = pos((IInputElement)theTarget);
+            return posBounds.Contains(theMousePos);
+        }
+        #endregion
+
+        #region OnDrop
+        private void OnDrop(object sender, DragEventArgs e)
+        {
+            if (prevRowIndex < 0)
+                return;
+            currRowIndex=GetDataGridItemCurrentRowIndex(e.GetPosition);
+            if (currRowIndex < 0)
+                return;
+            if (currRowIndex == prevRowIndex)
+                return;
+            RowMove();
+        }
+        #endregion
+
+        #region OnRowDetailsVisibilityChanged
         private void OnRowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             RowDetailVisible = !RowDetailVisible;
         }
+        #endregion
 
         #region OnMouseRightButtonDown
         private void OnMouseRightButtonDown(object sender, MouseButtonEventArgs e)
@@ -862,6 +944,7 @@ namespace Wpf256.CustomControls
         {
             try
             {
+                AllowDrop = !IsReadOnly & cntCanUserDropRow ? true : false;
                 if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update))
                 {
                     foreach (DataGridRow row in DataGridHelper.GetDataGridRows(this))
@@ -1002,6 +1085,29 @@ namespace Wpf256.CustomControls
                     Edl256.InpcHelper.ResetProperties(obj);
                     this.ItemsSource = itemsSource;
                     cboExecSelectionChanged = true;
+                }
+                catch { }
+            }
+        }
+        #endregion
+
+        #region RowMove
+        private void RowMove()
+        {
+            if (currRowIndex == Items.Count - 1)
+            {
+                return;
+            }
+            DataGridRow dgRow = (DataGridRow)ItemContainerGenerator.ContainerFromItem(CurrentItem);
+            if (dgRow != null)
+            {
+                try
+                {
+                    Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
+                    if (obj != null)
+                    {
+                        RaiseEvent(new RoutedEventArgs(DataGridRowMoveEvent));
+                    }
                 }
                 catch { }
             }

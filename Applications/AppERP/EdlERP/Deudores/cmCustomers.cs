@@ -487,6 +487,15 @@ namespace EdlERP
             SetEmails();
         }
         #endregion
+
+        //#region RowMove
+        //public override void RowMove(int PrevIndex, int CurrIndex)
+        //{
+        //    //EdlERP.Deudores.dgFacTypesEnt objRow = FacTypes[PrevIndex];
+        //    //FacTypes.RemoveAt(PrevIndex);
+        //    //FacTypes.Insert(CurrIndex, objRow);
+        //}
+        //#endregion
     }
     #endregion
 

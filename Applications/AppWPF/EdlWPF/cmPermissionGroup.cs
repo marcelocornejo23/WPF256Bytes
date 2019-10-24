@@ -16,7 +16,6 @@ namespace EdlWPF
         private string _submenu;
         private int _menuid;
         private string _menuname;
-        private int _ordnum;
         private bool? _isshortcut;
         private bool? _isvisible;
         private bool? _isenabled;
@@ -115,11 +114,6 @@ namespace EdlWPF
         {
             get { return _submenu; }
             set { _submenu = value; RaisePropertyChanged("PadName"); }
-        }
-        public int OrdNum
-        {
-            get { return _ordnum; }
-            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
         }
         public bool? IsShortCut
         {

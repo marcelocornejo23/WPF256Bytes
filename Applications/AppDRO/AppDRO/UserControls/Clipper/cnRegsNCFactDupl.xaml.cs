@@ -145,9 +145,14 @@ namespace AppDRO
                     Invoice.PerSerEnd = item.PerSerEnd;
                     Invoice.InvTypeID = item.InvTypeID;
                     Invoice.FacTypeID = item.FacTypeID;
+                    Invoice.FacItemID = item.FacItemID;
                     Invoice.PayTypeID = item.PayTypeID;
+                    Invoice.PayMethID = item.PayMethID;
                     Invoice.DocTypeID = 1;
                     Invoice.StdDocID = item.DocID;
+                    Invoice.AsocCbteTipo = item.CbteTipo;
+                    Invoice.AsocDocPto = item.DocPto;
+                    Invoice.AsocDocNum = item.DocNum;
                     Invoice.Note = "";
                     if (Invoice.AmountPIBr > 0)
                     {

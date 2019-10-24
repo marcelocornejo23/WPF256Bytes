@@ -23,7 +23,6 @@ namespace Edl256
         private int _menuid;
         private string _menuname;
         private bool _isshortcut;
-        private int _ordnum;
         private int _orderus;
         private bool _isopen;
 
@@ -77,11 +76,6 @@ namespace Edl256
         {
             get { return _padordnum; }
             set { _padordnum = value; RaisePropertyChanged("PadOrdNum"); }
-        }
-        public int OrdNum
-        {
-            get { return _ordnum; }
-            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
         }
         public int OrderUs
         {

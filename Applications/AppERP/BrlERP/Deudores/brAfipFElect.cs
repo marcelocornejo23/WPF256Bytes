@@ -172,12 +172,15 @@ namespace BrlERP.Deudores
                 {
                     if (Invoice.Doc != "FC" & Facturas.Cab.CbteTipo > 200)
                     {
-                        WslAfipFElect.enFacturaCbteAsoc Asoc1 = new WslAfipFElect.enFacturaCbteAsoc();
-                        Asoc1.Cuit = Invoice.Cuit;
-                        Asoc1.PtoVta = Invoice.AsocDocPto;
-                        Asoc1.Nro = Invoice.AsocDocNum;
-                        Asoc1.Tipo = Invoice.CbteTipo;
-                        Det.CbtesAsoc.Add(Asoc1);
+                        if (Invoice.AsocDocNum > 0)
+                        {
+                            WslAfipFElect.enFacturaCbteAsoc Asoc1 = new WslAfipFElect.enFacturaCbteAsoc();
+                            Asoc1.Cuit = Invoice.Cuit;
+                            Asoc1.PtoVta = Invoice.AsocDocPto;
+                            Asoc1.Nro = Invoice.AsocDocNum;
+                            Asoc1.Tipo = Invoice.AsocCbteTipo;
+                            Det.CbtesAsoc.Add(Asoc1);
+                        }
                         Det.FchVtoPago = FchVtoPago;
                         Facturas.Cab.FCE = true;
                     }
