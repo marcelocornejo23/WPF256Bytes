@@ -110,6 +110,7 @@ namespace BrlERP.Deudores
 
                 WslAfipFElect.enFacturaDet Det = new WslAfipFElect.enFacturaDet();
                 Det.CbteFch = Invoice.DocDate;
+                DateTime FchVtoPago = Det.FchVtoPago;
                 Det.FchVtoPago = Invoice.ExpDate;
                 Det.Concepto = Invoice.Concepto;
                 if (Invoice.Concepto > 1)
@@ -170,7 +171,16 @@ namespace BrlERP.Deudores
                 if (wsAfipFCE)
                 {
                     if (Invoice.Doc != "FC" & Facturas.Cab.CbteTipo > 200)
+                    {
+                        WslAfipFElect.enFacturaCbteAsoc Asoc1 = new WslAfipFElect.enFacturaCbteAsoc();
+                        Asoc1.Cuit = Invoice.Cuit;
+                        Asoc1.PtoVta = Invoice.AsocDocPto;
+                        Asoc1.Nro = Invoice.AsocDocNum;
+                        Asoc1.Tipo = Invoice.CbteTipo;
+                        Det.CbtesAsoc.Add(Asoc1);
+                        Det.FchVtoPago = FchVtoPago;
                         Facturas.Cab.FCE = true;
+                    }
                     else
                     {
                         if (Invoice.Doc == "FC")
