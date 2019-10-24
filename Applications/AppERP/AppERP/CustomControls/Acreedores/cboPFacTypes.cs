@@ -100,7 +100,7 @@ namespace AppERP
                 if (EntityID == "")
                     oEntity = new EdlERP.Acreedores.cmFacTypesEnt();
                 else
-                    oEntity = oEntities.Where(x => x.FacTipoID == EntityID).Single();
+                    oEntity = oEntities.Where(x => x.FacTipoID == EntityID).First();
                 RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
             }
             catch (Exception exCmd)

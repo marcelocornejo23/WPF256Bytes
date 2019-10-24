@@ -78,7 +78,7 @@ namespace AppDRO
                 oBrl.GetInvoices(obj.Invoices, obj.ProcID, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                 pgbUpdate(3);
                 if (obj.Invoices.Count == 0)
-                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES PENDIENTES DE CREDITO");
+                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES PENDIENTES");
                 else
                 {
                     DateIni.IsEnabled = false;

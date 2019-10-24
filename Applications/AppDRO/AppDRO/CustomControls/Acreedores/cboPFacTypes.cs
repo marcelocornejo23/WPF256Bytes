@@ -34,7 +34,7 @@ namespace AppDRO
                 if (EntityID == "")
                     oEntity = new EdlDRO.Acreedores.cmFacTypesEnt();
                 else
-                    oEntity = oEntities.Where(x => x.FacTipoID == EntityID).Single();
+                    oEntity = oEntities.Where(x => x.FacTipoID == EntityID).First();
                 RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
             }
             catch (Exception exCmd)
