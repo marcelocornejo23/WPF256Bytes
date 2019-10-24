@@ -92,6 +92,9 @@ namespace FacEClip
             string wsAfipCuit = Program.Service.InitParams.Where(x => x.ParamName == "WsAfipCuit").First().ParamValue.ToString();
             int wsIvaID = Convert.ToInt32(Program.Service.InitParams.Where(x => x.ParamName == "WsIvaID").First().ParamValue.ToString());
             string CertificatePath = Program.Service.InitParams.Where(x => x.ParamName == "CertificatePath").First().ParamValue.ToString();
+            string FCE= Program.Service.InitParams.Where(x => x.ParamName == "FCE").First().ParamValue.ToString();
+            string FCECBU = Program.Service.InitParams.Where(x => x.ParamName == "FCECBU").First().ParamValue.ToString();
+            string FCECBUAlias = Program.Service.InitParams.Where(x => x.ParamName == "FCECBUAlias").First().ParamValue.ToString();
             WslAfipFElect.enRespuestaCAE RetVal = new WslAfipFElect.enRespuestaCAE();
             try
             {
@@ -111,7 +114,10 @@ namespace FacEClip
                 Facturas.Cab.CantReg = 1;
                 Facturas.Cab.PtoVta = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipPtoVta"));
                 Brl256.brAfipFCE oBiz = new Brl256.brAfipFCE();
-                Facturas.Cab.FCE = oBiz.GetValid(Invoice.Cuit.ToString(), Invoice.DocDate, Invoice.Amount, "WS");
+                if (FCE == "1")
+                {
+                    Facturas.Cab.FCE = oBiz.GetValid(Invoice.Cuit.ToString(), Invoice.DocDate, Invoice.Amount, "WS");
+                }
                 #region TipoComprobante
                 Facturas.Cab.CbteTipo = GetCbteTipo(Facturas.Cab.FCE, Invoice.DocLet, Invoice.Doc);
                 //switch (wsIvaID)
@@ -214,11 +220,13 @@ namespace FacEClip
                 {
                     WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
                     Opc1.Id = "2101";
-                    Opc1.Valor = "3300004410040004121063";
+                    Opc1.Valor = FCECBU;
+                        //"3300004410040004121063";
                     Det.Opcionales.Add(Opc1);
                     WslAfipFElect.enFacturaOpcionales Opc2 = new WslAfipFElect.enFacturaOpcionales();
                     Opc2.Id = "2102";
-                    Opc2.Valor = "GRUPO.BOSCH.BSF";
+                    Opc2.Valor = FCECBUAlias;
+                        //"GRUPO.BOSCH.BSF";
                     Det.Opcionales.Add(Opc2);
                 }
                 #endregion
