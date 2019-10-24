@@ -110,7 +110,8 @@ Begin
 
 					x.CustomerID,case when w.CustPayID<>0 then w.CustPayID else x.CustomerID end,x.DocDate,
 					w.InvTypeID,w.FacTypeID,w.FacItemID,w.SPersonID,w.PerSale,w.PerPaid,
-					w.PayTypeID,w.PayMethID,w.DaysVal,
+					PayTypeID=case when x.CbteTipo>200 then 1 else w.PayTypeID end,
+					PayMethID=case when x.CbteTipo>200 then 98 else w.PayMethID end,w.DaysVal,
 					ExpDate=dateadd(dd,w.DaysExp,x.DocDate),
 					FinDate=dateadd(dd,case when w.DaysFin>0 then w.DaysFin else w.DaysExp end,x.DocDate),
 
