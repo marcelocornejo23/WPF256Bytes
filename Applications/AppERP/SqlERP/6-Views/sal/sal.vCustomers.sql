@@ -6,6 +6,7 @@ Create View [sal].[vCustomersBase]
 As
 	Select a.Customerid,a.Name,a.CustTypeid,a.Active,
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
+		InvTypeID=isnull(z.InvTypeID,0),
 		PayTypeID=isnull(z.PayTypeID,0),DaysExp=isnull(z.DaysExp,0),
 		PayMethID=isnull(z.PayMethID,0),FDiscount=isnull(z.FDiscount,0),
 		SPersonID=isnull(z.SPersonID,0),
@@ -41,6 +42,7 @@ As
 			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),a.VacationsDateEnd,112)
 			then 1 else 0 end,a.VacationsDateIni,a.VacationsDateEnd,
 		a.NoteInv,a.CustPayID,CustPayName=isnull(c.Name,''),
+		InvTypeID=isnull(z.InvTypeID,0),
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		PayTypeID=isnull(z.PayTypeID,0),PayTypeName=isnull(z.PayTypeName,''),
 		PayMethID=isnull(z.PayMethID,0),PayMethName=isnull(z.PayMethName,''),
