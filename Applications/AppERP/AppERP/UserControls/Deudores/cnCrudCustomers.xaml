@@ -205,6 +205,7 @@
                     Width="359" Height="120" Margin="149,0,0,0" 
                     cntBorderThickness="1,0,1,0"  cntCornerRadius="0"
                     CanUserAddRows="True" CanUserDeleteRows="True"
+                    DataGridCustomRowDelete="dtgEmails_DataGridCustomRowDelete" 
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <cc:dgTemplateColumn Header="EMAIL" Width="294">
@@ -375,8 +376,7 @@
                         Style="{DynamicResource LbvTextBlockStyle}"/>
 
                     <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
-                        cntCanUserDropRow="true" cntAllowOrderDropRow="true"
-                        cntCanUserDuplicateRow="true"
+                        cntCanUserDropRow="true" cntCanUserDuplicateRow="true"
                         Margin="10,10,10,10" cntIsRequired="False" 
                         Width="460" MinHeight="80" MaxHeight="245"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
@@ -630,15 +630,15 @@
                         lblWidth="45" valWidth="440"
                         valBinding="True" cntMargin="10,0,0,0" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-                    <cc:ccDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
+                    <cc:ccDataGrid x:Name="dtgNotifications" Grid.Row="2" Margin="10,10,10,10" 
                             Width="530" MinHeight="80" MaxHeight="280"
                             RowStyle="{StaticResource DataGridRowBaseStyle}"
                             CanUserAddRows="False" CanUserDeleteRows="False"
-                            MouseRightButtonDown="dtgAppEmails_MouseRightButtonDown"
+                            MouseRightButtonDown="dtgNotifications_MouseRightButtonDown"
                             HorizontalScrollBarVisibility="Hidden" 
                             RowDetailsTemplate="{StaticResource EmailTemplate}" 
                             RowDetailsVisibilityMode="VisibleWhenSelected"   
-                            RowDetailsVisibilityChanged="dtgAppEmails_RowDetailsVisibilityChanged"  
+                            RowDetailsVisibilityChanged="dtgNotifications_RowDetailsVisibilityChanged"  
                             Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding InfName}" 

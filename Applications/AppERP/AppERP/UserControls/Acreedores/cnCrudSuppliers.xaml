@@ -135,7 +135,7 @@
                     Width="359" Height="120" Margin="149,0,0,0" 
                     cntBorderThickness="1,0,1,0"  cntCornerRadius="0"
                     CanUserAddRows="True" CanUserDeleteRows="True"
-                    DataGridRowDelete="dtgEmails_DataGridRowDelete" 
+                    DataGridCustomRowDelete="dtgEmails_DataGridCustomRowDelete" 
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <cc:dgTemplateColumn Header="EMAIL" Width="294">
@@ -302,16 +302,16 @@
                         valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
                     <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
-                            Margin="10,10,10,10" cntIsRequired="False" 
-                            Width="460" MinHeight="80" MaxHeight="245"
-                            RowStyle="{StaticResource DataGridRowBaseStyle}"
-                            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
-                            DataGridRowDelete="dtgFacTypes_DataGridRowDelete"
-                            MouseRightButtonDown="dtgFacTypes_MouseRightButtonDown"
-                            RowDetailsTemplate="{StaticResource erpPFacTypeTemplate}" 
-                            RowDetailsVisibilityMode="VisibleWhenSelected"   
-                            RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged"                                     
-                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        cntCanUserDropRow="true" cntCanUserDuplicateRow="true"
+                        Margin="10,10,10,10" cntIsRequired="False" 
+                        Width="460" MinHeight="80" MaxHeight="245"
+                        RowStyle="{StaticResource DataGridRowBaseStyle}"
+                        UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
+                        MouseRightButtonDown="dtgFacTypes_MouseRightButtonDown"
+                        RowDetailsTemplate="{StaticResource erpPFacTypeTemplate}" 
+                        RowDetailsVisibilityMode="VisibleWhenSelected"   
+                        RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged"
+                        Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="180" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -340,11 +340,10 @@
                     <erp:ccCboSuppliers Grid.Row="3" x:Name="SuppPayID" 
                         Style="{DynamicResource gecSupplierStyle}"/>
                     <cc:ceDataGrid x:Name="dtgSubAccounts" Grid.Row="4" 
-                            Margin="10,10,10,10" cntIsRequired="False"
-                            Width="460" Height="80" 
-                            UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS SUBCUENTAS"  
-                            DataGridRowDelete="dtgSubAccounts_DataGridRowDelete"
-                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        Margin="10,10,10,10" cntIsRequired="False"
+                        Width="460" Height="80" 
+                        UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS SUBCUENTAS"  
+                        Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="SUBCUENTA" Width="210" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -494,10 +493,9 @@
                         Style="{DynamicResource wpfDateStyle}"/>
 
                     <cc:ceDataGrid x:Name="dtgTaxes" Grid.Row="12" Margin="10,10,10,10" 
-                            Width="400" Height="60" cntIsRequired="False"
-                            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE IMPUESTOS"  
-                            DataGridRowDelete="dtgTaxes_DataGridRowDelete"                                    
-                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        Width="400" Height="60" cntIsRequired="False"
+                        UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE IMPUESTOS"  
+                        Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="OTROS IMPUESTOS PERCIBIDOS" Width="323" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -599,16 +597,16 @@
                         lblWidth="45" valWidth="440"
                         valBinding="True" cntMargin="10,0,0,0" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-                    <cc:ccDataGrid x:Name="dtgAppEmails" Grid.Row="2" Margin="10,10,10,10" 
-                            Width="530" MinHeight="80" MaxHeight="280"
-                            RowStyle="{StaticResource DataGridRowBaseStyle}"                                   
-                            CanUserAddRows="False" CanUserDeleteRows="False"
-                            MouseRightButtonDown="dtgAppEmails_MouseRightButtonDown"
-                            HorizontalScrollBarVisibility="Hidden"
-                            RowDetailsTemplate="{StaticResource EmailTemplate}" 
-                            RowDetailsVisibilityMode="VisibleWhenSelected"   
-                            RowDetailsVisibilityChanged="dtgAppEmails_RowDetailsVisibilityChanged"  
-                            Style="{DynamicResource DataGridStyle}">
+                    <cc:ccDataGrid x:Name="dtgNotifications" Grid.Row="2" Margin="10,10,10,10" 
+                        Width="530" MinHeight="80" MaxHeight="280"
+                        RowStyle="{StaticResource DataGridRowBaseStyle}"                                   
+                        CanUserAddRows="False" CanUserDeleteRows="False"
+                        MouseRightButtonDown="dtgNotifications_MouseRightButtonDown"
+                        HorizontalScrollBarVisibility="Hidden"
+                        RowDetailsTemplate="{StaticResource EmailTemplate}" 
+                        RowDetailsVisibilityMode="VisibleWhenSelected"   
+                        RowDetailsVisibilityChanged="dtgNotifications_RowDetailsVisibilityChanged"  
+                        Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding InfName}" 
                                 Header="COMPROBANTE" Width="150" IsReadOnly="True"

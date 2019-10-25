@@ -36,7 +36,7 @@ namespace AppERP
             dtgRetencionesIB.ItemsSource = obj.RetencionesIB;
             dtgAdmDocs.ItemsSource = obj.AdmDocs;
             dtgTaxes.ItemsSource = obj.Taxes;
-            dtgAppEmails.ItemsSource = obj.Notifications;
+            dtgNotifications.ItemsSource = obj.Notifications;
         }
 
         #region ItemDetails
@@ -162,30 +162,6 @@ namespace AppERP
         }
         #endregion
 
-        #region  dtg_RowDelete
-        private void dtgSubAccounts_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
-            obj.SubAccounts.RemoveAt(dtgSubAccounts.SelectedIndex);
-        }
-        private void dtgFacTypes_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
-            obj.FacTypes.RemoveAt(dtgFacTypes.SelectedIndex);
-        }
-        private void dtgTaxes_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
-            obj.Taxes.RemoveAt(dtgTaxes.SelectedIndex);
-        }
-        private void dtgEmails_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
-            DataGrid dtg = (DataGrid)sender;
-            obj.Notifications[dtgAppEmails.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
-        }
-        #endregion
-
         #region dtgFacTypes_RowDetailsVisibilityChanged
         private void dtgFacTypes_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
@@ -205,13 +181,26 @@ namespace AppERP
         }
         #endregion
 
-        #region dtgAppEmails_RowDetailsVisibilityChanged
-        private void dtgAppEmails_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        #region dtgEmails_DataGridCustomRowDelete
+        private void dtgEmails_DataGridCustomRowDelete(object sender, RoutedEventArgs e)
+        {
+            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
+            Wpf256.CustomControls.ceDataGrid dtg = (Wpf256.CustomControls.ceDataGrid)sender;
+            obj.Notifications[dtgNotifications.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
+            dtg.IsCustomDeleteRow = true;
+        }
+        #endregion
+
+        #region dtgNotifications_MouseRightButtonDown
+        private void dtgNotifications_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
             DataGrid dtg = (DataGrid)sender;
             dtg.SelectedIndex = -1;
         }
-        private void dtgAppEmails_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        #endregion
+
+        #region dtgNotications_RowDetailsVisibilityChanged
+        private void dtgNotifications_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             DataGrid dgp = (DataGrid)sender;
             EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
@@ -220,13 +209,12 @@ namespace AppERP
                 try
                 {
                     dtg.SetCtrls(FormAction, dgp.IsReadOnly);
-                    dtg.ItemsSource = obj.Notifications[dtgAppEmails.SelectedIndex].Emails;
+                    dtg.ItemsSource = obj.Notifications[dtgNotifications.SelectedIndex].Emails;
                 }
                 catch { }
             }
         }
         #endregion
-
         public override void Debug()
         {
             EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;

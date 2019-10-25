@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Edl256;
 
 namespace EdlERP
 {
@@ -490,7 +489,7 @@ namespace EdlERP
         #endregion
 
         #region DeleteItemList
-        public override void DeleteItemList(dgRow oRow, int currIndex)
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
         {
             Type type = oRow.GetType();
             switch (type.Name)
@@ -510,9 +509,6 @@ namespace EdlERP
                 case "dgTaxes":
                     Taxes.RemoveAt(currIndex);
                     break;
-                case "dgEntityContact":
-                    Notifications.RemoveAt(currIndex);
-                    break;
             }
         }
         #endregion
@@ -531,7 +527,7 @@ namespace EdlERP
         #endregion
 
         #region DropItemList
-        public override void DropItemList(dgRow oRow, int prevIndex, int currIndex)
+        public override void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex)
         {
             Type type = oRow.GetType();
             switch (type.Name)

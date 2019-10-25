@@ -539,6 +539,58 @@ namespace EdlERP
             SetEmails();
         }
         #endregion
+
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgSubAccount":
+                    SubAccounts.RemoveAt(currIndex);
+                    break;
+                case "dgFacTypesEnt":
+                    FacTypes.RemoveAt(currIndex);
+                    break;
+                case "dgAdmDocSupp":
+                    AdmDocs.RemoveAt(currIndex);
+                    break;
+                case "dgRetencionesIBSupp":
+                    RetencionesIB.RemoveAt(currIndex);
+                    break;
+                case "dgTaxes":
+                    Taxes.RemoveAt(currIndex);
+                    break;
+            }
+        }
+        #endregion
+
+        #region DuplicateItemList
+        public override void DuplicateItemList(Edl256.dgRow oRow)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgFacTypesEnt":
+                    FacTypes.Add((EdlERP.Acreedores.dgFacTypesEnt)oRow);
+                    break;
+            }
+        }
+        #endregion
+
+        #region DropItemList
+        public override void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgFacTypesEnt":
+                    FacTypes.RemoveAt(prevIndex);
+                    FacTypes.Insert(currIndex, (EdlERP.Acreedores.dgFacTypesEnt)oRow);
+                    break;
+            }
+        }
+        #endregion
     }
     #endregion
 

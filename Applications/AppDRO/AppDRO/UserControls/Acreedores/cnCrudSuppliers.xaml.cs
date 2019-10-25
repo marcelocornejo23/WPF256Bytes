@@ -41,7 +41,7 @@ namespace AppDRO
             dtgTaxes.ItemsSource = obj.Taxes;
             dtgLogAgents.ItemsSource = obj.LogAgents;
             dtgLaboratories.ItemsSource = obj.Laboratories;
-            dtgAppEmails.ItemsSource = obj.Notifications;
+            dtgNotifications.ItemsSource = obj.Notifications;
         }
 
         #region ItemDetails
@@ -234,13 +234,26 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgAppEmails_RowDetailsVisibilityChanged
-        private void dtgAppEmails_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        #region dtgEmails_DataGridCustomRowDelete
+        private void dtgEmails_DataGridCustomRowDelete(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
+            Wpf256.CustomControls.ceDataGrid dtg = (Wpf256.CustomControls.ceDataGrid)sender;
+            obj.Notifications[dtgNotifications.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
+            dtg.IsCustomDeleteRow = true;
+        }
+        #endregion
+
+        #region dtgNotifications_MouseRightButtonDown
+        private void dtgNotifications_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
             DataGrid dtg = (DataGrid)sender;
             dtg.SelectedIndex = -1;
         }
-        private void dtgAppEmails_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        #endregion
+
+        #region dtgNotications_RowDetailsVisibilityChanged
+        private void dtgNotifications_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             DataGrid dgp = (DataGrid)sender;
             EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
@@ -249,7 +262,7 @@ namespace AppDRO
                 try
                 {
                     dtg.SetCtrls(FormAction, dgp.IsReadOnly);
-                    dtg.ItemsSource = obj.Notifications[dtgAppEmails.SelectedIndex].Emails;
+                    dtg.ItemsSource = obj.Notifications[dtgNotifications.SelectedIndex].Emails;
                 }
                 catch { }
             }

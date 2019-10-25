@@ -544,7 +544,7 @@ namespace Wpf256.CustomControls
             set { SetValue(cntCanUserDuplicateRowProperty, value); }
         }
         public static DependencyProperty cntAllowOrderDropRowProperty =
-            DependencyProperty.Register("cntAllowOrderDropRow", typeof(bool), typeof(ceDataGrid), new UIPropertyMetadata(false));
+            DependencyProperty.Register("cntAllowOrderDropRow", typeof(bool), typeof(ceDataGrid), new UIPropertyMetadata(true));
         public bool cntAllowOrderDropRow
         {
             get { return (bool)base.GetValue(cntAllowOrderDropRowProperty); }
