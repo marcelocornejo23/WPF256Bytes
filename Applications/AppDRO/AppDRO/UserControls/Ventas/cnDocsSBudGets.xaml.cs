@@ -131,15 +131,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgDetail_DataGridRowDelete
-        private void dtgDetail_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.Ventas.cmDocOrder objDoc = (EdlDRO.Ventas.cmDocOrder)_oEntContext;
-            objDoc.Detail.RemoveAt(dtgDetail.SelectedIndex);
-            objDoc.ItemsList();
-        }
-        #endregion
-
         #region AfterAddItem
         public override void AfterAddItem()
         {

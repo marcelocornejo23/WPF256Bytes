@@ -270,6 +270,13 @@ namespace EdlDRO
         }
         #endregion
 
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Detail.RemoveAt(currIndex);
+        }
+        #endregion
+
         #region RemoveInvalidItems
         public override void RemoveInvalidItems()
         {

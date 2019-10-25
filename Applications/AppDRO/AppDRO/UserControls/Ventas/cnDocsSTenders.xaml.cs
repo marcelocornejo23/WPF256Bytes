@@ -519,27 +519,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region RowDelete
-        private void dtgViewL_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            RowDelete(dtgViewL);
-        }
-        private void dtgViewP_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            RowDelete(dtgViewP);
-        }
-        private void dtgViewD_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            RowDelete(dtgViewD);
-        }
-        private void RowDelete(Wpf256.CustomControls.bcDataGrid dtg)
-        {
-            EdlDRO.Ventas.cmDocTender objDoc = (EdlDRO.Ventas.cmDocTender)_oEntContext;
-            objDoc.Detail.RemoveAt(dtg.SelectedIndex);
-            objDoc.ItemsList();
-        }
-        #endregion
-
         #region SetAltern
         private void dtgViewP_DataGridPKeyEnter(object sender, RoutedEventArgs e)
         {

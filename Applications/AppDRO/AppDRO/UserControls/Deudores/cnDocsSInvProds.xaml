@@ -216,7 +216,6 @@
                 Width="890" Height="200" cntIsRequired="True"
                 UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS CONCEPTOS"
                 DataGridCellValue="dtgParent_DataGridCellValue"    
-                DataGridRowDelete="dtgParent_DataGridRowDelete"  
                 SelectionChanged="dtgParent_SelectionChanged"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>

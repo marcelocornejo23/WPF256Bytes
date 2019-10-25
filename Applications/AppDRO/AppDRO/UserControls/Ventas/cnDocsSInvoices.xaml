@@ -209,7 +209,6 @@
                     <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
                         Width="1170" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
-                        DataGridRowDelete="dtgDetail_DataGridRowDelete"                                    
                         RowDetailsVisibilityMode="Collapsed"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridEditErrorStyle}">
@@ -364,7 +363,6 @@
                     <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
                         Width="1000" Height="300" Visibility="Hidden"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
-                        DataGridRowDelete="dtgDetail_DataGridRowDelete"                                    
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"

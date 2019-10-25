@@ -96,15 +96,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgDetail_DataGridRowDelete
-        private void dtgDetail_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.cmDocAdjustmentPos objDoc = (EdlDRO.cmDocAdjustmentPos)_oEntContext;
-            objDoc.Detail.RemoveAt(dtgDetail.SelectedIndex);
-            objDoc.ItemsList();
-        }
-        #endregion
-
         #region dtgDetail_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {

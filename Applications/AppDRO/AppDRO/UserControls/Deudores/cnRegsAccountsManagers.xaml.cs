@@ -81,14 +81,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region  dtgParent_RowDelete
-        private void dtgParent_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.rgAccountsManager obj = (EdlDRO.rgAccountsManager)_oEntContext;
-            obj.Users.RemoveAt(dtgParent.SelectedIndex);
-        }
-        #endregion
-
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {

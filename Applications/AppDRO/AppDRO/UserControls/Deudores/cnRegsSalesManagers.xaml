@@ -20,7 +20,6 @@
             Width="370" Height="300" 
             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS AGENTES DE VENTA" 
             DataGridCellValue="dtgParent_DataGridCellValue"
-            DataGridRowDelete="dtgParent_DataGridRowDelete"                       
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTemplateColumn Header="AGENTES DE VENTA" Width="300" IsReadOnly="False">

@@ -181,40 +181,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region  dtg_RowDelete
-        private void dtgSubAccounts_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
-            obj.SubAccounts.RemoveAt(dtgSubAccounts.SelectedIndex);
-        }
-        private void dtgFacTypes_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
-            obj.FacTypes.RemoveAt(dtgFacTypes.SelectedIndex);
-        }
-        private void dtgTaxes_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
-            obj.Taxes.RemoveAt(dtgTaxes.SelectedIndex);
-        }
-        private void dtgEmails_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
-            DataGrid dtg = (DataGrid)sender;
-            obj.Notifications[dtgAppEmails.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
-        }
-        private void dtgLaboratories_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
-            obj.Laboratories.RemoveAt(dtgLaboratories.SelectedIndex);
-        }
-        private void dtgLogAgents_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
-            obj.Laboratories.RemoveAt(dtgLogAgents.SelectedIndex);
-        }
-        #endregion
-
         #region dtgFacTypes_RowDetailsVisibilityChanged
         private void dtgFacTypes_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {

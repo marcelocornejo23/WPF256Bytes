@@ -20,7 +20,6 @@
             Width="370" Height="140" 
             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS AGENTES DE CUENTA"  
             DataGridCellValue="dtgParent_DataGridCellValue"
-            DataGridRowDelete="dtgParent_DataGridRowDelete"                       
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTemplateColumn Header="AGENTES DE CUENTA" Width="300" IsReadOnly="False">

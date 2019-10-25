@@ -176,6 +176,13 @@ namespace EdlDRO
         }
         #endregion
 
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Series.RemoveAt(currIndex);
+        }
+        #endregion
+
         #region ChildrenQueryCondition
         public override string ChildrenQueryCondition()
         {

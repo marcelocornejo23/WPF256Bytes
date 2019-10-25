@@ -81,5 +81,12 @@ namespace EdlDRO
             if (Users != null) Users.Clear();
         }
         #endregion
+
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Users.RemoveAt(currIndex);
+        }
+        #endregion
     }
 }

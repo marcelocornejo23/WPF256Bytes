@@ -88,7 +88,6 @@
                     <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
                         Width="710" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
-                        DataGridRowDelete="dtgDetail_DataGridRowDelete"                                   
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
@@ -207,7 +206,6 @@
                     <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
                         Width="710" Height="300" Visibility="Hidden"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
-                        DataGridRowDelete="dtgDetail_DataGridRowDelete"                                     
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"

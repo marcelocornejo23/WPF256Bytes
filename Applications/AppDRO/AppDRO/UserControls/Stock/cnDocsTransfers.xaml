@@ -94,7 +94,6 @@
                     <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
                         Width="1000" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
-                        DataGridRowDelete="dtgDetail_DataGridRowDelete"      
                         DataGridCellValid="dtgDetail_DataGridCellValid"  
                         DataGridColumEdit="dtgDetail_DataGridColumEdit"                                   
                         Style="{DynamicResource DataGridEditErrorStyle}">

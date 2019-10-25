@@ -353,15 +353,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgViewL_DataGridRowDelete
-        private void dtgViewL_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.Compras.cmDocPPricesList objDoc = (EdlDRO.Compras.cmDocPPricesList)_oEntContext;
-            objDoc.Products.RemoveAt(dtgViewL.SelectedIndex);
-            objDoc.ItemsList();
-        }
-        #endregion
-
         #region ValidFormSave FileAttachment
         public override string ValidFormSave()
         {
