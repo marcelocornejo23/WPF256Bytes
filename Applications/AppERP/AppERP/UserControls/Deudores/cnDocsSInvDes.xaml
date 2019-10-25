@@ -215,7 +215,6 @@
                 Width="880" Height="200" cntIsRequired="True"
                 UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS CONCEPTOS"
                 DataGridCellValue="dtgParent_DataGridCellValue"    
-                DataGridRowDelete="dtgParent_DataGridRowDelete"  
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <cc:ceDataGrid.Resources>
                     <cc:BindingProxy x:Key="TargetProxyEditing" Data="{Binding Path=cntIsEditing, ElementName=cntForm}"/>

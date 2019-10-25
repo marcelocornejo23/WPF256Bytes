@@ -162,5 +162,12 @@ namespace EdlERP.Finanzas
             if (Expenses != null) Expenses.Clear();
         }
         #endregion
+
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Expenses.RemoveAt(currIndex);
+        }
+        #endregion
     }
 }

@@ -87,13 +87,5 @@ namespace AppERP
             return RetVal;
         }
         #endregion
-
-        #region  dtgParent_RowDelete
-        private void dtgParent_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.rgAppDocs obj = (EdlERP.rgAppDocs)_oEntContext;
-            obj.Detail.RemoveAt(dtgParent.SelectedIndex);
-        }
-        #endregion
     }
 }

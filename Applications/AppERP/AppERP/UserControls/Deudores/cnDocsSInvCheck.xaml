@@ -212,7 +212,6 @@
                 UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS CONCEPTOS"
                 DataGridCellValid="dtgParent_DataGridCellValid"
                 DataGridCellValue="dtgParent_DataGridCellValue"    
-                DataGridRowDelete="dtgParent_DataGridRowDelete"  
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"

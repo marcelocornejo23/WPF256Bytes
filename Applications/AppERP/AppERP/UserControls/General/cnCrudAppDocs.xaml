@@ -98,7 +98,6 @@
             Margin="10,10,10,10" cntIsRequired="False"
             Width="367" Height="140" 
             UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS ETAPA DE PROCESO"  
-            DataGridRowDelete="dtgStdWFlows_DataGridRowDelete"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding Name}" 

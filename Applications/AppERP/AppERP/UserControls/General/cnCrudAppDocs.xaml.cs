@@ -47,13 +47,5 @@ namespace AppERP
             }
         }
         #endregion
-
-        #region  dtg_RowDelete
-        private void dtgStdWFlows_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudAppDoc obj = new EdlERP.cmCrudAppDoc();
-            obj.StdWFlows.RemoveAt(dtgStdWFlows.SelectedIndex);
-        }
-        #endregion
     }
 }

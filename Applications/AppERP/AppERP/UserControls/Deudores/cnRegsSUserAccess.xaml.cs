@@ -181,14 +181,6 @@ namespace AppERP
         }
         #endregion
 
-        #region  dtgParent_RowDelete
-        private void dtgParent_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.rgUserAccess obj = (EdlERP.rgUserAccess)_oEntContext;
-            obj.Entities.RemoveAt(dtgParent.SelectedIndex);
-        }
-        #endregion
-
         #region dtgParent_MouseDoubleClick
         private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {

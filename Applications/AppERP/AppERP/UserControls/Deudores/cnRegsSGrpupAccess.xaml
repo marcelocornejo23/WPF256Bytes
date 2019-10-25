@@ -82,7 +82,6 @@
             Width="697" Height="180" cntIsRequired="False"
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             DataGridCellValue="dtgParent_DataGridCellValue"
-            DataGridRowDelete="dtgParent_DataGridRowDelete"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding GroupName}" 

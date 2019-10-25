@@ -220,6 +220,13 @@ namespace EdlERP
             if (Entities != null) Entities.Clear();
         }
         #endregion
+
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Entities.RemoveAt(currIndex);
+        }
+        #endregion
     }
     #endregion
 }
