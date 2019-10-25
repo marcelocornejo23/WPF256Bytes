@@ -106,13 +106,5 @@ namespace AppWPF
             return RetVal;
         }
         #endregion
-
-        #region  dtgParent_RowDelete
-        private void dtgParent_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlWPF.rgComputers obj = (EdlWPF.rgComputers)_oEntContext;
-            obj.Detail.RemoveAt(dtgParent.SelectedIndex);
-        }
-        #endregion
     }
 }

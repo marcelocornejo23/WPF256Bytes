@@ -212,6 +212,12 @@ namespace EdlWPF
         }
         #endregion
 
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Detail.RemoveAt(currIndex);
+        }
+        #endregion
     }
     #endregion
 

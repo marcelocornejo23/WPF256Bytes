@@ -117,6 +117,13 @@ namespace EdlWPF
             if (PrinterForms != null) PrinterForms.Clear();
         }
         #endregion
+
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            PrinterForms.RemoveAt(currIndex);
+        }
+        #endregion
     }
     #endregion
 
@@ -221,7 +228,6 @@ namespace EdlWPF
     #region rgComputers
     public class rgComputers : Edl256.cmRegs
     {
-
         public Edl256.FullObservableCollection<dgComputer> Detail = new Edl256.FullObservableCollection<dgComputer>();
 
         #region ResetList
@@ -231,6 +237,12 @@ namespace EdlWPF
         }
         #endregion
 
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Detail.RemoveAt(currIndex);
+        }
+        #endregion
     }
     #endregion
 }

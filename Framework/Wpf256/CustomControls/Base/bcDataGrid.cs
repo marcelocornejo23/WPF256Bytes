@@ -526,6 +526,7 @@ namespace Wpf256.CustomControls
         public bool RowDetailVisible;
         private int prevRowIndex = -1;
         private int currRowIndex = -1;
+        public bool IsCustomDeleteRow;
 
         #region Properties
         public static DependencyProperty cntCanUserDropRowProperty =
@@ -604,6 +605,13 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region RoutedEvents
+        public static readonly RoutedEvent DataGridCustomRowDeleteEvent = EventManager.RegisterRoutedEvent("DataGridCustomRowDelete", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ceDataGrid));
+        public event RoutedEventHandler DataGridCustomRowDelete
+        {
+            add { AddHandler(DataGridCustomRowDeleteEvent, value); }
+            remove { RemoveHandler(DataGridCustomRowDeleteEvent, value); }
+        }
         public static readonly RoutedEvent DataGridAddRowValEvent = EventManager.RegisterRoutedEvent("DataGridAddRowVal", RoutingStrategy.Bubble,
             typeof(RoutedEventHandler), typeof(ceDataGrid));
         public event RoutedEventHandler DataGridAddRowVal
@@ -1075,8 +1083,15 @@ namespace Wpf256.CustomControls
                             {
                                 if (CustomControls.TaskDialog.ShowNoYes("DESEA ELIMINAR ESTE RENGLON") == MessageBoxResult.Yes)
                                 {
-                                    Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
-                                    var.DeleteItemList(obj, SelectedIndex);
+                                    // se ucFilesForm donde se marca para eliminar pero luego en otro poceso se borra
+                                    IsCustomDeleteRow = false;
+                                    RaiseEvent(new RoutedEventArgs(DataGridCustomRowDeleteEvent));
+                                    if (!IsCustomDeleteRow)
+                                    {
+                                        Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
+                                        var.DeleteItemList(obj, SelectedIndex);
+                                    }
+
                                 }
                             }
                             else
@@ -1086,7 +1101,10 @@ namespace Wpf256.CustomControls
                         }
                     }
                 }
-                catch { }
+                catch (Exception e) {
+                    string pupo = e.Message;
+                }
+
             }
         }
         #endregion

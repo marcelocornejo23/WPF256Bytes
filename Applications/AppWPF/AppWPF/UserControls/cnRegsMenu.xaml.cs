@@ -172,15 +172,6 @@ namespace AppWPF
             }
         }
         #endregion
-
-        #region  dtgParent_RowDelete
-        private void dtgParent_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlWPF.rgMenu obj = (EdlWPF.rgMenu)_oEntContext;
-            obj.Detail.RemoveAt(dtgParent.SelectedIndex);
-        }
-        #endregion
-
         public override void Debug()
         {
             EdlWPF.rgMenu obj = (EdlWPF.rgMenu)_oEntContext;

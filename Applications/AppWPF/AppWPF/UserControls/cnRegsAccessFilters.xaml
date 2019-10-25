@@ -18,7 +18,7 @@
 
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1" Margin="10,0,10,0"
             Width="315" Height="200" 
-            DataGridRowDelete="dtgParent_DataGridRowDelete"
+            DataGridCustomRowDelete="dtgParent_DataGridCustomRowDelete"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding AccessFilterID, StringFormat='{}{00:00}'}"

@@ -32,7 +32,6 @@
             Width="1387" Height="480" CanUserAddRows="False"
             UniqueErrorMsg="NO PUEDE REPETIRSE LOS NOMBRES DE LOS USERCONTROLS"
             RowStyle="{DynamicResource DatagridRowEditAlternatingStyle}"
-            DataGridRowDelete="dtgParent_DataGridRowDelete"
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             MouseRightButtonUp="dtgParent_MouseRightButtonUp"                        
             Style="{DynamicResource DataGridEditErrorStyle}">

@@ -104,10 +104,11 @@ namespace AppWPF
         }
         #endregion
 
-        #region  dtgParent_RowDelete
-        private void dtgParent_DataGridRowDelete(object sender, RoutedEventArgs e)
+        #region dtgParent_DataGridCustomRowDelete
+        private void dtgParent_DataGridCustomRowDelete(object sender, RoutedEventArgs e)
         {
             _oEntCollection.RemoveAt(dtgParent.SelectedIndex);
+            dtgParent.IsCustomDeleteRow = true;
         }
         #endregion
     }

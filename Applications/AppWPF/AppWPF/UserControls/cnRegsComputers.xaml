@@ -26,7 +26,6 @@
             Width="1040" Height="490" CanUserAddRows="False"
             UniqueErrorMsg="NO PUEDE REPETIRSE LOS NOMBRES DE LAS COMPUTADORAS"
             RowStyle="{DynamicResource DatagridRowEditAlternatingStyle}"
-            DataGridRowDelete="dtgParent_DataGridRowDelete"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.GroupStyle>
                 <GroupStyle ContainerStyle="{StaticResource DataGridGroupHeaderStyle}">
