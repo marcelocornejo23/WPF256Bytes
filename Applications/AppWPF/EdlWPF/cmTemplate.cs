@@ -104,7 +104,6 @@ namespace EdlWPF
         }
         public int TemplateID { get; set; }
         public int PageNo { get; set; }
-        public int OrdNum { get; set; }
         public string AssemblyName { get; set; }
         public bool CntAddRow { get; set; }
         public bool CntVerticalOrientation { get; set; }

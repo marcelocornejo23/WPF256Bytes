@@ -524,8 +524,8 @@ namespace Wpf256.CustomControls
         public bool IsCanUserDeleteRows;
         public int RowIndex;
         public bool RowDetailVisible;
-        public int prevRowIndex = -1;
-        public int currRowIndex = -1;
+        private int prevRowIndex = -1;
+        private int currRowIndex = -1;
 
         #region Properties
         public static DependencyProperty cntCanUserDropRowProperty =
@@ -534,6 +534,20 @@ namespace Wpf256.CustomControls
         {
             get { return (bool)base.GetValue(cntCanUserDropRowProperty); }
             set { SetValue(cntCanUserDropRowProperty, value); }
+        }
+        public static DependencyProperty cntCanUserDuplicateRowProperty =
+            DependencyProperty.Register("cntCanUserDuplicateRow", typeof(bool), typeof(ceDataGrid), new UIPropertyMetadata(false));
+        public bool cntCanUserDuplicateRow
+        {
+            get { return (bool)base.GetValue(cntCanUserDuplicateRowProperty); }
+            set { SetValue(cntCanUserDuplicateRowProperty, value); }
+        }
+        public static DependencyProperty cntAllowOrderDropRowProperty =
+            DependencyProperty.Register("cntAllowOrderDropRow", typeof(bool), typeof(ceDataGrid), new UIPropertyMetadata(false));
+        public bool cntAllowOrderDropRow
+        {
+            get { return (bool)base.GetValue(cntAllowOrderDropRowProperty); }
+            set { SetValue(cntAllowOrderDropRowProperty, value); }
         }
 
         public static DependencyProperty cntColSetColumnEditProperty =
@@ -618,26 +632,12 @@ namespace Wpf256.CustomControls
             add { AddHandler(DataGridCellValueEvent, value); }
             remove { RemoveHandler(DataGridCellValueEvent, value); }
         }
-        public static readonly RoutedEvent DataGridRowDeleteEvent = EventManager.RegisterRoutedEvent("DataGridRowDelete", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(ceDataGrid));
-        public event RoutedEventHandler DataGridRowDelete
-        {
-            add { AddHandler(DataGridRowDeleteEvent, value); }
-            remove { RemoveHandler(DataGridRowDeleteEvent, value); }
-        }
         public static readonly RoutedEvent DataGridCellValidEvent = EventManager.RegisterRoutedEvent("DataGridCellValid", RoutingStrategy.Bubble,
             typeof(RoutedEventHandler), typeof(ceDataGrid));
         public event RoutedEventHandler DataGridCellValid
         {
             add { AddHandler(DataGridCellValidEvent, value); }
             remove { RemoveHandler(DataGridCellValidEvent, value); }
-        }
-        public static readonly RoutedEvent DataGridRowMoveEvent = EventManager.RegisterRoutedEvent("DataGridRowMove", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(ceDataGrid));
-        public event RoutedEventHandler DataGridRowMove
-        {
-            add { AddHandler(DataGridRowMoveEvent, value); }
-            remove { RemoveHandler(DataGridRowMoveEvent, value); }
         }
         #endregion
         public ceDataGrid()
@@ -717,7 +717,7 @@ namespace Wpf256.CustomControls
                 return;
             if (currRowIndex == prevRowIndex)
                 return;
-            RowMove();
+            RowDrop();
         }
         #endregion
 
@@ -747,6 +747,23 @@ namespace Wpf256.CustomControls
                     }
                     if (rowError != "")
                         CustomControls.TaskDialog.ShowWarning("ESTE RENGLON ES INVALIDO", rowError);
+                    else
+                    {
+                        if (cntCanUserDuplicateRow)
+                        {
+                            DependencyObject dep = (DependencyObject)e.OriginalSource;
+                            while ((dep != null) & !(dep is DataGridRowHeader) & !(dep is DataGridCell))
+                            {
+                                dep = VisualTreeHelper.GetParent(dep);
+                            }
+                            if (dep == null)
+                                return;
+                            if (dep is DataGridRowHeader)
+                            {
+                                RowDuplicate(obj);
+                            }
+                        }
+                    }
                 }
             }
             catch { }
@@ -1056,7 +1073,11 @@ namespace Wpf256.CustomControls
                             //esto lo utilizo en la grilla de los archivos adjuntos
                             if (IsExistNewRow || !CanUserAddRows)
                             {
-                                RaiseEvent(new RoutedEventArgs(DataGridRowDeleteEvent));
+                                if (CustomControls.TaskDialog.ShowNoYes("DESEA ELIMINAR ESTE RENGLON") == MessageBoxResult.Yes)
+                                {
+                                    Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
+                                    var.DeleteItemList(obj, SelectedIndex);
+                                }
                             }
                             else
                             {
@@ -1091,8 +1112,8 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
-        #region RowMove
-        private void RowMove()
+        #region RowDrop
+        private void RowDrop()
         {
             if (currRowIndex == Items.Count - 1)
             {
@@ -1106,11 +1127,38 @@ namespace Wpf256.CustomControls
                     Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
                     if (obj != null)
                     {
-                        RaiseEvent(new RoutedEventArgs(DataGridRowMoveEvent));
+                        Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
+                        var.DropItemList(obj, prevRowIndex, currRowIndex);
+                        if (cntAllowOrderDropRow)
+                        {
+                            for (int i = 0; i < Items.Count; i++)
+                            {
+                                obj = (Edl256.dgRow)Items[i];
+                                obj.OrdNum = i;
+                            }
+                        }
                     }
                 }
                 catch { }
             }
+        }
+        #endregion
+
+        #region RowDuplicate
+        private void RowDuplicate(Edl256.dgRow obj)
+        {
+            try
+            {
+                if (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update)
+                {
+                    if (CustomControls.TaskDialog.ShowNoYes("DESEA DUPLICAR ESTE RENGLON") == MessageBoxResult.Yes)
+                    {
+                        Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
+                        var.DuplicateItemList(obj);
+                    }
+                }
+            }
+            catch { }
         }
         #endregion
     }

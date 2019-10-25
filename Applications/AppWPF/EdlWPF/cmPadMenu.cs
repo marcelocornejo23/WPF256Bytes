@@ -16,7 +16,6 @@ namespace EdlWPF
     {
         public int PadID { get; set; }
         public string Icon { get; set; }
-        public int OrdNum { get; set; }
 
         #region Validation Unique
         private string _name;

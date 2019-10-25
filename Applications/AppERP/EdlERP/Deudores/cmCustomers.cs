@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Edl256;
 
 namespace EdlERP
 {
@@ -488,14 +489,60 @@ namespace EdlERP
         }
         #endregion
 
-        //#region RowMove
-        //public override void RowMove(int PrevIndex, int CurrIndex)
-        //{
-        //    //EdlERP.Deudores.dgFacTypesEnt objRow = FacTypes[PrevIndex];
-        //    //FacTypes.RemoveAt(PrevIndex);
-        //    //FacTypes.Insert(CurrIndex, objRow);
-        //}
-        //#endregion
+        #region DeleteItemList
+        public override void DeleteItemList(dgRow oRow, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgSubAccount":
+                    SubAccounts.RemoveAt(currIndex);
+                    break;
+                case "dgFacTypesEnt":
+                    FacTypes.RemoveAt(currIndex);
+                    break;
+                case "dgAdmDocCust":
+                    AdmDocs.RemoveAt(currIndex);
+                    break;
+                case "dgPercepcionesIBCust":
+                    PercepcionesIB.RemoveAt(currIndex);
+                    break;
+                case "dgTaxes":
+                    Taxes.RemoveAt(currIndex);
+                    break;
+                case "dgEntityContact":
+                    Notifications.RemoveAt(currIndex);
+                    break;
+            }
+        }
+        #endregion
+
+        #region DuplicateItemList
+        public override void DuplicateItemList(Edl256.dgRow oRow)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgFacTypesEnt":
+                    FacTypes.Add((EdlERP.Deudores.dgFacTypesEnt)oRow);
+                    break;
+            }
+        }
+        #endregion
+
+        #region DropItemList
+        public override void DropItemList(dgRow oRow, int prevIndex, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgFacTypesEnt":
+                    FacTypes.RemoveAt(prevIndex);
+                    FacTypes.Insert(currIndex, (EdlERP.Deudores.dgFacTypesEnt)oRow);
+                    break;
+            }
+        }
+        #endregion
     }
     #endregion
 

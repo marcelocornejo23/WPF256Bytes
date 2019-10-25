@@ -331,6 +331,7 @@ namespace BrlDRO
                     EdlDRO.Deudores.dgFacTypesEnt oEntity = new EdlDRO.Deudores.dgFacTypesEnt();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                     oEntity.FacTypeID = Bdl256.fnHelper.ConvertToInt32(dr["FacTypeID"]);
+                    oEntity.FacItemID = Bdl256.fnHelper.ConvertToInt32(dr["FacItemID"]);
                     oEntity.FacTypeName = dr["FacTypeName"].ToString().Trim();
                     oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);

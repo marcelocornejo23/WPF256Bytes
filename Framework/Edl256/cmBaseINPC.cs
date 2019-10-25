@@ -110,6 +110,9 @@ namespace Edl256
         public virtual void ItemsList() { }
         public virtual void ResetList() { }
         public virtual void RemoveInvalidItems() { }
+        public virtual void DeleteItemList(Edl256.dgRow oRow, int currIndex) { }
+        public virtual void DuplicateItemList(Edl256.dgRow oRow) { }
+        public virtual void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex) { }
         #endregion
 
         public bool IsFormEditing;

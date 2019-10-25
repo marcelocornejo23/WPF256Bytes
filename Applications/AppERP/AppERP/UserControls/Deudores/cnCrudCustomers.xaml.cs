@@ -166,30 +166,6 @@ namespace AppERP
         }
         #endregion
 
-        #region dtg_RowDelete
-        private void dtgSubAccounts_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
-            obj.SubAccounts.RemoveAt(dtgSubAccounts.SelectedIndex);
-        }
-        private void dtgFacTypes_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
-            obj.FacTypes.RemoveAt(dtgFacTypes.SelectedIndex);
-        }
-        private void dtgTaxes_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
-            obj.Taxes.RemoveAt(dtgTaxes.SelectedIndex);
-        }
-        private void dtgEmails_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
-            DataGrid dtg = (DataGrid)sender;
-            obj.Notifications[dtgAppEmails.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
-        }
-        #endregion
-
         #region dtgFacTypes_RowDetailsVisibilityChanged
         private void dtgFacTypes_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
@@ -211,20 +187,6 @@ namespace AppERP
                 Wpf256.ControlsHelper.SetCtrEnabled(FormAction, !dgp.IsReadOnly, ctrl, ctrEn);
             }
             dgp.IsReadOnly = dgp.RowDetailVisible;
-        }
-        #endregion
-
-        #region dtgFacTypes_DataGridRowMove
-        private void dtgFacTypes_DataGridRowMove(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
-                EdlERP.Deudores.dgFacTypesEnt objRow = obj.FacTypes[dtgFacTypes.prevRowIndex];
-                obj.FacTypes.RemoveAt(dtgFacTypes.prevRowIndex);
-                obj.FacTypes.Insert(dtgFacTypes.currRowIndex, objRow);
-            }
-            catch { }
         }
         #endregion
 

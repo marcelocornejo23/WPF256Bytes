@@ -312,6 +312,7 @@ namespace BrlDRO
                     EdlDRO.Acreedores.dgFacTypesEnt oEntity = new EdlDRO.Acreedores.dgFacTypesEnt();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                     oEntity.FacTypeID = Bdl256.fnHelper.ConvertToInt32(dr["FacTypeID"]);
+                    oEntity.FacItemID = Bdl256.fnHelper.ConvertToInt32(dr["FacItemID"]);
                     oEntity.FacTypeName = dr["FacTypeName"].ToString().Trim();
                     oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
@@ -320,10 +321,10 @@ namespace BrlDRO
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
 
                     #region Drogueria
-                    //oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
-                    //oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
-                    //oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
-                    //oEntity.UniPrice = Bdl256.fnHelper.ConvertToBool(dr["UniPrice"]);
+                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
+                    oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
+                    oEntity.UniPrice = Bdl256.fnHelper.ConvertToBool(dr["UniPrice"]);
                     #endregion
 
                     #region FacCommercial
@@ -343,8 +344,8 @@ namespace BrlDRO
                     #endregion
 
                     #region DroCommercial
-                    //oEntity.Discount3 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount3"]);
-                    //oEntity.Discount4 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount4"]);
+                    oEntity.Discount3 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount3"]);
+                    oEntity.Discount4 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount4"]);
                     #endregion
 
                     #region FacAccounting

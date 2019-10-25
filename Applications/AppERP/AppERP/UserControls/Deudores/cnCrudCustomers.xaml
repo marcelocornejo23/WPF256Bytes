@@ -205,7 +205,6 @@
                     Width="359" Height="120" Margin="149,0,0,0" 
                     cntBorderThickness="1,0,1,0"  cntCornerRadius="0"
                     CanUserAddRows="True" CanUserDeleteRows="True"
-                    DataGridRowDelete="dtgEmails_DataGridRowDelete" 
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <cc:dgTemplateColumn Header="EMAIL" Width="294">
@@ -376,15 +375,14 @@
                         Style="{DynamicResource LbvTextBlockStyle}"/>
 
                     <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
-                        cntCanUserDropRow="true"
+                        cntCanUserDropRow="true" cntAllowOrderDropRow="true"
+                        cntCanUserDuplicateRow="true"
                         Margin="10,10,10,10" cntIsRequired="False" 
                         Width="460" MinHeight="80" MaxHeight="245"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
-                        DataGridRowDelete="dtgFacTypes_DataGridRowDelete"
                         MouseDoubleClick="dtgFacTypes_MouseDoubleClick"
                         MouseRightButtonDown="dtgFacTypes_MouseRightButtonDown"
-                        DataGridRowMove="dtgFacTypes_DataGridRowMove"
                         RowDetailsTemplate="{StaticResource erpSFacTypeTemplate}" 
                         RowDetailsVisibilityMode="Collapsed"
                         RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged"                                     
@@ -426,7 +424,6 @@
                             Margin="10,10,10,10" cntIsRequired="False"
                             Width="460" Height="80" 
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS SUBCUENTAS"  
-                            DataGridRowDelete="dtgSubAccounts_DataGridRowDelete"
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="SUBCUENTA" Width="210" IsReadOnly="False">
@@ -569,7 +566,6 @@
                             Margin="10,10,10,10" cntIsRequired="False"
                             Width="400" Height="80" 
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE IMPUESTOS"  
-                            DataGridRowDelete="dtgTaxes_DataGridRowDelete"                                    
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="OTROS IMPUESTOS - RETENCIONES" Width="323" IsReadOnly="False">

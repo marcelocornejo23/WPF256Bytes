@@ -667,8 +667,6 @@ namespace EdlERP.Finanzas
     public class dgCashsBook : Edl256.dgDocDetail
     {
         public string DocTyp;
-        public int OrdNum;
-
         private int _tbankid;
         private int _cashid;
         private decimal _amount;

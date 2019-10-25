@@ -70,6 +70,7 @@ namespace EdlDRO.Acreedores
     {
         #region Fields
         private int _factypeid;
+        private int _facitemid;
         private string _factypename;
         private string _description;
         private int _invtypeid;
@@ -78,6 +79,11 @@ namespace EdlDRO.Acreedores
         #endregion
 
         #region Properties
+        public int FacItemID
+        {
+            get { return _facitemid; }
+            set { _facitemid = value; RaisePropertyChanged("FacItemID"); }
+        }
         public string FacTypeName
         {
             get { return _factypename; }

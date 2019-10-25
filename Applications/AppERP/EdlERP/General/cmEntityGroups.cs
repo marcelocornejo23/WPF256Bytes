@@ -54,7 +54,6 @@ namespace EdlERP
         private string _entityname;
         private bool? _include;
         private bool? _exclude;
-        public int OrdNum;
 
         #region Properties
         public string EntityName
