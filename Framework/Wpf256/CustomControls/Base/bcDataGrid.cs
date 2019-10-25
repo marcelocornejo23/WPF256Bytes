@@ -1091,7 +1091,6 @@ namespace Wpf256.CustomControls
                                         Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
                                         var.DeleteItemList(obj, SelectedIndex);
                                     }
-
                                 }
                             }
                             else

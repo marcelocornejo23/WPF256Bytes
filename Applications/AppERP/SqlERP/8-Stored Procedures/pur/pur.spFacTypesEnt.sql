@@ -105,7 +105,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.EntityID,a.FacTypeID,FacTypeName=isnull(b.Name,''),a.Description,
+		Select a.EntityID,a.FacTypeID,FacTypeName=isnull(b.Name,''),
+			a.FacItemID,a.Description,
 			Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
 			a.IsDefault,a.OrdNum,b.InvTypeID,
 			b.FacComID,b.FacComRO,d.PayTypeID,d.PayMethID,d.DaysVal,d.DaysExp,d.DiscExp,
@@ -159,9 +160,10 @@ Begin
 					OrdNum=x.OrdNum,UpdUser=@UserLog,UpdDate=getdate()
 				From [pur].[FacTypesEnt] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (FacTypeID int,Description varchar(30),
-						Active bit,IsDefault bit,OrdNum tinyint) x
-				Where a.EntityID=@EntityID and a.FacTypeID=x.FacTypeID
+					With (FacTypeID int,FacItemID int,Description varchar(30),
+						Active bit,IsDefault bit,OrdNum int) x
+				Where a.EntityID=@EntityID 
+					and a.FacTypeID=x.FacTypeID and a.FacItemID=x.FacItemID
 			Insert Into [pur].[FacTypesEnt]
 				(EntityID,FacTypeID,Description,Active,IsDefault,OrdNum,UpdUser)
 				Select @EntityID,x.FacTypeID,x.Description,x.Active,x.IsDefault,
