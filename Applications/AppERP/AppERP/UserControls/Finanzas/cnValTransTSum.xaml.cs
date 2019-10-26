@@ -46,7 +46,7 @@ namespace AppERP
         }
         #endregion
 
-        #region dtgDetail_RowDelete
+        #region dtgDetail_DataGridRowDelete
         private void dtgDetail_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;

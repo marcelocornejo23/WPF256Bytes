@@ -134,7 +134,7 @@ namespace EdlERP.Finanzas
         {
             get
             {
-                return TypeID.ToString()+"*"+TBankID.ToString()+"*"+IsDebit.ToString()+"*"+BankDate.ToString();
+                return TypeID.ToString() + "*" + TBankID.ToString() + "*" + IsDebit.ToString() + "*" + BankDate.ToString();
             }
         }
         #endregion
@@ -444,7 +444,7 @@ namespace EdlERP.Finanzas
         private string _ttypename;
         private string _accountid;
         private string _accountname;
-        private string _note="";
+        private string _note = "";
 
         #region Properties
         public int TBankID
@@ -1266,6 +1266,40 @@ namespace EdlERP.Finanzas
         }
         #endregion
 
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgBankBSumm":
+                    BankBSumm.RemoveAt(currIndex);
+                    break;
+                case "dgChecTSumm":
+                    ChecTSumm.RemoveAt(currIndex);
+                    break;
+                case "dgChecPSumm":
+                    ChecPSumm.RemoveAt(currIndex);
+                    break;
+                case "dgTranTSumm":
+                    TranTSumm.RemoveAt(currIndex);
+                    break;
+                case "dgTranPSumm":
+                    TranPSumm.RemoveAt(currIndex);
+                    break;
+                case "dgTranFSumm":
+                    TranFSumm.RemoveAt(currIndex);
+                    break;
+                case "dgCashsSumm":
+                    CashsSumm.RemoveAt(currIndex);
+                    break;
+                case "dgExpenSumm":
+                    ExpenSumm.RemoveAt(currIndex);
+                    break;
+            }
+        }
+        #endregion
+
         #region SetCashs
         public void SetCashs(dgCashsSumm obj)
         {
@@ -1445,7 +1479,7 @@ namespace EdlERP.Finanzas
         public void SetTranT(dgTranTSumm obj)
         {
             obj.BankID = BankID;
-            if(String.IsNullOrEmpty(obj.Note))
+            if (String.IsNullOrEmpty(obj.Note))
             {
                 obj.Note = "";
             }
@@ -1471,7 +1505,7 @@ namespace EdlERP.Finanzas
         #region BankBRemove
         public void BankBRemove(int TBankID, int Item)
         {
-            var toRemove = BankBSumm.Where(x => x.TBankID == TBankID & x.Item==Item).ToList();
+            var toRemove = BankBSumm.Where(x => x.TBankID == TBankID & x.Item == Item).ToList();
             foreach (var item in toRemove)
                 BankBSumm.Remove(item);
         }
@@ -1508,7 +1542,7 @@ namespace EdlERP.Finanzas
             List<enTaxBook> oValBook = new List<enTaxBook>();
             foreach (dgBankBSumm item in BankBSumm)
             {
-                switch(item.TypeID)
+                switch (item.TypeID)
                 {
                     case 1:
                     case 5:
@@ -1606,12 +1640,13 @@ namespace EdlERP.Finanzas
                     break;
                 }
             }
-            if(index==-1)
+            if (index == -1)
             {
-                oValBook.Add(new enTaxBook() {
-                    AccountID=AccDebID,
-                    AccountName=AccDebName,
-                    IsDebit=true
+                oValBook.Add(new enTaxBook()
+                {
+                    AccountID = AccDebID,
+                    AccountName = AccDebName,
+                    IsDebit = true
                 });
                 index = oValBook.Count - 1;
             }

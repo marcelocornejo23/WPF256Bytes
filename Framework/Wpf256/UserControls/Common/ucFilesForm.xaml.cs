@@ -270,8 +270,8 @@ namespace Wpf256
         }
         #endregion
 
-        #region dtgParent_DataGridCustomRowDelete
-        private void dtgParent_DataGridCustomRowDelete(object sender, RoutedEventArgs e)
+        #region dtgParent_DataGridRowDelete
+        private void dtgParent_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             if (_oPermission.IsEnabledD)
             {
@@ -279,7 +279,6 @@ namespace Wpf256
                     oAttachmentFile.Files.RemoveAt(dtgParent.SelectedIndex);
                 else
                     oAttachmentFile.Files[dtgParent.SelectedIndex].FlagDelete = !oAttachmentFile.Files[dtgParent.SelectedIndex].FlagDelete;
-                dtgParent.IsCustomDeleteRow = false;
             }
             else
             {

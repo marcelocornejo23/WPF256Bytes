@@ -48,7 +48,7 @@ namespace AppERP
         }
         #endregion
 
-        #region  dtgCities_RowDelete
+        #region dtgCities_DataGridRowDelete
         private void dtgCities_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             EdlERP.cmCrudSupplierGroup obj = (EdlERP.cmCrudSupplierGroup)this.DataContext;

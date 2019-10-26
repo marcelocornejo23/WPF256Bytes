@@ -46,15 +46,6 @@ namespace AppERP
         }
         #endregion
 
-        #region dtgDetail_RowDelete
-        private void dtgDetail_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
-            obj.ChecPBook.RemoveAt(dtgDetail.SelectedIndex);
-            obj.ItemsList();
-        }
-        #endregion
-
         #region dtgDetail_DataGridCellValue
         private void DtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
         {

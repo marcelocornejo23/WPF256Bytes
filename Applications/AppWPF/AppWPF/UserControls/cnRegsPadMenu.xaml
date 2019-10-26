@@ -17,8 +17,8 @@
         </Grid.RowDefinitions>
 
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1" Margin="10,0,10,0"
-            Width="445" Height="200" 
-            DataGridCustomRowDelete="dtgParent_DataGridCustomRowDelete"
+            Width="445" Height="200" cntCustomRowDelete="True"
+            DataGridRowDelete="dtgParent_DataGridRowDelete"
             MouseDoubleClick="dtgParent_MouseDoubleClick" 
             MouseRightButtonUp="dtgParent_MouseRightButtonUp"                       
             Style="{DynamicResource DataGridEditErrorStyle}">

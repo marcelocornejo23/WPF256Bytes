@@ -32,7 +32,8 @@
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1"
            Width="720" Height="80" Margin="5,5,5,5" 
             CanUserAddRows="False" CanUserResizeColumns="True"
-            DataGridCustomRowDelete="dtgParent_DataGridCustomRowDelete"
+            cntCustomRowDelete="True"
+            DataGridRowDelete="dtgParent_DataGridRowDelete"
             SelectionChanged="dtgParent_SelectionChanged"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>

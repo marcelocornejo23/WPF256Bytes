@@ -20,7 +20,6 @@
             cntIsRequired="False" cntValidate="True"
             cntDescription="TRANSFERENCIAS EMITIDAS"
             UniqueErrorMsg="LOS TRANSFERENCIAS NO PUEDEN REPETIRSE"
-            DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <cc:dgTemplateColumn Header="BANCO" Width="140" IsReadOnly="False">

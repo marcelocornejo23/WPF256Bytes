@@ -20,6 +20,7 @@
             Width="465" Height="100" cntIsRequired="False"
             DataGridCellValue="DtgDetail_DataGridCellValue"
             DataGridBeginEdit="DtgDetail_DataGridBeginEdit"
+            cntCustomRowDelete="True"
             DataGridRowDelete="dtgDetail_DataGridRowDelete"
             CanUserAddRows="True" CanUserDeleteRows="True"  
             Style="{DynamicResource DataGridEditErrorStyle}">

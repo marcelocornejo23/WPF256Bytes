@@ -1134,6 +1134,34 @@ namespace EdlERP.Finanzas
         }
         #endregion
 
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgChecTBook":
+                    ChecTBook.RemoveAt(currIndex);
+                    break;
+                case "dgChecPBook":
+                    ChecPBook.RemoveAt(currIndex);
+                    break;
+                case "dgTranTBook":
+                    TranTBook.RemoveAt(currIndex);
+                    break;
+                case "dgTranPBook":
+                    TranPBook.RemoveAt(currIndex);
+                    break;
+                case "dgCashsBook":
+                    CashsBook.RemoveAt(currIndex);
+                    break;
+                case "dgTaxesBook":
+                    TaxesBook.RemoveAt(currIndex);
+                    break;
+            }
+        }
+        #endregion
+
         #region ValidLocked
         public override string ValidLocked()
         {

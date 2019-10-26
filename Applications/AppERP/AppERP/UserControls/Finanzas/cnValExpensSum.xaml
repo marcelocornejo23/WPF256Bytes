@@ -20,7 +20,6 @@
             Width="465" Height="100" cntIsRequired="False"
             UniqueErrorMsg="LOS CHEQUES NO PUEDEN REPETIRSE"
             DataGridCellValue="dtgDetail_DataGridCellValue"    
-            DataGridRowDelete="dtgDetail_DataGridRowDelete"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding BExpName}" 

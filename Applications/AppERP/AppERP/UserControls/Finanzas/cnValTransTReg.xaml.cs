@@ -45,14 +45,5 @@ namespace AppERP
             dtgDetail.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
         }
         #endregion
-
-        #region dtgDetail_RowDelete
-        private void dtgDetail_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
-            obj.TranTBook.RemoveAt(dtgDetail.SelectedIndex);
-            obj.ItemsList();
-        }
-        #endregion
     }
 }

@@ -72,14 +72,5 @@ namespace AppERP
             //}
         }
         #endregion
-
-        #region dtgDetail_RowDelete
-        private void dtgDetail_DataGridRowDelete(object sender, RoutedEventArgs e)
-        {
-            //EdlERP.Deudores.cmDocInvDes objDoc = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
-            //objDoc.Detail.RemoveAt(dtgParent.SelectedIndex);
-            //objDoc.ItemsList();
-        }
-        #endregion
     }
 }

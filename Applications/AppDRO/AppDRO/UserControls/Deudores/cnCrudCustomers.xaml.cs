@@ -208,13 +208,12 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgEmails_DataGridCustomRowDelete
-        private void dtgEmails_DataGridCustomRowDelete(object sender, RoutedEventArgs e)
+        #region dtgEmails_DataGridRowDelete
+        private void dtgEmails_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
             Wpf256.CustomControls.ceDataGrid dtg = (Wpf256.CustomControls.ceDataGrid)sender;
             obj.Notifications[dtgNotifications.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
-            dtg.IsCustomDeleteRow = true;
         }
         #endregion
 

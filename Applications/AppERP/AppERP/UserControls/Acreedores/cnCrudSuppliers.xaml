@@ -135,7 +135,8 @@
                     Width="359" Height="120" Margin="149,0,0,0" 
                     cntBorderThickness="1,0,1,0"  cntCornerRadius="0"
                     CanUserAddRows="True" CanUserDeleteRows="True"
-                    DataGridCustomRowDelete="dtgEmails_DataGridCustomRowDelete" 
+                    cntCustomRowDelete="True"
+                    DataGridRowDelete="dtgEmails_DataGridRowDelete" 
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <cc:dgTemplateColumn Header="EMAIL" Width="294">

@@ -205,7 +205,8 @@
                     Width="359" Height="120" Margin="149,0,0,0" 
                     cntBorderThickness="1,0,1,0"  cntCornerRadius="0"
                     CanUserAddRows="True" CanUserDeleteRows="True"
-                    DataGridCustomRowDelete="dtgEmails_DataGridCustomRowDelete" 
+                    cntCustomRowDelete="True"
+                    DataGridRowDelete="dtgEmails_DataGridRowDelete" 
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <cc:dgTemplateColumn Header="EMAIL" Width="294">
@@ -374,14 +375,16 @@
                         Key="Nombre:" valWidth="270"
                         valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-
+                    
+                    <!--MouseDoubleClick="dtgFacTypes_MouseDoubleClick"-->
+                    
                     <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
                         cntCanUserDropRow="true" cntCanUserDuplicateRow="true"
                         Margin="10,10,10,10" cntIsRequired="False" 
                         Width="460" MinHeight="80" MaxHeight="245"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
-                        MouseDoubleClick="dtgFacTypes_MouseDoubleClick"
+
                         MouseRightButtonDown="dtgFacTypes_MouseRightButtonDown"
                         RowDetailsTemplate="{StaticResource erpSFacTypeTemplate}" 
                         RowDetailsVisibilityMode="Collapsed"

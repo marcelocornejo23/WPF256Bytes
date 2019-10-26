@@ -59,6 +59,7 @@
         <cc:ceDataGrid x:Name="dtgEntities" Grid.Row="2" Margin="10,10,10,0"
             Width="697" Height="80" cntIsRequired="False"
             MouseDoubleClick="dtgEntities_MouseDoubleClick"
+            cntCustomRowDelete="True"
             DataGridRowDelete="dtgEntities_DataGridRowDelete"
             DataGridCellValue="dtgEntities_DataGridCellValue"                       
             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -96,6 +97,7 @@
         <cc:ceDataGrid x:Name="dtgLaboratories" Grid.Row="3" Margin="10,10,10,0"
             Width="697" Height="80" cntIsRequired="False"
             MouseDoubleClick="dtgLaboratories_MouseDoubleClick"
+            cntCustomRowDelete="True"
             DataGridRowDelete="dtgLaboratories_DataGridRowDelete"
             DataGridCellValue="dtgLaboratories_DataGridCellValue"
             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -133,6 +135,7 @@
         <cc:ceDataGrid x:Name="dtgDrugs" Grid.Row="4" Margin="10,10,10,0"
             Width="697" Height="80" cntIsRequired="False"
             MouseDoubleClick="dtgDrugs_MouseDoubleClick"
+            cntCustomRowDelete="True"
             DataGridRowDelete="dtgDrugs_DataGridRowDelete"
             DataGridCellValue="dtgDrugs_DataGridCellValue"
             Style="{DynamicResource DataGridEditErrorStyle}">

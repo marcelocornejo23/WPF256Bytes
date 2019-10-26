@@ -164,7 +164,7 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgEntities_RowDelete
+        #region dtgEntities_DataGridRowDelete
         private void dtgEntities_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmCrudProductGroup obj = (EdlDRO.cmCrudProductGroup)_oEntContext;
@@ -226,7 +226,7 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgLaboratories_RowDelete
+        #region dtgLaboratories_DataGridRowDelete
         private void dtgLaboratories_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmCrudProductGroup obj = (EdlDRO.cmCrudProductGroup)_oEntContext;
@@ -288,7 +288,7 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgDrugs_RowDelete
+        #region dtgDrugs_DataGridRowDelete
         private void dtgDrugs_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmCrudProductGroup obj = (EdlDRO.cmCrudProductGroup)_oEntContext;

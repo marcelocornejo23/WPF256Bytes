@@ -526,9 +526,15 @@ namespace Wpf256.CustomControls
         public bool RowDetailVisible;
         private int prevRowIndex = -1;
         private int currRowIndex = -1;
-        public bool IsCustomDeleteRow;
 
         #region Properties
+        public static DependencyProperty cntCustomRowDeleteProperty =
+            DependencyProperty.Register("cntCustomRowDelete", typeof(bool), typeof(ceDataGrid), new UIPropertyMetadata(false));
+        public bool cntCustomRowDelete
+        {
+            get { return (bool)base.GetValue(cntCustomRowDeleteProperty); }
+            set { SetValue(cntCustomRowDeleteProperty, value); }
+        }
         public static DependencyProperty cntCanUserDropRowProperty =
             DependencyProperty.Register("cntCanUserDropRow", typeof(bool), typeof(ceDataGrid), new UIPropertyMetadata(false));
         public bool cntCanUserDropRow
@@ -605,12 +611,12 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region RoutedEvents
-        public static readonly RoutedEvent DataGridCustomRowDeleteEvent = EventManager.RegisterRoutedEvent("DataGridCustomRowDelete", RoutingStrategy.Bubble,
+        public static readonly RoutedEvent DataGridRowDeleteEvent = EventManager.RegisterRoutedEvent("DataGridRowDelete", RoutingStrategy.Bubble,
             typeof(RoutedEventHandler), typeof(ceDataGrid));
-        public event RoutedEventHandler DataGridCustomRowDelete
+        public event RoutedEventHandler DataGridRowDelete
         {
-            add { AddHandler(DataGridCustomRowDeleteEvent, value); }
-            remove { RemoveHandler(DataGridCustomRowDeleteEvent, value); }
+            add { AddHandler(DataGridRowDeleteEvent, value); }
+            remove { RemoveHandler(DataGridRowDeleteEvent, value); }
         }
         public static readonly RoutedEvent DataGridAddRowValEvent = EventManager.RegisterRoutedEvent("DataGridAddRowVal", RoutingStrategy.Bubble,
             typeof(RoutedEventHandler), typeof(ceDataGrid));
@@ -720,7 +726,7 @@ namespace Wpf256.CustomControls
         {
             if (prevRowIndex < 0)
                 return;
-            currRowIndex=GetDataGridItemCurrentRowIndex(e.GetPosition);
+            currRowIndex = GetDataGridItemCurrentRowIndex(e.GetPosition);
             if (currRowIndex < 0)
                 return;
             if (currRowIndex == prevRowIndex)
@@ -1084,9 +1090,9 @@ namespace Wpf256.CustomControls
                                 if (CustomControls.TaskDialog.ShowNoYes("DESEA ELIMINAR ESTE RENGLON") == MessageBoxResult.Yes)
                                 {
                                     // se ucFilesForm donde se marca para eliminar pero luego en otro poceso se borra
-                                    IsCustomDeleteRow = false;
-                                    RaiseEvent(new RoutedEventArgs(DataGridCustomRowDeleteEvent));
-                                    if (!IsCustomDeleteRow)
+                                    if (cntCustomRowDelete)
+                                        RaiseEvent(new RoutedEventArgs(DataGridRowDeleteEvent));
+                                    else
                                     {
                                         Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
                                         var.DeleteItemList(obj, SelectedIndex);
@@ -1101,7 +1107,8 @@ namespace Wpf256.CustomControls
                         }
                     }
                 }
-                catch (Exception e) {
+                catch (Exception e)
+                {
                     string pupo = e.Message;
                 }
 

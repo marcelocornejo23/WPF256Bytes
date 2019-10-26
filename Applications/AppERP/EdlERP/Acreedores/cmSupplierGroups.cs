@@ -36,13 +36,6 @@ namespace EdlERP
             if (Cities != null) Cities.Clear();
         }
         #endregion
-
-        #region DeleteItemList
-        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
-        {
-            Cities.RemoveAt(currIndex);
-        }
-        #endregion
     }
     #endregion
 }

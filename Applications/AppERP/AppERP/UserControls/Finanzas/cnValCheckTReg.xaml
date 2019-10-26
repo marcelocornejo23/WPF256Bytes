@@ -20,7 +20,6 @@
             cntIsRequired="False" cntValidate="True"
             UniqueErrorMsg="LOS CHEQUES NO PUEDEN REPETIRSE"
             cntDescription="CHEQUES RECIBIDOS" CanUserAddRows="False"
-            DataGridRowDelete="dtgDetail_DataGridRowDelete" 
             DataGridCellValue="DtgDetail_DataGridCellValue"
             DataGridCellValid="DtgDetail_DataGridCellValid"
             Style="{DynamicResource DataGridEditErrorStyle}">

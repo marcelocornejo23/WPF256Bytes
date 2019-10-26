@@ -18,6 +18,7 @@
         <cc:ceDataGrid x:Name="dtgCities" Grid.Row="0" 
             Width="697" Height="80" cntIsRequired="False"
             MouseDoubleClick="dtgCities_MouseDoubleClick"
+            cntCustomRowDelete="True"
             DataGridRowDelete="dtgCities_DataGridRowDelete"
             DataGridCellValue="dtgCities_DataGridCellValue"
             Style="{DynamicResource DataGridEditErrorStyle}">
