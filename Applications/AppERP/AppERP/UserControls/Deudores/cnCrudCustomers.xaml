@@ -381,7 +381,7 @@
                     <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
                         cntCanUserDropRow="true" cntCanUserDuplicateRow="true"
                         Margin="10,10,10,10" cntIsRequired="False" 
-                        Width="460" MinHeight="80" MaxHeight="245"
+                        Width="460" MinHeight="80" MaxHeight="245" RowHeaderWidth="30"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
 

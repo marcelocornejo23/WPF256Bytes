@@ -679,17 +679,30 @@ namespace Wpf256.CustomControls
         private void OnPreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             prevRowIndex = GetDataGridItemCurrentRowIndex(e.GetPosition);
-            if (prevRowIndex < 0)
-                return;
-            SelectedIndex = prevRowIndex;
-            Edl256.dgRow obj = Items[prevRowIndex] as Edl256.dgRow;
-            if (obj == null)
-                return;
-            DragDropEffects dragdropeffects = DragDropEffects.Move;
-            if (DragDrop.DoDragDrop(this, obj, dragdropeffects)
-                                != DragDropEffects.None)
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridRowHeader) & !(dep is DataGridCell))
             {
-                SelectedItem = obj;
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep != null && dep is DataGridRowHeader)
+            {
+                //anula el comportamiento de mouseleftbuttondown para que pueda
+                //ejecutarse MouseDoubleClick cuando se quiere eliminar un registro
+            }
+            else
+            {
+                if (prevRowIndex < 0)
+                    return;
+                SelectedIndex = prevRowIndex;
+                Edl256.dgRow obj = Items[prevRowIndex] as Edl256.dgRow;
+                if (obj == null)
+                    return;
+                DragDropEffects dragdropeffects = DragDropEffects.Move;
+                if (DragDrop.DoDragDrop(this, obj, dragdropeffects)
+                                    != DragDropEffects.None)
+                {
+                    SelectedItem = obj;
+                }
             }
         }
         private int GetDataGridItemCurrentRowIndex(GetDragDropPosition pos)
@@ -715,6 +728,7 @@ namespace Wpf256.CustomControls
         }
         private bool IsTheMouseOnTargetRow(Visual theTarget, GetDragDropPosition pos)
         {
+            if (theTarget == null) return false;
             Rect posBounds = VisualTreeHelper.GetDescendantBounds(theTarget);
             Point theMousePos = pos((IInputElement)theTarget);
             return posBounds.Contains(theMousePos);
@@ -747,7 +761,10 @@ namespace Wpf256.CustomControls
         {
             try
             {
-                DataGridRow dgRow = (DataGridRow)ItemContainerGenerator.ContainerFromItem(CurrentItem);
+                currRowIndex = GetDataGridItemCurrentRowIndex(e.GetPosition);
+                if (currRowIndex < 0)
+                    return;
+                DataGridRow dgRow = DataGridHelper.GetRow(this, currRowIndex);
                 if (dgRow != null)
                 {
                     string rowError = Validation.GetHasError(dgRow) ? dgRow.ToolTip.ToString() : "";
@@ -943,7 +960,7 @@ namespace Wpf256.CustomControls
                         else
                         {
                             RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                                (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & (!OneRow || !IsReadOnly) ? "RowHeaderTemplateDelete" :
+                                (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & (!OneRow || !IsReadOnly) ? (cntCanUserDuplicateRow ? "RowHeaderTemplateDuplicate" : "RowHeaderTemplateDelete") :
                                 IsReadOnly ? "RowHeaderTemplateDefault" : "RowHeaderTemplateEditBegin";
                         }
                         break;
@@ -953,11 +970,11 @@ namespace Wpf256.CustomControls
                         break;
                     case "CellEditEnding":
                         RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                            (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
+                            (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & !OneRow ? (cntCanUserDuplicateRow ? "RowHeaderTemplateDuplicate" : "RowHeaderTemplateDelete") : "RowHeaderTemplateDefault";
                         break;
                     case "IsReadOnlyChanged":
                         RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                            (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & !OneRow ? "RowHeaderTemplateDelete" : "RowHeaderTemplateDefault";
+                            (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & !OneRow ? (cntCanUserDuplicateRow ? "RowHeaderTemplateDuplicate" : "RowHeaderTemplateDelete") : "RowHeaderTemplateDefault";
                         break;
                 }
             }
@@ -1048,7 +1065,8 @@ namespace Wpf256.CustomControls
             if (dep == null)
                 return;
             DataGridCell cell = DataGridHelper.GetSelectedCell(this);
-            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & dep is DataGridRowHeader)
+            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) 
+                & dep is DataGridRowHeader)
             {
                 RowDelete();
             }
@@ -1097,6 +1115,11 @@ namespace Wpf256.CustomControls
                                         Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
                                         var.DeleteItemList(obj, SelectedIndex);
                                         var.ItemsList();
+                                    }
+                                    for (int i = 0; i < Items.Count; i++)
+                                    {
+                                        obj = (Edl256.dgRow)Items[i];
+                                        obj.OrdNum = i;
                                     }
                                 }
                             }
@@ -1149,7 +1172,7 @@ namespace Wpf256.CustomControls
             {
                 try
                 {
-                    Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
+                    Edl256.dgRow obj = Items[prevRowIndex] as Edl256.dgRow;
                     if (obj != null)
                     {
                         Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
@@ -1180,10 +1203,50 @@ namespace Wpf256.CustomControls
                     {
                         Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
                         var.DuplicateItemList(obj);
+                        for (int i = 0; i < Items.Count; i++)
+                        {
+                            obj = (Edl256.dgRow)Items[i];
+                            obj.OrdNum = i;
+                        }
                     }
                 }
             }
             catch { }
+        }
+        #endregion
+    }
+
+    public class bcDataGridRowDetailsExpander: Expander
+    {
+        public bcDataGridRowDetailsExpander()
+        {
+            Expanded += OnExpanded;
+            Collapsed += OnCollapsed;
+        }
+
+        #region Expanded
+        private void OnExpanded(object sender, RoutedEventArgs e)
+        {
+            for (var vis = sender as Visual; vis != null; vis = VisualTreeHelper.GetParent(vis) as Visual)
+                if (vis is DataGridRow)
+                {
+                    var row = (DataGridRow)vis;
+                    row.DetailsVisibility = row.DetailsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+                    break;
+                }
+        }
+        #endregion
+
+        #region Collapsed
+        private void OnCollapsed(object sender, RoutedEventArgs e)
+        {
+            for (var vis = sender as Visual; vis != null; vis = VisualTreeHelper.GetParent(vis) as Visual)
+                if (vis is DataGridRow)
+                {
+                    var row = (DataGridRow)vis;
+                    row.DetailsVisibility = row.DetailsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+                    break;
+                }
         }
         #endregion
     }
