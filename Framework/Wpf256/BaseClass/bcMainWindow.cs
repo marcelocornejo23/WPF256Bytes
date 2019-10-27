@@ -84,6 +84,8 @@ namespace Wpf256
             Application.Current.Resources.MergedDictionaries.Add(currentResourceDictionary =
                 new ResourceDictionary { Source = new Uri(@"/Wpf256;component/Themes/Styles/StylesButton.xaml", UriKind.Relative) });
             Application.Current.Resources.MergedDictionaries.Add(currentResourceDictionary =
+                new ResourceDictionary { Source = new Uri(@"/Wpf256;component/Themes/Styles/StylesExpander.xaml", UriKind.Relative) });
+            Application.Current.Resources.MergedDictionaries.Add(currentResourceDictionary =
                 new ResourceDictionary { Source = new Uri(@"/Wpf256;component/Themes/Styles/StylesCheckBox.xaml", UriKind.Relative) });
             Application.Current.Resources.MergedDictionaries.Add(currentResourceDictionary =
                 new ResourceDictionary { Source = new Uri(@"/Wpf256;component/Themes/Styles/StylesComboBox.xaml", UriKind.Relative) });
