@@ -192,114 +192,96 @@ namespace Wpf256.CustomControls
         #region PreLoaded
         private void PreLoaded()
         {
-            if (DisplayMemberPath == "")
+            try
             {
-                SelectedValuePath = cboSelectedValuePath;
-                DisplayMemberPath = cboDisplayMemberPath;
-            }
-            string ctrlName = "";
-            cnParent = ControlsHelper.FindParentccLblBase(this);
-            // obtiene el valor del control
-            Edl256.cmBaseINPC objDataContext = (Edl256.cmBaseINPC)DataContext;
-            string id = null;
-            cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
-            if (ucParent != null & _ucParent == null)
-            {
-                _ucParent = ucParent;
-            }
-            if (_ucParent == null & _ucPopup == null)
-            {
-                _ucPopup = Wpf256.ControlsHelper.FindParentucPopup(this);
-            }
-            if (_ucParent == null & _ucRegs == null)
-            {
-                _ucRegs = Wpf256.ControlsHelper.FindParentcnRegs(this);
-            }
-            if (ucParent != null)
-            {
-                Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
-                if (myBinding != null)
+                if (DisplayMemberPath == "")
                 {
-                    ctrlName = myBinding.Path.Path;
-                    if (ctrlName != "Value")
-                    {
-                        //MODIFICADO
-                        //id = InpcHelper.GetValueProperty(ucParent._oEntContext, ctrlName);
-                        id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
-                        //MODIFICADO
-                        if (id == "0" || id == "") id = null;
-                    }
+                    SelectedValuePath = cboSelectedValuePath;
+                    DisplayMemberPath = cboDisplayMemberPath;
                 }
-            }
-            else
-            {
-                if (_ucPopup != null)
+                string ctrlName = "";
+                cnParent = ControlsHelper.FindParentccLblBase(this);
+                // obtiene el valor del control
+                Edl256.cmBaseINPC objDataContext = (Edl256.cmBaseINPC)DataContext;
+                string id = null;
+                cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
+                if (ucParent != null & _ucParent == null)
                 {
-                    if (_ucPopup._oEntContext != null)
+                    _ucParent = ucParent;
+                }
+                if (_ucParent == null & _ucPopup == null)
+                {
+                    _ucPopup = Wpf256.ControlsHelper.FindParentucPopup(this);
+                }
+                if (_ucParent == null & _ucRegs == null)
+                {
+                    _ucRegs = Wpf256.ControlsHelper.FindParentcnRegs(this);
+                }
+                if (ucParent != null)
+                {
+                    Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
+                    if (myBinding != null)
                     {
-                        Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
                         ctrlName = myBinding.Path.Path;
-                        //MODIFICADO
-                        //id = InpcHelper.GetValueProperty(_ucPopup._oEntContext, ctrlName);
-                        id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
-                        //MODIFICADO
+                        if (ctrlName != "Value")
+                        {
+                            //MODIFICADO
+                            //id = InpcHelper.GetValueProperty(ucParent._oEntContext, ctrlName);
+                            id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                            //MODIFICADO
+                            if (id == "0" || id == "") id = null;
+                        }
                     }
                 }
                 else
                 {
-                    if (_ucRegs != null)
+                    if (_ucPopup != null)
                     {
-                        if (_ucRegs._oEntContext != null)
+                        if (_ucPopup._oEntContext != null)
                         {
                             Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
-                            if (myBinding != null)
+                            ctrlName = myBinding.Path.Path;
+                            //MODIFICADO
+                            //id = InpcHelper.GetValueProperty(_ucPopup._oEntContext, ctrlName);
+                            id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                            //MODIFICADO
+                        }
+                    }
+                    else
+                    {
+                        if (_ucRegs != null)
+                        {
+                            if (_ucRegs._oEntContext != null)
                             {
-                                ctrlName = myBinding.Path.Path;
-                                //MODIFICADO
-                                //id = InpcHelper.GetValueProperty(_ucRegs._oEntContext, ctrlName);
-                                id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
-                                //MODIFICADO
+                                Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
+                                if (myBinding != null)
+                                {
+                                    ctrlName = myBinding.Path.Path;
+                                    //MODIFICADO
+                                    //id = InpcHelper.GetValueProperty(_ucRegs._oEntContext, ctrlName);
+                                    id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                                    //MODIFICADO
+                                }
                             }
                         }
                     }
                 }
-            }
-            bool loaditems = Items.Count == 0 ? true : false;
-            /// si nunca se carga busca la coleccion
-            if (!IsLoadData)
-            {
-                InSerching = true;
-                IsLoadData = true;
-                _oItems.Clear();
-                RaiseEvent(new RoutedEventArgs(GetListEvent));
-            }
-            // busca en los primeros MaxItemsCollection (30)
-            int i = 0;
-            if (loaditems)
-            {
-                //AGREGADO DOS, esto evita que cargue nuevamente la lista, el error se veia en la toolbar printrayname
-                Items.Clear();
-                foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
+                bool loaditems = Items.Count == 0 ? true : false;
+                /// si nunca se carga busca la coleccion
+                if (!IsLoadData)
                 {
-                    i++;
-                    if (i > MaxItemsCollection)
-                        break;
-                    if (Items.Count == 0) AddHeader();
-                    Items.Add(oEntity);
+                    InSerching = true;
+                    IsLoadData = true;
+                    _oItems.Clear();
+                    RaiseEvent(new RoutedEventArgs(GetListEvent));
                 }
-                SetSelectedItems(-9);
-            }
-            // si no lo encontro carga MaxItemsCollection (30) empezando con el valor del control (id)
-            // o cargando toda la coleccion si la cantidad de _oItems es menor o igual a MaxItemsCollection
-            if (((!String.IsNullOrEmpty(id) & SelectedValue == null) || SelectedValue != null) & SelectedIndex < 0)
-            {
-                Items.Clear();
-                i = 0;
-                bool load = false;
-                foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
+                // busca en los primeros MaxItemsCollection (30)
+                int i = 0;
+                if (loaditems)
                 {
-                    if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id || _oItems.Count <= MaxItemsCollection) load = true;
-                    if (load)
+                    //AGREGADO DOS, esto evita que cargue nuevamente la lista, el error se veia en la toolbar printrayname
+                    Items.Clear();
+                    foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
                     {
                         i++;
                         if (i > MaxItemsCollection)
@@ -307,21 +289,43 @@ namespace Wpf256.CustomControls
                         if (Items.Count == 0) AddHeader();
                         Items.Add(oEntity);
                     }
+                    SetSelectedItems(-9);
                 }
-                SetSelectedItems(-9);
-                if (!String.IsNullOrEmpty(id))
+                // si no lo encontro carga MaxItemsCollection (30) empezando con el valor del control (id)
+                // o cargando toda la coleccion si la cantidad de _oItems es menor o igual a MaxItemsCollection
+                if (((!String.IsNullOrEmpty(id) & SelectedValue == null) || SelectedValue != null) & SelectedIndex < 0)
                 {
-                    if (id.ToString() == "0")
-                        SelectedIndex = -1;
-                    else
-                        SelectedIndex = FirstItem;
+                    Items.Clear();
+                    i = 0;
+                    bool load = false;
+                    foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
+                    {
+                        if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id || _oItems.Count <= MaxItemsCollection) load = true;
+                        if (load)
+                        {
+                            i++;
+                            if (i > MaxItemsCollection)
+                                break;
+                            if (Items.Count == 0) AddHeader();
+                            Items.Add(oEntity);
+                        }
+                    }
+                    SetSelectedItems(-9);
+                    if (!String.IsNullOrEmpty(id))
+                    {
+                        if (id.ToString() == "0")
+                            SelectedIndex = -1;
+                        else
+                            SelectedIndex = FirstItem;
+                    }
+                    else SelectedIndex = -1;
                 }
-                else SelectedIndex = -1;
+                if (Text != null)
+                {
+                    if (Text.Contains("Edl256")) SelectedIndex = -1;
+                }
             }
-            if (Text != null)
-            {
-                if (Text.Contains("Edl256")) SelectedIndex = -1;
-            }
+            catch { }
         }
         #endregion
 

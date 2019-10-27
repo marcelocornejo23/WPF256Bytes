@@ -3,20 +3,9 @@
                     xmlns:ui="clr-namespace:Wpf256"
                     xmlns:cc="clr-namespace:Wpf256.CustomControls">
 
-    <!--<Style x:Key="TextBlockStyle" TargetType="{x:Type TextBlock}">
-        <Style.Triggers>
-            <Trigger Property="Validation.HasError" Value="true">
-                <Setter Property="ToolTip"
-                    Value="{Binding RelativeSource={RelativeSource Self},
-                    Path=(Validation.Errors)[0].ErrorContent}"/>
-            </Trigger>
-        </Style.Triggers>
-    </Style>-->
-
-
     <DataTemplate x:Key="RowHeaderTemplateAdd">
         <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
-            <TextBlock Width="13" Tag="NewRow"
+            <TextBlock Width="13" Tag="NewRow" 
                 ToolTip="Ingrese Un Nuevo Registro">
                 <Path Margin="2,2,2,2"
 				    HorizontalAlignment="Center"
@@ -33,7 +22,7 @@
 
     <DataTemplate x:Key="RowHeaderTemplateEditBegin">
         <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
-            <TextBlock  Width="13"
+            <TextBlock Width="13"
                 ToolTip="Editando Registro">
                 <Path Margin="2,2,2,2"
 				    HorizontalAlignment="Center"
@@ -65,7 +54,7 @@
         </Border>
     </DataTemplate>
 
-    <DataTemplate x:Key="xRowHeaderTemplateDuplicate">
+    <DataTemplate x:Key="RowHeaderTemplateDuplicate">
         <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
             <TextBlock Width="13" VerticalAlignment="Top"
                 ToolTip="Haga Doble Click Para Eliminar El Registro, o Click Derecho para Duplicarlo">
@@ -82,8 +71,7 @@
         </Border>
     </DataTemplate>
 
-
-    <DataTemplate x:Key="RowHeaderTemplateDuplicate">
+    <DataTemplate x:Key="RowHeaderTemplateExpander">
         <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
             <cc:bcDataGridRowDetailsExpander Style="{DynamicResource RowHeaderExpanderStyle}"/>
         </Border>        

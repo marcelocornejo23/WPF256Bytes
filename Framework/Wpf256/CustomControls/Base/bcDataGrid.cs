@@ -827,6 +827,7 @@ namespace Wpf256.CustomControls
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            RowDetailsVisibilityMode = DataGridRowDetailsVisibilityMode.Collapsed;
             IsCanUserDeleteRows = CanUserDeleteRows;
             RowValue = new string[Columns.Count];
             SetValidationRules();
@@ -978,7 +979,7 @@ namespace Wpf256.CustomControls
                         break;
                 }
             }
-            dgRow.HeaderTemplate = (DataTemplate)this.FindResource(RowHeaderTemplate);
+            dgRow.HeaderTemplate = (DataTemplate)this.FindResource(RowDetailsTemplate != null & RowHeaderTemplate != "RowHeaderTemplateAdd" ? "RowHeaderTemplateExpander" : RowHeaderTemplate);
             try
             {
                 dgRow.UpdateLayout();
