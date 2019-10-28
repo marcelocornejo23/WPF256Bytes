@@ -432,7 +432,7 @@
                         Width="460" MinHeight="80" MaxHeight="245" 
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
-                        RowDetailsTemplate="{StaticResource erpSFacTypeTemplate}" 
+                        RowDetailsTemplate="{StaticResource droSFacTypeTemplate}" 
                         RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged" 
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
