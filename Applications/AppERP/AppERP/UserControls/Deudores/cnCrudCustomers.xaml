@@ -395,14 +395,14 @@
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <erp:dgCboSFacTypes Style="{DynamicResource ComboBoxGridStyle}"  
-                                            SelectedValuePath="FacTypeID" cboParentName="FacTypeName"
-                                            SelectedValue="{Binding Path=FacTypeID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                            DisplayMemberPath="Name"/>
+                                            cboParentName="FacTypeName" 
+                                            SelectedValue="{Binding Path=FacTypeID, Mode=TwoWay, 
+                                            UpdateSourceTrigger=PropertyChanged}"/>                                       
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Description}" 
-                                Header="DESCRIPCION" Width="183" IsReadOnly="True"
+                                Header="DESCRIPCION" Width="183" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"                  
                                 Header="ACT" Width="30"/>
