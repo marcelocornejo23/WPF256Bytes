@@ -182,11 +182,6 @@ namespace AppDRO
         #endregion
 
         #region dtgFacTypes_RowDetailsVisibilityChanged
-        private void dtgFacTypes_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            DataGrid dtg = (DataGrid)sender;
-            dtg.SelectedIndex = -1;
-        }
         private void dtgFacTypes_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
@@ -206,14 +201,6 @@ namespace AppDRO
             EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
             Wpf256.CustomControls.ceDataGrid dtg = (Wpf256.CustomControls.ceDataGrid)sender;
             obj.Notifications[dtgNotifications.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
-        }
-        #endregion
-
-        #region dtgNotifications_MouseRightButtonDown
-        private void dtgNotifications_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            DataGrid dtg = (DataGrid)sender;
-            dtg.SelectedIndex = -1;
         }
         #endregion
 

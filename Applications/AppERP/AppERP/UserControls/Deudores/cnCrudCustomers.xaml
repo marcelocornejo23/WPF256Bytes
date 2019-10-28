@@ -375,16 +375,15 @@
                         Key="Nombre:" valWidth="270"
                         valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-                    
                     <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
+                        CanUserDeleteRows="False"
                         cntCanUserDropRow="true" cntCanUserDuplicateRow="true"
                         Margin="10,10,10,10" cntIsRequired="False" 
                         Width="460" MinHeight="80" MaxHeight="245" 
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
                         RowDetailsTemplate="{StaticResource erpSFacTypeTemplate}" 
-
-                        RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged"                                     
+                        RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged" 
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="180" IsReadOnly="False">
