@@ -671,38 +671,25 @@ namespace Wpf256.CustomControls
                 MouseRightButtonDown += OnMouseRightButtonDown;
                 RowDetailsVisibilityChanged += OnRowDetailsVisibilityChanged;
                 Drop += OnDrop;
-                PreviewMouseLeftButtonDown += OnPreviewMouseLeftButtonDown;
+                PreviewMouseRightButtonDown += OnPreviewMouseRightButtonDown;
             }
         }
 
-        #region OnPreviewMouseLeftButtonDown
-        private void OnPreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        #region OnPreviewMouseRightButtonDown
+        private void OnPreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
             prevRowIndex = GetDataGridItemCurrentRowIndex(e.GetPosition);
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) & !(dep is DataGridRowHeader) & !(dep is DataGridCell))
+            if (prevRowIndex < 0)
+                return;
+            SelectedIndex = prevRowIndex;
+            Edl256.dgRow obj = Items[prevRowIndex] as Edl256.dgRow;
+            if (obj == null)
+                return;
+            DragDropEffects dragdropeffects = DragDropEffects.Move;
+            if (DragDrop.DoDragDrop(this, obj, dragdropeffects)
+                                != DragDropEffects.None)
             {
-                dep = VisualTreeHelper.GetParent(dep);
-            }
-            if (dep != null && dep is DataGridRowHeader)
-            {
-                //anula el comportamiento de mouseleftbuttondown para que pueda
-                //ejecutarse MouseDoubleClick cuando se quiere eliminar un registro
-            }
-            else
-            {
-                if (prevRowIndex < 0)
-                    return;
-                SelectedIndex = prevRowIndex;
-                Edl256.dgRow obj = Items[prevRowIndex] as Edl256.dgRow;
-                if (obj == null)
-                    return;
-                DragDropEffects dragdropeffects = DragDropEffects.Move;
-                if (DragDrop.DoDragDrop(this, obj, dragdropeffects)
-                                    != DragDropEffects.None)
-                {
-                    SelectedItem = obj;
-                }
+                SelectedItem = obj;
             }
         }
         private int GetDataGridItemCurrentRowIndex(GetDragDropPosition pos)

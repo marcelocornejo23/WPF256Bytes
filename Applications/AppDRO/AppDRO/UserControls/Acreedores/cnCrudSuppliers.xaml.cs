@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -192,6 +193,61 @@ namespace AppDRO
                 Wpf256.ControlsHelper.SetCtrEnabled(FormAction, !dgp.IsReadOnly, ctrl, ctrEn);
             }
             dgp.IsReadOnly = dgp.RowDetailVisible;
+        }
+        #endregion
+
+        #region dtgFacTypes_MouseDoubleClick
+        private void dtgFacTypes_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridCell)
+            {
+                DataGridCell cell = dep as DataGridCell;
+                int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
+                if (IndexCol == 4)
+                {
+                    CheckIsDefault();
+                }
+            }
+        }
+        #endregion
+
+        #region dtgFacTypes_IsDefaultCheck_Events
+        private void dtgFacTypes_IsDefaultCheck_Events(object sender, RoutedEventArgs e)
+        {
+            CheckIsDefault();
+        }
+        private void CheckIsDefault()
+        {
+            int i = dtgFacTypes.SelectedIndex;
+            if (i > -1)
+            {
+                EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
+                if (obj.FacTypes[i].IsDefault)
+                {
+                    obj.FacTypes[i].Active = true;
+                    for (int j = 0; j < obj.FacTypes.Count; j++)
+                    {
+                        if (j != i & obj.FacTypes[j].IsDefault)
+                        {
+                            obj.FacTypes[j].IsDefault = false;
+                            break;
+                        }
+                    }
+                    Edl256.dgRow objItem = (Edl256.dgRow)dtgFacTypes.Items[i];
+                    obj.DropItemList(objItem, i, 0);
+                    for (int j = 0; j < obj.FacTypes.Count; j++)
+                    {
+                        obj.FacTypes[j].OrdNum = j;
+                    }
+                }
+            }
         }
         #endregion
 

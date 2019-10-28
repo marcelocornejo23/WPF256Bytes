@@ -332,6 +332,7 @@
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
                         RowDetailsTemplate="{StaticResource droPFacTypeTemplate}" 
                         RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged" 
+                        MouseDoubleClick="dtgFacTypes_MouseDoubleClick"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="180" IsReadOnly="False">
@@ -350,12 +351,27 @@
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Description}" 
-                                Header="DESCRIPCION" Width="183" IsReadOnly="True"
+                                Header="DESCRIPCION" Width="153" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <cc:dgTemplateColumn Header="PLZ" Width="30" IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DaysExp, StringFormat={}{0:0;;#}}" 
+                                            Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </cc:dgTemplateColumn>
                             <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"                  
-                                Header="ACT" Width="30"/>
-                            <DataGridCheckBoxColumn Binding="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}"                  
-                                Header="DEF" Width="30"/>
+                                Header="ACT" Width="30" IsReadOnly="False"/>
+                            <DataGridCheckBoxColumn Header="DEF" Width="30" IsReadOnly="False"
+                                Binding="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}">
+                                <DataGridCheckBoxColumn.CellStyle>
+                                    <Style>
+                                        <EventSetter Event="CheckBox.Click" 
+                                            Handler="dtgFacTypes_IsDefaultCheck_Events"/>
+                                    </Style>
+                                </DataGridCheckBoxColumn.CellStyle>
+                            </DataGridCheckBoxColumn>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <erp:ccCboSuppliers Grid.Row="3" x:Name="SuppPayID" 
