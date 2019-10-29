@@ -70,14 +70,15 @@ Begin
 
 			Set Identity_Insert [256DRO].[sal].[Customers] On
 			Insert Into [256DRO].[sal].[Customers]
-				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,CustTypeID,CityID,PayTypeID)
-				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,0,0,0
+				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,CustTypeID,CityID,PayTypeID,SPersonID,InvTypeID)
+				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,0,0,0,x.SPersonID,
+					InvTypeID=case when x.SPersonID in (32,36,54,55,56,57,71,81,84) then 2 else 1 end
 				From OpenXml (@iDoc,@XmlPathCustomers,2) 
 					With (CustomerID int,Name varchar(50),AddressStreet varchar(200),
-						CityName varchar(30),IvaID int,Cuit char(11)) x
+						CityName varchar(30),IvaID int,Cuit char(11),SPersonID int) x
 				Left Outer Join [256DRO].[sal].[Customers] y On x.CustomerID=y.CustomerID
 				Where y.CustomerID Is Null
-				Group By x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit
+				Group By x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.SPersonID
 			Set Identity_Insert [256DRO].[sal].[Customers] Off
 
 			Update [256DRO].[sal].[Customers]
