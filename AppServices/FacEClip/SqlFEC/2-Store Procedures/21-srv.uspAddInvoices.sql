@@ -70,25 +70,25 @@ Begin
 
 			Set Identity_Insert [256DRO].[sal].[Customers] On
 			Insert Into [256DRO].[sal].[Customers]
-				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,CustTypeID,CityID,PayTypeID,SPersonID,InvTypeID)
-				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,0,0,0,x.SPersonID,
-					InvTypeID=case when x.SPersonID in (32,36,54,55,56,57,71,81,84) then 2 else 1 end
+				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,CustTypeID,CityID,PayTypeID)
+				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,0,0,0
 				From OpenXml (@iDoc,@XmlPathCustomers,2) 
 					With (CustomerID int,Name varchar(50),AddressStreet varchar(200),
-						CityName varchar(30),IvaID int,Cuit char(11),SPersonID int) x
+						CityName varchar(30),IvaID int,Cuit char(11)) x
 				Left Outer Join [256DRO].[sal].[Customers] y On x.CustomerID=y.CustomerID
 				Where y.CustomerID Is Null
-				Group By x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,x.SPersonID
+				Group By x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit
 			Set Identity_Insert [256DRO].[sal].[Customers] Off
 
 			Update [256DRO].[sal].[Customers]
-				Set InvTypeID=case when y.InvTypeID=0 then z.InvTypeID else y.InvTypeID end,
+				Set InvTypeID=case when y.InvTypeID<>0 then y.InvTypeID else 
+					case when z.SPersonID in (32,36,54,55,56,57,71,81,84) then 2 else 1 end end,
 					PayTypeID=case when y.PayTypeID=0 then z.PayTypeID else y.PayTypeID end,
 					SPersonID=case when y.SPersonID=0 then z.SPersonID else y.SPersonID end,
 					DaysExp=z.DaysExp,FDiscount=z.FDiscount,Active=1,Enabled=1
 				From [256DRO].[sal].[Customers] y,
 				(Select CustomerID,InvTypeID,DaysExp=DATEDIFF(dd,DocDate,Expdate),
-					PayTypeID=case when DATEDIFF(dd,DocDate,Expdate)>0 then 1 else 0 end,
+					PayTypeID=case when DATEDIFF(dd,DocDate,Expdate)>0 then 1 else 2 end,
 					FDiscount=case when DiscFinc>0 then 1 else 0 end,SPersonID
 					From OpenXml (@iDoc,@XmlPathInvoices,2) 
 					With (Doc char(2),InvTypeID tinyint,CustomerID int,DiscFinc money,
@@ -316,6 +316,8 @@ Begin
 	End Catch
 End
 Return @Flag
+GO
+
 GO
 
 
