@@ -11,7 +11,7 @@ Begin
 			Set FacItemID=z.FacItemID
 			From [sal].[FacTypesEnt] y,
 			(Select a.EntityID,a.FacTypeID,a.Description,
-				row_number() over (partition by a.EntityID,a.FacTypeID Order By a.OrdNum) FacItemID
+				row_number() over (partition by a.EntityID,a.FacTypeID Order By a.Description,a.OrdNum) FacItemID
 				From Inserted i
 				Left Outer Join [sal].[FacTypesEnt] a On i.EntityID=a.EntityID and i.FacTypeID=a.FacTypeID
 				Group By a.EntityID,a.FacTypeID,a.Description,a.OrdNum) z

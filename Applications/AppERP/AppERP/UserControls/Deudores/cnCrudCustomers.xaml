@@ -385,6 +385,7 @@
                         RowDetailsTemplate="{StaticResource erpSFacTypeTemplate}" 
                         RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged" 
                         MouseDoubleClick="dtgFacTypes_MouseDoubleClick"
+                        MouseLeftButtonDown="dtgFacTypes_MouseLeftButtonDown"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="180" IsReadOnly="False">
@@ -421,6 +422,8 @@
                                     <Style>
                                         <EventSetter Event="CheckBox.Click" 
                                             Handler="dtgFacTypes_IsDefaultCheck_Events"/>
+                                        <EventSetter Event="CheckBox.MouseLeftButtonDown" 
+                                            Handler="dtgFacTypes_IsDefaultLeft_Events"/>
                                     </Style>
                                 </DataGridCheckBoxColumn.CellStyle>
                             </DataGridCheckBoxColumn>
@@ -433,7 +436,6 @@
                         HorizontalAlignment="Left" Key="Cheques Propios:"
                         valBinding="True" cntMargin="315,0,0,0"
                         Style="{DynamicResource LblCheckBoxStyle}"/>
-
                     <cc:ceDataGrid x:Name="dtgSubAccounts" Grid.Row="4" 
                             Margin="10,10,10,10" cntIsRequired="False"
                             Width="460" Height="80" 
@@ -463,7 +465,6 @@
                                 Header="DEF" Width="30"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-
                     <cc:ccLblCheckBox Grid.Row="9" x:Name="LimCredCtr" 
                         cntTabOrder="2" Key="Limite de Credito:" 
                         valBinding="True" 
@@ -483,14 +484,11 @@
                         cntTabOrder="5" lblWidth="220"
                         valBinding="True" cntMargin="120,0,0,0"     
                         Style="{DynamicResource wpfAmount2DecStyle}"/>
-
                     <cc:ccLblTextBox Grid.Row="12" x:Name="NoteInv" 
                         cntTabOrder="18" Key="Nota al Pie en Facturas:"
                         valBinding="true" lblWidth="140" 
                         valWidth="330" txtHeight="30"
                         Style="{DynamicResource genNoteHStyle}"/>
-
-
                 </Grid>
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab2" Header="Impositivos"

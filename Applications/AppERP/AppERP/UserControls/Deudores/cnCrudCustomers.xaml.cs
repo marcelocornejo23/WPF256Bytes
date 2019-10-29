@@ -203,6 +203,11 @@ namespace AppERP
         }
         #endregion
 
+        private void dtgFacTypes_IsDefaultLeft_Events(object sender, MouseButtonEventArgs e)
+        {
+            CheckIsDefault();
+        }
+
         #region dtgFacTypes_IsDefaultCheck_Events
         private void dtgFacTypes_IsDefaultCheck_Events(object sender, RoutedEventArgs e)
         {
@@ -264,6 +269,26 @@ namespace AppERP
         public override void Debug()
         {
             EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
+        }
+
+        private void dtgFacTypes_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridCell)
+            {
+                DataGridCell cell = dep as DataGridCell;
+                int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
+                if (IndexCol == 4)
+                {
+                    CheckIsDefault();
+                }
+            }
         }
     }
 }
