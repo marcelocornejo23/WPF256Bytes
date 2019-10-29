@@ -206,10 +206,10 @@ namespace AppERP
         }
         private void CheckIsDefault()
         {
+            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
             int i = dtgFacTypes.SelectedIndex;
-            if (i > -1)
+            if (i > -1 & i < obj.FacTypes.Count)
             {
-                EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
                 if (obj.FacTypes[i].IsDefault)
                 {
                     obj.FacTypes[i].Active = true;

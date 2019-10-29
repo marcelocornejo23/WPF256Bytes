@@ -225,10 +225,10 @@ namespace AppDRO
         }
         private void CheckIsDefault()
         {
+            EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
             int i = dtgFacTypes.SelectedIndex;
-            if (i > -1)
+            if (i > -1 & i < obj.FacTypes.Count)
             {
-                EdlDRO.cmCrudSupplier obj = (EdlDRO.cmCrudSupplier)_oEntContext;
                 if (obj.FacTypes[i].IsDefault)
                 {
                     obj.FacTypes[i].Active = true;

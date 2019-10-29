@@ -206,14 +206,14 @@ namespace AppERP
         #region dtgFacTypes_IsDefaultCheck_Events
         private void dtgFacTypes_IsDefaultCheck_Events(object sender, RoutedEventArgs e)
         {
-             CheckIsDefault();
+            CheckIsDefault();
         }
         private void CheckIsDefault()
         {
+            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
             int i = dtgFacTypes.SelectedIndex;
-            if (i > -1)
+            if (i > -1 & i < obj.FacTypes.Count)
             {
-                EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
                 if (obj.FacTypes[i].IsDefault)
                 {
                     obj.FacTypes[i].Active = true;
