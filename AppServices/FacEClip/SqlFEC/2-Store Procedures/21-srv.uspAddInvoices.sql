@@ -70,8 +70,8 @@ Begin
 
 			Set Identity_Insert [256DRO].[sal].[Customers] On
 			Insert Into [256DRO].[sal].[Customers]
-				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,CustTypeID,CityID)
-				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,0,0
+				(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,CustTypeID,CityID,PayTypeID)
+				Select x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit,0,0,0
 				From OpenXml (@iDoc,@XmlPathCustomers,2) 
 					With (CustomerID int,Name varchar(50),AddressStreet varchar(200),
 						CityName varchar(30),IvaID int,Cuit char(11)) x
@@ -79,6 +79,22 @@ Begin
 				Where y.CustomerID Is Null
 				Group By x.CustomerID,x.Name,x.Name,x.AddressStreet,x.IvaID,x.Cuit
 			Set Identity_Insert [256DRO].[sal].[Customers] Off
+
+			Update [256DRO].[sal].[Customers]
+				Set InvTypeID=case when y.InvTypeID=0 then z.InvTypeID else y.InvTypeID end,
+					PayTypeID=case when y.PayTypeID=0 then z.PayTypeID else y.PayTypeID end,
+					SPersonID=case when y.SPersonID=0 then z.SPersonID else y.SPersonID end,
+					DaysExp=z.DaysExp,FDiscount=z.FDiscount,Active=1,Enabled=1
+				From [256DRO].[sal].[Customers] y,
+				(Select CustomerID,InvTypeID,DaysExp=DATEDIFF(dd,DocDate,Expdate),
+					PayTypeID=case when DATEDIFF(dd,DocDate,Expdate)>0 then 1 else 0 end,
+					FDiscount=case when DiscFinc>0 then 1 else 0 end,SPersonID
+					From OpenXml (@iDoc,@XmlPathInvoices,2) 
+					With (Doc char(2),InvTypeID tinyint,CustomerID int,DiscFinc money,
+						DocDate smalldatetime,ExpDate smalldatetime,SPersonID int)
+					Where Doc='FC'
+					Group By InvTypeID,CustomerID,DocDate,ExpDate,DiscFinc,SPersonID) z
+				Where y.CustomerID=z.CustomerID
 
 			Insert Into [256DRO].[gen].[Documents]
 				(Doc,CbteTipo,YDocDate,EntityID)
