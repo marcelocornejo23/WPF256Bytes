@@ -23,8 +23,10 @@ Begin
 			@FDiscount,@SPersonID,@CreUser,@UpdUser
 		While @@FETCH_STATUS<>-1
 			Begin
+				If @InvTypeID=0 Set @InvTypeID=1
 				Set @PListID=case when @DaysExp<=60 then 1 when @DaysExp<=90 then 2 else 3 end
 				Set @FacTypeID=(Select Top 1 FacTypeID From [sal].[FacTypes] Where InvTypeID=@InvTypeID)
+				If @FacTypeID is null Set @FacTypeID=1
 				Set @FacComID=(Select Top 1 FacComID From [sal].[FacCommercials]
 								Where PayTypeID=@PayTypeID
 									and PayMethID=1 and DaysExp=@DaysExp and FDiscount=@FDiscount
@@ -55,7 +57,8 @@ Begin
 						Set @Description=''
 						Set @Rows=(Select count(FacTypeID) From [sal].[FacTypesEnt]
 									Where EntityID=@CustomerID and FacTypeID=@FacTypeID)
-						If @Rows is not null Set @Description='ESPECIAL '+case when @Rows>1 then str(@Rows,2) else '' end
+						If @Rows is null Set @Rows=0
+						If @Rows>0 Set @Description='ESPECIAL '+case when @Rows>1 then str(@Rows,2) else '' end
 					End
 
 				If (Select Top 1 FacTypeID From [sal].[FacTypesEnt] Where EntityID=@CustomerID
@@ -85,20 +88,20 @@ Begin
 		Close C_CUSTOMERS
 		Deallocate C_CUSTOMERS
 
-		--If Update(SPersonID)
-		--	Begin
-		--		Update [sal].[Invoices] 
-		--			Set SPersonID=z.SPersonID
-		--			From [sal].[Invoices] y,
-		--			(Select a.DocID,i.SPersonID
-		--				From [sal].[Invoices] a
-		--				Left Outer Join Inserted i On a.CustomerID=i.CustomerID
-		--				Where a.CustomerID In (Select i.CustomerID 
-		--					From Inserted i
-		--					Left Outer Join Deleted d On i.CustomerID=d.CustomerID
-		--					Where i.SPersonID<>d.SPersonID)) z
-		--			Where y.DocID=z.DocID
-		--	End
+		If Update(SPersonID)
+			Begin
+				Update [sal].[Invoices] 
+					Set SPersonID=z.SPersonID
+					From [sal].[Invoices] y,
+					(Select a.DocID,i.SPersonID
+						From [sal].[Invoices] a
+						Left Outer Join Inserted i On a.CustomerID=i.CustomerID
+						Where a.CustomerID In (Select i.CustomerID 
+							From Inserted i
+							Left Outer Join Deleted d On i.CustomerID=d.CustomerID
+							Where i.SPersonID<>d.SPersonID)) z
+					Where y.DocID=z.DocID
+			End
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

@@ -385,7 +385,6 @@
                         RowDetailsTemplate="{StaticResource erpSFacTypeTemplate}" 
                         RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged" 
                         MouseDoubleClick="dtgFacTypes_MouseDoubleClick"
-                        MouseLeftButtonDown="dtgFacTypes_MouseLeftButtonDown"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="180" IsReadOnly="False">
@@ -422,8 +421,8 @@
                                     <Style>
                                         <EventSetter Event="CheckBox.Click" 
                                             Handler="dtgFacTypes_IsDefaultCheck_Events"/>
-                                        <EventSetter Event="CheckBox.MouseLeftButtonDown" 
-                                            Handler="dtgFacTypes_IsDefaultLeft_Events"/>
+                                        <EventSetter Event="CheckBox.Checked" 
+                                            Handler="dtgFacTypes_IsDefaultCheck_Events"/>
                                     </Style>
                                 </DataGridCheckBoxColumn.CellStyle>
                             </DataGridCheckBoxColumn>

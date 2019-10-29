@@ -471,6 +471,8 @@
                                     <Style>
                                         <EventSetter Event="CheckBox.Click" 
                                             Handler="dtgFacTypes_IsDefaultCheck_Events"/>
+                                        <EventSetter Event="CheckBox.Checked" 
+                                            Handler="dtgFacTypes_IsDefaultCheck_Events"/>                                        
                                     </Style>
                                 </DataGridCheckBoxColumn.CellStyle>
                             </DataGridCheckBoxColumn>
