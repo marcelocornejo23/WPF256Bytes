@@ -64,8 +64,6 @@ namespace AppERP
                         Name = oEntity.Name.ToString(),
                     });
                 }
-                //SelectedValuePath = "IdInt";
-                //DisplayMemberPath = "Name";
             }
             catch (Exception exCmd)
             {

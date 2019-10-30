@@ -127,6 +127,31 @@ namespace EdlDRO.Deudores
         #endregion
     }
 
+    #region cdFacTypeMod
+    public class enFacTypeMod : EdlERP.Deudores.enFacTypeMod
+    {
+        public int StockID;
+        public int TemplateID;
+        public int DecPrice;
+        public bool UniPrice;
+        public int CustInvID;
+        public int CustPayID;
+        public int FixPrice;
+        public int PurTypeID;
+
+        #region FacCommercials
+        public int PListID;
+        public decimal Discount3;
+        public decimal Discount4;
+        #endregion
+
+        #region FacDocuments
+        public int RemCopies;
+        public int RemCopDif;
+        public bool FinPrice;
+        #endregion
+    }
+    #endregion
     public class dgFacTypesEnt : Edl256.dgRowCrud
     {
         #region Fields

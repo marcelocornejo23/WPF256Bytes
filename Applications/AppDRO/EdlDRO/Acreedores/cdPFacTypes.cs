@@ -66,6 +66,20 @@ namespace EdlDRO.Acreedores
         #endregion
     }
 
+    #region enFacTypeMod
+    public class enFacTypeMod : EdlERP.Acreedores.enFacTypeMod
+    {
+        public int StockID;
+        public int TemplateID;
+        public int DecPrice;
+        public bool UniPrice;
+
+        #region FacCommercials
+        public decimal Discount3;
+        public decimal Discount4;
+        #endregion
+    }
+    #endregion
     public class dgFacTypesEnt : Edl256.dgRowCrud
     {
         #region Fields
@@ -295,7 +309,6 @@ namespace EdlDRO.Acreedores
             return ErrorMsg;
         }
         #endregion
-
 
         #region DROProperties
         private int _stockid;

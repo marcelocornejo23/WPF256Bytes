@@ -37,45 +37,20 @@ namespace DalERP.Acreedores
             spUpdData = "[pur].[uspUpdCrudFacAccounting]";
         }
     }
-    public class daFacTypesEnt
+
+    public class daFacTypesMod : Bdl256.bdENPC
     {
-        #region GetList
-        public DataTable GetList(int EntityID, string UserLog)
+        public daFacTypesMod()
         {
-            DataTable dt = new DataTable();
-            try
-            {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetFacTypesEnt]", oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@EntityID", SqlDbType.Int).Value = EntityID;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
-                {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return dt;
+            spGetList = "[pur].[uspGetFacTypesMod]";
         }
-        #endregion
+    }
+    public class daFacTypesEnt : Bdl256.bdENPC
+    {
+        public daFacTypesEnt()
+        {
+            spGetList = "[pur].[uspGetFacTypesEnt]";
+        }
     }
 }
 

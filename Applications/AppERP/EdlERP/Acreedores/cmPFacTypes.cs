@@ -392,6 +392,37 @@ namespace EdlERP.Acreedores
     }
     #endregion
 
+    #region enFacTypeMod
+    public class enFacTypeMod: enFacType
+    {
+        #region FacCommercials
+        public int FacComID;
+        public bool FacComRO;
+        public int PayTypeID;
+        public int PayMethID;
+        public int DaysVal;
+        public int DaysExp;
+        public decimal DiscExp;
+        public int DaysFin;
+        public decimal DiscFin;
+        public bool FDiscount;
+        public decimal DiscountG;
+        public decimal Discount1;
+        public decimal Discount2;
+        #endregion
+
+        #region FacAccounting
+        public int FacAccID;
+        public bool FacAccRO;
+        public int GciaTypeID;
+        public string AccDeuID;
+        public string AccDeuName;
+        public string AccAcrID;
+        public string AccAcrName;
+        #endregion
+    }
+    #endregion
+
     #region cmFacTypesEnt
     public class cmFacTypesEnt: Edl256.cmBaseINPC
     {

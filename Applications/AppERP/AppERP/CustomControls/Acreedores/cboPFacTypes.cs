@@ -51,12 +51,12 @@ namespace AppERP
         #region GetList
         public override void GetList()
         {
-            BrlERP.Acreedores.brFacTypes oBrl = new BrlERP.Acreedores.brFacTypes();
+            BrlERP.Acreedores.brFacTypesMod oBrl = new BrlERP.Acreedores.brFacTypesMod();
             try
             {
-                List<EdlERP.Acreedores.enFacType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                List<EdlERP.Acreedores.enFacTypeMod> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
-                foreach (EdlERP.Acreedores.enFacType oEntity in SortedList)
+                foreach (EdlERP.Acreedores.enFacTypeMod oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {

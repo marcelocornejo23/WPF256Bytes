@@ -8,6 +8,105 @@ using System.Threading.Tasks;
 
 namespace Bdl256
 {
+    interface iENPC
+    {
+        #region Properties
+        string spGetList { get; set; }
+        #endregion
+
+        #region Methods
+        DataTable GetList(string UserLog);
+        DataTable GetList(int EntityID, string UserLog);
+        #endregion
+    }
+
+    public class bdENPC : iENPC
+    {
+        #region Properties
+        private string spgetlist;
+        public string spGetList
+        {
+            get { return spgetlist; }
+            set { spgetlist = value; }
+        }
+        #endregion
+
+        #region GetList
+        public DataTable GetList(string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand(spGetList, oCon);
+                oCmd.CommandTimeout = bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
+        #region GetList
+        public DataTable GetList(int EntityID, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand(spGetList, oCon);
+                oCmd.CommandTimeout = bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@EntityID", SqlDbType.Int).Value = EntityID;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+    }
+
     interface iINPC
     {
         #region Properties

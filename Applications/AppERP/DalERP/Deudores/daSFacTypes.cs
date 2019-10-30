@@ -21,6 +21,14 @@ namespace DalERP.Deudores
         }
     }
 
+    public class daFacTypesMod : Bdl256.bdENPC
+    {
+        public daFacTypesMod()
+        {
+            spGetList = "[sal].[uspGetFacTypesMod]";
+        }
+    }
+
     public class daFacCommercials : Bdl256.bdINPC
     {
         public daFacCommercials()
@@ -53,45 +61,12 @@ namespace DalERP.Deudores
             spUpdData = "[sal].[uspUpdCrudFacCommissions]";
         }
     }
-    public class daFacTypesEnt
+    public class daFacTypesEnt : Bdl256.bdENPC
     {
-        #region GetList
-        public DataTable GetList(int EntityID, string UserLog)
+        public daFacTypesEnt()
         {
-            DataTable dt = new DataTable();
-            try
-            {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetFacTypesEnt]", oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@EntityID", SqlDbType.Int).Value = EntityID;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
-                {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return dt;
+            spGetList = "[sal].[uspGetFacTypesEnt]";
         }
-        #endregion
     }
 }
 

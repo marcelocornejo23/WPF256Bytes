@@ -506,7 +506,7 @@ namespace EdlERP.Deudores
         #endregion
         #endregion
 
-        #region FacCommission
+        #region FacCommissions
         #region Fields
         private int _facsalid;
         private bool? _facsalro;
@@ -552,6 +552,55 @@ namespace EdlERP.Deudores
         public string Name { get; set; }
         public bool Active { get; set; }
         public int InvTypeID { get; set; }
+    }
+    #endregion
+
+    #region enFacTypeMod
+    public class enFacTypeMod : enFacType
+    {
+        #region FacCommercials
+        public int FacComID;
+        public bool FacComRO;
+        public int PayTypeID;
+        public int PayMethID;
+        public int DaysVal;
+        public int DaysExp;
+        public decimal DiscExp;
+        public int DaysFin;
+        public decimal DiscFin;
+        public bool FDiscount;
+        public decimal DiscountG;
+        public decimal Discount1;
+        public decimal Discount2;
+        #endregion
+
+        #region FacAccounting
+        public int FacAccID;
+        public bool FacAccRO;
+        public int ConceptoID;
+        public string AccDeuID;
+        public string AccDeuName;
+        public string AccAcrID;
+        public string AccAcrName;
+        #endregion
+
+        #region FacDocuments
+        public int FacDocID;
+        public bool FacDocRO;
+        public int DocTypeID;
+        public int InvCopies;
+        public int InvCopDif;
+        public string NoteDoc;
+        #endregion
+
+        #region FacCommissions
+        public int FacSalID;
+        public bool FacSalRO;
+        public int SPersonID;
+        public string SPersonName;
+        public decimal PerSale;
+        public decimal PerPaid;
+        #endregion
     }
     #endregion
 
