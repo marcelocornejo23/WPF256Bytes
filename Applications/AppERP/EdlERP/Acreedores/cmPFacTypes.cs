@@ -496,7 +496,7 @@ namespace EdlERP.Acreedores
         private int _factypeid;
         private int _facitemid;
         private string _factypename;
-        private string _description;
+        private string _description="";
         private int _invtypeid;
         private bool _active;
         private bool _isdefault;

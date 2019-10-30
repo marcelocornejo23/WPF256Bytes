@@ -11,6 +11,162 @@ using System.Windows.Controls;
 
 namespace AppDRO
 {
+    public class dgCboSFacTypes : Wpf256.CustomControls.dgComboBox
+    {
+        #region GetList
+        public override void GetList()
+        {
+            BrlDRO.Deudores.brFacTypesMod oBrl = new BrlDRO.Deudores.brFacTypesMod();
+            try
+            {
+                List<EdlDRO.Deudores.enFacTypeMod> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                foreach (EdlDRO.Deudores.enFacTypeMod oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.FacTypeID,
+                        Name = oEntity.Name.ToString(),
+                        Active = oEntity.Active,
+                        ValInt0 = oEntity.InvTypeID,
+                        #region FacCommercials
+                        ValInt1 = oEntity.FacComID,
+                        ValLog0 = oEntity.FacComRO,
+                        ValInt2 = oEntity.PayTypeID,
+                        ValInt3 = oEntity.PayMethID,
+                        ValInt4 = oEntity.DaysVal,
+                        ValLog1 = oEntity.FDiscount,
+                        ValInt5 = oEntity.DaysExp,
+                        ValDec0 = oEntity.DiscExp,
+                        ValInt6 = oEntity.DaysFin,
+                        ValDec1 = oEntity.DiscFin,
+                        ValDec2 = oEntity.Discount1,
+                        ValDec3 = oEntity.Discount2,
+                        ValDec4 = oEntity.DiscountG,
+                        #endregion
+                        #region FacAccounting
+                        ValInt7 = oEntity.FacAccID,
+                        ValLog2 = oEntity.FacAccRO,
+                        ValInt8 = oEntity.ConceptoID,
+                        ValStr0 = oEntity.AccDeuID,
+                        ValStr1 = oEntity.AccDeuName,
+                        ValStr2 = oEntity.AccAcrID,
+                        ValStr3 = oEntity.AccAcrName,
+                        #endregion
+                        #region FacDocuments
+                        ValInt9 = oEntity.FacDocID,
+                        ValLog3 = oEntity.FacDocRO,
+                        ValInta = oEntity.DocTypeID,
+                        ValIntb = oEntity.InvCopies,
+                        ValIntc = oEntity.InvCopDif,
+                        #endregion
+                        #region FacCommissions
+                        ValStr4 = oEntity.FacDocID.ToString(),
+                        ValLog4 = oEntity.FacDocRO,
+                        ValStr5 = oEntity.DocTypeID.ToString(),
+                        ValDec5 = oEntity.InvCopies,
+                        ValDec6 = oEntity.InvCopDif,
+                        #endregion
+                        #region Drogueria
+                        ValStr6 = oEntity.StockID.ToString(),
+                        ValStr7 = oEntity.TemplateID.ToString(),
+                        ValStr8 = oEntity.DecPrice.ToString(),
+                        ValLog5 = oEntity.UniPrice,
+                        ValStr9 = oEntity.CustInvID.ToString(),
+                        ValStra = oEntity.CustPayID.ToString(),
+                        ValStrb = oEntity.FixPrice.ToString(),
+                        ValStrc = oEntity.PurTypeID.ToString(),
+                        #endregion
+                        #region DroCommercials
+                        ValStrd = oEntity.PListID.ToString(),
+                        ValDec7 = oEntity.Discount3,
+                        ValDec8 = oEntity.Discount4,
+                        #endregion
+                        #region DroDocuments
+                        ValStre = oEntity.RemCopies.ToString(),
+                        ValStrf = oEntity.RemCopDif.ToString(),
+                        ValLog6 = oEntity.FinPrice
+                        #endregion
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlDRO.Deudores.dgFacTypesEnt obj = (EdlDRO.Deudores.dgFacTypesEnt)dgParent.Items[dgParent.SelectedIndex];
+            obj.InvTypeID = oEntity.ValInt0;
+            #region FacCommercials
+            obj.FacComID = oEntity.ValInt1;
+            obj.FacComRO = oEntity.ValLog0;
+            obj.PayTypeID = oEntity.ValInt2;
+            obj.PayMethID = oEntity.ValInt3;
+            obj.DaysVal = oEntity.ValInt4;
+            obj.FDiscount = oEntity.ValLog1;
+            obj.DaysExp = oEntity.ValInt5;
+            obj.DiscExp = oEntity.ValDec0;
+            obj.DaysFin = oEntity.ValInt6;
+            obj.DiscFin = oEntity.ValDec1;
+            obj.Discount1 = oEntity.ValDec2;
+            obj.Discount2 = oEntity.ValDec3;
+            obj.DiscountG = oEntity.ValDec4;
+            #endregion
+            #region FacAccounting
+            obj.FacAccID = oEntity.ValInt7;
+            obj.FacAccRO = oEntity.ValLog2;
+            obj.ConceptoID = oEntity.ValInt8;
+            obj.AccDeuID = oEntity.ValStr0;
+            obj.AccDeuName = oEntity.ValStr1;
+            obj.AccAcrID = oEntity.ValStr2;
+            obj.AccAcrName = oEntity.ValStr3;
+            #endregion
+            #region FacDocuments
+            obj.FacDocID = oEntity.ValInt9;
+            obj.FacDocRO = oEntity.ValLog3;
+            obj.DocTypeID = oEntity.ValInta;
+            obj.InvCopies = oEntity.ValIntb;
+            obj.InvCopDif = oEntity.ValIntc;
+            #endregion
+            #region FacCommissions
+            obj.FacSalID = Convert.ToInt32(oEntity.ValStr4);
+            obj.FacSalRO = oEntity.ValLog4;
+            obj.SPersonID = Convert.ToInt32(oEntity.ValStr5);
+            obj.PerSale = oEntity.ValDec5;
+            obj.PerPaid = oEntity.ValDec6;
+            #endregion
+            #region Drogueria
+            obj.StockID = Convert.ToInt32(oEntity.ValStr6);
+            obj.TemplateID = Convert.ToInt32(oEntity.ValStr7);
+            obj.DecPrice = Convert.ToInt32(oEntity.ValStr8);
+            obj.UniPrice = oEntity.ValLog5;
+            obj.CustInvID = Convert.ToInt32(oEntity.ValStr9);
+            obj.CustPayID = Convert.ToInt32(oEntity.ValStra);
+            obj.FixPrice = Convert.ToInt32(oEntity.ValStrb);
+            obj.PurTypeID = Convert.ToInt32(oEntity.ValStrc);
+            #endregion
+            #region DroCommericials
+            obj.PListID = Convert.ToInt32(oEntity.ValStrd);
+            obj.Discount3 = oEntity.ValDec7;
+            obj.Discount4 = oEntity.ValDec8;
+            #endregion
+            #region DroDocuments
+            obj.RemCopies = Convert.ToInt32(oEntity.ValStre);
+            obj.RemCopDif = Convert.ToInt32(oEntity.ValStrf);
+            obj.FinPrice = oEntity.ValLog6;
+            #endregion
+        }
+        #endregion
+    }
     public class ccCboSFacTypesEnt : Wpf256.CustomControls.ccLblComboBox
     {
         List<EdlDRO.Deudores.cmFacTypesEnt> oEntities;

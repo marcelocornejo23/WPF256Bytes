@@ -343,7 +343,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <erp:dgCboPFacTypes Style="{DynamicResource ComboBoxGridStyle}"  
+                                        <dro:dgCboPFacTypes Style="{DynamicResource ComboBoxGridStyle}"  
                                             cboParentName="FacTypeName" 
                                             SelectedValue="{Binding Path=FacTypeID, Mode=TwoWay, 
                                             UpdateSourceTrigger=PropertyChanged}"/>

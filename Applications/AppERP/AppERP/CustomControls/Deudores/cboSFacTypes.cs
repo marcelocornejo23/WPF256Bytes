@@ -51,17 +51,57 @@ namespace AppERP
         #region GetList
         public override void GetList()
         {
-            BrlERP.Deudores.brFacTypes oBrl = new BrlERP.Deudores.brFacTypes();
+            BrlERP.Deudores.brFacTypesMod oBrl = new BrlERP.Deudores.brFacTypesMod();
             try
             {
-                List<EdlERP.Deudores.enFacType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                List<EdlERP.Deudores.enFacTypeMod> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
-                foreach (EdlERP.Deudores.enFacType oEntity in SortedList)
+                foreach (EdlERP.Deudores.enFacTypeMod oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {
                         IdInt = oEntity.FacTypeID,
                         Name = oEntity.Name.ToString(),
+                        Active = oEntity.Active,
+                        ValInt0 = oEntity.InvTypeID,
+                        #region FacCommercials
+                        ValInt1 = oEntity.FacComID,
+                        ValLog0 = oEntity.FacComRO,
+                        ValInt2 = oEntity.PayTypeID,
+                        ValInt3 = oEntity.PayMethID,
+                        ValInt4 = oEntity.DaysVal,
+                        ValLog1 = oEntity.FDiscount,
+                        ValInt5 = oEntity.DaysExp,
+                        ValDec0 = oEntity.DiscExp,
+                        ValInt6 = oEntity.DaysFin,
+                        ValDec1 = oEntity.DiscFin,
+                        ValDec2 = oEntity.Discount1,
+                        ValDec3 = oEntity.Discount2,
+                        ValDec4 = oEntity.DiscountG,
+                        #endregion
+                        #region FacAccounting
+                        ValInt7 = oEntity.FacAccID,
+                        ValLog2 = oEntity.FacAccRO,
+                        ValInt8 = oEntity.ConceptoID,
+                        ValStr0 = oEntity.AccDeuID,
+                        ValStr1 = oEntity.AccDeuName,
+                        ValStr2 = oEntity.AccAcrID,
+                        ValStr3 = oEntity.AccAcrName,
+                        #endregion
+                        #region FacDocuments
+                        ValInt9 = oEntity.FacDocID,
+                        ValLog3 = oEntity.FacDocRO,
+                        ValInta = oEntity.DocTypeID,
+                        ValIntb = oEntity.InvCopies,
+                        ValIntc = oEntity.InvCopDif,
+                        #endregion
+                        #region FacCommissions
+                        ValStr4 = oEntity.FacDocID.ToString(),
+                        ValLog4 = oEntity.FacDocRO,
+                        ValStr5 = oEntity.SPersonID.ToString(),
+                        ValDec5 = oEntity.PerSale,
+                        ValDec6 = oEntity.PerPaid
+                        #endregion
                     });
                 }
             }
@@ -73,6 +113,52 @@ namespace AppERP
             {
                 oBrl = null;
             }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlERP.Deudores.dgFacTypesEnt obj = (EdlERP.Deudores.dgFacTypesEnt)dgParent.Items[dgParent.SelectedIndex];
+            obj.InvTypeID = oEntity.ValInt0;
+            #region FacCommercials
+            obj.FacComID = oEntity.ValInt1;
+            obj.FacComRO = oEntity.ValLog0;
+            obj.PayTypeID = oEntity.ValInt2;
+            obj.PayMethID = oEntity.ValInt3;
+            obj.DaysVal = oEntity.ValInt4;
+            obj.FDiscount = oEntity.ValLog1;
+            obj.DaysExp = oEntity.ValInt5;
+            obj.DiscExp = oEntity.ValDec0;
+            obj.DaysFin = oEntity.ValInt6;
+            obj.DiscFin = oEntity.ValDec1;
+            obj.Discount1 = oEntity.ValDec2;
+            obj.Discount2 = oEntity.ValDec3;
+            obj.DiscountG = oEntity.ValDec4;
+            #endregion
+            #region FacAccounting
+            obj.FacAccID = oEntity.ValInt7;
+            obj.FacAccRO = oEntity.ValLog2;
+            obj.ConceptoID = oEntity.ValInt8;
+            obj.AccDeuID = oEntity.ValStr0;
+            obj.AccDeuName = oEntity.ValStr1;
+            obj.AccAcrID = oEntity.ValStr2;
+            obj.AccAcrName = oEntity.ValStr3;
+            #endregion
+            #region FacDocuments
+            obj.FacDocID = oEntity.ValInt9;
+            obj.FacDocRO = oEntity.ValLog3;
+            obj.DocTypeID = oEntity.ValInta;
+            obj.InvCopies = oEntity.ValIntb;
+            obj.InvCopDif = oEntity.ValIntc;
+            #endregion
+            #region FacCommissions
+            obj.FacSalID = Convert.ToInt32(oEntity.ValStr4);
+            obj.FacSalRO = oEntity.ValLog4;
+            obj.SPersonID = Convert.ToInt32(oEntity.ValStr5);
+            obj.PerSale = oEntity.ValDec5;
+            obj.PerPaid = oEntity.ValDec6;
+            #endregion
         }
         #endregion
     }
