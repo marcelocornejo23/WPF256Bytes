@@ -93,7 +93,6 @@ namespace BrlERP.Deudores
                     oEntity.FacSalID = Bdl256.fnHelper.ConvertToInt32(dr["FacSalID"]);
                     oEntity.FacSalRO = Bdl256.fnHelper.ConvertToBool(dr["FacSalRO"]);
                     oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
-                    oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
                     oEntity.PerSale = Bdl256.fnHelper.ConvertToDecimal(dr["PerSale"]);
                     oEntity.PerPaid = Bdl256.fnHelper.ConvertToDecimal(dr["PerPaid"]);
                     #endregion

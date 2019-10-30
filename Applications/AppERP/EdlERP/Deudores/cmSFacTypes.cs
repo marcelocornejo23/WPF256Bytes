@@ -597,7 +597,6 @@ namespace EdlERP.Deudores
         public int FacSalID;
         public bool FacSalRO;
         public int SPersonID;
-        public string SPersonName;
         public decimal PerSale;
         public decimal PerPaid;
         #endregion
