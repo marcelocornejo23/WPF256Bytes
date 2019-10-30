@@ -39,7 +39,7 @@ namespace EdlDRO.Deudores
         private int _custpayid;
         private int _templateid;
         private int _decprice;
-        private bool _uniprice;
+        private bool? _uniprice;
         private int _fixprice;
         private int _purtypeid;
         public int StockID
@@ -67,7 +67,7 @@ namespace EdlDRO.Deudores
             get { return _decprice; }
             set { _decprice = value; RaisePropertyChanged("DecPrice"); }
         }
-        public bool UniPrice
+        public bool? UniPrice
         {
             get { return _uniprice; }
             set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
@@ -108,7 +108,7 @@ namespace EdlDRO.Deudores
         #region FacDocuments
         private int _remcopies;
         private int _remcopdif;
-        private bool _finprice;
+        private bool? _finprice;
         public int RemCopies
         {
             get { return _remcopies; }
@@ -119,7 +119,7 @@ namespace EdlDRO.Deudores
             get { return _remcopdif; }
             set { _remcopdif = value; RaisePropertyChanged("RemCopDif"); }
         }
-        public bool FinPrice
+        public bool? FinPrice
         {
             get { return _finprice; }
             set { _finprice = value; RaisePropertyChanged("FinPrice"); }

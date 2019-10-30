@@ -240,7 +240,7 @@ namespace EdlERP.Acreedores
         private decimal _discexp;
         private int _daysfin;
         private decimal _discfin;
-        private bool _fdiscount;
+        private bool? _fdiscount;
         private decimal _discount1;
         private decimal _discount2;
         private decimal _discountg;
@@ -302,7 +302,7 @@ namespace EdlERP.Acreedores
             get { return _discfin; }
             set { _discfin = value; RaisePropertyChanged("DiscFin"); }
         }
-        public bool FDiscount
+        public bool? FDiscount
         {
             get { return _fdiscount; }
             set { _fdiscount = value; RaisePropertyChanged("FDiscount"); }

@@ -26,7 +26,7 @@ namespace EdlDRO.Acreedores
         private int _stockid;
         private int _templateid;
         private int _decprice;
-        private bool _uniprice;
+        private bool? _uniprice;
 
         public int StockID
         {
@@ -43,7 +43,7 @@ namespace EdlDRO.Acreedores
             get { return _decprice; }
             set { _decprice = value; RaisePropertyChanged("DecPrice"); }
         }
-        public bool UniPrice
+        public bool? UniPrice
         {
             get { return _uniprice; }
             set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
