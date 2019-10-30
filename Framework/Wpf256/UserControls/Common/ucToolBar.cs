@@ -641,17 +641,9 @@ namespace Wpf256
                         break;
                     case "tbCancel":
                         cnChild.FormAction = Wpf256.Forms.Action.Init;
-                        if (cnChild._IsCnDocs)
-                        {
-                            cnChild.ItemCancel();
-                            _ItemCount = 0;
-                            cnChild.FormAction = Wpf256.Forms.Action.Init;
-                        }
-                        else
-                        {
-                            cnChild.FormAction = cnChild.ItemShow(_ItemIndex, false) ?
-                                Wpf256.Forms.Action.Query : Wpf256.Forms.Action.Init;
-                        }
+                        if (cnChild._IsCnDocs) _ItemCount = 0;
+                        cnChild.FormAction = cnChild.ItemCancel(_ItemIndex) ?
+                            Wpf256.Forms.Action.Query : Wpf256.Forms.Action.Init;
                         SetCtrEnabled(cnChild.FormAction, false);
                         SetBtnEnabled(cnChild.FormAction);
                         break;

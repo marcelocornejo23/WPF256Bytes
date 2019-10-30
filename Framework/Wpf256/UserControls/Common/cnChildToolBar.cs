@@ -246,7 +246,7 @@ namespace Wpf256
         public virtual void ItemDetailShow() { }
         public virtual void ItemDetailView(string View) { }
         public virtual void ItemDetailHide() { }
-        public virtual void ItemCancel() { }
+        public virtual Boolean ItemCancel(int Index) { return false; }
         public virtual Boolean ItemUndo(int Index) { return false; }
         public virtual Boolean ItemSave(int Index) { return false; }
         public virtual string ValidFormSave() { return ""; }

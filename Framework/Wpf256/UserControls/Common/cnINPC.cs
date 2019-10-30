@@ -165,9 +165,22 @@ namespace Wpf256
         #endregion
 
         #region ItemCancel
-        public override void ItemCancel()
+        public override bool ItemCancel(int Index)
         {
-            Wpf256.InpcHelper.ResetProperties(_oEntContext);
+            IndexQ = Index;
+            Boolean Flag = false;
+            if (_IsCnDocs)
+            {
+                Wpf256.InpcHelper.ResetProperties(_oEntContext);
+            }
+            else
+            {
+                if (Index + 1 <= _oEntCollection.Count)
+                {
+                    Flag = true;
+                }
+            }
+            return Flag;
         }
         #endregion
 
