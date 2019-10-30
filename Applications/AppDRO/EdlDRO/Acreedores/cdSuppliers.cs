@@ -244,7 +244,9 @@ namespace EdlDRO
             switch (type.Name)
             {
                 case "dgFacTypesEnt":
-                    FacTypes.Add((EdlDRO.Acreedores.dgFacTypesEnt)oRow);
+                    EdlDRO.Acreedores.dgFacTypesEnt obj = new EdlDRO.Acreedores.dgFacTypesEnt();
+                    Edl256.InpcHelper.CopyObject((EdlDRO.Acreedores.dgFacTypesEnt)oRow, obj);
+                    FacTypes.Add(obj);
                     break;
             }
         }

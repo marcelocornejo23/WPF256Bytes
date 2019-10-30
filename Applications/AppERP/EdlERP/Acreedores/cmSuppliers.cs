@@ -572,7 +572,9 @@ namespace EdlERP
             switch (type.Name)
             {
                 case "dgFacTypesEnt":
-                    FacTypes.Add((EdlERP.Acreedores.dgFacTypesEnt)oRow);
+                    EdlERP.Acreedores.dgFacTypesEnt obj = new EdlERP.Acreedores.dgFacTypesEnt();
+                    Edl256.InpcHelper.CopyObject((EdlERP.Deudores.dgFacTypesEnt)oRow, obj);
+                    FacTypes.Add(obj);
                     break;
             }
         }
