@@ -11,7 +11,8 @@ namespace BrlERP.Deudores
     public class brRepPayments
     {
         #region RepPaymentsDet
-        public List<EdlERP.Deudores.rpPaymentDet> RepPaymentsDet(int CustomerID, 
+        public List<EdlERP.Deudores.rpPaymentDet> RepPaymentsDet(int CustomerID,
+            int InvTypeID, int SPersonID,
             int GroupID, int CustTypeID, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -19,7 +20,7 @@ namespace BrlERP.Deudores
             try
             {
                 DalERP.Deudores.daRepPayments oDal = new DalERP.Deudores.daRepPayments();
-                DataTable dt = oDal.RepData(1, CustomerID, 
+                DataTable dt = oDal.RepData(1, CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -34,6 +35,8 @@ namespace BrlERP.Deudores
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
+                    oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
@@ -50,7 +53,8 @@ namespace BrlERP.Deudores
         #endregion
 
         #region RepPaymentsSum
-        public List<EdlERP.Deudores.rpPaymentSum> RepPaymentsSum(int CustomerID, 
+        public List<EdlERP.Deudores.rpPaymentSum> RepPaymentsSum(int CustomerID,
+            int InvTypeID, int SPersonID,
             int GroupID, int CustTypeID, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -58,7 +62,7 @@ namespace BrlERP.Deudores
             try
             {
                 DalERP.Deudores.daRepPayments oDal = new DalERP.Deudores.daRepPayments();
-                DataTable dt = oDal.RepData(2, CustomerID, 
+                DataTable dt = oDal.RepData(2, CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -67,8 +71,9 @@ namespace BrlERP.Deudores
                     EdlERP.Deudores.rpPaymentSum oEntity = new EdlERP.Deudores.rpPaymentSum();
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
-                    oEntity.CustTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CustTypeID"]);
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
+                    oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
@@ -85,7 +90,8 @@ namespace BrlERP.Deudores
         #endregion
 
         #region RepPaymentsMen
-        public List<EdlERP.Deudores.rpPaymentMen> RepPaymentsMen(int CustomerID, 
+        public List<EdlERP.Deudores.rpPaymentMen> RepPaymentsMen(int CustomerID,
+            int InvTypeID, int SPersonID,
             int GroupID, int CustTypeID, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -93,7 +99,7 @@ namespace BrlERP.Deudores
             try
             {
                 DalERP.Deudores.daRepPayments oDal = new DalERP.Deudores.daRepPayments();
-                DataTable dt = oDal.RepData(3, CustomerID, 
+                DataTable dt = oDal.RepData(3, CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -102,8 +108,9 @@ namespace BrlERP.Deudores
                     EdlERP.Deudores.rpPaymentMen oEntity = new EdlERP.Deudores.rpPaymentMen();
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
-                    oEntity.CustTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CustTypeID"]);
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
+                    oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();

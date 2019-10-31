@@ -48,7 +48,7 @@ namespace AppERP
                 EdlERP.Deudores.rdInvoice obj = (EdlERP.Deudores.rdInvoice)_oEntContext;
                 BrlERP.Deudores.brInvDocs oBiz = new BrlERP.Deudores.brInvDocs();
                 EdlERP.Deudores.enFacturas Comprobantes = oBiz.RepData(obj.CustomerID,
-                    obj.InvTypeID, obj.GroupID, obj.CustTypeID, obj.PayTypeID,
+                    obj.InvTypeID, obj.SPersonID, obj.GroupID, obj.CustTypeID,
                     obj.ProvinceID, obj.Doc, obj.DateIni, obj.DateEnd, 
                     Wpf256.bcApplication._UserLog);
 

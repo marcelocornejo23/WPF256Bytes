@@ -15,9 +15,9 @@ GO
 Create Procedure [sal].[uspRepDocsInvHeaders]
 (
 	@CustomerID int,
-	@InvTypeID tinyint,@GroupID tinyint,
-	@CustTypeID tinyint,@PayTypeID tinyint,
-	@ProvinceID tinyint,@Doc char(2),
+	@InvTypeID int,@SPersonID int,
+	@GroupID int,@CustTypeID int,
+	@ProvinceID int,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -53,7 +53,7 @@ Begin
 				and (@CustomerID=0 Or a.CustomerID=@CustomerID)
 				and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
 				and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
-				and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
+				and (@SPersonID=0 or @SPersonID=a.SPersonID)
 				and (@ProvinceID=0 Or c.ProvinceID=@ProvinceID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
@@ -69,9 +69,9 @@ GO
 Create Procedure [sal].[uspRepDocsInvDesDetail]
 (
 	@CustomerID int,
-	@InvTypeID tinyint,@GroupID tinyint,
-	@CustTypeID tinyint,@PayTypeID tinyint,
-	@ProvinceID tinyint,@Doc char(2),
+	@InvTypeID int,@SPersonID int,
+	@GroupID int,@CustTypeID int,
+	@ProvinceID int,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -92,7 +92,7 @@ Begin
 					and (@CustomerID=0 Or a.CustomerID=@CustomerID)
 					and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
 					and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
-					and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
+					and (@SPersonID=0 or @SPersonID=a.SPersonID)
 					and (@ProvinceID=0 Or c.ProvinceID=@ProvinceID)
 					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog)))
@@ -108,9 +108,9 @@ GO
 Create Procedure [sal].[uspRepDocsInvDesCheck]
 (
 	@CustomerID int,
-	@InvTypeID tinyint,@GroupID tinyint,
-	@CustTypeID tinyint,@PayTypeID tinyint,
-	@ProvinceID tinyint,@Doc char(2),
+	@InvTypeID int,@SPersonID int,
+	@GroupID int,@CustTypeID int,
+	@ProvinceID int,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -131,7 +131,7 @@ Begin
 					and (@CustomerID=0 Or a.CustomerID=@CustomerID)
 					and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
 					and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
-					and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
+					and (@SPersonID=0 or @SPersonID=a.SPersonID)
 					and (@ProvinceID=0 Or c.ProvinceID=@ProvinceID)
 					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog)))
@@ -147,9 +147,9 @@ GO
 Create Procedure [sal].[uspRepDocsInvTaxBook]
 (
 	@CustomerID int,
-	@InvTypeID tinyint,@GroupID tinyint,
-	@CustTypeID tinyint,@PayTypeID tinyint,
-	@ProvinceID tinyint,@Doc char(2),
+	@InvTypeID int,@SPersonID int,
+	@GroupID int,@CustTypeID int,
+	@ProvinceID int,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -170,7 +170,7 @@ Begin
 					and (@CustomerID=0 Or a.CustomerID=@CustomerID)
 					and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
 					and (@CustTypeID=0 Or b.CustTypeID=@CustTypeID)
-					and (@PayTypeID=0 Or a.PayTypeID=@PayTypeID)
+					and (@SPersonID=0 or @SPersonID=a.SPersonID)
 					and (@ProvinceID=0 Or c.ProvinceID=@ProvinceID)
 					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog)))

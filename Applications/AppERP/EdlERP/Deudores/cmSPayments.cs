@@ -13,6 +13,7 @@ namespace EdlERP.Deudores
         public int InvTypeID { get; set; }
         public int GroupID { get; set; }
         public int CustTypeID { get; set; }
+        public int SPersonID { get; set; }
         public int ProvinceID { get; set; }
     }
     #endregion
@@ -29,6 +30,8 @@ namespace EdlERP.Deudores
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }
         public string CustTypeName { get; set; }
+        public string SPersonName { get; set; }
+        public string InvTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }
         public string ProvinceName { get; set; }
@@ -41,8 +44,9 @@ namespace EdlERP.Deudores
     {
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }
-        public int CustTypeID { get; set; }
         public string CustTypeName { get; set; }
+        public string SPersonName { get; set; }
+        public string InvTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }
         public string ProvinceName { get; set; }
@@ -55,8 +59,9 @@ namespace EdlERP.Deudores
     {
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }
-        public int CustTypeID { get; set; }
         public string CustTypeName { get; set; }
+        public string SPersonName { get; set; }
+        public string InvTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }
         public string ProvinceName { get; set; }
