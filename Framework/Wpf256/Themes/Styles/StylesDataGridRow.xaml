@@ -72,7 +72,7 @@
         </Setter>
     </Style>
 
-    <Style x:Key="DatagridRowAlternatingStyle" TargetType="{x:Type DataGridRow}">
+    <Style x:Key="DataGridRowAlternatingStyle" TargetType="{x:Type DataGridRow}">
         <Style.Triggers>
             <DataTrigger Binding="{Binding AlternationIndex}" Value="0">
                 <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}"/>
@@ -85,7 +85,7 @@
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="DatagridRowEditAlternatingStyle" TargetType="{x:Type DataGridRow}">
+    <Style x:Key="DataGridRowEditAlternatingStyle" TargetType="{x:Type DataGridRow}">
         <Style.Triggers>
             <DataTrigger Binding="{Binding AlternationIndex}" Value="0">
                 <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}"/>
@@ -103,7 +103,7 @@
         <Setter Property="AlternationCount" Value="2"/>
     </Style>
 
-    <Style x:Key="DatagridRowAlternatingRowPathStyle" TargetType="{x:Type DataGridRow}">
+    <Style x:Key="DataGridRowAlternatingRowPathStyle" TargetType="{x:Type DataGridRow}">
         <Setter Property="Height" Value="20"/>
         <Style.Triggers>
             <DataTrigger Binding="{Binding Path=AlternationIndex}" Value="0">
@@ -155,7 +155,7 @@
 
     <Style x:Key="DataGridAlternatingPathStyle" TargetType="{x:Type DataGrid}"
          BasedOn="{StaticResource DataGridStyle}">
-        <Setter Property="RowStyle" Value="{DynamicResource DatagridRowAlternatingRowPathStyle}"/>
+        <Setter Property="RowStyle" Value="{DynamicResource DataGridRowAlternatingRowPathStyle}"/>
     </Style>
     
 </ResourceDictionary>

@@ -839,6 +839,13 @@ namespace Wpf256.CustomControls
                 //Comprueba los errores de validación provocados por la implementación de IDataErrorInfo.
                 RowValidationRules.Add(new DataErrorValidationRule());
             }
+            else
+            {
+                //es util en los casos que las grillas se expanden sino se cargan siempre en modo de edicion
+                //de este modo se fuerza que sean solo de lecturas cuando se esta en una consulta
+                if (_Action == Wpf256.Forms.Action.Query)
+                    IsReadOnly = true;
+            }
             if (IsCanUserAddRows)
             {
                 RowValidationRules.Add(new dgUniqueRowValidationRule(UniqueErrorMsg));
@@ -1053,7 +1060,7 @@ namespace Wpf256.CustomControls
             if (dep == null)
                 return;
             DataGridCell cell = DataGridHelper.GetSelectedCell(this);
-            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) 
+            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows)
                 & dep is DataGridRowHeader)
             {
                 RowDelete();
@@ -1204,7 +1211,7 @@ namespace Wpf256.CustomControls
         #endregion
     }
 
-    public class bcDataGridRowDetailsExpander: Expander
+    public class bcDataGridRowDetailsExpander : Expander
     {
         public bcDataGridRowDetailsExpander()
         {

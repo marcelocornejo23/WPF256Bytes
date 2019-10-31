@@ -236,7 +236,7 @@
         <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource GridLines}"/>
         <Setter Property="Background" Value="{DynamicResource GridBackground}"/>
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridColumnHeaderStyle}"/>
-        <Setter Property="RowStyle" Value="{DynamicResource DatagridRowAlternatingRowPathStyle}"/>
+        <Setter Property="RowStyle" Value="{DynamicResource DataGridRowAlternatingRowPathStyle}"/>
     </Style>
 
     <Style x:Key="DataGridTemplateBaseStyle" TargetType="{x:Type DataGrid}">

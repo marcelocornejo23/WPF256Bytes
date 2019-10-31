@@ -30,7 +30,7 @@
             HorizontalAlignment="Left" RowHeight="24"          
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             MouseRightButtonUp="dtgParent_MouseRightButtonUp"  
-            RowStyle="{DynamicResource DatagridRowAlternatingStyle}"
+            RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.GroupStyle>
                 <GroupStyle ContainerStyle="{StaticResource DataGridGroupHeaderStyle}">
@@ -65,7 +65,7 @@
             HorizontalAlignment="Right" RowHeight="24" cntIsRequired="True"
             MouseDoubleClick="dtgShortCut_MouseDoubleClick"
             MouseRightButtonUp="dtgShortCut_MouseRightButtonUp"                        
-            RowStyle="{DynamicResource DatagridRowAlternatingStyle}"
+            RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding PadName}" 

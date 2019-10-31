@@ -270,7 +270,8 @@ namespace Wpf256.CustomControls
                     if (txt.SelectionStart == 6)
                     {
                         CustomControls.TaskDialog.ShowWarning("LA FECHA INGRESADA ES INVALIDA");
-                        txt.Text = BaseHelper.ConvertToDD_MM_YY(SelectedDate);
+                        SelectedDate = new DateTime(2001, 01, 01);
+                        txt.Text = ((DateTime)SelectedDate).ToString("dd/MM/yy");
                     }
                 }
                 break;
