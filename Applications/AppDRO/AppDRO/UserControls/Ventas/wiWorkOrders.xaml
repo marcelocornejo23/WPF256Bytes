@@ -68,7 +68,7 @@
         
         <cc:ccDataGrid x:Name="dtgWorkDocs" Grid.Row="3" Margin="0,0,0,0"
                 Width="312" Height="200" IsReadOnly="True" CanUserAddRows="False"
-                RowStyle="{StaticResource DatagridRowAlternatingStyle}"
+                RowStyle="{StaticResource DataGridRowAlternatingStyle}"
                 SelectionChanged="dtgWorkDocs_SelectionChanged"
                 Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>

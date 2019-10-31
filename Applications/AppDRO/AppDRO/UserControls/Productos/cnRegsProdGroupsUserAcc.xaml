@@ -44,15 +44,6 @@
             HorizontalAlignment="Left" RowHeight="24"       
             MouseDoubleClick="dtgGroups_MouseDoubleClick"
             Style="{DynamicResource DataGridEditStyle}">
-            <DataGrid.GroupStyle>
-                <GroupStyle ContainerStyle="{StaticResource DataGridGroupHeaderStyle}">
-                    <GroupStyle.Panel>
-                        <ItemsPanelTemplate>
-                            <DataGridRowsPresenter/>
-                        </ItemsPanelTemplate>
-                    </GroupStyle.Panel>
-                </GroupStyle>
-            </DataGrid.GroupStyle>
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding GroupCode}"  
                     Header="CODIGO" Width="50" IsReadOnly="True"

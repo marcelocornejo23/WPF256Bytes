@@ -153,6 +153,7 @@ namespace AppDRO
                     Invoice.AsocCbteTipo = item.CbteTipo;
                     Invoice.AsocDocPto = item.DocPto;
                     Invoice.AsocDocNum = item.DocNum;
+                    Invoice.AsocCbteFch = item.DocDate;
                     Invoice.Note = "";
                     if (Invoice.AmountPIBr > 0)
                     {

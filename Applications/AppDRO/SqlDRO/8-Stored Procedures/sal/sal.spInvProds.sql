@@ -27,7 +27,7 @@ Begin
 			gln,cuit,ivaname,paytypename,paymethname,address,postalcode,provincename,
 			obsadicionales1,obsadicionales2,obsadicionales3,
 			obsadicionales4,obsadicionales5,obsadicionales6,
-			asocdocid,asocdoc,asocdoclet,asocdocpto,asocdocnum,asoccbtetipo,tmpnum'  
+			asocdocid,asocdoc,asocdoclet,asocdocpto,asocdocnum,asoccbtetipo,asoccbtefch,tmpnum'  
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

@@ -73,7 +73,7 @@
             CanUserAddRows="False" CanUserSortColumns="False" CanUserDeleteRows="False"
             Width="320" Height="420" Margin="10,5,10,10" 
             MouseDoubleClick="dtgParent_MouseDoubleClick"
-            RowStyle="{DynamicResource DatagridRowEditAlternatingRowPathStyle}"           
+            RowStyle="{DynamicResource DataGridRowEditAlternatingRowPathStyle}"           
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding Descrip}"

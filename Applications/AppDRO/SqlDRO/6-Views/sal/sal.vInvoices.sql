@@ -35,7 +35,7 @@ As
 		z.ObsAdicionales4,z.ObsAdicionales5,z.ObsAdicionales6,
 		a.AsocDocID,AsocDoc=isnull(g.Doc,''),AsocDocLet=isnull(g.DocLet,''),
 		AsocDocPto=isnull(g.DocPto,0),AsocDocNum=isnull(g.DocNum,0),
-		AsocCbteTipo=isnull(g.CbteTipo,0),
+		AsocCbteTipo=isnull(g.CbteTipo,0),AsocCbteFch=g.DocDate,
 		a.SPersonID,a.PerSale,a.PerPaid,a.WorkID,a.StockID,a.TemplateID,
 		a.LogAgentID,a.EventTypeID,
 		GLN=case when substring(b.Gln,1,3)='111' then '' else b.GLN end,

@@ -59,7 +59,8 @@
         <cc:ceDataGrid x:Name="dtgEntities" Grid.Row="2" Margin="10,10,10,0"
             Width="697" Height="80" cntIsRequired="False"
             MouseDoubleClick="dtgEntities_MouseDoubleClick"
-            cntCustomRowDelete="True"
+            cntCustomRowDelete="True" cntValidate="True"
+            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
             DataGridRowDelete="dtgEntities_DataGridRowDelete"
             DataGridCellValue="dtgEntities_DataGridCellValue"                       
             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -97,7 +98,8 @@
         <cc:ceDataGrid x:Name="dtgLaboratories" Grid.Row="3" Margin="10,10,10,0"
             Width="697" Height="80" cntIsRequired="False"
             MouseDoubleClick="dtgLaboratories_MouseDoubleClick"
-            cntCustomRowDelete="True"
+            cntCustomRowDelete="True" cntValidate="True"
+            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS LABORATORIOS"  
             DataGridRowDelete="dtgLaboratories_DataGridRowDelete"
             DataGridCellValue="dtgLaboratories_DataGridCellValue"
             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -135,7 +137,8 @@
         <cc:ceDataGrid x:Name="dtgDrugs" Grid.Row="4" Margin="10,10,10,0"
             Width="697" Height="80" cntIsRequired="False"
             MouseDoubleClick="dtgDrugs_MouseDoubleClick"
-            cntCustomRowDelete="True"
+            cntCustomRowDelete="True" cntValidate="True"
+            UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS DROGAS"  
             DataGridRowDelete="dtgDrugs_DataGridRowDelete"
             DataGridCellValue="dtgDrugs_DataGridCellValue"
             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -174,7 +177,7 @@
             Width="697" Height="200" CanUserAddRows="False" 
             HorizontalAlignment="Left" RowHeight="24"       
             MouseDoubleClick="dtgGroups_MouseDoubleClick"
-            RowStyle="{DynamicResource DatagridRowAlternatingStyle}"
+            RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.GroupStyle>
                 <GroupStyle ContainerStyle="{StaticResource DataGridGroupHeaderStyle}">
