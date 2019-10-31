@@ -58,6 +58,7 @@ namespace WslAfipFElect
         private int _ptovta;
         private long _nro;
         private string _cuit;
+        private DateTime _cbtefch;
         #endregion
 
         #region Properties
@@ -80,6 +81,11 @@ namespace WslAfipFElect
         {
             get { return _cuit; }
             set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        public DateTime CbteFch
+        {
+            get { return _cbtefch; }
+            set { _cbtefch = value; RaisePropertyChanged("CbteFch"); }
         }
         #endregion
     }

@@ -132,7 +132,8 @@ namespace WslAfipFElect
                                 Tipo = Facturas.Det[i].CbtesAsoc[j].Tipo,
                                 PtoVta = Facturas.Det[i].CbtesAsoc[j].PtoVta,
                                 Nro = Facturas.Det[i].CbtesAsoc[j].Nro,
-                                Cuit = Facturas.Det[i].CbtesAsoc[j].Cuit
+                                Cuit = Facturas.Det[i].CbtesAsoc[j].Cuit,
+                                CbteFch = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].CbtesAsoc[j].CbteFch),
                             };
                         }
                     }
