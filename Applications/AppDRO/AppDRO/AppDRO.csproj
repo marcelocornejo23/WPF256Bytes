@@ -32,7 +32,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>265</ApplicationRevision>
+    <ApplicationRevision>266</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -369,9 +369,6 @@
     </Compile>
     <Compile Include="UserControls\Compras\cnCrudPTemplates.xaml.cs">
       <DependentUpon>cnCrudPTemplates.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\Deudores\cnRepsSPayments.xaml.cs">
-      <DependentUpon>cnRepsSPayments.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Estadisticas\cnRepsSttSProducts.xaml.cs">
       <DependentUpon>cnRepsSttSProducts.xaml</DependentUpon>
@@ -855,10 +852,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Compras\cnCrudPTemplates.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="UserControls\Deudores\cnRepsSPayments.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

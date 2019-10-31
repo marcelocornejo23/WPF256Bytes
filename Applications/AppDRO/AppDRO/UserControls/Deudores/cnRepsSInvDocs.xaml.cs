@@ -53,7 +53,7 @@ namespace AppDRO
             InvTypeID.IsEnabled = obj.Report == 0 ? true : false;
             GroupID.IsEnabled = obj.Report == 0 ? true : false;
             CustTypeID.IsEnabled = obj.Report == 0 ? true : false;
-            PayTypeID.IsEnabled = obj.Report == 0 ? true : false;
+            SPersonID.IsEnabled = obj.Report == 0 ? true : false;
             ProvinceID.IsEnabled = obj.Report == 0 ? true : false;
             Doc.IsEnabled = obj.Report == 0 ? true : false;
             DateIni.IsEnabled = obj.Report == 0 ? true : false;
@@ -91,7 +91,7 @@ namespace AppDRO
                 if(obj.Report==0)
                 {
                     Comprobantes = oBiz.RepData(obj.CustomerID,
-                    obj.InvTypeID, obj.GroupID, obj.CustTypeID, obj.PayTypeID,
+                    obj.InvTypeID, obj.SPersonID, obj.GroupID, obj.CustTypeID, 
                     obj.ProvinceID, obj.Doc, obj.DateIni, obj.DateEnd,
                     Wpf256.bcApplication._UserLog);
                 }

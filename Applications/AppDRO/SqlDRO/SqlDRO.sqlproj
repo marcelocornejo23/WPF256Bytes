@@ -226,7 +226,6 @@
     <None Include="z-Deploy\99-Correcion NC por Anulacion.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRepAccounts.sql" />
     <None Include="8-Stored Procedures\sto\sto.spParameters.sql" />
-    <None Include="8-Stored Procedures\sal\sal.spRepPayments.sql" />
     <None Include="z-Deploy\99-Control Saldos.sql" />
     <None Include="4-Triggers\sal\sal.trAccRelClp.sql" />
     <None Include="z-Deploy\99-Impresora Facturas.sql" />
