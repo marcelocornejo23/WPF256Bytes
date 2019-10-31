@@ -138,7 +138,7 @@ namespace EdlERP
 
         public override StringBuilder CompareColumns(StringBuilder error)
         {
-            if ((DocLet == "A" || DocLet == "B" || DocLet == "C" || DocLet == "R") & string.IsNullOrEmpty(Cai))
+            if ((DocLet == "Aa" || DocLet == "Bb" || DocLet == "Cc" || DocLet == "Rr") & string.IsNullOrEmpty(Cai))
             {
                 error.Append((error.Length != 0 ? Environment.NewLine : "") + 
                     "DEBE ESPECIFICAR EL NUMERO DE CAI PARA ESTE TIPO DE COMPROBANTES");

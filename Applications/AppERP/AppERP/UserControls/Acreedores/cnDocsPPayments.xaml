@@ -19,7 +19,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <cc:ccLblTextBox Grid.Row="0" x:Name="SupplierName" 
+        <cc:ccLblTextBox Grid.Row="0" x:Name="SuppPayName" 
             Key="Proveedor:" cntTabOrder="5" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
@@ -213,7 +213,7 @@
                     CanUserAddRows="False" CanUserDeleteRows="False"
                     DataGridCellValue="dtgInvoices_DataGridCellValue"
                     MouseDoubleClick="dtgInvoices_MouseDoubleClick"
-                    MouseRightButtonUp="dtgInvoices_MouseRightButtonUp"                              
+                    MouseRightButtonDown="dtgInvoices_MouseRightButtonDown"                              
                     Style="{DynamicResource DataGridEditBaseStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 

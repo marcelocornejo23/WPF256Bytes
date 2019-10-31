@@ -426,7 +426,7 @@ namespace AppERP
         #endregion
 
         #region dtgInvoices_MouseClick
-        private void dtgInvoices_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        private void dtgInvoices_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
             dtgInvoices_MouseClick(e, true);
         }

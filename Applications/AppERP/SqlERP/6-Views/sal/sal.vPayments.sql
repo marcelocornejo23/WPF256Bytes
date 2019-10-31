@@ -7,7 +7,8 @@ GO
 Create View [sal].[vPayments]
 As
 	Select a.docid,a.doctyp,a.doclet,a.docpto,a.docnum,a.docdate,
-		a.Customerid,a.CustPayID,CustomerName=isnull(b.Name,''),
+		a.Customerid,CustomerName=isnull(b.Name,''),
+		a.CustPayID,CustPayName=isnull(e.Name,''),
 		ProvCode=isnull(c.ProvCode,''),CityName=isnull(c.name,''),
 		b.cuit,ivaname=isnull(d.Name,''),
 		postalcode=case when b.postalcode<>'' then b.postalcode
@@ -22,6 +23,7 @@ As
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 		Left Outer Join [acc].[Iva] d On b.IvaID=d.IvaID
+		Left Outer Join [sal].[Customers] e On a.CustPayID=e.CustomerID
 GO
 
 Create View [sal].[vDocPayments]

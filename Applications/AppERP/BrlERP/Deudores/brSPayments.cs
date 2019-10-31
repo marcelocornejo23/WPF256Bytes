@@ -37,6 +37,7 @@ namespace BrlERP.Deudores
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.CustPayID = Bdl256.fnHelper.ConvertToInt32(dr["CustPayID"]);
+                    oEntity.CustPayName = dr["CustPayName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountVar = Bdl256.fnHelper.ConvertToDecimal(dr["AmountVar"]);
                     oEntity.Note = dr["Note"].ToString().Trim();

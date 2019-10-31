@@ -19,7 +19,7 @@
         <cc:ccDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
             Width="900" Height="460" CanUserAddRows="False" 
             HorizontalAlignment="Left" RowHeight="24"          
-            RowStyle="{DynamicResource DatagridRowAlternatingStyle}"
+            RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.GroupStyle>
                 <GroupStyle ContainerStyle="{StaticResource DataGridGroupHeaderStyle}">

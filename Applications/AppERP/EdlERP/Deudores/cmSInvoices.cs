@@ -556,6 +556,7 @@ namespace EdlERP.Deudores
         private int _asocdocpto;
         private int _asocdocnum;
         private int _asoccbtetipo;
+        private DateTime _asoccbtefch;
         public int SPersonID
         {
             get { return _spersonid; }
@@ -601,6 +602,11 @@ namespace EdlERP.Deudores
         {
             get { return _asoccbtetipo; }
             set { _asoccbtetipo = value; RaisePropertyChanged("AsocCbteTipo"); }
+        }
+        public DateTime AsocCbteFch
+        {
+            get { return _asoccbtefch; }
+            set { _asoccbtefch = value; RaisePropertyChanged("AsocCbteFch"); }
         }
     }
     #endregion

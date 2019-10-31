@@ -35,7 +35,7 @@ As
 		z.ObsAdicionales4,z.ObsAdicionales5,z.ObsAdicionales6,
 		a.AsocDocID,AsocDoc=isnull(g.Doc,''),AsocDocLet=isnull(g.DocLet,''),
 		AsocDocPto=isnull(g.DocPto,0),AsocDocNum=isnull(g.DocNum,0),
-		AsocCbteTipo=isnull(g.CbteTipo,0)
+		AsocCbteTipo=isnull(g.CbteTipo,0),AsocCbteFch=g.DocDate
 		From [sal].[Invoices] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID

@@ -16,7 +16,7 @@ Begin
 		Declare @Filter varchar(200)=' and SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions]('''+@UserLog+'''))'
 		Set @Source='[pur].[vDocPayments]'
 		Set @Columns='docid,doclet,doctyp,docpto,docnum,docdate,
-			SupplierID,SuppPayID,Suppliername,
+			SupplierID,SuppPayID,Suppliername,SuppPayName,
 			cityname,provcode,provincename,cuit,ivaname,address,postalcode,
 			amount,amountvar,note,noteheader,notefooter,
 			detourid,detour,complaintid,complaint,ticketid,ticket,

@@ -18,7 +18,8 @@
         <cc:ceDataGrid x:Name="dtgEntities" Grid.Row="0" 
             Width="697" Height="80" cntIsRequired="False"
             MouseDoubleClick="dtgEntities_MouseDoubleClick"
-            cntCustomRowDelete="True"
+            cntCustomRowDelete="True" cntValidate="True"
+            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS CLIENTES"  
             DataGridRowDelete="dtgEntities_DataGridRowDelete"
             DataGridCellValue="dtgEntities_DataGridCellValue"                       
             Style="{DynamicResource DataGridEditErrorStyle}">

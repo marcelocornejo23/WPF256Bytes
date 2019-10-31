@@ -25,19 +25,10 @@
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
             Width="1040" Height="490" CanUserAddRows="False"
             UniqueErrorMsg="NO PUEDE REPETIRSE LOS NOMBRES DE LAS COMPUTADORAS"
-            RowStyle="{DynamicResource DatagridRowEditAlternatingStyle}"
+            RowStyle="{DynamicResource DataGridRowEditAlternatingStyle}"
             Style="{DynamicResource DataGridEditErrorStyle}">
-            <DataGrid.GroupStyle>
-                <GroupStyle ContainerStyle="{StaticResource DataGridGroupHeaderStyle}">
-                    <GroupStyle.Panel>
-                        <ItemsPanelTemplate>
-                            <DataGridRowsPresenter/>
-                        </ItemsPanelTemplate>
-                    </GroupStyle.Panel>
-                </GroupStyle>
-            </DataGrid.GroupStyle>
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding ComputerID, StringFormat='{}{000:000}'}"
+                <DataGridTextColumn Binding="{Binding PrinterID, StringFormat='{}{000:000}'}"
                     Header="ID" Width="25" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridDisabledAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Header="NOMBRE" Width="120"

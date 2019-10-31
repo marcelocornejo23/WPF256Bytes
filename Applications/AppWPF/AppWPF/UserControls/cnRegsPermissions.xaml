@@ -62,7 +62,7 @@
             Width="950" Height="490" CanUserAddRows="False"
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             MouseRightButtonUp="dtgParent_MouseRightButtonUp"   
-            RowStyle="{DynamicResource DatagridRowAlternatingStyle}"
+            RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.GroupStyle>
                 <GroupStyle ContainerStyle="{StaticResource DataGridGroupHeaderStyle}">

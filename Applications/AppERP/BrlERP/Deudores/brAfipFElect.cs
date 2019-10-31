@@ -175,10 +175,11 @@ namespace BrlERP.Deudores
                         if (Invoice.AsocDocNum > 0)
                         {
                             WslAfipFElect.enFacturaCbteAsoc Asoc1 = new WslAfipFElect.enFacturaCbteAsoc();
-                            Asoc1.Cuit = Invoice.Cuit;
+                            Asoc1.Cuit = wsCuitEmisor;
                             Asoc1.PtoVta = Invoice.AsocDocPto;
                             Asoc1.Nro = Invoice.AsocDocNum;
                             Asoc1.Tipo = Invoice.AsocCbteTipo;
+                            Asoc1.CbteFch = Invoice.AsocCbteFch;
                             Det.CbtesAsoc.Add(Asoc1);
                         }
                         Det.FchVtoPago = FchVtoPago;
@@ -211,14 +212,24 @@ namespace BrlERP.Deudores
                 #region Opcionales
                 if (Facturas.Cab.FCE)
                 {
-                    WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
-                    Opc1.Id = "2101";
-                    Opc1.Valor = wsFCECBU;
-                    Det.Opcionales.Add(Opc1);
-                    WslAfipFElect.enFacturaOpcionales Opc2 = new WslAfipFElect.enFacturaOpcionales();
-                    Opc2.Id = "2102";
-                    Opc2.Valor = wsFCECBUAlias;
-                    Det.Opcionales.Add(Opc2);
+                    if (Invoice.Doc == "FC")
+                    {
+                        WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
+                        Opc1.Id = "2101";
+                        Opc1.Valor = wsFCECBU;
+                        Det.Opcionales.Add(Opc1);
+                        WslAfipFElect.enFacturaOpcionales Opc2 = new WslAfipFElect.enFacturaOpcionales();
+                        Opc2.Id = "2102";
+                        Opc2.Valor = wsFCECBUAlias;
+                        Det.Opcionales.Add(Opc2);
+                    }
+                    else
+                    {
+                        WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
+                        Opc1.Id = "22";
+                        Opc1.Valor = "S";
+                        Det.Opcionales.Add(Opc1);
+                    }
                 }
                 #endregion
 
