@@ -11,7 +11,7 @@ namespace BrlERP.Acreedores
     public class brRepPayments
     {
         #region RepPaymentsDet
-        public List<EdlERP.Acreedores.rpPaymentDet> RepPaymentsDet(int SupplierID,
+        public List<EdlERP.Acreedores.rpPaymentDet> RepPaymentsDet(int SupplierID, int InvTypeID,
             int GroupID, int SuppTypeID, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -19,7 +19,7 @@ namespace BrlERP.Acreedores
             try
             {
                 DalERP.Acreedores.daRepPayments oDal = new DalERP.Acreedores.daRepPayments();
-                DataTable dt = oDal.RepData(1, SupplierID,
+                DataTable dt = oDal.RepData(1, SupplierID, InvTypeID,
                     GroupID, SuppTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -50,7 +50,7 @@ namespace BrlERP.Acreedores
         #endregion
 
         #region RepPaymentsSum
-        public List<EdlERP.Acreedores.rpPaymentSum> RepPaymentsSum(int SupplierID,
+        public List<EdlERP.Acreedores.rpPaymentSum> RepPaymentsSum(int SupplierID, int InvTypeID,
             int GroupID, int SuppTypeID, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -58,7 +58,7 @@ namespace BrlERP.Acreedores
             try
             {
                 DalERP.Acreedores.daRepPayments oDal = new DalERP.Acreedores.daRepPayments();
-                DataTable dt = oDal.RepData(2, SupplierID,
+                DataTable dt = oDal.RepData(2, SupplierID, InvTypeID,
                     GroupID, SuppTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -67,7 +67,7 @@ namespace BrlERP.Acreedores
                     EdlERP.Acreedores.rpPaymentSum oEntity = new EdlERP.Acreedores.rpPaymentSum();
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
-                    oEntity.SuppTypeID = Bdl256.fnHelper.ConvertToInt32(dr["SuppTypeID"]);
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
@@ -85,7 +85,7 @@ namespace BrlERP.Acreedores
         #endregion
 
         #region RepPaymentsMen
-        public List<EdlERP.Acreedores.rpPaymentMen> RepPaymentsMen(int SupplierID, 
+        public List<EdlERP.Acreedores.rpPaymentMen> RepPaymentsMen(int SupplierID, int InvTypeID,
             int GroupID, int SuppTypeID, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -93,7 +93,7 @@ namespace BrlERP.Acreedores
             try
             {
                 DalERP.Acreedores.daRepPayments oDal = new DalERP.Acreedores.daRepPayments();
-                DataTable dt = oDal.RepData(3, SupplierID,
+                DataTable dt = oDal.RepData(3, SupplierID, InvTypeID,
                     GroupID, SuppTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -102,8 +102,8 @@ namespace BrlERP.Acreedores
                     EdlERP.Acreedores.rpPaymentMen oEntity = new EdlERP.Acreedores.rpPaymentMen();
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
-                    oEntity.SuppTypeID = Bdl256.fnHelper.ConvertToInt32(dr["SuppTypeID"]);
                     oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();

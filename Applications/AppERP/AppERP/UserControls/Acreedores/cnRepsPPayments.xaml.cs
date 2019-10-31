@@ -29,8 +29,8 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "PAGOS DETALLADO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "PAGOS RESUMEN" });
             ReportTypes.Add(new Edl256.edReportType { Name = "PAGOS MENSUAL" });
-            ReportOrders = "FECHA,PROVEEDOR,TIPO DE PROVEEDOR,PROVINCIA";
-            ReportGroups = "COMPROBANTE,PROVEEDOR,TIPO DE PROVEEDOR,PROVINCIA";
+            ReportOrders = "FECHA,PROVEEDOR,TIPO DE COMPRA,TIPO DE PROVEEDOR,PROVINCIA";
+            ReportGroups = "COMPROBANTE,PROVEEDOR,TIPO DE COMPRA,TIPO DE PROVEEDOR,PROVINCIA";
             InitializeComponent();
         }
 
@@ -76,7 +76,7 @@ namespace AppERP
                 {
                     case 0:
                         #region PaymentDet
-                        List<EdlERP.Acreedores.rpPaymentDet> oCol0 = oBiz.RepPaymentsDet(obj.SupplierID,
+                        List<EdlERP.Acreedores.rpPaymentDet> oCol0 = oBiz.RepPaymentsDet(obj.SupplierID, obj.InvTypeID,
                             obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
@@ -86,9 +86,12 @@ namespace AppERP
                                 SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
                                 break;
                             case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
+                                SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
                                 break;
                             case 3:
+                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
+                                break;
+                            case 4:
                                 SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
                                 break;
                         }
@@ -99,9 +102,12 @@ namespace AppERP
                             switch (obj.Orders)
                             {
                                 case 2:
-                                    grupo = item.SuppTypeName;
+                                    grupo = item.InvTypeName;
                                     break;
                                 case 3:
+                                    grupo = item.SuppTypeName;
+                                    break;
+                                case 4:
                                     grupo = item.ProvinceName;
                                     break;
                             }
@@ -119,18 +125,18 @@ namespace AppERP
                     #endregion
                     case 1:
                         #region PaymentSum
-                        List<EdlERP.Acreedores.rpPaymentSum> oCol1 = oBiz.RepPaymentsSum(obj.SupplierID,
+                        List<EdlERP.Acreedores.rpPaymentSum> oCol1 = oBiz.RepPaymentsSum(obj.SupplierID, obj.InvTypeID,
                             obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.Select(x => new EdlERP.Estadisticas.rpSummary
                         {
-                            ParentID="",
-                            ParentName="",
+                            ParentID = "",
+                            ParentName = obj.Orders == 2 ? x.InvTypeName : obj.Orders == 3 ? x.SuppTypeName : obj.Orders == 4 ? x.ProvinceName : "",
                             EntityID = Wpf256.BaseHelper.StrZero(x.SupplierID, 5),
                             EntityName = x.SupplierName,
                             EntityDet = "",
                             Total = x.Amount
-                        }).OrderBy(x=>x.EntityName).ToList();
+                        }).OrderBy(x => x.ParentName).ThenBy(x => x.EntityName).ToList();
                         Reports.Estadisticas.dsRepPeriod.SummaryDataTable dt1 = new Reports.Estadisticas.dsRepPeriod.SummaryDataTable();
                         foreach (EdlERP.Estadisticas.rpSummary item in SortedList1)
                         {
@@ -142,16 +148,19 @@ namespace AppERP
                     #endregion
                     case 2:
                         #region PaymentMen
-                        List<EdlERP.Acreedores.rpPaymentMen> oCol2 = oBiz.RepPaymentsMen(obj.SupplierID,
+                        List<EdlERP.Acreedores.rpPaymentMen> oCol2 = oBiz.RepPaymentsMen(obj.SupplierID, obj.InvTypeID,
                             obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList2 = oCol2.OrderBy(x => x.SupplierName);
                         switch (obj.Orders)
                         {
                             case 2:
-                                SortedList2 = oCol2.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName);
+                                SortedList2 = oCol2.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName);
                                 break;
                             case 3:
+                                SortedList2 = oCol2.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName);
+                                break;
+                            case 4:
                                 SortedList2 = oCol2.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName);
                                 break;
                         }
@@ -161,7 +170,7 @@ namespace AppERP
                             int ParentID = 0;
                             string ParentName = "";
                             int EntityID = item.SupplierID;
-                            string EntityName = item.SupplierName.Trim()+" "+item.ProvinceID+" "+item.CityName.Trim();
+                            string EntityName = item.SupplierName.Trim() + " " + item.ProvinceID + " " + item.CityName.Trim();
                             string EntityDet = "";
                             decimal Total = item.ENE + item.FEB + item.MAR + item.ABR +
                                 item.MAY + item.JUN + item.JUL + item.AGO +
@@ -169,9 +178,12 @@ namespace AppERP
                             switch (obj.Orders)
                             {
                                 case 2:
-                                    ParentName = item.SuppTypeName;
+                                    ParentName = item.InvTypeName;
                                     break;
                                 case 3:
+                                    ParentName = item.SuppTypeName;
+                                    break;
+                                case 4:
                                     ParentName = item.ProvinceName;
                                     break;
                             }

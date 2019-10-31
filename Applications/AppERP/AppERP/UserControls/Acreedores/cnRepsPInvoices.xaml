@@ -35,9 +35,6 @@
         <my:ccCboPInvTypes Grid.Row="2" x:Name="InvTypeID" 
             Key="Tipo de Compra:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboPaymentTypes Grid.Row="3" x:Name="PayTypeID" 
-                Key="Forma de Pago:" valBinding="true" valWidth="250"
-                Style="{DynamicResource RbvComboBoxStyle}"/>        
         <my:ccCboSupplierGroups Grid.Row="4" x:Name="GroupID" 
             Key="Grupo:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"

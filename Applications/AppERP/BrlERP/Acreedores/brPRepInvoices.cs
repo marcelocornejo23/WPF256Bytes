@@ -12,7 +12,7 @@ namespace BrlERP.Acreedores
     {
         #region RepInvoicesDet
         public List<EdlERP.Acreedores.rpInvoiceDet> RepInvoicesDet(
-            int SupplierID, int InvTypeID, int PayTypeID,
+            int SupplierID, int InvTypeID, 
             int GroupID, int SuppTypeID, int ProvinceID,string Doc,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -20,7 +20,7 @@ namespace BrlERP.Acreedores
             try
             {
                 DalERP.Acreedores.daRepInvoices oDal = new DalERP.Acreedores.daRepInvoices();
-                DataTable dt = oDal.RepData(1, SupplierID, InvTypeID, PayTypeID,
+                DataTable dt = oDal.RepData(1, SupplierID, InvTypeID, 
                     GroupID, SuppTypeID, ProvinceID, Doc,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -53,7 +53,7 @@ namespace BrlERP.Acreedores
 
         #region RepInvoicesSum
         public List<EdlERP.Acreedores.rpInvoiceSum> RepInvoicesSum(
-            int SupplierID, int InvTypeID, int PayTypeID,
+            int SupplierID, int InvTypeID, 
             int GroupID, int SuppTypeID, int ProvinceID,string Doc,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -61,7 +61,7 @@ namespace BrlERP.Acreedores
             try
             {
                 DalERP.Acreedores.daRepInvoices oDal = new DalERP.Acreedores.daRepInvoices();
-                DataTable dt = oDal.RepData(2, SupplierID, InvTypeID, PayTypeID,
+                DataTable dt = oDal.RepData(2, SupplierID, InvTypeID, 
                     GroupID, SuppTypeID, ProvinceID, Doc,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -70,9 +70,7 @@ namespace BrlERP.Acreedores
                     EdlERP.Acreedores.rpInvoiceSum oEntity = new EdlERP.Acreedores.rpInvoiceSum();
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
-                    oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
                     oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
-                    oEntity.SuppTypeID = Bdl256.fnHelper.ConvertToInt32(dr["SuppTypeID"]);
                     oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
@@ -91,7 +89,7 @@ namespace BrlERP.Acreedores
 
         #region RepInvoicesMen
         public List<EdlERP.Acreedores.rpInvoiceMen> RepInvoicesMen(
-            int SupplierID, int InvTypeID, int PayTypeID,
+            int SupplierID, int InvTypeID, 
             int GroupID, int SuppTypeID, int ProvinceID,string Doc,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -99,7 +97,7 @@ namespace BrlERP.Acreedores
             try
             {
                 DalERP.Acreedores.daRepInvoices oDal = new DalERP.Acreedores.daRepInvoices();
-                DataTable dt = oDal.RepData(3, SupplierID, InvTypeID, PayTypeID,
+                DataTable dt = oDal.RepData(3, SupplierID, InvTypeID, 
                     GroupID, SuppTypeID, ProvinceID, Doc,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -108,9 +106,7 @@ namespace BrlERP.Acreedores
                     EdlERP.Acreedores.rpInvoiceMen oEntity = new EdlERP.Acreedores.rpInvoiceMen();
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
-                    oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
                     oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
-                    oEntity.SuppTypeID = Bdl256.fnHelper.ConvertToInt32(dr["SuppTypeID"]);
                     oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();

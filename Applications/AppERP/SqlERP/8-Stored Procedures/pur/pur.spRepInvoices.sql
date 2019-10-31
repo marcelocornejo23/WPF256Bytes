@@ -11,10 +11,9 @@ GO
 
 Create Procedure [pur].[uspRepInvoicesDet]
 (
-	@SupplierID int,
-	@InvTypeID tinyint,@PayTypeID tinyint,
-	@GroupID tinyint,@SuppTypeID tinyint,
-	@ProvinceID tinyint,@Doc char(2),
+	@SupplierID int,@InvTypeID int,
+	@GroupID int,@SuppTypeID int,
+	@ProvinceID int,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -51,10 +50,9 @@ GO
 
 Create Procedure [pur].[uspRepInvoicesSum]
 (
-	@SupplierID int,
-	@InvTypeID tinyint,@PayTypeID tinyint,
-	@GroupID tinyint,@SuppTypeID tinyint,
-	@ProvinceID tinyint,@Doc char(2),
+	@SupplierID int,@InvTypeID int,
+	@GroupID int,@SuppTypeID int,
+	@ProvinceID int,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -62,8 +60,8 @@ As
 Begin
 	Begin Try
 		Select a.SupplierID,SupplierName=isnull(b.Name,''),
-			a.InvTypeID,InvTypeName=isnull(c.Name,''),
-			b.SuppTypeID,SuppTypeName=isnull(d.Name,''),
+			InvTypeName=isnull(c.Name,''),
+			SuppTypeName=isnull(d.Name,''),
 			CityName=isnull(e.Name,''),	ProvCode=isnull(e.ProvCode,''),
 			ProvinceName=isnull(e.ProvinceName,''),
 			Amount=sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
@@ -80,8 +78,8 @@ Begin
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and (rtrim(@Doc)='' or a.Doc=@Doc)
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
-			Group By a.SupplierID,b.Name,a.InvTypeID,c.Name,
-				b.SuppTypeID,d.Name,e.Name,e.ProvCode,e.ProvinceName
+			Group By a.SupplierID,b.Name,c.Name,
+				d.Name,e.Name,e.ProvCode,e.ProvinceName
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -93,10 +91,9 @@ GO
 
 Create Procedure [pur].[uspRepInvoicesMen]
 (
-	@SupplierID int,
-	@InvTypeID tinyint,@PayTypeID tinyint,
-	@GroupID tinyint,@SuppTypeID tinyint,
-	@ProvinceID tinyint,@Doc char(2),
+	@SupplierID int,@InvTypeID int,
+	@GroupID int,@SuppTypeID int,
+	@ProvinceID int,@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -105,7 +102,7 @@ Begin
 	Begin Try
 		Select SupplierID,SupplierName,
 			CityName,ProvCode,ProvinceName,
-			InvTypeID,InvTypeName,SuppTypeID,SuppTypeName,
+			InvTypeName,SuppTypeName,
 			ENE=case when [01] is null then 0 else [01] end,
 			FEB=case when [02] is null then 0 else [02] end,
 			MAR=case when [03] is null then 0 else [03] end,
@@ -120,8 +117,8 @@ Begin
 			DIC=case when [12] is null then 0 else [12] end
 			From (
 			Select a.SupplierID,SupplierName=isnull(b.Name,''),
-				a.InvTypeID,InvTypeName=isnull(c.Name,''),
-				b.SuppTypeID,SuppTypeName=isnull(d.Name,''),
+				InvTypeName=isnull(c.Name,''),
+				SuppTypeName=isnull(d.Name,''),
 				CityName=isnull(e.Name,''),ProvCode=isnull(e.ProvCode,''),
 				ProvinceName=isnull(e.ProvinceName,''),
 				MesNum=DATEPART(MONTH,a.DocDate),
@@ -139,8 +136,8 @@ Begin
 					and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 					and (rtrim(@Doc)='' or a.Doc=@Doc)
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
-				Group By a.SupplierID,b.Name,a.InvTypeID,c.Name,
-					b.SuppTypeID,d.Name,e.Name,e.ProvCode,e.ProvinceName,a.DocDate
+				Group By a.SupplierID,b.Name,c.Name,
+					d.Name,e.Name,e.ProvCode,e.ProvinceName,a.DocDate
 					) v PIVOT (Sum(Amount) For MesNum
 					In ([01],[02],[03],[04],[05],[06],
 					[07],[08],[09],[10],[11],[12])) as PT

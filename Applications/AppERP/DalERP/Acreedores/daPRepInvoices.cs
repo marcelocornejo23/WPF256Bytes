@@ -10,7 +10,7 @@ namespace DalERP.Acreedores
     public class daRepInvoices
     {
         #region RepInvoices
-        public DataTable RepData(int Report, int SupplierID, int InvTypeID, int PayTypeID,
+        public DataTable RepData(int Report, int SupplierID, int InvTypeID, 
             int GroupID, int SuppTypeID, int ProvinceID,
             string Doc, string DateIni, string DateEnd, string UserLog)
         {
@@ -36,10 +36,9 @@ namespace DalERP.Acreedores
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@SupplierID", SqlDbType.Int).Value = SupplierID;
                 oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;
-                oCmd.Parameters.Add("@PayTypeID", SqlDbType.TinyInt).Value = PayTypeID;
                 oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
-                oCmd.Parameters.Add("@SuppTypeID", SqlDbType.TinyInt).Value = SuppTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
+                oCmd.Parameters.Add("@SuppTypeID", SqlDbType.Int).Value = SuppTypeID;
+                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = ProvinceID;
                 oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = String.IsNullOrEmpty(Doc) ? "" : Doc;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;

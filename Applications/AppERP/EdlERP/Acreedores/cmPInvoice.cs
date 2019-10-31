@@ -486,9 +486,7 @@ namespace EdlERP.Acreedores
     {
         public int SupplierID { get; set; }
         public string SupplierName { get; set; }
-        public int InvTypeID { get; set; }
         public string InvTypeName { get; set; }
-        public int SuppTypeID { get; set; }
         public string SuppTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }
@@ -502,9 +500,7 @@ namespace EdlERP.Acreedores
     {
         public int SupplierID { get; set; }
         public string SupplierName { get; set; }
-        public int InvTypeID { get; set; }
         public string InvTypeName { get; set; }
-        public int SuppTypeID { get; set; }
         public string SuppTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }
