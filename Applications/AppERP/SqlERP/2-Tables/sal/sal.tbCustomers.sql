@@ -53,6 +53,7 @@ CREATE TABLE [sal].[Customers](
 	[NoteInv] [gen].[Note] NOT NULL,
 	[CustPayID] [sal].[CustomerID] NOT NULL Default(0),
 	[OwnChecks] [bit] NOT NULL default(1),
+	[FCE] [bit] NOT NULL default (0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

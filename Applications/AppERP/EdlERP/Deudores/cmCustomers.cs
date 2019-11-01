@@ -62,6 +62,7 @@ namespace EdlERP
         private int _custpayid;
         private string _custpayname;
         private bool? _ownchecks;
+        private bool? _fce;
         #endregion
 
         #region Properties
@@ -86,6 +87,11 @@ namespace EdlERP
         {
             get { return _ownchecks; }
             set { _ownchecks = value; RaisePropertyChanged("OwnChecks"); }
+        }
+        public bool? FCE
+        {
+            get { return _fce; }
+            set { _fce = value; RaisePropertyChanged("FCE"); }
         }
         public bool? Active
         {

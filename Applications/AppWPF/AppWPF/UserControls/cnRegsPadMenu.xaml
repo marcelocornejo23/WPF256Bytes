@@ -17,10 +17,8 @@
         </Grid.RowDefinitions>
 
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1" Margin="10,0,10,0"
-            Width="445" Height="200" cntCustomRowDelete="True"
-            DataGridRowDelete="dtgParent_DataGridRowDelete"
-            MouseDoubleClick="dtgParent_MouseDoubleClick" 
-            MouseRightButtonUp="dtgParent_MouseRightButtonUp"                       
+            Width="415" Height="200" cntCustomRowDelete="True"
+            cntCanUserDropRow="true" cntCanUserDuplicateRow="true"    
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding PadID, StringFormat='{}{00:00}'}"
@@ -56,9 +54,6 @@
                     EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                 </DataGridTextColumn>
-                <DataGridTextColumn Binding="{Binding OrdNum, ValidatesOnExceptions=True, StringFormat ='{}{00:00}'}"
-                    Header="ORD" Width="30" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
            </DataGrid.Columns>
         </cc:ceDataGrid>
     </Grid>

@@ -72,11 +72,9 @@ namespace BrlERP.Deudores
                     EdlERP.Deudores.rpInvoiceSum oEntity = new EdlERP.Deudores.rpInvoiceSum();
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
-                    oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
                     oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
                     oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
-                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
@@ -114,7 +112,6 @@ namespace BrlERP.Deudores
                     oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
                     oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
-                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();

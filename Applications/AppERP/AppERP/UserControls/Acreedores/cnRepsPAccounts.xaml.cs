@@ -257,7 +257,7 @@ namespace AppERP
                         var SortedList4 = oCol4.Select(x => new EdlERP.Estadisticas.rpSummary
                         {
                             ParentID = "",
-                            ParentName = obj.Orders == 0 ? "" : (obj.Orders == 2 ? x.SuppTypeName : x.ProvinceName),
+                            ParentName = obj.Orders == 0 ? "" : (obj.Orders == 1 ? x.SuppTypeName : x.ProvinceName),
                             EntityID = Wpf256.BaseHelper.StrZero(x.SupplierID, 5),
                             EntityName = x.SupplierName,
                             EntityDet = "",

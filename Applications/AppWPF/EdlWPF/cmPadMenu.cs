@@ -69,4 +69,42 @@ namespace EdlWPF
         }
         #endregion
     }
+
+    #region rgPadMenu
+    public class rgPadMenu : Edl256.cmRegs
+    {
+        public Edl256.FullObservableCollection<dgPadMenu> Detail = new Edl256.FullObservableCollection<dgPadMenu>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Detail != null) Detail.Clear();
+        }
+        #endregion
+
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Detail.RemoveAt(currIndex);
+        }
+        #endregion
+
+        #region DuplicateItemList
+        public override void DuplicateItemList(Edl256.dgRow oRow)
+        {
+            dgPadMenu obj = new dgPadMenu();
+            Edl256.InpcHelper.CopyObject((dgPadMenu)oRow, obj);
+            Detail.Add(obj);
+        }
+        #endregion
+
+        #region DropItemList
+        public override void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex)
+        {
+            Detail.RemoveAt(prevIndex);
+            Detail.Insert(currIndex, (dgPadMenu)oRow);
+        }
+        #endregion
+    }
+    #endregion
 }

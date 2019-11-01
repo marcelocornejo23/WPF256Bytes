@@ -218,6 +218,23 @@ namespace EdlWPF
             Detail.RemoveAt(currIndex);
         }
         #endregion
+
+        #region DuplicateItemList
+        public override void DuplicateItemList(Edl256.dgRow oRow)
+        {
+            dgMenu obj = new dgMenu();
+            Edl256.InpcHelper.CopyObject((dgMenu)oRow, obj);
+            Detail.Add(obj);
+        }
+        #endregion
+
+        #region DropItemList
+        public override void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex)
+        {
+            Detail.RemoveAt(prevIndex);
+            Detail.Insert(currIndex, (dgMenu)oRow);
+        }
+        #endregion
     }
     #endregion
 

@@ -61,6 +61,7 @@ namespace AppWPF
             {
                 btnBegin.IsEnabled = false;
                 dtgParent.CanUserAddRows = true;
+                dtgParent.IsReadOnlyChanged();
                 PadID.IsEnabled = false;
                 EdlWPF.rgMenu obj = (EdlWPF.rgMenu)_oEntContext;
                 obj.ResetList();
@@ -110,68 +111,6 @@ namespace AppWPF
         }
         #endregion
 
-        #region dtgParent_MouseClick
-        private void dtgParent_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            //dtgParent_MouseClick(e, false);
-        }
-
-        private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            //dtgParent_MouseClick(e, true);
-        }
-
-        private void dtgParent_MouseClick(MouseButtonEventArgs e, bool Down)
-        {
-            EdlWPF.rgMenu obj = (EdlWPF.rgMenu)_oEntContext;
-            if (dtgParent.CurrentCell.Column != null)
-            {
-                if (dtgParent.CurrentCell.Column.DisplayIndex == 11)
-                {
-                    if (dtgParent.SelectedIndex < 0)
-                        return;
-                    int PadID = obj.Detail[dtgParent.SelectedIndex].PadID;
-                    int index = dtgParent.SelectedIndex;
-                    DataGridRow row = Wpf256.DataGridHelper.GetSelectedRow(dtgParent);
-                    DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgParent, index, 9);
-                    object value = Wpf256.DataGridHelper.GetBoundValue(row, cell);
-                    int order = Wpf256.BaseHelper.ConvertToInt32(value.ToString());
-                    var elementWithMax =
-                        obj.Detail
-                        .Where(x => x.PadID == PadID)
-                        .OrderByDescending(x => x.OrdNum)
-                        .FirstOrDefault();
-                    EdlWPF.dgMenu oEntity = (EdlWPF.dgMenu)elementWithMax;
-                    int ordermax = oEntity.OrdNum;
-                    dtgParent.ItemsSource = "";
-                    if (Down)
-                    {
-                        if (order < ordermax)
-                        {
-                            obj.Detail.Where(w => w.PadID == PadID & w.OrdNum == order).ToList().ForEach(i => i.OrdNum = 999);
-                            obj.Detail.Where(w => w.PadID == PadID & w.OrdNum == order + 1).ToList().ForEach(i => i.OrdNum = order);
-                            obj.Detail.Where(w => w.PadID == PadID & w.OrdNum == 999).ToList().ForEach(i => i.OrdNum = order + 1);
-                            index++;
-                        }
-                    }
-                    else
-                    {
-                        if (order > 1)
-                        {
-                            obj.Detail.Where(w => w.PadID == PadID & w.OrdNum == order).ToList().ForEach(i => i.OrdNum = 999);
-                            obj.Detail.Where(w => w.PadID == PadID & w.OrdNum == order - 1).ToList().ForEach(i => i.OrdNum = order);
-                            obj.Detail.Where(w => w.PadID == PadID & w.OrdNum == 999).ToList().ForEach(i => i.OrdNum = order - 1);
-                            index--;
-                        }
-                    }
-                    dtgParent.ItemsSource = obj.Detail;
-                    //List<EdlWPF.dgMenu> oEntCollection = new List<EdlWPF.dgMenu>();
-                    //oEntCollection.AddRange(obj.Detail.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
-                    dtgParent.SelectedIndex = index;
-                }
-            }
-        }
-        #endregion
         public override void Debug()
         {
             EdlWPF.rgMenu obj = (EdlWPF.rgMenu)_oEntContext;

@@ -28,18 +28,18 @@ Begin
 			ProvinceName=isnull(c.ProvinceName,''),CustTypeName=isnull(e.Name,''),
 			SPersonName=isnull(f.Name,''),InvTypeName=isnull(d.Name,'')
 			From [sal].[Invoices] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[InvTypes] d On a.InvTypeID=d.InvTypeID
 			Left Outer Join [sal].[CustomerTypes] e On b.CustTypeID=e.CustTypeID
-			Left Outer Join [sal].[SalesPersons] f On a.SPersonID=f.SPersonID
+			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[InvTypes] g On a.InvTypeID=g.InvTypeID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
-				and (@SPersonID=0 or @SPersonID=a.SPersonID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and (rtrim(@Doc)='' or a.Doc=@Doc)
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
@@ -70,18 +70,18 @@ Begin
 			SPersonName=isnull(f.Name,''),InvTypeName=isnull(d.Name,''),
 			Amount=sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
 			From [sal].[Invoices] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[InvTypes] d On a.InvTypeID=d.InvTypeID
 			Left Outer Join [sal].[CustomerTypes] e On b.CustTypeID=e.CustTypeID
-			Left Outer Join [sal].[SalesPersons] f On a.SPersonID=f.SPersonID
+			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[InvTypes] g On a.InvTypeID=g.InvTypeID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
-				and (@SPersonID=0 or @SPersonID=a.SPersonID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and (rtrim(@Doc)='' or a.Doc=@Doc)
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
@@ -132,18 +132,18 @@ Begin
 				MesNum=DATEPART(MONTH,a.DocDate),
 				Amount=sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
 				From [sal].[Invoices] a
-				Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+				Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 				Left Outer Join [sal].[InvTypes] d On a.InvTypeID=d.InvTypeID
 				Left Outer Join [sal].[CustomerTypes] e On b.CustTypeID=e.CustTypeID
-				Left Outer Join [sal].[SalesPersons] f On a.SPersonID=f.SPersonID
+				Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 				Left Outer Join [sal].[InvTypes] g On a.InvTypeID=g.InvTypeID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
-					and (@SPersonID=0 or @SPersonID=a.SPersonID)
+					and (@SPersonID=0 or @SPersonID=b.SPersonID)
 					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 					and (rtrim(@Doc)='' or a.Doc=@Doc)
 					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))

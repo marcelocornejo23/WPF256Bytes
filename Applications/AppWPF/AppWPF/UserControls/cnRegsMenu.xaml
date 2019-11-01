@@ -30,10 +30,9 @@
 
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
             Width="1387" Height="480" CanUserAddRows="False"
+            cntCanUserDropRow="true" cntCanUserDuplicateRow="true"          
             UniqueErrorMsg="NO PUEDE REPETIRSE LOS NOMBRES DE LOS USERCONTROLS"
             RowStyle="{DynamicResource DataGridRowEditAlternatingStyle}"
-            MouseDoubleClick="dtgParent_MouseDoubleClick"
-            MouseRightButtonUp="dtgParent_MouseRightButtonUp"                        
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.GroupStyle>
                 <GroupStyle ContainerStyle="{StaticResource DataGridGroupHeaderStyle}">
@@ -75,7 +74,7 @@
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
 
-                <DataGridTextColumn Header="HEADER" Width="200"
+                <DataGridTextColumn Header="HEADER" Width="225"
                     EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                     <DataGridTextColumn.Binding>
@@ -181,20 +180,6 @@
                         </Binding>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
-                <cc:dgTemplateColumn Header="ORD" Width="25">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding OrdNum, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <cc:dgTextBoxInteger MaxLength="2"   
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
-                                    Text="{Binding Path=OrdNum, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
             </DataGrid.Columns>
         </cc:ceDataGrid>
     </Grid>

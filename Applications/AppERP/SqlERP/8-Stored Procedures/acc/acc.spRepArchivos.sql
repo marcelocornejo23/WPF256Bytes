@@ -182,7 +182,7 @@ Begin
 		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
 			c.DocDate,RegDate=c.DocDate,b.AmountGrav,a.Tasa,
 			AmountTax=a.AmountRet,AfipCode='',
-			d.IvaID,a.GciaTypeID,a.GciaInscID,
+			d.IvaID,a.GciaTypeID,a.GciaInscID,d.GciaInsc,
 			Frecuencia='M',Aplicativo='Sicore',
 			CerPto=a.DocPto,CerNum=a.DocNum
 		From [acc].[RetPasGanancias] a
