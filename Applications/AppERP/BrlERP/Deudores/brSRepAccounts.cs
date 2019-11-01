@@ -43,7 +43,8 @@ namespace BrlERP.Deudores
                     oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                     oEntity.AmountFin = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeu"]);
-                    oEntity.AmountDeu = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeu"]);
+                    oEntity.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
+                    oEntity.AmountFin = oEntity.AmountDeu - Math.Round(oEntity.AmountDeu * oEntity.DiscFinc / 100, 2);
                     oCollection.Add(oEntity);
                 }
             }
