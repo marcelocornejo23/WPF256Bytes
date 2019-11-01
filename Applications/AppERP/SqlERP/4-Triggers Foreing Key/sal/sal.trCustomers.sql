@@ -15,10 +15,10 @@ Begin
 	Begin Try
 		Insert Into [afi].[FCEPadron]
 			(Cuit,Active)
-			Select i.Cuit,i.Active
+			Select i.Cuit,i.FCE
 				From Inserted i				
 				Left Outer Join [afi].[FCEPadron] a On i.Cuit=a.Cuit
-				Where i.Active=1 and a.Cuit Is Null
+				Where i.FCE=1 and a.Cuit Is Null
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -54,16 +54,16 @@ Begin
 		If Update(FCE)
 			Begin 
 				Update [afi].[FCEPadron]
-					Set Active=z.Active
+					Set Active=z.FCE
 					From [afi].[FCEPadron] y,
-					(Select Cuit,Active From Inserted) z
+					(Select Cuit,FCE From Inserted) z
 					Where y.Cuit=z.Cuit
 				Insert Into [afi].[FCEPadron]
 					(Cuit,Active)
-					Select i.Cuit,i.Active
+					Select i.Cuit,i.FCE
 						From Inserted i				
 						Left Outer Join [afi].[FCEPadron] a On i.Cuit=a.Cuit
-						Where i.Active=1 and a.Cuit Is Null
+						Where i.FCE=1 and a.Cuit Is Null
 			End
 	End Try
 	Begin Catch
