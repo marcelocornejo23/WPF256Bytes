@@ -66,7 +66,6 @@
     <Compile Include="Deudores\cdCustomers.cs" />
     <Compile Include="Deudores\cmRegsREClipper.cs" />
     <Compile Include="Deudores\cmRegsNCClipper.cs" />
-    <Compile Include="Deudores\cmSAccounts.cs" />
     <Compile Include="Deudores\cmSalesManagers.cs" />
     <Compile Include="Deudores\cdSFacTypes.cs" />
     <Compile Include="Deudores\cmSLogAgent.cs" />

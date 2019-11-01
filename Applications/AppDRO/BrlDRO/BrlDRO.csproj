@@ -84,7 +84,6 @@
     <Compile Include="Deudores\brSFacTypes.cs" />
     <Compile Include="Deudores\brSInvDocs.cs" />
     <Compile Include="Deudores\brSLogAgent.cs" />
-    <Compile Include="Deudores\brSRepAccounts.cs" />
     <Compile Include="General\brParameters.cs" />
     <Compile Include="Logistica\brBoxes.cs" />
     <Compile Include="Logistica\brBoxTypes.cs" />

@@ -382,9 +382,6 @@
     <Compile Include="UserControls\Productos\cnRegsProdGroupsProfAcc.xaml.cs">
       <DependentUpon>cnRegsProdGroupsProfAcc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRepsSAccounts.xaml.cs">
-      <DependentUpon>cnRepsSAccounts.xaml</DependentUpon>
-    </Compile>
     <Compile Include="UserControls\Trazabilidad\cnEntProdSerialDet.xaml.cs">
       <DependentUpon>cnEntProdSerialDet.xaml</DependentUpon>
     </Compile>
@@ -870,10 +867,6 @@
     <Page Include="UserControls\Productos\cnRegsProdGroupsProfAcc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
-    </Page>
-    <Page Include="UserControls\Deudores\cnRepsSAccounts.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\Trazabilidad\cnEntProdSerialDet.xaml">
       <Generator>MSBuild:Compile</Generator>
