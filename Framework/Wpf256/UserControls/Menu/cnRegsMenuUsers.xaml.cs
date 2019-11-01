@@ -25,9 +25,11 @@ namespace Wpf256
 
         public cnRegsMenuUsers()
         {
-            _oEntContext = new Edl256.cmMenuUser();
+            _oEntContext = new Edl256.rgMenuUser();
             Loaded += OnLoaded;
             InitializeComponent();
+            Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
+            dtgShortCut.ItemsSource = obj.Detail;
         }
 
         #region OnLoaded
@@ -45,14 +47,13 @@ namespace Wpf256
             try
             {
                 Wpf256.InpcHelper.ResetProperties(_oEntContext);
-                Edl256.cmMenuUser obj = (Edl256.cmMenuUser)_oEntContext;
+                Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
                 obj.UserID = Wpf256.bcApplication._oUserLog.UserID;
                 btnBegin.IsEnabled = true;
                 UserID.IsEnabled = true;
                 dtgParent.IsEnabled = false;
                 dtgParent.ItemsSource = "";
                 dtgShortCut.IsEnabled = false;
-                dtgShortCut.ItemsSource = "";
             }
             catch (Exception exCmd)
             {
@@ -66,17 +67,19 @@ namespace Wpf256
         {
             try
             {
-                Edl256.cmMenuUser obj = (Edl256.cmMenuUser)_oEntContext;
+                Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
                 dtgParent.ItemsSource = "";
-                dtgShortCut.ItemsSource = "";
-                _oEntCollection.Clear();
+                 _oEntCollection.Clear();
                 Brl256.brRegsMenuUsers oBiz = new Brl256.brRegsMenuUsers();
                 oBiz.GetData(_oEntCollection, obj.UserID, Wpf256.bcApplication._UserLog);
                 _collectionView = new ListCollectionView(_oEntCollection);
                 _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("PadName"));
                 dtgParent.ItemsSource = _collectionView;
-                var SortedList = _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrderUs).ToList();
-                dtgShortCut.ItemsSource = SortedList;
+                obj.Detail.Clear();
+                foreach (Edl256.dgMenuUser item in _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrdNum).ToList())
+                {
+                    obj.Detail.Add(item);
+                }
                 if (_oEntCollection.Count == 0)
                     Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVO NINGUN RESULTADO", "VERIFIQUE LOS PARAMETROS DE BUSQUEDA");
                 else
@@ -91,6 +94,8 @@ namespace Wpf256
                     }
                     dtgParent.IsEnabled = true;
                     dtgParent.SelectedIndex = 0;
+                    dtgShortCut._Action = Wpf256.Forms.Action.Insert;
+                    dtgShortCut.IsReadOnlyChanged();
                     dtgShortCut.IsEnabled = true;
                     dtgShortCut.SelectedIndex = 0;
                 }
@@ -113,9 +118,10 @@ namespace Wpf256
             string RetVal = "";
             try
             {
+                Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
                 pgbBegin(10);
                 Brl256.brRegsMenuUsers oBiz = new Brl256.brRegsMenuUsers();
-                int Flag = oBiz.UpdData(_oEntCollection, Wpf256.bcApplication._UserLog);
+                int Flag = oBiz.UpdData(obj.Detail, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -153,20 +159,25 @@ namespace Wpf256
                 if (IndexCol == 2)
                 {
                     int order = 0;
-                    _oEntCollection.ToList().OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum).ToList().
+                    _oEntCollection.ToList().OrderBy(x => x.PadOrdNum).ThenBy(x => x.MenuOrdNum).ToList().
                     ForEach(i =>
                     {
                         order++;
                         i.IsShortCut = Enabled;
-                        i.OrderUs = Enabled ? order : 0;
+                        i.OrdNum = Enabled ? order : 0;
                     });
                 }
             }
             dtgParent.ItemsSource = "";
-            dtgShortCut.ItemsSource = "";
             dtgParent.ItemsSource = _collectionView;
-            var SortedList = _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrderUs).ToList();
-            dtgShortCut.ItemsSource = SortedList;
+            //var SortedList = _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrdNum).ToList();
+            //dtgShortCut.ItemsSource = SortedList;
+            Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
+            obj.Detail.Clear();
+            foreach (Edl256.dgMenuUser item in _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrdNum).ToList())
+            {
+                obj.Detail.Add(item);
+            }
         }
         #endregion
 
@@ -175,71 +186,29 @@ namespace Wpf256
         {
             int rowIndex = dtgParent.SelectedIndex;
             bool value = _oEntCollection[rowIndex].IsShortCut;
-            dtgShortCut.ItemsSource = "";
             int menuid = _oEntCollection[rowIndex].MenuID;
-            int order = _oEntCollection[rowIndex].OrderUs;
+            int order = _oEntCollection[rowIndex].OrdNum;
             if (value)
             {
                 var elementWithMax =
                     _oEntCollection
-                    .OrderByDescending(x => x.OrderUs)
+                    .OrderByDescending(x => x.OrdNum)
                     .FirstOrDefault();
                 Edl256.dgMenuUser oEntity = (Edl256.dgMenuUser)elementWithMax;
-                int ordermax = oEntity.OrderUs;
-                _oEntCollection.Where(w => w.MenuID == menuid).ToList().ForEach(i => i.OrderUs = ordermax + 1);
+                int ordermax = oEntity.OrdNum;
+                _oEntCollection.Where(w => w.MenuID == menuid).ToList().ForEach(i => i.OrdNum = ordermax + 1);
             }
             else
             {
-                _oEntCollection.Where(w => w.MenuID == menuid).ToList().ForEach(i => i.OrderUs = 0);
-                _oEntCollection.Where(w => w.OrderUs > order).ToList().ForEach(i => i.OrderUs = i.OrderUs - 1);
+                _oEntCollection.Where(w => w.MenuID == menuid).ToList().ForEach(i => i.OrdNum = 0);
+                _oEntCollection.Where(w => w.OrdNum > order).ToList().ForEach(i => i.OrdNum = i.OrdNum - 1);
             }
-            var SortedList = _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrderUs).ToList();
-            dtgShortCut.ItemsSource = SortedList;
-        }
-        #endregion
-
-        #region dtgShotCut_MouseClick
-        private void dtgShortCut_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            dtgShortCut_MouseClick(e, false);
-        }
-
-        private void dtgShortCut_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            dtgShortCut_MouseClick(e, true);
-        }
-
-        private void dtgShortCut_MouseClick(MouseButtonEventArgs e, bool Down)
-        {
-            int index = dtgShortCut.SelectedIndex;
-            DataGridRow row = Wpf256.DataGridHelper.GetSelectedRow(dtgShortCut);
-            DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgShortCut, index, 2);
-            object value = Wpf256.DataGridHelper.GetBoundValue(row, cell);
-            int order = Wpf256.BaseHelper.ConvertToInt32(value.ToString());
-            dtgShortCut.ItemsSource = "";
-            if (Down)
+            Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
+            obj.Detail.Clear();
+            foreach (Edl256.dgMenuUser item in _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrdNum).ToList())
             {
-                if (index + 1 < _oEntCollection.Where(w => w.IsShortCut == true).ToList().Count)
-                {
-                    _oEntCollection.Where(w => w.OrderUs == order).ToList().ForEach(i => i.OrderUs = 999);
-                    _oEntCollection.Where(w => w.OrderUs == order + 1).ToList().ForEach(i => i.OrderUs = order);
-                    _oEntCollection.Where(w => w.OrderUs == 999).ToList().ForEach(i => i.OrderUs = order + 1);
-                    index++;
-                }
+                obj.Detail.Add(item);
             }
-            else
-            {
-                if (index > 0)
-                {
-                    _oEntCollection.Where(w => w.OrderUs == order).ToList().ForEach(i => i.OrderUs = 999);
-                    _oEntCollection.Where(w => w.OrderUs == order - 1).ToList().ForEach(i => i.OrderUs = order);
-                    _oEntCollection.Where(w => w.OrderUs == 999).ToList().ForEach(i => i.OrderUs = order - 1);
-                    index--;
-                }
-            }
-            //var SortedList = _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrderUs).ToList();
-            //dtgShortCut.ItemsSource = SortedList;
-            //dtgShortCut.SelectedIndex = index;
         }
         #endregion
     }

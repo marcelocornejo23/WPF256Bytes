@@ -26,13 +26,13 @@ namespace Brl256
                     oEntity.PadName = dr["PadName"].ToString().Trim();
                     oEntity.MenuID = Bdl256.fnHelper.ConvertToInt32(dr["MenuID"]);
                     oEntity.MenuName = dr["MenuName"].ToString().Trim();
+                    oEntity.MenuOrdNum = Bdl256.fnHelper.ConvertToInt32(dr["MenuOrdNum"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.IsShortCut = Bdl256.fnHelper.ConvertToBool(dr["IsShortCut"]);
-                    oEntity.OrderUs = Bdl256.fnHelper.ConvertToInt32(dr["OrderUs"]);
                     oEntity.IsOpen = Bdl256.fnHelper.ConvertToBool(dr["IsOpen"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
+                oCollection.AddRange(oEntities.OrderBy(x => x.PadOrdNum).ThenBy(x => x.MenuOrdNum));
                 int padid = 0;
                 int alternationindex = 1;
                 for (int i = 0; i < oCollection.Count; i++)
@@ -55,7 +55,7 @@ namespace Brl256
         #endregion
 
         #region UpdData
-        public int UpdData(List<Edl256.dgMenuUser> oCollection, string UserLog)
+        public int UpdData(Edl256.FullObservableCollection<Edl256.dgMenuUser> oCollection, string UserLog)
         {
             int Flag = -1;
             try

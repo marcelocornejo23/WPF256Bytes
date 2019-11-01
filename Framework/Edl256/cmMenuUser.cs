@@ -14,6 +14,8 @@ namespace Edl256
             set { _userid = value; RaisePropertyChanged("UserID"); }
         }
     }
+
+    #region dgMenuUser
     public class dgMenuUser : Edl256.dgRow
     {
         private int _userid;
@@ -22,8 +24,8 @@ namespace Edl256
         private int _padordnum;
         private int _menuid;
         private string _menuname;
+        private int _menuordnum;
         private bool _isshortcut;
-        private int _orderus;
         private bool _isopen;
 
         public int UserID
@@ -77,10 +79,10 @@ namespace Edl256
             get { return _padordnum; }
             set { _padordnum = value; RaisePropertyChanged("PadOrdNum"); }
         }
-        public int OrderUs
+        public int MenuOrdNum
         {
-            get { return _orderus; }
-            set { _orderus = value; RaisePropertyChanged("OrderUs"); }
+            get { return _menuordnum; }
+            set { _menuordnum = value; RaisePropertyChanged("MenuOrdNum"); }
         }
         public bool IsShortCut
         {
@@ -93,4 +95,41 @@ namespace Edl256
             set { _isopen = value; RaisePropertyChanged("IsOpen"); }
         }
     }
+    #endregion
+
+    #region rgMenuUser
+    public class rgMenuUser : Edl256.cmRegs
+    {
+        private int _userid;
+        public int UserID
+        {
+            get { return _userid; }
+            set { _userid = value; RaisePropertyChanged("UserID"); }
+        }
+
+        public Edl256.FullObservableCollection<dgMenuUser> Detail = new Edl256.FullObservableCollection<dgMenuUser>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Detail != null) Detail.Clear();
+        }
+        #endregion
+
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Detail.RemoveAt(currIndex);
+        }
+        #endregion
+
+        #region DropItemList
+        public override void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex)
+        {
+            Detail.RemoveAt(prevIndex);
+            Detail.Insert(currIndex, (dgMenuUser)oRow);
+        }
+        #endregion
+    }
+    #endregion
 }

@@ -17,10 +17,10 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select b.PadID,PadName=c.name,PadOrdNum=c.OrdNum,
-			b.SubMenuID,a.MenuID,MenuName=b.Header,b.OrdNum,
+			b.SubMenu,a.MenuID,MenuName=b.Header,MenuOrdNum=b.OrdNum,
 			a.UserID,UserGroupID=0,
 			IsShortCut=case when d.MenuID is null then 0 else 1 end,
-			OrderUs=case when d.MenuID is null then 0 else d.OrdNum end,
+			OrdNum=case when d.MenuID is null then 0 else d.OrdNum end,
 			IsOpen=isnull(d.IsOpen,0)
 			From [dbo].[Permissions] a
 			Left Outer Join [dbo].[Menu] b On a.MenuID=b.MenuID
@@ -40,7 +40,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdRegsMenuUsers]
+Create  Procedure [dbo].[uspUpdRegsMenuUsers]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -61,28 +61,28 @@ Begin
 				With (UserID int)
 			Delete a From [dbo].[MenuUsers] a
 				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
-					With (UserID int,MenuID int,OrderUs int) b
+					With (UserID int,MenuID int,OrdNum int) b
 					On a.UserID=b.UserID
 						and a.MenuID=b.MenuID
-				Where a.UserID=@UserID and
-					(b.MenuID is null or b.OrderUs=0)
+				Where a.UserID=@UserID and	b.MenuID is null
 					
 			Update [dbo].[MenuUsers]
-				Set OrdNum=z.OrderUs,IsOpen=z.IsOpen
+				Set OrdNum=z.OrdNum,IsOpen=z.IsOpen
 				From [dbo].[MenuUsers] y,
-				(Select UserID,MenuID,OrderUs,IsOpen
+				(Select UserID=x.UserID,MenuID=x.MenuID,
+					OrdNum=x.OrdNum,IsOpen=x.IsOpen
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (UserID int,MenuID int,OrderUs int,IsOpen bit)) z
+					With (UserID int,MenuID int,OrdNum int,IsOpen bit) x) z
 				Where y.UserID=z.UserID and y.MenuID=z.MenuID
 
 			Insert Into [dbo].[MenuUsers]
 				(UserID,MenuID,OrdNum,IsOpen)
-				Select a.UserID,a.MenuID,a.OrderUs,a.IsOpen
+				Select a.UserID,a.MenuID,a.OrdNum,a.IsOpen
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (UserID int,MenuID int,OrderUs int,IsOpen bit) a
+					With (UserID int,MenuID int,OrdNum int,IsOpen bit) a
 					Left Outer Join [dbo].[MenuUsers] b On a.UserID=b.UserID 
 						and a.MenuID=b.MenuID
-					Where OrderUs<>0 and b.MenuID Is Null
+					Where b.MenuID Is Null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -98,4 +98,5 @@ Begin
 End
 Return @Flag
 GO
+
 

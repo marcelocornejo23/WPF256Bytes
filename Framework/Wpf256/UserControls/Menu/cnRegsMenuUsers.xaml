@@ -62,9 +62,8 @@
         </cc:ccDataGrid>
         <cc:ceDataGrid x:Name="dtgShortCut" Grid.Row="2" Margin="400,0,10,0"
             Width="452" Height="490" CanUserAddRows="False"
-            HorizontalAlignment="Right" RowHeight="24" cntIsRequired="True"
-            MouseDoubleClick="dtgShortCut_MouseDoubleClick"
-            MouseRightButtonUp="dtgShortCut_MouseRightButtonUp"                        
+            HorizontalAlignment="Right" RowHeight="24" 
+            cntCanUserDropRow="true" cntIsRequired="True"
             RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.Columns>
