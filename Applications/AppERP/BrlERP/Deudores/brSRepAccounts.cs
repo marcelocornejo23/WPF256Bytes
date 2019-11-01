@@ -12,14 +12,14 @@ namespace BrlERP.Deudores
     {
         #region RepAccountsPen
         public List<EdlERP.Deudores.rpAccountPen> RepAccountsPen(int RepType,
-            int CustomerID, int GroupID, int CustTypeID, 
+            int CustomerID, int InvTypeID, int SPersonID, int GroupID, int CustTypeID, 
             int ProvinceID,DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpAccountPen> oCollection = new List<EdlERP.Deudores.rpAccountPen>();
             try
             {
                 DalERP.Deudores.daRepAccounts oDal = new DalERP.Deudores.daRepAccounts();
-                DataTable dt = oDal.RepData(RepType, CustomerID, 
+                DataTable dt = oDal.RepData(RepType, CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -34,6 +34,8 @@ namespace BrlERP.Deudores
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.SubAccount = dr["SubAccount"].ToString().Trim();
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
+                    oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
@@ -55,14 +57,14 @@ namespace BrlERP.Deudores
 
         #region RepAccountsBal
         public List<EdlERP.Deudores.rpAccountBal> RepAccountsBal(
-            int CustomerID, int GroupID, int CustTypeID,
+            int CustomerID, int InvTypeID, int SPersonID, int GroupID, int CustTypeID,
             int ProvinceID,DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpAccountBal> oCollection = new List<EdlERP.Deudores.rpAccountBal>();
             try
             {
                 DalERP.Deudores.daRepAccounts oDal = new DalERP.Deudores.daRepAccounts();
-                DataTable dt = oDal.RepData(3, CustomerID,
+                DataTable dt = oDal.RepData(3, CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -74,6 +76,8 @@ namespace BrlERP.Deudores
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
+                    oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.SubAccount = dr["SubAccount"].ToString().Trim();
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
@@ -95,14 +99,14 @@ namespace BrlERP.Deudores
 
         #region RepAccountsSum
         public List<EdlERP.Deudores.rpAccountSum> RepAccountsSum(
-            int CustomerID, int GroupID, int CustTypeID, int ProvinceID,
+            int CustomerID, int InvTypeID, int SPersonID, int GroupID, int CustTypeID, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpAccountSum> oCollection = new List<EdlERP.Deudores.rpAccountSum>();
             try
             {
                 DalERP.Deudores.daRepAccounts oDal = new DalERP.Deudores.daRepAccounts();
-                DataTable dt = oDal.RepData(4, CustomerID, 
+                DataTable dt = oDal.RepData(4, CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -111,7 +115,8 @@ namespace BrlERP.Deudores
                     EdlERP.Deudores.rpAccountSum oEntity = new EdlERP.Deudores.rpAccountSum();
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
-                    oEntity.CustTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CustTypeID"]);
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
+                    oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();

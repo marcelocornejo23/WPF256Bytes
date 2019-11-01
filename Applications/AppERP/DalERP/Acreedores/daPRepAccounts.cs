@@ -10,7 +10,7 @@ namespace DalERP.Acreedores
     public class daRepAccounts
     {
         #region RepAccounts
-        public DataTable RepData(int Report, int SupplierID,
+        public DataTable RepData(int Report, int SupplierID, int InvTypeID,
             int GroupID, int SuppTypeID, int ProvinceID,
             string DateIni, string DateEnd, string UserLog)
         {
@@ -39,6 +39,7 @@ namespace DalERP.Acreedores
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@SupplierID", SqlDbType.Int).Value = SupplierID;
+                oCmd.Parameters.Add("@InvTypeID", SqlDbType.TinyInt).Value = InvTypeID;
                 oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
                 oCmd.Parameters.Add("@SuppTypeID", SqlDbType.TinyInt).Value = SuppTypeID;
                 oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;

@@ -30,17 +30,20 @@
         <my:ccCboSuppliers Grid.Row="1" x:Name="SupplierID" 
             valBinding="true" 
             Style="{DynamicResource gerSupplierStyle}"/>
-        <my:ccCboSupplierGroups Grid.Row="4" x:Name="GroupID" 
-            Key="Grupo:" valBinding="true" valWidth="250"
-            cboMaxItemsCollection="99"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboSupplierTypes Grid.Row="5" x:Name="SuppTypeID" 
+        <my:ccCboPInvTypes Grid.Row="2" x:Name="InvTypeID" 
+            Key="Tipo de Compra:" valBinding="true" valWidth="250"
+            Style="{DynamicResource RbvComboBoxStyle}"/>        
+        <my:ccCboSupplierTypes Grid.Row="3" x:Name="SuppTypeID" 
             Key="Tipo de Proveedor:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboProvinces Grid.Row="6" x:Name="ProvinceID" 
+        <my:ccCboProvinces Grid.Row="4" x:Name="ProvinceID" 
             Key="Provincia:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboSupplierGroups Grid.Row="5" x:Name="GroupID" 
+            Key="Grupo:" valBinding="true" valWidth="250"
+            cboMaxItemsCollection="99"
+            Style="{DynamicResource RbvComboBoxStyle}"/>        
     </Grid>
 </ui:cnReps>
 

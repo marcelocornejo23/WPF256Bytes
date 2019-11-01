@@ -119,7 +119,7 @@ namespace EdlERP.Acreedores
     public class rfAccount : Edl256.cmReps
     {
         public int SupplierID { get; set; }
-        public int PayTypeID { get; set; }
+        public int InvTypeID { get; set; }
         public int GroupID { get; set; }
         public int SuppTypeID { get; set; }
         public int ProvinceID { get; set; }
@@ -138,6 +138,7 @@ namespace EdlERP.Acreedores
         public string SupplierName { get; set; }
         public int SuppInvID { get; set; }
         public string SubAccount { get; set; }
+        public string InvTypeName { get; set; }
         public string SuppTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }
@@ -160,6 +161,7 @@ namespace EdlERP.Acreedores
         public string SupplierName { get; set; }
         public int SuppInvID { get; set; }
         public string SubAccount { get; set; }
+        public string InvTypeName { get; set; }
         public string SuppTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }
@@ -174,7 +176,7 @@ namespace EdlERP.Acreedores
     {
         public int SupplierID { get; set; }
         public string SupplierName { get; set; }
-        public int SuppTypeID { get; set; }
+        public string InvTypeName { get; set; }
         public string SuppTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }

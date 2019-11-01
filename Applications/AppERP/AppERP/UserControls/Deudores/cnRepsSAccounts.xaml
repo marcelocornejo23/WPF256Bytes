@@ -30,17 +30,24 @@
         <my:ccCboCustomers Grid.Row="1" x:Name="CustomerID" 
             valBinding="true" 
             Style="{DynamicResource gerCustomerStyle}"/>
-        <my:ccCboCustomerGroups Grid.Row="4" x:Name="GroupID" 
-            Key="Grupo:" valBinding="true" valWidth="250"
-            cboMaxItemsCollection="99"
+        <my:ccCboSInvTypes Grid.Row="2" x:Name="InvTypeID" 
+            Key="Tipo de Venta:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboCustomerTypes Grid.Row="5" x:Name="CustTypeID" 
+        <my:ccCboSalesPersons Grid.Row="3" x:Name="SPersonID" 
+            Key="Vendedor:" cboMaxItemsCollection="99"
+            valBinding="true" valWidth="250"
+            Style="{DynamicResource RbvComboBoxStyle}"/>        
+        <my:ccCboCustomerTypes Grid.Row="4" x:Name="CustTypeID" 
             Key="Tipo de Cliente:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboProvinces Grid.Row="6" x:Name="ProvinceID" 
+        <my:ccCboProvinces Grid.Row="5" x:Name="ProvinceID" 
             Key="Provincia:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
+        <my:ccCboCustomerGroups Grid.Row="6" x:Name="GroupID" 
+            Key="Grupo:" valBinding="true" valWidth="250"
+            cboMaxItemsCollection="99"
+            Style="{DynamicResource RbvComboBoxStyle}"/>        
     </Grid>
 </ui:cnReps>
 

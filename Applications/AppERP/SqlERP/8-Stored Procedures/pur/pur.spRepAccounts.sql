@@ -18,7 +18,7 @@ GO
 
 Create Procedure [pur].[uspRepAccountsPen]
 (
-	@SupplierID int,
+	@SupplierID int,@InvTypeID tinyint,
 	@GroupID int,@SuppTypeID tinyint,
 	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
@@ -39,12 +39,13 @@ Begin
 				else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
+			ProvinceName=isnull(c.ProvinceName,''),SubAccount=isnull(z.Name,''),
+			SuppTypeName=isnull(d.Name,''),InvTypeName=isnull(e.Name,'')
 			From [pur].[Accounts] a
-			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [pur].[vSuppliersBase] b On a.SupplierID=b.SupplierID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
+			Left Outer Join [pur].[InvTypes] e On b.InvTypeID=e.InvTypeID
 			Left Outer Join [pur].[Invoices] x On a.DocID=x.DocID
 			Left Outer Join [pur].[SubAccounts] y On a.SupplierID=y.SupplierID
 				and x.SupplierID=y.SuppPayID
@@ -53,6 +54,7 @@ Begin
 				and substring(a.Doc,1,2)<>'OP'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
@@ -65,12 +67,13 @@ Begin
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
+			ProvinceName=isnull(c.ProvinceName,''),SubAccount=isnull(z.Name,''),
+			SuppTypeName=isnull(d.Name,''),InvTypeName=isnull(e.Name,'')
 			From [pur].[Accounts] a
-			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [pur].[vSuppliersBase] b On a.SupplierID=b.SupplierID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
+			Left Outer Join [pur].[InvTypes] e On b.InvTypeID=e.InvTypeID
 			Left Outer Join [pur].[Payments] x On a.DocID=x.DocID
 			Left Outer Join [pur].[SubAccounts] y On a.SupplierID=y.SupplierID
 				and x.SuppPayID=y.SuppPayID
@@ -79,6 +82,7 @@ Begin
 				and substring(a.Doc,1,2)='OP'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
@@ -94,7 +98,7 @@ GO
 
 Create Procedure [pur].[uspRepAccountsExp]
 (
-	@SupplierID int,
+	@SupplierID int,@InvTypeID tinyint,
 	@GroupID int,@SuppTypeID tinyint,
 	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
@@ -115,12 +119,13 @@ Begin
 				else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
+			ProvinceName=isnull(c.ProvinceName,''),SubAccount=isnull(z.Name,''),
+			SuppTypeName=isnull(d.Name,''),InvTypeName=isnull(e.Name,'')
 			From [pur].[Accounts] a
-			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [pur].[vSuppliersBase] b On a.SupplierID=b.SupplierID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
+			Left Outer Join [pur].[InvTypes] e On b.InvTypeID=e.InvTypeID
 			Left Outer Join [pur].[Invoices] x On a.DocID=x.DocID
 			Left Outer Join [pur].[SubAccounts] y On a.SupplierID=y.SupplierID
 				and x.SupplierID=y.SuppPayID
@@ -129,6 +134,7 @@ Begin
 				and substring(a.Doc,1,2)<>'OP'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
@@ -141,12 +147,13 @@ Begin
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
+			ProvinceName=isnull(c.ProvinceName,''),SubAccount=isnull(z.Name,''),
+			SuppTypeName=isnull(d.Name,''),InvTypeName=isnull(e.Name,'')
 			From [pur].[Accounts] a
-			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [pur].[vSuppliersBase] b On a.SupplierID=b.SupplierID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
+			Left Outer Join [pur].[InvTypes] e On b.InvTypeID=e.InvTypeID
 			Left Outer Join [pur].[Payments] x On a.DocID=x.DocID
 			Left Outer Join [pur].[SubAccounts] y On a.SupplierID=y.SupplierID
 				and x.SuppPayID=y.SuppPayID
@@ -155,6 +162,7 @@ Begin
 				and substring(a.Doc,1,2)='OP'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
@@ -170,7 +178,7 @@ GO
 
 Create Procedure [pur].[uspRepAccountsBal]
 (
-	@SupplierID int,
+	@SupplierID int,@InvTypeID tinyint,
 	@GroupID int,@SuppTypeID tinyint,
 	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
@@ -185,24 +193,26 @@ Begin
 			AmountDeb=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end),
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
+			ProvinceName=isnull(c.ProvinceName,''),SubAccount=isnull(z.Name,''),
+			SuppTypeName=isnull(d.Name,''),InvTypeName=isnull(e.Name,'')
 			From [pur].[Accounts] a
-			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [pur].[vSuppliersBase] b On a.SupplierID=b.SupplierID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
+			Left Outer Join [pur].[InvTypes] e On b.InvTypeID=e.InvTypeID
 			Left Outer Join [pur].[Invoices] x On a.DocID=x.DocID
 			Left Outer Join [pur].[SubAccounts] y On a.SupplierID=y.SupplierID
 				and x.SupplierID=y.SuppPayID
 			Left Outer Join [pur].[Suppliers] z On y.SuppPayID=z.SupplierID
 			Where a.DocDate<@DateIni
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 			Group By a.SupplierID,b.Name,c.Name,
-				c.ProvinceName,c.ProvCode,d.Name,z.Name
+				c.ProvinceName,c.ProvCode,d.Name,e.Name,z.Name
 			Having sum(case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end)>0
 		Union
@@ -211,12 +221,13 @@ Begin
 			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
+			ProvinceName=isnull(c.ProvinceName,''),SubAccount=isnull(z.Name,''),
+			SuppTypeName=isnull(d.Name,''),InvTypeName=isnull(e.Name,'')
 			From [pur].[Accounts] a
-			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [pur].[vSuppliersBase] b On a.SupplierID=b.SupplierID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
+			Left Outer Join [pur].[InvTypes] e On b.InvTypeID=e.InvTypeID
 			Left Outer Join [pur].[Invoices] x On a.DocID=x.DocID
 			Left Outer Join [pur].[SubAccounts] y On a.SupplierID=y.SupplierID
 				and x.SupplierID=y.SuppPayID
@@ -224,6 +235,7 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'OP' and substring(a.Doc,3,1)<>'X'
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
@@ -234,12 +246,13 @@ Begin
 			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
+			ProvinceName=isnull(c.ProvinceName,''),SubAccount=isnull(z.Name,''),
+			SuppTypeName=isnull(d.Name,''),InvTypeName=isnull(e.Name,'')
 			From [pur].[Accounts] a
-			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [pur].[vSuppliersBase] b On a.SupplierID=b.SupplierID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
+			Left Outer Join [pur].[InvTypes] e On b.InvTypeID=e.InvTypeID
 			Left Outer Join [pur].[AdjustmentsAcc] x On a.DocID=x.DocID
 			Left Outer Join [pur].[SubAccounts] y On a.SupplierID=y.SupplierID
 				and x.SupplierID=y.SuppPayID
@@ -247,6 +260,7 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'OP' and substring(a.Doc,3,1)='X'
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
@@ -256,12 +270,13 @@ Begin
 			AmountHab=a.AmountPan,AmountDeb=a.AmountDoc,
 			a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,'')
+			ProvinceName=isnull(c.ProvinceName,''),SubAccount=isnull(z.Name,''),
+			SuppTypeName=isnull(d.Name,''),InvTypeName=isnull(e.Name,'')
 			From [pur].[Accounts] a
-			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [pur].[vSuppliersBase] b On a.SupplierID=b.SupplierID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
+			Left Outer Join [pur].[InvTypes] e On b.InvTypeID=e.InvTypeID
 			Left Outer Join [pur].[Payments] x On a.DocID=x.DocID
 			Left Outer Join [pur].[SubAccounts] y On a.SupplierID=y.SupplierID
 				and x.SuppPayID=y.SuppPayID
@@ -269,6 +284,7 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='OP'
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
@@ -284,7 +300,7 @@ GO
 
 Create Function [pur].[ufnRepAccountsSum]
 (
-	@SupplierID int,
+	@SupplierID int,@InvTypeID tinyint,
 	@GroupID int,@SuppTypeID tinyint,
 	@ProvinceID tinyint,@DateEnd char(8),
 	@UserLog varchar(20)
@@ -295,14 +311,15 @@ Return
 	(
 		Select a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),b.SuppTypeID,
-			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,''),
+			ProvinceName=isnull(c.ProvinceName,''),SubAccount=isnull(z.Name,''),
+			SuppTypeName=isnull(d.Name,''),InvTypeName=isnull(e.Name,''),
 			AmountSal=sum(case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc-a.AmountPay-a.AmountPan else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end)
 			From [pur].[Accounts] a
-			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [pur].[vSuppliersBase] b On a.SupplierID=b.SupplierID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
+			Left Outer Join [pur].[InvTypes] e On b.InvTypeID=e.InvTypeID
 			Left Outer Join [pur].[Invoices] x On a.DocID=x.DocID
 			Left Outer Join [pur].[SubAccounts] y On a.SupplierID=y.SupplierID
 				and x.SupplierID=y.SuppPayID
@@ -310,22 +327,24 @@ Return
 			Where substring(a.Doc,1,2)<>'OP'
 				and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
-			Group By a.SupplierID,b.Name,c.Name,b.SuppTypeID,
-				c.ProvinceName,c.ProvCode,d.Name,z.Name
+			Group By a.SupplierID,b.Name,c.Name,
+				c.ProvinceName,c.ProvCode,d.Name,e.Name,z.Name
 		Union
 		Select a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),b.SuppTypeID,
-			SubAccount=isnull(z.Name,''),SuppTypeName=isnull(d.Name,''),
+			ProvinceName=isnull(c.ProvinceName,''),SubAccount=isnull(z.Name,''),
+			SuppTypeName=isnull(d.Name,''),InvTypeName=isnull(e.Name,''),
 			AmountSal=sum((a.AmountDoc-a.AmountPay-a.AmountPan)*-1)
 			From [pur].[Accounts] a
-			Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+			Left Outer Join [pur].[vSuppliersBase] b On a.SupplierID=b.SupplierID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [pur].[SupplierTypes] d On b.SuppTypeID=d.SuppTypeID
+			Left Outer Join [pur].[InvTypes] e On b.InvTypeID=e.InvTypeID
 			Left Outer Join [pur].[Payments] x On a.DocID=x.DocID
 			Left Outer Join [pur].[SubAccounts] y On a.SupplierID=y.SupplierID
 				and x.SuppPayID=y.SuppPayID
@@ -333,18 +352,19 @@ Return
 			Where substring(a.Doc,1,2)='OP'
 				and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
-			Group By a.SupplierID,b.Name,c.Name,b.SuppTypeID,
-				c.ProvinceName,c.ProvCode,d.Name,z.Name
+			Group By a.SupplierID,b.Name,c.Name,
+				c.ProvinceName,c.ProvCode,d.Name,e.Name,z.Name
 )
 GO
 
 Create Procedure [pur].[uspRepAccountsSum]
 (
-	@SupplierID int,
+	@SupplierID int,@InvTypeID tinyint,
 	@GroupID int,@SuppTypeID tinyint,
 	@ProvinceID tinyint,@DateEnd char(8),
 	@UserLog varchar(20)
@@ -353,11 +373,11 @@ As
 Begin
 	Begin Try
 		Select SupplierID,SupplierName,CityName,ProvCode,ProvinceName,
-			SubAccount,SuppTypeID,SuppTypeName,
+			SubAccount,SuppTypeName,InvTypeName,
 			AmountSal=sum(AmountSal)
-			From [pur].[ufnRepAccountsSum](@SupplierID,@GroupID,@SuppTypeID,@ProvinceID,@DateEnd,@UserLog)
+			From [pur].[ufnRepAccountsSum](@SupplierID,@InvTypeID,@GroupID,@SuppTypeID,@ProvinceID,@DateEnd,@UserLog)
 			Group By SupplierID,SupplierName,CityName,ProvCode,ProvinceName,
-				SubAccount,SuppTypeID,SuppTypeName
+				SubAccount,SuppTypeName,InvTypeName
 			Having sum(AmountSal)<>0
 	End Try
 	Begin Catch

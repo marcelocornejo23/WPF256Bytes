@@ -31,8 +31,8 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES PENDIENTE HISTORICO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES RESUMEN CUENTA CORRIENTE" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES RESUMEN GENERAL" });
-            ReportOrders = "PROVEEDOR,TIPO DE PROVEEDOR,PROVINCIA";
-            ReportGroups = "PROVEEDOR,TIPO DE PROVEEDOR,PROVINCIA";
+            ReportOrders = "PROVEEDOR,TIPO DE COMPRA,TIPO DE PROVEEDOR,PROVINCIA";
+            ReportGroups = "PROVEEDOR,TIPO DE COMPRA,TIPO DE PROVEEDOR,PROVINCIA";
             InitializeComponent();
         }
 
@@ -80,16 +80,19 @@ namespace AppERP
                 {
                     case 1:
                         #region AccountExp
-                        List<EdlERP.Acreedores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(0, obj.SupplierID,
+                        List<EdlERP.Acreedores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(0, obj.SupplierID, obj.InvTypeID,
                             obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
                                 break;
                             case 2:
+                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                break;
+                            case 3:
                                 SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
                                 break;
                         }
@@ -100,9 +103,12 @@ namespace AppERP
                             switch (obj.Orders)
                             {
                                 case 1:
-                                    grupo = item.SuppTypeName;
+                                    grupo = item.InvTypeName;
                                     break;
                                 case 2:
+                                    grupo = item.SuppTypeName;
+                                    break;
+                                case 3:
                                     grupo = item.ProvinceName;
                                     break;
                             }
@@ -139,16 +145,19 @@ namespace AppERP
                     case 0:
                     case 2:
                         #region AccountPen
-                        List<EdlERP.Acreedores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(1, obj.SupplierID,
+                        List<EdlERP.Acreedores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(1, obj.SupplierID, obj.InvTypeID,
                             obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList1 = oCol1.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
+                                SortedList1 = oCol1.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                                 break;
                             case 2:
+                                SortedList1 = oCol1.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
+                                break;
+                            case 3:
                                 SortedList1 = oCol1.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                                 break;
                         }
@@ -159,9 +168,12 @@ namespace AppERP
                             switch (obj.Orders)
                             {
                                 case 1:
-                                    grupo = item.SuppTypeName;
+                                    grupo = item.InvTypeName;
                                     break;
                                 case 2:
+                                    grupo = item.SuppTypeName;
+                                    break;
+                                case 3:
                                     grupo = item.ProvinceName;
                                     break;
                             }
@@ -197,16 +209,19 @@ namespace AppERP
                     #endregion
                     case 3:
                         #region AccountBal
-                        List<EdlERP.Acreedores.rpAccountBal> oCol3 = oBiz.RepAccountsBal(obj.SupplierID,
+                        List<EdlERP.Acreedores.rpAccountBal> oCol3 = oBiz.RepAccountsBal(obj.SupplierID, obj.InvTypeID,
                             obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList3 = oCol3.OrderBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList3 = oCol3.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
+                                SortedList3 = oCol3.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                                 break;
                             case 2:
+                                SortedList3 = oCol3.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
+                                break;
+                            case 3:
                                 SortedList3 = oCol3.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                                 break;
                         }
@@ -217,9 +232,12 @@ namespace AppERP
                             switch (obj.Orders)
                             {
                                 case 1:
-                                    grupo = item.SuppTypeName;
+                                    grupo = item.InvTypeName;
                                     break;
                                 case 2:
+                                    grupo = item.SuppTypeName;
+                                    break;
+                                case 3:
                                     grupo = item.ProvinceName;
                                     break;
                             }
@@ -251,13 +269,13 @@ namespace AppERP
                     case 4:
                         #region AccountSum
                         int decimals = 2;
-                        List<EdlERP.Acreedores.rpAccountSum> oCol4 = oBiz.RepAccountsSum(obj.SupplierID,
+                        List<EdlERP.Acreedores.rpAccountSum> oCol4 = oBiz.RepAccountsSum(obj.SupplierID, obj.InvTypeID,
                             obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList4 = oCol4.Select(x => new EdlERP.Estadisticas.rpSummary
                         {
                             ParentID = "",
-                            ParentName = obj.Orders == 0 ? "" : (obj.Orders == 1 ? x.SuppTypeName : x.ProvinceName),
+                            ParentName = obj.Orders == 0 ? "" : obj.Orders == 1 ? x.InvTypeName : obj.Orders == 2 ? x.SuppTypeName : x.ProvinceName,
                             EntityID = Wpf256.BaseHelper.StrZero(x.SupplierID, 5),
                             EntityName = x.SupplierName,
                             EntityDet = "",

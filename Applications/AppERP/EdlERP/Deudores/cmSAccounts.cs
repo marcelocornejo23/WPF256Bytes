@@ -126,7 +126,8 @@ namespace EdlERP.Deudores
     public class rfAccount : Edl256.cmReps
     {
         public int CustomerID { get; set; }
-        public int PayTypeID { get; set; }
+        public int InvTypeID { get; set; }
+        public int SPersonID { get; set; }
         public int GroupID { get; set; }
         public int CustTypeID { get; set; }
         public int ProvinceID { get; set; }
@@ -145,6 +146,8 @@ namespace EdlERP.Deudores
         public string CustomerName { get; set; }
         public int CustInvID { get; set; }
         public string SubAccount { get; set; }
+        public string InvTypeName { get; set; }
+        public string SPersonName { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }
@@ -168,6 +171,8 @@ namespace EdlERP.Deudores
         public string CustomerName { get; set; }
         public int CustInvID { get; set; }
         public string SubAccount { get; set; }
+        public string InvTypeName { get; set; }
+        public string SPersonName { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }
@@ -182,7 +187,8 @@ namespace EdlERP.Deudores
     {
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }
-        public int CustTypeID { get; set; }
+        public string InvTypeName { get; set; }
+        public string SPersonName { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }

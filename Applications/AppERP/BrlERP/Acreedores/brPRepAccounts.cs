@@ -12,14 +12,14 @@ namespace BrlERP.Acreedores
     {
         #region RepAccountsPen
         public List<EdlERP.Acreedores.rpAccountPen> RepAccountsPen(int RepType,
-            int SupplierID, int GroupID, int SuppTypeID,
+            int SupplierID, int InvTypeID, int GroupID, int SuppTypeID,
             int ProvinceID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Acreedores.rpAccountPen> oCollection = new List<EdlERP.Acreedores.rpAccountPen>();
             try
             {
                 DalERP.Acreedores.daRepAccounts oDal = new DalERP.Acreedores.daRepAccounts();
-                DataTable dt = oDal.RepData(RepType, SupplierID,
+                DataTable dt = oDal.RepData(RepType, SupplierID, InvTypeID,
                     GroupID, SuppTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -35,6 +35,7 @@ namespace BrlERP.Acreedores
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
                     oEntity.SubAccount = dr["SubAccount"].ToString().Trim();
                     oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
@@ -55,14 +56,14 @@ namespace BrlERP.Acreedores
 
         #region RepAccountsBal
         public List<EdlERP.Acreedores.rpAccountBal> RepAccountsBal(
-            int SupplierID, int GroupID, int SuppTypeID,
+            int SupplierID, int InvTypeID, int GroupID, int SuppTypeID,
             int ProvinceID,DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Acreedores.rpAccountBal> oCollection = new List<EdlERP.Acreedores.rpAccountBal>();
             try
             {
                 DalERP.Acreedores.daRepAccounts oDal = new DalERP.Acreedores.daRepAccounts();
-                DataTable dt = oDal.RepData(3, SupplierID,
+                DataTable dt = oDal.RepData(3, SupplierID, InvTypeID,
                     GroupID, SuppTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -76,6 +77,7 @@ namespace BrlERP.Acreedores
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
                     oEntity.SubAccount = dr["SubAccount"].ToString().Trim();
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
@@ -95,14 +97,14 @@ namespace BrlERP.Acreedores
 
         #region RepAccountsSum
         public List<EdlERP.Acreedores.rpAccountSum> RepAccountsSum(
-            int SupplierID, int GroupID, int SuppTypeID, int ProvinceID,
+            int SupplierID, int InvTypeID, int GroupID, int SuppTypeID, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Acreedores.rpAccountSum> oCollection = new List<EdlERP.Acreedores.rpAccountSum>();
             try
             {
                 DalERP.Acreedores.daRepAccounts oDal = new DalERP.Acreedores.daRepAccounts();
-                DataTable dt = oDal.RepData(4, SupplierID,
+                DataTable dt = oDal.RepData(4, SupplierID, InvTypeID,
                     GroupID, SuppTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -111,7 +113,7 @@ namespace BrlERP.Acreedores
                     EdlERP.Acreedores.rpAccountSum oEntity = new EdlERP.Acreedores.rpAccountSum();
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
-                    oEntity.SuppTypeID = Bdl256.fnHelper.ConvertToInt32(dr["SuppTypeID"]);
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();

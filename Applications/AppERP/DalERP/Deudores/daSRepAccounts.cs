@@ -11,6 +11,7 @@ namespace DalERP.Deudores
     {
         #region RepAccounts
         public DataTable RepData(int Report, int CustomerID, 
+            int InvTypeID, int SPersonID,
             int GroupID, int CustTypeID, int ProvinceID,
             string DateIni, string DateEnd, string UserLog)
         {
@@ -40,6 +41,8 @@ namespace DalERP.Deudores
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
                 oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
+                oCmd.Parameters.Add("@InvTypeID", SqlDbType.TinyInt).Value = InvTypeID;
+                oCmd.Parameters.Add("@SPersonID", SqlDbType.TinyInt).Value = SPersonID;
                 oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
                 oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 if(Report!=4)

@@ -19,6 +19,7 @@ GO
 Create Procedure [sal].[uspRepAccountsPen]
 (
 	@CustomerID int,
+	@InvTypeID tinyint,@SPersonID tinyint,
 	@GroupID int,@CustTypeID tinyint,
 	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
@@ -40,11 +41,14 @@ Begin
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,'')
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[InvTypes] e On b.InvTypeID=e.InvTypeID
+			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[Invoices] x On a.DocID=x.DocID
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustomerID=y.CustPayID
@@ -53,6 +57,8 @@ Begin
 				and substring(a.Doc,1,2)<>'RE'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -66,11 +72,14 @@ Begin
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,'')
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[InvTypes] e On b.InvTypeID=e.InvTypeID
+			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[Payments] x On a.DocID=x.DocID
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustPayID=y.CustPayID
@@ -79,6 +88,8 @@ Begin
 				and substring(a.Doc,1,2)='RE'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -95,6 +106,7 @@ GO
 Create Procedure [sal].[uspRepAccountsExp]
 (
 	@CustomerID int,
+	@InvTypeID tinyint,@SPersonID tinyint,
 	@GroupID int,@CustTypeID tinyint,
 	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
@@ -116,11 +128,14 @@ Begin
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,'')
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[InvTypes] e On b.InvTypeID=e.InvTypeID
+			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[Invoices] x On a.DocID=x.DocID
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustomerID=y.CustPayID
@@ -129,6 +144,8 @@ Begin
 				and substring(a.Doc,1,2)<>'RE'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -142,11 +159,14 @@ Begin
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,'')
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[InvTypes] e On b.InvTypeID=e.InvTypeID
+			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[Payments] x On a.DocID=x.DocID
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustPayID=y.CustPayID
@@ -155,6 +175,8 @@ Begin
 				and substring(a.Doc,1,2)='RE'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -171,6 +193,7 @@ GO
 Create Procedure [sal].[uspRepAccountsBal]
 (
 	@CustomerID int,
+	@InvTypeID tinyint,@SPersonID tinyint,
 	@GroupID int,@CustTypeID tinyint,
 	@ProvinceID tinyint,
 	@DateIni char(8),@DateEnd char(8),
@@ -186,23 +209,28 @@ Begin
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,'')
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[InvTypes] e On b.InvTypeID=e.InvTypeID
+			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[Invoices] x On a.DocID=x.DocID
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustomerID=y.CustPayID
 			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
 			Where a.DocDate<@DateIni
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,
-				c.ProvinceName,c.ProvCode,d.Name,z.Name
+				c.ProvinceName,c.ProvCode,d.Name,e.Name,f.Name,z.Name
 			Having sum(case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end)>0
 		Union
@@ -212,11 +240,14 @@ Begin
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,'')
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[InvTypes] e On b.InvTypeID=e.InvTypeID
+			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[Invoices] x On a.DocID=x.DocID
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustomerID=y.CustPayID
@@ -224,6 +255,8 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE'and substring(a.Doc,3,1)<>'X'
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -235,11 +268,14 @@ Begin
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,'')
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[InvTypes] e On b.InvTypeID=e.InvTypeID
+			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustomerID=y.CustPayID
@@ -247,6 +283,8 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE'and substring(a.Doc,3,1)='X'
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -257,11 +295,14 @@ Begin
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
-			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,'')
+			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[InvTypes] e On b.InvTypeID=e.InvTypeID
+			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[Payments] x On a.DocID=x.DocID
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustPayID=y.CustPayID
@@ -269,6 +310,8 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='RE'
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -285,6 +328,7 @@ GO
 Create Function [sal].[ufnRepAccountsSum]
 (
 	@CustomerID int,
+	@InvTypeID tinyint,@SPersonID tinyint,
 	@GroupID int,@CustTypeID tinyint,
 	@ProvinceID tinyint,@DateEnd char(8),
 	@UserLog varchar(20)
@@ -295,14 +339,17 @@ Return
 	(
 		Select a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),b.CustTypeID,
+			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,''),
 			AmountSal=sum(case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc-a.AmountPay-a.AmountPan else (a.AmountDoc-a.AmountPay-a.AmountPan)*-1 end)
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[InvTypes] e On b.InvTypeID=e.InvTypeID
+			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[Invoices] x On a.DocID=x.DocID
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustomerID=y.CustPayID
@@ -310,22 +357,27 @@ Return
 			Where substring(a.Doc,1,2)<>'RE'
 				and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,b.CustTypeID,
-				c.ProvinceName,c.ProvCode,d.Name,z.Name
+				c.ProvinceName,c.ProvCode,d.Name,e.Name,f.Name,z.Name
 		Union
 		Select a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),b.CustTypeID,
+			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
+			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,''),
 			AmountSal=sum((a.AmountDoc-a.AmountPay-a.AmountPan)*-1)
 			From [sal].[Accounts] a
-			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+			Left Outer Join [sal].[InvTypes] e On b.InvTypeID=e.InvTypeID
+			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[Payments] x On a.DocID=x.DocID
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustPayID=y.CustPayID
@@ -333,18 +385,21 @@ Return
 			Where substring(a.Doc,1,2)='RE'
 				and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
+				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
+				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.Name,b.CustTypeID,
-				c.ProvinceName,c.ProvCode,d.Name,z.Name
+				c.ProvinceName,c.ProvCode,d.Name,e.Name,f.Name,z.Name
 )
 GO
 
 Create Procedure [sal].[uspRepAccountsSum]
 (
 	@CustomerID int,
+	@InvTypeID tinyint,@SPersonID tinyint,
 	@GroupID int,@CustTypeID tinyint,
 	@ProvinceID tinyint,@DateEnd char(8),
 	@UserLog varchar(20)
@@ -353,10 +408,10 @@ As
 Begin
 	Begin Try
 		Select CustomerID,CustomerName,CityName,ProvCode,ProvinceName,
-			SubAccount,CustTypeID,CustTypeName,AmountSal=sum(AmountSal)
-			From [sal].[ufnRepAccountsSum](@CustomerID,@GroupID,@CustTypeID,@ProvinceID,@DateEnd,@UserLog)
+			SubAccount,InvTypeName,SPersonName,CustTypeName,AmountSal=sum(AmountSal)
+			From [sal].[ufnRepAccountsSum](@CustomerID,@InvTypeID,@SPersonID,@GroupID,@CustTypeID,@ProvinceID,@DateEnd,@UserLog)
 			Group By CustomerID,CustomerName,CityName,ProvCode,ProvinceName,
-				SubAccount,CustTypeID,CustTypeName
+				SubAccount,InvTypeName,SPersonName,CustTypeName
 			Having sum(AmountSal)<>0
 	End Try
 	Begin Catch
