@@ -10,7 +10,8 @@ As
 		InvTypeID=isnull(z.InvTypeID,0),
 		PayTypeID=isnull(z.PayTypeID,0),DaysExp=isnull(z.DaysExp,0),
 		PayMethID=isnull(z.PayMethID,0),
-		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0)
+		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
+		FacComID=isnull(z.FacComID,0),FacAccID=isnull(z.FacAccID,0)
 		From [pur].[Suppliers] a
 		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 		Left Outer Join [pur].[vFacTypesDef] y On a.SupplierID=y.EntityID

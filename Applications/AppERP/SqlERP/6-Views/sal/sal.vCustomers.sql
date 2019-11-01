@@ -10,7 +10,9 @@ As
 		PayTypeID=isnull(z.PayTypeID,0),DaysExp=isnull(z.DaysExp,0),
 		PayMethID=isnull(z.PayMethID,0),FDiscount=isnull(z.FDiscount,0),
 		SPersonID=isnull(z.SPersonID,0),
-		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0)
+		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
+		FacComID=isnull(z.FacComID,0),FacAccID=isnull(z.FacAccID,0),
+		FalDocID=isnull(z.FacDocID,0),FacSalID=isnull(z.FacSalID,0)
 		From [sal].[Customers] a
 		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 		Left Outer Join [sal].[vFacTypesDef] y On a.CustomerID=y.EntityID
