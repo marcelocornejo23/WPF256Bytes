@@ -607,7 +607,7 @@
                         val1Width="200"         
                         Style="{DynamicResource accAccountStyle}"/>
                     <cc:ccLblCheckBox Grid.Row="6" x:Name="FCE" 
-                        Key="Fact. de Credito:" valBinding="True" 
+                        Key="Factura de Credito:" valBinding="True" 
                         Style="{DynamicResource LblCheckBoxStyle}"/>
                     <cc:ceDataGrid x:Name="dtgPercepcionesIB" Grid.Row="8" Margin="10,10,10,10" 
                         CanUserAddRows="False" CanUserDeleteRows="False"
