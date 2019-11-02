@@ -32,6 +32,7 @@ namespace BrlERP.Acreedores
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SuppInvID = Bdl256.fnHelper.ConvertToInt32(dr["SuppInvID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
                     oEntity.SubAccount = dr["SubAccount"].ToString().Trim();
                     oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
