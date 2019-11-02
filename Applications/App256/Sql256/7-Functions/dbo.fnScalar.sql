@@ -45,7 +45,7 @@ Returns char(3)
 As
 Begin
 	Declare @RetVal char(3)
-	Select @RetVal=case datepart(dw,getdate())
+	Select @RetVal=case datepart(dw,@Date)
 	  when  isnull(nullif((7- @@datefirst + 1) % 7,0),7) then 'DOM'
 	  when  isnull(nullif((7- @@datefirst + 2) % 7,0),7) then 'LUN'
 	  when  isnull(nullif((7- @@datefirst + 3) % 7,0),7) then 'MAR'
