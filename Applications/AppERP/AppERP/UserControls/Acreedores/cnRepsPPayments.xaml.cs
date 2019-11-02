@@ -143,7 +143,7 @@ namespace AppERP
                             dt1.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID, item.EntityName, item.EntityDet, item.Total, decimals);
                         }
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
-                        FormRep.BuildReport(new Reports.Estadisticas.rpSttSumm(), dt1, oCF);
+                        FormRep.BuildReport(new Reports.General.rpGenResumen(), dt1, oCF);
                         break;
                     #endregion
                     case 2:
@@ -193,7 +193,7 @@ namespace AppERP
                                 item.SEP, item.OCT, item.NOV, item.DIC, Total, decimals);
                         }
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
-                        FormRep.BuildReport(new Reports.Estadisticas.rpSttMonthly(), dt2, oCF);
+                        FormRep.BuildReport(new Reports.General.rpGenMensual(), dt2, oCF);
                         break;
                         #endregion
                 }

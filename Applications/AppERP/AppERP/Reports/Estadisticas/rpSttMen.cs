@@ -16,14 +16,14 @@ namespace AppERP.Reports.Estadisticas {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpSttSumm : ReportClass {
+    public class rpSttMen : ReportClass {
         
-        public rpSttSumm() {
+        public rpSttMen() {
         }
         
         public override string ResourceName {
             get {
-                return "rpSttSumm.rpt";
+                return "rpSttMen.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppERP.Reports.Estadisticas {
         
         public override string FullResourceName {
             get {
-                return "AppERP.Reports.Estadisticas.rpSttSumm.rpt";
+                return "AppERP.Reports.Estadisticas.rpSttMen.rpt";
             }
             set {
                 // Do nothing
@@ -50,7 +50,7 @@ namespace AppERP.Reports.Estadisticas {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section S100_Section1 {
+        public CrystalDecisions.CrystalReports.Engine.Section Section1 {
             get {
                 return this.ReportDefinition.Sections[0];
             }
@@ -58,7 +58,7 @@ namespace AppERP.Reports.Estadisticas {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section S200_Section2 {
+        public CrystalDecisions.CrystalReports.Engine.Section Section2 {
             get {
                 return this.ReportDefinition.Sections[1];
             }
@@ -74,7 +74,7 @@ namespace AppERP.Reports.Estadisticas {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section S300_Section3 {
+        public CrystalDecisions.CrystalReports.Engine.Section Section3 {
             get {
                 return this.ReportDefinition.Sections[3];
             }
@@ -90,7 +90,7 @@ namespace AppERP.Reports.Estadisticas {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section S400_Section4 {
+        public CrystalDecisions.CrystalReports.Engine.Section Section4 {
             get {
                 return this.ReportDefinition.Sections[5];
             }
@@ -98,7 +98,7 @@ namespace AppERP.Reports.Estadisticas {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section S500_Section5 {
+        public CrystalDecisions.CrystalReports.Engine.Section Section5 {
             get {
                 return this.ReportDefinition.Sections[6];
             }
@@ -106,9 +106,9 @@ namespace AppERP.Reports.Estadisticas {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpSttSumm : Component, ICachedReport {
+    public class CachedrpSttMen : Component, ICachedReport {
         
-        public CachedrpSttSumm() {
+        public CachedrpSttMen() {
         }
         
         [Browsable(false)]
@@ -145,7 +145,7 @@ namespace AppERP.Reports.Estadisticas {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpSttSumm rpt = new rpSttSumm();
+            rpSttMen rpt = new rpSttMen();
             rpt.Site = this.Site;
             return rpt;
         }

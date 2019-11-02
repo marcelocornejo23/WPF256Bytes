@@ -26,13 +26,13 @@ namespace AppERP.Reports.Estadisticas {
         
         private dtMonthlyDataTable tabledtMonthly;
         
-        private MWeekDataTable tableMWeek;
+        private dtWeekDataTable tabledtWeek;
         
-        private DWeekDataTable tableDWeek;
+        private dtWeedDataTable tabledtWeed;
         
-        private MDaysDataTable tableMDays;
+        private dtDaysDataTable tabledtDays;
         
-        private DHourDataTable tableDHour;
+        private dtHoursDataTable tabledtHours;
         
         private SummaryDataTable tableSummary;
         
@@ -67,17 +67,17 @@ namespace AppERP.Reports.Estadisticas {
                 if ((ds.Tables["dtMonthly"] != null)) {
                     base.Tables.Add(new dtMonthlyDataTable(ds.Tables["dtMonthly"]));
                 }
-                if ((ds.Tables["MWeek"] != null)) {
-                    base.Tables.Add(new MWeekDataTable(ds.Tables["MWeek"]));
+                if ((ds.Tables["dtWeek"] != null)) {
+                    base.Tables.Add(new dtWeekDataTable(ds.Tables["dtWeek"]));
                 }
-                if ((ds.Tables["DWeek"] != null)) {
-                    base.Tables.Add(new DWeekDataTable(ds.Tables["DWeek"]));
+                if ((ds.Tables["dtWeed"] != null)) {
+                    base.Tables.Add(new dtWeedDataTable(ds.Tables["dtWeed"]));
                 }
-                if ((ds.Tables["MDays"] != null)) {
-                    base.Tables.Add(new MDaysDataTable(ds.Tables["MDays"]));
+                if ((ds.Tables["dtDays"] != null)) {
+                    base.Tables.Add(new dtDaysDataTable(ds.Tables["dtDays"]));
                 }
-                if ((ds.Tables["DHour"] != null)) {
-                    base.Tables.Add(new DHourDataTable(ds.Tables["DHour"]));
+                if ((ds.Tables["dtHours"] != null)) {
+                    base.Tables.Add(new dtHoursDataTable(ds.Tables["dtHours"]));
                 }
                 if ((ds.Tables["Summary"] != null)) {
                     base.Tables.Add(new SummaryDataTable(ds.Tables["Summary"]));
@@ -114,9 +114,9 @@ namespace AppERP.Reports.Estadisticas {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
         [global::System.ComponentModel.Browsable(false)]
         [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
-        public MWeekDataTable MWeek {
+        public dtWeekDataTable dtWeek {
             get {
-                return this.tableMWeek;
+                return this.tabledtWeek;
             }
         }
         
@@ -124,9 +124,9 @@ namespace AppERP.Reports.Estadisticas {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
         [global::System.ComponentModel.Browsable(false)]
         [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
-        public DWeekDataTable DWeek {
+        public dtWeedDataTable dtWeed {
             get {
-                return this.tableDWeek;
+                return this.tabledtWeed;
             }
         }
         
@@ -134,9 +134,9 @@ namespace AppERP.Reports.Estadisticas {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
         [global::System.ComponentModel.Browsable(false)]
         [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
-        public MDaysDataTable MDays {
+        public dtDaysDataTable dtDays {
             get {
-                return this.tableMDays;
+                return this.tabledtDays;
             }
         }
         
@@ -144,9 +144,9 @@ namespace AppERP.Reports.Estadisticas {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
         [global::System.ComponentModel.Browsable(false)]
         [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
-        public DHourDataTable DHour {
+        public dtHoursDataTable dtHours {
             get {
-                return this.tableDHour;
+                return this.tabledtHours;
             }
         }
         
@@ -230,17 +230,17 @@ namespace AppERP.Reports.Estadisticas {
                 if ((ds.Tables["dtMonthly"] != null)) {
                     base.Tables.Add(new dtMonthlyDataTable(ds.Tables["dtMonthly"]));
                 }
-                if ((ds.Tables["MWeek"] != null)) {
-                    base.Tables.Add(new MWeekDataTable(ds.Tables["MWeek"]));
+                if ((ds.Tables["dtWeek"] != null)) {
+                    base.Tables.Add(new dtWeekDataTable(ds.Tables["dtWeek"]));
                 }
-                if ((ds.Tables["DWeek"] != null)) {
-                    base.Tables.Add(new DWeekDataTable(ds.Tables["DWeek"]));
+                if ((ds.Tables["dtWeed"] != null)) {
+                    base.Tables.Add(new dtWeedDataTable(ds.Tables["dtWeed"]));
                 }
-                if ((ds.Tables["MDays"] != null)) {
-                    base.Tables.Add(new MDaysDataTable(ds.Tables["MDays"]));
+                if ((ds.Tables["dtDays"] != null)) {
+                    base.Tables.Add(new dtDaysDataTable(ds.Tables["dtDays"]));
                 }
-                if ((ds.Tables["DHour"] != null)) {
-                    base.Tables.Add(new DHourDataTable(ds.Tables["DHour"]));
+                if ((ds.Tables["dtHours"] != null)) {
+                    base.Tables.Add(new dtHoursDataTable(ds.Tables["dtHours"]));
                 }
                 if ((ds.Tables["Summary"] != null)) {
                     base.Tables.Add(new SummaryDataTable(ds.Tables["Summary"]));
@@ -284,28 +284,28 @@ namespace AppERP.Reports.Estadisticas {
                     this.tabledtMonthly.InitVars();
                 }
             }
-            this.tableMWeek = ((MWeekDataTable)(base.Tables["MWeek"]));
+            this.tabledtWeek = ((dtWeekDataTable)(base.Tables["dtWeek"]));
             if ((initTable == true)) {
-                if ((this.tableMWeek != null)) {
-                    this.tableMWeek.InitVars();
+                if ((this.tabledtWeek != null)) {
+                    this.tabledtWeek.InitVars();
                 }
             }
-            this.tableDWeek = ((DWeekDataTable)(base.Tables["DWeek"]));
+            this.tabledtWeed = ((dtWeedDataTable)(base.Tables["dtWeed"]));
             if ((initTable == true)) {
-                if ((this.tableDWeek != null)) {
-                    this.tableDWeek.InitVars();
+                if ((this.tabledtWeed != null)) {
+                    this.tabledtWeed.InitVars();
                 }
             }
-            this.tableMDays = ((MDaysDataTable)(base.Tables["MDays"]));
+            this.tabledtDays = ((dtDaysDataTable)(base.Tables["dtDays"]));
             if ((initTable == true)) {
-                if ((this.tableMDays != null)) {
-                    this.tableMDays.InitVars();
+                if ((this.tabledtDays != null)) {
+                    this.tabledtDays.InitVars();
                 }
             }
-            this.tableDHour = ((DHourDataTable)(base.Tables["DHour"]));
+            this.tabledtHours = ((dtHoursDataTable)(base.Tables["dtHours"]));
             if ((initTable == true)) {
-                if ((this.tableDHour != null)) {
-                    this.tableDHour.InitVars();
+                if ((this.tabledtHours != null)) {
+                    this.tabledtHours.InitVars();
                 }
             }
             this.tableSummary = ((SummaryDataTable)(base.Tables["Summary"]));
@@ -326,14 +326,14 @@ namespace AppERP.Reports.Estadisticas {
             this.SchemaSerializationMode = global::System.Data.SchemaSerializationMode.IncludeSchema;
             this.tabledtMonthly = new dtMonthlyDataTable();
             base.Tables.Add(this.tabledtMonthly);
-            this.tableMWeek = new MWeekDataTable();
-            base.Tables.Add(this.tableMWeek);
-            this.tableDWeek = new DWeekDataTable();
-            base.Tables.Add(this.tableDWeek);
-            this.tableMDays = new MDaysDataTable();
-            base.Tables.Add(this.tableMDays);
-            this.tableDHour = new DHourDataTable();
-            base.Tables.Add(this.tableDHour);
+            this.tabledtWeek = new dtWeekDataTable();
+            base.Tables.Add(this.tabledtWeek);
+            this.tabledtWeed = new dtWeedDataTable();
+            base.Tables.Add(this.tabledtWeed);
+            this.tabledtDays = new dtDaysDataTable();
+            base.Tables.Add(this.tabledtDays);
+            this.tabledtHours = new dtHoursDataTable();
+            base.Tables.Add(this.tabledtHours);
             this.tableSummary = new SummaryDataTable();
             base.Tables.Add(this.tableSummary);
         }
@@ -346,25 +346,25 @@ namespace AppERP.Reports.Estadisticas {
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-        private bool ShouldSerializeMWeek() {
+        private bool ShouldSerializedtWeek() {
             return false;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-        private bool ShouldSerializeDWeek() {
+        private bool ShouldSerializedtWeed() {
             return false;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-        private bool ShouldSerializeMDays() {
+        private bool ShouldSerializedtDays() {
             return false;
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-        private bool ShouldSerializeDHour() {
+        private bool ShouldSerializedtHours() {
             return false;
         }
         
@@ -433,16 +433,16 @@ namespace AppERP.Reports.Estadisticas {
         public delegate void dtMonthlyRowChangeEventHandler(object sender, dtMonthlyRowChangeEvent e);
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-        public delegate void MWeekRowChangeEventHandler(object sender, MWeekRowChangeEvent e);
+        public delegate void dtWeekRowChangeEventHandler(object sender, dtWeekRowChangeEvent e);
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-        public delegate void DWeekRowChangeEventHandler(object sender, DWeekRowChangeEvent e);
+        public delegate void dtWeedRowChangeEventHandler(object sender, dtWeedRowChangeEvent e);
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-        public delegate void MDaysRowChangeEventHandler(object sender, MDaysRowChangeEvent e);
+        public delegate void dtDaysRowChangeEventHandler(object sender, dtDaysRowChangeEvent e);
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-        public delegate void DHourRowChangeEventHandler(object sender, DHourRowChangeEvent e);
+        public delegate void dtHoursRowChangeEventHandler(object sender, dtHoursRowChangeEvent e);
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
         public delegate void SummaryRowChangeEventHandler(object sender, SummaryRowChangeEvent e);
@@ -973,7 +973,7 @@ namespace AppERP.Reports.Estadisticas {
         ///</summary>
         [global::System.Serializable()]
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
-        public partial class MWeekDataTable : global::System.Data.TypedTableBase<MWeekRow> {
+        public partial class dtWeekDataTable : global::System.Data.TypedTableBase<dtWeekRow> {
             
             private global::System.Data.DataColumn columnParentID;
             
@@ -1005,8 +1005,8 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public MWeekDataTable() {
-                this.TableName = "MWeek";
+            public dtWeekDataTable() {
+                this.TableName = "dtWeek";
                 this.BeginInit();
                 this.InitClass();
                 this.EndInit();
@@ -1014,7 +1014,7 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            internal MWeekDataTable(global::System.Data.DataTable table) {
+            internal dtWeekDataTable(global::System.Data.DataTable table) {
                 this.TableName = table.TableName;
                 if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
                     this.CaseSensitive = table.CaseSensitive;
@@ -1031,7 +1031,7 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            protected MWeekDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+            protected dtWeekDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
             }
@@ -1159,34 +1159,34 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public MWeekRow this[int index] {
+            public dtWeekRow this[int index] {
                 get {
-                    return ((MWeekRow)(this.Rows[index]));
+                    return ((dtWeekRow)(this.Rows[index]));
                 }
             }
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event MWeekRowChangeEventHandler MWeekRowChanging;
+            public event dtWeekRowChangeEventHandler dtWeekRowChanging;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event MWeekRowChangeEventHandler MWeekRowChanged;
+            public event dtWeekRowChangeEventHandler dtWeekRowChanged;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event MWeekRowChangeEventHandler MWeekRowDeleting;
+            public event dtWeekRowChangeEventHandler dtWeekRowDeleting;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event MWeekRowChangeEventHandler MWeekRowDeleted;
+            public event dtWeekRowChangeEventHandler dtWeekRowDeleted;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void AddMWeekRow(MWeekRow row) {
+            public void AdddtWeekRow(dtWeekRow row) {
                 this.Rows.Add(row);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public MWeekRow AddMWeekRow(int ParentID, string ParentName, int EntityID, string EntityName, string EntityDet, int MesNo, string MesName, decimal S01, decimal S02, decimal S03, decimal S04, decimal S05, decimal TOT, int Decimals) {
-                MWeekRow rowMWeekRow = ((MWeekRow)(this.NewRow()));
+            public dtWeekRow AdddtWeekRow(int ParentID, string ParentName, int EntityID, string EntityName, string EntityDet, int MesNo, string MesName, decimal S01, decimal S02, decimal S03, decimal S04, decimal S05, decimal TOT, int Decimals) {
+                dtWeekRow rowdtWeekRow = ((dtWeekRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ParentID,
                         ParentName,
@@ -1202,15 +1202,15 @@ namespace AppERP.Reports.Estadisticas {
                         S05,
                         TOT,
                         Decimals};
-                rowMWeekRow.ItemArray = columnValuesArray;
-                this.Rows.Add(rowMWeekRow);
-                return rowMWeekRow;
+                rowdtWeekRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowdtWeekRow);
+                return rowdtWeekRow;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public override global::System.Data.DataTable Clone() {
-                MWeekDataTable cln = ((MWeekDataTable)(base.Clone()));
+                dtWeekDataTable cln = ((dtWeekDataTable)(base.Clone()));
                 cln.InitVars();
                 return cln;
             }
@@ -1218,7 +1218,7 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override global::System.Data.DataTable CreateInstance() {
-                return new MWeekDataTable();
+                return new dtWeekDataTable();
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1279,28 +1279,28 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public MWeekRow NewMWeekRow() {
-                return ((MWeekRow)(this.NewRow()));
+            public dtWeekRow NewdtWeekRow() {
+                return ((dtWeekRow)(this.NewRow()));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
-                return new MWeekRow(builder);
+                return new dtWeekRow(builder);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override global::System.Type GetRowType() {
-                return typeof(MWeekRow);
+                return typeof(dtWeekRow);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowChanged(e);
-                if ((this.MWeekRowChanged != null)) {
-                    this.MWeekRowChanged(this, new MWeekRowChangeEvent(((MWeekRow)(e.Row)), e.Action));
+                if ((this.dtWeekRowChanged != null)) {
+                    this.dtWeekRowChanged(this, new dtWeekRowChangeEvent(((dtWeekRow)(e.Row)), e.Action));
                 }
             }
             
@@ -1308,8 +1308,8 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowChanging(e);
-                if ((this.MWeekRowChanging != null)) {
-                    this.MWeekRowChanging(this, new MWeekRowChangeEvent(((MWeekRow)(e.Row)), e.Action));
+                if ((this.dtWeekRowChanging != null)) {
+                    this.dtWeekRowChanging(this, new dtWeekRowChangeEvent(((dtWeekRow)(e.Row)), e.Action));
                 }
             }
             
@@ -1317,8 +1317,8 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowDeleted(e);
-                if ((this.MWeekRowDeleted != null)) {
-                    this.MWeekRowDeleted(this, new MWeekRowChangeEvent(((MWeekRow)(e.Row)), e.Action));
+                if ((this.dtWeekRowDeleted != null)) {
+                    this.dtWeekRowDeleted(this, new dtWeekRowChangeEvent(((dtWeekRow)(e.Row)), e.Action));
                 }
             }
             
@@ -1326,14 +1326,14 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowDeleting(e);
-                if ((this.MWeekRowDeleting != null)) {
-                    this.MWeekRowDeleting(this, new MWeekRowChangeEvent(((MWeekRow)(e.Row)), e.Action));
+                if ((this.dtWeekRowDeleting != null)) {
+                    this.dtWeekRowDeleting(this, new dtWeekRowChangeEvent(((dtWeekRow)(e.Row)), e.Action));
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void RemoveMWeekRow(MWeekRow row) {
+            public void RemovedtWeekRow(dtWeekRow row) {
                 this.Rows.Remove(row);
             }
             
@@ -1360,7 +1360,7 @@ namespace AppERP.Reports.Estadisticas {
                 type.Attributes.Add(attribute1);
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
                 attribute2.Name = "tableTypeName";
-                attribute2.FixedValue = "MWeekDataTable";
+                attribute2.FixedValue = "dtWeekDataTable";
                 type.Attributes.Add(attribute2);
                 type.Particle = sequence;
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
@@ -1406,7 +1406,7 @@ namespace AppERP.Reports.Estadisticas {
         ///</summary>
         [global::System.Serializable()]
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
-        public partial class DWeekDataTable : global::System.Data.TypedTableBase<DWeekRow> {
+        public partial class dtWeedDataTable : global::System.Data.TypedTableBase<dtWeedRow> {
             
             private global::System.Data.DataColumn columnParentID;
             
@@ -1444,8 +1444,8 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public DWeekDataTable() {
-                this.TableName = "DWeek";
+            public dtWeedDataTable() {
+                this.TableName = "dtWeed";
                 this.BeginInit();
                 this.InitClass();
                 this.EndInit();
@@ -1453,7 +1453,7 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            internal DWeekDataTable(global::System.Data.DataTable table) {
+            internal dtWeedDataTable(global::System.Data.DataTable table) {
                 this.TableName = table.TableName;
                 if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
                     this.CaseSensitive = table.CaseSensitive;
@@ -1470,7 +1470,7 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            protected DWeekDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+            protected dtWeedDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
             }
@@ -1622,33 +1622,33 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public DWeekRow this[int index] {
+            public dtWeedRow this[int index] {
                 get {
-                    return ((DWeekRow)(this.Rows[index]));
+                    return ((dtWeedRow)(this.Rows[index]));
                 }
             }
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event DWeekRowChangeEventHandler DWeekRowChanging;
+            public event dtWeedRowChangeEventHandler dtWeedRowChanging;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event DWeekRowChangeEventHandler DWeekRowChanged;
+            public event dtWeedRowChangeEventHandler dtWeedRowChanged;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event DWeekRowChangeEventHandler DWeekRowDeleting;
+            public event dtWeedRowChangeEventHandler dtWeedRowDeleting;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event DWeekRowChangeEventHandler DWeekRowDeleted;
+            public event dtWeedRowChangeEventHandler dtWeedRowDeleted;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void AddDWeekRow(DWeekRow row) {
+            public void AdddtWeedRow(dtWeedRow row) {
                 this.Rows.Add(row);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public DWeekRow AddDWeekRow(
+            public dtWeedRow AdddtWeedRow(
                         int ParentID, 
                         string ParentName, 
                         int EntityID, 
@@ -1666,7 +1666,7 @@ namespace AppERP.Reports.Estadisticas {
                         decimal SAB, 
                         decimal TOT, 
                         int Decimals) {
-                DWeekRow rowDWeekRow = ((DWeekRow)(this.NewRow()));
+                dtWeedRow rowdtWeedRow = ((dtWeedRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ParentID,
                         ParentName,
@@ -1685,15 +1685,15 @@ namespace AppERP.Reports.Estadisticas {
                         SAB,
                         TOT,
                         Decimals};
-                rowDWeekRow.ItemArray = columnValuesArray;
-                this.Rows.Add(rowDWeekRow);
-                return rowDWeekRow;
+                rowdtWeedRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowdtWeedRow);
+                return rowdtWeedRow;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public override global::System.Data.DataTable Clone() {
-                DWeekDataTable cln = ((DWeekDataTable)(base.Clone()));
+                dtWeedDataTable cln = ((dtWeedDataTable)(base.Clone()));
                 cln.InitVars();
                 return cln;
             }
@@ -1701,7 +1701,7 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override global::System.Data.DataTable CreateInstance() {
-                return new DWeekDataTable();
+                return new dtWeedDataTable();
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1770,28 +1770,28 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public DWeekRow NewDWeekRow() {
-                return ((DWeekRow)(this.NewRow()));
+            public dtWeedRow NewdtWeedRow() {
+                return ((dtWeedRow)(this.NewRow()));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
-                return new DWeekRow(builder);
+                return new dtWeedRow(builder);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override global::System.Type GetRowType() {
-                return typeof(DWeekRow);
+                return typeof(dtWeedRow);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowChanged(e);
-                if ((this.DWeekRowChanged != null)) {
-                    this.DWeekRowChanged(this, new DWeekRowChangeEvent(((DWeekRow)(e.Row)), e.Action));
+                if ((this.dtWeedRowChanged != null)) {
+                    this.dtWeedRowChanged(this, new dtWeedRowChangeEvent(((dtWeedRow)(e.Row)), e.Action));
                 }
             }
             
@@ -1799,8 +1799,8 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowChanging(e);
-                if ((this.DWeekRowChanging != null)) {
-                    this.DWeekRowChanging(this, new DWeekRowChangeEvent(((DWeekRow)(e.Row)), e.Action));
+                if ((this.dtWeedRowChanging != null)) {
+                    this.dtWeedRowChanging(this, new dtWeedRowChangeEvent(((dtWeedRow)(e.Row)), e.Action));
                 }
             }
             
@@ -1808,8 +1808,8 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowDeleted(e);
-                if ((this.DWeekRowDeleted != null)) {
-                    this.DWeekRowDeleted(this, new DWeekRowChangeEvent(((DWeekRow)(e.Row)), e.Action));
+                if ((this.dtWeedRowDeleted != null)) {
+                    this.dtWeedRowDeleted(this, new dtWeedRowChangeEvent(((dtWeedRow)(e.Row)), e.Action));
                 }
             }
             
@@ -1817,14 +1817,14 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowDeleting(e);
-                if ((this.DWeekRowDeleting != null)) {
-                    this.DWeekRowDeleting(this, new DWeekRowChangeEvent(((DWeekRow)(e.Row)), e.Action));
+                if ((this.dtWeedRowDeleting != null)) {
+                    this.dtWeedRowDeleting(this, new dtWeedRowChangeEvent(((dtWeedRow)(e.Row)), e.Action));
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void RemoveDWeekRow(DWeekRow row) {
+            public void RemovedtWeedRow(dtWeedRow row) {
                 this.Rows.Remove(row);
             }
             
@@ -1851,7 +1851,7 @@ namespace AppERP.Reports.Estadisticas {
                 type.Attributes.Add(attribute1);
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
                 attribute2.Name = "tableTypeName";
-                attribute2.FixedValue = "DWeekDataTable";
+                attribute2.FixedValue = "dtWeedDataTable";
                 type.Attributes.Add(attribute2);
                 type.Particle = sequence;
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
@@ -1897,7 +1897,7 @@ namespace AppERP.Reports.Estadisticas {
         ///</summary>
         [global::System.Serializable()]
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
-        public partial class MDaysDataTable : global::System.Data.TypedTableBase<MDaysRow> {
+        public partial class dtDaysDataTable : global::System.Data.TypedTableBase<dtDaysRow> {
             
             private global::System.Data.DataColumn columnParentID;
             
@@ -1981,8 +1981,8 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public MDaysDataTable() {
-                this.TableName = "MDays";
+            public dtDaysDataTable() {
+                this.TableName = "dtDays";
                 this.BeginInit();
                 this.InitClass();
                 this.EndInit();
@@ -1990,7 +1990,7 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            internal MDaysDataTable(global::System.Data.DataTable table) {
+            internal dtDaysDataTable(global::System.Data.DataTable table) {
                 this.TableName = table.TableName;
                 if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
                     this.CaseSensitive = table.CaseSensitive;
@@ -2007,7 +2007,7 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            protected MDaysDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+            protected dtDaysDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
             }
@@ -2343,33 +2343,33 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public MDaysRow this[int index] {
+            public dtDaysRow this[int index] {
                 get {
-                    return ((MDaysRow)(this.Rows[index]));
+                    return ((dtDaysRow)(this.Rows[index]));
                 }
             }
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event MDaysRowChangeEventHandler MDaysRowChanging;
+            public event dtDaysRowChangeEventHandler dtDaysRowChanging;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event MDaysRowChangeEventHandler MDaysRowChanged;
+            public event dtDaysRowChangeEventHandler dtDaysRowChanged;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event MDaysRowChangeEventHandler MDaysRowDeleting;
+            public event dtDaysRowChangeEventHandler dtDaysRowDeleting;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event MDaysRowChangeEventHandler MDaysRowDeleted;
+            public event dtDaysRowChangeEventHandler dtDaysRowDeleted;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void AddMDaysRow(MDaysRow row) {
+            public void AdddtDaysRow(dtDaysRow row) {
                 this.Rows.Add(row);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public MDaysRow AddMDaysRow(
+            public dtDaysRow AdddtDaysRow(
                         int ParentID, 
                         string ParentName, 
                         int EntityID, 
@@ -2410,7 +2410,7 @@ namespace AppERP.Reports.Estadisticas {
                         decimal D31, 
                         decimal TOT, 
                         int Decimals) {
-                MDaysRow rowMDaysRow = ((MDaysRow)(this.NewRow()));
+                dtDaysRow rowdtDaysRow = ((dtDaysRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ParentID,
                         ParentName,
@@ -2452,15 +2452,15 @@ namespace AppERP.Reports.Estadisticas {
                         D31,
                         TOT,
                         Decimals};
-                rowMDaysRow.ItemArray = columnValuesArray;
-                this.Rows.Add(rowMDaysRow);
-                return rowMDaysRow;
+                rowdtDaysRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowdtDaysRow);
+                return rowdtDaysRow;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public override global::System.Data.DataTable Clone() {
-                MDaysDataTable cln = ((MDaysDataTable)(base.Clone()));
+                dtDaysDataTable cln = ((dtDaysDataTable)(base.Clone()));
                 cln.InitVars();
                 return cln;
             }
@@ -2468,7 +2468,7 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override global::System.Data.DataTable CreateInstance() {
-                return new MDaysDataTable();
+                return new dtDaysDataTable();
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2606,28 +2606,28 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public MDaysRow NewMDaysRow() {
-                return ((MDaysRow)(this.NewRow()));
+            public dtDaysRow NewdtDaysRow() {
+                return ((dtDaysRow)(this.NewRow()));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
-                return new MDaysRow(builder);
+                return new dtDaysRow(builder);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override global::System.Type GetRowType() {
-                return typeof(MDaysRow);
+                return typeof(dtDaysRow);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowChanged(e);
-                if ((this.MDaysRowChanged != null)) {
-                    this.MDaysRowChanged(this, new MDaysRowChangeEvent(((MDaysRow)(e.Row)), e.Action));
+                if ((this.dtDaysRowChanged != null)) {
+                    this.dtDaysRowChanged(this, new dtDaysRowChangeEvent(((dtDaysRow)(e.Row)), e.Action));
                 }
             }
             
@@ -2635,8 +2635,8 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowChanging(e);
-                if ((this.MDaysRowChanging != null)) {
-                    this.MDaysRowChanging(this, new MDaysRowChangeEvent(((MDaysRow)(e.Row)), e.Action));
+                if ((this.dtDaysRowChanging != null)) {
+                    this.dtDaysRowChanging(this, new dtDaysRowChangeEvent(((dtDaysRow)(e.Row)), e.Action));
                 }
             }
             
@@ -2644,8 +2644,8 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowDeleted(e);
-                if ((this.MDaysRowDeleted != null)) {
-                    this.MDaysRowDeleted(this, new MDaysRowChangeEvent(((MDaysRow)(e.Row)), e.Action));
+                if ((this.dtDaysRowDeleted != null)) {
+                    this.dtDaysRowDeleted(this, new dtDaysRowChangeEvent(((dtDaysRow)(e.Row)), e.Action));
                 }
             }
             
@@ -2653,14 +2653,14 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowDeleting(e);
-                if ((this.MDaysRowDeleting != null)) {
-                    this.MDaysRowDeleting(this, new MDaysRowChangeEvent(((MDaysRow)(e.Row)), e.Action));
+                if ((this.dtDaysRowDeleting != null)) {
+                    this.dtDaysRowDeleting(this, new dtDaysRowChangeEvent(((dtDaysRow)(e.Row)), e.Action));
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void RemoveMDaysRow(MDaysRow row) {
+            public void RemovedtDaysRow(dtDaysRow row) {
                 this.Rows.Remove(row);
             }
             
@@ -2687,7 +2687,7 @@ namespace AppERP.Reports.Estadisticas {
                 type.Attributes.Add(attribute1);
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
                 attribute2.Name = "tableTypeName";
-                attribute2.FixedValue = "MDaysDataTable";
+                attribute2.FixedValue = "dtDaysDataTable";
                 type.Attributes.Add(attribute2);
                 type.Particle = sequence;
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
@@ -2733,7 +2733,7 @@ namespace AppERP.Reports.Estadisticas {
         ///</summary>
         [global::System.Serializable()]
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
-        public partial class DHourDataTable : global::System.Data.TypedTableBase<DHourRow> {
+        public partial class dtHoursDataTable : global::System.Data.TypedTableBase<dtHoursRow> {
             
             private global::System.Data.DataColumn columnParentID;
             
@@ -2756,6 +2756,8 @@ namespace AppERP.Reports.Estadisticas {
             private global::System.Data.DataColumn columnDayNo;
             
             private global::System.Data.DataColumn columnDayName;
+            
+            private global::System.Data.DataColumn columnH00;
             
             private global::System.Data.DataColumn columnH08;
             
@@ -2781,7 +2783,7 @@ namespace AppERP.Reports.Estadisticas {
             
             private global::System.Data.DataColumn columnH19;
             
-            private global::System.Data.DataColumn columnHXX;
+            private global::System.Data.DataColumn columnH24;
             
             private global::System.Data.DataColumn columnTOT;
             
@@ -2789,8 +2791,8 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public DHourDataTable() {
-                this.TableName = "DHour";
+            public dtHoursDataTable() {
+                this.TableName = "dtHours";
                 this.BeginInit();
                 this.InitClass();
                 this.EndInit();
@@ -2798,7 +2800,7 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            internal DHourDataTable(global::System.Data.DataTable table) {
+            internal dtHoursDataTable(global::System.Data.DataTable table) {
                 this.TableName = table.TableName;
                 if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
                     this.CaseSensitive = table.CaseSensitive;
@@ -2815,7 +2817,7 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            protected DHourDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+            protected dtHoursDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
             }
@@ -2905,6 +2907,14 @@ namespace AppERP.Reports.Estadisticas {
             public global::System.Data.DataColumn DayNameColumn {
                 get {
                     return this.columnDayName;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn H00Column {
+                get {
+                    return this.columnH00;
                 }
             }
             
@@ -3006,9 +3016,9 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn HXXColumn {
+            public global::System.Data.DataColumn H24Column {
                 get {
-                    return this.columnHXX;
+                    return this.columnH24;
                 }
             }
             
@@ -3039,33 +3049,33 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public DHourRow this[int index] {
+            public dtHoursRow this[int index] {
                 get {
-                    return ((DHourRow)(this.Rows[index]));
+                    return ((dtHoursRow)(this.Rows[index]));
                 }
             }
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event DHourRowChangeEventHandler DHourRowChanging;
+            public event dtHoursRowChangeEventHandler dtHoursRowChanging;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event DHourRowChangeEventHandler DHourRowChanged;
+            public event dtHoursRowChangeEventHandler dtHoursRowChanged;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event DHourRowChangeEventHandler DHourRowDeleting;
+            public event dtHoursRowChangeEventHandler dtHoursRowDeleting;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public event DHourRowChangeEventHandler DHourRowDeleted;
+            public event dtHoursRowChangeEventHandler dtHoursRowDeleted;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void AddDHourRow(DHourRow row) {
+            public void AdddtHoursRow(dtHoursRow row) {
                 this.Rows.Add(row);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public DHourRow AddDHourRow(
+            public dtHoursRow AdddtHoursRow(
                         string ParentID, 
                         string ParentName, 
                         int EntityID, 
@@ -3077,6 +3087,7 @@ namespace AppERP.Reports.Estadisticas {
                         int SemMont, 
                         int DayNo, 
                         string DayName, 
+                        decimal H00, 
                         decimal H08, 
                         decimal H09, 
                         decimal H10, 
@@ -3089,10 +3100,10 @@ namespace AppERP.Reports.Estadisticas {
                         decimal H17, 
                         decimal H18, 
                         decimal H19, 
-                        decimal HXX, 
+                        decimal H24, 
                         decimal TOT, 
                         int Decimals) {
-                DHourRow rowDHourRow = ((DHourRow)(this.NewRow()));
+                dtHoursRow rowdtHoursRow = ((dtHoursRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ParentID,
                         ParentName,
@@ -3105,6 +3116,7 @@ namespace AppERP.Reports.Estadisticas {
                         SemMont,
                         DayNo,
                         DayName,
+                        H00,
                         H08,
                         H09,
                         H10,
@@ -3117,18 +3129,18 @@ namespace AppERP.Reports.Estadisticas {
                         H17,
                         H18,
                         H19,
-                        HXX,
+                        H24,
                         TOT,
                         Decimals};
-                rowDHourRow.ItemArray = columnValuesArray;
-                this.Rows.Add(rowDHourRow);
-                return rowDHourRow;
+                rowdtHoursRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowdtHoursRow);
+                return rowdtHoursRow;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public override global::System.Data.DataTable Clone() {
-                DHourDataTable cln = ((DHourDataTable)(base.Clone()));
+                dtHoursDataTable cln = ((dtHoursDataTable)(base.Clone()));
                 cln.InitVars();
                 return cln;
             }
@@ -3136,7 +3148,7 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override global::System.Data.DataTable CreateInstance() {
-                return new DHourDataTable();
+                return new dtHoursDataTable();
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3153,6 +3165,7 @@ namespace AppERP.Reports.Estadisticas {
                 this.columnSemMont = base.Columns["SemMont"];
                 this.columnDayNo = base.Columns["DayNo"];
                 this.columnDayName = base.Columns["DayName"];
+                this.columnH00 = base.Columns["H00"];
                 this.columnH08 = base.Columns["H08"];
                 this.columnH09 = base.Columns["H09"];
                 this.columnH10 = base.Columns["H10"];
@@ -3165,7 +3178,7 @@ namespace AppERP.Reports.Estadisticas {
                 this.columnH17 = base.Columns["H17"];
                 this.columnH18 = base.Columns["H18"];
                 this.columnH19 = base.Columns["H19"];
-                this.columnHXX = base.Columns["HXX"];
+                this.columnH24 = base.Columns["H24"];
                 this.columnTOT = base.Columns["TOT"];
                 this.columnDecimals = base.Columns["Decimals"];
             }
@@ -3195,6 +3208,8 @@ namespace AppERP.Reports.Estadisticas {
                 base.Columns.Add(this.columnDayNo);
                 this.columnDayName = new global::System.Data.DataColumn("DayName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDayName);
+                this.columnH00 = new global::System.Data.DataColumn("H00", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnH00);
                 this.columnH08 = new global::System.Data.DataColumn("H08", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnH08);
                 this.columnH09 = new global::System.Data.DataColumn("H09", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -3219,8 +3234,8 @@ namespace AppERP.Reports.Estadisticas {
                 base.Columns.Add(this.columnH18);
                 this.columnH19 = new global::System.Data.DataColumn("H19", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnH19);
-                this.columnHXX = new global::System.Data.DataColumn("HXX", typeof(decimal), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnHXX);
+                this.columnH24 = new global::System.Data.DataColumn("H24", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnH24);
                 this.columnTOT = new global::System.Data.DataColumn("TOT", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTOT);
                 this.columnDecimals = new global::System.Data.DataColumn("Decimals", typeof(int), null, global::System.Data.MappingType.Element);
@@ -3232,28 +3247,28 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public DHourRow NewDHourRow() {
-                return ((DHourRow)(this.NewRow()));
+            public dtHoursRow NewdtHoursRow() {
+                return ((dtHoursRow)(this.NewRow()));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
-                return new DHourRow(builder);
+                return new dtHoursRow(builder);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override global::System.Type GetRowType() {
-                return typeof(DHourRow);
+                return typeof(dtHoursRow);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowChanged(e);
-                if ((this.DHourRowChanged != null)) {
-                    this.DHourRowChanged(this, new DHourRowChangeEvent(((DHourRow)(e.Row)), e.Action));
+                if ((this.dtHoursRowChanged != null)) {
+                    this.dtHoursRowChanged(this, new dtHoursRowChangeEvent(((dtHoursRow)(e.Row)), e.Action));
                 }
             }
             
@@ -3261,8 +3276,8 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowChanging(e);
-                if ((this.DHourRowChanging != null)) {
-                    this.DHourRowChanging(this, new DHourRowChangeEvent(((DHourRow)(e.Row)), e.Action));
+                if ((this.dtHoursRowChanging != null)) {
+                    this.dtHoursRowChanging(this, new dtHoursRowChangeEvent(((dtHoursRow)(e.Row)), e.Action));
                 }
             }
             
@@ -3270,8 +3285,8 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowDeleted(e);
-                if ((this.DHourRowDeleted != null)) {
-                    this.DHourRowDeleted(this, new DHourRowChangeEvent(((DHourRow)(e.Row)), e.Action));
+                if ((this.dtHoursRowDeleted != null)) {
+                    this.dtHoursRowDeleted(this, new dtHoursRowChangeEvent(((dtHoursRow)(e.Row)), e.Action));
                 }
             }
             
@@ -3279,14 +3294,14 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowDeleting(e);
-                if ((this.DHourRowDeleting != null)) {
-                    this.DHourRowDeleting(this, new DHourRowChangeEvent(((DHourRow)(e.Row)), e.Action));
+                if ((this.dtHoursRowDeleting != null)) {
+                    this.dtHoursRowDeleting(this, new dtHoursRowChangeEvent(((dtHoursRow)(e.Row)), e.Action));
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void RemoveDHourRow(DHourRow row) {
+            public void RemovedtHoursRow(dtHoursRow row) {
                 this.Rows.Remove(row);
             }
             
@@ -3313,7 +3328,7 @@ namespace AppERP.Reports.Estadisticas {
                 type.Attributes.Add(attribute1);
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
                 attribute2.Name = "tableTypeName";
-                attribute2.FixedValue = "DHourDataTable";
+                attribute2.FixedValue = "dtHoursDataTable";
                 type.Attributes.Add(attribute2);
                 type.Particle = sequence;
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
@@ -4240,15 +4255,15 @@ namespace AppERP.Reports.Estadisticas {
         /// <summary>
         ///Represents strongly named DataRow class.
         ///</summary>
-        public partial class MWeekRow : global::System.Data.DataRow {
+        public partial class dtWeekRow : global::System.Data.DataRow {
             
-            private MWeekDataTable tableMWeek;
+            private dtWeekDataTable tabledtWeek;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            internal MWeekRow(global::System.Data.DataRowBuilder rb) : 
+            internal dtWeekRow(global::System.Data.DataRowBuilder rb) : 
                     base(rb) {
-                this.tableMWeek = ((MWeekDataTable)(this.Table));
+                this.tabledtWeek = ((dtWeekDataTable)(this.Table));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4256,14 +4271,14 @@ namespace AppERP.Reports.Estadisticas {
             public int ParentID {
                 get {
                     try {
-                        return ((int)(this[this.tableMWeek.ParentIDColumn]));
+                        return ((int)(this[this.tabledtWeek.ParentIDColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.ParentIDColumn] = value;
+                    this[this.tabledtWeek.ParentIDColumn] = value;
                 }
             }
             
@@ -4272,14 +4287,14 @@ namespace AppERP.Reports.Estadisticas {
             public string ParentName {
                 get {
                     try {
-                        return ((string)(this[this.tableMWeek.ParentNameColumn]));
+                        return ((string)(this[this.tabledtWeek.ParentNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentName\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ParentName\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.ParentNameColumn] = value;
+                    this[this.tabledtWeek.ParentNameColumn] = value;
                 }
             }
             
@@ -4288,14 +4303,14 @@ namespace AppERP.Reports.Estadisticas {
             public int EntityID {
                 get {
                     try {
-                        return ((int)(this[this.tableMWeek.EntityIDColumn]));
+                        return ((int)(this[this.tabledtWeek.EntityIDColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.EntityIDColumn] = value;
+                    this[this.tabledtWeek.EntityIDColumn] = value;
                 }
             }
             
@@ -4304,14 +4319,14 @@ namespace AppERP.Reports.Estadisticas {
             public string EntityName {
                 get {
                     try {
-                        return ((string)(this[this.tableMWeek.EntityNameColumn]));
+                        return ((string)(this[this.tabledtWeek.EntityNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityName\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EntityName\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.EntityNameColumn] = value;
+                    this[this.tabledtWeek.EntityNameColumn] = value;
                 }
             }
             
@@ -4320,14 +4335,14 @@ namespace AppERP.Reports.Estadisticas {
             public string EntityDet {
                 get {
                     try {
-                        return ((string)(this[this.tableMWeek.EntityDetColumn]));
+                        return ((string)(this[this.tabledtWeek.EntityDetColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityDet\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EntityDet\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.EntityDetColumn] = value;
+                    this[this.tabledtWeek.EntityDetColumn] = value;
                 }
             }
             
@@ -4336,14 +4351,14 @@ namespace AppERP.Reports.Estadisticas {
             public int MesNo {
                 get {
                     try {
-                        return ((int)(this[this.tableMWeek.MesNoColumn]));
+                        return ((int)(this[this.tabledtWeek.MesNoColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesNo\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'MesNo\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.MesNoColumn] = value;
+                    this[this.tabledtWeek.MesNoColumn] = value;
                 }
             }
             
@@ -4352,14 +4367,14 @@ namespace AppERP.Reports.Estadisticas {
             public string MesName {
                 get {
                     try {
-                        return ((string)(this[this.tableMWeek.MesNameColumn]));
+                        return ((string)(this[this.tabledtWeek.MesNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesName\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'MesName\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.MesNameColumn] = value;
+                    this[this.tabledtWeek.MesNameColumn] = value;
                 }
             }
             
@@ -4368,14 +4383,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal S01 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMWeek.S01Column]));
+                        return ((decimal)(this[this.tabledtWeek.S01Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'S01\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'S01\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.S01Column] = value;
+                    this[this.tabledtWeek.S01Column] = value;
                 }
             }
             
@@ -4384,14 +4399,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal S02 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMWeek.S02Column]));
+                        return ((decimal)(this[this.tabledtWeek.S02Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'S02\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'S02\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.S02Column] = value;
+                    this[this.tabledtWeek.S02Column] = value;
                 }
             }
             
@@ -4400,14 +4415,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal S03 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMWeek.S03Column]));
+                        return ((decimal)(this[this.tabledtWeek.S03Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'S03\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'S03\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.S03Column] = value;
+                    this[this.tabledtWeek.S03Column] = value;
                 }
             }
             
@@ -4416,14 +4431,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal S04 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMWeek.S04Column]));
+                        return ((decimal)(this[this.tabledtWeek.S04Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'S04\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'S04\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.S04Column] = value;
+                    this[this.tabledtWeek.S04Column] = value;
                 }
             }
             
@@ -4432,14 +4447,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal S05 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMWeek.S05Column]));
+                        return ((decimal)(this[this.tabledtWeek.S05Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'S05\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'S05\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.S05Column] = value;
+                    this[this.tabledtWeek.S05Column] = value;
                 }
             }
             
@@ -4448,14 +4463,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal TOT {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMWeek.TOTColumn]));
+                        return ((decimal)(this[this.tabledtWeek.TOTColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'TOT\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'TOT\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.TOTColumn] = value;
+                    this[this.tabledtWeek.TOTColumn] = value;
                 }
             }
             
@@ -4464,198 +4479,198 @@ namespace AppERP.Reports.Estadisticas {
             public int Decimals {
                 get {
                     try {
-                        return ((int)(this[this.tableMWeek.DecimalsColumn]));
+                        return ((int)(this[this.tabledtWeek.DecimalsColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Decimals\' in table \'MWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'Decimals\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMWeek.DecimalsColumn] = value;
+                    this[this.tabledtWeek.DecimalsColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentIDNull() {
-                return this.IsNull(this.tableMWeek.ParentIDColumn);
+                return this.IsNull(this.tabledtWeek.ParentIDColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetParentIDNull() {
-                this[this.tableMWeek.ParentIDColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.ParentIDColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentNameNull() {
-                return this.IsNull(this.tableMWeek.ParentNameColumn);
+                return this.IsNull(this.tabledtWeek.ParentNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetParentNameNull() {
-                this[this.tableMWeek.ParentNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.ParentNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsEntityIDNull() {
-                return this.IsNull(this.tableMWeek.EntityIDColumn);
+                return this.IsNull(this.tabledtWeek.EntityIDColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityIDNull() {
-                this[this.tableMWeek.EntityIDColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.EntityIDColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsEntityNameNull() {
-                return this.IsNull(this.tableMWeek.EntityNameColumn);
+                return this.IsNull(this.tabledtWeek.EntityNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityNameNull() {
-                this[this.tableMWeek.EntityNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.EntityNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsEntityDetNull() {
-                return this.IsNull(this.tableMWeek.EntityDetColumn);
+                return this.IsNull(this.tabledtWeek.EntityDetColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityDetNull() {
-                this[this.tableMWeek.EntityDetColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.EntityDetColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsMesNoNull() {
-                return this.IsNull(this.tableMWeek.MesNoColumn);
+                return this.IsNull(this.tabledtWeek.MesNoColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetMesNoNull() {
-                this[this.tableMWeek.MesNoColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.MesNoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsMesNameNull() {
-                return this.IsNull(this.tableMWeek.MesNameColumn);
+                return this.IsNull(this.tabledtWeek.MesNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetMesNameNull() {
-                this[this.tableMWeek.MesNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.MesNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsS01Null() {
-                return this.IsNull(this.tableMWeek.S01Column);
+                return this.IsNull(this.tabledtWeek.S01Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetS01Null() {
-                this[this.tableMWeek.S01Column] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.S01Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsS02Null() {
-                return this.IsNull(this.tableMWeek.S02Column);
+                return this.IsNull(this.tabledtWeek.S02Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetS02Null() {
-                this[this.tableMWeek.S02Column] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.S02Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsS03Null() {
-                return this.IsNull(this.tableMWeek.S03Column);
+                return this.IsNull(this.tabledtWeek.S03Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetS03Null() {
-                this[this.tableMWeek.S03Column] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.S03Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsS04Null() {
-                return this.IsNull(this.tableMWeek.S04Column);
+                return this.IsNull(this.tabledtWeek.S04Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetS04Null() {
-                this[this.tableMWeek.S04Column] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.S04Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsS05Null() {
-                return this.IsNull(this.tableMWeek.S05Column);
+                return this.IsNull(this.tabledtWeek.S05Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetS05Null() {
-                this[this.tableMWeek.S05Column] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.S05Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsTOTNull() {
-                return this.IsNull(this.tableMWeek.TOTColumn);
+                return this.IsNull(this.tabledtWeek.TOTColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetTOTNull() {
-                this[this.tableMWeek.TOTColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.TOTColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsDecimalsNull() {
-                return this.IsNull(this.tableMWeek.DecimalsColumn);
+                return this.IsNull(this.tabledtWeek.DecimalsColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetDecimalsNull() {
-                this[this.tableMWeek.DecimalsColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeek.DecimalsColumn] = global::System.Convert.DBNull;
             }
         }
         
         /// <summary>
         ///Represents strongly named DataRow class.
         ///</summary>
-        public partial class DWeekRow : global::System.Data.DataRow {
+        public partial class dtWeedRow : global::System.Data.DataRow {
             
-            private DWeekDataTable tableDWeek;
+            private dtWeedDataTable tabledtWeed;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            internal DWeekRow(global::System.Data.DataRowBuilder rb) : 
+            internal dtWeedRow(global::System.Data.DataRowBuilder rb) : 
                     base(rb) {
-                this.tableDWeek = ((DWeekDataTable)(this.Table));
+                this.tabledtWeed = ((dtWeedDataTable)(this.Table));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4663,14 +4678,14 @@ namespace AppERP.Reports.Estadisticas {
             public int ParentID {
                 get {
                     try {
-                        return ((int)(this[this.tableDWeek.ParentIDColumn]));
+                        return ((int)(this[this.tabledtWeed.ParentIDColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.ParentIDColumn] = value;
+                    this[this.tabledtWeed.ParentIDColumn] = value;
                 }
             }
             
@@ -4679,14 +4694,14 @@ namespace AppERP.Reports.Estadisticas {
             public string ParentName {
                 get {
                     try {
-                        return ((string)(this[this.tableDWeek.ParentNameColumn]));
+                        return ((string)(this[this.tabledtWeed.ParentNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentName\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ParentName\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.ParentNameColumn] = value;
+                    this[this.tabledtWeed.ParentNameColumn] = value;
                 }
             }
             
@@ -4695,14 +4710,14 @@ namespace AppERP.Reports.Estadisticas {
             public int EntityID {
                 get {
                     try {
-                        return ((int)(this[this.tableDWeek.EntityIDColumn]));
+                        return ((int)(this[this.tabledtWeed.EntityIDColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.EntityIDColumn] = value;
+                    this[this.tabledtWeed.EntityIDColumn] = value;
                 }
             }
             
@@ -4711,14 +4726,14 @@ namespace AppERP.Reports.Estadisticas {
             public string EntityName {
                 get {
                     try {
-                        return ((string)(this[this.tableDWeek.EntityNameColumn]));
+                        return ((string)(this[this.tabledtWeed.EntityNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityName\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EntityName\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.EntityNameColumn] = value;
+                    this[this.tabledtWeed.EntityNameColumn] = value;
                 }
             }
             
@@ -4727,14 +4742,14 @@ namespace AppERP.Reports.Estadisticas {
             public string EntityDet {
                 get {
                     try {
-                        return ((string)(this[this.tableDWeek.EntityDetColumn]));
+                        return ((string)(this[this.tabledtWeed.EntityDetColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityDet\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EntityDet\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.EntityDetColumn] = value;
+                    this[this.tabledtWeed.EntityDetColumn] = value;
                 }
             }
             
@@ -4743,14 +4758,14 @@ namespace AppERP.Reports.Estadisticas {
             public int MesNo {
                 get {
                     try {
-                        return ((int)(this[this.tableDWeek.MesNoColumn]));
+                        return ((int)(this[this.tabledtWeed.MesNoColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesNo\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'MesNo\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.MesNoColumn] = value;
+                    this[this.tabledtWeed.MesNoColumn] = value;
                 }
             }
             
@@ -4759,14 +4774,14 @@ namespace AppERP.Reports.Estadisticas {
             public string MesName {
                 get {
                     try {
-                        return ((string)(this[this.tableDWeek.MesNameColumn]));
+                        return ((string)(this[this.tabledtWeed.MesNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesName\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'MesName\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.MesNameColumn] = value;
+                    this[this.tabledtWeed.MesNameColumn] = value;
                 }
             }
             
@@ -4775,14 +4790,14 @@ namespace AppERP.Reports.Estadisticas {
             public int SemMont {
                 get {
                     try {
-                        return ((int)(this[this.tableDWeek.SemMontColumn]));
+                        return ((int)(this[this.tabledtWeed.SemMontColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'SemMont\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'SemMont\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.SemMontColumn] = value;
+                    this[this.tabledtWeed.SemMontColumn] = value;
                 }
             }
             
@@ -4791,14 +4806,14 @@ namespace AppERP.Reports.Estadisticas {
             public int SemYear {
                 get {
                     try {
-                        return ((int)(this[this.tableDWeek.SemYearColumn]));
+                        return ((int)(this[this.tabledtWeed.SemYearColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'SemYear\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'SemYear\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.SemYearColumn] = value;
+                    this[this.tabledtWeed.SemYearColumn] = value;
                 }
             }
             
@@ -4807,14 +4822,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal LUN {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDWeek.LUNColumn]));
+                        return ((decimal)(this[this.tabledtWeed.LUNColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'LUN\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'LUN\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.LUNColumn] = value;
+                    this[this.tabledtWeed.LUNColumn] = value;
                 }
             }
             
@@ -4823,14 +4838,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal MAR {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDWeek.MARColumn]));
+                        return ((decimal)(this[this.tabledtWeed.MARColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MAR\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'MAR\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.MARColumn] = value;
+                    this[this.tabledtWeed.MARColumn] = value;
                 }
             }
             
@@ -4839,14 +4854,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal MIE {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDWeek.MIEColumn]));
+                        return ((decimal)(this[this.tabledtWeed.MIEColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MIE\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'MIE\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.MIEColumn] = value;
+                    this[this.tabledtWeed.MIEColumn] = value;
                 }
             }
             
@@ -4855,14 +4870,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal JUE {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDWeek.JUEColumn]));
+                        return ((decimal)(this[this.tabledtWeed.JUEColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'JUE\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'JUE\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.JUEColumn] = value;
+                    this[this.tabledtWeed.JUEColumn] = value;
                 }
             }
             
@@ -4871,14 +4886,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal VIE {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDWeek.VIEColumn]));
+                        return ((decimal)(this[this.tabledtWeed.VIEColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'VIE\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'VIE\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.VIEColumn] = value;
+                    this[this.tabledtWeed.VIEColumn] = value;
                 }
             }
             
@@ -4887,14 +4902,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal SAB {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDWeek.SABColumn]));
+                        return ((decimal)(this[this.tabledtWeed.SABColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'SAB\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'SAB\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.SABColumn] = value;
+                    this[this.tabledtWeed.SABColumn] = value;
                 }
             }
             
@@ -4903,14 +4918,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal TOT {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDWeek.TOTColumn]));
+                        return ((decimal)(this[this.tabledtWeed.TOTColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'TOT\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'TOT\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.TOTColumn] = value;
+                    this[this.tabledtWeed.TOTColumn] = value;
                 }
             }
             
@@ -4919,234 +4934,234 @@ namespace AppERP.Reports.Estadisticas {
             public int Decimals {
                 get {
                     try {
-                        return ((int)(this[this.tableDWeek.DecimalsColumn]));
+                        return ((int)(this[this.tabledtWeed.DecimalsColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Decimals\' in table \'DWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'Decimals\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDWeek.DecimalsColumn] = value;
+                    this[this.tabledtWeed.DecimalsColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentIDNull() {
-                return this.IsNull(this.tableDWeek.ParentIDColumn);
+                return this.IsNull(this.tabledtWeed.ParentIDColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetParentIDNull() {
-                this[this.tableDWeek.ParentIDColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.ParentIDColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentNameNull() {
-                return this.IsNull(this.tableDWeek.ParentNameColumn);
+                return this.IsNull(this.tabledtWeed.ParentNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetParentNameNull() {
-                this[this.tableDWeek.ParentNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.ParentNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsEntityIDNull() {
-                return this.IsNull(this.tableDWeek.EntityIDColumn);
+                return this.IsNull(this.tabledtWeed.EntityIDColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityIDNull() {
-                this[this.tableDWeek.EntityIDColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.EntityIDColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsEntityNameNull() {
-                return this.IsNull(this.tableDWeek.EntityNameColumn);
+                return this.IsNull(this.tabledtWeed.EntityNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityNameNull() {
-                this[this.tableDWeek.EntityNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.EntityNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsEntityDetNull() {
-                return this.IsNull(this.tableDWeek.EntityDetColumn);
+                return this.IsNull(this.tabledtWeed.EntityDetColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityDetNull() {
-                this[this.tableDWeek.EntityDetColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.EntityDetColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsMesNoNull() {
-                return this.IsNull(this.tableDWeek.MesNoColumn);
+                return this.IsNull(this.tabledtWeed.MesNoColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetMesNoNull() {
-                this[this.tableDWeek.MesNoColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.MesNoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsMesNameNull() {
-                return this.IsNull(this.tableDWeek.MesNameColumn);
+                return this.IsNull(this.tabledtWeed.MesNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetMesNameNull() {
-                this[this.tableDWeek.MesNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.MesNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsSemMontNull() {
-                return this.IsNull(this.tableDWeek.SemMontColumn);
+                return this.IsNull(this.tabledtWeed.SemMontColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetSemMontNull() {
-                this[this.tableDWeek.SemMontColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.SemMontColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsSemYearNull() {
-                return this.IsNull(this.tableDWeek.SemYearColumn);
+                return this.IsNull(this.tabledtWeed.SemYearColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetSemYearNull() {
-                this[this.tableDWeek.SemYearColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.SemYearColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsLUNNull() {
-                return this.IsNull(this.tableDWeek.LUNColumn);
+                return this.IsNull(this.tabledtWeed.LUNColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetLUNNull() {
-                this[this.tableDWeek.LUNColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.LUNColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsMARNull() {
-                return this.IsNull(this.tableDWeek.MARColumn);
+                return this.IsNull(this.tabledtWeed.MARColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetMARNull() {
-                this[this.tableDWeek.MARColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.MARColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsMIENull() {
-                return this.IsNull(this.tableDWeek.MIEColumn);
+                return this.IsNull(this.tabledtWeed.MIEColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetMIENull() {
-                this[this.tableDWeek.MIEColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.MIEColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsJUENull() {
-                return this.IsNull(this.tableDWeek.JUEColumn);
+                return this.IsNull(this.tabledtWeed.JUEColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetJUENull() {
-                this[this.tableDWeek.JUEColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.JUEColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsVIENull() {
-                return this.IsNull(this.tableDWeek.VIEColumn);
+                return this.IsNull(this.tabledtWeed.VIEColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetVIENull() {
-                this[this.tableDWeek.VIEColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.VIEColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsSABNull() {
-                return this.IsNull(this.tableDWeek.SABColumn);
+                return this.IsNull(this.tabledtWeed.SABColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetSABNull() {
-                this[this.tableDWeek.SABColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.SABColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsTOTNull() {
-                return this.IsNull(this.tableDWeek.TOTColumn);
+                return this.IsNull(this.tabledtWeed.TOTColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetTOTNull() {
-                this[this.tableDWeek.TOTColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.TOTColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsDecimalsNull() {
-                return this.IsNull(this.tableDWeek.DecimalsColumn);
+                return this.IsNull(this.tabledtWeed.DecimalsColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetDecimalsNull() {
-                this[this.tableDWeek.DecimalsColumn] = global::System.Convert.DBNull;
+                this[this.tabledtWeed.DecimalsColumn] = global::System.Convert.DBNull;
             }
         }
         
         /// <summary>
         ///Represents strongly named DataRow class.
         ///</summary>
-        public partial class MDaysRow : global::System.Data.DataRow {
+        public partial class dtDaysRow : global::System.Data.DataRow {
             
-            private MDaysDataTable tableMDays;
+            private dtDaysDataTable tabledtDays;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            internal MDaysRow(global::System.Data.DataRowBuilder rb) : 
+            internal dtDaysRow(global::System.Data.DataRowBuilder rb) : 
                     base(rb) {
-                this.tableMDays = ((MDaysDataTable)(this.Table));
+                this.tabledtDays = ((dtDaysDataTable)(this.Table));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -5154,14 +5169,14 @@ namespace AppERP.Reports.Estadisticas {
             public int ParentID {
                 get {
                     try {
-                        return ((int)(this[this.tableMDays.ParentIDColumn]));
+                        return ((int)(this[this.tabledtDays.ParentIDColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.ParentIDColumn] = value;
+                    this[this.tabledtDays.ParentIDColumn] = value;
                 }
             }
             
@@ -5170,14 +5185,14 @@ namespace AppERP.Reports.Estadisticas {
             public string ParentName {
                 get {
                     try {
-                        return ((string)(this[this.tableMDays.ParentNameColumn]));
+                        return ((string)(this[this.tabledtDays.ParentNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentName\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ParentName\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.ParentNameColumn] = value;
+                    this[this.tabledtDays.ParentNameColumn] = value;
                 }
             }
             
@@ -5186,14 +5201,14 @@ namespace AppERP.Reports.Estadisticas {
             public int EntityID {
                 get {
                     try {
-                        return ((int)(this[this.tableMDays.EntityIDColumn]));
+                        return ((int)(this[this.tabledtDays.EntityIDColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.EntityIDColumn] = value;
+                    this[this.tabledtDays.EntityIDColumn] = value;
                 }
             }
             
@@ -5202,14 +5217,14 @@ namespace AppERP.Reports.Estadisticas {
             public string EntityName {
                 get {
                     try {
-                        return ((string)(this[this.tableMDays.EntityNameColumn]));
+                        return ((string)(this[this.tabledtDays.EntityNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityName\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EntityName\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.EntityNameColumn] = value;
+                    this[this.tabledtDays.EntityNameColumn] = value;
                 }
             }
             
@@ -5218,14 +5233,14 @@ namespace AppERP.Reports.Estadisticas {
             public string EntityDet {
                 get {
                     try {
-                        return ((string)(this[this.tableMDays.EntityDetColumn]));
+                        return ((string)(this[this.tabledtDays.EntityDetColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityDet\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EntityDet\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.EntityDetColumn] = value;
+                    this[this.tabledtDays.EntityDetColumn] = value;
                 }
             }
             
@@ -5234,14 +5249,14 @@ namespace AppERP.Reports.Estadisticas {
             public int MesNo {
                 get {
                     try {
-                        return ((int)(this[this.tableMDays.MesNoColumn]));
+                        return ((int)(this[this.tabledtDays.MesNoColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesNo\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'MesNo\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.MesNoColumn] = value;
+                    this[this.tabledtDays.MesNoColumn] = value;
                 }
             }
             
@@ -5250,14 +5265,14 @@ namespace AppERP.Reports.Estadisticas {
             public string MesName {
                 get {
                     try {
-                        return ((string)(this[this.tableMDays.MesNameColumn]));
+                        return ((string)(this[this.tabledtDays.MesNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesName\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'MesName\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.MesNameColumn] = value;
+                    this[this.tabledtDays.MesNameColumn] = value;
                 }
             }
             
@@ -5266,14 +5281,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D01 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D01Column]));
+                        return ((decimal)(this[this.tabledtDays.D01Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D01\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D01\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D01Column] = value;
+                    this[this.tabledtDays.D01Column] = value;
                 }
             }
             
@@ -5282,14 +5297,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D02 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D02Column]));
+                        return ((decimal)(this[this.tabledtDays.D02Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D02\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D02\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D02Column] = value;
+                    this[this.tabledtDays.D02Column] = value;
                 }
             }
             
@@ -5298,14 +5313,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D03 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D03Column]));
+                        return ((decimal)(this[this.tabledtDays.D03Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D03\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D03\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D03Column] = value;
+                    this[this.tabledtDays.D03Column] = value;
                 }
             }
             
@@ -5314,14 +5329,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D04 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D04Column]));
+                        return ((decimal)(this[this.tabledtDays.D04Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D04\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D04\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D04Column] = value;
+                    this[this.tabledtDays.D04Column] = value;
                 }
             }
             
@@ -5330,14 +5345,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D05 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D05Column]));
+                        return ((decimal)(this[this.tabledtDays.D05Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D05\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D05\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D05Column] = value;
+                    this[this.tabledtDays.D05Column] = value;
                 }
             }
             
@@ -5346,14 +5361,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D06 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D06Column]));
+                        return ((decimal)(this[this.tabledtDays.D06Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D06\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D06\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D06Column] = value;
+                    this[this.tabledtDays.D06Column] = value;
                 }
             }
             
@@ -5362,14 +5377,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D07 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D07Column]));
+                        return ((decimal)(this[this.tabledtDays.D07Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D07\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D07\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D07Column] = value;
+                    this[this.tabledtDays.D07Column] = value;
                 }
             }
             
@@ -5378,14 +5393,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D08 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D08Column]));
+                        return ((decimal)(this[this.tabledtDays.D08Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D08\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D08\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D08Column] = value;
+                    this[this.tabledtDays.D08Column] = value;
                 }
             }
             
@@ -5394,14 +5409,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D09 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D09Column]));
+                        return ((decimal)(this[this.tabledtDays.D09Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D09\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D09\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D09Column] = value;
+                    this[this.tabledtDays.D09Column] = value;
                 }
             }
             
@@ -5410,14 +5425,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D10 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D10Column]));
+                        return ((decimal)(this[this.tabledtDays.D10Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D10\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D10\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D10Column] = value;
+                    this[this.tabledtDays.D10Column] = value;
                 }
             }
             
@@ -5426,14 +5441,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D11 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D11Column]));
+                        return ((decimal)(this[this.tabledtDays.D11Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D11\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D11\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D11Column] = value;
+                    this[this.tabledtDays.D11Column] = value;
                 }
             }
             
@@ -5442,14 +5457,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D12 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D12Column]));
+                        return ((decimal)(this[this.tabledtDays.D12Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D12\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D12\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D12Column] = value;
+                    this[this.tabledtDays.D12Column] = value;
                 }
             }
             
@@ -5458,14 +5473,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D13 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D13Column]));
+                        return ((decimal)(this[this.tabledtDays.D13Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D13\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D13\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D13Column] = value;
+                    this[this.tabledtDays.D13Column] = value;
                 }
             }
             
@@ -5474,14 +5489,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D14 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D14Column]));
+                        return ((decimal)(this[this.tabledtDays.D14Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D14\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D14\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D14Column] = value;
+                    this[this.tabledtDays.D14Column] = value;
                 }
             }
             
@@ -5490,14 +5505,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D15 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D15Column]));
+                        return ((decimal)(this[this.tabledtDays.D15Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D15\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D15\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D15Column] = value;
+                    this[this.tabledtDays.D15Column] = value;
                 }
             }
             
@@ -5506,14 +5521,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D16 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D16Column]));
+                        return ((decimal)(this[this.tabledtDays.D16Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D16\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D16\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D16Column] = value;
+                    this[this.tabledtDays.D16Column] = value;
                 }
             }
             
@@ -5522,14 +5537,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D17 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D17Column]));
+                        return ((decimal)(this[this.tabledtDays.D17Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D17\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D17\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D17Column] = value;
+                    this[this.tabledtDays.D17Column] = value;
                 }
             }
             
@@ -5538,14 +5553,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D18 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D18Column]));
+                        return ((decimal)(this[this.tabledtDays.D18Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D18\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D18\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D18Column] = value;
+                    this[this.tabledtDays.D18Column] = value;
                 }
             }
             
@@ -5554,14 +5569,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D19 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D19Column]));
+                        return ((decimal)(this[this.tabledtDays.D19Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D19\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D19\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D19Column] = value;
+                    this[this.tabledtDays.D19Column] = value;
                 }
             }
             
@@ -5570,14 +5585,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D20 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D20Column]));
+                        return ((decimal)(this[this.tabledtDays.D20Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D20\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D20\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D20Column] = value;
+                    this[this.tabledtDays.D20Column] = value;
                 }
             }
             
@@ -5586,14 +5601,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D21 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D21Column]));
+                        return ((decimal)(this[this.tabledtDays.D21Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D21\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D21\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D21Column] = value;
+                    this[this.tabledtDays.D21Column] = value;
                 }
             }
             
@@ -5602,14 +5617,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D22 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D22Column]));
+                        return ((decimal)(this[this.tabledtDays.D22Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D22\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D22\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D22Column] = value;
+                    this[this.tabledtDays.D22Column] = value;
                 }
             }
             
@@ -5618,14 +5633,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D23 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D23Column]));
+                        return ((decimal)(this[this.tabledtDays.D23Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D23\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D23\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D23Column] = value;
+                    this[this.tabledtDays.D23Column] = value;
                 }
             }
             
@@ -5634,14 +5649,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D24 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D24Column]));
+                        return ((decimal)(this[this.tabledtDays.D24Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D24\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D24\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D24Column] = value;
+                    this[this.tabledtDays.D24Column] = value;
                 }
             }
             
@@ -5650,14 +5665,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D25 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D25Column]));
+                        return ((decimal)(this[this.tabledtDays.D25Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D25\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D25\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D25Column] = value;
+                    this[this.tabledtDays.D25Column] = value;
                 }
             }
             
@@ -5666,14 +5681,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D26 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D26Column]));
+                        return ((decimal)(this[this.tabledtDays.D26Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D26\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D26\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D26Column] = value;
+                    this[this.tabledtDays.D26Column] = value;
                 }
             }
             
@@ -5682,14 +5697,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D27 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D27Column]));
+                        return ((decimal)(this[this.tabledtDays.D27Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D27\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D27\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D27Column] = value;
+                    this[this.tabledtDays.D27Column] = value;
                 }
             }
             
@@ -5698,14 +5713,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D28 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D28Column]));
+                        return ((decimal)(this[this.tabledtDays.D28Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D28\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D28\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D28Column] = value;
+                    this[this.tabledtDays.D28Column] = value;
                 }
             }
             
@@ -5714,14 +5729,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D29 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D29Column]));
+                        return ((decimal)(this[this.tabledtDays.D29Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D29\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D29\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D29Column] = value;
+                    this[this.tabledtDays.D29Column] = value;
                 }
             }
             
@@ -5730,14 +5745,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D30 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D30Column]));
+                        return ((decimal)(this[this.tabledtDays.D30Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D30\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D30\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D30Column] = value;
+                    this[this.tabledtDays.D30Column] = value;
                 }
             }
             
@@ -5746,14 +5761,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal D31 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.D31Column]));
+                        return ((decimal)(this[this.tabledtDays.D31Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'D31\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'D31\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.D31Column] = value;
+                    this[this.tabledtDays.D31Column] = value;
                 }
             }
             
@@ -5762,14 +5777,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal TOT {
                 get {
                     try {
-                        return ((decimal)(this[this.tableMDays.TOTColumn]));
+                        return ((decimal)(this[this.tabledtDays.TOTColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'TOT\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'TOT\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.TOTColumn] = value;
+                    this[this.tabledtDays.TOTColumn] = value;
                 }
             }
             
@@ -5778,510 +5793,510 @@ namespace AppERP.Reports.Estadisticas {
             public int Decimals {
                 get {
                     try {
-                        return ((int)(this[this.tableMDays.DecimalsColumn]));
+                        return ((int)(this[this.tabledtDays.DecimalsColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Decimals\' in table \'MDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'Decimals\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableMDays.DecimalsColumn] = value;
+                    this[this.tabledtDays.DecimalsColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentIDNull() {
-                return this.IsNull(this.tableMDays.ParentIDColumn);
+                return this.IsNull(this.tabledtDays.ParentIDColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetParentIDNull() {
-                this[this.tableMDays.ParentIDColumn] = global::System.Convert.DBNull;
+                this[this.tabledtDays.ParentIDColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentNameNull() {
-                return this.IsNull(this.tableMDays.ParentNameColumn);
+                return this.IsNull(this.tabledtDays.ParentNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetParentNameNull() {
-                this[this.tableMDays.ParentNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtDays.ParentNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsEntityIDNull() {
-                return this.IsNull(this.tableMDays.EntityIDColumn);
+                return this.IsNull(this.tabledtDays.EntityIDColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityIDNull() {
-                this[this.tableMDays.EntityIDColumn] = global::System.Convert.DBNull;
+                this[this.tabledtDays.EntityIDColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsEntityNameNull() {
-                return this.IsNull(this.tableMDays.EntityNameColumn);
+                return this.IsNull(this.tabledtDays.EntityNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityNameNull() {
-                this[this.tableMDays.EntityNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtDays.EntityNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsEntityDetNull() {
-                return this.IsNull(this.tableMDays.EntityDetColumn);
+                return this.IsNull(this.tabledtDays.EntityDetColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityDetNull() {
-                this[this.tableMDays.EntityDetColumn] = global::System.Convert.DBNull;
+                this[this.tabledtDays.EntityDetColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsMesNoNull() {
-                return this.IsNull(this.tableMDays.MesNoColumn);
+                return this.IsNull(this.tabledtDays.MesNoColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetMesNoNull() {
-                this[this.tableMDays.MesNoColumn] = global::System.Convert.DBNull;
+                this[this.tabledtDays.MesNoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsMesNameNull() {
-                return this.IsNull(this.tableMDays.MesNameColumn);
+                return this.IsNull(this.tabledtDays.MesNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetMesNameNull() {
-                this[this.tableMDays.MesNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtDays.MesNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD01Null() {
-                return this.IsNull(this.tableMDays.D01Column);
+                return this.IsNull(this.tabledtDays.D01Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD01Null() {
-                this[this.tableMDays.D01Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D01Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD02Null() {
-                return this.IsNull(this.tableMDays.D02Column);
+                return this.IsNull(this.tabledtDays.D02Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD02Null() {
-                this[this.tableMDays.D02Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D02Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD03Null() {
-                return this.IsNull(this.tableMDays.D03Column);
+                return this.IsNull(this.tabledtDays.D03Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD03Null() {
-                this[this.tableMDays.D03Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D03Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD04Null() {
-                return this.IsNull(this.tableMDays.D04Column);
+                return this.IsNull(this.tabledtDays.D04Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD04Null() {
-                this[this.tableMDays.D04Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D04Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD05Null() {
-                return this.IsNull(this.tableMDays.D05Column);
+                return this.IsNull(this.tabledtDays.D05Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD05Null() {
-                this[this.tableMDays.D05Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D05Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD06Null() {
-                return this.IsNull(this.tableMDays.D06Column);
+                return this.IsNull(this.tabledtDays.D06Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD06Null() {
-                this[this.tableMDays.D06Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D06Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD07Null() {
-                return this.IsNull(this.tableMDays.D07Column);
+                return this.IsNull(this.tabledtDays.D07Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD07Null() {
-                this[this.tableMDays.D07Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D07Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD08Null() {
-                return this.IsNull(this.tableMDays.D08Column);
+                return this.IsNull(this.tabledtDays.D08Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD08Null() {
-                this[this.tableMDays.D08Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D08Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD09Null() {
-                return this.IsNull(this.tableMDays.D09Column);
+                return this.IsNull(this.tabledtDays.D09Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD09Null() {
-                this[this.tableMDays.D09Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D09Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD10Null() {
-                return this.IsNull(this.tableMDays.D10Column);
+                return this.IsNull(this.tabledtDays.D10Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD10Null() {
-                this[this.tableMDays.D10Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D10Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD11Null() {
-                return this.IsNull(this.tableMDays.D11Column);
+                return this.IsNull(this.tabledtDays.D11Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD11Null() {
-                this[this.tableMDays.D11Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D11Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD12Null() {
-                return this.IsNull(this.tableMDays.D12Column);
+                return this.IsNull(this.tabledtDays.D12Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD12Null() {
-                this[this.tableMDays.D12Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D12Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD13Null() {
-                return this.IsNull(this.tableMDays.D13Column);
+                return this.IsNull(this.tabledtDays.D13Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD13Null() {
-                this[this.tableMDays.D13Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D13Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD14Null() {
-                return this.IsNull(this.tableMDays.D14Column);
+                return this.IsNull(this.tabledtDays.D14Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD14Null() {
-                this[this.tableMDays.D14Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D14Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD15Null() {
-                return this.IsNull(this.tableMDays.D15Column);
+                return this.IsNull(this.tabledtDays.D15Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD15Null() {
-                this[this.tableMDays.D15Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D15Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD16Null() {
-                return this.IsNull(this.tableMDays.D16Column);
+                return this.IsNull(this.tabledtDays.D16Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD16Null() {
-                this[this.tableMDays.D16Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D16Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD17Null() {
-                return this.IsNull(this.tableMDays.D17Column);
+                return this.IsNull(this.tabledtDays.D17Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD17Null() {
-                this[this.tableMDays.D17Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D17Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD18Null() {
-                return this.IsNull(this.tableMDays.D18Column);
+                return this.IsNull(this.tabledtDays.D18Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD18Null() {
-                this[this.tableMDays.D18Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D18Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD19Null() {
-                return this.IsNull(this.tableMDays.D19Column);
+                return this.IsNull(this.tabledtDays.D19Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD19Null() {
-                this[this.tableMDays.D19Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D19Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD20Null() {
-                return this.IsNull(this.tableMDays.D20Column);
+                return this.IsNull(this.tabledtDays.D20Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD20Null() {
-                this[this.tableMDays.D20Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D20Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD21Null() {
-                return this.IsNull(this.tableMDays.D21Column);
+                return this.IsNull(this.tabledtDays.D21Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD21Null() {
-                this[this.tableMDays.D21Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D21Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD22Null() {
-                return this.IsNull(this.tableMDays.D22Column);
+                return this.IsNull(this.tabledtDays.D22Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD22Null() {
-                this[this.tableMDays.D22Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D22Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD23Null() {
-                return this.IsNull(this.tableMDays.D23Column);
+                return this.IsNull(this.tabledtDays.D23Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD23Null() {
-                this[this.tableMDays.D23Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D23Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD24Null() {
-                return this.IsNull(this.tableMDays.D24Column);
+                return this.IsNull(this.tabledtDays.D24Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD24Null() {
-                this[this.tableMDays.D24Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D24Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD25Null() {
-                return this.IsNull(this.tableMDays.D25Column);
+                return this.IsNull(this.tabledtDays.D25Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD25Null() {
-                this[this.tableMDays.D25Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D25Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD26Null() {
-                return this.IsNull(this.tableMDays.D26Column);
+                return this.IsNull(this.tabledtDays.D26Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD26Null() {
-                this[this.tableMDays.D26Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D26Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD27Null() {
-                return this.IsNull(this.tableMDays.D27Column);
+                return this.IsNull(this.tabledtDays.D27Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD27Null() {
-                this[this.tableMDays.D27Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D27Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD28Null() {
-                return this.IsNull(this.tableMDays.D28Column);
+                return this.IsNull(this.tabledtDays.D28Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD28Null() {
-                this[this.tableMDays.D28Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D28Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD29Null() {
-                return this.IsNull(this.tableMDays.D29Column);
+                return this.IsNull(this.tabledtDays.D29Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD29Null() {
-                this[this.tableMDays.D29Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D29Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD30Null() {
-                return this.IsNull(this.tableMDays.D30Column);
+                return this.IsNull(this.tabledtDays.D30Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD30Null() {
-                this[this.tableMDays.D30Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D30Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsD31Null() {
-                return this.IsNull(this.tableMDays.D31Column);
+                return this.IsNull(this.tabledtDays.D31Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetD31Null() {
-                this[this.tableMDays.D31Column] = global::System.Convert.DBNull;
+                this[this.tabledtDays.D31Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsTOTNull() {
-                return this.IsNull(this.tableMDays.TOTColumn);
+                return this.IsNull(this.tabledtDays.TOTColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetTOTNull() {
-                this[this.tableMDays.TOTColumn] = global::System.Convert.DBNull;
+                this[this.tabledtDays.TOTColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsDecimalsNull() {
-                return this.IsNull(this.tableMDays.DecimalsColumn);
+                return this.IsNull(this.tabledtDays.DecimalsColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetDecimalsNull() {
-                this[this.tableMDays.DecimalsColumn] = global::System.Convert.DBNull;
+                this[this.tabledtDays.DecimalsColumn] = global::System.Convert.DBNull;
             }
         }
         
         /// <summary>
         ///Represents strongly named DataRow class.
         ///</summary>
-        public partial class DHourRow : global::System.Data.DataRow {
+        public partial class dtHoursRow : global::System.Data.DataRow {
             
-            private DHourDataTable tableDHour;
+            private dtHoursDataTable tabledtHours;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            internal DHourRow(global::System.Data.DataRowBuilder rb) : 
+            internal dtHoursRow(global::System.Data.DataRowBuilder rb) : 
                     base(rb) {
-                this.tableDHour = ((DHourDataTable)(this.Table));
+                this.tabledtHours = ((dtHoursDataTable)(this.Table));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -6289,14 +6304,14 @@ namespace AppERP.Reports.Estadisticas {
             public string ParentID {
                 get {
                     try {
-                        return ((string)(this[this.tableDHour.ParentIDColumn]));
+                        return ((string)(this[this.tabledtHours.ParentIDColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.ParentIDColumn] = value;
+                    this[this.tabledtHours.ParentIDColumn] = value;
                 }
             }
             
@@ -6305,14 +6320,14 @@ namespace AppERP.Reports.Estadisticas {
             public string ParentName {
                 get {
                     try {
-                        return ((string)(this[this.tableDHour.ParentNameColumn]));
+                        return ((string)(this[this.tabledtHours.ParentNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentName\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ParentName\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.ParentNameColumn] = value;
+                    this[this.tabledtHours.ParentNameColumn] = value;
                 }
             }
             
@@ -6321,14 +6336,14 @@ namespace AppERP.Reports.Estadisticas {
             public int EntityID {
                 get {
                     try {
-                        return ((int)(this[this.tableDHour.EntityIDColumn]));
+                        return ((int)(this[this.tabledtHours.EntityIDColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.EntityIDColumn] = value;
+                    this[this.tabledtHours.EntityIDColumn] = value;
                 }
             }
             
@@ -6337,14 +6352,14 @@ namespace AppERP.Reports.Estadisticas {
             public string EntityName {
                 get {
                     try {
-                        return ((string)(this[this.tableDHour.EntityNameColumn]));
+                        return ((string)(this[this.tabledtHours.EntityNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityName\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EntityName\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.EntityNameColumn] = value;
+                    this[this.tabledtHours.EntityNameColumn] = value;
                 }
             }
             
@@ -6353,14 +6368,14 @@ namespace AppERP.Reports.Estadisticas {
             public string EntityDet {
                 get {
                     try {
-                        return ((string)(this[this.tableDHour.EntityDetColumn]));
+                        return ((string)(this[this.tabledtHours.EntityDetColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityDet\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'EntityDet\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.EntityDetColumn] = value;
+                    this[this.tabledtHours.EntityDetColumn] = value;
                 }
             }
             
@@ -6369,14 +6384,14 @@ namespace AppERP.Reports.Estadisticas {
             public int MesNo {
                 get {
                     try {
-                        return ((int)(this[this.tableDHour.MesNoColumn]));
+                        return ((int)(this[this.tabledtHours.MesNoColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesNo\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'MesNo\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.MesNoColumn] = value;
+                    this[this.tabledtHours.MesNoColumn] = value;
                 }
             }
             
@@ -6385,14 +6400,14 @@ namespace AppERP.Reports.Estadisticas {
             public string MesName {
                 get {
                     try {
-                        return ((string)(this[this.tableDHour.MesNameColumn]));
+                        return ((string)(this[this.tabledtHours.MesNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesName\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'MesName\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.MesNameColumn] = value;
+                    this[this.tabledtHours.MesNameColumn] = value;
                 }
             }
             
@@ -6401,14 +6416,14 @@ namespace AppERP.Reports.Estadisticas {
             public int SemYear {
                 get {
                     try {
-                        return ((int)(this[this.tableDHour.SemYearColumn]));
+                        return ((int)(this[this.tabledtHours.SemYearColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'SemYear\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'SemYear\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.SemYearColumn] = value;
+                    this[this.tabledtHours.SemYearColumn] = value;
                 }
             }
             
@@ -6417,14 +6432,14 @@ namespace AppERP.Reports.Estadisticas {
             public int SemMont {
                 get {
                     try {
-                        return ((int)(this[this.tableDHour.SemMontColumn]));
+                        return ((int)(this[this.tabledtHours.SemMontColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'SemMont\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'SemMont\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.SemMontColumn] = value;
+                    this[this.tabledtHours.SemMontColumn] = value;
                 }
             }
             
@@ -6433,14 +6448,14 @@ namespace AppERP.Reports.Estadisticas {
             public int DayNo {
                 get {
                     try {
-                        return ((int)(this[this.tableDHour.DayNoColumn]));
+                        return ((int)(this[this.tabledtHours.DayNoColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DayNo\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'DayNo\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.DayNoColumn] = value;
+                    this[this.tabledtHours.DayNoColumn] = value;
                 }
             }
             
@@ -6449,14 +6464,30 @@ namespace AppERP.Reports.Estadisticas {
             public string DayName {
                 get {
                     try {
-                        return ((string)(this[this.tableDHour.DayNameColumn]));
+                        return ((string)(this[this.tabledtHours.DayNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DayName\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'DayName\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.DayNameColumn] = value;
+                    this[this.tabledtHours.DayNameColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal H00 {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtHours.H00Column]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'H00\' in table \'dtHours\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtHours.H00Column] = value;
                 }
             }
             
@@ -6465,14 +6496,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal H08 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.H08Column]));
+                        return ((decimal)(this[this.tabledtHours.H08Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'H08\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H08\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.H08Column] = value;
+                    this[this.tabledtHours.H08Column] = value;
                 }
             }
             
@@ -6481,14 +6512,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal H09 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.H09Column]));
+                        return ((decimal)(this[this.tabledtHours.H09Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'H09\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H09\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.H09Column] = value;
+                    this[this.tabledtHours.H09Column] = value;
                 }
             }
             
@@ -6497,14 +6528,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal H10 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.H10Column]));
+                        return ((decimal)(this[this.tabledtHours.H10Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'H10\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H10\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.H10Column] = value;
+                    this[this.tabledtHours.H10Column] = value;
                 }
             }
             
@@ -6513,14 +6544,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal H11 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.H11Column]));
+                        return ((decimal)(this[this.tabledtHours.H11Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'H11\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H11\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.H11Column] = value;
+                    this[this.tabledtHours.H11Column] = value;
                 }
             }
             
@@ -6529,14 +6560,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal H12 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.H12Column]));
+                        return ((decimal)(this[this.tabledtHours.H12Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'H12\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H12\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.H12Column] = value;
+                    this[this.tabledtHours.H12Column] = value;
                 }
             }
             
@@ -6545,14 +6576,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal H13 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.H13Column]));
+                        return ((decimal)(this[this.tabledtHours.H13Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'H13\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H13\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.H13Column] = value;
+                    this[this.tabledtHours.H13Column] = value;
                 }
             }
             
@@ -6561,14 +6592,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal H14 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.H14Column]));
+                        return ((decimal)(this[this.tabledtHours.H14Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'H14\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H14\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.H14Column] = value;
+                    this[this.tabledtHours.H14Column] = value;
                 }
             }
             
@@ -6577,14 +6608,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal H15 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.H15Column]));
+                        return ((decimal)(this[this.tabledtHours.H15Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'H15\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H15\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.H15Column] = value;
+                    this[this.tabledtHours.H15Column] = value;
                 }
             }
             
@@ -6593,14 +6624,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal H16 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.H16Column]));
+                        return ((decimal)(this[this.tabledtHours.H16Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'H16\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H16\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.H16Column] = value;
+                    this[this.tabledtHours.H16Column] = value;
                 }
             }
             
@@ -6609,14 +6640,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal H17 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.H17Column]));
+                        return ((decimal)(this[this.tabledtHours.H17Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'H17\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H17\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.H17Column] = value;
+                    this[this.tabledtHours.H17Column] = value;
                 }
             }
             
@@ -6625,14 +6656,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal H18 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.H18Column]));
+                        return ((decimal)(this[this.tabledtHours.H18Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'H18\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H18\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.H18Column] = value;
+                    this[this.tabledtHours.H18Column] = value;
                 }
             }
             
@@ -6641,30 +6672,30 @@ namespace AppERP.Reports.Estadisticas {
             public decimal H19 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.H19Column]));
+                        return ((decimal)(this[this.tabledtHours.H19Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'H19\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H19\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.H19Column] = value;
+                    this[this.tabledtHours.H19Column] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public decimal HXX {
+            public decimal H24 {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.HXXColumn]));
+                        return ((decimal)(this[this.tabledtHours.H24Column]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'HXX\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'H24\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.HXXColumn] = value;
+                    this[this.tabledtHours.H24Column] = value;
                 }
             }
             
@@ -6673,14 +6704,14 @@ namespace AppERP.Reports.Estadisticas {
             public decimal TOT {
                 get {
                     try {
-                        return ((decimal)(this[this.tableDHour.TOTColumn]));
+                        return ((decimal)(this[this.tabledtHours.TOTColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'TOT\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'TOT\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.TOTColumn] = value;
+                    this[this.tabledtHours.TOTColumn] = value;
                 }
             }
             
@@ -6689,327 +6720,339 @@ namespace AppERP.Reports.Estadisticas {
             public int Decimals {
                 get {
                     try {
-                        return ((int)(this[this.tableDHour.DecimalsColumn]));
+                        return ((int)(this[this.tabledtHours.DecimalsColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Decimals\' in table \'DHour\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'Decimals\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDHour.DecimalsColumn] = value;
+                    this[this.tabledtHours.DecimalsColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentIDNull() {
-                return this.IsNull(this.tableDHour.ParentIDColumn);
+                return this.IsNull(this.tabledtHours.ParentIDColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetParentIDNull() {
-                this[this.tableDHour.ParentIDColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.ParentIDColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentNameNull() {
-                return this.IsNull(this.tableDHour.ParentNameColumn);
+                return this.IsNull(this.tabledtHours.ParentNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetParentNameNull() {
-                this[this.tableDHour.ParentNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.ParentNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsEntityIDNull() {
-                return this.IsNull(this.tableDHour.EntityIDColumn);
+                return this.IsNull(this.tabledtHours.EntityIDColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityIDNull() {
-                this[this.tableDHour.EntityIDColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.EntityIDColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsEntityNameNull() {
-                return this.IsNull(this.tableDHour.EntityNameColumn);
+                return this.IsNull(this.tabledtHours.EntityNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityNameNull() {
-                this[this.tableDHour.EntityNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.EntityNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsEntityDetNull() {
-                return this.IsNull(this.tableDHour.EntityDetColumn);
+                return this.IsNull(this.tabledtHours.EntityDetColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityDetNull() {
-                this[this.tableDHour.EntityDetColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.EntityDetColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsMesNoNull() {
-                return this.IsNull(this.tableDHour.MesNoColumn);
+                return this.IsNull(this.tabledtHours.MesNoColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetMesNoNull() {
-                this[this.tableDHour.MesNoColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.MesNoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsMesNameNull() {
-                return this.IsNull(this.tableDHour.MesNameColumn);
+                return this.IsNull(this.tabledtHours.MesNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetMesNameNull() {
-                this[this.tableDHour.MesNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.MesNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsSemYearNull() {
-                return this.IsNull(this.tableDHour.SemYearColumn);
+                return this.IsNull(this.tabledtHours.SemYearColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetSemYearNull() {
-                this[this.tableDHour.SemYearColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.SemYearColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsSemMontNull() {
-                return this.IsNull(this.tableDHour.SemMontColumn);
+                return this.IsNull(this.tabledtHours.SemMontColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetSemMontNull() {
-                this[this.tableDHour.SemMontColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.SemMontColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsDayNoNull() {
-                return this.IsNull(this.tableDHour.DayNoColumn);
+                return this.IsNull(this.tabledtHours.DayNoColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetDayNoNull() {
-                this[this.tableDHour.DayNoColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.DayNoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsDayNameNull() {
-                return this.IsNull(this.tableDHour.DayNameColumn);
+                return this.IsNull(this.tabledtHours.DayNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetDayNameNull() {
-                this[this.tableDHour.DayNameColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.DayNameColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsH00Null() {
+                return this.IsNull(this.tabledtHours.H00Column);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetH00Null() {
+                this[this.tabledtHours.H00Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsH08Null() {
-                return this.IsNull(this.tableDHour.H08Column);
+                return this.IsNull(this.tabledtHours.H08Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetH08Null() {
-                this[this.tableDHour.H08Column] = global::System.Convert.DBNull;
+                this[this.tabledtHours.H08Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsH09Null() {
-                return this.IsNull(this.tableDHour.H09Column);
+                return this.IsNull(this.tabledtHours.H09Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetH09Null() {
-                this[this.tableDHour.H09Column] = global::System.Convert.DBNull;
+                this[this.tabledtHours.H09Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsH10Null() {
-                return this.IsNull(this.tableDHour.H10Column);
+                return this.IsNull(this.tabledtHours.H10Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetH10Null() {
-                this[this.tableDHour.H10Column] = global::System.Convert.DBNull;
+                this[this.tabledtHours.H10Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsH11Null() {
-                return this.IsNull(this.tableDHour.H11Column);
+                return this.IsNull(this.tabledtHours.H11Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetH11Null() {
-                this[this.tableDHour.H11Column] = global::System.Convert.DBNull;
+                this[this.tabledtHours.H11Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsH12Null() {
-                return this.IsNull(this.tableDHour.H12Column);
+                return this.IsNull(this.tabledtHours.H12Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetH12Null() {
-                this[this.tableDHour.H12Column] = global::System.Convert.DBNull;
+                this[this.tabledtHours.H12Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsH13Null() {
-                return this.IsNull(this.tableDHour.H13Column);
+                return this.IsNull(this.tabledtHours.H13Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetH13Null() {
-                this[this.tableDHour.H13Column] = global::System.Convert.DBNull;
+                this[this.tabledtHours.H13Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsH14Null() {
-                return this.IsNull(this.tableDHour.H14Column);
+                return this.IsNull(this.tabledtHours.H14Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetH14Null() {
-                this[this.tableDHour.H14Column] = global::System.Convert.DBNull;
+                this[this.tabledtHours.H14Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsH15Null() {
-                return this.IsNull(this.tableDHour.H15Column);
+                return this.IsNull(this.tabledtHours.H15Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetH15Null() {
-                this[this.tableDHour.H15Column] = global::System.Convert.DBNull;
+                this[this.tabledtHours.H15Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsH16Null() {
-                return this.IsNull(this.tableDHour.H16Column);
+                return this.IsNull(this.tabledtHours.H16Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetH16Null() {
-                this[this.tableDHour.H16Column] = global::System.Convert.DBNull;
+                this[this.tabledtHours.H16Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsH17Null() {
-                return this.IsNull(this.tableDHour.H17Column);
+                return this.IsNull(this.tabledtHours.H17Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetH17Null() {
-                this[this.tableDHour.H17Column] = global::System.Convert.DBNull;
+                this[this.tabledtHours.H17Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsH18Null() {
-                return this.IsNull(this.tableDHour.H18Column);
+                return this.IsNull(this.tabledtHours.H18Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetH18Null() {
-                this[this.tableDHour.H18Column] = global::System.Convert.DBNull;
+                this[this.tabledtHours.H18Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsH19Null() {
-                return this.IsNull(this.tableDHour.H19Column);
+                return this.IsNull(this.tabledtHours.H19Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetH19Null() {
-                this[this.tableDHour.H19Column] = global::System.Convert.DBNull;
+                this[this.tabledtHours.H19Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsHXXNull() {
-                return this.IsNull(this.tableDHour.HXXColumn);
+            public bool IsH24Null() {
+                return this.IsNull(this.tabledtHours.H24Column);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetHXXNull() {
-                this[this.tableDHour.HXXColumn] = global::System.Convert.DBNull;
+            public void SetH24Null() {
+                this[this.tabledtHours.H24Column] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsTOTNull() {
-                return this.IsNull(this.tableDHour.TOTColumn);
+                return this.IsNull(this.tabledtHours.TOTColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetTOTNull() {
-                this[this.tableDHour.TOTColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.TOTColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsDecimalsNull() {
-                return this.IsNull(this.tableDHour.DecimalsColumn);
+                return this.IsNull(this.tabledtHours.DecimalsColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetDecimalsNull() {
-                this[this.tableDHour.DecimalsColumn] = global::System.Convert.DBNull;
+                this[this.tabledtHours.DecimalsColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -7262,22 +7305,22 @@ namespace AppERP.Reports.Estadisticas {
         ///Row event argument class
         ///</summary>
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-        public class MWeekRowChangeEvent : global::System.EventArgs {
+        public class dtWeekRowChangeEvent : global::System.EventArgs {
             
-            private MWeekRow eventRow;
+            private dtWeekRow eventRow;
             
             private global::System.Data.DataRowAction eventAction;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public MWeekRowChangeEvent(MWeekRow row, global::System.Data.DataRowAction action) {
+            public dtWeekRowChangeEvent(dtWeekRow row, global::System.Data.DataRowAction action) {
                 this.eventRow = row;
                 this.eventAction = action;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public MWeekRow Row {
+            public dtWeekRow Row {
                 get {
                     return this.eventRow;
                 }
@@ -7296,22 +7339,22 @@ namespace AppERP.Reports.Estadisticas {
         ///Row event argument class
         ///</summary>
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-        public class DWeekRowChangeEvent : global::System.EventArgs {
+        public class dtWeedRowChangeEvent : global::System.EventArgs {
             
-            private DWeekRow eventRow;
+            private dtWeedRow eventRow;
             
             private global::System.Data.DataRowAction eventAction;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public DWeekRowChangeEvent(DWeekRow row, global::System.Data.DataRowAction action) {
+            public dtWeedRowChangeEvent(dtWeedRow row, global::System.Data.DataRowAction action) {
                 this.eventRow = row;
                 this.eventAction = action;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public DWeekRow Row {
+            public dtWeedRow Row {
                 get {
                     return this.eventRow;
                 }
@@ -7330,22 +7373,22 @@ namespace AppERP.Reports.Estadisticas {
         ///Row event argument class
         ///</summary>
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-        public class MDaysRowChangeEvent : global::System.EventArgs {
+        public class dtDaysRowChangeEvent : global::System.EventArgs {
             
-            private MDaysRow eventRow;
+            private dtDaysRow eventRow;
             
             private global::System.Data.DataRowAction eventAction;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public MDaysRowChangeEvent(MDaysRow row, global::System.Data.DataRowAction action) {
+            public dtDaysRowChangeEvent(dtDaysRow row, global::System.Data.DataRowAction action) {
                 this.eventRow = row;
                 this.eventAction = action;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public MDaysRow Row {
+            public dtDaysRow Row {
                 get {
                     return this.eventRow;
                 }
@@ -7364,22 +7407,22 @@ namespace AppERP.Reports.Estadisticas {
         ///Row event argument class
         ///</summary>
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-        public class DHourRowChangeEvent : global::System.EventArgs {
+        public class dtHoursRowChangeEvent : global::System.EventArgs {
             
-            private DHourRow eventRow;
+            private dtHoursRow eventRow;
             
             private global::System.Data.DataRowAction eventAction;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public DHourRowChangeEvent(DHourRow row, global::System.Data.DataRowAction action) {
+            public dtHoursRowChangeEvent(dtHoursRow row, global::System.Data.DataRowAction action) {
                 this.eventRow = row;
                 this.eventAction = action;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public DHourRow Row {
+            public dtHoursRow Row {
                 get {
                     return this.eventRow;
                 }

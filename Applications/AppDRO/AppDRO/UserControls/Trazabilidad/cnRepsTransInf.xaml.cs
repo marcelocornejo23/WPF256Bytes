@@ -151,7 +151,7 @@ namespace AppDRO
                                 item.MAY, item.JUN, item.JUL, item.AGO,
                                 item.SEP, item.OCT, item.NOV, item.DIC, Total, decimals);
                         }
-                        FormRep.BuildReport(new AppERP.Reports.Estadisticas.rpSttMonthly(), dt5, oCF);
+                        FormRep.BuildReport(new AppERP.Reports.General.rpGenMensual(), dt5, oCF);
                         break;
                     #endregion
                     case 6:

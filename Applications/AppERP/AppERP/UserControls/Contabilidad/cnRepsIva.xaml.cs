@@ -109,7 +109,7 @@ namespace AppERP
                                 item.SEP, item.OCT, item.NOV, item.DIC, Total, decimals);
                         }
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
-                        FormRep.BuildReport(new Reports.Estadisticas.rpSttMonthly(), dt2, oCF);
+                        FormRep.BuildReport(new Reports.General.rpGenMensual(), dt2, oCF);
                         break;
                     #endregion
                     case 6:

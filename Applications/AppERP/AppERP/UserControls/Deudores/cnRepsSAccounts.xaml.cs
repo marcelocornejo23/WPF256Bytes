@@ -307,7 +307,7 @@ namespace AppERP
                             dt4.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID, item.EntityName, item.EntityDet, item.Total, decimals);
                         }
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
-                        FormRep.BuildReport(new Reports.Estadisticas.rpSttSumm(), dt4, oCF);
+                        FormRep.BuildReport(new Reports.General.rpGenResumen(), dt4, oCF);
                         break;
                         #endregion
                 }
