@@ -293,6 +293,18 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Estadisticas\rpSttSum.cs">
+      <DependentUpon>rpSttSum.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Estadisticas\rpSttWek.cs">
+      <DependentUpon>rpSttWek.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\Estadisticas\rpSttMonthly.cs">
       <DependentUpon>rpSttMonthly.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -376,10 +388,10 @@
       <DependentUpon>rpSttMDays.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Reports\Estadisticas\rpSttMWeek.cs">
+    <Compile Include="Reports\Estadisticas\rpSttMWeekxxx.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>rpSttMWeek.rpt</DependentUpon>
+      <DependentUpon>rpSttMWeekxxx.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\Estadisticas\dsRepPeriod.Designer.cs">
@@ -1641,6 +1653,14 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpCustomersCom.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Estadisticas\rpSttSum.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpSttSum.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Estadisticas\rpSttWek.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpSttWek.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\Estadisticas\rpSttMonthly.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSttMonthly.cs</LastGenOutput>
@@ -1681,9 +1701,9 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSttMDays.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Estadisticas\rpSttMWeek.rpt">
+    <EmbeddedResource Include="Reports\Estadisticas\rpSttMWeekxxx.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpSttMWeek.cs</LastGenOutput>
+      <LastGenOutput>rpSttMWeekxxx.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Contabilidad\rpIvaLib.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

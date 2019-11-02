@@ -279,7 +279,6 @@ namespace BrlERP.Acreedores
                 Edl256.FullObservableCollection<EdlERP.General.dgPendientes> oCol = new Edl256.FullObservableCollection<EdlERP.General.dgPendientes>();
                 DalERP.Acreedores.daAccountControl oDal = new DalERP.Acreedores.daAccountControl();
                 DataTable dt = oDal.GetDataPen(SupplierID, UserLog);
-                decimal AmountDeu = 0;
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.General.dgPendientes oEntity = new EdlERP.General.dgPendientes();
@@ -294,11 +293,15 @@ namespace BrlERP.Acreedores
                     oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                     oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
-                    AmountDeu += oEntity.AmountFin;
-                    oEntity.AmountDeu = AmountDeu;
                     oCol.Add(oEntity);
                 }
                 oCollection.AddRange(oCol.OrderBy(x => x.ExpDate).ThenBy(x => x.Doc));
+                decimal AmountDeu = 0;
+                foreach (EdlERP.General.dgPendientes item in oCollection)
+                {
+                    AmountDeu += item.AmountFin;
+                    item.AmountDeu = AmountDeu;
+                }
             }
             catch (Exception ex)
             {

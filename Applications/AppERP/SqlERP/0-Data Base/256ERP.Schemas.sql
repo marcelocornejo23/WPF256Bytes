@@ -12,4 +12,5 @@ Create Schema qms
 GO
 Create Schema tmp
 GO
-
+Create Schema stt
+GO

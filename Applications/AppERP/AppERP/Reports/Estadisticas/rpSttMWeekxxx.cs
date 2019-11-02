@@ -16,14 +16,14 @@ namespace AppERP.Reports.Estadisticas {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpSttMWeek : ReportClass {
+    public class rpSttMWeekxxx : ReportClass {
         
-        public rpSttMWeek() {
+        public rpSttMWeekxxx() {
         }
         
         public override string ResourceName {
             get {
-                return "rpSttMWeek.rpt";
+                return "rpSttMWeekxxx.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppERP.Reports.Estadisticas {
         
         public override string FullResourceName {
             get {
-                return "AppERP.Reports.Estadisticas.rpSttMWeek.rpt";
+                return "AppERP.Reports.Estadisticas.rpSttMWeekxxx.rpt";
             }
             set {
                 // Do nothing
@@ -90,9 +90,9 @@ namespace AppERP.Reports.Estadisticas {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpSttMWeek : Component, ICachedReport {
+    public class CachedrpSttMWeekxxx : Component, ICachedReport {
         
-        public CachedrpSttMWeek() {
+        public CachedrpSttMWeekxxx() {
         }
         
         [Browsable(false)]
@@ -129,7 +129,7 @@ namespace AppERP.Reports.Estadisticas {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpSttMWeek rpt = new rpSttMWeek();
+            rpSttMWeekxxx rpt = new rpSttMWeekxxx();
             rpt.Site = this.Site;
             return rpt;
         }
