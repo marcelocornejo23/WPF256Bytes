@@ -39,6 +39,24 @@ Begin
 End
 GO
 
+Create Function [dbo].[ufnGetSDayName]
+	(@Date smalldatetime)
+Returns char(3)
+As
+Begin
+	Declare @RetVal char(3)
+	Select @RetVal=case datepart(dw,getdate())
+	  when  isnull(nullif((7- @@datefirst + 1) % 7,0),7) then 'DOM'
+	  when  isnull(nullif((7- @@datefirst + 2) % 7,0),7) then 'LUN'
+	  when  isnull(nullif((7- @@datefirst + 3) % 7,0),7) then 'MAR'
+	  when  isnull(nullif((7- @@datefirst + 4) % 7,0),7) then 'MIE'
+	  when  isnull(nullif((7- @@datefirst + 5) % 7,0),7) then 'JUE'
+	  when  isnull(nullif((7- @@datefirst + 6) % 7,0),7) then 'VIE'
+	  when  isnull(nullif((7- @@datefirst + 7) % 7,0),7) then 'SAB'
+	  end	
+	Return @RetVal
+End
+GO
 
 --Create Function [dbo].[ufnStrZero](@nID int,@nLen int)
 --Returns Varchar(20)
