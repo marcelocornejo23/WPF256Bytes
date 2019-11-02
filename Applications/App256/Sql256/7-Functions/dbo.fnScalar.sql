@@ -27,6 +27,18 @@ Begin
 End
 GO
 
+Create Function [dbo].[ufnGetWeekMonth]
+	(@Date smalldatetime)
+Returns int
+As
+Begin
+	Declare @RetVal int
+	Select @RetVal=(select datepart(week,@Date) 
+		- datepart(week, dateadd(dd,-day(@Date)+1,@Date))+1)
+	Return @RetVal
+End
+GO
+
 
 --Create Function [dbo].[ufnStrZero](@nID int,@nLen int)
 --Returns Varchar(20)

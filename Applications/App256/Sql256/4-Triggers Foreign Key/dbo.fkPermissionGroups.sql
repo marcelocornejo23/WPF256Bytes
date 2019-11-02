@@ -14,8 +14,6 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'UserProfiles' AND TABLE_SCHEMA = 'dbo') and
 	EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'MenuUsers' AND TABLE_SCHEMA = 'dbo') and
-	EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'PermissionGroups' AND TABLE_SCHEMA = 'dbo')
 	BEGIN
 		ALTER TABLE [dbo].[PermissionGroups]
