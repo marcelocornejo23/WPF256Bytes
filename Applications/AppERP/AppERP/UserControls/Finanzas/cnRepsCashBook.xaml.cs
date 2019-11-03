@@ -81,7 +81,7 @@ namespace AppERP
                         int decimals = 2;
                         List<EdlERP.rpCashBookSum> oCol1 = oBiz.RepDataSum(obj.CashID,
                             obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList1 = oCol1.Select(x => new EdlERP.Estadisticas.rpSummary
+                        var SortedList1 = oCol1.Select(x => new EdlERP.General.rpSummary
                         {
                             ParentID = "",
                             ParentName = "",
@@ -91,7 +91,7 @@ namespace AppERP
                             Total = x.AmountSal
                         }).OrderBy(x => x.EntityName).ToList();
                         Reports.Estadisticas.dsRepPeriod.SummaryDataTable dt1 = new Reports.Estadisticas.dsRepPeriod.SummaryDataTable();
-                        foreach (EdlERP.Estadisticas.rpSummary item in SortedList1)
+                        foreach (EdlERP.General.rpSummary item in SortedList1)
                         {
                             dt1.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID, item.EntityName, item.EntityDet, item.Total, decimals);
                         }

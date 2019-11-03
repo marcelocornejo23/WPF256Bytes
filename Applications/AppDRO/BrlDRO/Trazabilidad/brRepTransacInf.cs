@@ -32,10 +32,10 @@ namespace BrlDRO.Trazabilidad
         #endregion
 
         #region RepTransacInfStt
-        public List<EdlERP.Estadisticas.rpMonthly> RepTransacInfStt(string Doc, DateTime DateIni, DateTime DateEnd,
+        public List<EdlERP.General.rpMonthly> RepTransacInfStt(string Doc, DateTime DateIni, DateTime DateEnd,
                 string UserLog)
         {
-            List<EdlERP.Estadisticas.rpMonthly> oCollection = new List<EdlERP.Estadisticas.rpMonthly>();
+            List<EdlERP.General.rpMonthly> oCollection = new List<EdlERP.General.rpMonthly>();
             try
             {
                 DalDRO.Trazabilidad.daRepTransacInf oDal = new DalDRO.Trazabilidad.daRepTransacInf();
@@ -44,7 +44,7 @@ namespace BrlDRO.Trazabilidad
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Estadisticas.rpMonthly oEntity = new EdlERP.Estadisticas.rpMonthly();
+                    EdlERP.General.rpMonthly oEntity = new EdlERP.General.rpMonthly();
                     oEntity.Periodo = dr["Periodo"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.Concepto = dr["Concepto"].ToString().Trim();

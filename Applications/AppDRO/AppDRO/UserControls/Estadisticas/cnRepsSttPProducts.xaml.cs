@@ -32,7 +32,8 @@ namespace AppDRO
             ReportTypes.Add(new Edl256.edReportType { Name = "REPORTE DIARIO SEMANAL", VerticalOrientation = true });
             ReportTypes.Add(new Edl256.edReportType { Name = "REPORTE DIARIO MENSUAL", VerticalOrientation = false });
             ReportSTypes = "COMPRAS,UNIDADES";
-            ReportOrders = "VALOR,ALFABETICAMENTE";
+            ReportOrders = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,PROVEEDOR,TIPO DE COMPRA,TIPO DE PROVEEDOR";
+            ReportOrdSub = "IMPORTE,ALFABETICAMENTE";
             ReportGroups = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,PROVEEDOR,TIPO DE COMPRA,TIPO DE PROVEEDOR";
             InitializeComponent();
         }

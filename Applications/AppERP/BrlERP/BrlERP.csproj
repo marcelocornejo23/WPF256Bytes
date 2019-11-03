@@ -115,6 +115,7 @@
     <Compile Include="Deudores\brSubAccounts.cs" />
     <Compile Include="Deudores\brSGroupAccess.cs" />
     <Compile Include="Deudores\brSUserAccess.cs" />
+    <Compile Include="Estadisticas\brRepSttSPayments.cs" />
     <Compile Include="Finanzas\brBankBook.cs" />
     <Compile Include="Finanzas\brBankExpenses.cs" />
     <Compile Include="Finanzas\brBanks.cs" />

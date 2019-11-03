@@ -21,6 +21,7 @@ namespace Wpf256
         public List<Edl256.edReportType> ReportTypes=new List<Edl256.edReportType>();
         public string ReportSTypes = "";
         public string ReportOrders = "";
+        public string ReportOrdSub = "";
         public string ReportDetail = "";
         public string ReportGroups = "";
         public string ReportFilter = "";
@@ -28,6 +29,7 @@ namespace Wpf256
         public Edl256.cmBaseINPC _oDefContext;
         public bool STypesEnabled = true;
         public bool OrdersEnabled = true;
+        public bool OrdSubEnabled = true;
         public bool DetailEnabled = true;
         public bool GroupsEnabled = true;
         public bool FilterEnabled = true;
@@ -59,6 +61,22 @@ namespace Wpf256
                                 ctr.StrLoaded(ReportSTypes.Split(','));
                         }
                     }
+                    bool SubOrden = false;
+                    DockPanel dkb = (DockPanel)ucParent.FindName("dkpOrdSub");
+                    if (dkb != null)
+                    {
+                        CustomControls.ccLblComboLis ctr = (CustomControls.ccLblComboLis)dkb.FindName("OrdSub");
+                        if (ctr != null)
+                        {
+                            if (String.IsNullOrEmpty(ReportOrdSub))
+                                ctr.Visibility = Visibility.Collapsed;
+                            else
+                            {
+                                ctr.StrLoaded(ReportOrdSub.Split(','));
+                                SubOrden = true;
+                            }
+                        }
+                    }
                     DockPanel dko = (DockPanel)ucParent.FindName("dkpOrders");
                     if (dko != null)
                     {
@@ -68,7 +86,17 @@ namespace Wpf256
                             if (String.IsNullOrEmpty(ReportOrders))
                                 ctr.Visibility = Visibility.Collapsed;
                             else
+                            {
                                 ctr.StrLoaded(ReportOrders.Split(','));
+                                if(SubOrden)
+                                {
+                                    foreach (Wpf256.CustomControls.bcTextBlock lbl in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcTextBlock>(ctr))
+                                    {
+                                        lbl.Text = "Orden Nivel 1:";
+                                        break;
+                                    }
+                                }
+                            }
                         }
                     }
                     DockPanel dkd = (DockPanel)ucParent.FindName("dkpDetail");

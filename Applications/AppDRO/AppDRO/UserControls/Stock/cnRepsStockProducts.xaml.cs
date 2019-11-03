@@ -32,7 +32,7 @@ namespace AppDRO
             ReportTypes.Add(new Edl256.edReportType { Name = "UNIDADES EN STOCK HISTORICO", UserLevelID = 1 });
             ReportTypes.Add(new Edl256.edReportType { Name = "STOCK VALORIZADO HISTORICO", UserLevelID = 1 });
             ReportDetail = "STOCK,DEPOSITOS";
-            ReportGroups = "PRODUCTOS,VENCIMIENTOS,LOTES";
+            ReportSTypes = "PRODUCTOS,VENCIMIENTOS,LOTES";
             ReportOrders = "LABORATORIO,DROGA,TIPO DE PRODUCTO,TEMPERATURA";
             ReportFilter = "PRODUCTOS CON STOCK,TODOS LOS PRODUCTOS";
             InitializeComponent();
@@ -45,7 +45,7 @@ namespace AppDRO
             {
                 OrdersEnabled = true;
                 DetailEnabled = true;
-                GroupsEnabled = true;
+                STypesEnabled = true;
                 FilterEnabled = true;
                 EdlDRO.rfStockProduct obj = (EdlDRO.rfStockProduct)_oEntContext;
                 switch (obj.Report)
@@ -70,7 +70,7 @@ namespace AppDRO
                     case 1:
                         OrdersEnabled = false;
                         DetailEnabled = false;
-                        GroupsEnabled = false;
+                        STypesEnabled = false;
                         FilterEnabled = false;
                         ProductID.Visibility = Visibility.Visible;
                         BatchID.Visibility = Visibility.Visible;
@@ -164,7 +164,7 @@ namespace AppDRO
                         #endregion
                     case 0:
                     case 3:
-                        switch(obj.Groups)
+                        switch(obj.STypes)
                         {
                             case 0:
                                 #region StockUniPro
@@ -326,7 +326,7 @@ namespace AppDRO
                         break;
                     case 2:
                     case 5:
-                        switch (obj.Groups)
+                        switch (obj.STypes)
                         {
                             case 0:
                                 #region StockValPro

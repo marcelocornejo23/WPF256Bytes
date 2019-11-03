@@ -48,6 +48,8 @@
     <Compile Include="Acreedores\cmPAccountManagement.cs" />
     <Compile Include="Acreedores\cmPAccounts.cs" />
     <Compile Include="Acreedores\cmPDocInvDocs.cs" />
+    <Compile Include="Estadisticas\cmSttRepBase.cs" />
+    <Compile Include="Estadisticas\cmSttDeudores.cs" />
     <Compile Include="General\cmFacTypesEntGen.cs" />
     <Compile Include="Acreedores\cmPPayments.cs" />
     <Compile Include="Acreedores\cmPDocPayments.cs" />
@@ -111,7 +113,7 @@
     <Compile Include="Deudores\cmSInvoices.cs" />
     <Compile Include="Deudores\cmSPayments.cs" />
     <Compile Include="Deudores\enDocRecibo.cs" />
-    <Compile Include="Estadisticas\cmSttReports.cs" />
+    <Compile Include="General\cmRepPeriod.cs" />
     <Compile Include="Finanzas\cmBankAccounts.cs" />
     <Compile Include="Finanzas\cmBankAccountTypes.cs" />
     <Compile Include="Finanzas\cmBankBook.cs" />

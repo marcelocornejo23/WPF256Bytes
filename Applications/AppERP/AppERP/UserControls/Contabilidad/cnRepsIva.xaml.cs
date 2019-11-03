@@ -86,7 +86,7 @@ namespace AppERP
                     case 2:
                     case 3:
                         #region IvaMen
-                        List<EdlERP.Estadisticas.rpMonthly> oCol2 = oBiz.RepIvaMen(obj.Report,
+                        List<EdlERP.General.rpMonthly> oCol2 = oBiz.RepIvaMen(obj.Report,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList2 = oCol2.OrderBy(x => x.Periodo).ThenBy(x => x.OrdNum);
                         Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable dt2 = new Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable();
@@ -96,7 +96,7 @@ namespace AppERP
                         string entityname = "";
                         string entitydet = "";
                         int decimals = 2;
-                        foreach (EdlERP.Estadisticas.rpMonthly item in SortedList2)
+                        foreach (EdlERP.General.rpMonthly item in SortedList2)
                         {
                             decimal Total = item.ENE + item.FEB + item.MAR + item.ABR +
                                item.MAY + item.JUN + item.JUL + item.AGO +

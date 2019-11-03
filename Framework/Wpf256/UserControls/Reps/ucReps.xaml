@@ -161,7 +161,8 @@
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>                    
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <DockPanel Grid.Row="0" Name="dkpReports">
                     <cc:ccLblComboLis x:Name="Report" 
@@ -176,35 +177,41 @@
                         valWidth="250"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>
-                <DockPanel Grid.Row="2" Name="dkpOrders">
+                <DockPanel Grid.Row="2" Name="dkpGroups">
+                    <cc:ccLblComboLis x:Name="Groups" 
+                        Key="Agrupado Por:"
+                        valWidth="250" 
+                        Style="{DynamicResource LbvComboLisStyle}"/>
+                </DockPanel>                
+                <DockPanel Grid.Row="3" Name="dkpOrders">
                     <cc:ccLblComboLis x:Name="Orders" 
                         Key="Ordenado Por:"
                         valWidth="250"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>
-                <DockPanel Grid.Row="3" Name="dkpDetail">
+                <DockPanel Grid.Row="4" Name="dkpOrdSub">
+                    <cc:ccLblComboLis x:Name="OrdSub" 
+                        Key="Orden Nivel 2:"
+                        valWidth="250"
+                        Style="{DynamicResource LbvComboLisStyle}"/>
+                </DockPanel>                
+                <DockPanel Grid.Row="5" Name="dkpDetail">
                     <cc:ccLblComboLis x:Name="Detail" 
                         Key="Detallado Por:"
                         valWidth="250"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>
-                <DockPanel Grid.Row="4" Name="dkpGroups">
-                    <cc:ccLblComboLis x:Name="Groups" 
-                        Key="Agrupado Por:"
-                        valWidth="250" 
-                        Style="{DynamicResource LbvComboLisStyle}"/>
-                </DockPanel>
-                <DockPanel Grid.Row="5" Name="dkpFilter">
+                <DockPanel Grid.Row="6" Name="dkpFilter">
                     <cc:ccLblComboLis x:Name="Filter" 
                         Key="Filtrado Por:"
                         valWidth="250" 
                         HandlerValueChanged="Filter_HandlerValueChanged"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>
-                <DockPanel Grid.Row="6" Name="dkpContainer" 
+                <DockPanel Grid.Row="7" Name="dkpContainer" 
                     VerticalAlignment="Top" 
                     HorizontalAlignment="Center"/>
-                <DockPanel Grid.Row="7" 
+                <DockPanel Grid.Row="8" 
                     VerticalAlignment="Top" 
                     HorizontalAlignment="Stretch">
                     <Grid Background="LightGray" Margin="5,0,10,0">

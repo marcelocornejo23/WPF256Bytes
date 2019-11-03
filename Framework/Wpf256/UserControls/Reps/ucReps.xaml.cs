@@ -365,6 +365,7 @@ namespace Wpf256
                     oCF.Clear();
                 rep.SelReport(this);
                 Orders.IsEnabled = rep.OrdersEnabled;
+                OrdSub.IsEnabled = rep.OrdSubEnabled;
                 Detail.IsEnabled = rep.DetailEnabled;
                 Groups.IsEnabled = rep.GroupsEnabled;
                 Filter.IsEnabled = rep.FilterEnabled;

@@ -129,7 +129,7 @@ namespace AppDRO
                         break;
                     case 5:
                         #region Estadistica Mensual
-                        List<EdlERP.Estadisticas.rpMonthly> oCol5 = oBiz.RepTransacInfStt(obj.Doc,
+                        List<EdlERP.General.rpMonthly> oCol5 = oBiz.RepTransacInfStt(obj.Doc,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList5 = oCol5.OrderBy(x => x.Periodo).ThenBy(x => x.OrdNum);
                         AppERP.Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable dt5 = new AppERP.Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable();
@@ -139,7 +139,7 @@ namespace AppDRO
                         string entityname = "";
                         string entitydet = "";
                         int decimals = 0;
-                        foreach (EdlERP.Estadisticas.rpMonthly item in SortedList5)
+                        foreach (EdlERP.General.rpMonthly item in SortedList5)
                         {
                             decimal Total = item.ENE + item.FEB + item.MAR + item.ABR +
                                item.MAY + item.JUN + item.JUL + item.AGO +

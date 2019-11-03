@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace EdlERP.Estadisticas
+namespace EdlERP.General
 {
     #region rpSummary
     public class rpSummary

@@ -492,6 +492,7 @@ namespace Edl256
         private int _report;
         private int _stypes;
         private int _orders;
+        private int _ordsub;
         private int _detail;
         private int _groups;
         private int _filter;
@@ -531,6 +532,11 @@ namespace Edl256
         {
             get { return _orders; }
             set { _orders = value; RaisePropertyChanged("Orders"); }
+        }
+        public int OrdSub
+        {
+            get { return _ordsub; }
+            set { _ordsub = value; RaisePropertyChanged("OrdSub"); }
         }
         public int Detail
         {

@@ -272,7 +272,7 @@ namespace AppERP
                         List<EdlERP.Acreedores.rpAccountSum> oCol4 = oBiz.RepAccountsSum(obj.SupplierID, obj.InvTypeID,
                             obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList4 = oCol4.Select(x => new EdlERP.Estadisticas.rpSummary
+                        var SortedList4 = oCol4.Select(x => new EdlERP.General.rpSummary
                         {
                             ParentID = "",
                             ParentName = obj.Orders == 0 ? "" : obj.Orders == 1 ? x.InvTypeName : obj.Orders == 2 ? x.SuppTypeName : x.ProvinceName,
@@ -282,7 +282,7 @@ namespace AppERP
                             Total = x.AmountSal
                         }).OrderBy(x => x.EntityName).ToList();
                         Reports.Estadisticas.dsRepPeriod.SummaryDataTable dt4 = new Reports.Estadisticas.dsRepPeriod.SummaryDataTable();
-                        foreach (EdlERP.Estadisticas.rpSummary item in SortedList4)
+                        foreach (EdlERP.General.rpSummary item in SortedList4)
                         {
                             dt4.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID, item.EntityName, item.EntityDet, item.Total, decimals);
                         }
