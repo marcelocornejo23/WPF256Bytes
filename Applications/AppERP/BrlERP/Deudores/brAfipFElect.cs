@@ -227,7 +227,7 @@ namespace BrlERP.Deudores
                     {
                         WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
                         Opc1.Id = "22";
-                        Opc1.Valor = "N";
+                        Opc1.Valor = "S";
                         Det.Opcionales.Add(Opc1);
                     }
                 }

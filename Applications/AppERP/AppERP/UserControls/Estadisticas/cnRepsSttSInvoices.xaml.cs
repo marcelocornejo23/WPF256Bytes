@@ -32,6 +32,7 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "REPORTE DIARIO SEMANAL", VerticalOrientation = true });
             ReportTypes.Add(new Edl256.edReportType { Name = "REPORTE DIARIO MENSUAL", VerticalOrientation = false });
             ReportSTypes = "VENTAS,RENTABILIDAD";
+            ReportSTypes = "VENTAS";
             ReportOrders = "CLIENTES,TIPOS DE VENTA,VENDEDORES,TIPOS DE CLIENTES,PROVINCIAS";
             ReportOrdSub = "IMPORTE,ALFABETICAMENTE";
             ReportGroups = "CLIENTES,TIPOS DE VENTA,VENDEDORES,TIPOS DE CLIENTES,PROVINCIAS";
