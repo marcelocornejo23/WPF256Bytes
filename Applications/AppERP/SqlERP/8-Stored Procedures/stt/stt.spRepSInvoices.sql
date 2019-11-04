@@ -61,7 +61,7 @@ Create Procedure [stt].[uspRepSInvoicesMen]
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
 	@GroupID int,@CustTypeID int,
-	@ProvinceID int,@Doc char(2),
+	@ProvinceID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )

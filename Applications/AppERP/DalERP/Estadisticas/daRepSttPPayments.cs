@@ -56,8 +56,7 @@ namespace DalERP.Estadisticas
                                 SpName = "[stt].[uspRepPPaymentsWek]";
                                 break;
                             case 1:
-                                SpName = "[stt].[uspRepSAccou" +
-                                    "ntsPenWek]";
+                                SpName = "[stt].[uspRepPAccountsPenWek]";
                                 break;
                             case 2:
                                 SpName = "[stt].[uspRepPAccountsExpWek]";
