@@ -1669,7 +1669,7 @@ namespace AppERP.Reports.Estadisticas {
                 this.columnGroupName.MaxLength = 100;
                 this.columnEntityName.MaxLength = 100;
                 this.columnEntityDet.MaxLength = 30;
-                this.columnPeriod.MaxLength = 20;
+                this.columnPeriod.MaxLength = 30;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

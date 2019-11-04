@@ -173,7 +173,7 @@
                 </DockPanel>
                 <DockPanel Grid.Row="1" Name="dkpSTypes">
                     <cc:ccLblComboLis x:Name="STypes" 
-                        Key="SubReporte:"
+                        Key="Reporte:"
                         valWidth="250" valBinding="True"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>

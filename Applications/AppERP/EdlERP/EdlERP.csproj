@@ -48,6 +48,7 @@
     <Compile Include="Acreedores\cmPAccountManagement.cs" />
     <Compile Include="Acreedores\cmPAccounts.cs" />
     <Compile Include="Acreedores\cmPDocInvDocs.cs" />
+    <Compile Include="Estadisticas\cmSttAcreedores.cs" />
     <Compile Include="Estadisticas\cmSttRepBase.cs" />
     <Compile Include="Estadisticas\cmSttDeudores.cs" />
     <Compile Include="General\cmFacTypesEntGen.cs" />

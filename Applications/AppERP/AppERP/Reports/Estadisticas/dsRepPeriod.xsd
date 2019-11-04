@@ -12,7 +12,7 @@
   <xs:element name="dsRepPeriod" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsRepPeriod" msprop:Generator_UserDSName="dsRepPeriod">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="dtMonthly" msprop:Generator_TableClassName="dtMonthlyDataTable" msprop:Generator_TableVarName="tabledtMonthly" msprop:Generator_TablePropName="dtMonthly" msprop:Generator_RowDeletingName="dtMonthlyRowDeleting" msprop:Generator_RowChangingName="dtMonthlyRowChanging" msprop:Generator_RowEvHandlerName="dtMonthlyRowChangeEventHandler" msprop:Generator_RowDeletedName="dtMonthlyRowDeleted" msprop:Generator_UserTableName="dtMonthly" msprop:Generator_RowChangedName="dtMonthlyRowChanged" msprop:Generator_RowEvArgName="dtMonthlyRowChangeEvent" msprop:Generator_RowClassName="dtMonthlyRow">
+        <xs:element name="dtMonthly" msprop:Generator_TableClassName="dtMonthlyDataTable" msprop:Generator_TableVarName="tabledtMonthly" msprop:Generator_RowChangedName="dtMonthlyRowChanged" msprop:Generator_TablePropName="dtMonthly" msprop:Generator_RowDeletingName="dtMonthlyRowDeleting" msprop:Generator_RowChangingName="dtMonthlyRowChanging" msprop:Generator_RowEvHandlerName="dtMonthlyRowChangeEventHandler" msprop:Generator_RowDeletedName="dtMonthlyRowDeleted" msprop:Generator_RowClassName="dtMonthlyRow" msprop:Generator_UserTableName="dtMonthly" msprop:Generator_RowEvArgName="dtMonthlyRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="ParentName" msprop:Generator_ColumnVarNameInTable="columnParentName" msprop:Generator_ColumnPropNameInRow="ParentName" msprop:Generator_ColumnPropNameInTable="ParentNameColumn" msprop:Generator_UserColumnName="ParentName" minOccurs="0">
@@ -67,7 +67,7 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="dtWeek" msprop:Generator_TableClassName="dtWeekDataTable" msprop:Generator_TableVarName="tabledtWeek" msprop:Generator_TablePropName="dtWeek" msprop:Generator_RowDeletingName="dtWeekRowDeleting" msprop:Generator_RowChangingName="dtWeekRowChanging" msprop:Generator_RowEvHandlerName="dtWeekRowChangeEventHandler" msprop:Generator_RowDeletedName="dtWeekRowDeleted" msprop:Generator_UserTableName="dtWeek" msprop:Generator_RowChangedName="dtWeekRowChanged" msprop:Generator_RowEvArgName="dtWeekRowChangeEvent" msprop:Generator_RowClassName="dtWeekRow">
+        <xs:element name="dtWeek" msprop:Generator_TableClassName="dtWeekDataTable" msprop:Generator_TableVarName="tabledtWeek" msprop:Generator_RowChangedName="dtWeekRowChanged" msprop:Generator_TablePropName="dtWeek" msprop:Generator_RowDeletingName="dtWeekRowDeleting" msprop:Generator_RowChangingName="dtWeekRowChanging" msprop:Generator_RowEvHandlerName="dtWeekRowChangeEventHandler" msprop:Generator_RowDeletedName="dtWeekRowDeleted" msprop:Generator_RowClassName="dtWeekRow" msprop:Generator_UserTableName="dtWeek" msprop:Generator_RowEvArgName="dtWeekRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="ParentName" msprop:Generator_ColumnVarNameInTable="columnParentName" msprop:Generator_ColumnPropNameInRow="ParentName" msprop:Generator_ColumnPropNameInTable="ParentNameColumn" msprop:Generator_UserColumnName="ParentName" minOccurs="0">
@@ -115,7 +115,7 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="dtWeed" msprop:Generator_TableClassName="dtWeedDataTable" msprop:Generator_TableVarName="tabledtWeed" msprop:Generator_TablePropName="dtWeed" msprop:Generator_RowDeletingName="dtWeedRowDeleting" msprop:Generator_RowChangingName="dtWeedRowChanging" msprop:Generator_RowEvHandlerName="dtWeedRowChangeEventHandler" msprop:Generator_RowDeletedName="dtWeedRowDeleted" msprop:Generator_UserTableName="dtWeed" msprop:Generator_RowChangedName="dtWeedRowChanged" msprop:Generator_RowEvArgName="dtWeedRowChangeEvent" msprop:Generator_RowClassName="dtWeedRow">
+        <xs:element name="dtWeed" msprop:Generator_TableClassName="dtWeedDataTable" msprop:Generator_TableVarName="tabledtWeed" msprop:Generator_RowChangedName="dtWeedRowChanged" msprop:Generator_TablePropName="dtWeed" msprop:Generator_RowDeletingName="dtWeedRowDeleting" msprop:Generator_RowChangingName="dtWeedRowChanging" msprop:Generator_RowEvHandlerName="dtWeedRowChangeEventHandler" msprop:Generator_RowDeletedName="dtWeedRowDeleted" msprop:Generator_RowClassName="dtWeedRow" msprop:Generator_UserTableName="dtWeed" msprop:Generator_RowEvArgName="dtWeedRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="ParentName" msprop:Generator_ColumnVarNameInTable="columnParentName" msprop:Generator_ColumnPropNameInRow="ParentName" msprop:Generator_ColumnPropNameInTable="ParentNameColumn" msprop:Generator_UserColumnName="ParentName" minOccurs="0">
@@ -149,7 +149,7 @@
               <xs:element name="Period" msprop:Generator_ColumnVarNameInTable="columnPeriod" msprop:Generator_ColumnPropNameInRow="Period" msprop:Generator_ColumnPropNameInTable="PeriodColumn" msprop:Generator_UserColumnName="Period" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
-                    <xs:maxLength value="20" />
+                    <xs:maxLength value="30" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
@@ -164,7 +164,7 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="dtDays" msprop:Generator_TableClassName="dtDaysDataTable" msprop:Generator_TableVarName="tabledtDays" msprop:Generator_TablePropName="dtDays" msprop:Generator_RowDeletingName="dtDaysRowDeleting" msprop:Generator_RowChangingName="dtDaysRowChanging" msprop:Generator_RowEvHandlerName="dtDaysRowChangeEventHandler" msprop:Generator_RowDeletedName="dtDaysRowDeleted" msprop:Generator_UserTableName="dtDays" msprop:Generator_RowChangedName="dtDaysRowChanged" msprop:Generator_RowEvArgName="dtDaysRowChangeEvent" msprop:Generator_RowClassName="dtDaysRow">
+        <xs:element name="dtDays" msprop:Generator_TableClassName="dtDaysDataTable" msprop:Generator_TableVarName="tabledtDays" msprop:Generator_RowChangedName="dtDaysRowChanged" msprop:Generator_TablePropName="dtDays" msprop:Generator_RowDeletingName="dtDaysRowDeleting" msprop:Generator_RowChangingName="dtDaysRowChanging" msprop:Generator_RowEvHandlerName="dtDaysRowChangeEventHandler" msprop:Generator_RowDeletedName="dtDaysRowDeleted" msprop:Generator_RowClassName="dtDaysRow" msprop:Generator_UserTableName="dtDays" msprop:Generator_RowEvArgName="dtDaysRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="ParentName" msprop:Generator_ColumnVarNameInTable="columnParentName" msprop:Generator_ColumnPropNameInRow="ParentName" msprop:Generator_ColumnPropNameInTable="ParentNameColumn" msprop:Generator_UserColumnName="ParentName" minOccurs="0">
@@ -238,7 +238,7 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="dtHours" msprop:Generator_TableClassName="dtHoursDataTable" msprop:Generator_TableVarName="tabledtHours" msprop:Generator_TablePropName="dtHours" msprop:Generator_RowDeletingName="dtHoursRowDeleting" msprop:Generator_RowChangingName="dtHoursRowChanging" msprop:Generator_RowEvHandlerName="dtHoursRowChangeEventHandler" msprop:Generator_RowDeletedName="dtHoursRowDeleted" msprop:Generator_UserTableName="dtHours" msprop:Generator_RowChangedName="dtHoursRowChanged" msprop:Generator_RowEvArgName="dtHoursRowChangeEvent" msprop:Generator_RowClassName="dtHoursRow">
+        <xs:element name="dtHours" msprop:Generator_TableClassName="dtHoursDataTable" msprop:Generator_TableVarName="tabledtHours" msprop:Generator_RowChangedName="dtHoursRowChanged" msprop:Generator_TablePropName="dtHours" msprop:Generator_RowDeletingName="dtHoursRowDeleting" msprop:Generator_RowChangingName="dtHoursRowChanging" msprop:Generator_RowEvHandlerName="dtHoursRowChangeEventHandler" msprop:Generator_RowDeletedName="dtHoursRowDeleted" msprop:Generator_RowClassName="dtHoursRow" msprop:Generator_UserTableName="dtHours" msprop:Generator_RowEvArgName="dtHoursRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="ParentName" msprop:Generator_ColumnVarNameInTable="columnParentName" msprop:Generator_ColumnPropNameInRow="ParentName" msprop:Generator_ColumnPropNameInTable="ParentNameColumn" msprop:Generator_UserColumnName="ParentName" minOccurs="0">
@@ -295,7 +295,7 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="Summary" msprop:Generator_TableClassName="SummaryDataTable" msprop:Generator_TableVarName="tableSummary" msprop:Generator_RowChangedName="SummaryRowChanged" msprop:Generator_TablePropName="Summary" msprop:Generator_RowDeletingName="SummaryRowDeleting" msprop:Generator_RowChangingName="SummaryRowChanging" msprop:Generator_RowEvHandlerName="SummaryRowChangeEventHandler" msprop:Generator_RowDeletedName="SummaryRowDeleted" msprop:Generator_RowClassName="SummaryRow" msprop:Generator_UserTableName="Summary" msprop:Generator_RowEvArgName="SummaryRowChangeEvent">
+        <xs:element name="Summary" msprop:Generator_TableClassName="SummaryDataTable" msprop:Generator_TableVarName="tableSummary" msprop:Generator_TablePropName="Summary" msprop:Generator_RowDeletingName="SummaryRowDeleting" msprop:Generator_RowChangingName="SummaryRowChanging" msprop:Generator_RowEvHandlerName="SummaryRowChangeEventHandler" msprop:Generator_RowDeletedName="SummaryRowDeleted" msprop:Generator_UserTableName="Summary" msprop:Generator_RowChangedName="SummaryRowChanged" msprop:Generator_RowEvArgName="SummaryRowChangeEvent" msprop:Generator_RowClassName="SummaryRow">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="ParentID" msprop:Generator_ColumnVarNameInTable="columnParentID" msprop:Generator_ColumnPropNameInRow="ParentID" msprop:Generator_ColumnPropNameInTable="ParentIDColumn" msprop:Generator_UserColumnName="ParentID" minOccurs="0">

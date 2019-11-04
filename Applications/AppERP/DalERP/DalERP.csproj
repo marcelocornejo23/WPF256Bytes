@@ -108,6 +108,9 @@
     <Compile Include="Deudores\daSGroupAccess.cs" />
     <Compile Include="Deudores\daCustomerGroupsAccess.cs" />
     <Compile Include="Deudores\daSUserAccess.cs" />
+    <Compile Include="Estadisticas\daRepSttPInvoices.cs" />
+    <Compile Include="Estadisticas\daRepSttSInvoices.cs" />
+    <Compile Include="Estadisticas\daRepSttPPayments.cs" />
     <Compile Include="Estadisticas\daRepSttSPayments.cs" />
     <Compile Include="Finanzas\daBankAccounts.cs" />
     <Compile Include="Finanzas\daBankAccountTypes.cs" />
