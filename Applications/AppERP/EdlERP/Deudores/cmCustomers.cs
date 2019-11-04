@@ -553,7 +553,6 @@ namespace EdlERP
     #region rfCustomer
     public class rfCustomer : Edl256.cmReps
     {
-        public int GroupID { get; set; }
         public int CustTypeID { get; set; }
         public int CityID { get; set; }
         public int ProvinceID { get; set; }

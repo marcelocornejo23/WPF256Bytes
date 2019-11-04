@@ -167,44 +167,44 @@
                 <DockPanel Grid.Row="0" Name="dkpReports">
                     <cc:ccLblComboLis x:Name="Report" 
                         Key="Tipo de Reporte:" 
-                        valWidth="250"
+                        valWidth="250" valBinding="True"
                         HandlerValueChanged="Report_ValueChanged"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>
                 <DockPanel Grid.Row="1" Name="dkpSTypes">
                     <cc:ccLblComboLis x:Name="STypes" 
                         Key="SubReporte:"
-                        valWidth="250"
+                        valWidth="250" valBinding="True"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>
                 <DockPanel Grid.Row="2" Name="dkpGroups">
                     <cc:ccLblComboLis x:Name="Groups" 
                         Key="Agrupado Por:"
-                        valWidth="250" 
+                        valWidth="250"  valBinding="True"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>                
                 <DockPanel Grid.Row="3" Name="dkpOrders">
                     <cc:ccLblComboLis x:Name="Orders" 
                         Key="Ordenado Por:"
-                        valWidth="250"
+                        valWidth="250" valBinding="True"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>
                 <DockPanel Grid.Row="4" Name="dkpOrdSub">
                     <cc:ccLblComboLis x:Name="OrdSub" 
                         Key="Orden Nivel 2:"
-                        valWidth="250"
+                        valWidth="250" valBinding="True"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>                
                 <DockPanel Grid.Row="5" Name="dkpDetail">
                     <cc:ccLblComboLis x:Name="Detail" 
                         Key="Detallado Por:"
-                        valWidth="250"
+                        valWidth="250" valBinding="True"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>
                 <DockPanel Grid.Row="6" Name="dkpFilter">
                     <cc:ccLblComboLis x:Name="Filter" 
                         Key="Filtrado Por:"
-                        valWidth="250" 
+                        valWidth="250"  valBinding="True"
                         HandlerValueChanged="Filter_HandlerValueChanged"
                         Style="{DynamicResource LbvComboLisStyle}"/>
                 </DockPanel>

@@ -6,17 +6,29 @@ using System.Threading.Tasks;
 
 namespace EdlERP.Estadisticas
 {
+    #region rpSttBase
+    public class rpSttBase : Edl256.cmBaseINot
+    {
+        public string ParentID = "";
+        public string ParentName { get; set; }
+        public string EntityID = "";
+        public string EntityName { get; set; }
+        public string EntityDet = "";
+    }
+    #endregion
+
     #region rpSttSum
-    public class rpSttSum
+    public class rpSttSum : rpSttBase
     {
         public decimal TOT { get; set; }
     }
     #endregion
 
     #region rpSttMen
-    public class rpSttMen : Edl256.cmBaseINot
+    public class rpSttMen : rpSttBase
     {
         #region Fields
+        private int _yeanum;
         private decimal _ene;
         private decimal _feb;
         private decimal _mar;
@@ -32,6 +44,25 @@ namespace EdlERP.Estadisticas
         #endregion
 
         #region Properties
+        public int YeaNum
+        {
+            get { return _yeanum; }
+            set
+            {
+                _yeanum = value;
+                RaisePropertyChanged("YeaNum");
+                RaisePropertyChanged("PeriodOrd");
+                RaisePropertyChanged("PeriodNom");
+            }
+        }
+        public string PeriodOrd
+        {
+            get { return _yeanum.ToString(); }
+        }
+        public string PeriodNom
+        {
+            get { return "PERIODO: " + _yeanum.ToString(); }
+        }
         public decimal ENE
         {
             get { return _ene; }
@@ -161,9 +192,11 @@ namespace EdlERP.Estadisticas
     #endregion
 
     #region rpSttWek
-    public class rpSttWek : Edl256.cmBaseINot
+    public class rpSttWek : rpSttBase
     {
         #region Fields
+        private int _yeanum;
+        private int _mesnum;
         private decimal _s01;
         private decimal _s02;
         private decimal _s03;
@@ -172,6 +205,37 @@ namespace EdlERP.Estadisticas
         #endregion
 
         #region Properties
+        public int YeaNum
+        {
+            get { return _yeanum; }
+            set
+            {
+                _yeanum = value;
+                RaisePropertyChanged("YeaNum");
+                RaisePropertyChanged("PeriodOrd");
+                RaisePropertyChanged("PeriodNom");
+            }
+        }
+        public int MesNum
+        {
+            get { return _mesnum; }
+            set
+            {
+                _mesnum = value;
+                RaisePropertyChanged("MesNum");
+                RaisePropertyChanged("PeriodOrd");
+                RaisePropertyChanged("PeriodNom");
+            }
+        }
+
+        public string PeriodOrd
+        {
+            get { return _yeanum.ToString() + "*" + Edl256.Helper.StrZero(_mesnum, 2); }
+        }
+        public string PeriodNom
+        {
+            get { return "PERIODO: " + _yeanum.ToString() + "/" + Edl256.Helper.GetMes(_mesnum); }
+        }
         public decimal S01
         {
             get { return _s01; }
@@ -231,9 +295,12 @@ namespace EdlERP.Estadisticas
     #endregion
 
     #region rpSttWed
-    public class rpSttWed : Edl256.cmBaseINot
+    public class rpSttWed : rpSttBase
     {
         #region Fields
+        private int _yeanum;
+        private int _mesnum;
+        private int _semnum;
         private decimal _lun;
         private decimal _mar;
         private decimal _mie;
@@ -243,6 +310,47 @@ namespace EdlERP.Estadisticas
         #endregion
 
         #region Properties
+        public int YeaNum
+        {
+            get { return _yeanum; }
+            set
+            {
+                _yeanum = value;
+                RaisePropertyChanged("YeaNum");
+                RaisePropertyChanged("PeriodOrd");
+                RaisePropertyChanged("PeriodNom");
+            }
+        }
+        public int MesNum
+        {
+            get { return _mesnum; }
+            set
+            {
+                _mesnum = value;
+                RaisePropertyChanged("MesNum");
+                RaisePropertyChanged("PeriodOrd");
+                RaisePropertyChanged("PeriodNom");
+            }
+        }
+        public int SemNum
+        {
+            get { return _semnum; }
+            set
+            {
+                _semnum = value;
+                RaisePropertyChanged("SemNum");
+                RaisePropertyChanged("PeriodOrd");
+                RaisePropertyChanged("PeriodNom");
+            }
+        }
+        public string PeriodOrd
+        {
+            get { return _yeanum.ToString() + "*" + Edl256.Helper.StrZero(_mesnum, 2) + _semnum.ToString(); }
+        }
+        public string PeriodNom
+        {
+            get { return "PERIODO: " + _yeanum.ToString() + "/" + Edl256.Helper.GetMes(_mesnum) + " SEMANA " + _semnum.ToString(); }
+        }
         public decimal LUN
         {
             get { return _lun; }
@@ -312,9 +420,11 @@ namespace EdlERP.Estadisticas
     #endregion
 
     #region rpSttDay
-    public class rpSttDay : Edl256.cmBaseINot
+    public class rpSttDay : rpSttBase
     {
         #region Fields
+        private int _yeanum;
+        private int _mesnum;
         private decimal _d01;
         private decimal _d02;
         private decimal _d03;
@@ -349,6 +459,36 @@ namespace EdlERP.Estadisticas
         #endregion
 
         #region Properties
+        public int YeaNum
+        {
+            get { return _yeanum; }
+            set
+            {
+                _yeanum = value;
+                RaisePropertyChanged("YeaNum");
+                RaisePropertyChanged("PeriodOrd");
+                RaisePropertyChanged("PeriodNom");
+            }
+        }
+        public int MesNum
+        {
+            get { return _mesnum; }
+            set
+            {
+                _mesnum = value;
+                RaisePropertyChanged("MesNum");
+                RaisePropertyChanged("PeriodOrd");
+                RaisePropertyChanged("PeriodNom");
+            }
+        }
+        public string PeriodOrd
+        {
+            get { return _yeanum.ToString() + "*" + Edl256.Helper.StrZero(_mesnum, 2); }
+        }
+        public string PeriodNom
+        {
+            get { return "PERIODO: " + _yeanum.ToString() + "/" + Edl256.Helper.GetMes(_mesnum); }
+        }
         public decimal D01
         {
             get { return _d01; }
@@ -541,10 +681,10 @@ namespace EdlERP.Estadisticas
         }
         public decimal D20
         {
-            get { return _d10; }
+            get { return _d20; }
             set
             {
-                _d10 = value;
+                _d20 = value;
                 RaisePropertyChanged("D10");
                 RaisePropertyChanged("TOT");
             }
@@ -661,16 +801,19 @@ namespace EdlERP.Estadisticas
         }
         public decimal TOT
         {
-            get { return _d01 + _d02 + _d03 + _d04 + _d05 + _d06 + _d07 + _d08 + _d09 + _d10 + 
-                    _d11 + _d12 + _d13 + _d14 + _d15 + _d16 + _d17 + _d18 + _d19 + _d20 + _d21 + 
-                    _d22 + _d23 + _d24 + _d25 + _d26 + _d27 + _d28 + _d29 + _d30 + _d31; }
+            get
+            {
+                return _d01 + _d02 + _d03 + _d04 + _d05 + _d06 + _d07 + _d08 + _d09 + _d10 +
+                  _d11 + _d12 + _d13 + _d14 + _d15 + _d16 + _d17 + _d18 + _d19 + _d20 + _d21 +
+                  _d22 + _d23 + _d24 + _d25 + _d26 + _d27 + _d28 + _d29 + _d30 + _d31;
+            }
         }
         #endregion
     }
     #endregion
 
     #region rpSttHou
-    public class rpSttHou : Edl256.cmBaseINot
+    public class rpSttHou : rpSttBase
     {
         #region Fields
         private decimal _h00;
@@ -902,10 +1045,10 @@ namespace EdlERP.Estadisticas
         }
         public decimal H20
         {
-            get { return _h10; }
+            get { return _h20; }
             set
             {
-                _h10 = value;
+                _h20 = value;
                 RaisePropertyChanged("H10");
                 RaisePropertyChanged("TOT");
             }

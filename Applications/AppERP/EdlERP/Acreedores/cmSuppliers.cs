@@ -599,7 +599,6 @@ namespace EdlERP
     #region rfSupplier
     public class rfSupplier : Edl256.cmReps
     {
-        public int GroupID { get; set; }
         public int SuppTypeID { get; set; }
         public int CityID { get; set; }
         public int ProvinceID { get; set; }

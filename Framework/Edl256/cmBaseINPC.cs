@@ -489,6 +489,8 @@ namespace Edl256
     #region cmReps
     public class cmReps : cmBaseINPC
     {
+        public bool IsParamsChanged = true;
+
         private int _report;
         private int _stypes;
         private int _orders;
@@ -513,6 +515,7 @@ namespace Edl256
         private string _emailbody = "";
         private DateTime _dateini = DateTime.ParseExact("20010101", "yyyyMMdd", null);
         private DateTime _dateend = DateTime.Now;
+        private int _groupid;
         private bool _txtheader = true;
         private bool _txtschema = false;
         private bool _txtfixed = true;
@@ -521,12 +524,22 @@ namespace Edl256
         public int Report
         {
             get { return _report; }
-            set { _report = value; RaisePropertyChanged("Report"); }
+            set
+            {
+                _report = value;
+                RaisePropertyChanged("Report");
+                IsParamsChanged = true;
+            }
         }
         public int STypes
         {
             get { return _stypes; }
-            set { _stypes = value; RaisePropertyChanged("STypes"); }
+            set
+            {
+                _stypes = value;
+                RaisePropertyChanged("STypes");
+                IsParamsChanged = true;
+            }
         }
         public int Orders
         {
@@ -541,7 +554,12 @@ namespace Edl256
         public int Detail
         {
             get { return _detail; }
-            set { _detail = value; RaisePropertyChanged("Detail"); }
+            set
+            {
+                _detail = value;
+                RaisePropertyChanged("Detail");
+                IsParamsChanged = true;
+            }
         }
         public int Groups
         {
@@ -551,7 +569,12 @@ namespace Edl256
         public int Filter
         {
             get { return _filter; }
-            set { _filter = value; RaisePropertyChanged("Filter"); }
+            set
+            {
+                _filter = value;
+                RaisePropertyChanged("Filter");
+                IsParamsChanged = true;
+            }
         }
         public int RepTarget
         {
@@ -581,12 +604,32 @@ namespace Edl256
         public DateTime DateIni
         {
             get { return _dateini; }
-            set { _dateini = value; RaisePropertyChanged("DateIni"); }
+            set
+            {
+                _dateini = value;
+                RaisePropertyChanged("DateIni");
+                IsParamsChanged = true;
+            }
         }
         public DateTime DateEnd
         {
             get { return _dateend; }
-            set { _dateend = value; RaisePropertyChanged("DateEnd"); }
+            set
+            {
+                _dateend = value;
+                RaisePropertyChanged("DateEnd");
+                IsParamsChanged = true;
+            }
+        }
+        public int GroupID
+        {
+            get { return _groupid; }
+            set
+            {
+                _groupid = value;
+                RaisePropertyChanged("GroupID");
+                IsParamsChanged = true;
+            }
         }
         public string FileName
         {

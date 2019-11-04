@@ -176,7 +176,7 @@ namespace AppERP
                         Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable dt2 = new Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable();
                         foreach (EdlERP.Deudores.rpInvoiceMen item in SortedList2)
                         {
-                            int ParentID = 0;
+                            string Period = "";
                             string ParentName = "";
                             int EntityID = item.CustomerID;
                             string EntityName = item.CustomerName.Trim() + " " + item.ProvCode + " " + item.CityName.Trim();
@@ -199,7 +199,7 @@ namespace AppERP
                                     ParentName = item.ProvinceName;
                                     break;
                             }
-                            dt2.AdddtMonthlyRow(ParentID, ParentName, EntityID, EntityName, EntityDet,
+                            dt2.AdddtMonthlyRow(ParentName, ParentName, EntityName, EntityDet, Period,
                                 item.ENE, item.FEB, item.MAR, item.ABR,
                                 item.MAY, item.JUN, item.JUL, item.AGO,
                                 item.SEP, item.OCT, item.NOV, item.DIC, Total, decimals);

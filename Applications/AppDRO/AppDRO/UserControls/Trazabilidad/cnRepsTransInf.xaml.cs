@@ -133,9 +133,8 @@ namespace AppDRO
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList5 = oCol5.OrderBy(x => x.Periodo).ThenBy(x => x.OrdNum);
                         AppERP.Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable dt5 = new AppERP.Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable();
-                        int parentid = 0;
+                        string Period = "";
                         string parentname = "";
-                        int entityid = 0;
                         string entityname = "";
                         string entitydet = "";
                         int decimals = 0;
@@ -146,7 +145,7 @@ namespace AppDRO
                                item.SEP + item.OCT + item.NOV + item.DIC;
                             parentname = item.Periodo;
                             entityname = item.Concepto;
-                            dt5.AdddtMonthlyRow(parentid, parentname, entityid, entityname, entitydet,
+                            dt5.AdddtMonthlyRow(parentname, parentname, entityname, entitydet, Period,
                                 item.ENE, item.FEB, item.MAR, item.ABR,
                                 item.MAY, item.JUN, item.JUL, item.AGO,
                                 item.SEP, item.OCT, item.NOV, item.DIC, Total, decimals);

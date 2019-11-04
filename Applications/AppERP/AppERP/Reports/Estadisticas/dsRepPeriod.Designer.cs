@@ -454,15 +454,15 @@ namespace AppERP.Reports.Estadisticas {
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
         public partial class dtMonthlyDataTable : global::System.Data.TypedTableBase<dtMonthlyRow> {
             
-            private global::System.Data.DataColumn columnParentID;
-            
             private global::System.Data.DataColumn columnParentName;
             
-            private global::System.Data.DataColumn columnEntityID;
+            private global::System.Data.DataColumn columnGroupName;
             
             private global::System.Data.DataColumn columnEntityName;
             
             private global::System.Data.DataColumn columnEntityDet;
+            
+            private global::System.Data.DataColumn columnPeriod;
             
             private global::System.Data.DataColumn columnENE;
             
@@ -527,14 +527,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn ParentIDColumn {
-                get {
-                    return this.columnParentID;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn ParentNameColumn {
                 get {
                     return this.columnParentName;
@@ -543,9 +535,9 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn EntityIDColumn {
+            public global::System.Data.DataColumn GroupNameColumn {
                 get {
-                    return this.columnEntityID;
+                    return this.columnGroupName;
                 }
             }
             
@@ -562,6 +554,14 @@ namespace AppERP.Reports.Estadisticas {
             public global::System.Data.DataColumn EntityDetColumn {
                 get {
                     return this.columnEntityDet;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn PeriodColumn {
+                get {
+                    return this.columnPeriod;
                 }
             }
             
@@ -715,11 +715,11 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtMonthlyRow AdddtMonthlyRow(
-                        int ParentID, 
                         string ParentName, 
-                        int EntityID, 
+                        string GroupName, 
                         string EntityName, 
                         string EntityDet, 
+                        string Period, 
                         decimal ENE, 
                         decimal FEB, 
                         decimal MAR, 
@@ -736,11 +736,11 @@ namespace AppERP.Reports.Estadisticas {
                         int Decimals) {
                 dtMonthlyRow rowdtMonthlyRow = ((dtMonthlyRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
-                        ParentID,
                         ParentName,
-                        EntityID,
+                        GroupName,
                         EntityName,
                         EntityDet,
+                        Period,
                         ENE,
                         FEB,
                         MAR,
@@ -777,11 +777,11 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
-                this.columnParentID = base.Columns["ParentID"];
                 this.columnParentName = base.Columns["ParentName"];
-                this.columnEntityID = base.Columns["EntityID"];
+                this.columnGroupName = base.Columns["GroupName"];
                 this.columnEntityName = base.Columns["EntityName"];
                 this.columnEntityDet = base.Columns["EntityDet"];
+                this.columnPeriod = base.Columns["Period"];
                 this.columnENE = base.Columns["ENE"];
                 this.columnFEB = base.Columns["FEB"];
                 this.columnMAR = base.Columns["MAR"];
@@ -801,16 +801,16 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             private void InitClass() {
-                this.columnParentID = new global::System.Data.DataColumn("ParentID", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnParentID);
                 this.columnParentName = new global::System.Data.DataColumn("ParentName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnParentName);
-                this.columnEntityID = new global::System.Data.DataColumn("EntityID", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnEntityID);
+                this.columnGroupName = new global::System.Data.DataColumn("GroupName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnGroupName);
                 this.columnEntityName = new global::System.Data.DataColumn("EntityName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntityName);
                 this.columnEntityDet = new global::System.Data.DataColumn("EntityDet", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntityDet);
+                this.columnPeriod = new global::System.Data.DataColumn("Period", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPeriod);
                 this.columnENE = new global::System.Data.DataColumn("ENE", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnENE);
                 this.columnFEB = new global::System.Data.DataColumn("FEB", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -840,8 +840,10 @@ namespace AppERP.Reports.Estadisticas {
                 this.columnDecimals = new global::System.Data.DataColumn("Decimals", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDecimals);
                 this.columnParentName.MaxLength = 100;
+                this.columnGroupName.MaxLength = 100;
                 this.columnEntityName.MaxLength = 100;
                 this.columnEntityDet.MaxLength = 30;
+                this.columnPeriod.MaxLength = 20;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -975,19 +977,15 @@ namespace AppERP.Reports.Estadisticas {
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
         public partial class dtWeekDataTable : global::System.Data.TypedTableBase<dtWeekRow> {
             
-            private global::System.Data.DataColumn columnParentID;
-            
             private global::System.Data.DataColumn columnParentName;
             
-            private global::System.Data.DataColumn columnEntityID;
+            private global::System.Data.DataColumn columnGroupName;
             
             private global::System.Data.DataColumn columnEntityName;
             
             private global::System.Data.DataColumn columnEntityDet;
             
-            private global::System.Data.DataColumn columnMesNo;
-            
-            private global::System.Data.DataColumn columnMesName;
+            private global::System.Data.DataColumn columnPeriod;
             
             private global::System.Data.DataColumn columnS01;
             
@@ -1038,14 +1036,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn ParentIDColumn {
-                get {
-                    return this.columnParentID;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn ParentNameColumn {
                 get {
                     return this.columnParentName;
@@ -1054,9 +1044,9 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn EntityIDColumn {
+            public global::System.Data.DataColumn GroupNameColumn {
                 get {
-                    return this.columnEntityID;
+                    return this.columnGroupName;
                 }
             }
             
@@ -1078,17 +1068,9 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn MesNoColumn {
+            public global::System.Data.DataColumn PeriodColumn {
                 get {
-                    return this.columnMesNo;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn MesNameColumn {
-                get {
-                    return this.columnMesName;
+                    return this.columnPeriod;
                 }
             }
             
@@ -1185,16 +1167,14 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtWeekRow AdddtWeekRow(int ParentID, string ParentName, int EntityID, string EntityName, string EntityDet, int MesNo, string MesName, decimal S01, decimal S02, decimal S03, decimal S04, decimal S05, decimal TOT, int Decimals) {
+            public dtWeekRow AdddtWeekRow(string ParentName, string GroupName, string EntityName, string EntityDet, string Period, decimal S01, decimal S02, decimal S03, decimal S04, decimal S05, decimal TOT, int Decimals) {
                 dtWeekRow rowdtWeekRow = ((dtWeekRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
-                        ParentID,
                         ParentName,
-                        EntityID,
+                        GroupName,
                         EntityName,
                         EntityDet,
-                        MesNo,
-                        MesName,
+                        Period,
                         S01,
                         S02,
                         S03,
@@ -1224,13 +1204,11 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
-                this.columnParentID = base.Columns["ParentID"];
                 this.columnParentName = base.Columns["ParentName"];
-                this.columnEntityID = base.Columns["EntityID"];
+                this.columnGroupName = base.Columns["GroupName"];
                 this.columnEntityName = base.Columns["EntityName"];
                 this.columnEntityDet = base.Columns["EntityDet"];
-                this.columnMesNo = base.Columns["MesNo"];
-                this.columnMesName = base.Columns["MesName"];
+                this.columnPeriod = base.Columns["Period"];
                 this.columnS01 = base.Columns["S01"];
                 this.columnS02 = base.Columns["S02"];
                 this.columnS03 = base.Columns["S03"];
@@ -1243,20 +1221,16 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             private void InitClass() {
-                this.columnParentID = new global::System.Data.DataColumn("ParentID", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnParentID);
                 this.columnParentName = new global::System.Data.DataColumn("ParentName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnParentName);
-                this.columnEntityID = new global::System.Data.DataColumn("EntityID", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnEntityID);
+                this.columnGroupName = new global::System.Data.DataColumn("GroupName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnGroupName);
                 this.columnEntityName = new global::System.Data.DataColumn("EntityName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntityName);
                 this.columnEntityDet = new global::System.Data.DataColumn("EntityDet", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntityDet);
-                this.columnMesNo = new global::System.Data.DataColumn("MesNo", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnMesNo);
-                this.columnMesName = new global::System.Data.DataColumn("MesName", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnMesName);
+                this.columnPeriod = new global::System.Data.DataColumn("Period", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPeriod);
                 this.columnS01 = new global::System.Data.DataColumn("S01", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnS01);
                 this.columnS02 = new global::System.Data.DataColumn("S02", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -1272,9 +1246,10 @@ namespace AppERP.Reports.Estadisticas {
                 this.columnDecimals = new global::System.Data.DataColumn("Decimals", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDecimals);
                 this.columnParentName.MaxLength = 100;
+                this.columnGroupName.MaxLength = 100;
                 this.columnEntityName.MaxLength = 100;
                 this.columnEntityDet.MaxLength = 30;
-                this.columnMesName.MaxLength = 20;
+                this.columnPeriod.MaxLength = 20;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1408,23 +1383,15 @@ namespace AppERP.Reports.Estadisticas {
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
         public partial class dtWeedDataTable : global::System.Data.TypedTableBase<dtWeedRow> {
             
-            private global::System.Data.DataColumn columnParentID;
-            
             private global::System.Data.DataColumn columnParentName;
             
-            private global::System.Data.DataColumn columnEntityID;
+            private global::System.Data.DataColumn columnGroupName;
             
             private global::System.Data.DataColumn columnEntityName;
             
             private global::System.Data.DataColumn columnEntityDet;
             
-            private global::System.Data.DataColumn columnMesNo;
-            
-            private global::System.Data.DataColumn columnMesName;
-            
-            private global::System.Data.DataColumn columnSemMont;
-            
-            private global::System.Data.DataColumn columnSemYear;
+            private global::System.Data.DataColumn columnPeriod;
             
             private global::System.Data.DataColumn columnLUN;
             
@@ -1477,14 +1444,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn ParentIDColumn {
-                get {
-                    return this.columnParentID;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn ParentNameColumn {
                 get {
                     return this.columnParentName;
@@ -1493,9 +1452,9 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn EntityIDColumn {
+            public global::System.Data.DataColumn GroupNameColumn {
                 get {
-                    return this.columnEntityID;
+                    return this.columnGroupName;
                 }
             }
             
@@ -1517,33 +1476,9 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn MesNoColumn {
+            public global::System.Data.DataColumn PeriodColumn {
                 get {
-                    return this.columnMesNo;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn MesNameColumn {
-                get {
-                    return this.columnMesName;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn SemMontColumn {
-                get {
-                    return this.columnSemMont;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn SemYearColumn {
-                get {
-                    return this.columnSemYear;
+                    return this.columnPeriod;
                 }
             }
             
@@ -1648,35 +1583,14 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtWeedRow AdddtWeedRow(
-                        int ParentID, 
-                        string ParentName, 
-                        int EntityID, 
-                        string EntityName, 
-                        string EntityDet, 
-                        int MesNo, 
-                        string MesName, 
-                        int SemMont, 
-                        int SemYear, 
-                        decimal LUN, 
-                        decimal MAR, 
-                        decimal MIE, 
-                        decimal JUE, 
-                        decimal VIE, 
-                        decimal SAB, 
-                        decimal TOT, 
-                        int Decimals) {
+            public dtWeedRow AdddtWeedRow(string ParentName, string GroupName, string EntityName, string EntityDet, string Period, decimal LUN, decimal MAR, decimal MIE, decimal JUE, decimal VIE, decimal SAB, decimal TOT, int Decimals) {
                 dtWeedRow rowdtWeedRow = ((dtWeedRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
-                        ParentID,
                         ParentName,
-                        EntityID,
+                        GroupName,
                         EntityName,
                         EntityDet,
-                        MesNo,
-                        MesName,
-                        SemMont,
-                        SemYear,
+                        Period,
                         LUN,
                         MAR,
                         MIE,
@@ -1707,15 +1621,11 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
-                this.columnParentID = base.Columns["ParentID"];
                 this.columnParentName = base.Columns["ParentName"];
-                this.columnEntityID = base.Columns["EntityID"];
+                this.columnGroupName = base.Columns["GroupName"];
                 this.columnEntityName = base.Columns["EntityName"];
                 this.columnEntityDet = base.Columns["EntityDet"];
-                this.columnMesNo = base.Columns["MesNo"];
-                this.columnMesName = base.Columns["MesName"];
-                this.columnSemMont = base.Columns["SemMont"];
-                this.columnSemYear = base.Columns["SemYear"];
+                this.columnPeriod = base.Columns["Period"];
                 this.columnLUN = base.Columns["LUN"];
                 this.columnMAR = base.Columns["MAR"];
                 this.columnMIE = base.Columns["MIE"];
@@ -1729,24 +1639,16 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             private void InitClass() {
-                this.columnParentID = new global::System.Data.DataColumn("ParentID", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnParentID);
                 this.columnParentName = new global::System.Data.DataColumn("ParentName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnParentName);
-                this.columnEntityID = new global::System.Data.DataColumn("EntityID", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnEntityID);
+                this.columnGroupName = new global::System.Data.DataColumn("GroupName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnGroupName);
                 this.columnEntityName = new global::System.Data.DataColumn("EntityName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntityName);
                 this.columnEntityDet = new global::System.Data.DataColumn("EntityDet", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntityDet);
-                this.columnMesNo = new global::System.Data.DataColumn("MesNo", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnMesNo);
-                this.columnMesName = new global::System.Data.DataColumn("MesName", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnMesName);
-                this.columnSemMont = new global::System.Data.DataColumn("SemMont", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnSemMont);
-                this.columnSemYear = new global::System.Data.DataColumn("SemYear", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnSemYear);
+                this.columnPeriod = new global::System.Data.DataColumn("Period", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPeriod);
                 this.columnLUN = new global::System.Data.DataColumn("LUN", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnLUN);
                 this.columnMAR = new global::System.Data.DataColumn("MAR", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -1764,8 +1666,10 @@ namespace AppERP.Reports.Estadisticas {
                 this.columnDecimals = new global::System.Data.DataColumn("Decimals", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDecimals);
                 this.columnParentName.MaxLength = 100;
+                this.columnGroupName.MaxLength = 100;
                 this.columnEntityName.MaxLength = 100;
                 this.columnEntityDet.MaxLength = 30;
+                this.columnPeriod.MaxLength = 20;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1899,19 +1803,15 @@ namespace AppERP.Reports.Estadisticas {
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
         public partial class dtDaysDataTable : global::System.Data.TypedTableBase<dtDaysRow> {
             
-            private global::System.Data.DataColumn columnParentID;
-            
             private global::System.Data.DataColumn columnParentName;
             
-            private global::System.Data.DataColumn columnEntityID;
+            private global::System.Data.DataColumn columnGroupName;
             
             private global::System.Data.DataColumn columnEntityName;
             
             private global::System.Data.DataColumn columnEntityDet;
             
-            private global::System.Data.DataColumn columnMesNo;
-            
-            private global::System.Data.DataColumn columnMesName;
+            private global::System.Data.DataColumn columnPeriod;
             
             private global::System.Data.DataColumn columnD01;
             
@@ -2014,14 +1914,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn ParentIDColumn {
-                get {
-                    return this.columnParentID;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn ParentNameColumn {
                 get {
                     return this.columnParentName;
@@ -2030,9 +1922,9 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn EntityIDColumn {
+            public global::System.Data.DataColumn GroupNameColumn {
                 get {
-                    return this.columnEntityID;
+                    return this.columnGroupName;
                 }
             }
             
@@ -2054,17 +1946,9 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn MesNoColumn {
+            public global::System.Data.DataColumn PeriodColumn {
                 get {
-                    return this.columnMesNo;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn MesNameColumn {
-                get {
-                    return this.columnMesName;
+                    return this.columnPeriod;
                 }
             }
             
@@ -2370,13 +2254,11 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtDaysRow AdddtDaysRow(
-                        int ParentID, 
                         string ParentName, 
-                        int EntityID, 
+                        string GroupName, 
                         string EntityName, 
                         string EntityDet, 
-                        int MesNo, 
-                        string MesName, 
+                        string Period, 
                         decimal D01, 
                         decimal D02, 
                         decimal D03, 
@@ -2412,13 +2294,11 @@ namespace AppERP.Reports.Estadisticas {
                         int Decimals) {
                 dtDaysRow rowdtDaysRow = ((dtDaysRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
-                        ParentID,
                         ParentName,
-                        EntityID,
+                        GroupName,
                         EntityName,
                         EntityDet,
-                        MesNo,
-                        MesName,
+                        Period,
                         D01,
                         D02,
                         D03,
@@ -2474,13 +2354,11 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
-                this.columnParentID = base.Columns["ParentID"];
                 this.columnParentName = base.Columns["ParentName"];
-                this.columnEntityID = base.Columns["EntityID"];
+                this.columnGroupName = base.Columns["GroupName"];
                 this.columnEntityName = base.Columns["EntityName"];
                 this.columnEntityDet = base.Columns["EntityDet"];
-                this.columnMesNo = base.Columns["MesNo"];
-                this.columnMesName = base.Columns["MesName"];
+                this.columnPeriod = base.Columns["Period"];
                 this.columnD01 = base.Columns["D01"];
                 this.columnD02 = base.Columns["D02"];
                 this.columnD03 = base.Columns["D03"];
@@ -2519,20 +2397,16 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             private void InitClass() {
-                this.columnParentID = new global::System.Data.DataColumn("ParentID", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnParentID);
                 this.columnParentName = new global::System.Data.DataColumn("ParentName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnParentName);
-                this.columnEntityID = new global::System.Data.DataColumn("EntityID", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnEntityID);
+                this.columnGroupName = new global::System.Data.DataColumn("GroupName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnGroupName);
                 this.columnEntityName = new global::System.Data.DataColumn("EntityName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntityName);
                 this.columnEntityDet = new global::System.Data.DataColumn("EntityDet", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntityDet);
-                this.columnMesNo = new global::System.Data.DataColumn("MesNo", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnMesNo);
-                this.columnMesName = new global::System.Data.DataColumn("MesName", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnMesName);
+                this.columnPeriod = new global::System.Data.DataColumn("Period", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPeriod);
                 this.columnD01 = new global::System.Data.DataColumn("D01", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnD01);
                 this.columnD02 = new global::System.Data.DataColumn("D02", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -2600,8 +2474,10 @@ namespace AppERP.Reports.Estadisticas {
                 this.columnDecimals = new global::System.Data.DataColumn("Decimals", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDecimals);
                 this.columnParentName.MaxLength = 100;
+                this.columnGroupName.MaxLength = 100;
                 this.columnEntityName.MaxLength = 100;
                 this.columnEntityDet.MaxLength = 30;
+                this.columnPeriod.MaxLength = 20;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2735,27 +2611,15 @@ namespace AppERP.Reports.Estadisticas {
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
         public partial class dtHoursDataTable : global::System.Data.TypedTableBase<dtHoursRow> {
             
-            private global::System.Data.DataColumn columnParentID;
-            
             private global::System.Data.DataColumn columnParentName;
             
-            private global::System.Data.DataColumn columnEntityID;
+            private global::System.Data.DataColumn columnGroupName;
             
             private global::System.Data.DataColumn columnEntityName;
             
             private global::System.Data.DataColumn columnEntityDet;
             
-            private global::System.Data.DataColumn columnMesNo;
-            
-            private global::System.Data.DataColumn columnMesName;
-            
-            private global::System.Data.DataColumn columnSemYear;
-            
-            private global::System.Data.DataColumn columnSemMont;
-            
-            private global::System.Data.DataColumn columnDayNo;
-            
-            private global::System.Data.DataColumn columnDayName;
+            private global::System.Data.DataColumn columnPeriod;
             
             private global::System.Data.DataColumn columnH00;
             
@@ -2824,14 +2688,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn ParentIDColumn {
-                get {
-                    return this.columnParentID;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public global::System.Data.DataColumn ParentNameColumn {
                 get {
                     return this.columnParentName;
@@ -2840,9 +2696,9 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn EntityIDColumn {
+            public global::System.Data.DataColumn GroupNameColumn {
                 get {
-                    return this.columnEntityID;
+                    return this.columnGroupName;
                 }
             }
             
@@ -2864,49 +2720,9 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn MesNoColumn {
+            public global::System.Data.DataColumn PeriodColumn {
                 get {
-                    return this.columnMesNo;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn MesNameColumn {
-                get {
-                    return this.columnMesName;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn SemYearColumn {
-                get {
-                    return this.columnSemYear;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn SemMontColumn {
-                get {
-                    return this.columnSemMont;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn DayNoColumn {
-                get {
-                    return this.columnDayNo;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn DayNameColumn {
-                get {
-                    return this.columnDayName;
+                    return this.columnPeriod;
                 }
             }
             
@@ -3076,17 +2892,11 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtHoursRow AdddtHoursRow(
-                        string ParentID, 
                         string ParentName, 
-                        int EntityID, 
+                        string GroupName, 
                         string EntityName, 
                         string EntityDet, 
-                        int MesNo, 
-                        string MesName, 
-                        int SemYear, 
-                        int SemMont, 
-                        int DayNo, 
-                        string DayName, 
+                        string Period, 
                         decimal H00, 
                         decimal H08, 
                         decimal H09, 
@@ -3105,17 +2915,11 @@ namespace AppERP.Reports.Estadisticas {
                         int Decimals) {
                 dtHoursRow rowdtHoursRow = ((dtHoursRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
-                        ParentID,
                         ParentName,
-                        EntityID,
+                        GroupName,
                         EntityName,
                         EntityDet,
-                        MesNo,
-                        MesName,
-                        SemYear,
-                        SemMont,
-                        DayNo,
-                        DayName,
+                        Period,
                         H00,
                         H08,
                         H09,
@@ -3154,17 +2958,11 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
-                this.columnParentID = base.Columns["ParentID"];
                 this.columnParentName = base.Columns["ParentName"];
-                this.columnEntityID = base.Columns["EntityID"];
+                this.columnGroupName = base.Columns["GroupName"];
                 this.columnEntityName = base.Columns["EntityName"];
                 this.columnEntityDet = base.Columns["EntityDet"];
-                this.columnMesNo = base.Columns["MesNo"];
-                this.columnMesName = base.Columns["MesName"];
-                this.columnSemYear = base.Columns["SemYear"];
-                this.columnSemMont = base.Columns["SemMont"];
-                this.columnDayNo = base.Columns["DayNo"];
-                this.columnDayName = base.Columns["DayName"];
+                this.columnPeriod = base.Columns["Period"];
                 this.columnH00 = base.Columns["H00"];
                 this.columnH08 = base.Columns["H08"];
                 this.columnH09 = base.Columns["H09"];
@@ -3186,28 +2984,16 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             private void InitClass() {
-                this.columnParentID = new global::System.Data.DataColumn("ParentID", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnParentID);
                 this.columnParentName = new global::System.Data.DataColumn("ParentName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnParentName);
-                this.columnEntityID = new global::System.Data.DataColumn("EntityID", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnEntityID);
+                this.columnGroupName = new global::System.Data.DataColumn("GroupName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnGroupName);
                 this.columnEntityName = new global::System.Data.DataColumn("EntityName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntityName);
                 this.columnEntityDet = new global::System.Data.DataColumn("EntityDet", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntityDet);
-                this.columnMesNo = new global::System.Data.DataColumn("MesNo", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnMesNo);
-                this.columnMesName = new global::System.Data.DataColumn("MesName", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnMesName);
-                this.columnSemYear = new global::System.Data.DataColumn("SemYear", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnSemYear);
-                this.columnSemMont = new global::System.Data.DataColumn("SemMont", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnSemMont);
-                this.columnDayNo = new global::System.Data.DataColumn("DayNo", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnDayNo);
-                this.columnDayName = new global::System.Data.DataColumn("DayName", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnDayName);
+                this.columnPeriod = new global::System.Data.DataColumn("Period", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPeriod);
                 this.columnH00 = new global::System.Data.DataColumn("H00", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnH00);
                 this.columnH08 = new global::System.Data.DataColumn("H08", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -3241,8 +3027,10 @@ namespace AppERP.Reports.Estadisticas {
                 this.columnDecimals = new global::System.Data.DataColumn("Decimals", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDecimals);
                 this.columnParentName.MaxLength = 100;
+                this.columnGroupName.MaxLength = 100;
                 this.columnEntityName.MaxLength = 100;
                 this.columnEntityDet.MaxLength = 30;
+                this.columnPeriod.MaxLength = 20;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3721,22 +3509,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int ParentID {
-                get {
-                    try {
-                        return ((int)(this[this.tabledtMonthly.ParentIDColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'dtMonthly\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtMonthly.ParentIDColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string ParentName {
                 get {
                     try {
@@ -3753,17 +3525,17 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int EntityID {
+            public string GroupName {
                 get {
                     try {
-                        return ((int)(this[this.tabledtMonthly.EntityIDColumn]));
+                        return ((string)(this[this.tabledtMonthly.GroupNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'dtMonthly\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'GroupName\' in table \'dtMonthly\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtMonthly.EntityIDColumn] = value;
+                    this[this.tabledtMonthly.GroupNameColumn] = value;
                 }
             }
             
@@ -3796,6 +3568,22 @@ namespace AppERP.Reports.Estadisticas {
                 }
                 set {
                     this[this.tabledtMonthly.EntityDetColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Period {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtMonthly.PeriodColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Period\' in table \'dtMonthly\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtMonthly.PeriodColumn] = value;
                 }
             }
             
@@ -4025,18 +3813,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsParentIDNull() {
-                return this.IsNull(this.tabledtMonthly.ParentIDColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetParentIDNull() {
-                this[this.tabledtMonthly.ParentIDColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentNameNull() {
                 return this.IsNull(this.tabledtMonthly.ParentNameColumn);
             }
@@ -4049,14 +3825,14 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsEntityIDNull() {
-                return this.IsNull(this.tabledtMonthly.EntityIDColumn);
+            public bool IsGroupNameNull() {
+                return this.IsNull(this.tabledtMonthly.GroupNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetEntityIDNull() {
-                this[this.tabledtMonthly.EntityIDColumn] = global::System.Convert.DBNull;
+            public void SetGroupNameNull() {
+                this[this.tabledtMonthly.GroupNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4081,6 +3857,18 @@ namespace AppERP.Reports.Estadisticas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetEntityDetNull() {
                 this[this.tabledtMonthly.EntityDetColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsPeriodNull() {
+                return this.IsNull(this.tabledtMonthly.PeriodColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetPeriodNull() {
+                this[this.tabledtMonthly.PeriodColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4268,22 +4056,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int ParentID {
-                get {
-                    try {
-                        return ((int)(this[this.tabledtWeek.ParentIDColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'dtWeek\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtWeek.ParentIDColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string ParentName {
                 get {
                     try {
@@ -4300,17 +4072,17 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int EntityID {
+            public string GroupName {
                 get {
                     try {
-                        return ((int)(this[this.tabledtWeek.EntityIDColumn]));
+                        return ((string)(this[this.tabledtWeek.GroupNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'dtWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'GroupName\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtWeek.EntityIDColumn] = value;
+                    this[this.tabledtWeek.GroupNameColumn] = value;
                 }
             }
             
@@ -4348,33 +4120,17 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int MesNo {
+            public string Period {
                 get {
                     try {
-                        return ((int)(this[this.tabledtWeek.MesNoColumn]));
+                        return ((string)(this[this.tabledtWeek.PeriodColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesNo\' in table \'dtWeek\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'Period\' in table \'dtWeek\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtWeek.MesNoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string MesName {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtWeek.MesNameColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesName\' in table \'dtWeek\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtWeek.MesNameColumn] = value;
+                    this[this.tabledtWeek.PeriodColumn] = value;
                 }
             }
             
@@ -4492,18 +4248,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsParentIDNull() {
-                return this.IsNull(this.tabledtWeek.ParentIDColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetParentIDNull() {
-                this[this.tabledtWeek.ParentIDColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentNameNull() {
                 return this.IsNull(this.tabledtWeek.ParentNameColumn);
             }
@@ -4516,14 +4260,14 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsEntityIDNull() {
-                return this.IsNull(this.tabledtWeek.EntityIDColumn);
+            public bool IsGroupNameNull() {
+                return this.IsNull(this.tabledtWeek.GroupNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetEntityIDNull() {
-                this[this.tabledtWeek.EntityIDColumn] = global::System.Convert.DBNull;
+            public void SetGroupNameNull() {
+                this[this.tabledtWeek.GroupNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4552,26 +4296,14 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsMesNoNull() {
-                return this.IsNull(this.tabledtWeek.MesNoColumn);
+            public bool IsPeriodNull() {
+                return this.IsNull(this.tabledtWeek.PeriodColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetMesNoNull() {
-                this[this.tabledtWeek.MesNoColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsMesNameNull() {
-                return this.IsNull(this.tabledtWeek.MesNameColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetMesNameNull() {
-                this[this.tabledtWeek.MesNameColumn] = global::System.Convert.DBNull;
+            public void SetPeriodNull() {
+                this[this.tabledtWeek.PeriodColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4675,22 +4407,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int ParentID {
-                get {
-                    try {
-                        return ((int)(this[this.tabledtWeed.ParentIDColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'dtWeed\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtWeed.ParentIDColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string ParentName {
                 get {
                     try {
@@ -4707,17 +4423,17 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int EntityID {
+            public string GroupName {
                 get {
                     try {
-                        return ((int)(this[this.tabledtWeed.EntityIDColumn]));
+                        return ((string)(this[this.tabledtWeed.GroupNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'dtWeed\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'GroupName\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtWeed.EntityIDColumn] = value;
+                    this[this.tabledtWeed.GroupNameColumn] = value;
                 }
             }
             
@@ -4755,65 +4471,17 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int MesNo {
+            public string Period {
                 get {
                     try {
-                        return ((int)(this[this.tabledtWeed.MesNoColumn]));
+                        return ((string)(this[this.tabledtWeed.PeriodColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesNo\' in table \'dtWeed\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'Period\' in table \'dtWeed\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtWeed.MesNoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string MesName {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtWeed.MesNameColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesName\' in table \'dtWeed\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtWeed.MesNameColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int SemMont {
-                get {
-                    try {
-                        return ((int)(this[this.tabledtWeed.SemMontColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'SemMont\' in table \'dtWeed\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtWeed.SemMontColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int SemYear {
-                get {
-                    try {
-                        return ((int)(this[this.tabledtWeed.SemYearColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'SemYear\' in table \'dtWeed\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtWeed.SemYearColumn] = value;
+                    this[this.tabledtWeed.PeriodColumn] = value;
                 }
             }
             
@@ -4947,18 +4615,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsParentIDNull() {
-                return this.IsNull(this.tabledtWeed.ParentIDColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetParentIDNull() {
-                this[this.tabledtWeed.ParentIDColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentNameNull() {
                 return this.IsNull(this.tabledtWeed.ParentNameColumn);
             }
@@ -4971,14 +4627,14 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsEntityIDNull() {
-                return this.IsNull(this.tabledtWeed.EntityIDColumn);
+            public bool IsGroupNameNull() {
+                return this.IsNull(this.tabledtWeed.GroupNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetEntityIDNull() {
-                this[this.tabledtWeed.EntityIDColumn] = global::System.Convert.DBNull;
+            public void SetGroupNameNull() {
+                this[this.tabledtWeed.GroupNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -5007,50 +4663,14 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsMesNoNull() {
-                return this.IsNull(this.tabledtWeed.MesNoColumn);
+            public bool IsPeriodNull() {
+                return this.IsNull(this.tabledtWeed.PeriodColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetMesNoNull() {
-                this[this.tabledtWeed.MesNoColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsMesNameNull() {
-                return this.IsNull(this.tabledtWeed.MesNameColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetMesNameNull() {
-                this[this.tabledtWeed.MesNameColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsSemMontNull() {
-                return this.IsNull(this.tabledtWeed.SemMontColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetSemMontNull() {
-                this[this.tabledtWeed.SemMontColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsSemYearNull() {
-                return this.IsNull(this.tabledtWeed.SemYearColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetSemYearNull() {
-                this[this.tabledtWeed.SemYearColumn] = global::System.Convert.DBNull;
+            public void SetPeriodNull() {
+                this[this.tabledtWeed.PeriodColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -5166,22 +4786,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int ParentID {
-                get {
-                    try {
-                        return ((int)(this[this.tabledtDays.ParentIDColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'dtDays\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtDays.ParentIDColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string ParentName {
                 get {
                     try {
@@ -5198,17 +4802,17 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int EntityID {
+            public string GroupName {
                 get {
                     try {
-                        return ((int)(this[this.tabledtDays.EntityIDColumn]));
+                        return ((string)(this[this.tabledtDays.GroupNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'dtDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'GroupName\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtDays.EntityIDColumn] = value;
+                    this[this.tabledtDays.GroupNameColumn] = value;
                 }
             }
             
@@ -5246,33 +4850,17 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int MesNo {
+            public string Period {
                 get {
                     try {
-                        return ((int)(this[this.tabledtDays.MesNoColumn]));
+                        return ((string)(this[this.tabledtDays.PeriodColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesNo\' in table \'dtDays\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'Period\' in table \'dtDays\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtDays.MesNoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string MesName {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtDays.MesNameColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesName\' in table \'dtDays\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtDays.MesNameColumn] = value;
+                    this[this.tabledtDays.PeriodColumn] = value;
                 }
             }
             
@@ -5806,18 +5394,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsParentIDNull() {
-                return this.IsNull(this.tabledtDays.ParentIDColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetParentIDNull() {
-                this[this.tabledtDays.ParentIDColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentNameNull() {
                 return this.IsNull(this.tabledtDays.ParentNameColumn);
             }
@@ -5830,14 +5406,14 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsEntityIDNull() {
-                return this.IsNull(this.tabledtDays.EntityIDColumn);
+            public bool IsGroupNameNull() {
+                return this.IsNull(this.tabledtDays.GroupNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetEntityIDNull() {
-                this[this.tabledtDays.EntityIDColumn] = global::System.Convert.DBNull;
+            public void SetGroupNameNull() {
+                this[this.tabledtDays.GroupNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -5866,26 +5442,14 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsMesNoNull() {
-                return this.IsNull(this.tabledtDays.MesNoColumn);
+            public bool IsPeriodNull() {
+                return this.IsNull(this.tabledtDays.PeriodColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetMesNoNull() {
-                this[this.tabledtDays.MesNoColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsMesNameNull() {
-                return this.IsNull(this.tabledtDays.MesNameColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetMesNameNull() {
-                this[this.tabledtDays.MesNameColumn] = global::System.Convert.DBNull;
+            public void SetPeriodNull() {
+                this[this.tabledtDays.PeriodColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -6301,22 +5865,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string ParentID {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtHours.ParentIDColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ParentID\' in table \'dtHours\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtHours.ParentIDColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string ParentName {
                 get {
                     try {
@@ -6333,17 +5881,17 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int EntityID {
+            public string GroupName {
                 get {
                     try {
-                        return ((int)(this[this.tabledtHours.EntityIDColumn]));
+                        return ((string)(this[this.tabledtHours.GroupNameColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'EntityID\' in table \'dtHours\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'GroupName\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtHours.EntityIDColumn] = value;
+                    this[this.tabledtHours.GroupNameColumn] = value;
                 }
             }
             
@@ -6381,97 +5929,17 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int MesNo {
+            public string Period {
                 get {
                     try {
-                        return ((int)(this[this.tabledtHours.MesNoColumn]));
+                        return ((string)(this[this.tabledtHours.PeriodColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesNo\' in table \'dtHours\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'Period\' in table \'dtHours\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtHours.MesNoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string MesName {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtHours.MesNameColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'MesName\' in table \'dtHours\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtHours.MesNameColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int SemYear {
-                get {
-                    try {
-                        return ((int)(this[this.tabledtHours.SemYearColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'SemYear\' in table \'dtHours\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtHours.SemYearColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int SemMont {
-                get {
-                    try {
-                        return ((int)(this[this.tabledtHours.SemMontColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'SemMont\' in table \'dtHours\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtHours.SemMontColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int DayNo {
-                get {
-                    try {
-                        return ((int)(this[this.tabledtHours.DayNoColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DayNo\' in table \'dtHours\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtHours.DayNoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public string DayName {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtHours.DayNameColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DayName\' in table \'dtHours\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtHours.DayNameColumn] = value;
+                    this[this.tabledtHours.PeriodColumn] = value;
                 }
             }
             
@@ -6733,18 +6201,6 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsParentIDNull() {
-                return this.IsNull(this.tabledtHours.ParentIDColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetParentIDNull() {
-                this[this.tabledtHours.ParentIDColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsParentNameNull() {
                 return this.IsNull(this.tabledtHours.ParentNameColumn);
             }
@@ -6757,14 +6213,14 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsEntityIDNull() {
-                return this.IsNull(this.tabledtHours.EntityIDColumn);
+            public bool IsGroupNameNull() {
+                return this.IsNull(this.tabledtHours.GroupNameColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetEntityIDNull() {
-                this[this.tabledtHours.EntityIDColumn] = global::System.Convert.DBNull;
+            public void SetGroupNameNull() {
+                this[this.tabledtHours.GroupNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -6793,74 +6249,14 @@ namespace AppERP.Reports.Estadisticas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsMesNoNull() {
-                return this.IsNull(this.tabledtHours.MesNoColumn);
+            public bool IsPeriodNull() {
+                return this.IsNull(this.tabledtHours.PeriodColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetMesNoNull() {
-                this[this.tabledtHours.MesNoColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsMesNameNull() {
-                return this.IsNull(this.tabledtHours.MesNameColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetMesNameNull() {
-                this[this.tabledtHours.MesNameColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsSemYearNull() {
-                return this.IsNull(this.tabledtHours.SemYearColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetSemYearNull() {
-                this[this.tabledtHours.SemYearColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsSemMontNull() {
-                return this.IsNull(this.tabledtHours.SemMontColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetSemMontNull() {
-                this[this.tabledtHours.SemMontColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsDayNoNull() {
-                return this.IsNull(this.tabledtHours.DayNoColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetDayNoNull() {
-                this[this.tabledtHours.DayNoColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsDayNameNull() {
-                return this.IsNull(this.tabledtHours.DayNameColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetDayNameNull() {
-                this[this.tabledtHours.DayNameColumn] = global::System.Convert.DBNull;
+            public void SetPeriodNull() {
+                this[this.tabledtHours.PeriodColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

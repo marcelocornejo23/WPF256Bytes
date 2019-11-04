@@ -22,7 +22,6 @@ namespace EdlDRO
         public int DrugID { get; set; }
         public int PTypeID { get; set; }
         public int CTempID { get; set; }
-        public int GroupID { get; set; }
     }
     #endregion
 

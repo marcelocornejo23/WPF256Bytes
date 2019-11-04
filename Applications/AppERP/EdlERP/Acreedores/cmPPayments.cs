@@ -9,11 +9,55 @@ namespace EdlERP.Acreedores
     #region rfPayment
     public class rfPayment : Edl256.cmReps
     {
-        public int SupplierID { get; set; }
-        public int GroupID { get; set; }
-        public int InvTypeID { get; set; }
-        public int SuppTypeID { get; set; }
-        public int ProvinceID { get; set; }
+        #region Fields
+        private int _supplierid;
+        private int _invtypeid;
+        private int _supptypeid;
+        private int _provinceid;
+        #endregion
+
+        #region Properties
+        public int SupplierID
+        {
+            get { return _supplierid; }
+            set
+            {
+                _supplierid = value;
+                RaisePropertyChanged("SupplierID");
+                IsParamsChanged = true;
+            }
+        }
+        public int InvTypeID
+        {
+            get { return _invtypeid; }
+            set
+            {
+                _invtypeid = value;
+                RaisePropertyChanged("InvTypeID");
+                IsParamsChanged = true;
+            }
+        }
+        public int SuppTypeID
+        {
+            get { return _supptypeid; }
+            set
+            {
+                _supptypeid = value;
+                RaisePropertyChanged("SuppTypeID");
+                IsParamsChanged = true;
+            }
+        }
+        public int ProvinceID
+        {
+            get { return _provinceid; }
+            set
+            {
+                _provinceid = value;
+                RaisePropertyChanged("ProvinceID");
+                IsParamsChanged = true;
+            }
+        }
+        #endregion
     }
     #endregion
 

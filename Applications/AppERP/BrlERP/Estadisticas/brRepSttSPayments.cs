@@ -74,6 +74,7 @@ namespace BrlERP.Estadisticas
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.YeaNum = Bdl256.fnHelper.ConvertToInt32(dr["YeaNum"]);
                     oEntity.ENE = Bdl256.fnHelper.ConvertToDecimal(dr["ENE"]);
                     oEntity.FEB = Bdl256.fnHelper.ConvertToDecimal(dr["FEB"]);
                     oEntity.MAR = Bdl256.fnHelper.ConvertToDecimal(dr["MAR"]);
@@ -123,6 +124,8 @@ namespace BrlERP.Estadisticas
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.YeaNum = Bdl256.fnHelper.ConvertToInt32(dr["YeaNum"]);
+                    oEntity.MesNum = Bdl256.fnHelper.ConvertToInt32(dr["MesNum"]);
                     oEntity.S01 = Bdl256.fnHelper.ConvertToDecimal(dr["S01"]);
                     oEntity.S02 = Bdl256.fnHelper.ConvertToDecimal(dr["S02"]);
                     oEntity.S03 = Bdl256.fnHelper.ConvertToDecimal(dr["S03"]);
@@ -165,6 +168,9 @@ namespace BrlERP.Estadisticas
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.YeaNum= Bdl256.fnHelper.ConvertToInt32(dr["YeaNum"]);
+                    oEntity.MesNum = Bdl256.fnHelper.ConvertToInt32(dr["MesNum"]);
+                    oEntity.SemNum = Bdl256.fnHelper.ConvertToInt32(dr["SemNum"]);
                     oEntity.LUN = Bdl256.fnHelper.ConvertToDecimal(dr["LUN"]);
                     oEntity.MAR = Bdl256.fnHelper.ConvertToDecimal(dr["MAR"]);
                     oEntity.MIE = Bdl256.fnHelper.ConvertToDecimal(dr["MIE"]);
@@ -208,6 +214,8 @@ namespace BrlERP.Estadisticas
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.YeaNum = Bdl256.fnHelper.ConvertToInt32(dr["YeaNum"]);
+                    oEntity.MesNum = Bdl256.fnHelper.ConvertToInt32(dr["MesNum"]);
                     oEntity.D01 = Bdl256.fnHelper.ConvertToDecimal(dr["D01"]);
                     oEntity.D02 = Bdl256.fnHelper.ConvertToDecimal(dr["D02"]);
                     oEntity.D03 = Bdl256.fnHelper.ConvertToDecimal(dr["D03"]);

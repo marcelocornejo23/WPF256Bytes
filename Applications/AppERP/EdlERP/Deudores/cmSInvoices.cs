@@ -614,26 +614,154 @@ namespace EdlERP.Deudores
     #region rfInvoice
     public class rfInvoice : Edl256.cmReps
     {
-        public int CustomerID { get; set; }
-        public int InvTypeID { get; set; }
-        public int SPersonID { get; set; }
-        public int GroupID { get; set; }
-        public int CustTypeID { get; set; }
-        public int ProvinceID { get; set; }
-        public string Doc { get; set; }
+        #region Fields
+        private int _customerid;
+        private int _invtypeid;
+        private int _spersonid;
+        private int _custtypeid;
+        private int _provinceid;
+        private string _doc;
+        #endregion
+
+        #region Properties
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set
+            {
+                _customerid = value;
+                RaisePropertyChanged("CustomerID");
+                IsParamsChanged = true;
+            }
+        }
+        public int InvTypeID
+        {
+            get { return _invtypeid; }
+            set
+            {
+                _invtypeid = value;
+                RaisePropertyChanged("InvTypeID");
+                IsParamsChanged = true;
+            }
+        }
+        public int SPersonID
+        {
+            get { return _spersonid; }
+            set
+            {
+                _spersonid = value;
+                RaisePropertyChanged("SPersonID");
+                IsParamsChanged = true;
+            }
+        }
+        public int CustTypeID
+        {
+            get { return _custtypeid; }
+            set
+            {
+                _custtypeid = value;
+                RaisePropertyChanged("CustTypeID");
+                IsParamsChanged = true;
+            }
+        }
+        public int ProvinceID
+        {
+            get { return _provinceid; }
+            set
+            {
+                _provinceid = value;
+                RaisePropertyChanged("ProvinceID");
+                IsParamsChanged = true;
+            }
+        }
+        public string Doc
+        {
+            get { return _doc; }
+            set
+            {
+                _doc = value;
+                RaisePropertyChanged("Doc");
+                IsParamsChanged = true;
+            }
+        }
+        #endregion
     }
     #endregion
 
     #region rdInvoice
     public class rdInvoice : Edl256.cmReps
     {
-        public int CustomerID { get; set; }
-        public int InvTypeID { get; set; }
-        public int SPersonID { get; set; }
-        public int GroupID { get; set; }
-        public int CustTypeID { get; set; }
-        public int ProvinceID { get; set; }
-        public string Doc { get; set; }
+        #region Fields
+        private int _customerid;
+        private int _invtypeid;
+        private int _spersonid;
+        private int _custtypeid;
+        private int _provinceid;
+        private string _doc;
+        #endregion
+
+        #region Properties
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set
+            {
+                _customerid = value;
+                RaisePropertyChanged("CustomerID");
+                IsParamsChanged = true;
+            }
+        }
+        public int InvTypeID
+        {
+            get { return _invtypeid; }
+            set
+            {
+                _invtypeid = value;
+                RaisePropertyChanged("InvTypeID");
+                IsParamsChanged = true;
+            }
+        }
+        public int SPersonID
+        {
+            get { return _spersonid; }
+            set
+            {
+                _spersonid = value;
+                RaisePropertyChanged("SPersonID");
+                IsParamsChanged = true;
+            }
+        }
+        public int CustTypeID
+        {
+            get { return _custtypeid; }
+            set
+            {
+                _custtypeid = value;
+                RaisePropertyChanged("CustTypeID");
+                IsParamsChanged = true;
+            }
+        }
+        public int ProvinceID
+        {
+            get { return _provinceid; }
+            set
+            {
+                _provinceid = value;
+                RaisePropertyChanged("ProvinceID");
+                IsParamsChanged = true;
+            }
+        }
+        public string Doc
+        {
+            get { return _doc; }
+            set
+            {
+                _doc = value;
+                RaisePropertyChanged("Doc");
+                IsParamsChanged = true;
+            }
+        }
+        #endregion
 
         private bool _copie1;
         public bool Copie1

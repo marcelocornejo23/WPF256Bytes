@@ -142,6 +142,53 @@ namespace Edl256
         }
         #endregion
 
+        #region GetMes
+        public static string GetMes(int Mes)
+        {
+            string RetVal = "";
+            switch(Mes)
+            {
+                case 1:
+                    RetVal = "ENE";
+                    break;
+                case 2:
+                    RetVal = "FEB";
+                    break;
+                case 3:
+                    RetVal = "MAR";
+                    break;
+                case 4:
+                    RetVal = "ABR";
+                    break;
+                case 5:
+                    RetVal = "MAY";
+                    break;
+                case 6:
+                    RetVal = "JUN";
+                    break;
+                case 7:
+                    RetVal = "JUL";
+                    break;
+                case 8:
+                    RetVal = "AGO";
+                    break;
+                case 9:
+                    RetVal = "SEP";
+                    break;
+                case 10:
+                    RetVal = "OCT";
+                    break;
+                case 11:
+                    RetVal = "NOV";
+                    break;
+                case 12:
+                    RetVal = "DIC";
+                    break;
+            }
+            return RetVal;
+        }
+        #endregion
+
         #region GS1Code
         public static string GS1Code(string TraceCode, int SerieLength = 0, int BatchLength = 0)
         {
