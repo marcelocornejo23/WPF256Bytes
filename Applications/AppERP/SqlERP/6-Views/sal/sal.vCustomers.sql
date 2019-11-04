@@ -54,12 +54,15 @@ As
 		Discount1=isnull(z.Discount1,0),Discount2=isnull(z.Discount2,0),
 		DiscountG=isnull(z.DiscountG,0),FDiscount=isnull(z.FDiscount,0),
 		AccDeuID=isnull(z.AccDeuID,''),AccDeuName=isnull(z.AccDeuName,''),
-		AccAcrID=isnull(z.AccAcrID,''),AccAcrName=isnull(z.AccAcrName,''),
+		AccAcrID=case when isnull(z.AccAcrID,'')<>'' then isnull(z.AccAcrID,'') else isnull(w.AccVtaID,'') end,
+		AccAcrName=case when isnull(z.AccAcrID,'')<>'' then isnull(z.AccAcrName,'') else isnull(x.Name,'') end,
 		SPersonID=isnull(z.SPersonID,0),PerSale=isnull(z.PerSale,0),PerPaid=isnull(z.PerPaid,0)
 		From [sal].[Customers] a
 		Left Outer Join [gen].[vCities] b On a.CityID=b.CityID
 		Left Outer Join [sal].[Customers] c On a.CustPayID=c.CustomerID 
 		Left Outer Join [acc].[Iva] d On a.IvaID=d.IvaID
+		Left Outer Join [acc].[ParIngBrutos] w On b.ProvinceID=w.ProvinceID
+		Left Outer Join [acc].[Accounts] x On w.AccVtaID=x.AccountID
 		Left Outer Join [sal].[vFacTypesDef] y On a.CustomerID=y.EntityID
 		Left Outer Join [sal].[vFacTypesEnt] z On y.EntityID=z.EntityID 
 			and y.FacTypeID=z.FacTypeID and y.Description=z.Description

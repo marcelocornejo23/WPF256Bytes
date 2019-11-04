@@ -28,9 +28,9 @@ Begin
 		Left Outer Join [acc].[Taxes] d On c.TaxID=d.TaxID
 		Left Outer Join [acc].[Accounts] e On d.AccountID=e.AccountID
 		Left Outer Join [acc].[SubDialy] f On f.SubDiaID=3
-		Left Outer Join [sal].[FacTypes] g On a.FacTypeID=g.FacTypeID
+		--Left Outer Join [sal].[FacTypes] g On a.FacTypeID=g.FacTypeID
 		Left Outer Join [acc].[Accounts] h On case when a.DocTypeID=2 then 
-			(Select AccCheID From [dbo].[Parameters]) else g.AccAcrID end=h.AccountID
+			(Select AccCheID From [dbo].[Parameters]) else b.AccAcrID end=h.AccountID
 		Where (@SubDiaID=3 or @SubDiaID=0) and
 			a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 	End Try
