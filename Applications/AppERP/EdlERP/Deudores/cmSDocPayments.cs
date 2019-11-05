@@ -172,7 +172,7 @@ namespace EdlERP.Deudores
             foreach (EdlERP.Finanzas.dgTaxesBook item in TaxesBook.Where(x => x.TaxTypeID == 9 || x.TaxTypeID == 10).ToList())
             {
                 int docpto = 0;
-                Int64 docnum = 0;
+                string docnum = "";
                 foreach (EdlERP.Finanzas.dgRetencionesAct iter in RetAct.Where(x => x.TaxID == item.TaxID))
                 {
                     docpto = iter.DocPto;
@@ -260,6 +260,25 @@ namespace EdlERP.Deudores
             if (DiscFinc != null) DiscFinc.Clear();
             if (Retenciones != null) Retenciones.Clear();
             if (OtrosConceptos != null) OtrosConceptos.Clear();
+        }
+        #endregion
+
+        #region DuplicateItemList
+        public override void DuplicateItemList(Edl256.dgRow oRow)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgRetencionesAct":
+                    EdlERP.Finanzas.dgRetencionesAct obj = new EdlERP.Finanzas.dgRetencionesAct();
+                    Edl256.InpcHelper.CopyObject((EdlERP.Finanzas.dgRetencionesAct)oRow, obj);
+                    obj.DocID = 0;
+                    obj.DocPto = 0;
+                    obj.DocNum = "";
+                    obj.Amount = 0;
+                    Retenciones.Add(obj);
+                    break;
+            }
         }
         #endregion
 

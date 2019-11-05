@@ -1206,7 +1206,10 @@ namespace Wpf256.CustomControls
                     }
                 }
             }
-            catch { }
+            catch (Exception e)
+            {
+                string pupo = e.Message;
+            }
         }
         #endregion
     }

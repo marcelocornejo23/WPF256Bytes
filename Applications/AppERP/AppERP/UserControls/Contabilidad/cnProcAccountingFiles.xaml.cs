@@ -352,7 +352,7 @@ namespace AppERP
                     dt.AdddtSircar1RetRow(Renglon,
                         ComprobanteOrigen,
                         ComprobanteTipo,
-                         Edl256.Helper.StrZero(item.CerPto, 4) + Edl256.Helper.StrZero(item.CerNum, 8),
+                         Edl256.Helper.StrZero(item.CerPto, 4) + Edl256.Helper.StrZero(Convert.ToInt32(item.CerNum), 8),
                          item.Cuit,
                          item.DocDate,
                          item.AmountGrav,
@@ -393,7 +393,7 @@ namespace AppERP
                     int ComprobanteOrigen = 1;  // 1-generado por software propio, 2-generado por sircar
                     int ComprobanteTipo = 1; // 1-comprobante de retencion, 2-comprobante de anulacion de retencion
                     int TipoOperacion = oFile.GetTipoOperacion(item.AfipCode, item.IngBTypeID);
-                    string ConstanciaNumero = Edl256.Helper.StrZero(item.CerPto, 6) + Edl256.Helper.StrZero(item.CerNum, 8);
+                    string ConstanciaNumero = Edl256.Helper.StrZero(item.CerPto, 6) + Edl256.Helper.StrZero(Convert.ToInt32(item.CerNum), 8);
                     string ConstanciaOriginal = Edl256.Helper.StrZero(0, 14);
                     dt.AdddtSircar2RetRow(Renglon,
                         ComprobanteOrigen,
@@ -489,8 +489,8 @@ namespace AppERP
                     dt.AdddtSifereRetRow(item.AfipCode.Trim().PadLeft(3),
                         item.Cuit.Substring(0, 2) + "-" + item.Cuit.Substring(2, 8) + "-" + item.Cuit.Substring(10, 1),
                         item.DocDate,
-                        item.CerNum != 0 ? item.CerPto : item.DocPto,
-                        item.CerNum != 0 ? item.CerNum : item.DocNum,
+                        Convert.ToInt32(item.CerNum) != 0 ? item.CerPto : item.DocPto,
+                        Convert.ToInt32(item.CerNum) != 0 ? item.CerNum : item.DocNum.ToString(),
                         ComprobanteTipo,
                         ComprobanteLetra,
                         ComprobanteOriginal,
@@ -586,7 +586,7 @@ namespace AppERP
                     dt.AdddtSiagerRetRow(TipoAgente,
                         MotivoMovimiento,
                         item.Cuit,
-                        Edl256.Helper.StrZero(item.CerPto, 4) + Edl256.Helper.StrZero(item.CerNum, 8),
+                        Edl256.Helper.StrZero(item.CerPto, 4) + Edl256.Helper.StrZero(Convert.ToInt32(item.CerNum), 8),
                         item.DocDate,
                         item.DocDate,
                         ComprobanteTipo.PadRight(6),
@@ -653,7 +653,7 @@ namespace AppERP
                         FechaBoletin,
                         DocumentoTipo,
                         DocumentoNumero,
-                        Edl256.Helper.StrZero(item.CerPto, 6) + Edl256.Helper.StrZero(item.CerNum, 8));
+                        Edl256.Helper.StrZero(item.CerPto, 6) + Edl256.Helper.StrZero(Convert.ToInt32(item.CerNum), 8));
                     Index++;
                     pgpUpdate(Index);
                 }

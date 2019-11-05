@@ -36,7 +36,7 @@ namespace Edl256
         public static string GetMonthShortName(int Month)
         {
             string RetVal = "";
-            switch(Month)
+            switch (Month)
             {
                 case 1:
                     RetVal = "ENE";
@@ -146,7 +146,7 @@ namespace Edl256
         public static string GetMes(int Mes)
         {
             string RetVal = "";
-            switch(Mes)
+            switch (Mes)
             {
                 case 1:
                     RetVal = "ENE";
@@ -709,7 +709,9 @@ namespace Edl256
             var propInfo = objSource.GetType().GetProperties();
             foreach (var item in propInfo)
             {
-                if (item.CanWrite)
+                // tuve que excluir la propiedad item porque si duplico un registro 
+                // me da un error "ambiguos match found"
+                if (item.CanWrite && item.Name != "Item") 
                 {
                     objTarget.GetType().GetProperty(item.Name).SetValue(objTarget, item.GetValue(objSource, null), null);
                 }

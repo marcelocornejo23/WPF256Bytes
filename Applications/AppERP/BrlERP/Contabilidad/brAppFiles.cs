@@ -152,7 +152,7 @@ namespace BrlERP.Contabilidad
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
                     oEntity.CerPto = Bdl256.fnHelper.ConvertToInt32(dr["CerPto"]);
-                    oEntity.CerNum = Bdl256.fnHelper.ConvertToInt32(dr["CerNum"]);
+                    oEntity.CerNum = dr["CerNum"].ToString().Trim();
                     oCollection.Add(oEntity);
                 }
             }
@@ -195,7 +195,7 @@ namespace BrlERP.Contabilidad
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
                     oEntity.CerPto = Bdl256.fnHelper.ConvertToInt32(dr["CerPto"]);
-                    oEntity.CerNum = Bdl256.fnHelper.ConvertToInt32(dr["CerNum"]);
+                    oEntity.CerNum = Bdl256.fnHelper.ConvertToInt32(dr["CerNum"]).ToString();
                     oCollection.Add(oEntity);
                 }
             }
@@ -239,7 +239,7 @@ namespace BrlERP.Contabilidad
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
                     oEntity.CerPto = Bdl256.fnHelper.ConvertToInt32(dr["CerPto"]);
-                    oEntity.CerNum = Bdl256.fnHelper.ConvertToInt32(dr["CerNum"]);
+                    oEntity.CerNum = Bdl256.fnHelper.ConvertToInt32(dr["CerNum"]).ToString();
                     oCollection.Add(oEntity);
                 }
             }

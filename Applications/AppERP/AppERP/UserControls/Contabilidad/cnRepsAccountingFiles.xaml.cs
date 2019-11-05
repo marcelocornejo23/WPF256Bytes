@@ -57,7 +57,7 @@ namespace AppERP
                     Index++;
                     dt.AdddtReporteRow(Index, item.Aplicativo.ToUpper(), item.Periodo, item.AfipCode, item.DocDate,
                         item.Doc + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 4) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
-                        item.Cuit, Wpf256.BaseHelper.StrZero(item.CerPto, 4, true) + Wpf256.BaseHelper.StrZero(item.CerNum, 15, true),
+                        item.Cuit, Wpf256.BaseHelper.StrZero(item.CerPto, 4, true) + item.CerNum,
                         item.AsoDoc + item.AsoLet + Wpf256.BaseHelper.StrZero(item.AsoPto, 4, true) + Wpf256.BaseHelper.StrZero(item.AsoNum, 8, true),
                         item.AmountGrav, item.Tasa, item.AmountTax);
                 }

@@ -126,7 +126,7 @@ namespace EdlERP.Contabilidad
         private int _asopto;
         private int _asonum;
         private int _cerpto;
-        private int _cernum;
+        private string _cernum;
         private decimal _perexclusion;
 
         public string FileTypeName
@@ -318,7 +318,7 @@ namespace EdlERP.Contabilidad
             get { return _cerpto; }
             set { _cerpto = value; RaisePropertyChanged("CerPto"); }
         }
-        public int CerNum
+        public string CerNum
         {
             get { return _cernum; }
             set { _cernum = value; RaisePropertyChanged("CerNum"); }

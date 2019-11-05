@@ -126,7 +126,7 @@ namespace BrlERP.Deudores
                     oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
-                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.DocNum = dr["DocNum"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.ShortName));

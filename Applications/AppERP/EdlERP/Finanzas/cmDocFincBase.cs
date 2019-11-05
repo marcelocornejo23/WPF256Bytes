@@ -883,9 +883,14 @@ namespace EdlERP.Finanzas
     public class dgRetencionesAct : dgTaxesBook
     {
         private int _docpto;
-        private Int64 _docnum;
+        private string _docnum;
+        private string _cuit;
 
-        public string Cuit;
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
 
         #region Validation Unique
         public int DocPto
@@ -898,7 +903,7 @@ namespace EdlERP.Finanzas
                 RaisePropertyChanged("UniqueID");
             }
         }
-        public Int64 DocNum
+        public string DocNum
         {
             get { return _docnum; }
             set
@@ -928,7 +933,7 @@ namespace EdlERP.Finanzas
                         ErrorMsg = "DEBE INGRESARSE EL TIPO DE IMPUESTO";
                     break;
                 case "DocNum":
-                    if (DocNum == 0 & Amount > 0)
+                    if ((String.IsNullOrEmpty(DocNum) || DocNum=="0") & Amount > 0)
                         ErrorMsg = "DEBE INGRESAR EL NUMERO DE COMPROBANTE";
                     break;
                 case "AmountTax":
