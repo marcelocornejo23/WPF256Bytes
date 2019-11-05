@@ -17,19 +17,7 @@ namespace DalERP.Acreedores
             DataTable dt = new DataTable();
             try
             {
-                string SpName = "";
-                switch (Report)
-                {
-                    case 1:
-                        SpName = "[pur].[uspRepPaymentsDet]";
-                        break;
-                    case 2:
-                        SpName = "[pur].[uspRepPaymentsSum]";
-                        break;
-                    case 3:
-                        SpName = "[pur].[uspRepPaymentsMen]";
-                        break;
-                }
+                string SpName = "[pur].[uspRepPaymentsDet]";
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
                 SqlCommand oCmd = new SqlCommand(SpName, oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();

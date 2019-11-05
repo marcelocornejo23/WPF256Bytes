@@ -717,9 +717,6 @@
     <None Include="8-Stored Procedures\pur\pur.spRepAccounts.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\pur\pur.spRepPayments.sql" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="8-Stored Procedures\sal\sal.spAccRel.sql" />
   </ItemGroup>
   <ItemGroup>
