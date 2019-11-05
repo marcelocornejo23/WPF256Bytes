@@ -742,7 +742,7 @@
     <None Include="8-Stored Procedures\fin\fin.spRepDocs.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\fin\fin.spRepTransTBook.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spRepTransBook.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="6-Views\fin\fin.vBankStatements.sql" />
