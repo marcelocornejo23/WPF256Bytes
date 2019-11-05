@@ -32,7 +32,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>270</ApplicationRevision>
+    <ApplicationRevision>271</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>

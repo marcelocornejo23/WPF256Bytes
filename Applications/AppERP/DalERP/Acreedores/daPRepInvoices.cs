@@ -23,12 +23,6 @@ namespace DalERP.Acreedores
                     case 1:
                         SpName = "[pur].[uspRepInvoicesDet]";
                         break;
-                    case 2:
-                        SpName = "[pur].[uspRepInvoicesSum]";
-                        break;
-                    case 3:
-                        SpName = "[pur].[uspRepInvoicesMen]";
-                        break;
                 }
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
                 SqlCommand oCmd = new SqlCommand(SpName, oCon);
