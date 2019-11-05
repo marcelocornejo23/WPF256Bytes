@@ -51,6 +51,7 @@
     <Compile Include="Estadisticas\cmSttAcreedores.cs" />
     <Compile Include="Estadisticas\cmSttRepBase.cs" />
     <Compile Include="Estadisticas\cmSttDeudores.cs" />
+    <Compile Include="Finanzas\cmRepsTransfers.cs" />
     <Compile Include="General\cmFacTypesEntGen.cs" />
     <Compile Include="Acreedores\cmPPayments.cs" />
     <Compile Include="Acreedores\cmPDocPayments.cs" />
@@ -123,7 +124,7 @@
     <Compile Include="Finanzas\cmCash.cs" />
     <Compile Include="Finanzas\cmCashBook.cs" />
     <Compile Include="Finanzas\cmCheckPBook.cs" />
-    <Compile Include="Finanzas\cmChecks.cs" />
+    <Compile Include="Finanzas\cmRepsChecks.cs" />
     <Compile Include="Finanzas\cmChecksBook.cs" />
     <Compile Include="Finanzas\cmCheckTBook.cs" />
     <Compile Include="Finanzas\cmCurrencies.cs" />

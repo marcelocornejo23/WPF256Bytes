@@ -7,7 +7,7 @@ using System.Data.SqlClient;
 
 namespace DalERP
 {
-    public class daChecksRep
+    public class daRepChecks
     {
         #region RepCheckPBook
         public DataTable RepCheckPBook(int BankID,

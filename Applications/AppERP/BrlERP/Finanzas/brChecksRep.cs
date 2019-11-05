@@ -17,7 +17,7 @@ namespace BrlERP
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
-                DalERP.daChecksRep oDal = new DalERP.daChecksRep();
+                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
                 DataTable dt = oDal.RepCheckPBook(BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -51,7 +51,7 @@ namespace BrlERP
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
-                DalERP.daChecksRep oDal = new DalERP.daChecksRep();
+                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
                 DataTable dt = oDal.RepCheckPSupp(SupplierID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -89,7 +89,7 @@ namespace BrlERP
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
-                DalERP.daChecksRep oDal = new DalERP.daChecksRep();
+                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
                 DataTable dt = oDal.RepCheckPCust(CustomerID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -127,7 +127,7 @@ namespace BrlERP
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
-                DalERP.daChecksRep oDal = new DalERP.daChecksRep();
+                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
                 DataTable dt = oDal.RepCheckPVarE(
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -162,7 +162,7 @@ namespace BrlERP
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
-                DalERP.daChecksRep oDal = new DalERP.daChecksRep();
+                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
                 DataTable dt = oDal.RepCheckPVarI(
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -197,7 +197,7 @@ namespace BrlERP
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
-                DalERP.daChecksRep oDal = new DalERP.daChecksRep();
+                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
                 DataTable dt = oDal.RepCheckDepos(BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -235,7 +235,7 @@ namespace BrlERP
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
-                DalERP.daChecksRep oDal = new DalERP.daChecksRep();
+                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
                 DataTable dt = oDal.RepCheckTPend(CustomerID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -269,7 +269,7 @@ namespace BrlERP
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
-                DalERP.daChecksRep oDal = new DalERP.daChecksRep();
+                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
                 DataTable dt = oDal.RepCheckTRech(CustomerID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -308,7 +308,7 @@ namespace BrlERP
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
-                DalERP.daChecksRep oDal = new DalERP.daChecksRep();
+                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
                 DataTable dt = oDal.RepCheckTRPen(CustomerID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);

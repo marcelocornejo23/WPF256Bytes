@@ -898,8 +898,8 @@
     <Compile Include="UserControls\Finanzas\cnRepsChecks.xaml.cs">
       <DependentUpon>cnRepsChecks.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnRepsTransTBook.xaml.cs">
-      <DependentUpon>cnRepsTransTBook.xaml</DependentUpon>
+    <Compile Include="UserControls\Finanzas\cnRepsTransfers.xaml.cs">
+      <DependentUpon>cnRepsTransfers.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\General\cnCrudAdmDocs.xaml.cs">
       <DependentUpon>cnCrudAdmDocs.xaml</DependentUpon>
@@ -1494,7 +1494,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Finanzas\cnRepsTransTBook.xaml">
+    <Page Include="UserControls\Finanzas\cnRepsTransfers.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

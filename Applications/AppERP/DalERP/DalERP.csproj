@@ -122,7 +122,7 @@
     <Compile Include="Finanzas\daCashBook.cs" />
     <Compile Include="Finanzas\daCheckPBook.cs" />
     <Compile Include="Finanzas\daChecksBook.cs" />
-    <Compile Include="Finanzas\daChecksRep.cs" />
+    <Compile Include="Finanzas\daRepChecks.cs" />
     <Compile Include="Finanzas\daCheckTBook.cs" />
     <Compile Include="Finanzas\daCurrencies.cs" />
     <Compile Include="Finanzas\daDeposits.cs" />
@@ -134,6 +134,7 @@
     <Compile Include="Finanzas\daBankTransfers.cs" />
     <Compile Include="Finanzas\daCashTransfers.cs" />
     <Compile Include="Finanzas\daRepFDocs.cs" />
+    <Compile Include="Finanzas\daRepTransfers.cs" />
     <Compile Include="Finanzas\daTransfTypes.cs" />
     <Compile Include="Finanzas\daTransTBook.cs" />
     <Compile Include="General\daAdmDocs.cs" />

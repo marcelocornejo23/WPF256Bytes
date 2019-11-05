@@ -18,25 +18,28 @@ using System.Windows.Shapes;
 
 namespace AppERP
 {
-    public partial class cnRepsTransTBook : Wpf256.cnReps
+    public partial class cnRepsTransfers : Wpf256.cnReps
     {
-        public cnRepsTransTBook()
+        public cnRepsTransfers()
         {
-            EdlERP.rfTransTBook def = new EdlERP.rfTransTBook();
+            EdlERP.rfTransfer def = new EdlERP.rfTransfer();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new EdlERP.rfTransTBook();
-            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS PENDIENTES" });
+            _oEntContext = new EdlERP.rfTransfer();
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS RECIBIDAS PENDIENTES" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS RECIBIDAS POR CLIENTES" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS RECIBIDAS POR BANCOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS RECIBIDAS POR VENDEDORES" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS EMITIDAS" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS EMITIDAS POR BANCOS" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS EMITIDAS POR PROVEEDORES" });
             InitializeComponent();
         }
 
         #region SelReport
         public override void SelReport(Wpf256.ucReps FormRep)
         {
-            EdlERP.rfTransTBook obj = (EdlERP.rfTransTBook)_oEntContext;
+            EdlERP.rfTransfer obj = (EdlERP.rfTransfer)_oEntContext;
             CustomerID.IsEnabled = obj.Report == 0 ? false : true;
         }
         #endregion
@@ -46,7 +49,7 @@ namespace AppERP
         {
             try
             {
-                EdlERP.rfTransTBook obj = (EdlERP.rfTransTBook)_oEntContext;
+                EdlERP.rfTransfer obj = (EdlERP.rfTransfer)_oEntContext;
                 BrlERP.brTransTBook oBiz = new BrlERP.brTransTBook();
                 switch (obj.Report)
                 {
