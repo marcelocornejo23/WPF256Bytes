@@ -319,6 +319,7 @@
     <None Include="8-Stored Procedures\stt\stt.spRepPAccountsExp.sql" />
     <None Include="8-Stored Procedures\stt\stt.spRepSInvoices.sql" />
     <None Include="8-Stored Procedures\stt\stt.spRepPInvoices.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spRepPayments.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
