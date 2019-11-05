@@ -6,12 +6,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DalERP.Finanzas
+namespace DalERP
 {
     public class daRepTransfers
     {
-        #region RepDataPend
-        public DataTable RepDataPend(int BankID, string DateIni, string DateEnd, string UserLog)
+        #region RepTransTPend
+        public DataTable RepTransTPend(int BankID, string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -50,8 +50,8 @@ namespace DalERP.Finanzas
         }
         #endregion
 
-        #region RepDataBook
-        public DataTable RepDataBook(int BankID, int CustomerID, int SPersonID,
+        #region RepTransTBook
+        public DataTable RepTransTBook(int BankID, int CustomerID, int SPersonID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();

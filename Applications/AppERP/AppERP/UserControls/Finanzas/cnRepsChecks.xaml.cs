@@ -58,7 +58,7 @@ namespace AppERP
             try
             {
                 EdlERP.rfCheck obj = (EdlERP.rfCheck)_oEntContext;
-                BrlERP.brChecksRep oBiz = new BrlERP.brChecksRep();
+                BrlERP.brRepChecks oBiz = new BrlERP.brRepChecks();
                 Reports.Finanzas.dsRepFinanzas.dtChecksDataTable dt = new Reports.Finanzas.dsRepFinanzas.dtChecksDataTable();
                 switch (obj.Report)
                 {

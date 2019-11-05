@@ -130,7 +130,7 @@
     <Compile Include="Finanzas\brCash.cs" />
     <Compile Include="Finanzas\brCashBook.cs" />
     <Compile Include="Finanzas\brCheckPBook.cs" />
-    <Compile Include="Finanzas\brChecksRep.cs" />
+    <Compile Include="Finanzas\brRepChecks.cs" />
     <Compile Include="Finanzas\brCheckTBook.cs" />
     <Compile Include="Finanzas\brCheksBook.cs" />
     <Compile Include="Finanzas\brCurrencies.cs" />
@@ -147,8 +147,9 @@
     <Compile Include="Finanzas\brFGroupAccess.cs" />
     <Compile Include="Finanzas\brRepFDocs.cs" />
     <Compile Include="Finanzas\brDocTransfCaja.cs" />
+    <Compile Include="Finanzas\brRepTransfers.cs" />
     <Compile Include="Finanzas\brTransfTypes.cs" />
-    <Compile Include="Finanzas\brTransTBook.cs" />
+    <Compile Include="Finanzas\brRegTransT.cs" />
     <Compile Include="General\brAdmDocs.cs" />
     <Compile Include="General\brAppDocs.cs" />
     <Compile Include="General\brAppEmails.cs" />

@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace BrlERP
 {
-    public class brChecksRep
+    public class brRepChecks
     {
         #region RepCheckPBook
         public List<EdlERP.rpCheckBook> RepCheckPBook(int BankID,
