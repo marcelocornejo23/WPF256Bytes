@@ -18,6 +18,7 @@ namespace EdlERP
     #region rpCheckBook
     public class rpCheckBook
     {
+        public DateTime CreDate { get; set; }
         public DateTime CheckDate { get; set; }
         public string CheckNum { get; set; }
         public int BankID { get; set; }

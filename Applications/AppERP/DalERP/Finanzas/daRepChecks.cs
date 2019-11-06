@@ -50,18 +50,18 @@ namespace DalERP
         }
         #endregion
 
-        #region RepCheckPSupp
-        public DataTable RepCheckPSupp(int SupplierID,
+        #region RepCheckPFReg
+        public DataTable RepCheckPFReg(int BankID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[fin].[uspRepCheckPSupp]", oCon);
+                SqlCommand oCmd = new SqlCommand("[fin].[uspRepCheckPFReg]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@SupplierID", SqlDbType.Int).Value = SupplierID;
+                oCmd.Parameters.Add("@BankID", SqlDbType.Int).Value = BankID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
@@ -91,18 +91,18 @@ namespace DalERP
         }
         #endregion
 
-        #region RepCheckPCust
-        public DataTable RepCheckPCust(int CustomerID,
+        #region RepCheckPSupp
+        public DataTable RepCheckPSupp(int SupplierID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[fin].[uspRepCheckPCust]", oCon);
+                SqlCommand oCmd = new SqlCommand("[fin].[uspRepCheckPSupp]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
+                oCmd.Parameters.Add("@SupplierID", SqlDbType.Int).Value = SupplierID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
@@ -172,15 +172,57 @@ namespace DalERP
         }
         #endregion
 
-        #region RepCheckPVarI
-        public DataTable RepCheckPVarI(
+
+        #region RepCheckTCust
+        public DataTable RepCheckTCust(int CustomerID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[fin].[uspRepCheckPVarI]", oCon);
+                SqlCommand oCmd = new SqlCommand("[fin].[uspRepCheckTCust]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
+                oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
+                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
+        #region RepCheckTVarI
+        public DataTable RepCheckTVarI(
+            string DateIni, string DateEnd, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[fin].[uspRepCheckTVarI]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
@@ -212,15 +254,15 @@ namespace DalERP
         }
         #endregion
 
-        #region RepCheckDepos
-        public DataTable RepCheckDepos(int BankID,
+        #region RepCheckTDepo
+        public DataTable RepCheckTDepo(int BankID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[fin].[uspRepCheckDepos]", oCon);
+                SqlCommand oCmd = new SqlCommand("[fin].[uspRepCheckTDepo]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@BankID", SqlDbType.Int).Value = BankID;

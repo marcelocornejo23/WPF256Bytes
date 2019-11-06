@@ -160,6 +160,7 @@
         <xs:element name="dtChecks" msprop:Generator_TableClassName="dtChecksDataTable" msprop:Generator_TableVarName="tabledtChecks" msprop:Generator_TablePropName="dtChecks" msprop:Generator_RowDeletingName="dtChecksRowDeleting" msprop:Generator_RowChangingName="dtChecksRowChanging" msprop:Generator_RowEvHandlerName="dtChecksRowChangeEventHandler" msprop:Generator_RowDeletedName="dtChecksRowDeleted" msprop:Generator_UserTableName="dtChecks" msprop:Generator_RowChangedName="dtChecksRowChanged" msprop:Generator_RowEvArgName="dtChecksRowChangeEvent" msprop:Generator_RowClassName="dtChecksRow">
           <xs:complexType>
             <xs:sequence>
+              <xs:element name="FecReg" msprop:Generator_ColumnVarNameInTable="columnFecReg" msprop:Generator_ColumnPropNameInRow="FecReg" msprop:Generator_ColumnPropNameInTable="FecRegColumn" msprop:Generator_UserColumnName="FecReg" type="xs:dateTime" minOccurs="0" />
               <xs:element name="Fecha" msprop:Generator_ColumnVarNameInTable="columnFecha" msprop:Generator_ColumnPropNameInRow="Fecha" msprop:Generator_ColumnPropNameInTable="FechaColumn" msprop:Generator_UserColumnName="Fecha" type="xs:dateTime" minOccurs="0" />
               <xs:element name="Numero" msprop:Generator_ColumnVarNameInTable="columnNumero" msprop:Generator_ColumnPropNameInRow="Numero" msprop:Generator_ColumnPropNameInTable="NumeroColumn" msprop:Generator_UserColumnName="Numero" minOccurs="0">
                 <xs:simpleType>
@@ -204,6 +205,7 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
+              <xs:element name="OrdFecReg" msprop:Generator_ColumnVarNameInTable="columnOrdFecReg" msprop:Generator_ColumnPropNameInRow="OrdFecReg" msprop:Generator_ColumnPropNameInTable="OrdFecRegColumn" msprop:Generator_UserColumnName="OrdFecReg" type="xs:boolean" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

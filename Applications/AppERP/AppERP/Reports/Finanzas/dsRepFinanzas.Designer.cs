@@ -1451,6 +1451,8 @@ namespace AppERP.Reports.Finanzas {
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
         public partial class dtChecksDataTable : global::System.Data.TypedTableBase<dtChecksRow> {
             
+            private global::System.Data.DataColumn columnFecReg;
+            
             private global::System.Data.DataColumn columnFecha;
             
             private global::System.Data.DataColumn columnNumero;
@@ -1466,6 +1468,8 @@ namespace AppERP.Reports.Finanzas {
             private global::System.Data.DataColumn columnComprobante1;
             
             private global::System.Data.DataColumn columnComprobante2;
+            
+            private global::System.Data.DataColumn columnOrdFecReg;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
@@ -1498,6 +1502,14 @@ namespace AppERP.Reports.Finanzas {
             protected dtChecksDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn FecRegColumn {
+                get {
+                    return this.columnFecReg;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1566,6 +1578,14 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn OrdFecRegColumn {
+                get {
+                    return this.columnOrdFecReg;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -1601,9 +1621,10 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtChecksRow AdddtChecksRow(System.DateTime Fecha, string Numero, string Banco, decimal Importe, string EntidadID, string Entidad, string Comprobante1, string Comprobante2) {
+            public dtChecksRow AdddtChecksRow(System.DateTime FecReg, System.DateTime Fecha, string Numero, string Banco, decimal Importe, string EntidadID, string Entidad, string Comprobante1, string Comprobante2, bool OrdFecReg) {
                 dtChecksRow rowdtChecksRow = ((dtChecksRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
+                        FecReg,
                         Fecha,
                         Numero,
                         Banco,
@@ -1611,7 +1632,8 @@ namespace AppERP.Reports.Finanzas {
                         EntidadID,
                         Entidad,
                         Comprobante1,
-                        Comprobante2};
+                        Comprobante2,
+                        OrdFecReg};
                 rowdtChecksRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtChecksRow);
                 return rowdtChecksRow;
@@ -1634,6 +1656,7 @@ namespace AppERP.Reports.Finanzas {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
+                this.columnFecReg = base.Columns["FecReg"];
                 this.columnFecha = base.Columns["Fecha"];
                 this.columnNumero = base.Columns["Numero"];
                 this.columnBanco = base.Columns["Banco"];
@@ -1642,11 +1665,14 @@ namespace AppERP.Reports.Finanzas {
                 this.columnEntidad = base.Columns["Entidad"];
                 this.columnComprobante1 = base.Columns["Comprobante1"];
                 this.columnComprobante2 = base.Columns["Comprobante2"];
+                this.columnOrdFecReg = base.Columns["OrdFecReg"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             private void InitClass() {
+                this.columnFecReg = new global::System.Data.DataColumn("FecReg", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFecReg);
                 this.columnFecha = new global::System.Data.DataColumn("Fecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnFecha);
                 this.columnNumero = new global::System.Data.DataColumn("Numero", typeof(string), null, global::System.Data.MappingType.Element);
@@ -1663,6 +1689,8 @@ namespace AppERP.Reports.Finanzas {
                 base.Columns.Add(this.columnComprobante1);
                 this.columnComprobante2 = new global::System.Data.DataColumn("Comprobante2", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnComprobante2);
+                this.columnOrdFecReg = new global::System.Data.DataColumn("OrdFecReg", typeof(bool), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnOrdFecReg);
                 this.columnNumero.MaxLength = 8;
                 this.columnBanco.MaxLength = 70;
                 this.columnEntidadID.MaxLength = 5;
@@ -2556,6 +2584,22 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public System.DateTime FecReg {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtChecks.FecRegColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FecReg\' in table \'dtChecks\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtChecks.FecRegColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public System.DateTime Fecha {
                 get {
                     try {
@@ -2684,6 +2728,34 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool OrdFecReg {
+                get {
+                    try {
+                        return ((bool)(this[this.tabledtChecks.OrdFecRegColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'OrdFecReg\' in table \'dtChecks\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtChecks.OrdFecRegColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsFecRegNull() {
+                return this.IsNull(this.tabledtChecks.FecRegColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetFecRegNull() {
+                this[this.tabledtChecks.FecRegColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsFechaNull() {
                 return this.IsNull(this.tabledtChecks.FechaColumn);
             }
@@ -2776,6 +2848,18 @@ namespace AppERP.Reports.Finanzas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetComprobante2Null() {
                 this[this.tabledtChecks.Comprobante2Column] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsOrdFecRegNull() {
+                return this.IsNull(this.tabledtChecks.OrdFecRegColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetOrdFecRegNull() {
+                this[this.tabledtChecks.OrdFecRegColumn] = global::System.Convert.DBNull;
             }
         }
         

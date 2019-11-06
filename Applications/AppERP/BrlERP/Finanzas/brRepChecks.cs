@@ -24,6 +24,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpCheckBook oEntity = new EdlERP.rpCheckBook();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
@@ -33,6 +34,45 @@ namespace BrlERP
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.DocI = dr["Doc"].ToString().Trim();
+                    int DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
+                    oEntity.DocO = DocIDB == 0 ? "" : "CB" + Edl256.Helper.StrZero(DocIDB, 13);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+
+        #region RepCheckPFReg
+        public List<EdlERP.rpCheckBook> RepCheckPFReg(int BankID,
+            DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
+            try
+            {
+                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
+                DataTable dt = oDal.RepCheckPFReg(BankID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.rpCheckBook oEntity = new EdlERP.rpCheckBook();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
+                    oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.BankAccount = dr["BankAccount"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.DocI = dr["Doc"].ToString().Trim();
+                    int DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
+                    oEntity.DocO = DocIDB == 0 ? "" : "CB" + Edl256.Helper.StrZero(DocIDB, 13);
                     oCollection.Add(oEntity);
                 }
             }
@@ -58,6 +98,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpCheckBook oEntity = new EdlERP.rpCheckBook();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
@@ -71,44 +112,8 @@ namespace BrlERP
                     oEntity.EntityCityName = dr["EntityCityName"].ToString().Trim();
                     oEntity.EntityProvCode = dr["EntityProvCode"].ToString().Trim();
                     oEntity.DocI = dr["Doc"].ToString().Trim();
-                    oCollection.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oCollection;
-        }
-        #endregion
-
-        #region RepCheckPCust
-        public List<EdlERP.rpCheckBook> RepCheckPCust(int CustomerID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
-        {
-            List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
-            try
-            {
-                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
-                DataTable dt = oDal.RepCheckPCust(CustomerID,
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlERP.rpCheckBook oEntity = new EdlERP.rpCheckBook();
-                    oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
-                    oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
-                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
-                    oEntity.BankName = dr["BankName"].ToString().Trim();
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
-                    oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                    oEntity.EntityCityName = dr["EntityCityName"].ToString().Trim();
-                    oEntity.EntityProvCode = dr["EntityProvCode"].ToString().Trim();
-                    oEntity.DocI = dr["DocI"].ToString().Trim();
-                    oEntity.DocO = dr["DocO"].ToString().Trim();
+                    int DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
+                    oEntity.DocO = DocIDB == 0 ? "" : "CB" + Edl256.Helper.StrZero(DocIDB, 13);
                     oCollection.Add(oEntity);
                 }
             }
@@ -134,6 +139,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpCheckBook oEntity = new EdlERP.rpCheckBook();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
@@ -144,6 +150,8 @@ namespace BrlERP
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.EntityName = dr["Description"].ToString().Trim();
                     oEntity.DocI = dr["Doc"].ToString().Trim();
+                    int DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
+                    oEntity.DocO = DocIDB == 0 ? "" : "CB" + Edl256.Helper.StrZero(DocIDB, 13);
                     oCollection.Add(oEntity);
                 }
             }
@@ -155,20 +163,61 @@ namespace BrlERP
         }
         #endregion
 
-        #region RepCheckPVarI
-        public List<EdlERP.rpCheckBook> RepCheckPVarI(
+
+        #region RepCheckTCust
+        public List<EdlERP.rpCheckBook> RepChecKTCust(int CustomerID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
                 DalERP.daRepChecks oDal = new DalERP.daRepChecks();
-                DataTable dt = oDal.RepCheckPVarI(
+                DataTable dt = oDal.RepCheckTCust(CustomerID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpCheckBook oEntity = new EdlERP.rpCheckBook();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
+                    oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                    oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                    oEntity.EntityCityName = dr["EntityCityName"].ToString().Trim();
+                    oEntity.EntityProvCode = dr["EntityProvCode"].ToString().Trim();
+                    oEntity.DocI = dr["DocI"].ToString().Trim();
+                    oEntity.DocO = dr["DocO"].ToString().Trim();
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+
+        #region RepCheckTVarI
+        public List<EdlERP.rpCheckBook> RepCheckTVarI(
+            DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
+            try
+            {
+                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
+                DataTable dt = oDal.RepCheckTVarI(
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.rpCheckBook oEntity = new EdlERP.rpCheckBook();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
@@ -190,20 +239,21 @@ namespace BrlERP
         }
         #endregion
 
-        #region RepCheckDepos
-        public List<EdlERP.rpCheckBook> RepCheckDepos(int BankID,
+        #region RepCheckTDepo
+        public List<EdlERP.rpCheckBook> RepCheckTDepo(int BankID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
                 DalERP.daRepChecks oDal = new DalERP.daRepChecks();
-                DataTable dt = oDal.RepCheckDepos(BankID,
+                DataTable dt = oDal.RepCheckTDepo(BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpCheckBook oEntity = new EdlERP.rpCheckBook();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
@@ -242,6 +292,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpCheckBook oEntity = new EdlERP.rpCheckBook();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
@@ -276,6 +327,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpCheckBook oEntity = new EdlERP.rpCheckBook();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
@@ -315,6 +367,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpCheckBook oEntity = new EdlERP.rpCheckBook();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
