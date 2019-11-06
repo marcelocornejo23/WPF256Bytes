@@ -114,6 +114,10 @@ namespace AppERP
                     ParEntity(oSupplier);
                 }
             }
+            else
+            {
+
+            }
             SuppPayID.UpdList(obj.SupplierID, true, true);
         }
         #endregion

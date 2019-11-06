@@ -109,6 +109,11 @@ namespace AppERP
                     ParEntity(oCustomer);
                 }
             }
+            else
+            {
+                obj.TaxesBook.Clear();
+                obj.SetRetencionesOtrosConceptos();
+            }
             CustPayID.UpdList(obj.CustomerID, true, true);
         }
         #endregion

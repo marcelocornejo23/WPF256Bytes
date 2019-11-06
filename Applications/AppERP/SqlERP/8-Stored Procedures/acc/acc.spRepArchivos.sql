@@ -140,7 +140,7 @@ As
 Begin
 	Begin Try
 		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
-			c.DocDate,RegDate=c.DocDate,a.Amount,e.AfipCode,
+			c.DocDate,RegDate=c.DocDate,AmountTax=a.Amount,e.AfipCode,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetAct,Aplicativo=z.AppRetAct,
 			CerPto=a.DocPto,CerNum=a.DocNum

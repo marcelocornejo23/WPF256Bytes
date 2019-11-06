@@ -52,7 +52,7 @@ Begin
 				Select @DocID,TaxID,Cuit,DocPto,DocNum,Amount,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 						With (TaxID int,Cuit char(11),
-							DocPto int,DocNum int,Amount money)
+							DocPto int,DocNum varchar(20),Amount money)
 					Where Amount>0
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

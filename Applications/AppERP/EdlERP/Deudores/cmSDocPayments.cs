@@ -148,94 +148,95 @@ namespace EdlERP.Deudores
 
         #region RetencionesOtrosConceptos
         public void SetRetencionesOtrosConceptos()
-        {            
+        {
             OtrosConceptos.Clear();
             foreach (Finanzas.dgTaxesBook item in TaxesBook.Where(x => x.TaxTypeID != 9 & x.TaxTypeID != 10).ToList())
             {
                 OtrosConceptos.Add(new Finanzas.dgTaxesBook()
                 {
-                    AccountID=item.AccountID,
-                    AccountName=item.AccountName,
+                    AccountID = item.AccountID,
+                    AccountName = item.AccountName,
                     Amount = item.Amount,
                     AmountGrav = item.AmountGrav,
                     Coeficiente = item.Coeficiente,
                     DocID = item.DocID,
                     ShortName = item.ShortName,
-                    TaxID=item.TaxID,
-                    TaxName=item.TaxName,
-                    TaxTypeID=item.TaxTypeID
+                    TaxID = item.TaxID,
+                    TaxName = item.TaxName,
+                    TaxTypeID = item.TaxTypeID
                 });
             }
             List<EdlERP.Finanzas.dgRetencionesAct> RetAct = new List<Finanzas.dgRetencionesAct>();
             RetAct.AddRange(Retenciones);
             Retenciones.Clear();
-
-            bool additem = false;
-            EdlERP.Finanzas.dgTaxesBook item9=TaxesBook.Where(x => x.TaxTypeID == 9).First();
-            foreach (EdlERP.Finanzas.dgRetencionesAct item in RetAct.Where(x=>x.TaxID==9))
-            {
-                additem = true;
-                Retenciones.Add(new EdlERP.Finanzas.dgRetencionesAct()
-                {
-                    AccountID = item.AccountID,
-                    AccountName = item.AccountName,
-                    Amount = item.Amount,
-                    AmountGrav = item.AmountGrav,
-                    Coeficiente = item.Coeficiente,
-                    DocID = item.DocID,
-                    Cuit = Cuit,
-                    ShortName = item.ShortName,
-                    Tasa = item.Tasa,
-                    TaxID = item.TaxID,
-                    TaxName = item.TaxName,
-                    TaxTypeID = item.TaxTypeID,
-                    DocPto = docpto,
-                    DocNum = docnum
-                });
-            }
-
-
             foreach (EdlERP.Finanzas.dgTaxesBook item in TaxesBook.Where(x => x.TaxTypeID == 9 || x.TaxTypeID == 10).ToList())
             {
-                int docpto = 0;
-                string docnum = "";
+                bool additem = false;
                 foreach (EdlERP.Finanzas.dgRetencionesAct iter in RetAct.Where(x => x.TaxID == item.TaxID))
                 {
-                    docpto = iter.DocPto;
-                    docnum = iter.DocNum;
+                    Retenciones.Add(new EdlERP.Finanzas.dgRetencionesAct()
+                    {
+                        AccountID = item.AccountID,
+                        AccountName = item.AccountName,
+                        Amount = iter.Amount,
+                        AmountGrav = iter.AmountGrav,
+                        Coeficiente = iter.Coeficiente,
+                        DocID = item.DocID,
+                        Cuit = Cuit,
+                        ShortName = item.ShortName,
+                        Tasa = item.Tasa,
+                        TaxID = item.TaxID,
+                        TaxName = item.TaxName,
+                        TaxTypeID = item.TaxTypeID,
+                        DocPto = iter.DocPto,
+                        DocNum = iter.DocNum
+                    });
+                    additem = true;
                 }
-                Retenciones.Add(new EdlERP.Finanzas.dgRetencionesAct()
+                if (!additem)
                 {
-                    AccountID = item.AccountID,
-                    AccountName = item.AccountName,
-                    Amount = item.Amount,
-                    AmountGrav = item.AmountGrav,
-                    Coeficiente = item.Coeficiente,
-                    DocID = item.DocID,
-                    Cuit = Cuit,
-                    ShortName = item.ShortName,
-                    Tasa = item.Tasa,
-                    TaxID = item.TaxID,
-                    TaxName = item.TaxName,
-                    TaxTypeID = item.TaxTypeID,
-                    DocPto = docpto,
-                    DocNum = docnum
-                });
+                    Retenciones.Add(new EdlERP.Finanzas.dgRetencionesAct()
+                    {
+                        AccountID = item.AccountID,
+                        AccountName = item.AccountName,
+                        Amount = 0,
+                        AmountGrav = 0,
+                        Coeficiente = 0,
+                        DocID = item.DocID,
+                        Cuit = Cuit,
+                        ShortName = item.ShortName,
+                        Tasa = item.Tasa,
+                        TaxID = item.TaxID,
+                        TaxName = item.TaxName,
+                        TaxTypeID = item.TaxTypeID,
+                        DocPto = 0,
+                        DocNum = ""
+                    });
+                }
             }
         }
         private void RetencionesRaise()
         {
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
+                foreach (EdlERP.Finanzas.dgTaxesBook itex in TaxesBook)
+                {
+                    if (itex.TaxTypeID == 9 || itex.TaxTypeID == 10)
+                    {
+                        itex.AmountGrav = 0;
+                        itex.AmountTax = 0;
+                        itex.Amount = 0;
+                    }
+                }
                 foreach (EdlERP.Finanzas.dgRetencionesAct item in Retenciones)
                 {
                     foreach (EdlERP.Finanzas.dgTaxesBook itex in TaxesBook)
                     {
                         if (item.TaxID == itex.TaxID)
                         {
-                            itex.AmountGrav = item.AmountGrav;
-                            itex.AmountTax = item.Amount;
-                            itex.Amount = item.Amount;
+                            itex.AmountGrav += item.AmountGrav;
+                            itex.AmountTax += item.Amount;
+                            itex.Amount += item.Amount;
                         }
                     }
                 }
