@@ -15,7 +15,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.TaxID,a.Cuit,a.DocPto,a.DocNum
+		Select a.DocID,a.TaxID,a.Cuit,a.DocPto,a.DocNum,a.Amount
 			From [acc].[RetencionesAct] a
 			Where a.DocID=@DocID
 		Set @Flag=@@Rowcount
@@ -48,12 +48,12 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [acc].[RetencionesAct]
-				(DocID,TaxID,Cuit,DocPto,DocNum,UpdUser)
-				Select @DocID,TaxID,Cuit,DocPto,DocNum,@UserLog
+				(DocID,TaxID,Cuit,DocPto,DocNum,Amount,UpdUser)
+				Select @DocID,TaxID,Cuit,DocPto,DocNum,Amount,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 						With (TaxID int,Cuit char(11),
-							DocPto int,DocNum int,AmountTax money)
-					Where AmountTax>0
+							DocPto int,DocNum int,Amount money)
+					Where Amount>0
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

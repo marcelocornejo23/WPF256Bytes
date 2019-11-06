@@ -140,16 +140,16 @@ As
 Begin
 	Begin Try
 		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
-			c.DocDate,RegDate=c.DocDate,a.AmountTax,e.AfipCode,
+			c.DocDate,RegDate=c.DocDate,a.Amount,e.AfipCode,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetAct,Aplicativo=z.AppRetAct,
-			CerPto=isnull(f.DocPto,0),CerNum=isnull(f.DocNum,0)
-		From [acc].[TaxBook] a
+			CerPto=a.DocPto,CerNum=a.DocNum
+		From [acc].[RetencionesAct] a
 		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
 		Left Outer Join [sal].[Payments] c On a.DocID=c.DocID
 		Left Outer Join [sal].[Customers] d On c.CustomerID=d.CustomerID
 		Left Outer Join [gen].[Provinces] e On b.ProvinceID=e.ProvinceID
-		Left Outer Join [acc].[RetencionesAct] f On a.DocID=f.DocID
+		Left Outer Join [acc].[TaxBook] f On a.DocID=f.DocID
 			and a.TaxID=f.TaxID
 		Left Outer Join [acc].[ParIngBrutos] z On e.ProvinceID=z.ProvinceID
 		Where b.TaxGroupID=3 and b.TaxTypeID=10

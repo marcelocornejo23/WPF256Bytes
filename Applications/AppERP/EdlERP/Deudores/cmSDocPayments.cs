@@ -169,6 +169,32 @@ namespace EdlERP.Deudores
             List<EdlERP.Finanzas.dgRetencionesAct> RetAct = new List<Finanzas.dgRetencionesAct>();
             RetAct.AddRange(Retenciones);
             Retenciones.Clear();
+
+            bool additem = false;
+            EdlERP.Finanzas.dgTaxesBook item9=TaxesBook.Where(x => x.TaxTypeID == 9).First();
+            foreach (EdlERP.Finanzas.dgRetencionesAct item in RetAct.Where(x=>x.TaxID==9))
+            {
+                additem = true;
+                Retenciones.Add(new EdlERP.Finanzas.dgRetencionesAct()
+                {
+                    AccountID = item.AccountID,
+                    AccountName = item.AccountName,
+                    Amount = item.Amount,
+                    AmountGrav = item.AmountGrav,
+                    Coeficiente = item.Coeficiente,
+                    DocID = item.DocID,
+                    Cuit = Cuit,
+                    ShortName = item.ShortName,
+                    Tasa = item.Tasa,
+                    TaxID = item.TaxID,
+                    TaxName = item.TaxName,
+                    TaxTypeID = item.TaxTypeID,
+                    DocPto = docpto,
+                    DocNum = docnum
+                });
+            }
+
+
             foreach (EdlERP.Finanzas.dgTaxesBook item in TaxesBook.Where(x => x.TaxTypeID == 9 || x.TaxTypeID == 10).ToList())
             {
                 int docpto = 0;
