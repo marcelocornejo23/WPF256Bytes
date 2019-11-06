@@ -2,27 +2,30 @@
 	OBJECT_ID(N'[fin].[uspRepCheckPBook]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [fin].[uspRepCheckPBook]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspRepCheckPFReg]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckPFReg]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspRepCheckPSupp]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [fin].[uspRepCheckPSupp]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspRepCheckPCust]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [fin].[uspRepCheckPCust]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspRepCheckPVarE]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [fin].[uspRepCheckPVarE]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspRepCheckPVarI]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [fin].[uspRepCheckPVarI]
+	OBJECT_ID(N'[fin].[uspRepCheckTCust]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckTCust]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspRepCheckDepos]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [fin].[uspRepCheckDepos]
+	OBJECT_ID(N'[fin].[uspRepCheckTVarI]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckTVarI]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspRepCheckTDepo]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckTDepo]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspRepCheckTPend]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [fin].[uspRepCheckTPend]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspRepCheckTRech]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [fin].[uspRepCheckTRech]
-IF EXISTS (SELECT * FROM sys.objects WHERE objectid = 
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspRepCheckTRPen]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [fin].[uspRepCheckTRPen]
 GO
@@ -37,9 +40,32 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvCode,
-			a.CheckDate,a.CheckNum,a.Amount,a.Doc
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,a.Doc,a.DocIDB
 			From [fin].[vCheckPBook] a
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
+				and (@BankID=0 or a.BankID=@BankID)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Procedure [fin].[uspRepCheckPFReg]
+(
+	@BankID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvCode,
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,a.Doc,a.DocIDB
+			From [fin].[vCheckPBook] a
+			Where a.CreDate>=@DateIni and a.CreDate<dateadd(dd,1,@DateEnd)
 				and (@BankID=0 or a.BankID=@BankID)
 	End Try
 	Begin Catch
@@ -60,42 +86,14 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvCode,
-			a.CheckDate,a.CheckNum,a.Amount,
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,
 			EntityID=b.SupplierID,EntityName=b.SupplierName,
-			EntityCityName=b.CityName,EntityProvCode=b.ProvCode,a.Doc
+			EntityCityName=b.CityName,EntityProvCode=b.ProvCode,a.Doc,a.DocIDB
 			From [fin].[vCheckPBook] a
 			Left Outer Join [pur].[vPayments] b On a.DocID=b.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='OP'
 				and (@SupplierID=0 or b.SupplierID=@SupplierID)
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-GO
-
-Create Procedure [fin].[uspRepCheckPCust]
-(
-	@CustomerID int,
-	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
-)
-As
-Begin
-	Begin Try
-		Select a.BankID,a.BankName,a.CityName,a.ProvCode,
-			a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own,
-			EntityID=b.CustomerID,EntityName=b.CustomerName,
-			EntityCityName=b.CityName,EntityProvCode=b.ProvCode,a.DocI,
-			DocO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
-			From [fin].[vCheckTBook] a
-			Left Outer Join [sal].[vPayments] b On a.DocIDI=b.DocID
-			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
-				and substring(a.DocI,1,2)='RE'
-				and (@CustomerID=0 or b.CustomerID=@CustomerID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -114,8 +112,8 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvCode,
-			a.CheckDate,a.CheckNum,a.Amount,
-			b.Description,a.Doc
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,
+			b.Description,a.Doc,a.DocIDB
 			From [fin].[vCheckPBook] a
 			Left Outer Join [fin].[vPaymentsVarE] b On a.DocID=b.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
@@ -129,7 +127,35 @@ Begin
 End
 GO
 
-Create Procedure [fin].[uspRepCheckPVarI]
+Create Procedure [fin].[uspRepCheckTCust]
+(
+	@CustomerID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.CityName,a.ProvCode,
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own,
+			EntityID=b.CustomerID,EntityName=b.CustomerName,
+			EntityCityName=b.CityName,EntityProvCode=b.ProvCode,a.DocI,
+			DocO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
+			From [fin].[vCheckTBook] a
+			Left Outer Join [sal].[vPayments] b On a.DocIDI=b.DocID
+			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
+				and substring(a.DocI,1,2)='RE'
+				and (@CustomerID=0 or b.CustomerID=@CustomerID)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Procedure [fin].[uspRepCheckTVarI]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -138,7 +164,7 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.CityName,a.ProvCode,
-			a.CheckDate,a.CheckNum,a.Amount,
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,
 			b.Description,a.DocI,
 			DocO=case when a.DocIDO=0 then 'EN CARTERA' else a.DocO end
 			From [fin].[vCheckTBook] a
@@ -154,7 +180,7 @@ Begin
 End
 GO
 
-Create Procedure [fin].[uspRepCheckDepos]
+Create Procedure [fin].[uspRepCheckTDepo]
 (
 	@BankID int,
 	@DateIni char(8),@DateEnd char(8),
@@ -164,7 +190,7 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.CityName,a.ProvCode,
-			a.CheckDate,a.CheckNum,a.Amount,
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,
 			EntityID=b.BankID,EntityName=b.BankName,
 			b.BankAccount,b.BTypeName,a.DocI,a.DocO
 			From [fin].[vCheckTBook] a
@@ -191,7 +217,7 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.CityName,a.ProvCode,
-			a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own,
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own,
 			EntityID=case when b.CustomerID is null then a.CustomerID else b.CustomerID end,
 			EntityName=isnull(c.Name,'')
 			From [fin].[vCheckTBook] a
@@ -220,7 +246,7 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.CityName,a.ProvCode,
-			a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own,
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own,
 			EntityID=b.CustomerID,EntityName=b.CustomerName,
 			EntityCityName=b.CityName,EntityProvCode=b.ProvCode,
 			a.StdID,a.DocI,
@@ -253,7 +279,7 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.CityName,a.ProvCode,
-			a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own,
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,a.Hsa,a.Own,
 			EntityID=b.CustomerID,EntityName=b.CustomerName,
 			EntityCityName=b.CityName,EntityProvCode=b.ProvCode,
 			a.StdID,a.DocI,
