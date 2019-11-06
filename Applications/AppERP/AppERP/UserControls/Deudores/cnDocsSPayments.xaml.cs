@@ -198,6 +198,11 @@ namespace AppERP
 
                 List<EdlERP.Deudores.cmDocPayments> objDocs = new List<EdlERP.Deudores.cmDocPayments>();
                 EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+                if(obj.TaxesBook.Count==0)
+                {
+                    BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
+                    oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
+                }
                 objDocs.Add(obj);
                 BrlERP.Deudores.brDocRecibo oBiz = new BrlERP.Deudores.brDocRecibo();
                 List<EdlERP.Deudores.enDocRecibo> Comprobantes = oBiz.GetComprobantes(objDocs);

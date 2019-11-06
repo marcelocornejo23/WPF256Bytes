@@ -251,7 +251,7 @@ namespace AppERP
         {
             try
             {
-                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].RegDate);
                 EdlERP.Contabilidad.ffSircar1Per oFile = new EdlERP.Contabilidad.ffSircar1Per();
                 int Index = 0;
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
@@ -293,7 +293,7 @@ namespace AppERP
         {
             try
             {
-                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].RegDate);
                 EdlERP.Contabilidad.ffSircar2Per oFile = new EdlERP.Contabilidad.ffSircar2Per();
                 int Index = 0;
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
@@ -433,7 +433,7 @@ namespace AppERP
         {
             try
             {
-                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].RegDate);
                 int Index = 0;
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
@@ -519,7 +519,7 @@ namespace AppERP
         {
             try
             {
-                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].RegDate);
                 int Index = 0;
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
@@ -544,9 +544,9 @@ namespace AppERP
                         ComprobanteTipo.PadRight(6),
                         item.DocLet,
                         Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8),
-                        item.AmountGrav,
+                        item.AmountGrav < 0 ? item.AmountGrav * -1 : item.AmountGrav,
                         item.Tasa,
-                        item.AmountTax,
+                        item.AmountTax < 0 ? item.AmountTax * -1 : item.AmountTax,
                         Anulacion,
                         ConvenioMultilateral);
                     Index++;
@@ -634,12 +634,12 @@ namespace AppERP
                     int DocumentoTipo = 80;         // cuit
                     decimal PorcentajeExclusion = item.PerExclusion;
                     decimal ComprobanteImporte = item.AmountGrav + item.AmountTax;
-                    string DocumentoNumero = "000000000"+item.Cuit;
+                    string DocumentoNumero = "000000000" + item.Cuit;
                     string FechaBoletin = "00/01/1900";
 
                     dt.AdddtSicoreRow(ComprobanteCodigo,
                         item.DocDate,
-                        Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8)+"    ",
+                        Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8) + "    ",
                         ComprobanteImporte,
                         CodigoImpuesto,
                         CodigoRegimen,

@@ -79,9 +79,9 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                     <DataGridTextColumn.Binding>
                         <Binding Path="Header" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                            <Binding.ValidationRules>
+                            <!--<Binding.ValidationRules>
                                 <cc:StringIsNullOrEmptyValidationRule ErrorMessage="LA DESCRIPCION NO PUEDE QUEDAR VACIA" />
-                            </Binding.ValidationRules>
+                            </Binding.ValidationRules>-->
                         </Binding>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
@@ -147,9 +147,9 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                     <DataGridTextColumn.Binding>
                         <Binding Path="UserControl" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                            <Binding.ValidationRules>
+                            <!--<Binding.ValidationRules>
                                 <cc:StringIsNullOrEmptyValidationRule ErrorMessage="DEBE ESPECIFICAR EL NOMBRE DEL USERCONTROL" />
-                            </Binding.ValidationRules>
+                            </Binding.ValidationRules>-->
                         </Binding>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
@@ -158,9 +158,9 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
                     <DataGridTextColumn.Binding>
                         <Binding Path="Icon" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                            <Binding.ValidationRules>
+                            <!--<Binding.ValidationRules>
                                 <cc:StringIsNullOrEmptyValidationRule ErrorMessage="DEBE ESPECIFICAR EL NOMBRE DEL ICONO" />
-                            </Binding.ValidationRules>
+                            </Binding.ValidationRules>-->
                         </Binding>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
