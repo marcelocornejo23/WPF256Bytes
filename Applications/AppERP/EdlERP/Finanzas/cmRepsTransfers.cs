@@ -44,4 +44,30 @@ namespace EdlERP
         public string SPersonName { get; set; }
     }
     #endregion
+
+    #region rpTransPBook
+    public class rpTransPBook
+    {
+        public DateTime DocDate { get; set; }
+        public DateTime RegDate { get; set; }
+        public string Doc { get; set; }
+        public int BankID { get; set; }
+        public string BankName { get; set; }
+        public string Currency { get; set; }
+        public string TTypeName { get; set; }
+        public string Description { get; set; }
+        public decimal Amount { get; set; }
+        public int DocIDB { get; set; }
+    }
+    #endregion
+
+    #region rpTransPSupp
+    public class rpTransPSupp: rpTransPBook 
+    {
+        public int SupplierID { get; set; }
+        public string SupplierName { get; set; }
+        public string CityName { get; set; }
+        public string ProvCode { get; set; }
+    }
+    #endregion
 }

@@ -30,7 +30,8 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS RECIBIDAS POR CLIENTES" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS RECIBIDAS POR BANCOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS RECIBIDAS POR VENDEDORES" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS EMITIDAS" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS EMITIDAS POR VENCIMIENTO" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS EMITIDAS POR REGISTRO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS EMITIDAS POR BANCOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS EMITIDAS POR PROVEEDORES" });
             InitializeComponent();

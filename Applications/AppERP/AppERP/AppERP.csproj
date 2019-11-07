@@ -329,6 +329,12 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Finanzas\rpTransPBook.cs">
+      <DependentUpon>rpTransPBook.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\General\rpGenMensual.cs">
       <DependentUpon>rpGenMensual.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -1676,6 +1682,10 @@
     <EmbeddedResource Include="Reports\Estadisticas\rpSttWek.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSttWek.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Finanzas\rpTransPBook.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpTransPBook.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\General\rpGenMensual.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

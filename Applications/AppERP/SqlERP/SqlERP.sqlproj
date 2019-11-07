@@ -320,6 +320,7 @@
     <None Include="8-Stored Procedures\stt\stt.spRepSInvoices.sql" />
     <None Include="8-Stored Procedures\stt\stt.spRepPInvoices.sql" />
     <None Include="8-Stored Procedures\pur\pur.spRepPayments.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spRepTransPBook.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -742,7 +743,7 @@
     <None Include="8-Stored Procedures\fin\fin.spRepDocs.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\fin\fin.spRepTransBook.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spRepTransTBook.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="6-Views\fin\fin.vBankStatements.sql" />
