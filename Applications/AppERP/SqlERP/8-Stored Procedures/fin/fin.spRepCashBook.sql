@@ -18,9 +18,9 @@ Begin
 		Select Descrip='SALDO ANTERIOR',
 			DocDate=dateadd(dd,-1,@DateIni),a.CashID,a.CashName,
 			AmountDeb=sum(case when substring(a.Doc,1,2) In ('RE','IV','TR')
-				then 0 else a.Amount end),
+				then a.Amount else 0 end),
 			AmountCre=sum(case when substring(a.Doc,1,2) In ('RE','IV','TR')
-				then a.Amount else 0 end)
+				then 0 else a.Amount end)
 			From [fin].[vCashBook] a
 			Where a.DocDate<@DateIni
 				and (a.CashID=@CashID or @CashID=0)
@@ -29,9 +29,9 @@ Begin
 		Union
 		Select Descrip=a.Doc,a.DocDate,a.CashID,a.CashName,
 			AmountDeb=case when substring(a.Doc,1,2) In ('RE','IV','TR')
-				then 0 else a.Amount end,
+				then a.Amount else 0 end,
 			AmountCre=case when substring(a.Doc,1,2) In ('RE','IV','TR')
-				then a.Amount else 0 end
+				then 0 else a.Amount end
 			From [fin].[vCashBook] a
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (a.CashID=@CashID or @CashID=0)

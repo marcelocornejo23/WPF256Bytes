@@ -17,8 +17,8 @@ Begin
 	Begin Try
 		Select TypeID=0,TypeName='SIN',Descrip='SALDO ANTERIOR',
 			BankDate=dateadd(dd,-1,@DateIni),a.BankID,a.BankName,
-			AmountDeb=sum(case when a.IsDebit=1 then a.Amount else 0 end),
-			AmountCre=sum(case when a.IsDebit=0 then a.Amount else 0 end)
+			AmountDeb=sum(case when a.IsDebit=0 then a.Amount else 0 end),
+			AmountCre=sum(case when a.IsDebit=1 then a.Amount else 0 end)
 			From [fin].[vBankBook] a
 			Where a.BankDate<@DateIni
 				and (a.BankID=@BankID or @BankID=0)
@@ -27,8 +27,8 @@ Begin
 		Union
 		Select a.TypeID,a.TypeName,a.Descrip,
 			a.BankDate,a.BankID,a.BankName,
-			AmountDeb=case when a.IsDebit=1 then a.Amount else 0 end,
-			AmountCre=case when a.IsDebit=0 then a.Amount else 0 end
+			AmountDeb=case when a.IsDebit=0 then a.Amount else 0 end,
+			AmountCre=case when a.IsDebit=1 then a.Amount else 0 end
 			From [fin].[vBankBook] a
 			Where a.BankDate>=@DateIni and a.BankDate<dateadd(dd,1,@DateEnd)
 				and (a.BankID=@BankID or @BankID=0)
@@ -50,7 +50,7 @@ Create Procedure [fin].[uspRepBankBookSum]
 As
 Begin
 	Begin Try
-		Select a.BankID,a.BankName,AmountSal=sum(case when a.IsDebit=1 then a.Amount else a.Amount*-1 end)
+		Select a.BankID,a.BankName,AmountSal=sum(case when a.IsDebit=0 then a.Amount else a.Amount*-1 end)
 			From [fin].[vBankBook] a
 			Where a.BankDate<dateadd(dd,1,@DateEnd)
 				and (a.BankID=@BankID or @BankID=0)

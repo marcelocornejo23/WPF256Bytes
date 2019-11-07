@@ -75,10 +75,11 @@ As
 		Where a.TypeID=8
 	Union
 	Select a.DocID,a.TBankID,a.BankDate,a.BankID,a.Amount,a.IsDebit,
-		BankName=isnull(b.BankName,''),AccountID='',AccountName='',
+		BankName=isnull(c.Name,''),AccountID='',AccountName='',
 		a.TypeID,TypeName=z.ShortName,Descrip=b.TTypeName
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vTransFBook] b On a.TBankID=b.TBankID
+		Left Outer Join [fin].[BankAccounts] c On a.BankID=c.BankID
 		Left Outer Join [fin].[BankBookTypes] z On a.TypeID=z.TypeID
 		Where a.TypeID=9
 GO

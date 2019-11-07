@@ -95,6 +95,7 @@ Begin
 					From OpenXml (@iDoc,@XmlPathTranT,2)
 					With (BankID int,TTypeID int,BankDate date,
 						Amount money,Note varchar(250))
+					Where Amount>0
 			Insert Into [fin].[BankBook]
 				(DocID,TypeID,TBankID,IsDebit,BankDate,BankID,Amount)
 				Select @DocID,TypeID,TBankID,IsDebit,BankDate,BankID,Amount
@@ -194,7 +195,7 @@ Begin
 					From OpenXml (@iDoc,@XmlPathTranT,2)
 					With (TBankID int,BankID int,TTypeID int,BankDate date,
 						Amount money,Note varchar(250)) 
-					Where TBankID=0
+					Where TBankID=0 and Amount>0
 
 			Set @Flag=@@Rowcount
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog

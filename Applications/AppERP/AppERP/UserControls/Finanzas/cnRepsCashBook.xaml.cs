@@ -26,8 +26,8 @@ namespace AppERP
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.rfCashBook();
-            ReportTypes.Add(new Edl256.edReportType { Name = "CAJAS SALDOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "CAJAS RESUMEN" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "CAJAS SALDOS" });
             InitializeComponent();
         }
 
@@ -49,7 +49,7 @@ namespace AppERP
                 switch (obj.Report)
                 {
                     case 0:
-                        #region Balance
+                        #region Resumen
                         List<EdlERP.rpCashBookBal> oCol0 = oBiz.RepDataBal(obj.CashID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.CashID).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate));
@@ -77,7 +77,7 @@ namespace AppERP
                         break;
                     #endregion
                     case 1:
-                        #region Resumen
+                        #region Saldos
                         int decimals = 2;
                         List<EdlERP.rpCashBookSum> oCol1 = oBiz.RepDataSum(obj.CashID,
                             obj.DateEnd, Wpf256.bcApplication._UserLog);
