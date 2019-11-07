@@ -918,6 +918,8 @@ namespace Edl256
     {
         public int DocID { get; set; }
 
+        public string DocTyp = "";
+
         private int _item;
         public int Item
         {

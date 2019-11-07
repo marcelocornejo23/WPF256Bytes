@@ -398,7 +398,7 @@ namespace EdlERP.Finanzas
                         ErrorMsg = "DEBE INGRESARSE LA FECHA";
                     break;
                 case "Amount":
-                    if (Amount <= 0)
+                    if (Amount <= 0 & DocTyp != "PG")
                         ErrorMsg = "EL IMPORTE DEBE SER MAYOR QUE CERO";
                     break;
                 case "IsInvalid":
@@ -666,7 +666,6 @@ namespace EdlERP.Finanzas
     #region dgCashsBook
     public class dgCashsBook : Edl256.dgDocDetail
     {
-        public string DocTyp;
         private int _tbankid;
         private int _cashid;
         private decimal _amount;
@@ -933,7 +932,7 @@ namespace EdlERP.Finanzas
                         ErrorMsg = "DEBE INGRESARSE EL TIPO DE IMPUESTO";
                     break;
                 case "DocNum":
-                    if ((String.IsNullOrEmpty(DocNum) || DocNum=="0") & Amount > 0)
+                    if ((String.IsNullOrEmpty(DocNum) || DocNum == "0") & Amount > 0)
                         ErrorMsg = "DEBE INGRESAR EL NUMERO DE COMPROBANTE";
                     break;
                 case "AmountTax":

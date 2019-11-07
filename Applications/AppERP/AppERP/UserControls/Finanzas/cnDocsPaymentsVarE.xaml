@@ -133,7 +133,7 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ceDataGrid x:Name="dtgExpenses" Grid.Row="1"
-                    Width="420" Height="360" cntMsgRequired="NO HA INGRESADO DATOS EN LA GRILLA DE DETALLE DE IMPUTACION"
+                    Width="420" Height="360" cntIsRequired="False"
                     DataGridCellValue="dtgExpenses_DataGridCellValue"
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>

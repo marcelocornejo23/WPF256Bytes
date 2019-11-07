@@ -85,6 +85,10 @@ namespace AppERP
                 try
                 {
                     oBrl.GetDocsChecP(obj.ChecPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                    if (obj.ChecPBook.Count > 0)
+                    {
+                        obj.ChecPBook.Update(x => x.DocTyp = obj.DocTyp);
+                    }
                     oBrl.GetDocsTranP(obj.TranPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetExpensesDoc(obj.Expenses, obj.DocID, Wpf256.bcApplication._UserLog);
@@ -222,7 +226,13 @@ namespace AppERP
                 obj.SetTotal();
                 obj.ExpensesRaise();
                 if (obj.Amount == 0)
-                    RetVal = "NO HA INGRESADO NINGUN VALOR";
+                {
+                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                        "NO HA INGRESADO NINGUN VALOR, DESEA CONTINUAR") == MessageBoxResult.No)
+                    {
+                        RetVal = "NODIALOG";
+                    }
+                }
                 else
                 {
                     if (obj.Amount != obj.SumAmountExp)

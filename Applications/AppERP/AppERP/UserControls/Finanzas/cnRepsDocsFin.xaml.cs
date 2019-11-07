@@ -25,7 +25,7 @@ namespace AppERP
             EdlERP.rfFinDocs def = new EdlERP.rfFinDocs();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new Edl256.cmReps();
+            _oEntContext = new EdlERP.rfFinDocs();
             ReportTypes.Add(new Edl256.edReportType { Name = "DEPOSITOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS BANCARIAS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS A CAJAS" });
@@ -37,7 +37,7 @@ namespace AppERP
         #region SelReport
         public override void SelReport(Wpf256.ucReps FormRep)
         {
-            Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
+            EdlERP.rfFinDocs obj = (EdlERP.rfFinDocs)_oEntContext;
             BankID.IsEnabled = obj.Report == 0 || obj.Report == 1 ? true : false;
             BankID.Visibility = obj.Report == 0 || obj.Report == 1 ? Visibility.Visible : Visibility.Collapsed;
             CashID.IsEnabled = obj.Report == 2 ? true : false;

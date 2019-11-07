@@ -586,7 +586,7 @@ namespace AppERP.Reports.Finanzas {
                 this.columnEstado.MaxLength = 1;
                 this.columnCodigo.MaxLength = 5;
                 this.columnDescripcion.MaxLength = 100;
-                this.columnObservaciones.MaxLength = 100;
+                this.columnObservaciones.MaxLength = 250;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

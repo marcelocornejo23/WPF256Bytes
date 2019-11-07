@@ -56,6 +56,9 @@ namespace AppERP
                 {
                     try
                     {
+                        //se utiliza para que se puedan cargar chequees en pagos varios 
+                        objDoc.ChecPBook[dtgDetail.SelectedIndex].DocTyp = objDoc.DocTyp;
+                        //con importe cero
                         dtgDetail.ValidErrorMsg = "";
                         if (!objDoc.ChecPBook[dtgDetail.SelectedIndex].IsLocked &&
                             objDoc.ChecPBook[dtgDetail.SelectedIndex].TBankID == 0 &&
