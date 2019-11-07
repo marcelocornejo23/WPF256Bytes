@@ -41,7 +41,12 @@ namespace AppERP
         public override void SelReport(Wpf256.ucReps FormRep)
         {
             EdlERP.rfTransfer obj = (EdlERP.rfTransfer)_oEntContext;
-            CustomerID.IsEnabled = obj.Report == 0 ? false : true;
+            CustomerID.IsEnabled = obj.Report == 1 || obj.Report == 2 || obj.Report == 3 ? true : false;
+            SPersonID.IsEnabled = obj.Report == 1 || obj.Report == 2 || obj.Report == 3 ? true : false;
+            SupplierID.IsEnabled = obj.Report == 7 ? true : false;
+            CustomerID.Visibility = CustomerID.IsEnabled ? Visibility.Visible : Visibility.Collapsed;
+            SPersonID.Visibility = SPersonID.IsEnabled ? Visibility.Visible : Visibility.Collapsed;
+            SupplierID.Visibility = SupplierID.IsEnabled ? Visibility.Visible : Visibility.Collapsed;
         }
         #endregion
 
@@ -53,6 +58,7 @@ namespace AppERP
                 EdlERP.rfTransfer obj = (EdlERP.rfTransfer)_oEntContext;
                 BrlERP.brRepTransfers oBiz = new BrlERP.brRepTransfers();
                 bool OrdFecReg = false;
+                string Description = "";
                 switch (obj.Report)
                 {
                     case 0:
@@ -141,19 +147,58 @@ namespace AppERP
                         Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable dt4 = new Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable();
                         foreach (EdlERP.rpTransPBook item in SortedList4)
                         {
-                            dt4.AdddtTransPBookRow(item.RegDate,item.DocDate,item.BankName,item.Amount,item.Description,item.Doc,
-                                
-                                
-                                (Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
-                                item.CustomerName,
-                                item.BankDate,
-                                item.TTypeName,
-                                item.Amount,
-                                item.DocO,
-                                Wpf256.BaseHelper.StrZero(item.BankID, 5),
-                                item.BankName, "", "");
+                            Description = item.BankName.Trim() + " " + item.Description;
+                            dt4.AdddtTransPBookRow(item.RegDate,item.DocDate, item.Amount, Description, item.TTypeName,
+                                item.DocI,item.DocO,OrdFecReg,"","");
                         }
                         FormRep.BuildReport(new Reports.Finanzas.rpTransPBook(), dt4, oCF);
+                        break;
+                    #endregion
+                    case 5:
+                        #region Emitidas por Registro
+                        List<EdlERP.rpTransPBook> oCol5 = oBiz.RepTransPFReg(obj.BankID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList5 = oCol5.OrderBy(x => x.RegDate);
+                        Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable dt5 = new Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable();
+                        foreach (EdlERP.rpTransPBook item in SortedList5)
+                        {
+                            Description = item.BankName.Trim() + " " + item.Description;
+                            dt5.AdddtTransPBookRow(item.RegDate, item.DocDate, item.Amount, Description, item.TTypeName,
+                                item.DocI, item.DocO, OrdFecReg, "", "");
+                        }
+                        FormRep.BuildReport(new Reports.Finanzas.rpTransPBook(), dt5, oCF);
+                        break;
+                    #endregion
+                    case 6:
+                        #region Emitidas por Banco
+                        List<EdlERP.rpTransPBook> oCol6 = oBiz.RepTransPBook(obj.BankID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList6 = oCol6.OrderBy(x => x.BankID).ThenBy(x => x.DocDate);
+                        Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable dt6 = new Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable();
+                        foreach (EdlERP.rpTransPBook item in SortedList6)
+                        {
+                            Description = item.Description;
+                            dt6.AdddtTransPBookRow(item.RegDate, item.DocDate, item.Amount, Description, item.TTypeName,
+                                item.DocI, item.DocO, OrdFecReg,
+                                Wpf256.BaseHelper.StrZero(item.BankID, 5), item.BankName);
+                        }
+                        FormRep.BuildReport(new Reports.Finanzas.rpTransPBook(), dt6, oCF);
+                        break;
+                    #endregion
+                    case 7:
+                        #region Emitidas por Proveedor
+                        List<EdlERP.rpTransPSupp> oCol7 = oBiz.RepTransPSupp(obj.BankID, obj.SupplierID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList7 = oCol7.OrderBy(x => x.SupplierName).ThenBy(x=>x.SupplierID).ThenBy(x=>x.DocDate);
+                        Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable dt7 = new Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable();
+                        foreach (EdlERP.rpTransPSupp item in SortedList7)
+                        {
+                            Description = item.BankName;
+                            dt7.AdddtTransPBookRow(item.RegDate, item.DocDate, item.Amount, Description, item.TTypeName,
+                                item.DocI, item.DocO, OrdFecReg, 
+                                Wpf256.BaseHelper.StrZero(item.SupplierID, 5),item.SupplierName);
+                        }
+                        FormRep.BuildReport(new Reports.Finanzas.rpTransPBook(), dt7, oCF);
                         break;
                         #endregion
                 }
