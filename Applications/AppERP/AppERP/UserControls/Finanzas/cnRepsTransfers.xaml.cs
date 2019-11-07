@@ -52,6 +52,7 @@ namespace AppERP
             {
                 EdlERP.rfTransfer obj = (EdlERP.rfTransfer)_oEntContext;
                 BrlERP.brRepTransfers oBiz = new BrlERP.brRepTransfers();
+                bool OrdFecReg = false;
                 switch (obj.Report)
                 {
                     case 0:
@@ -130,6 +131,29 @@ namespace AppERP
                                 item.SPersonName, "", "");
                         }
                         FormRep.BuildReport(new Reports.Finanzas.rpTransTBook(), dt3, oCF);
+                        break;
+                    #endregion
+                    case 4:
+                        #region Emitidas por Vencimiento
+                        List<EdlERP.rpTransPBook> oCol4 = oBiz.RepTransPBook(obj.BankID, 
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList4 = oCol4.OrderBy(x => x.DocDate);
+                        Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable dt4 = new Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable();
+                        foreach (EdlERP.rpTransPBook item in SortedList4)
+                        {
+                            dt4.AdddtTransPBookRow(item.RegDate,item.DocDate,item.BankName,item.Amount,item.Description,item.Doc,
+                                
+                                
+                                (Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
+                                item.CustomerName,
+                                item.BankDate,
+                                item.TTypeName,
+                                item.Amount,
+                                item.DocO,
+                                Wpf256.BaseHelper.StrZero(item.BankID, 5),
+                                item.BankName, "", "");
+                        }
+                        FormRep.BuildReport(new Reports.Finanzas.rpTransPBook(), dt4, oCF);
                         break;
                         #endregion
                 }

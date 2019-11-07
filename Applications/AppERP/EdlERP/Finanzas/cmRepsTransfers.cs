@@ -50,14 +50,14 @@ namespace EdlERP
     {
         public DateTime DocDate { get; set; }
         public DateTime RegDate { get; set; }
-        public string Doc { get; set; }
+        public string DocI { get; set; }
+        public string DocO { get; set; }
         public int BankID { get; set; }
         public string BankName { get; set; }
         public string Currency { get; set; }
         public string TTypeName { get; set; }
         public string Description { get; set; }
         public decimal Amount { get; set; }
-        public int DocIDB { get; set; }
     }
     #endregion
 

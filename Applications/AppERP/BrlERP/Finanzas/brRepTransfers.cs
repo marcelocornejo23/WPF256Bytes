@@ -103,11 +103,12 @@ namespace BrlERP
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.Currency = dr["Currency"].ToString().Trim();
-                    oEntity.DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.Description = dr["Description"].ToString().Trim();
+                    oEntity.DocI = dr["Doc"].ToString().Trim();
+                    int DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
+                    oEntity.DocO = DocIDB == 0 ? "" : "CB" + Edl256.Helper.StrZero(DocIDB, 13);
                     oCollection.Add(oEntity);
                 }
             }
@@ -138,11 +139,12 @@ namespace BrlERP
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.Currency = dr["Currency"].ToString().Trim();
-                    oEntity.DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.Description = dr["Description"].ToString().Trim();
+                    oEntity.DocI = dr["Doc"].ToString().Trim();
+                    int DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
+                    oEntity.DocO = DocIDB == 0 ? "" : "CB" + Edl256.Helper.StrZero(DocIDB, 13);
                     oCollection.Add(oEntity);
                 }
             }
@@ -173,15 +175,16 @@ namespace BrlERP
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.Currency = dr["Currency"].ToString().Trim();
-                    oEntity.DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.DocI = dr["Doc"].ToString().Trim();
+                    int DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
+                    oEntity.DocO = DocIDB == 0 ? "" : "CB" + Edl256.Helper.StrZero(DocIDB, 13);
                     oCollection.Add(oEntity);
                 }
             }
