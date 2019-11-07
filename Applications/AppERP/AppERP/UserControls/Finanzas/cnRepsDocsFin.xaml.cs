@@ -22,7 +22,7 @@ namespace AppERP
     {
         public cnRepsDocsFin()
         {
-            Edl256.cmReps def = new Edl256.cmReps();
+            EdlERP.rfFinDocs def = new EdlERP.rfFinDocs();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new Edl256.cmReps();
@@ -34,25 +34,37 @@ namespace AppERP
             InitializeComponent();
         }
 
+        #region SelReport
+        public override void SelReport(Wpf256.ucReps FormRep)
+        {
+            Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
+            BankID.IsEnabled = obj.Report == 0 || obj.Report == 1 ? true : false;
+            BankID.Visibility = obj.Report == 0 || obj.Report == 1 ? Visibility.Visible : Visibility.Collapsed;
+            CashID.IsEnabled = obj.Report == 2 ? true : false;
+            CashID.Visibility = obj.Report == 2 ? Visibility.Visible : Visibility.Collapsed;
+
+        }
+        #endregion
+
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
             try
             {
-                Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
-                BrlERP.Finanzas.brRepFDocs oBiz = new BrlERP.Finanzas.brRepFDocs();
-                List<EdlERP.Finanzas.rpDocs> oCol = oBiz.RepData(obj.Report, obj.DateIni, obj.DateEnd,
+                EdlERP.rfFinDocs obj = (EdlERP.rfFinDocs)_oEntContext;
+                BrlERP.Finanzas.brRepFinDocs oBiz = new BrlERP.Finanzas.brRepFinDocs();
+                List<EdlERP.rpFinDocs> oCol = oBiz.RepData(obj.Report, obj.BankID, obj.CashID, obj.DateIni, obj.DateEnd,
                     Wpf256.bcApplication._UserLog);
                 var SortedList = oCol.OrderBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
                 Reports.Finanzas.dsRepFinanzas.dtDocumentsDataTable dt = new Reports.Finanzas.dsRepFinanzas.dtDocumentsDataTable();
-                foreach (EdlERP.Finanzas.rpDocs item in SortedList)
+                foreach (EdlERP.rpFinDocs item in SortedList)
                 {
                     dt.AdddtDocumentsRow(item.DocDate,
                         item.DocTyp + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 5) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
                         item.StdID,
                         Wpf256.BaseHelper.StrZero(item.EntityID, 5),
                         item.Description,
-                        item.Note,
+                        obj.Report == 1 || obj.Report == 2 ? item.Funds : item.Note,
                         item.Amount);
                 }
                 switch(obj.Report)

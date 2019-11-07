@@ -133,7 +133,7 @@
     <Compile Include="Finanzas\daPaymentsVarI.cs" />
     <Compile Include="Finanzas\daBankTransfers.cs" />
     <Compile Include="Finanzas\daCashTransfers.cs" />
-    <Compile Include="Finanzas\daRepFDocs.cs" />
+    <Compile Include="Finanzas\daRepFinDocs.cs" />
     <Compile Include="Finanzas\daRepTransfers.cs" />
     <Compile Include="Finanzas\daTransfTypes.cs" />
     <Compile Include="Finanzas\daRegTransT.cs" />

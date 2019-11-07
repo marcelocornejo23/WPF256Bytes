@@ -145,7 +145,7 @@
     <Compile Include="Finanzas\brBankTransfers.cs" />
     <Compile Include="Finanzas\brCashTransfers.cs" />
     <Compile Include="Finanzas\brFGroupAccess.cs" />
-    <Compile Include="Finanzas\brRepFDocs.cs" />
+    <Compile Include="Finanzas\brRepFinDocs.cs" />
     <Compile Include="Finanzas\brDocTransfCaja.cs" />
     <Compile Include="Finanzas\brRepTransfers.cs" />
     <Compile Include="Finanzas\brTransfTypes.cs" />
