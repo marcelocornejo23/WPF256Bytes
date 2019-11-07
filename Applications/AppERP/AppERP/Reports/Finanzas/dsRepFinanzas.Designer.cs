@@ -1871,6 +1871,8 @@ namespace AppERP.Reports.Finanzas {
             
             private global::System.Data.DataColumn columnBanco;
             
+            private global::System.Data.DataColumn columnTipo;
+            
             private global::System.Data.DataColumn columnImporte;
             
             private global::System.Data.DataColumn columnDescripcion;
@@ -1939,6 +1941,14 @@ namespace AppERP.Reports.Finanzas {
             public global::System.Data.DataColumn BancoColumn {
                 get {
                     return this.columnBanco;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TipoColumn {
+                get {
+                    return this.columnTipo;
                 }
             }
             
@@ -2035,12 +2045,13 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtTransPBookRow AdddtTransPBookRow(System.DateTime FecReg, System.DateTime Fecha, string Banco, decimal Importe, string Descripcion, string Comprobante1, string Comprobante2, bool OrdFecReg, int EntidadID, string Entidad) {
+            public dtTransPBookRow AdddtTransPBookRow(System.DateTime FecReg, System.DateTime Fecha, string Banco, string Tipo, decimal Importe, string Descripcion, string Comprobante1, string Comprobante2, bool OrdFecReg, int EntidadID, string Entidad) {
                 dtTransPBookRow rowdtTransPBookRow = ((dtTransPBookRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         FecReg,
                         Fecha,
                         Banco,
+                        Tipo,
                         Importe,
                         Descripcion,
                         Comprobante1,
@@ -2073,6 +2084,7 @@ namespace AppERP.Reports.Finanzas {
                 this.columnFecReg = base.Columns["FecReg"];
                 this.columnFecha = base.Columns["Fecha"];
                 this.columnBanco = base.Columns["Banco"];
+                this.columnTipo = base.Columns["Tipo"];
                 this.columnImporte = base.Columns["Importe"];
                 this.columnDescripcion = base.Columns["Descripcion"];
                 this.columnComprobante1 = base.Columns["Comprobante1"];
@@ -2091,6 +2103,8 @@ namespace AppERP.Reports.Finanzas {
                 base.Columns.Add(this.columnFecha);
                 this.columnBanco = new global::System.Data.DataColumn("Banco", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnBanco);
+                this.columnTipo = new global::System.Data.DataColumn("Tipo", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTipo);
                 this.columnImporte = new global::System.Data.DataColumn("Importe", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporte);
                 this.columnDescripcion = new global::System.Data.DataColumn("Descripcion", typeof(string), null, global::System.Data.MappingType.Element);
@@ -2106,6 +2120,7 @@ namespace AppERP.Reports.Finanzas {
                 this.columnEntidad = new global::System.Data.DataColumn("Entidad", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntidad);
                 this.columnBanco.MaxLength = 70;
+                this.columnTipo.MaxLength = 40;
                 this.columnDescripcion.MaxLength = 250;
                 this.columnComprobante1.MaxLength = 16;
                 this.columnComprobante2.MaxLength = 16;
@@ -3340,6 +3355,22 @@ namespace AppERP.Reports.Finanzas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Tipo {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtTransPBook.TipoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Tipo\' in table \'dtTransPBook\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtTransPBook.TipoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public decimal Importe {
                 get {
                     try {
@@ -3484,6 +3515,18 @@ namespace AppERP.Reports.Finanzas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetBancoNull() {
                 this[this.tabledtTransPBook.BancoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTipoNull() {
+                return this.IsNull(this.tabledtTransPBook.TipoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTipoNull() {
+                this[this.tabledtTransPBook.TipoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
