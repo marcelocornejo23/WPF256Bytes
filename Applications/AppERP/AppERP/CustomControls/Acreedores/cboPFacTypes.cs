@@ -106,6 +106,8 @@ namespace AppERP
         public override void ValueChanged()
         {
             EdlERP.Acreedores.dgFacTypesEnt obj = (EdlERP.Acreedores.dgFacTypesEnt)dgParent.Items[dgParent.SelectedIndex];
+            obj.FacTypeName = oEntity.Name;
+            obj.Active = (bool)oEntity.Active;
             obj.InvTypeID = oEntity.ValInt0;
             #region FacCommercials
             obj.FacComID = oEntity.ValInt1;

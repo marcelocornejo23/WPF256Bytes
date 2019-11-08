@@ -23,6 +23,7 @@ namespace AppERP
 {
     public partial class cnDocsSPayments : Wpf256.cnDocs
     {
+        private bool IsExistNCFinc = false;
         private int SubDiaID = 2;
         public cnDocsSPayments()
         {
@@ -41,6 +42,7 @@ namespace AppERP
         #region GetParameters
         public override void GetParameters()
         {
+            IsExistNCFinc = false;
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
             _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1RERE");
             EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
@@ -198,10 +200,15 @@ namespace AppERP
 
                 List<EdlERP.Deudores.cmDocPayments> objDocs = new List<EdlERP.Deudores.cmDocPayments>();
                 EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
-                if(obj.TaxesBook.Count==0)
+                BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
+                if (obj.TaxesBook.Count==0)
                 {
-                    BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
                     oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
+                }
+                if (IsExistNCFinc)
+                {
+                    obj.Invoices.Clear();
+                    oBrl.GetAccountsDoc(obj.Invoices, obj.DocID, Wpf256.bcApplication._UserLog);
                 }
                 objDocs.Add(obj);
                 BrlERP.Deudores.brDocRecibo oBiz = new BrlERP.Deudores.brDocRecibo();
@@ -625,7 +632,6 @@ namespace AppERP
                 objNC.StdID = "";
                 string[] CopList = BaseHelper.GetDocCopiesNames(_NCParameters.MaxCopies, _NCParameters.DifCopies, _NCParameters.PosCopies);
                 objNC.PrnDocCopie = CopList[1].ToString();
-                //objNC.PrnTrayName = "PDFCreator"; //\\VSBOSCH02\HP-LJ-4015-01-2-FACTURAS
                 NCGetDocNum(objNC, objNC.IvaID);
                 objNC.IvaTaxID = _NCParameters.IvaTaxIDSal;
                 objNC.Taxes = _NCTaxes;
@@ -702,12 +708,15 @@ namespace AppERP
                     }
                 }
             }
+            BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+            obj.CbteTipo = oBiz.GetCbteTipo(false, obj.DocLet, obj.Doc);
         }
         #endregion
 
         #region NCSetFinc
         private string NCSetFinc()
         {
+            IsExistNCFinc = true;
             EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
             EdlERP.cmCustomer oEntity = (EdlERP.cmCustomer)obj.Entity;
             EdlERP.Deudores.cmDocInvDes objNC = obj.NCFinc;
@@ -865,7 +874,7 @@ namespace AppERP
                         item.ObsAdicionales6,
                         item.Anulado,
                         item.Remito);
-                    foreach (EdlERP.Deudores.enFacturaTributo det in item.Tributos)
+                    foreach (EdlERP.Deudores.enFacturaTributo det in item.Tributos.Where(x=>x.Importe>0))
                     {
                         dtTributos.AdddtTributosRow(
                             det.DocID,

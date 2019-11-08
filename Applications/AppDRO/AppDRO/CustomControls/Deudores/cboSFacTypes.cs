@@ -59,6 +59,7 @@ namespace AppDRO
                         ValInta = oEntity.DocTypeID,
                         ValIntb = oEntity.InvCopies,
                         ValIntc = oEntity.InvCopDif,
+                        ValStrg = oEntity.NoteDoc,
                         #endregion
                         #region FacCommissions
                         ValStr4 = oEntity.FacDocID.ToString(),
@@ -105,6 +106,8 @@ namespace AppDRO
         public override void ValueChanged()
         {
             EdlDRO.Deudores.dgFacTypesEnt obj = (EdlDRO.Deudores.dgFacTypesEnt)dgParent.Items[dgParent.SelectedIndex];
+            obj.FacTypeName = oEntity.Name;
+            obj.Active = (bool)oEntity.Active;
             obj.InvTypeID = oEntity.ValInt0;
             #region FacCommercials
             obj.FacComID = oEntity.ValInt1;
@@ -136,6 +139,7 @@ namespace AppDRO
             obj.DocTypeID = oEntity.ValInta;
             obj.InvCopies = oEntity.ValIntb;
             obj.InvCopDif = oEntity.ValIntc;
+            obj.NoteDoc = oEntity.ValStrg;
             #endregion
             #region FacCommissions
             obj.FacSalID = Convert.ToInt32(oEntity.ValStr4);

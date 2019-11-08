@@ -100,7 +100,7 @@ Begin
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
 					DiscountG,DiscFinc,Cai,CaiExp,StdDocID,StdID,AsocDocID,
 					Note,NoteHeader,NoteFooter,Copies,CreUser,
-					WorkID,StockID,EventTypeID,LogAgentID,TemplateID)
+					WorkID,StockID,EventTypeID,LogAgentID,TemplateID,Printed)
 				Select @DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
 					CustomerID,CustPayID,DocDate,ExpDate,FinDate,DiscExp,DiscFin,
 					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
@@ -111,7 +111,7 @@ Begin
 					StdId=case when StdDocID>0 then 'C' else StdID end,AsocDocID,
 					Note,NoteHeader,NoteFooter,Copies,@UserLog,
 					isnull(WorkID,0),isnull(StockID,0),isnull(EventTypeID,0),
-					isnull(LogAgentID,0),isnull(TemplateID,0)
+					isnull(LogAgentID,0),isnull(TemplateID,0),Printed=1
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,DocTypeID tinyint,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,

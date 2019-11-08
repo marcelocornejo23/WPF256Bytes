@@ -94,6 +94,7 @@ namespace AppERP
                         ValInta = oEntity.DocTypeID,
                         ValIntb = oEntity.InvCopies,
                         ValIntc = oEntity.InvCopDif,
+                        ValStr6 = oEntity.NoteDoc,
                         #endregion
                         #region FacCommissions
                         ValStr4 = oEntity.FacDocID.ToString(),
@@ -120,6 +121,8 @@ namespace AppERP
         public override void ValueChanged()
         {
             EdlERP.Deudores.dgFacTypesEnt obj = (EdlERP.Deudores.dgFacTypesEnt)dgParent.Items[dgParent.SelectedIndex];
+            obj.FacTypeName = oEntity.Name;
+            obj.Active = (bool)oEntity.Active;
             obj.InvTypeID = oEntity.ValInt0;
             #region FacCommercials
             obj.FacComID = oEntity.ValInt1;
@@ -151,6 +154,7 @@ namespace AppERP
             obj.DocTypeID = oEntity.ValInta;
             obj.InvCopies = oEntity.ValIntb;
             obj.InvCopDif = oEntity.ValIntc;
+            obj.NoteDoc = oEntity.ValStr6;
             #endregion
             #region FacCommissions
             obj.FacSalID = Convert.ToInt32(oEntity.ValStr4);

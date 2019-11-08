@@ -81,6 +81,8 @@ namespace AppDRO
         public override void ValueChanged()
         {
             EdlDRO.Acreedores.dgFacTypesEnt obj = (EdlDRO.Acreedores.dgFacTypesEnt)dgParent.Items[dgParent.SelectedIndex];
+            obj.FacTypeName = oEntity.Name;
+            obj.Active = (bool)oEntity.Active;
             obj.InvTypeID = oEntity.ValInt0;
             #region FacCommercials
             obj.FacComID = oEntity.ValInt1;

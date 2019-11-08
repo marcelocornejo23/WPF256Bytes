@@ -305,7 +305,7 @@ namespace BrlERP.Deudores
         #endregion
 
         #region GetCbteTipo
-        private int GetCbteTipo(bool FCE, string ComprobanteLetra, string Comprobante)
+        public int GetCbteTipo(bool FCE, string ComprobanteLetra, string Comprobante)
         {
             int RetVal = 0;
             switch (ComprobanteLetra)
