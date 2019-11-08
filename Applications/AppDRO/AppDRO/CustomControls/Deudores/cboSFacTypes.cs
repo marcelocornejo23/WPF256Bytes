@@ -62,11 +62,11 @@ namespace AppDRO
                         ValStrg = oEntity.NoteDoc,
                         #endregion
                         #region FacCommissions
-                        ValStr4 = oEntity.FacDocID.ToString(),
-                        ValLog4 = oEntity.FacDocRO,
-                        ValStr5 = oEntity.DocTypeID.ToString(),
-                        ValDec5 = oEntity.InvCopies,
-                        ValDec6 = oEntity.InvCopDif,
+                        ValStr4 = oEntity.FacSalID.ToString(),
+                        ValLog4 = oEntity.FacSalRO,
+                        ValStr5 = oEntity.SPersonID.ToString(),
+                        ValDec5 = oEntity.PerSale,
+                        ValDec6 = oEntity.PerPaid,
                         #endregion
                         #region Drogueria
                         ValStr6 = oEntity.StockID.ToString(),

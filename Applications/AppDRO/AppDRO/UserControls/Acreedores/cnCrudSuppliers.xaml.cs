@@ -63,6 +63,7 @@ namespace AppDRO
                 oBrl.GetSubAccounts(obj.SubAccounts, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetAdmDocs(obj.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetRetencionesIB(obj.RetencionesIB, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetEmails(obj.Notifications, 0, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {

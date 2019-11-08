@@ -285,7 +285,7 @@ Begin
 					VacationsDateIni,VacationsDateEnd,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
 					NoteInv,NoteDel,ATypeID,Gln,GlnActive,
-					SManagerID,AManagerID,PanelGroupID,CreUser)
+					SManagerID,AManagerID,PanelGroupID,CreUser,PayTypeID)
 				Select Name,Active,AdmDoc,CustTypeID,OwnChecks,FCE,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AddressStreet,
@@ -294,7 +294,7 @@ Begin
 					VacationsDateIni,VacationsDateEnd,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
 					NoteInv,NoteDel,ATypeID,Gln,GlnActive,
-					SManagerID,AManagerID,PanelGroupID,@UserLog
+					SManagerID,AManagerID,PanelGroupID,@UserLog,0
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,TaxName varchar(50),

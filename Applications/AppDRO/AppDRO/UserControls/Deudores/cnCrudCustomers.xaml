@@ -426,7 +426,7 @@
                         valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
                     <cc:ceDataGrid x:Name="dtgFacTypes" Grid.Row="2" 
-                        CanUserDeleteRows="False"
+                        CanUserDeleteRows="False" 
                         cntCanUserDropRow="true" cntCanUserDuplicateRow="true"
                         Margin="10,10,10,10" cntIsRequired="False" 
                         Width="460" MinHeight="80" MaxHeight="245" 
