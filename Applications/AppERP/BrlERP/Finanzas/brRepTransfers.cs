@@ -164,7 +164,7 @@ namespace BrlERP
             try
             {
                 DalERP.daRepTransfers oDal = new DalERP.daRepTransfers();
-                DataTable dt = oDal.RepTransPBook(BankID,
+                DataTable dt = oDal.RepTransPSupp(BankID, SupplierID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)

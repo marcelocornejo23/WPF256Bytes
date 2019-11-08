@@ -147,7 +147,7 @@ namespace AppERP
                         Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable dt4 = new Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable();
                         foreach (EdlERP.rpTransPBook item in SortedList4)
                         {
-                            Description = item.BankName.Trim() + " " + item.Description;
+                            Description = item.BankName.Trim() + " - " + item.Description;
                             dt4.AdddtTransPBookRow(item.RegDate,item.DocDate, item.Amount, Description, item.TTypeName,
                                 item.DocI,item.DocO,OrdFecReg,"","");
                         }
@@ -156,6 +156,7 @@ namespace AppERP
                     #endregion
                     case 5:
                         #region Emitidas por Registro
+                        OrdFecReg = true;
                         List<EdlERP.rpTransPBook> oCol5 = oBiz.RepTransPFReg(obj.BankID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList5 = oCol5.OrderBy(x => x.RegDate);
