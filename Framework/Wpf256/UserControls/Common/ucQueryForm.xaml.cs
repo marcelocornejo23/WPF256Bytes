@@ -189,8 +189,11 @@ namespace Wpf256
         #region dtgQuery_Events
         private void dtgQuery_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            //paso tres veces en el primer registro, si paso una vez ok
+            //la segunda vez me borra los impuesto recibo cliente 2241
+            //la tercer vez me recupera los impuestos
             DataGrid dataGrid = sender as DataGrid;
-            if(!_firstime)
+            //if(!_firstime)
                 QueryShow(dataGrid.SelectedIndex);
             _firstime = false;
         }
