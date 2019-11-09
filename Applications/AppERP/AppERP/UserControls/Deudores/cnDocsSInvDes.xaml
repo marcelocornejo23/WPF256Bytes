@@ -74,7 +74,7 @@
                 <local:ccCboSInvTypesEnt Grid.Row="2" x:Name="InvTypeID" 
                     Key="Tipo:" cntTabOrder="2"
                     valBinding="true" cntIsRequired="true" 
-                    cntIsReadOnly="True"
+                    cntIsReadOnly="True" 
                     valWidth="165" 
                     cntMargin="0,0,0,0"  lblWidth="60"
                     Style="{DynamicResource LbvComboBoxStyle}"/>

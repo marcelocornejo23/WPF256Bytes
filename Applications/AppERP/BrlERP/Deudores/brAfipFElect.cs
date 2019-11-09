@@ -11,7 +11,7 @@ namespace BrlERP.Deudores
     public class brAfipFElect
     {
         #region GetCae
-        public string GetCae(EdlERP.Deudores.cmDocInvoice Invoice, string UserLog)
+        public string GetCae(EdlERP.Deudores.cmInvoice Invoice, string UserLog)
         {
             string RetVal = "";
             bool AfipAutorizado = false;

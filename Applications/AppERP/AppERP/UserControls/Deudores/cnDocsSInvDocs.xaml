@@ -1,0 +1,234 @@
+﻿<ui:cnDocs x:Class="AppERP.cnDocsSInvDocs"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:local="clr-namespace:AppERP"          
+             mc:Ignorable="d" cntAllowBtnDelete="True" cntAllowBtnEdit="True"
+             cntPrimaryKey="DocID" cntAllowBtnState="True" cntAllowBtnAudit="True"  
+             cntQueryOrder="DocDate Desc, DocNum Desc" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="CustomerName" 
+            Key="Proveedor:" cntTabOrder="6" Visibility="Collapsed" 
+            valWidth="200" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="ProvCode" 
+            Key="Pcia:" cntTabOrder="7" Visibility="Collapsed" 
+            txtTextAlignment="Center"
+            valWidth="25" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="CityName" 
+            Key="Localidad:" cntTabOrder="8" Visibility="Collapsed"
+            valWidth="120" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
+            Key="Estado:" Visibility="Collapsed" 
+            valWidth="20" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccPopupExpander Grid.Row="0" Margin="10,0,10,10"   
+            IsEntity="True" Height="75"               
+            BarTitle="    C L I E N T E"   
+            CntMain="AppERP.cnEntCustomerDoc,AppERP"     
+            CntChild="AppERP.cnEntCustomerDet,AppERP"           
+            HorizontalAlignment="Left" VerticalAlignment="Top"/>
+
+        <local:ccCboSFacTypesEnt Grid.Row="1" x:Name="FacTipoID" 
+            Key="Facturacion:" cntTabOrder="1"
+            valBinding="true" cntIsRequired="true"
+            valWidth="165" 
+            cntMargin="10,0,0,0" lblWidth="60"
+            RaiseValueChanged="FacTipoID_RaiseValueChanged"     
+            cboIsEnabledDoubleClickClearText="True"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <local:ccCboSInvTypesEnt Grid.Row="2" x:Name="InvTypeID" 
+            Key="Tipo:" cntTabOrder="2"
+            valBinding="true" cntIsRequired="true" 
+            cntIsReadOnly="True"  
+            valWidth="165" 
+            cntMargin="10,0,0,0"  lblWidth="60"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <local:ccCboSalesPersons Grid.Row="3" x:Name="SPersonID" 
+            Key="Vendedor:" 
+            cntIsReadOnly="True" valBinding="true"
+            valWidth="165" 
+            cntMargin="10,0,0,0"  lblWidth="60" 
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <local:ccCboConceptos Grid.Row="4" x:Name="Concepto" 
+            Key="Concepto:" valBinding="True" 
+            HandlerValueChanged="Concepto_ValueChanged"
+            valWidth="165" cntIsRequired="True"
+            cboIsEnabledDoubleClickClearText="False"
+            cntMargin="10,0,0,0"  lblWidth="60" 
+            Style="{DynamicResource LbvComboBoxStyle}"/>        
+
+        <local:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
+            Key="Condicion:" cntTabOrder="4"
+            valBinding="true" 
+            cntMargin="235,0,0,0" lblWidth="60"
+            valWidth="165" cntIsRequired="true"
+            cboIsEnabledDoubleClickClearText="True"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <local:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
+            Key="Pago:" cntTabOrder="4"
+            valBinding="true" 
+            cntMargin="235,0,0,0" lblWidth="60"
+            valWidth="165" cntIsRequired="true"
+            cboIsEnabledDoubleClickClearText="True"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="DaysExp" 
+            Key="Vto.(Dias):" lblWidth="60"
+            valBinding="True" valWidth="30" txtMaxLength="3"
+            txtStringFormatEnabled="###" cntMargin="235,0,0,0"
+            txtStringFormatDisabled="###;;###"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
+            lblWidth="100" cntMargin="330,0,0,0"
+            Key="Entrega de Valores:"
+            valBinding="True" valWidth="30" txtMaxLength="3"
+            txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="4" x:Name="PerSerIni" 
+            lblWidth="60" Key="Periodo:"
+            cntMargin="235,0,0,0"
+            valBinding="True" ToolTip="Periodo Desde"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="4" x:Name="PerSerEnd" 
+            lblWidth="0" Key="Periodo Hasta:"
+            cntMargin="385,0,0,0"
+            valBinding="True" ToolTip="Periodo Hasta"
+            Style="{DynamicResource wpfDateStyle}"/>
+
+
+        <Grid Grid.Row="5" Margin="10,10,10,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <local:ccCboDocLet Grid.Row="0" x:Name="DocLet" 
+                cntTabOrder="3" valBinding="True"
+                cntIsEnabled="False"
+                cntIsGridQuery="true" cntIsRequired="True"           
+                Style="{DynamicResource genDocLetStyle}"/>
+            <local:ccCboDocs Grid.Row="0" x:Name="Doc" 
+                cntTabOrder="2" valBinding="True"
+                cntMargin="155,0,0,0"
+                cntIsGridQuery="true" cntIsRequired="True"                  
+                Style="{DynamicResource genDocsStyle}"/>
+            <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
+                cntTabOrder="4" valBinding="True"
+                cntMargin="295,0,0,0"
+                cntIsGridQuery="true" cntIsRequired="True"               
+                Style="{DynamicResource genDocPtoStyle}"/>
+            <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
+                cntTabOrder="5" valBinding="True"
+                cntMargin="340,0,0,0" 
+                cntIsGridQuery="true" cntIsRequired="True"
+                Style="{DynamicResource genDocNumStyle}"/>
+
+            <cc:ccLblDatePicker Grid.Row="1" x:Name="DocDate" 
+                Key="Fecha:" lblWidth="75"
+                cntTabOrder="1" cntIsRequired="True" 
+                valBinding="True" cntIsGridQuery="true"
+                Style="{DynamicResource wpfDateStyle}"/>
+
+            <cc:ccLblDatePicker Grid.Row="1" x:Name="ExpDate" 
+                Key="Vencimiento:" lblWidth="80"
+                cntTabOrder="7" cntMargin="244,0,0,0"
+                valBinding="True" cntIsRequired="True" 
+                Style="{DynamicResource wpfDateStyle}"/>
+
+            <cc:ccLblTextBox Grid.Row="2" x:Name="Amount" 
+                Key="Importe:"         
+                cntTabOrder="11" valBinding="True" 
+                cntIsGridQuery="true" cntIsRequired="True"           
+                Style="{DynamicResource wpfAmount2DecStyle}"/>
+          
+        </Grid>
+
+        <Grid Grid.Row="6" Margin="50,0,10,5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>                
+            </Grid.RowDefinitions>
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0"
+                Width="300" Height="120" cntIsRequired="False"
+                CanUserAddRows="False" CanUserDeleteRows="False"
+                DataGridCellValue="dtgParent_DataGridCellValue"  
+                Style="{DynamicResource DataGridEditErrorStyle}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding Description}" 
+                    Header="IMPUESTO" Width="163" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <cc:dgTemplateColumn Header="IMPORTE" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Amount, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxDecimal Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgAmount">
+                                    <TextBox.Text>
+                                        <Binding Path="Amount" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}"/>
+                                    </TextBox.Text>
+                                </cc:dgTextBoxDecimal>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                </DataGrid.Columns>
+            </cc:ceDataGrid>
+            <cc:ccLblTextBox Grid.Row="1" x:Name="Cai" 
+                valBinding="True" cntMargin="0,5,0,0"  
+                Style="{DynamicResource accCaiStyle}"/>
+            <cc:ccLblDatePicker Grid.Row="1" x:Name="CaiExp" 
+                cntMargin="120,5,0,0" lblWidth="30"
+                Key="Vto:"  valBinding="True"         
+                Style="{DynamicResource wpfDateStyle}"/>            
+        </Grid>
+
+        <Grid Grid.Row="8" Margin="10,0,10,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <cc:ccLblTextBox Grid.Column="0" x:Name="Note" 
+                cntTabOrder="7" valBinding="True"
+                valWidth="270" cntMargin="0,-5,10,0"        
+                HorizontalAlignment="Left" VerticalAlignment="Top"
+                Style="{DynamicResource genNoteHStyle}"/>
+            <cc:ccPopupExpander Margin="0,5,0,0" Grid.Column="1"
+                CntMain="AppERP.cnStdDocStd,AppERP"  
+                CntMain2="AppERP.cnStdDocSum,AppERP"     
+                CntChild="AppERP.cnStdDocDet,AppERP"         
+                ChildTop="False" PopType="3"          
+                Height="50" VerticalAlignment="Top"                    
+                HorizontalAlignment="Right" />
+        </Grid>
+
+        <Grid Grid.Row="9" Margin="10,0,10,0">
+            <cc:ccPopupExpander
+                BarTitle=" A S I E N T O   C O N T A B L E"   
+                CntChild="AppERP.cnDocsEntry,AppERP"         
+                ChildTop="True" Width="465" PopType="2"           
+                Height="20" PopPlacementMode="Top"                                    
+                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        </Grid>
+    </Grid>
+</ui:cnDocs>
