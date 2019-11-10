@@ -13,53 +13,15 @@ namespace DalERP.Deudores
         public daInvDocs()
         {
             spGetData = "[sal].[uspGetDocsInvoices]";
-            spAddData = "[sal].[uspAddDocsInvDocs]";
-            spUpdData = "[sal].[uspUpdDocsInvDocs]";
+            spAddData = "[sal].[uspAddDocsInvoices]";
+            spUpdData = "[sal].[uspUpdDocsInvoices]";
             spDelData = "[sal].[uspDelDocsInvoices]";
             spActData = "[sal].[uspActDocsInvoices]";
         }
 
-        #region GetDetail
-        public DataTable GetDetail(int DocID, string UserLog)
-        {
-            DataTable dt = new DataTable();
-            try
-            {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetDocsInvDesDetail]", oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
-                {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return dt;
-        }
-        #endregion
-
         #region AddData
         public string AddData(string XmlPath, string XmlEntity, 
-            string XmlPathEntry, string XmlPathTaxes, string XmlPathDetail, string UserLog)
+            string XmlPathEntry, string XmlPathTaxes, string UserLog)
         {
             string RetVal = "";
             int Flag = -1;
@@ -73,7 +35,6 @@ namespace DalERP.Deudores
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
                 oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
-                oCmd.Parameters.Add("@XmlPathDetail", SqlDbType.VarChar).Value = XmlPathDetail;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
                 parRetVal.Direction = ParameterDirection.Output;
@@ -110,7 +71,7 @@ namespace DalERP.Deudores
 
         #region UpdData
         public int UpdData(string XmlPath, string XmlEntity,
-            string XmlPathEntry, string XmlPathTaxes, string XmlPathDetail, string UserLog)
+            string XmlPathEntry, string XmlPathTaxes, string UserLog)
         {
             int Flag = -1;
             try
@@ -123,7 +84,6 @@ namespace DalERP.Deudores
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
                 oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
-                oCmd.Parameters.Add("@XmlPathDetail", SqlDbType.VarChar).Value = XmlPathDetail;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

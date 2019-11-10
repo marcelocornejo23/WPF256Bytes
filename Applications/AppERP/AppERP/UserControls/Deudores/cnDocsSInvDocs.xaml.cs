@@ -286,7 +286,7 @@ namespace AppERP
                 try
                 {
                     oBrE.GetData(obj, SubDiaID, obj.Doc);
-                    obj.SetTaxes(false);
+                    SetTaxes(obj);
                 }
                 catch (Exception exCmd)
                 {

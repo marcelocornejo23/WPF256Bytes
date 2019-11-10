@@ -147,6 +147,10 @@
                 cntTabOrder="1" cntIsRequired="True" 
                 valBinding="True" cntIsGridQuery="true"
                 Style="{DynamicResource wpfDateStyle}"/>
+            <cc:ccLblCheckBox Grid.Row="1" x:Name="FCE" 
+                Key="FacCred:" valBinding="True"  
+                cntMargin="175,0,10,0" lblWidth="55"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
 
             <cc:ccLblDatePicker Grid.Row="1" x:Name="ExpDate" 
                 Key="Vencimiento:" lblWidth="80"
