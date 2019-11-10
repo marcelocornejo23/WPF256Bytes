@@ -33,7 +33,7 @@ Begin
 	Begin Try
 		Delete From [fin].[TransFBook]
 			Where TBankID In 
-				(Select TBankID	From Inserted Where TTypeID=7)
+				(Select TBankID	From Deleted Where TTypeID=7)
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
