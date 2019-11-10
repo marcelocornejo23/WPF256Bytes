@@ -111,7 +111,8 @@ Begin
 						and a.UserProfileID=b.UserProfileID
 				Left Outer Join [dbo].[Permissions] c On a.MenuID=c.MenuID
 					and b.UserID=c.UserID
-				Where c.MenuID is not null 
+				Where a.IsVisible=0
+					and c.MenuID is not null 
 					and c.IsCustom=0) b
 			Where a.UserID=b.UserID and a.MenuID=b.MenuID
 
@@ -211,7 +212,8 @@ Begin
 						and a.UserProfileID=b.UserProfileID
 				Left Outer Join [dbo].[Permissions] c On a.MenuID=c.MenuID
 					and b.UserID=c.UserID
-				Where c.MenuID is not null 
+				Where a.IsVisible=0
+					and c.MenuID is not null 
 					and c.IsCustom=0) b
 			Where a.UserID=b.UserID and a.MenuID=b.MenuID
 	End Try
