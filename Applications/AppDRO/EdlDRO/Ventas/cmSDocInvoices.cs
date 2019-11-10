@@ -108,8 +108,6 @@ namespace EdlDRO.Ventas
         public decimal ZumTotal;
         public decimal SubTotal;
 
-        private int IvaTaxID = 1;   // Iva Debito Fiscal
-
         #region Detail
         public Edl256.FullObservableCollection<dgInvoicesDetail> Detail = new Edl256.FullObservableCollection<dgInvoicesDetail>();
         public cmDocInvoice()

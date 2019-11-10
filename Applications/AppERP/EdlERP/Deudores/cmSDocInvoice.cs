@@ -11,8 +11,6 @@ namespace EdlERP.Deudores
     #region cmDocInvoice
     public class cmDocInvoice : cmInvoice
     {
-        public int IvaTaxID;   // Iva Debito Fiscal
-
         #region Detail
         [XmlIgnore]
         public Edl256.FullObservableCollection<Edl256.dgDocDetail> Detail = new Edl256.FullObservableCollection<Edl256.dgDocDetail>();

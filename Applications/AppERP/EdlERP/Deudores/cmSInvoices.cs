@@ -20,6 +20,7 @@ namespace EdlERP.Deudores
     #region cmInvoice
     public class cmInvoice : EdlERP.cmDocEntry
     {
+        public int IvaTaxID=1;   // Iva Debito Fiscal
         public bool FDiscount;
 
         #region Fields
@@ -551,8 +552,8 @@ namespace EdlERP.Deudores
         private decimal _persale;
         private decimal _perpaid;
         private int _asocdocid;
-        private string _asocdoc;
-        private string _asocdoclet;
+        private string _asocdoc="";
+        private string _asocdoclet="";
         private int _asocdocpto;
         private int _asocdocnum;
         private int _asoccbtetipo;

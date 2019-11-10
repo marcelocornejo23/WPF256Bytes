@@ -32,7 +32,7 @@ namespace AppERP
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Deudores.cmDocInvDocs();
-            _oBrl = new BrlERP.Deudores.brDocsInvDes();
+            _oBrl = new BrlERP.Deudores.brDocsInvDocs();
             InitializeComponent();
             EdlERP.Deudores.cmDocInvDocs obj = (EdlERP.Deudores.cmDocInvDocs)_oEntContext;
             dtgParent.ItemsSource = obj.Detail;

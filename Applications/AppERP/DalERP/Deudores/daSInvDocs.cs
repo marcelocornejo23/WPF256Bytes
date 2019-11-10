@@ -85,6 +85,9 @@ namespace DalERP.Deudores
                 oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
                 oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parRetVal = new SqlParameter("@DocID", SqlDbType.Int);
+                parRetVal.Direction = ParameterDirection.Output;
+                oCmd.Parameters.Add(parRetVal);
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;
                 oCmd.Parameters.Add(parReturn);
