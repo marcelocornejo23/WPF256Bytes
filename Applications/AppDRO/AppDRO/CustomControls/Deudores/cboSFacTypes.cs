@@ -110,43 +110,65 @@ namespace AppDRO
             obj.Active = (bool)oEntity.Active;
             obj.InvTypeID = oEntity.ValInt0;
             #region FacCommercials
-            obj.FacComID = oEntity.ValInt1;
-            obj.FacComRO = oEntity.ValLog0;
-            obj.PayTypeID = oEntity.ValInt2;
-            obj.PayMethID = oEntity.ValInt3;
-            obj.DaysVal = oEntity.ValInt4;
-            obj.FDiscount = oEntity.ValLog1;
-            obj.DaysExp = oEntity.ValInt5;
-            obj.DiscExp = oEntity.ValDec0;
-            obj.DaysFin = oEntity.ValInt6;
-            obj.DiscFin = oEntity.ValDec1;
-            obj.Discount1 = oEntity.ValDec2;
-            obj.Discount2 = oEntity.ValDec3;
-            obj.DiscountG = oEntity.ValDec4;
+            if (obj.FacComID != oEntity.ValInt1)
+            {
+                obj.FacComID = oEntity.ValInt1;
+                obj.FacComRO = oEntity.ValLog0;
+                obj.PayTypeID = oEntity.ValInt2;
+                obj.PayMethID = oEntity.ValInt3;
+                obj.DaysVal = oEntity.ValInt4;
+                obj.FDiscount = oEntity.ValLog1;
+                obj.DaysExp = oEntity.ValInt5;
+                obj.DiscExp = oEntity.ValDec0;
+                obj.DaysFin = oEntity.ValInt6;
+                obj.DiscFin = oEntity.ValDec1;
+                obj.Discount1 = oEntity.ValDec2;
+                obj.Discount2 = oEntity.ValDec3;
+                obj.DiscountG = oEntity.ValDec4;
+                #region DroCommericials
+                obj.PListID = Convert.ToInt32(oEntity.ValStrd);
+                obj.Discount3 = oEntity.ValDec7;
+                obj.Discount4 = oEntity.ValDec8;
+                #endregion
+            }
             #endregion
             #region FacAccounting
-            obj.FacAccID = oEntity.ValInt7;
-            obj.FacAccRO = oEntity.ValLog2;
-            obj.ConceptoID = oEntity.ValInt8;
-            obj.AccDeuID = oEntity.ValStr0;
-            obj.AccDeuName = oEntity.ValStr1;
-            obj.AccAcrID = oEntity.ValStr2;
-            obj.AccAcrName = oEntity.ValStr3;
+            if (obj.FacAccID != oEntity.ValInt7)
+            {
+                obj.FacAccID = oEntity.ValInt7;
+                obj.FacAccRO = oEntity.ValLog2;
+                obj.ConceptoID = oEntity.ValInt8;
+                obj.AccDeuID = oEntity.ValStr0;
+                obj.AccDeuName = oEntity.ValStr1;
+                obj.AccAcrID = oEntity.ValStr2;
+                obj.AccAcrName = oEntity.ValStr3;
+            }
             #endregion
             #region FacDocuments
-            obj.FacDocID = oEntity.ValInt9;
-            obj.FacDocRO = oEntity.ValLog3;
-            obj.DocTypeID = oEntity.ValInta;
-            obj.InvCopies = oEntity.ValIntb;
-            obj.InvCopDif = oEntity.ValIntc;
-            obj.NoteDoc = oEntity.ValStrg;
+            if (obj.FacDocID != oEntity.ValInt9)
+            {
+                obj.FacDocID = oEntity.ValInt9;
+                obj.FacDocRO = oEntity.ValLog3;
+                obj.DocTypeID = oEntity.ValInta;
+                obj.InvCopies = oEntity.ValIntb;
+                obj.InvCopDif = oEntity.ValIntc;
+                obj.NoteDoc = oEntity.ValStrg;
+                #region DroDocuments
+                obj.RemCopies = Convert.ToInt32(oEntity.ValStre);
+                obj.RemCopDif = Convert.ToInt32(oEntity.ValStrf);
+                obj.FinPrice = oEntity.ValLog6;
+                #endregion
+            }
             #endregion
             #region FacCommissions
-            obj.FacSalID = Convert.ToInt32(oEntity.ValStr4);
-            obj.FacSalRO = oEntity.ValLog4;
-            obj.SPersonID = Convert.ToInt32(oEntity.ValStr5);
-            obj.PerSale = oEntity.ValDec5;
-            obj.PerPaid = oEntity.ValDec6;
+            if (obj.FacSalID != Convert.ToInt32(oEntity.ValStr4))
+            {
+                obj.FacSalID = Convert.ToInt32(oEntity.ValStr4);
+                obj.FacSalRO = oEntity.ValLog4;
+                obj.SPersonID = Convert.ToInt32(oEntity.ValStr5);
+                obj.PerSale = oEntity.ValDec5;
+                obj.PerPaid = oEntity.ValDec6;
+            }
             #endregion
             #region Drogueria
             obj.StockID = Convert.ToInt32(oEntity.ValStr6);
@@ -157,16 +179,6 @@ namespace AppDRO
             obj.CustPayID = Convert.ToInt32(oEntity.ValStra);
             obj.FixPrice = Convert.ToInt32(oEntity.ValStrb);
             obj.PurTypeID = Convert.ToInt32(oEntity.ValStrc);
-            #endregion
-            #region DroCommericials
-            obj.PListID = Convert.ToInt32(oEntity.ValStrd);
-            obj.Discount3 = oEntity.ValDec7;
-            obj.Discount4 = oEntity.ValDec8;
-            #endregion
-            #region DroDocuments
-            obj.RemCopies = Convert.ToInt32(oEntity.ValStre);
-            obj.RemCopDif = Convert.ToInt32(oEntity.ValStrf);
-            obj.FinPrice = oEntity.ValLog6;
             #endregion
         }
         #endregion

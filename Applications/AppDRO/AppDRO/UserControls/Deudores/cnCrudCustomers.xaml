@@ -454,7 +454,7 @@
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Description}" 
                                 Header="DESCRIPCION" Width="153" 
-                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                            
                             <cc:dgTemplateColumn Header="PLZ" Width="30">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
