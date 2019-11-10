@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -72,6 +73,7 @@ namespace AppERP
                     obj.SuppPayID = oSupplier.SupplierID;
                     obj.Note = oSupplier.NoteInv;
                     obj.Cai = oSupplier.Cai;
+                    obj.GciaIvaM = oSupplier.GciaIvaM;
                     if (oSupplier.Cai != "")
                         obj.CaiExp = oSupplier.CaiExp;
                     else
@@ -89,41 +91,7 @@ namespace AppERP
                 #region Impuestos
                 if (obj.SupplierID != 0)
                 {
-                    /// Solo permitira los impuestos generales (ej iva) y agregando 
-                    /// solo los que estan asignados en la ficha del proveedor
-                    _Taxes.Clear();
-                    BrlERP.brTaxesSupp oBiz = new BrlERP.brTaxesSupp();
-                    _TaxSupp = oBiz.GetList(obj.SupplierID, Wpf256.bcApplication._UserLog);
-                    EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-                    for (int i = 0; i < par.Taxes.Count; i++)
-                    {
-                        bool flag = par.Taxes[i].General ? true : false;
-                        // si gciaivam>0 es un proveedor de medicamentos entonces
-                        if (par.Taxes[i].TaxTypeID == 8 & oSupplier.GciaIvaM > 0) flag = false;
-                        // no carga el impuesto iva facturado
-                        if (!flag)
-                        {
-                            for (int j = 0; j < _TaxSupp.Count; j++)
-                            {
-                                if (par.Taxes[i].TaxID == _TaxSupp[j].TaxID)
-                                {
-                                    flag = true;
-                                    break;
-                                }
-                            }
-                        }
-                        if (flag)
-                        {
-                            _Taxes.Add(par.Taxes[i]);
-                        }
-                    }
-                    if (FormAction == Wpf256.Forms.Action.Insert)
-                    {
-                        if (obj.TaxBook != null)
-                            obj.TaxBook.Clear();
-                        obj.Taxes = _Taxes;
-                        obj.SetTaxes(false);
-                    }
+                    SetTaxes(obj);
                 }
                 #endregion
             }
@@ -135,6 +103,7 @@ namespace AppERP
                     obj.AccDeuName = oSupplier.AccDeuName;
                     obj.AccAcrID = oSupplier.AccAcrID;
                     obj.AccAcrName = oSupplier.AccAcrName;
+                    obj.GciaIvaM = oSupplier.GciaIvaM;
                 }
                 FacTipoID.UpdList(obj.SupplierID, true, false);
             }
@@ -193,7 +162,7 @@ namespace AppERP
                 try
                 {
                     oBrE.GetData(obj, SubDiaID, obj.Doc);
-                    obj.SetTaxes(false);
+                    SetTaxes(obj);
                 }
                 catch (Exception exCmd)
                 {
@@ -201,6 +170,73 @@ namespace AppERP
                 }
                 finally { oBrE = null; }
             }
+        }
+        #endregion
+
+        #region SetTaxes
+        private void SetTaxes(EdlERP.Acreedores.cmDocInvDocs obj)
+        {
+            /// Solo permitira los impuestos generales (ej iva) y agregando 
+            /// solo los que estan asignados en la ficha del proveedor
+            _Taxes.Clear();
+            BrlERP.brTaxesSupp oBiz = new BrlERP.brTaxesSupp();
+            _TaxSupp = oBiz.GetList(obj.SupplierID, Wpf256.bcApplication._UserLog);
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            for (int i = 0; i < par.Taxes.Count; i++)
+            {
+                bool flag = par.Taxes[i].General ? true : false;
+                // si gciaivam>0 es un proveedor de medicamentos entonces
+                if (par.Taxes[i].TaxTypeID == 8 & obj.GciaIvaM > 0) flag = false;
+                // no carga el impuesto iva facturado
+                if (!flag)
+                {
+                    for (int j = 0; j < _TaxSupp.Count; j++)
+                    {
+                        if (par.Taxes[i].TaxID == _TaxSupp[j].TaxID)
+                        {
+                            flag = true;
+                            break;
+                        }
+                    }
+                }
+                if (flag)
+                {
+                    _Taxes.Add(par.Taxes[i]);
+                }
+            }
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                if (obj.TaxBook != null)
+                    obj.TaxBook.Clear();
+                obj.Taxes = _Taxes;
+            }
+            else
+            {
+                List<EdlERP.enTaxBook> _TaxBook = new List<EdlERP.enTaxBook>();
+                _TaxBook.AddRange(obj.TaxBook);
+                obj.TaxBook.Clear();
+                obj.TaxBook = _Taxes.Select(y => new EdlERP.enTaxBook
+                {
+                    TaxTypeID = y.TaxTypeID,
+                    TaxID = y.TaxID,
+                    Tasa = y.Tasa,
+                    AccountID = y.AccountID,
+                    AccountName = y.AccountName,
+                    ShortName = y.ShortName
+                }).ToList();
+                foreach (EdlERP.enTaxBook item in obj.TaxBook)
+                {
+                    foreach (EdlERP.enTaxBook itez in _TaxBook)
+                    {
+                        if(item.TaxID==itez.TaxID)
+                        {
+                            item.AmountGrav = itez.AmountGrav;
+                            item.AmountTax = itez.AmountTax;
+                        }
+                    }
+                }
+            }
+            obj.SetTaxes(false);
         }
         #endregion
 

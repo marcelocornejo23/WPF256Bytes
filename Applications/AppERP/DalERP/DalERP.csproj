@@ -82,6 +82,7 @@
     <Compile Include="Contabilidad\daTaxGroups.cs" />
     <Compile Include="Contabilidad\daTaxTypes.cs" />
     <Compile Include="Contabilidad\daAppFiles.cs" />
+    <Compile Include="Deudores\daSInvDocs.cs" />
     <Compile Include="Deudores\daCustomerGroups.cs" />
     <Compile Include="Deudores\daSFacTypesEntGen.cs" />
     <Compile Include="Deudores\daSAccountControl.cs" />
@@ -93,7 +94,7 @@
     <Compile Include="Deudores\daDocTypes.cs" />
     <Compile Include="Deudores\daSalesPersons.cs" />
     <Compile Include="Deudores\daSFacTypes.cs" />
-    <Compile Include="Deudores\daSInvDocs.cs" />
+    <Compile Include="Deudores\daSRepInvDocs.cs" />
     <Compile Include="Deudores\daSInvoices.cs" />
     <Compile Include="Deudores\daSInvTypes.cs" />
     <Compile Include="Deudores\daSAdjustmentsAcc.cs" />

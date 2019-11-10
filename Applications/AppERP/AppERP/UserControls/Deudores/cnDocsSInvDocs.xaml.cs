@@ -124,13 +124,12 @@ namespace AppERP
                 obj.PerPaid = 0;
             }
             FacTipoID.UpdList(obj.CustomerID, true, true);
-            BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
-            List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, Wpf256.bcApplication._UserLog);
-            for (int i = 0; i < _Taxes.Count; i++)
+            #region Impuestos
+            if (obj.CustomerID != 0)
             {
-                if (_Taxes[i].TaxTypeID == 3)
-                    _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
+                SetTaxes(obj);
             }
+            #endregion
         }
         #endregion
 
@@ -221,7 +220,7 @@ namespace AppERP
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlERP.Deudores.cmDocInvDocs obj = (EdlERP.Deudores.cmDocInvDocs)_oEntContext;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            if (FormAction == Wpf256.Forms.Action.Insert)
             {
 
                 if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
@@ -336,6 +335,53 @@ namespace AppERP
                 obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
                 obj.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
             }
+        }
+        #endregion
+
+        #region SetTaxes
+        private void SetTaxes(EdlERP.Deudores.cmDocInvDocs obj)
+        {
+            BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
+            List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, Wpf256.bcApplication._UserLog);
+            for (int i = 0; i < _Taxes.Count; i++)
+            {
+                if (_Taxes[i].TaxTypeID == 3)
+                    _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
+            }
+
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                if (obj.TaxBook != null)
+                    obj.TaxBook.Clear();
+                obj.Taxes = _Taxes;
+            }
+            else
+            {
+                List<EdlERP.enTaxBook> _TaxBook = new List<EdlERP.enTaxBook>();
+                _TaxBook.AddRange(obj.TaxBook);
+                obj.TaxBook.Clear();
+                obj.TaxBook = _Taxes.Select(y => new EdlERP.enTaxBook
+                {
+                    TaxTypeID = y.TaxTypeID,
+                    TaxID = y.TaxID,
+                    Tasa = y.Tasa,
+                    AccountID = y.AccountID,
+                    AccountName = y.AccountName,
+                    ShortName = y.ShortName
+                }).ToList();
+                foreach (EdlERP.enTaxBook item in obj.TaxBook)
+                {
+                    foreach (EdlERP.enTaxBook itez in _TaxBook)
+                    {
+                        if (item.TaxID == itez.TaxID)
+                        {
+                            item.AmountGrav = itez.AmountGrav;
+                            item.AmountTax = itez.AmountTax;
+                        }
+                    }
+                }
+            }
+            obj.SetTaxes(false);
         }
         #endregion
 

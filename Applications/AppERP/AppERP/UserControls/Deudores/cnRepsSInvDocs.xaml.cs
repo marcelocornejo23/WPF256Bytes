@@ -46,7 +46,7 @@ namespace AppERP
                 Reports.Deudores.dsComFactura.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComFactura.dtComprobanteDataTable();
 
                 EdlERP.Deudores.rdInvoice obj = (EdlERP.Deudores.rdInvoice)_oEntContext;
-                BrlERP.Deudores.brInvDocs oBiz = new BrlERP.Deudores.brInvDocs();
+                BrlERP.Deudores.brRepInvDocs oBiz = new BrlERP.Deudores.brRepInvDocs();
                 EdlERP.Deudores.enFacturas Comprobantes = oBiz.RepData(obj.CustomerID,
                     obj.InvTypeID, obj.SPersonID, obj.GroupID, obj.CustTypeID,
                     obj.ProvinceID, obj.Doc, obj.DateIni, obj.DateEnd, 

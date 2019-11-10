@@ -20,6 +20,8 @@ namespace EdlERP.Acreedores
     #region cmInvoice
     public class cmInvoice : EdlERP.cmDocEntry
     {
+        public decimal GciaIvaM;
+
         private bool? _amountdocismodified;
         public bool? AmountDocIsModified
         {

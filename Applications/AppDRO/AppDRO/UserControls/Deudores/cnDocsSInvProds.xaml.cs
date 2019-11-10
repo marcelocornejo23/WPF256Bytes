@@ -124,7 +124,7 @@ namespace AppDRO
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 obj.AccAcrID = FacTipoID.oEntity.AccAcrID;
                 obj.AccAcrName = FacTipoID.oEntity.AccAcrName;

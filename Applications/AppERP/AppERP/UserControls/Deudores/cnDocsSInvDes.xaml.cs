@@ -235,7 +235,7 @@ namespace AppERP
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            if (FormAction == Wpf256.Forms.Action.Insert)
             {
 
                 if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))

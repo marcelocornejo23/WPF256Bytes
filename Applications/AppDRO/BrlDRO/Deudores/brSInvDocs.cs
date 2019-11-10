@@ -9,7 +9,7 @@ using System.Globalization;
 
 namespace BrlDRO.Deudores
 {
-    public class brInvDocs
+    public class brRepInvDocs
     {
         #region RepData
         public EdlDRO.Deudores.enFacturas RepData(int CustomerID,
@@ -21,7 +21,7 @@ namespace BrlDRO.Deudores
             try
             {
                 string doc = String.IsNullOrEmpty(Doc) ? "" : Doc;
-                DalDRO.Deudores.daInvDocs oDal = new DalDRO.Deudores.daInvDocs();
+                DalDRO.Deudores.daRepInvDocs oDal = new DalDRO.Deudores.daRepInvDocs();
                 int Rows = 0;
 
                 #region Headers
@@ -256,7 +256,7 @@ namespace BrlDRO.Deudores
             EdlDRO.Deudores.enFacturas Comprobantes = new EdlDRO.Deudores.enFacturas();
             try
             {
-                DalDRO.Deudores.daInvPPrn oDal = new DalDRO.Deudores.daInvPPrn();
+                DalDRO.Deudores.daRepInvDocp oDal = new DalDRO.Deudores.daRepInvDocp();
                 int Rows = 0;
                 #region Headers
                 DataTable dtHeaders = oDal.GetPPrnHeaders(UserLog);
@@ -461,7 +461,7 @@ namespace BrlDRO.Deudores
             int Flag = -1;
             try
             {
-                DalDRO.Deudores.daInvPPrn oDal = new DalDRO.Deudores.daInvPPrn();
+                DalDRO.Deudores.daRepInvDocp oDal = new DalDRO.Deudores.daRepInvDocp();
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
                 string XmlPath = "ArrayOfEnDocPrinted/enDocPrinted";
                 Flag = oDal.UpdPPrnDocs(XmlPath, XmlCollection, UserLog);

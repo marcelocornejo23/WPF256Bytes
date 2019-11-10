@@ -84,7 +84,7 @@ namespace AppDRO
                 Reports.Deudores.dsComFactura.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComFactura.dtComprobanteDataTable();
 
                 EdlERP.Deudores.rdInvoice obj = (EdlERP.Deudores.rdInvoice)_oEntContext;
-                BrlDRO.Deudores.brInvDocs oBiz = new BrlDRO.Deudores.brInvDocs();
+                BrlDRO.Deudores.brRepInvDocs oBiz = new BrlDRO.Deudores.brRepInvDocs();
                 EdlDRO.Deudores.enFacturas Comprobantes=null;
 
                 oDocPrn = new List<EdlERP.Comprobantes.enDocPrinted>();

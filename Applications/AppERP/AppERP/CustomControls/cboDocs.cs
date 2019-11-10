@@ -202,6 +202,7 @@ namespace AppERP
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
+                    val._oItems.Clear();
                     Edl256.edComboBox oEntity1 = new Edl256.edComboBox();
                     oEntity1.IdInt = 1;
                     oEntity1.Name = "PRODUCTOS";

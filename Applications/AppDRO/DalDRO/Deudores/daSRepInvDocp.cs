@@ -9,31 +9,18 @@ using System.Xml.Serialization;
 
 namespace DalDRO.Deudores
 {
-    public class daInvDocs
+    public class daRepInvDocp
     {
-        #region GetDocsHeaders
-        public DataTable GetDocsHeaders(int CustomerID,
-            int InvTypeID, int SPersonID,
-            int GroupID, int CustTypeID,
-            int ProvinceID, string Doc,
-            string DateIni, string DateEnd, string UserLog)
+        #region GetPPrnHeaders
+        public DataTable GetPPrnHeaders(string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspRepDocsInvHeaders]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspRepPPrnInvHeaders]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
-                oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;
-                oCmd.Parameters.Add("@SPersonID", SqlDbType.Int).Value = SPersonID;
-                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
-                oCmd.Parameters.Add("@CustTypeID", SqlDbType.Int).Value = CustTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = ProvinceID;
-                oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
-                oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
-                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -61,29 +48,16 @@ namespace DalDRO.Deudores
         }
         #endregion
 
-        #region GetDocsDesDetail
-        public DataTable GetDocsDesDetail(int CustomerID,
-            int InvTypeID, int SPersonID,
-            int GroupID, int CustTypeID,
-            int ProvinceID, string Doc,
-            string DateIni, string DateEnd, string UserLog)
+        #region GetPPrnDesDetail
+        public DataTable GetPPrnDesDetail(string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspRepDocsInvDesDetail]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspRepPPrnInvDesDetail]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
-                oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;
-                oCmd.Parameters.Add("@SPersonID", SqlDbType.Int).Value = SPersonID;
-                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
-                oCmd.Parameters.Add("@CustTypeID", SqlDbType.Int).Value = CustTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = ProvinceID;
-                oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
-                oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
-                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -111,29 +85,16 @@ namespace DalDRO.Deudores
         }
         #endregion
 
-        #region GetDocsTaxBook
-        public DataTable GetDocsTaxBook(int CustomerID,
-            int InvTypeID, int SPersonID,
-            int GroupID, int CustTypeID,
-            int ProvinceID, string Doc,
-            string DateIni, string DateEnd, string UserLog)
+        #region GetPPrnTaxBook
+        public DataTable GetPPrnTaxBook(string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspRepDocsInvTaxBook]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspRepPPrnInvTaxBook]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
-                oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;
-                oCmd.Parameters.Add("@SPersonID", SqlDbType.Int).Value = SPersonID;
-                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
-                oCmd.Parameters.Add("@CustTypeID", SqlDbType.Int).Value = CustTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = ProvinceID;
-                oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
-                oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
-                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -161,29 +122,16 @@ namespace DalDRO.Deudores
         }
         #endregion
 
-        #region GetDocsDesCheck
-        public DataTable GetDocsDesCheck(int CustomerID,
-            int InvTypeID, int SPersonID,
-            int GroupID, int CustTypeID,
-            int ProvinceID, string Doc,
-            string DateIni, string DateEnd, string UserLog)
+        #region GetPPrnDesCheck
+        public DataTable GetPPrnDesCheck(string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspRepDocsInvDesCheck]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspRepPPrnInvDesCheck]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
-                oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;
-                oCmd.Parameters.Add("@SPersonID", SqlDbType.Int).Value = SPersonID;
-                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
-                oCmd.Parameters.Add("@CustTypeID", SqlDbType.Int).Value = CustTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = ProvinceID;
-                oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
-                oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
-                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -211,29 +159,16 @@ namespace DalDRO.Deudores
         }
         #endregion
 
-        #region GetDocsDesProds
-        public DataTable GetDocsDesProds(int CustomerID,
-            int InvTypeID, int SPersonID,
-            int GroupID, int CustTypeID,
-            int ProvinceID, string Doc,
-            string DateIni, string DateEnd, string UserLog)
+        #region GetPPrnDesProds
+        public DataTable GetPPrnDesProds(string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspRepDocsInvDesProds]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspRepPPrnInvDesProds]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
-                oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;
-                oCmd.Parameters.Add("@SPersonID", SqlDbType.Int).Value = SPersonID;
-                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
-                oCmd.Parameters.Add("@CustTypeID", SqlDbType.Int).Value = CustTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = ProvinceID;
-                oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
-                oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
-                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -258,6 +193,48 @@ namespace DalDRO.Deudores
                 throw ex;
             }
             return dt;
+        }
+        #endregion
+
+        #region UpdPPrnDocs
+        public int UpdPPrnDocs(string XmlPath, string XmlCollection, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[sal].[uspUpdPPrnInvoices]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
+                oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
+                parReturn.Direction = ParameterDirection.ReturnValue;
+                oCmd.Parameters.Add(parReturn);
+                try
+                {
+                    oCon.Open();
+                    oCmd.ExecuteNonQuery();
+                    Flag = (int)parReturn.Value;
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Flag;
         }
         #endregion
     }
