@@ -46,9 +46,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspActDocsAdjustmentsAcc]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspActDocsAdjustmentsAcc]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsAdjustmentsAcc]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsAdjustmentsAcc]
 GO
 
 Create Procedure [pur].[uspAddDocsAdjustmentsAcc]
