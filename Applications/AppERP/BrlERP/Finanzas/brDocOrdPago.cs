@@ -86,7 +86,7 @@ namespace BrlERP.Finanzas
                         };
                         Comprobante.Valores.Add(val);
                     }
-                    foreach (EdlERP.Finanzas.dgChecPBook valor in item.ChecPBook.Where(x => x.Amount > 0))
+                    foreach (EdlERP.Finanzas.dgChecPBook valor in item.ChecPBook.Where(x => x.TBankID > 0))
                     {
                         items += 1;
                         Comprobante.TotalValores += valor.Amount;

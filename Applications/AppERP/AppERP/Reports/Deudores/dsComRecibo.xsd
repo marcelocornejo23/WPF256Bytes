@@ -12,7 +12,7 @@
   <xs:element name="dsComRecibo" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsComRecibo" msprop:Generator_UserDSName="dsComRecibo">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="dtComprobante" msprop:Generator_TableClassName="dtComprobanteDataTable" msprop:Generator_TableVarName="tabledtComprobante" msprop:Generator_RowChangedName="dtComprobanteRowChanged" msprop:Generator_TablePropName="dtComprobante" msprop:Generator_RowDeletingName="dtComprobanteRowDeleting" msprop:Generator_RowChangingName="dtComprobanteRowChanging" msprop:Generator_RowEvHandlerName="dtComprobanteRowChangeEventHandler" msprop:Generator_RowDeletedName="dtComprobanteRowDeleted" msprop:Generator_RowClassName="dtComprobanteRow" msprop:Generator_UserTableName="dtComprobante" msprop:Generator_RowEvArgName="dtComprobanteRowChangeEvent">
+        <xs:element name="dtComprobante" msprop:Generator_TableClassName="dtComprobanteDataTable" msprop:Generator_TableVarName="tabledtComprobante" msprop:Generator_TablePropName="dtComprobante" msprop:Generator_RowDeletingName="dtComprobanteRowDeleting" msprop:Generator_RowChangingName="dtComprobanteRowChanging" msprop:Generator_RowEvHandlerName="dtComprobanteRowChangeEventHandler" msprop:Generator_RowDeletedName="dtComprobanteRowDeleted" msprop:Generator_UserTableName="dtComprobante" msprop:Generator_RowChangedName="dtComprobanteRowChanged" msprop:Generator_RowEvArgName="dtComprobanteRowChangeEvent" msprop:Generator_RowClassName="dtComprobanteRow">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="DocID" msprop:Generator_ColumnVarNameInTable="columnDocID" msprop:Generator_ColumnPropNameInRow="DocID" msprop:Generator_ColumnPropNameInTable="DocIDColumn" msprop:Generator_UserColumnName="DocID" type="xs:int" minOccurs="0" />
@@ -62,7 +62,7 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="dtValores" msprop:Generator_TableClassName="dtValoresDataTable" msprop:Generator_TableVarName="tabledtValores" msprop:Generator_TablePropName="dtValores" msprop:Generator_RowDeletingName="dtValoresRowDeleting" msprop:Generator_RowChangingName="dtValoresRowChanging" msprop:Generator_RowEvHandlerName="dtValoresRowChangeEventHandler" msprop:Generator_RowDeletedName="dtValoresRowDeleted" msprop:Generator_UserTableName="dtValores" msprop:Generator_RowChangedName="dtValoresRowChanged" msprop:Generator_RowEvArgName="dtValoresRowChangeEvent" msprop:Generator_RowClassName="dtValoresRow">
+        <xs:element name="dtValores" msprop:Generator_TableClassName="dtValoresDataTable" msprop:Generator_TableVarName="tabledtValores" msprop:Generator_RowChangedName="dtValoresRowChanged" msprop:Generator_TablePropName="dtValores" msprop:Generator_RowDeletingName="dtValoresRowDeleting" msprop:Generator_RowChangingName="dtValoresRowChanging" msprop:Generator_RowEvHandlerName="dtValoresRowChangeEventHandler" msprop:Generator_RowDeletedName="dtValoresRowDeleted" msprop:Generator_RowClassName="dtValoresRow" msprop:Generator_UserTableName="dtValores" msprop:Generator_RowEvArgName="dtValoresRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="DocID" msprop:Generator_ColumnVarNameInTable="columnDocID" msprop:Generator_ColumnPropNameInRow="DocID" msprop:Generator_ColumnPropNameInTable="DocIDColumn" msprop:Generator_UserColumnName="DocID" type="xs:int" minOccurs="0" />
@@ -90,10 +90,17 @@
               </xs:element>
               <xs:element name="Fecha" msprop:Generator_ColumnVarNameInTable="columnFecha" msprop:Generator_ColumnPropNameInRow="Fecha" msprop:Generator_ColumnPropNameInTable="FechaColumn" msprop:Generator_UserColumnName="Fecha" type="xs:dateTime" minOccurs="0" />
               <xs:element name="Importe" msprop:Generator_ColumnVarNameInTable="columnImporte" msprop:Generator_ColumnPropNameInRow="Importe" msprop:Generator_ColumnPropNameInTable="ImporteColumn" msprop:Generator_UserColumnName="Importe" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Anulado" msprop:Generator_ColumnVarNameInTable="columnAnulado" msprop:Generator_ColumnPropNameInRow="Anulado" msprop:Generator_ColumnPropNameInTable="AnuladoColumn" msprop:Generator_UserColumnName="Anulado" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="dtFacturas" msprop:Generator_TableClassName="dtFacturasDataTable" msprop:Generator_TableVarName="tabledtFacturas" msprop:Generator_TablePropName="dtFacturas" msprop:Generator_RowDeletingName="dtFacturasRowDeleting" msprop:Generator_RowChangingName="dtFacturasRowChanging" msprop:Generator_RowEvHandlerName="dtFacturasRowChangeEventHandler" msprop:Generator_RowDeletedName="dtFacturasRowDeleted" msprop:Generator_UserTableName="dtFacturas" msprop:Generator_RowChangedName="dtFacturasRowChanged" msprop:Generator_RowEvArgName="dtFacturasRowChangeEvent" msprop:Generator_RowClassName="dtFacturasRow">
+        <xs:element name="dtFacturas" msprop:Generator_TableClassName="dtFacturasDataTable" msprop:Generator_TableVarName="tabledtFacturas" msprop:Generator_RowChangedName="dtFacturasRowChanged" msprop:Generator_TablePropName="dtFacturas" msprop:Generator_RowDeletingName="dtFacturasRowDeleting" msprop:Generator_RowChangingName="dtFacturasRowChanging" msprop:Generator_RowEvHandlerName="dtFacturasRowChangeEventHandler" msprop:Generator_RowDeletedName="dtFacturasRowDeleted" msprop:Generator_RowClassName="dtFacturasRow" msprop:Generator_UserTableName="dtFacturas" msprop:Generator_RowEvArgName="dtFacturasRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="DocID" msprop:Generator_ColumnVarNameInTable="columnDocID" msprop:Generator_ColumnPropNameInRow="DocID" msprop:Generator_ColumnPropNameInTable="DocIDColumn" msprop:Generator_UserColumnName="DocID" type="xs:int" minOccurs="0" />
@@ -110,7 +117,7 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="dtOtrosValores" msprop:Generator_TableClassName="dtOtrosValoresDataTable" msprop:Generator_TableVarName="tabledtOtrosValores" msprop:Generator_TablePropName="dtOtrosValores" msprop:Generator_RowDeletingName="dtOtrosValoresRowDeleting" msprop:Generator_RowChangingName="dtOtrosValoresRowChanging" msprop:Generator_RowEvHandlerName="dtOtrosValoresRowChangeEventHandler" msprop:Generator_RowDeletedName="dtOtrosValoresRowDeleted" msprop:Generator_UserTableName="dtOtrosValores" msprop:Generator_RowChangedName="dtOtrosValoresRowChanged" msprop:Generator_RowEvArgName="dtOtrosValoresRowChangeEvent" msprop:Generator_RowClassName="dtOtrosValoresRow">
+        <xs:element name="dtOtrosValores" msprop:Generator_TableClassName="dtOtrosValoresDataTable" msprop:Generator_TableVarName="tabledtOtrosValores" msprop:Generator_RowChangedName="dtOtrosValoresRowChanged" msprop:Generator_TablePropName="dtOtrosValores" msprop:Generator_RowDeletingName="dtOtrosValoresRowDeleting" msprop:Generator_RowChangingName="dtOtrosValoresRowChanging" msprop:Generator_RowEvHandlerName="dtOtrosValoresRowChangeEventHandler" msprop:Generator_RowDeletedName="dtOtrosValoresRowDeleted" msprop:Generator_RowClassName="dtOtrosValoresRow" msprop:Generator_UserTableName="dtOtrosValores" msprop:Generator_RowEvArgName="dtOtrosValoresRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="DocID" msprop:Generator_ColumnVarNameInTable="columnDocID" msprop:Generator_ColumnPropNameInRow="DocID" msprop:Generator_ColumnPropNameInTable="DocIDColumn" msprop:Generator_UserColumnName="DocID" type="xs:int" minOccurs="0" />
@@ -125,7 +132,7 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="dtRetIngBrutos" msprop:Generator_TableClassName="dtRetIngBrutosDataTable" msprop:Generator_TableVarName="tabledtRetIngBrutos" msprop:Generator_TablePropName="dtRetIngBrutos" msprop:Generator_RowDeletingName="dtRetIngBrutosRowDeleting" msprop:Generator_RowChangingName="dtRetIngBrutosRowChanging" msprop:Generator_RowEvHandlerName="dtRetIngBrutosRowChangeEventHandler" msprop:Generator_RowDeletedName="dtRetIngBrutosRowDeleted" msprop:Generator_UserTableName="dtRetIngBrutos" msprop:Generator_RowChangedName="dtRetIngBrutosRowChanged" msprop:Generator_RowEvArgName="dtRetIngBrutosRowChangeEvent" msprop:Generator_RowClassName="dtRetIngBrutosRow">
+        <xs:element name="dtRetIngBrutos" msprop:Generator_TableClassName="dtRetIngBrutosDataTable" msprop:Generator_TableVarName="tabledtRetIngBrutos" msprop:Generator_RowChangedName="dtRetIngBrutosRowChanged" msprop:Generator_TablePropName="dtRetIngBrutos" msprop:Generator_RowDeletingName="dtRetIngBrutosRowDeleting" msprop:Generator_RowChangingName="dtRetIngBrutosRowChanging" msprop:Generator_RowEvHandlerName="dtRetIngBrutosRowChangeEventHandler" msprop:Generator_RowDeletedName="dtRetIngBrutosRowDeleted" msprop:Generator_RowClassName="dtRetIngBrutosRow" msprop:Generator_UserTableName="dtRetIngBrutos" msprop:Generator_RowEvArgName="dtRetIngBrutosRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="DocID" msprop:Generator_ColumnVarNameInTable="columnDocID" msprop:Generator_ColumnPropNameInRow="DocID" msprop:Generator_ColumnPropNameInTable="DocIDColumn" msprop:Generator_UserColumnName="DocID" type="xs:int" minOccurs="0" />
@@ -140,7 +147,7 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="dtCuentas" msprop:Generator_TableClassName="dtCuentasDataTable" msprop:Generator_TableVarName="tabledtCuentas" msprop:Generator_RowChangedName="dtCuentasRowChanged" msprop:Generator_TablePropName="dtCuentas" msprop:Generator_RowDeletingName="dtCuentasRowDeleting" msprop:Generator_RowChangingName="dtCuentasRowChanging" msprop:Generator_RowEvHandlerName="dtCuentasRowChangeEventHandler" msprop:Generator_RowDeletedName="dtCuentasRowDeleted" msprop:Generator_RowClassName="dtCuentasRow" msprop:Generator_UserTableName="dtCuentas" msprop:Generator_RowEvArgName="dtCuentasRowChangeEvent">
+        <xs:element name="dtCuentas" msprop:Generator_TableClassName="dtCuentasDataTable" msprop:Generator_TableVarName="tabledtCuentas" msprop:Generator_TablePropName="dtCuentas" msprop:Generator_RowDeletingName="dtCuentasRowDeleting" msprop:Generator_RowChangingName="dtCuentasRowChanging" msprop:Generator_RowEvHandlerName="dtCuentasRowChangeEventHandler" msprop:Generator_RowDeletedName="dtCuentasRowDeleted" msprop:Generator_UserTableName="dtCuentas" msprop:Generator_RowChangedName="dtCuentasRowChanged" msprop:Generator_RowEvArgName="dtCuentasRowChangeEvent" msprop:Generator_RowClassName="dtCuentasRow">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="DocID" msprop:Generator_ColumnVarNameInTable="columnDocID" msprop:Generator_ColumnPropNameInRow="DocID" msprop:Generator_ColumnPropNameInTable="DocIDColumn" msprop:Generator_UserColumnName="DocID" type="xs:int" minOccurs="0" />

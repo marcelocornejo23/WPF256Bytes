@@ -1361,6 +1361,8 @@ namespace AppERP.Reports.Deudores {
             
             private global::System.Data.DataColumn columnImporte;
             
+            private global::System.Data.DataColumn columnAnulado;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtValoresDataTable() {
@@ -1452,6 +1454,14 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn AnuladoColumn {
+                get {
+                    return this.columnAnulado;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -1487,7 +1497,7 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtValoresRow AdddtValoresRow(int DocID, int Item, string Tipo, string Descripcion, string Numero, System.DateTime Fecha, decimal Importe) {
+            public dtValoresRow AdddtValoresRow(int DocID, int Item, string Tipo, string Descripcion, string Numero, System.DateTime Fecha, decimal Importe, string Anulado) {
                 dtValoresRow rowdtValoresRow = ((dtValoresRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         DocID,
@@ -1496,7 +1506,8 @@ namespace AppERP.Reports.Deudores {
                         Descripcion,
                         Numero,
                         Fecha,
-                        Importe};
+                        Importe,
+                        Anulado};
                 rowdtValoresRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtValoresRow);
                 return rowdtValoresRow;
@@ -1526,6 +1537,7 @@ namespace AppERP.Reports.Deudores {
                 this.columnNumero = base.Columns["Numero"];
                 this.columnFecha = base.Columns["Fecha"];
                 this.columnImporte = base.Columns["Importe"];
+                this.columnAnulado = base.Columns["Anulado"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1549,9 +1561,12 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnFecha);
                 this.columnImporte = new global::System.Data.DataColumn("Importe", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporte);
+                this.columnAnulado = new global::System.Data.DataColumn("Anulado", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnAnulado);
                 this.columnTipo.MaxLength = 6;
                 this.columnDescripcion.MaxLength = 100;
                 this.columnNumero.MaxLength = 8;
+                this.columnAnulado.MaxLength = 10;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4193,6 +4208,22 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Anulado {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtValores.AnuladoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Anulado\' in table \'dtValores\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtValores.AnuladoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsDocIDNull() {
                 return this.IsNull(this.tabledtValores.DocIDColumn);
             }
@@ -4273,6 +4304,18 @@ namespace AppERP.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetImporteNull() {
                 this[this.tabledtValores.ImporteColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsAnuladoNull() {
+                return this.IsNull(this.tabledtValores.AnuladoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetAnuladoNull() {
+                this[this.tabledtValores.AnuladoColumn] = global::System.Convert.DBNull;
             }
         }
         
