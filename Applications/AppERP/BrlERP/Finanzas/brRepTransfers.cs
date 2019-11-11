@@ -107,8 +107,7 @@ namespace BrlERP
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.DocI = dr["Doc"].ToString().Trim();
-                    int DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
-                    oEntity.DocO = DocIDB == 0 ? "" : "CB" + Edl256.Helper.StrZero(DocIDB, 13);
+                    oEntity.DocO = dr["DocB"].ToString().Trim();
                     oCollection.Add(oEntity);
                 }
             }
@@ -143,8 +142,7 @@ namespace BrlERP
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.DocI = dr["Doc"].ToString().Trim();
-                    int DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
-                    oEntity.DocO = DocIDB == 0 ? "" : "CB" + Edl256.Helper.StrZero(DocIDB, 13);
+                    oEntity.DocO = dr["DocB"].ToString().Trim();
                     oCollection.Add(oEntity);
                 }
             }
@@ -183,8 +181,7 @@ namespace BrlERP
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.DocI = dr["Doc"].ToString().Trim();
-                    int DocIDB = Bdl256.fnHelper.ConvertToInt32(dr["DocIDB"]);
-                    oEntity.DocO = DocIDB == 0 ? "" : "CB" + Edl256.Helper.StrZero(DocIDB, 13);
+                    oEntity.DocO = dr["DocB"].ToString().Trim();
                     oCollection.Add(oEntity);
                 }
             }

@@ -19,33 +19,53 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.Currency,a.DocDate,a.TTypeName,a.Amount,
-			a.Doc,a.DocIDB,RegDate=b.DocDate,Description=isnull(b.SupplierName,'')
+			a.Doc,RegDate=b.DocDate,Description=isnull(b.SupplierName,''),
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vTransPBook] a
 			Left Outer Join [pur].[vPayments] b On a.DocID=b.DocID
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='OP'
 				and (@BankID=0 or a.BankID=@BankID)
 		Union
 		Select a.BankID,a.BankName,a.Currency,a.DocDate,a.TTypeName,a.Amount,
-			a.Doc,a.DocIDB,RegDate=b.DocDate,b.Description
+			a.Doc,RegDate=b.DocDate,b.Description,
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vTransPBook] a
 			Left Outer Join [fin].[PaymentsVarE] b On a.DocID=b.DocID
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='PG'
 				and (@BankID=0 or a.BankID=@BankID)
 		Union
 		Select a.BankID,a.BankName,a.Currency,a.DocDate,a.TTypeName,a.Amount,
-			a.Doc,a.DocIDB,RegDate=b.DocDate,Description=isnull(b.BankName,'')
+			a.Doc,RegDate=b.DocDate,Description=isnull(b.BankName,''),
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vTransPBook] a
 			Left Outer Join [fin].[vBankTransfers] b On a.DocID=b.DocID
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='TB'
 				and (@BankID=0 or a.BankID=@BankID)
 		Union
 		Select a.BankID,a.BankName,a.Currency,a.DocDate,a.TTypeName,a.Amount,
-			a.Doc,a.DocIDB,RegDate=b.DocDate,Description=isnull(b.CashName,'')
+			a.Doc,RegDate=b.DocDate,Description=isnull(b.CashName,''),
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vTransPBook] a
 			Left Outer Join [fin].[vCashTransfers] b On a.DocID=b.DocID
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='TC'
 				and (@BankID=0 or a.BankID=@BankID)
@@ -68,33 +88,53 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.Currency,a.DocDate,a.TTypeName,a.Amount,
-			a.Doc,a.DocIDB,RegDate=b.DocDate,Description=isnull(b.SupplierName,'')
+			a.Doc,RegDate=b.DocDate,Description=isnull(b.SupplierName,''),
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vTransPBook] a
 			Left Outer Join [pur].[vPayments] b On a.DocID=b.DocID
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where b.DocDate>=@DateIni and b.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='OP'
 				and (@BankID=0 or a.BankID=@BankID)
 		Union
 		Select a.BankID,a.BankName,a.Currency,a.DocDate,a.TTypeName,a.Amount,
-			a.Doc,a.DocIDB,RegDate=b.DocDate,b.Description
+			a.Doc,RegDate=b.DocDate,b.Description,
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vTransPBook] a
 			Left Outer Join [fin].[PaymentsVarE] b On a.DocID=b.DocID
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where b.DocDate>=@DateIni and b.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='PG'
 				and (@BankID=0 or a.BankID=@BankID)
 		Union
 		Select a.BankID,a.BankName,a.Currency,a.DocDate,a.TTypeName,a.Amount,
-			a.Doc,a.DocIDB,RegDate=b.DocDate,Description=isnull(b.BankName,'')
+			a.Doc,RegDate=b.DocDate,Description=isnull(b.BankName,''),
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vTransPBook] a
 			Left Outer Join [fin].[vBankTransfers] b On a.DocID=b.DocID
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where b.DocDate>=@DateIni and b.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='TB'
 				and (@BankID=0 or a.BankID=@BankID)
 		Union
 		Select a.BankID,a.BankName,a.Currency,a.DocDate,a.TTypeName,a.Amount,
-			a.Doc,a.DocIDB,RegDate=b.DocDate,Description=isnull(b.CashName,'')
+			a.Doc,RegDate=b.DocDate,Description=isnull(b.CashName,''),
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vTransPBook] a
 			Left Outer Join [fin].[vCashTransfers] b On a.DocID=b.DocID
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where b.DocDate>=@DateIni and b.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='TC'
 				and (@BankID=0 or a.BankID=@BankID)
@@ -117,11 +157,16 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.Currency,a.DocDate,a.TTypeName,a.Amount,
-			a.Doc,a.DocIDB,RegDate=b.DocDate,
+			a.Doc,RegDate=b.DocDate,
 			SupplierID=isnull(b.SupplierID,0),SupplierName=isnull(b.SupplierName,''),
-			CityName=isnull(b.CityName,''),ProvCode=isnull(b.ProvCode,'')
+			CityName=isnull(b.CityName,''),ProvCode=isnull(b.ProvCode,''),
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vTransPBook] a
 			Left Outer Join [pur].[vPayments] b On a.DocID=b.DocID
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='OP'
 				and (@BankID=0 or a.BankID=@BankID)

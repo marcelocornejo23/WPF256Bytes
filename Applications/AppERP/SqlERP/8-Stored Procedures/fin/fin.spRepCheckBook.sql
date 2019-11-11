@@ -40,8 +40,13 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvCode,
-			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,a.Doc,a.DocIDB
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,a.Doc,
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vCheckPBook] a
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and (@BankID=0 or a.BankID=@BankID)
 	End Try
@@ -63,8 +68,13 @@ As
 Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvCode,
-			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,a.Doc,a.DocIDB
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,a.Doc,
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vCheckPBook] a
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where a.CreDate>=@DateIni and a.CreDate<dateadd(dd,1,@DateEnd)
 				and (@BankID=0 or a.BankID=@BankID)
 	End Try
@@ -88,9 +98,14 @@ Begin
 		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvCode,
 			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,
 			EntityID=b.SupplierID,EntityName=b.SupplierName,
-			EntityCityName=b.CityName,EntityProvCode=b.ProvCode,a.Doc,a.DocIDB
+			EntityCityName=b.CityName,EntityProvCode=b.ProvCode,a.Doc,
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vCheckPBook] a
 			Left Outer Join [pur].[vPayments] b On a.DocID=b.DocID
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='OP'
 				and (@SupplierID=0 or b.SupplierID=@SupplierID)
@@ -113,9 +128,14 @@ Begin
 	Begin Try
 		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvCode,
 			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,
-			b.Description,a.Doc,a.DocIDB
+			b.Description,a.Doc,
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
 			From [fin].[vCheckPBook] a
 			Left Outer Join [fin].[vPaymentsVarE] b On a.DocID=b.DocID
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='PG'
 	End Try
