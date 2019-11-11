@@ -210,7 +210,7 @@ namespace AppERP
                             val.Numero,
                             val.Fecha,
                             val.Importe,
-                            val.Importe == 0 ? "" : "ANULADO");
+                            val.Importe > 0 ? "" : "ANULADO");
                     }
                 }
                 #endregion

@@ -19,7 +19,7 @@ namespace BrlERP.Finanzas
                     string cajaEfectivo = "Efectivo:";
                     foreach (EdlERP.Finanzas.dgCashsBook valor in item.CashsBook)
                     {
-                        if(valor.Amount>0)
+                        if (valor.Amount > 0)
                         {
                             cajaEfectivo = valor.CashName.TrimEnd() + ":";
                             break;
@@ -59,7 +59,7 @@ namespace BrlERP.Finanzas
                         EdlERP.Finanzas.enOrdPagoCuentas cta = new EdlERP.Finanzas.enOrdPagoCuentas()
                         {
                             DocID = item.DocID,
-                            Descripcion=cuenta.AccountName,
+                            Descripcion = cuenta.AccountName,
                             Importe = cuenta.Amount
                         };
                         Comprobante.Cuentas.Add(cta);
@@ -86,7 +86,7 @@ namespace BrlERP.Finanzas
                         };
                         Comprobante.Valores.Add(val);
                     }
-                    foreach (EdlERP.Finanzas.dgChecPBook valor in item.ChecPBook.Where(x => x.TBankID > 0))
+                    foreach (EdlERP.Finanzas.dgChecPBook valor in item.ChecPBook.Where(x => x.CheckNum != ""))
                     {
                         items += 1;
                         Comprobante.TotalValores += valor.Amount;
