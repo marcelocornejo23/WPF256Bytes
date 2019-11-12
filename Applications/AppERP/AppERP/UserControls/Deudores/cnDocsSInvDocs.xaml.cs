@@ -112,17 +112,6 @@ namespace AppERP
                 _CustIvaID = oEntity.IvaID;
                 GetDocNum(obj, oEntity.IvaID);
             }
-            else
-            {
-                obj.InvTypeID = 0;
-                obj.FacTypeID = 0;
-                obj.FacItemID = 0;
-                obj.PayTypeID = 0;
-                obj.PayMethID = 0;
-                obj.SPersonID = 0;
-                obj.PerSale = 0;
-                obj.PerPaid = 0;
-            }
             FacTipoID.UpdList(obj.CustomerID, true, true);
             #region Impuestos
             if (obj.CustomerID != 0)
