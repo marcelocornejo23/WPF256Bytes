@@ -27,13 +27,13 @@ namespace FacEClip
 
                 Program.SrvLog.Params = "GetInvoices";
                 string Path = Program.Service.InitParams.Where(x => x.ParamName == "PathClipperData").First().ParamValue.ToString();
-                ///////////////Path= "C:\\BOSCHCLIP\\DBF\\";
+                ////////Path= "C:\\BOSCHCLIP\\DBF\\";
                 string CTC = Path + "CTCBOS";
                 string CLI = Path + "CLIBOS";
                 string sBase = CTC;
                 string sSelect = "";
                 sSelect = "SELECT a.com,a.suc,a.nro,a.fec,a.fve,a.cod,a.imp,a.pib,a.fop,a.hor,a.ope,a.pcn," +
-                    "a.mot,a.pfi,a.pag,a.pan,a.cos,a.ven,a.des," +
+                    "a.mot,a.pfi,a.pag,a.pan,a.cos,a.ven,a.des,a.gra," +
                     "b.nom,b.dom,b.loc,b.cpo,b.prv,b.cui,b.iva " +
                     "FROM " + CTC + " a " +
                     "LEFT OUTER JOIN " + CLI + " b On a.cod=b.cod " +
@@ -112,6 +112,20 @@ namespace FacEClip
                             Invoice.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["PAN"]);
                             Invoice.AmountCost = Bdl256.fnHelper.ConvertToDecimal(dr["COS"]);
                             Invoice.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["PFI"]);
+
+                            if (Invoice.Doc == "NC")
+                            {
+                                Invoice.AsocDocNum = Bdl256.fnHelper.ConvertToInt32(dr["GRA"]);
+                                if (Invoice.AsocDocNum > 0)
+                                {
+                                    Invoice.AsocDoc = "FC";
+                                    Invoice.AsocDocPto = 3;
+                                    Invoice.AsocCbteTipo = 211;
+                                    Invoice.AsocCbteFch = Bdl256.fnHelper.ConvertToDateTime(dr["FVE"]);
+                                    Invoice.ExpDate = Invoice.DocDate;
+                                }
+                            }
+
                             string cuit = dr["CUI"].ToString().Trim().Replace("-", "");
                             Invoice.Cuit = Bdl256.fnHelper.ConvertToInt64(cuit);
                             DateTime dtfecha = Bdl256.fnHelper.ConvertToDateTime(dr["FOP"]);

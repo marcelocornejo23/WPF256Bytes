@@ -120,71 +120,11 @@ namespace FacEClip
                 }
                 #region TipoComprobante
                 Facturas.Cab.CbteTipo = GetCbteTipo(Facturas.Cab.FCE, Invoice.DocLet, Invoice.Doc);
-                //switch (wsIvaID)
-                //{
-                //    case 1: // Responsable Inscripto
-                //        if (Invoice.IvaID < 3)
-                //        {
-                //            switch (Invoice.Doc)
-                //            {
-                //                case "FC":
-                //                    Facturas.Cab.CbteTipo = 1;
-                //                    break;
-                //                case "ND":
-                //                    Facturas.Cab.CbteTipo = 2;
-                //                    break;
-                //                case "NC":
-                //                    Facturas.Cab.CbteTipo = 3;
-                //                    break;
-                //                case "RE":
-                //                    Facturas.Cab.CbteTipo = 4;
-                //                    break;
-                //                case "NV":
-                //                    Facturas.Cab.CbteTipo = 5;
-                //                    break;
-                //            }
-                //        }
-                //        else
-                //        {
-                //            switch (Invoice.Doc)
-                //            {
-                //                case "FC":
-                //                    Facturas.Cab.CbteTipo = 6;
-                //                    break;
-                //                case "ND":
-                //                    Facturas.Cab.CbteTipo = 7;
-                //                    break;
-                //                case "NC":
-                //                    Facturas.Cab.CbteTipo = 8;
-                //                    break;
-                //                case "RE":
-                //                    Facturas.Cab.CbteTipo = 9;
-                //                    break;
-                //                case "NV":
-                //                    Facturas.Cab.CbteTipo = 10;
-                //                    break;
-                //            }
-                //        }
-                //        break;
-                //    case 4: // Exento
-                //        switch (Invoice.Doc)
-                //        {
-                //            case "FC":
-                //                Facturas.Cab.CbteTipo = 11;
-                //                break;
-                //            case "ND":
-                //                Facturas.Cab.CbteTipo = 12;
-                //                break;
-                //            case "NC":
-                //                Facturas.Cab.CbteTipo = 13;
-                //                break;
-                //        }
-                //        break;
-                //}
                 #endregion
 
                 WslAfipFElect.enFacturaDet Det = new WslAfipFElect.enFacturaDet();
                 Det.CbteFch = Invoice.DocDate;
+                DateTime FchVtoPago = Det.FchVtoPago;
                 Det.FchVtoPago = Invoice.ExpDate;
                 Det.FchServDesde = Det.CbteFch;
                 Det.FchServHasta = Det.FchVtoPago;
@@ -218,16 +158,35 @@ namespace FacEClip
                 #region Opcionales
                 if (Facturas.Cab.FCE)
                 {
-                    WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
-                    Opc1.Id = "2101";
-                    Opc1.Valor = FCECBU;
-                        //"3300004410040004121063";
-                    Det.Opcionales.Add(Opc1);
-                    WslAfipFElect.enFacturaOpcionales Opc2 = new WslAfipFElect.enFacturaOpcionales();
-                    Opc2.Id = "2102";
-                    Opc2.Valor = FCECBUAlias;
-                        //"GRUPO.BOSCH.BSF";
-                    Det.Opcionales.Add(Opc2);
+                    if (Invoice.Doc == "NC")
+                    {
+                        if (Invoice.AsocDocNum > 0)
+                        {
+                            WslAfipFElect.enFacturaCbteAsoc Asoc1 = new WslAfipFElect.enFacturaCbteAsoc();
+                            Asoc1.Cuit = wsAfipCuit;
+                            Asoc1.PtoVta = Invoice.AsocDocPto;
+                            Asoc1.Nro = Invoice.AsocDocNum;
+                            Asoc1.Tipo = Invoice.AsocCbteTipo;
+                            Asoc1.CbteFch = Invoice.AsocCbteFch;
+                            Det.CbtesAsoc.Add(Asoc1);
+                        }
+                        Det.FchVtoPago = FchVtoPago;
+                        WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
+                        Opc1.Id = "22";
+                        Opc1.Valor = "N";
+                        Det.Opcionales.Add(Opc1);
+                    }
+                    else
+                    {
+                        WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
+                        Opc1.Id = "2101";
+                        Opc1.Valor = FCECBU;
+                        Det.Opcionales.Add(Opc1);
+                        WslAfipFElect.enFacturaOpcionales Opc2 = new WslAfipFElect.enFacturaOpcionales();
+                        Opc2.Id = "2102";
+                        Opc2.Valor = FCECBUAlias;
+                        Det.Opcionales.Add(Opc2);
+                    }
                 }
                 #endregion
 
@@ -238,13 +197,6 @@ namespace FacEClip
                     RetVal = clienttest.GetCae(Facturas);
                 else
                     RetVal = client.GetCae(Facturas);
-
-
-                //RetVal.Autorizado = true;
-                //RetVal.CAE = "69429183109561";
-                //RetVal.CAEVto = "20191018";
-                //RetVal.CbteTipo = 211;
-                //RetVal.CbteNro = 2;
             }
             catch (Exception ex)
             {

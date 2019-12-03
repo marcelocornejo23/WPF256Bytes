@@ -58,6 +58,11 @@ namespace FacEClip.EDL
         public int TmpNum { get; set; }
         public bool Repeat { get; set; }
         public string Computer { get; set; }
+        public string AsocDoc { get; set; }
+        public int AsocCbteTipo { get; set; }
+        public int AsocDocPto { get; set; }
+        public int AsocDocNum { get; set; }
+        public DateTime AsocCbteFch { get; set; }
     }
     #endregion
 
