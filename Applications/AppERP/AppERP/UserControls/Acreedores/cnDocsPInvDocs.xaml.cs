@@ -228,7 +228,7 @@ namespace AppERP
                 {
                     foreach (EdlERP.enTaxBook itez in _TaxBook)
                     {
-                        if(item.TaxID==itez.TaxID)
+                        if (item.TaxID == itez.TaxID & item.Tasa == itez.Tasa)
                         {
                             item.AmountGrav = itez.AmountGrav;
                             item.AmountTax = itez.AmountTax;

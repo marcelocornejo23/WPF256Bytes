@@ -184,6 +184,11 @@ namespace BrlERP.Deudores
                         }
                         Det.FchVtoPago = FchVtoPago;
                         Facturas.Cab.FCE = true;
+                        Det.Opcionales.Add(new WslAfipFElect.enFacturaOpcionales()
+                        {
+                            Id = "22",
+                            Valor = "S"
+                        });
                     }
                     else
                     {
