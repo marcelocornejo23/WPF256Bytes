@@ -90,7 +90,7 @@ namespace Wpf256
                                     stt.Children.Add(uc);
                                 else
                                     stc.Children.Add(uc);
-                                SetCtrEnabled(FormAction, FormAction == Forms.Action.Update || FormAction == Forms.Action.Insert? true : false);
+                                SetCtrEnabled(FormAction, FormAction == Forms.Action.Update || FormAction == Forms.Action.Insert ? true : false);
                             }
                             else
                             {
@@ -122,6 +122,12 @@ namespace Wpf256
                 {
                     foreach (CustomControls.bcPopupExpander pop in ControlsHelper.FindVisualChildren<CustomControls.bcPopupExpander>(stk))
                     {
+                        // tuve que agregar esto sino cuando expandia se posicionaba a la izquierda de la pantalla
+                        // en lugar de estar sobre el mismo control, tambien se solucionaba si PlacementMode.RelativePoint en lugar de Relative
+                        // pero solo me arreglaba los controles que estaban a la izquierda del formulario, no lo de estados o efectivo
+                        if (pop.Placement != PlacementMode.Top)
+                            pop.HorizontalOffset = this.ActualWidth;
+
                         foreach (StackPanel dkp in ControlsHelper.FindLogicalChildren<StackPanel>(pop))
                         {
                             string Schange = "";

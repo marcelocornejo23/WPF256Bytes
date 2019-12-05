@@ -111,7 +111,8 @@ Begin
 					StdId=case when StdDocID>0 then 'C' else StdID end,AsocDocID,
 					Note,NoteHeader,NoteFooter,Copies,@UserLog,
 					isnull(WorkID,0),isnull(StockID,0),isnull(EventTypeID,0),
-					isnull(LogAgentID,0),isnull(TemplateID,0),Printed=1
+					isnull(LogAgentID,0),isnull(TemplateID,0),
+					Printed=case when StdDocID>0 then 0 else 1 end
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,DocTypeID tinyint,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,

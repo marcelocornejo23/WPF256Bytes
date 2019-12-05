@@ -140,7 +140,7 @@
                         <DataGridTextColumn Binding="{Binding AccountID}" 
                             Header="CODIGO" Width="60" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                        <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="250">
+                        <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="245">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding AccountName}" 

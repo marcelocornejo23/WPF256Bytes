@@ -312,7 +312,7 @@ namespace BrlERP
             try
             {
                 DalERP.daBankCheckP oDal = new DalERP.daBankCheckP();
-                DataTable dt = oDal.GetList(Convert.ToInt32(SearchText), UserLog);
+                DataTable dt = oDal.GetList(Edl256.Helper.ConvertToInt32(SearchText), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.cmBankCheck oEntity = new EdlERP.cmBankCheck();
@@ -346,7 +346,7 @@ namespace BrlERP
             try
             {
                 DalERP.daBankTransP oDal = new DalERP.daBankTransP();
-                DataTable dt = oDal.GetList(Convert.ToInt32(SearchText), UserLog);
+                DataTable dt = oDal.GetList(Edl256.Helper.ConvertToInt32(SearchText), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.cmBankCheck oEntity = new EdlERP.cmBankCheck();
@@ -381,7 +381,7 @@ namespace BrlERP
             try
             {
                 DalERP.daBankTransT oDal = new DalERP.daBankTransT();
-                DataTable dt = oDal.GetList(Convert.ToInt32(SearchText), UserLog);
+                DataTable dt = oDal.GetList(Edl256.Helper.ConvertToInt32(SearchText), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enBankTrans oEntity = new EdlERP.enBankTrans();
