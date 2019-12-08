@@ -100,8 +100,8 @@
 
     <Style x:Key="finCboBankAccountStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC3Style}">
-        <Setter Property="cboIsPreLoaded" Value="False"/>
-        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboIsPreLoaded" Value="True"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
         <Setter Property="Key" Value="Nombre:"/>
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="Key1" Value="Código:"/>
@@ -132,8 +132,8 @@
 
     <Style x:Key="finCboCashStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC2Style}">
-        <Setter Property="cboIsPreLoaded" Value="False"/>
-        <Setter Property="cboIsNumericSearch" Value="true"/>        
+        <Setter Property="cboIsPreLoaded" Value="True"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>        
         <Setter Property="Key" Value="Nombre:"/>
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="Key1" Value="Código:"/>

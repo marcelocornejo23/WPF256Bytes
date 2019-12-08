@@ -356,7 +356,7 @@ Begin
 			Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
 			Left Outer Join [fin].[Currencies] d On d.CurrencyID=a.CurrencyID
 			Left Outer Join [acc].[Accounts] e On e.AccountID=a.AccPDebID
-			Where a.BankID=@BankID and a.BTypeID=1
+			Where (@BankID=0 or a.BankID=@BankID) and a.BTypeID=1
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -390,7 +390,7 @@ Begin
 			Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
 			Left Outer Join [fin].[Currencies] d On d.CurrencyID=a.CurrencyID
 			Left Outer Join [acc].[Accounts] e On e.AccountID=a.AccPDebID
-			Where a.BankID=@BankID and a.BTypeID in (1,2,3)
+			Where (@BankID=0 or a.BankID=@BankID) and a.BTypeID in (1,2,3)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

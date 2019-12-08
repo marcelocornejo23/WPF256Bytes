@@ -116,7 +116,9 @@ namespace Wpf256.CustomControls
             }
             if (Index != -9)
             {
-                SelectedIndex = Index == -1 & IsEnabled & IsPreLoaded & Items.Count <= MaxItemsCollection ? 0 : Index;
+                SelectedIndex = Index;
+                //REVISAR
+                //Index == -1 & IsEnabled & IsPreLoaded & Items.Count <= MaxItemsCollection ? 0 : Index;
             }
         }
         #endregion
@@ -440,7 +442,7 @@ namespace Wpf256.CustomControls
             IsTargetUpdateAllow = false;
             try
             {
-                if (Text != null)
+                if (Text != null & !IsPreLoaded)
                 {
                     if (BaseHelper.IsNumeric(Text) & IsNumericSearch)
                     {
@@ -526,7 +528,7 @@ namespace Wpf256.CustomControls
                         if (Items.Count == 0) AddHeader();
                         Items.Add(oEntity);
                         if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id) IsFound = true;
-                        if(!IsFound)
+                        if (!IsFound)
                         {
                             j++;
                         }
@@ -692,7 +694,7 @@ namespace Wpf256.CustomControls
                     }
                     else
                     {
-                        if (e.Key == System.Windows.Input.Key.Enter & SelectedIndex == -1 & !IsValFocus & Text != null)
+                        if (e.Key == System.Windows.Input.Key.Enter & SelectedIndex == -1 & !IsValFocus & Text != null & !IsNumericSearch)
                         {
                             SetSelectedItems(FirstItem);
                         }
@@ -702,7 +704,12 @@ namespace Wpf256.CustomControls
                     IsValFocus = false;
                     //IsDropDownOpen = Items.Count > FirstItem + 1 ? true : false;
                     //lo saque porque cuando queda un item hacia un parpadeo en dropdownlist
-                    IsDropDownOpen = Items.Count > FirstItem ? true : false;
+
+
+                    //corregido le agregue !IsNumericSearch para que no se abra cuando ingreso numeros
+                    IsDropDownOpen = Items.Count > FirstItem & !IsNumericSearch ? true : false;
+
+
                     if (Items.Count == FirstItem + 1 & Text != null)
                     {
                         if (IsKeyBinding)
@@ -722,19 +729,43 @@ namespace Wpf256.CustomControls
                             // en la lista, MaxItemsCollection=30
                             int IsFound = 0;
                             int i = 0;
-                            int j = FirstItem;
-                            foreach (Edl256.edComboBox oEntity in Items)
+                            int j = 0;
+                            bool IsNumeric = BaseHelper.IsNumeric(Text.ToString().Trim());
+                            if (IsNumericSearch & IsNumeric)
                             {
-                                if (oEntity.Name.ToLower().StartsWith(Text.ToLower().TrimEnd()))
+                                if (e.Key == System.Windows.Input.Key.Enter)
                                 {
-                                    IsFound++;
-                                    i = j;
-                                    if (SelectFirstFoundItemInDropDownList)
-                                        break;
+                                    foreach (Edl256.edComboBox oEntity in Items)
+                                    {
+                                        if (oEntity.IsHeader != "true" & oEntity.IdInt == Wpf256.BaseHelper.ConvertToInt32(Text.ToString()))
+                                        {
+                                            IsFound++;
+                                            i = j;
+                                            if (SelectFirstFoundItemInDropDownList)
+                                                break;
+                                        }
+                                        j++;
+                                    }
+                                    SetSelectedItems(IsFound == 1 ? i : -1);
+                                    if (IsFound == 0) Text = "";
                                 }
-                                j++;
                             }
-                            SetSelectedItems(IsFound == 1 ? i : -1);
+                            else
+                            {
+                                foreach (Edl256.edComboBox oEntity in Items)
+                                {
+                                    if (oEntity.Name.ToLower().StartsWith(Text.ToLower().TrimEnd()))
+                                    {
+                                        IsFound++;
+                                        i = j;
+                                        if (SelectFirstFoundItemInDropDownList)
+                                            break;
+                                    }
+                                    j++;
+                                }
+                                SetSelectedItems(IsFound == 1 ? i : -1);
+                            }
+
                         }
                     }
                     #endregion
@@ -1083,8 +1114,12 @@ namespace Wpf256.CustomControls
             }
         }
         #endregion
-        public virtual void AddHeader() { }
 
+        #region AddHeader
+        public virtual void AddHeader() { }
+        #endregion
+
+        #region FilterList
         public void FilterList()
         {
             Items.Clear();
@@ -1098,6 +1133,7 @@ namespace Wpf256.CustomControls
                 Items.Add(oEntity);
             }
         }
+        #endregion
     }
 
     public class bcComboMul : bcComboBox

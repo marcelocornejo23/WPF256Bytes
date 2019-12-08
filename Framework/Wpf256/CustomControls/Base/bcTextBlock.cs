@@ -43,7 +43,7 @@ namespace Wpf256.CustomControls
             }
             catch (Exception exCmd)
             {
-                CustomControls.TaskDialog.ShowException("RESIZE ERROR BCTEXTBLOCK",exCmd);
+                CustomControls.TaskDialog.ShowException("RESIZE ERROR BCTEXTBLOCK", exCmd);
             }
         }
         #endregion

@@ -1471,7 +1471,8 @@ namespace Wpf256.CustomControls
             Val6 = "";
             if (!String.IsNullOrWhiteSpace(((sender as ComboBox).Text)))
             {
-                if ((sender as ComboBox).SelectedIndex > -1)
+                //MODIFICADO
+                if ((sender as ComboBox).SelectedIndex >= (sender as bcComboBox).FirstItem)
                 {
                     switch (val1Path)
                     {

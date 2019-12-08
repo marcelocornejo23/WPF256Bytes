@@ -61,19 +61,16 @@ namespace AppERP
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    if (!String.IsNullOrEmpty(val.SearchText))
+                    List<EdlERP.enCash> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                    val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
                     {
-                        List<EdlERP.enCash> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                        val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
-                        {
-                            IdInt = y.CashID,
-                            Name = y.Name.ToString(),
-                            Active = y.Active,
-                            ValStr0 = Wpf256.BaseHelper.StrZero(y.CashID, 3),
-                            ValStr1 = y.Name,
-                            ValStr2 = y.CurrencyName
-                        }).ToList());
-                    }
+                        IdInt = y.CashID,
+                        Name = y.Name.ToString(),
+                        Active = y.Active,
+                        ValStr0 = Wpf256.BaseHelper.StrZero(y.CashID, 3),
+                        ValStr1 = y.Name,
+                        ValStr2 = y.CurrencyName
+                    }).ToList());
                 }
             }
             catch (Exception exCmd)
