@@ -265,43 +265,61 @@ namespace Wpf256.CustomControls
                 }
             }
             catch { }
-            //catch (Exception ex)
-            //{
-            //    throw ex;
-            //}
         }
         #endregion
 
         #region SearchByEnter
         public void SearchByEnter()
         {
-            SearchText = Text.ToString().Trim();
-            SearchByNumeric = true;
-            SearchByID = false;
-            IsDropDownOpen = false;
-            _oItems.Clear();
-            Items.Clear();
-            ExecGetList();
-            if (ValidMsg != "")
+            if (cboIsPreLoaded)
             {
-                CustomControls.TaskDialog.Show("NO SE OBTUVO UN ELEMENTO VALIDO", ValidMsg);
-                ValidMsg = "";
-            }
-            GetValueDisplayPath();
-            EnterSearch = true;
-            TextEnterSearch = Text.ToString().Trim();
-            if (_oItems.Count == 0)
-            {
-                Text = "";
-                SearchError = true;
+                int IsFound = 0;
+                int i = 0;
+                int j = 0;
+                foreach (Edl256.edComboBox oEntity in Items)
+                {
+                    if (oEntity.IsHeader != "true" & oEntity.IdInt == Wpf256.BaseHelper.ConvertToInt32(Text.ToString()))
+                    {
+                        IsFound++;
+                        i = j;
+                        if (SelectFirstFoundItemInDropDownList)
+                            break;
+                    }
+                    j++;
+                }
+                SelectedIndex = IsFound == 1 ? i : -1;
+                if (IsFound == 0) Text = "";
             }
             else
             {
-                LoadItems(_oItems, false);
-                IsDropDownOpen = true;
-                if (AlternativeSearch & cboPostSearch & Items.Count == FirstItem + 1)
+                SearchText = Text.ToString().Trim();
+                SearchByNumeric = true;
+                SearchByID = false;
+                IsDropDownOpen = false;
+                _oItems.Clear();
+                Items.Clear();
+                ExecGetList();
+                if (ValidMsg != "")
                 {
-                    SelectedIndex = FirstItem;
+                    CustomControls.TaskDialog.Show("NO SE OBTUVO UN ELEMENTO VALIDO", ValidMsg);
+                    ValidMsg = "";
+                }
+                GetValueDisplayPath();
+                EnterSearch = true;
+                TextEnterSearch = Text.ToString().Trim();
+                if (_oItems.Count == 0)
+                {
+                    Text = "";
+                    SearchError = true;
+                }
+                else
+                {
+                    LoadItems(_oItems, false);
+                    IsDropDownOpen = true;
+                    if (AlternativeSearch & cboPostSearch & Items.Count == FirstItem + 1)
+                    {
+                        SelectedIndex = FirstItem;
+                    }
                 }
             }
         }
@@ -716,6 +734,8 @@ namespace Wpf256.CustomControls
                 Text = "";
             }
             eKey = e;
+            bool IsNumeric = BaseHelper.IsNumeric(Text.ToString().Trim());
+
             #region Search
             if (!SearchByNumeric)
             {
@@ -729,7 +749,6 @@ namespace Wpf256.CustomControls
                         if (Text != null)
                         {
                             //IsKeyBinding = Text.Length == 1 ? false : IsKeyBinding;
-                            bool IsNumeric = BaseHelper.IsNumeric(Text.ToString().Trim());
                             if (IsNumeric & cboIsNumericSearch)
                             {
                                 SearchByNumeric = true;
@@ -789,7 +808,7 @@ namespace Wpf256.CustomControls
                     }
                     #endregion
                 }
-                if (!SearchError)
+                if (!SearchError & !cboIsPreLoaded)
                 {
                     if (e.Key != System.Windows.Input.Key.Escape &&
                         e.Key != System.Windows.Input.Key.Down &&
@@ -852,7 +871,15 @@ namespace Wpf256.CustomControls
             IsValFocus = false;
             //IsDropDownOpen = Items.Count > FirstItem + 1 ? true : false;
             //lo saque porque cuando queda un item hacia un parpadeo en dropdownlist
-            IsDropDownOpen = Items.Count > FirstItem ? true : false;
+            if (cboIsNumericSearch & IsNumeric)
+            {
+                // no se abre cuando voy ingresando numeros
+            }
+            else
+            {
+                IsDropDownOpen = Items.Count > FirstItem ? true : false;
+            }
+
             if (Items.Count == FirstItem + 1)
             {
                 IsDropDownOpen = true;
@@ -877,9 +904,10 @@ namespace Wpf256.CustomControls
                     // solo debe aplicarse en colecciones donde IsPreLoaded=true
                     // y ademas sea un colecion que no supere el limite de items a mostrar
                     // en la lista, MaxItemsCollection=30
+
                     int IsFound = 0;
                     int i = 0;
-                    int j = FirstItem;
+                    int j = 0;
                     foreach (Edl256.edComboBox oEntity in Items)
                     {
                         if (oEntity.Name.ToLower().StartsWith(Text.ToLower().TrimEnd()))
@@ -956,6 +984,10 @@ namespace Wpf256.CustomControls
         #region OnLostFocus
         private void OnLostFocus(object sender, RoutedEventArgs e)
         {
+            if (BaseHelper.IsNumeric(Text) & cboIsNumericSearch & cboIsPreLoaded)
+            {
+                SearchByEnter();
+            }
             if (!IsReadOnly & !String.IsNullOrEmpty(Text))
             {
                 if (SelectedIndex == -1 & IsDropDownOpened & Items.Count > 0)
@@ -1011,6 +1043,10 @@ namespace Wpf256.CustomControls
             AlternativeSearch = false;
             try
             {
+                if (IsDropDownOpen)
+                {
+                    IsDropDownOpen = false;
+                }
                 if (cboMinLengthToSearch != 0)
                 {
                     SearchText = "";

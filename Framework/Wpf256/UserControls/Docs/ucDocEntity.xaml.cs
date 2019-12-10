@@ -47,12 +47,12 @@ namespace Wpf256
                             ctrl.SetLblForeground(Brushes.Red);
                             tooltip = "Este Campo es Obligatorio";
                         }
-                        if (!String.IsNullOrEmpty(ctrl.cntTipNote))
-                        {
-                            if (tooltip.Length > 0)
-                                tooltip = tooltip + Environment.NewLine;
-                            tooltip = tooltip + ctrl.cntTipNote;
-                        }
+                    }
+                    if (!String.IsNullOrEmpty(ctrl.cntTipNote))
+                    {
+                        if (tooltip.Length > 0)
+                            tooltip = tooltip + Environment.NewLine;
+                        tooltip = tooltip + ctrl.cntTipNote;
                     }
                     if (ctrl is Wpf256.CustomControls.ccLblTextBox || ctrl is Wpf256.CustomControls.ccLblMaskedTextBox || ctrl is Wpf256.CustomControls.ccLblMaskTextBox)
                     {

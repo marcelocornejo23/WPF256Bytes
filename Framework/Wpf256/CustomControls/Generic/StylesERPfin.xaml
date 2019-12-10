@@ -15,10 +15,9 @@
   
     <Style x:Key="gerBankAccountStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMCEStyle}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL NOMBRE O INGRESANDO SU CODIGO SEGUIDO DE ENTER"/>
         <Setter Property="valBinding" Value="True"/>
-        <Setter Property="cboIsPreLoaded" Value="False"/>
-        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboIsPreLoaded" Value="True"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
         <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
         <Setter Property="Key" Value="Cuenta Bancaria:"/>
         <Setter Property="lblWidth" Value="100"/>
@@ -53,10 +52,10 @@
 
     <Style x:Key="gerCashStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMCEStyle}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL NOMBRE O INGRESANDO SU CODIGO SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL NOMBRE O INGRESANDO SU CODIGO SEGUIDO DE ENTER"/>
         <Setter Property="valBinding" Value="True"/>
-        <Setter Property="cboIsPreLoaded" Value="False"/>
-        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboIsPreLoaded" Value="True"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
         <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
         <Setter Property="Key" Value="Caja:"/>
         <Setter Property="lblWidth" Value="100"/>
@@ -148,7 +147,7 @@
         <Setter Property="col1Header" Value="banco"/>
         <Setter Property="col2Header" Value="moneda"/>
         <Setter Property="col0Width" Value="45"/>
-        <Setter Property="col1Width" Value="200"/>
+        <Setter Property="col1Width" Value="250"/>
         <Setter Property="col2Width" Value="70"/>
         <Setter Property="value1Path" Value="name"/>
         <Setter Property="value2Path" Value="currencyname"/>
@@ -208,8 +207,8 @@
 
     <Style x:Key="findgBankCheckPStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
-        <Setter Property="cboMinLengthToSearch" Value="0"/>
-        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <!--<Setter Property="cboMinLengthToSearch" Value="0"/>-->
+        <Setter Property="cboIsPreLoaded" Value="True"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>
         <Setter Property="cboIsEnterSearch" Value="True"/>
         <Setter Property="SelectedValue" Value="{Binding Path=BankID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>

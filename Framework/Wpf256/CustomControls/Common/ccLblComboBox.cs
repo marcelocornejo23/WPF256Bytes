@@ -277,6 +277,33 @@ namespace Wpf256.CustomControls
                 val.Width = valWidth;
                 val.OriginalWidth = val.Width;
                 val.OriginalFont = val.FontSize;
+                if (String.IsNullOrEmpty(cntTipNote))
+                {
+                    if (cboIsPreLoaded)
+                    {
+                        if (cboIsNumericSearch)
+                        {
+                            cntTipNote = "Las Búsquedas Pueden Realizarse Ingresando el Código Numerico Seguido de Enter" +
+                                Environment.NewLine + "o Alfabéticamente Ingresando La Primer Letra del Nombre";
+                        }
+                        else
+                        {
+                            cntTipNote = "Las Búsquedas Pueden Realizarse Alfabéticamente Ingresando La Primer Letra del Nombre";
+                        }
+                    }
+                    else
+                    {
+                        if (cboIsNumericSearch)
+                        {
+                            cntTipNote = "Las Búsquedas Pueden Realizarse Ingresando el Código Numerico Seguido de Enter" +
+                                Environment.NewLine + "o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre";
+                        }
+                        else
+                        {
+                            cntTipNote = "Las Búsquedas Pueden Realizarse Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre";
+                        }
+                    }
+                }
             }
         }
         #endregion

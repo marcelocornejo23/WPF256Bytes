@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -704,11 +705,16 @@ namespace Wpf256.CustomControls
                     IsValFocus = false;
                     //IsDropDownOpen = Items.Count > FirstItem + 1 ? true : false;
                     //lo saque porque cuando queda un item hacia un parpadeo en dropdownlist
-
-
-                    //corregido le agregue !IsNumericSearch para que no se abra cuando ingreso numeros
-                    IsDropDownOpen = Items.Count > FirstItem & !IsNumericSearch ? true : false;
-
+                    bool IsNumeric = BaseHelper.IsNumeric(Text.ToString().Trim());
+                    if (IsNumericSearch & IsNumeric)
+                    {
+                        // no se abre cuando voy ingresando numeros
+                    }
+                    else
+                    {
+                        IsDropDownOpen = Items.Count > FirstItem ? true : false;
+                    }
+                     
 
                     if (Items.Count == FirstItem + 1 & Text != null)
                     {
@@ -730,7 +736,6 @@ namespace Wpf256.CustomControls
                             int IsFound = 0;
                             int i = 0;
                             int j = 0;
-                            bool IsNumeric = BaseHelper.IsNumeric(Text.ToString().Trim());
                             if (IsNumericSearch & IsNumeric)
                             {
                                 if (e.Key == System.Windows.Input.Key.Enter)
@@ -765,7 +770,6 @@ namespace Wpf256.CustomControls
                                 }
                                 SetSelectedItems(IsFound == 1 ? i : -1);
                             }
-
                         }
                     }
                     #endregion
@@ -1041,6 +1045,10 @@ namespace Wpf256.CustomControls
         #region ResetSearch
         private void ResetSearch()
         {
+            if(IsDropDownOpen)
+            {
+                IsDropDownOpen = false;
+            }
             if (!IsEnabledDoubleClickClearText)
             {
                 if (SelectedIndex != -1)

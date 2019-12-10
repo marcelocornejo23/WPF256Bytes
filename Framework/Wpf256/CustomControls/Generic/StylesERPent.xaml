@@ -15,7 +15,7 @@
 
     <Style x:Key="genCities0Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbhComboMC1Style}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -44,7 +44,7 @@
     <Style x:Key="genCities1Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbhComboMC1Style}">
         <Setter Property="lblTextAlignment" Value="Right"/>
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -72,7 +72,7 @@
     <Style x:Key="genCities2Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC2Style}">
         <Setter Property="lblTextAlignment" Value="Right"/>
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
