@@ -16,7 +16,7 @@
 
     <Style x:Key="genCustomerStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource genEntityStyle}">
-        <Setter Property="cntTipNote" Value="LAS BUSQUEDASWWW PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL CLIENTE &#x0a; O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -26,7 +26,7 @@
     <Style x:Key="gerCustomerStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource genEntityStyle}">
         <Setter Property="valBinding" Value="True"/>
-        <Setter Property="cntTipNote" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL CLIENTE \n O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
         <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
