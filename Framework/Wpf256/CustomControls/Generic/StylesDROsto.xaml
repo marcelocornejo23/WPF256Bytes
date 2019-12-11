@@ -15,7 +15,7 @@
    
     <Style x:Key="proBatchMH1Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbhComboMC1Style}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL LOTE"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Iniciarse Progresivamente Ingresando Parte Del Lote"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboActiveOnly" Value="False"/>
         <Setter Property="cboDeviceKeyPressOnly" Value="False"/>
@@ -53,7 +53,7 @@
 
     <Style x:Key="proProductMV2Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC2Style}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PRODUCTO O INGRESANDO SU CODIGO, TROQUEL, CODIGO DE BARRAS O GTIN SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Troquel, Código de Barras o Gtin Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="valBinding" Value="True"/>        
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -87,7 +87,7 @@
     <Style x:Key="proProductRepStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC0Style}">
         <Setter Property="valWidth" Value="250"/>
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PRODUCTO O INGRESANDO SU CODIGO, TROQUEL, CODIGO DE BARRAS O GTIN SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Troquel, Código de Barras o Gtin Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="Key" Value="Producto:"/>
         <Setter Property="cboIsPreLoaded" Value="false"/>
@@ -112,7 +112,7 @@
         BasedOn="{StaticResource LbvComboSerStyle}">
         <Setter Property="cboIsPreLoaded" Value="false"/>
         <Setter Property="cboIsEnterSearch" Value="True"/>
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE INGRESANDO EL NUMERO DE SERIE O TODOS LOS CARACTERES DE LA ETIQUETA DE TRAZABILIDAD SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Iniciarse Ingresando El Número De Serie o Todos Los Carácteres De La Etiqueta De Trazabilidad Seguido De Enter"/>
         <Setter Property="valWidth" Value="250"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="Key" Value="Serie:"/>
@@ -177,7 +177,7 @@
         <Setter Property="SelectedValue" Value="{Binding Path=BatchID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL LOTE"/>
+        <Setter Property="ToolTip" Value="Las Búsquedas Pueden Iniciarse Progresivamente Ingresando Parte Del Lote"/>
         <Setter Property="col0Header" Value="lote"/>
         <Setter Property="col1Header" Value="vto"/>
         <Setter Property="col2Header" Value="producto"/>
@@ -195,7 +195,7 @@
         <Setter Property="SelectedValue" Value="{Binding Path=ProductID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PRODUCTO O INGRESANDO SU CODIGO, TROQUEL, O CODIGO DE BARRAS SEGUIDO DE ENTER, EN CASO DE SERIES O PACK DEBE LEERSE SU ETIQUETA"/>
+        <Setter Property="ToolTip" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Troquel, Código de Barras o Gtin Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre &#x0a;En caso de Series o Packs Debe Leerse su Etiqueta"/>
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="producto"/>
         <Setter Property="col2Header" Value="presentacion"/>
@@ -212,7 +212,7 @@
         <Setter Property="SelectedValue" Value="{Binding Path=WareHID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL DEPOSITO"/>
+        <Setter Property="ToolTip" Value="Las Búsquedas Pueden Iniciarse Progresivamente Ingresando Parte Del Nombre Del Deposito"/>
         <Setter Property="col0Header" Value="deposito"/>
         <Setter Property="col0Width" Value="100"/>
         <Setter Property="col1Header" Value="stock"/>
@@ -223,7 +223,7 @@
         BasedOn="{StaticResource LbvComboProStyle}">
         <Setter Property="cboIsPreLoaded" Value="false"/>
         <Setter Property="cboIsEnterSearch" Value="True"/>
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PRODUCTO O INGRESANDO SU CODIGO, TROQUEL, CODIGO DE BARRAS O GTIN SEGUIDO DE ENTER"/>
+        <Setter Property="ToolTip" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Troquel, Código de Barras o Gtin Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre &#x0a;En caso de Series o Packs Debe Leerse su Etiqueta"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="valWidth" Value="250"/>
         

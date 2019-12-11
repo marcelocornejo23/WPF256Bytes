@@ -95,7 +95,7 @@
         <Setter Property="cboSetDataGridColumnEdit" Value="True"/>
         <Setter Property="cboAlternativeSecondSearch" Value="False"/>
         <Setter Property="cboPostSearch" Value="True"/>
-        <Setter Property="ToolTip" Value="Lá Búsqueda Por Producto Puede Alternarse Por Droga Iniciando Con Un Asterisco"/>
+        <Setter Property="ToolTip" Value="La Búsqueda Por Producto Puede Alternarse Por Droga Iniciando Con Un Asterisco"/>
     </Style>
 
     <Style x:Key="prodgProductDrugsStyle" TargetType="{x:Type cc:dgComboMul}" 
