@@ -48,11 +48,20 @@ namespace Wpf256
                 }
                 foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(dpParent))
                 {
+                    string ctrlname = ctrl.Name.ToLower();
+                    string tooltip = null;
                     if (ctrl.cntIsRequired)
                     {
                         ctrl.SetLblForeground(Brushes.Red);
-                        ctrl.ToolTip = "Este Campo es Obligatorio";
+                        tooltip = "Este Campo es Obligatorio";
                     }
+                    if (!String.IsNullOrEmpty(ctrl.cntTipNote))
+                    {
+                        if (tooltip.Length > 0)
+                            tooltip = tooltip + Environment.NewLine;
+                        tooltip = tooltip + ctrl.cntTipNote;
+                    }
+                    ctrl.ToolTip = tooltip;
                 }
             }
         }

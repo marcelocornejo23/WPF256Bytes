@@ -59,6 +59,12 @@ namespace Wpf256.CustomControls
                                 tooltip = "Este Campo es Obligatorio";
                             }
                         }
+                        if (!String.IsNullOrEmpty(ctrl.cntTipNote))
+                        {
+                            if (tooltip.Length > 0)
+                                tooltip = tooltip + Environment.NewLine;
+                            tooltip = tooltip + ctrl.cntTipNote;
+                        }
                     }
                     ctrl.ToolTip = tooltip;
                 }

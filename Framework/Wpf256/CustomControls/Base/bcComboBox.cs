@@ -706,7 +706,7 @@ namespace Wpf256.CustomControls
                     //IsDropDownOpen = Items.Count > FirstItem + 1 ? true : false;
                     //lo saque porque cuando queda un item hacia un parpadeo en dropdownlist
                     bool IsNumeric = BaseHelper.IsNumeric(Text.ToString().Trim());
-                    if (IsNumericSearch & IsNumeric)
+                    if (IsNumericSearch & IsNumeric & e.Key != System.Windows.Input.Key.Enter)
                     {
                         // no se abre cuando voy ingresando numeros
                     }

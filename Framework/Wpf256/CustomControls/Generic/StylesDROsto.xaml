@@ -159,7 +159,7 @@
         <Setter Property="SelectedValue" Value="{Binding Path=ProductID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PRODUCTO O INGRESANDO SU CODIGO, TROQUEL, CODIGO DE BARRAS O GTIN SEGUIDO DE ENTER"/>
+        <Setter Property="ToolTip" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Troquel, Código de Barras o Gtin Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>        
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="producto"/>
         <Setter Property="col2Header" Value="presentacion"/>

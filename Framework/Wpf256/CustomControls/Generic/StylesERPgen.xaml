@@ -104,9 +104,9 @@
         <Setter Property="txtMaxLength" Value="250"/>
     </Style>
 
-    <Style x:Key="genCities0Style" TargetType="{x:Type cc:ccLblComboMul}" 
+    <!--<Style x:Key="genCities0Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbhComboMC1Style}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Postal Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -135,7 +135,7 @@
     <Style x:Key="genCities1Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbhComboMC1Style}">
         <Setter Property="lblTextAlignment" Value="Right"/>
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Postal Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -163,7 +163,7 @@
     <Style x:Key="genCities2Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC2Style}">
         <Setter Property="lblTextAlignment" Value="Right"/>
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Postal Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -189,8 +189,7 @@
         <Setter Property="value2Path" Value="CityPostalCode"/>
         <Setter Property="value3Path" Value="ProvinceName"/>
         <Setter Property="ValQuery" Value="01XX"/>
-        <!--agrega las columnas cityname y luego provinceid al form query-->
-    </Style>
+    </Style>-->
 
 
     <Style x:Key="genDocIDStyle" TargetType="{x:Type cc:ccLblTextBox}" 

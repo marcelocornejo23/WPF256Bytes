@@ -69,6 +69,7 @@
 
     <Style x:Key="accAccountStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="Key" Value="Cuenta Contable:"/>
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="descripcion"/>
@@ -84,6 +85,7 @@
 
     <Style x:Key="accdgAccountsStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="ToolTip" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>        
         <Setter Property="cboMinLengthToSearch" Value="1"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>

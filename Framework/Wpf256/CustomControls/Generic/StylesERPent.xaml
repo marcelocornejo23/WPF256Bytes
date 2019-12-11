@@ -15,7 +15,7 @@
 
     <Style x:Key="genCities0Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbhComboMC1Style}">
-        <Setter Property="cntTipNote" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Postal Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>        
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -44,10 +44,10 @@
     <Style x:Key="genCities1Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbhComboMC1Style}">
         <Setter Property="lblTextAlignment" Value="Right"/>
-        <Setter Property="cntTipNote" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Postal Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
-        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
         <Setter Property="Key" Value="Localidad:"/>
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="valWidth" Value="175"/>
@@ -72,7 +72,7 @@
     <Style x:Key="genCities2Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC2Style}">
         <Setter Property="lblTextAlignment" Value="Right"/>
-        <Setter Property="cntTipNote" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Postal Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -108,7 +108,7 @@
         <Setter Property="SelectedValue" Value="{Binding Path=CityID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value="CityName"/>
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DE LA LOCALIDAD O INGRESANDO SU CODIGO POSTAL SEGUIDO DE ENTER"/>
+        <Setter Property="ToolTip" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Postal Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="col0Header" Value="localidad"/>        
         <Setter Property="col1Header" Value="pcia"/>
         <Setter Property="col2Header" Value="c.p."/>
@@ -119,6 +119,7 @@
 
     <Style x:Key="genEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMCEStyle}">
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>        
         <Setter Property="Key" Value="Nombre:"/>
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="lblTextAlignment" Value="Right"/>
@@ -151,6 +152,7 @@
     
     <Style x:Key="getEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC5Style}">
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="Key" Value="Nombre:"/>
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="lblTextAlignment" Value="Right"/>
@@ -187,6 +189,7 @@
 
     <Style x:Key="gehEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbhComboMulStyle}">
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="valWidth" Value="200"/>
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="nombre"/>
@@ -203,6 +206,7 @@
 
     <Style x:Key="gecEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>        
         <Setter Property="valWidth" Value="200"/>
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="nombre"/>
@@ -219,6 +223,7 @@
 
     <Style x:Key="gendgEntityStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="ToolTip" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>        
         <Setter Property="DisplayMemberPath" Value="Name"/>
@@ -234,6 +239,7 @@
 
     <Style x:Key="worEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC7Style}">
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -267,9 +273,9 @@
         <Setter Property="value3Path" Value="cityname"/>
     </Style>
 
-
     <Style x:Key="regEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC2Style}">
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -299,6 +305,7 @@
 
     <Style x:Key="sttEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>

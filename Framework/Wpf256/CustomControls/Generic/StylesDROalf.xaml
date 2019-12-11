@@ -20,7 +20,7 @@
         <Setter Property="cboIsNumericSearch" Value="False"/>
         <Setter Property="SelectedValue" Value="{Binding Path=DosageID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="cboParentName" Value=""/>
-        <Setter Property="ToolTip" Value="DEBE SELECCIONAR LA POTENCIA Y FORMA FARMACEUTICA"/>
+        <Setter Property="ToolTip" Value="Debe Seleccionar La Pontencia y Forma Farmaceutica"/>
         <Setter Property="col0Header" Value="potencia"/>
         <Setter Property="col1Header" Value="forma farmaceutica"/>
         <Setter Property="col0Width" Value="100"/>
@@ -34,7 +34,7 @@
         <Setter Property="cboIsNumericSearch" Value="False"/>
         <Setter Property="SelectedValue" Value="{Binding Path=DosageID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="cboParentName" Value=""/>
-        <Setter Property="ToolTip" Value="DEBE SELECCIONAR LA FORMA FARMACEUTICA Y POTENCIA"/>
+        <Setter Property="ToolTip" Value="Debe Seleccionar La Pontencia y Forma Farmaceutica"/>
         <Setter Property="col0Header" Value="forma farmaceutica"/>
         <Setter Property="col1Header" Value="potencia"/>
         <Setter Property="col0Width" Value="200"/>
@@ -49,7 +49,7 @@
         <Setter Property="SelectedValue" Value="{Binding Path=ProductID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
-        <Setter Property="ToolTip" Value="SELECCION EL PRODUCTO"/>
+        <Setter Property="ToolTip" Value="Seleccion El Producto"/>
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="producto"/>
         <Setter Property="col2Header" Value="presentacion"/>
@@ -67,7 +67,7 @@
         <Setter Property="cboSetDataGridColumnEdit" Value="True"/>
         <Setter Property="cboAlternativeSecondSearch" Value="True"/>
         <Setter Property="cboPostSearch" Value="False"/>
-        <Setter Property="ToolTip" Value="LA BUSQUEDA POR DROGA PUEDE ALTERNARSE POR PRODUCTO INICIANDO CON UN ASTERISCO"/>
+        <Setter Property="ToolTip" Value="La Búsqueda Por Droga Puede Alternarse Por Producto Iniciando Con Un Asterisco"/>
         <Setter Property="SelectedValue" Value="{Binding Path=EntityID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -95,7 +95,7 @@
         <Setter Property="cboSetDataGridColumnEdit" Value="True"/>
         <Setter Property="cboAlternativeSecondSearch" Value="False"/>
         <Setter Property="cboPostSearch" Value="True"/>
-        <Setter Property="ToolTip" Value="LA BUSQUEDA POR PRODUCTO PUEDE ALTERNARSE POR DROGA INICIANDO CON UN ASTERISCO"/>
+        <Setter Property="ToolTip" Value="Lá Búsqueda Por Producto Puede Alternarse Por Droga Iniciando Con Un Asterisco"/>
     </Style>
 
     <Style x:Key="prodgProductDrugsStyle" TargetType="{x:Type cc:dgComboMul}" 
@@ -105,7 +105,7 @@
         <Setter Property="cboIsNumericSearch" Value="False"/>
         <Setter Property="SelectedValue" Value="{Binding Path=PDrugID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="cboParentName" Value=""/>
-        <Setter Property="ToolTip" Value="DEBE SELECCIONAR LA POTENCIA Y FORMA FARMACEUTICA"/>
+        <Setter Property="ToolTip" Value="Debe Seleccionar La Pontencia y Forma Farmaceutica"/>
         <Setter Property="col0Header" Value="potencia"/>
         <Setter Property="col1Header" Value="forma farmaceutica"/>
         <Setter Property="col2Header" Value="via de administracion"/>

@@ -52,7 +52,6 @@
 
     <Style x:Key="gerCashStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMCEStyle}">
-        <Setter Property="cntTipNote" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL NOMBRE O INGRESANDO SU CODIGO SEGUIDO DE ENTER"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="True"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>
@@ -192,7 +191,7 @@
         <Setter Property="SelectedValue" Value="{Binding Path=BankCityID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
-        <Setter Property="ToolTip" Value="DEBE INGRESAR EL CODIGO DEL BANCO SEGUIDO DEL CODIGO POSTAL DE LA PLAZA"/>
+        <Setter Property="ToolTip" Value="Debe Ingresar El Codigo Del Banco Seguido Del Codigo Postal De La Plaza"/>
         <Setter Property="col0Header" Value="cod"/>
         <Setter Property="col1Header" Value="banco"/>
         <Setter Property="col2Header" Value="cp"/>
@@ -214,7 +213,6 @@
         <Setter Property="SelectedValue" Value="{Binding Path=BankID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
-        <Setter Property="ToolTip" Value="DEBE INGRESAR EL CODIGO DEL BANCO"/>
         <Setter Property="col0Header" Value="cod"/>
         <Setter Property="col1Header" Value="banco"/>
         <Setter Property="col2Header" Value="cp"/>
@@ -225,6 +223,7 @@
         <Setter Property="col2Width" Value="40"/>
         <Setter Property="col3Width" Value="30"/>
         <Setter Property="col4Width" Value="150"/>
+        <Setter Property="ToolTip" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Seguido de Enter &#x0a;o Alfabéticamente Ingresando La Primer Letra del Nombre"/>        
     </Style>
 
     <Style x:Key="ComboMulItemTransTStyle" TargetType="{x:Type ComboBoxItem}">
@@ -422,7 +421,7 @@
         <Setter Property="SelectedValue" Value="{Binding Path=TBankID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
-        <Setter Property="ToolTip" Value="DEBE INGRESAR EL CODIGO DEL BANCO"/>
+        <Setter Property="ToolTip" Value="Debe Ingresar El Codigo Del Banco"/>
         <Setter Property="col0Header" Value="cod"/>
         <Setter Property="col1Header" Value="banco"/>
         <Setter Property="col2Header" Value="tipo"/>
@@ -450,6 +449,7 @@
 
     <Style x:Key="findgCashStyle" TargetType="{x:Type cc:dgComboBox}" 
         BasedOn="{StaticResource ComboBoxGridStyle}">
+        <Setter Property="ToolTip" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Seguido de Enter &#x0a;o Alfabéticamente Ingresando La Primer Letra del Nombre"/>        
         <Setter Property="cboMinLengthToSearch" Value="0"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="False"/>

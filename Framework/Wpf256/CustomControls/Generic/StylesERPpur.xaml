@@ -16,7 +16,6 @@
    
     <Style x:Key="genSupplierStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource genEntityStyle}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PROVEEDOR O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -25,7 +24,6 @@
 
     <Style x:Key="gerSupplierStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource genEntityStyle}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PROVEEDOR O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
@@ -44,7 +42,6 @@
 
     <Style x:Key="gehSupplierStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource gehEntityStyle}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PROVEEDOR O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>        
@@ -54,7 +51,6 @@
 
     <Style x:Key="gecSupplierStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource gecEntityStyle}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PROVEEDOR O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>
@@ -71,21 +67,18 @@
     
     <Style x:Key="worSupplierStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource worEntityStyle}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PROVEEDOR O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
         <Setter Property="value0Path" Value="supplierid"/>
         <Setter Property="Key" Value="Proveedor:"/>
     </Style>
 
     <Style x:Key="regSupplierStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource regEntityStyle}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PROVEEDOR O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
         <Setter Property="value0Path" Value="supplierid"/>
         <Setter Property="Key" Value="Proveedor:"/>
     </Style>
 
     <Style x:Key="sttCustomerStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource sttEntityStyle}">
-        <Setter Property="ToolTip" Value="LAS BUSQUEDAS PUEDEN INICIARSE PROGRESIVAMENTE INGRESADO PARTE DEL NOMBRE DEL PROVEEDOR O INGRESANDO SU CODIGO, NUMERO DE CUIT, O GLN SEGUIDO DE ENTER"/>
         <Setter Property="value0Path" Value="supplierid"/>
         <Setter Property="Key" Value="Proveedor:"/>
         <Setter Property="lblWidth" Value="60"/>
