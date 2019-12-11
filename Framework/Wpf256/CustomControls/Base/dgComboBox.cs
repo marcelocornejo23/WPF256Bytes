@@ -871,7 +871,7 @@ namespace Wpf256.CustomControls
             IsValFocus = false;
             //IsDropDownOpen = Items.Count > FirstItem + 1 ? true : false;
             //lo saque porque cuando queda un item hacia un parpadeo en dropdownlist
-            if (cboIsNumericSearch & IsNumeric)
+            if (cboIsNumericSearch & IsNumeric & e.Key != System.Windows.Input.Key.Enter)
             {
                 // no se abre cuando voy ingresando numeros
             }
