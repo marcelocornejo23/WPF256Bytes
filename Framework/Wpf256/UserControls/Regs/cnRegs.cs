@@ -49,7 +49,7 @@ namespace Wpf256
                 foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(dpParent))
                 {
                     string ctrlname = ctrl.Name.ToLower();
-                    string tooltip = null;
+                    string tooltip = "";
                     if (ctrl.cntIsRequired)
                     {
                         ctrl.SetLblForeground(Brushes.Red);

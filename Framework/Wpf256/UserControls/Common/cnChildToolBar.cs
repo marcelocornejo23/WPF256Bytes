@@ -33,6 +33,7 @@ namespace Wpf256
         public bool _ItemEnable = true;
         public Forms.Action FormAction;
         public string TabName = "";
+        public bool TabIsReadOnly = false;
         public bool _IsCnDocs = false;
         public bool _UpdateTabDetail = false;
         public bool IsFileLoaded = false;

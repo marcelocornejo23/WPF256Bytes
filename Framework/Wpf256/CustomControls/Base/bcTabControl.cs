@@ -17,13 +17,6 @@ namespace Wpf256.CustomControls
 {
     public class bcTabItem : TabItem
     {
-        public static DependencyProperty cntReadOnlyProperty =
-            DependencyProperty.Register("cntReadOnly", typeof(bool), typeof(bcTabItem), new UIPropertyMetadata(false));
-        public bool cntReadOnly
-        {
-            get { return (bool)base.GetValue(cntReadOnlyProperty); }
-            set { SetValue(cntReadOnlyProperty, value); }
-        }
         public bcTabItem()
         {
             GotFocus += OnGotFocus;
@@ -43,27 +36,32 @@ namespace Wpf256.CustomControls
                 cnCrud.TabFocus();
 
                 #region SetLblForeground necesita que el control este visible para funcionar por eso hay que recorrer los controles en cada TabControl
-                foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(cnCrud))
+                foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
                 {
                     ctrl.SetLblForeground(ctrl.lblForeground);
                     string tooltip = null;
                     string ctrlname = ctrl.Name.ToLower();
-                    if (ctrl.IsEnabled)
+                    if (cnCrud.TabIsReadOnly)
+                        ctrl.IsEnabled = false;
+                    else
                     {
-                        tooltip = "";
-                        if ((cnCrud._FormAction == Wpf256.Forms.Action.Insert || cnCrud._FormAction == Wpf256.Forms.Action.Update))
+                        if (ctrl.IsEnabled)
                         {
-                            if (ctrl.cntIsRequired)
+                            tooltip = "";
+                            if ((cnCrud._FormAction == Wpf256.Forms.Action.Insert || cnCrud._FormAction == Wpf256.Forms.Action.Update))
                             {
-                                ctrl.SetLblForeground(Brushes.Red);
-                                tooltip = "Este Campo es Obligatorio";
+                                if (ctrl.cntIsRequired)
+                                {
+                                    ctrl.SetLblForeground(Brushes.Red);
+                                    tooltip = "Este Campo es Obligatorio";
+                                }
                             }
-                        }
-                        if (!String.IsNullOrEmpty(ctrl.cntTipNote))
-                        {
-                            if (tooltip.Length > 0)
-                                tooltip = tooltip + Environment.NewLine;
-                            tooltip = tooltip + ctrl.cntTipNote;
+                            if (!String.IsNullOrEmpty(ctrl.cntTipNote))
+                            {
+                                if (tooltip.Length > 0)
+                                    tooltip = tooltip + Environment.NewLine;
+                                tooltip = tooltip + ctrl.cntTipNote;
+                            }
                         }
                     }
                     ctrl.ToolTip = tooltip;

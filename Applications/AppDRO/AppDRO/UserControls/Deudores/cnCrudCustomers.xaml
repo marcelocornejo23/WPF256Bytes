@@ -16,7 +16,7 @@
         <DataTemplate x:Key="droSFacTypeTemplate">
             <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
                 <TabControl x:Name="tabChildForm"  Background="Transparent">
-                    <cc:bcTabItem x:Name="Tab0" Header="Comercial"
+                    <cc:bcTabItem x:Name="grdTab0" Header="Comercial"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
                             <Grid.RowDefinitions>
@@ -84,8 +84,7 @@
                                 Style="{DynamicResource wpfDisc2DecStyle}"/>
                         </Grid>
                     </cc:bcTabItem>
-                    <cc:bcTabItem x:Name="Tab1" Header="Contabilidad"
-                        cntReadOnly="True"
+                    <cc:bcTabItem x:Name="grdTab1" Header="Contabilidad"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
                             <Grid.RowDefinitions>
@@ -111,8 +110,7 @@
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
                         </Grid>
                     </cc:bcTabItem>
-                    <cc:bcTabItem x:Name="Tab2" Header="Documentacion"
-                        cntReadOnly="True"
+                    <cc:bcTabItem x:Name="grdTab2" Header="Documentacion"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
                             <Grid.RowDefinitions>
@@ -165,8 +163,7 @@
                                 Style="{DynamicResource genNoteHStyle}"/>
                         </Grid>
                     </cc:bcTabItem>
-                    <cc:bcTabItem x:Name="Tab3" Header="Comisiones"
-                        cntReadOnly="True"
+                    <cc:bcTabItem x:Name="grdTab3" Header="Comisiones"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
                             <Grid.RowDefinitions>
@@ -193,8 +190,7 @@
                                 Style="{DynamicResource wpfDisc2DecStyle}"/>
                         </Grid>
                     </cc:bcTabItem>
-                    <cc:bcTabItem x:Name="Tab4" Header="Tipo"
-                        cntReadOnly="True"
+                    <cc:bcTabItem x:Name="grdTab4" Header="Tipo"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
                             <Grid.RowDefinitions>
@@ -435,6 +431,7 @@
                         RowDetailsTemplate="{StaticResource droSFacTypeTemplate}" 
                         RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged" 
                         MouseDoubleClick="dtgFacTypes_MouseDoubleClick"
+                        SelectionChanged="dtgFacTypes_SelectionChanged"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="180" IsReadOnly="False">
