@@ -61,7 +61,7 @@ namespace Wpf256
                             tooltip = tooltip + Environment.NewLine;
                         tooltip = tooltip + ctrl.cntTipNote;
                     }
-                    ctrl.ToolTip = tooltip;
+                    ctrl.ToolTip = string.IsNullOrEmpty(tooltip) ? null : tooltip; ctrl.ToolTip = tooltip;
                 }
             }
         }

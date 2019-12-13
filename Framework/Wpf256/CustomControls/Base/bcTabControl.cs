@@ -20,10 +20,22 @@ namespace Wpf256.CustomControls
         public bcTabItem()
         {
             GotFocus += OnGotFocus;
+            MouseDown += OnMouseDown;
+        }
+
+        private void OnMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            //SetControls();
         }
 
         #region OnGotFocus
         private void OnGotFocus(object sender, RoutedEventArgs e)
+        {
+            SetControls();
+        }
+        #endregion
+
+        private void SetControls()
         {
             foreach (CustomControls.ccLblTextBlock lbl in ControlsHelper.FindVisualChildren<CustomControls.ccLblTextBlock>(this))
             {
@@ -42,9 +54,15 @@ namespace Wpf256.CustomControls
                     string tooltip = null;
                     string ctrlname = ctrl.Name.ToLower();
                     if (cnCrud.TabIsReadOnly)
+                    {
                         ctrl.IsEnabled = false;
+                    }
                     else
                     {
+                        if ((cnCrud._FormAction == Wpf256.Forms.Action.Insert || cnCrud._FormAction == Wpf256.Forms.Action.Update))
+                        {
+                            ctrl.IsEnabled = true;
+                        }
                         if (ctrl.IsEnabled)
                         {
                             tooltip = "";
@@ -64,7 +82,7 @@ namespace Wpf256.CustomControls
                             }
                         }
                     }
-                    ctrl.ToolTip = tooltip;
+                    ctrl.ToolTip = string.IsNullOrEmpty(tooltip) ? null : tooltip;
                 }
                 #endregion
 
@@ -87,6 +105,5 @@ namespace Wpf256.CustomControls
                 }
             }
         }
-        #endregion
     }
 }

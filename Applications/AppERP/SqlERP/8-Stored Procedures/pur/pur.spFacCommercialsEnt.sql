@@ -75,14 +75,16 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[FacAccounting]
-				(GciaTypeID,AccAcrID,CreUser)
-				Select x.GciaTypeID,x.AccAcrID,@UserLog
+				(GciaTypeID,AccDeuID,AccAcrID,CreUser)
+				Select x.GciaTypeID,x.AccDeuID,x.AccAcrID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2)
-					With (GciaTypeID int,AccAcrID char(7)) x 
+					With (GciaTypeID int,AccDeuID char(7),AccAcrID char(7)) x 
 					Left Outer Join [pur].[FacAccounting] y On
-						x.GciaTypeID=y.GciaTypeID and x.AccAcrID=y.AccAcrID
+						x.GciaTypeID=y.GciaTypeID 
+						and x.AccAcrID=y.AccAcrID
+						and x.AccDeuID=y.AccDeuID
 					Where y.GciaTypeID Is Null
-					Group By x.GciaTypeID,x.AccAcrID
+					Group By x.GciaTypeID,x.AccDeuID,x.AccAcrID
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

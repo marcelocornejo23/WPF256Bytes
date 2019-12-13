@@ -159,7 +159,7 @@ namespace Wpf256
                         tooltip = null;
                 }
                 ctrl.IsEnabled = ctrlEnabled;
-                ctrl.ToolTip = tooltip;
+                ctrl.ToolTip = string.IsNullOrEmpty(tooltip) ? null : tooltip;
                 if (ctrlEnabled)
                     ctrEn++;
                 if (ctrlEnabled == true & ctrEn == 1)

@@ -159,7 +159,7 @@
                             </Grid.RowDefinitions>
                             <erp:ccCboSalesPersons Grid.Row="1" x:Name="SPersonID" 
                                 Key="Representante Comercial:" cntTabOrder="2" 
-                                valBinding="true" valWidth="220" 
+                                valBinding="true" valWidth="220" cntIsRequired="true"
                                 cntMargin="20,0,35,0" lblWidth="135"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
                             <cc:ccLblTextBox Grid.Row="2" x:Name="PerSale" 
@@ -381,6 +381,7 @@
                         RowDetailsTemplate="{StaticResource erpSFacTypeTemplate}" 
                         RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged" 
                         MouseDoubleClick="dtgFacTypes_MouseDoubleClick"
+                        SelectionChanged="dtgFacTypes_SelectionChanged"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="180" IsReadOnly="False">
