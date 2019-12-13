@@ -20,13 +20,8 @@ namespace Wpf256.CustomControls
         public bcTabItem()
         {
             GotFocus += OnGotFocus;
-            MouseDown += OnMouseDown;
         }
 
-        private void OnMouseDown(object sender, MouseButtonEventArgs e)
-        {
-            //SetControls();
-        }
 
         #region OnGotFocus
         private void OnGotFocus(object sender, RoutedEventArgs e)

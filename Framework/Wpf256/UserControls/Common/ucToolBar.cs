@@ -305,7 +305,7 @@ namespace Wpf256
                             btnEnabled = true;
                         break;
                     case "tbPrinter":
-                        bool enabled = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Init 
+                        bool enabled = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Init
                             || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0);
                         btnEnabled = enabled;
                         foreach (CustomControls.ccCboPrinterTrays cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterTrays>(this))
@@ -471,7 +471,7 @@ namespace Wpf256
                         }
                         break;
                     case "tbDelete":
-                        string ValidDel=cnChild.ValidDelete();
+                        string ValidDel = cnChild.ValidDelete();
                         if (ValidDel != "")
                         {
                             Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE REGISTRO NO PUEDE ELIMINARSE", ValidDel);
@@ -537,13 +537,13 @@ namespace Wpf256
                         }
                         string Valid = "";
                         if (tbBtnTag == "Annul")
-                            Valid=cnChild.ValidDelete();
+                            Valid = cnChild.ValidDelete();
                         if (Valid != "")
                         {
                             Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE COMPROBANTE NO PUEDE ANULARSE", Valid);
                         }
                         else
-                        { 
+                        {
                             if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
                             {
                                 switch (tbBtnTag)
@@ -590,7 +590,7 @@ namespace Wpf256
                     case "tbQueryAll":
                         cnChild.ItemSearch();
                         cnChild.FormAction = Wpf256.Forms.Action.Query;
-                         _ItemCount = cnChild.ItemQuery();
+                        _ItemCount = cnChild.ItemQuery();
                         if (_ItemCount > 0)
                         {
                             _ItemIndex = 0;
@@ -604,15 +604,15 @@ namespace Wpf256
                         Flag = cnChild.ItemSave(_ItemIndex);
                         if (Flag)
                         {
-                            cnChild.FormAction = Wpf256.Forms.Action.Init;
-                            SetCtrEnabled(cnChild.FormAction, false);
-                            SetBtnEnabled(cnChild.FormAction);
-                            // limpia la pantalla despues de grabar
+                            // limpia la pantalla despues de grabar un registro nuevo
                             // es necesario en docs pero no en crud
-                            if (cnChild._IsCnDocs)
+                            if (cnChild._IsCnDocs & cnChild.FormAction == Wpf256.Forms.Action.Insert)
                             {
                                 cnChild.ItemSearch();
                             }
+                            cnChild.FormAction = Wpf256.Forms.Action.Init;
+                            SetCtrEnabled(cnChild.FormAction, false);
+                            SetBtnEnabled(cnChild.FormAction);
                         }
                         break;
                     case "tbReport":
@@ -630,13 +630,13 @@ namespace Wpf256
                         break;
                     case "tbRepDocOther":
                         cnChild.FormAction = Wpf256.Forms.Action.Report;
-                        if(cnChild._IsExistPrintOtherDocs)
+                        if (cnChild._IsExistPrintOtherDocs)
                             cnChild.ItemPrint(true, "SI");
                         break;
                     case "tbPrinter":
                         cnChild.FormAction = Wpf256.Forms.Action.Report;
                         cnChild.ItemPrint(false);
-                        if(cnChild._IsPrintOtherDocs & cnChild._IsExistPrintOtherDocs)
+                        if (cnChild._IsPrintOtherDocs & cnChild._IsExistPrintOtherDocs)
                             cnChild.ItemPrint(false, "SI");
                         break;
                     case "tbCancel":

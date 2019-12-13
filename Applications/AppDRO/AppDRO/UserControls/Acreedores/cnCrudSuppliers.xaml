@@ -103,7 +103,7 @@
                                 Style="{DynamicResource accGciaTypeStyle}"/>
                         </Grid>
                     </cc:bcTabItem>
-                    <cc:bcTabItem x:Name="grdTab3" Header="Tipo"
+                    <cc:bcTabItem x:Name="grdTab2" Header="Tipo"
                         Style="{DynamicResource TabItemRepsStyle}">
                         <Grid Background="LightGray">
                             <Grid.RowDefinitions>
@@ -227,7 +227,7 @@
                         Key="Tipo:" cntTabOrder="4" 
                         valBinding="true" 
                         valWidth="175"
-                        cntIsRequired="true"
+                        cntIsRequired="true" cboMaxItemsCollection="100"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="5" x:Name="AddressStreet" 
                         cntTabOrder="5"
@@ -331,6 +331,7 @@
                         RowDetailsTemplate="{StaticResource droPFacTypeTemplate}" 
                         RowDetailsVisibilityChanged="dtgFacTypes_RowDetailsVisibilityChanged" 
                         MouseDoubleClick="dtgFacTypes_MouseDoubleClick"
+                        SelectionChanged="dtgFacTypes_SelectionChanged"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="TIPO DE FACTURACION" Width="180" IsReadOnly="False">

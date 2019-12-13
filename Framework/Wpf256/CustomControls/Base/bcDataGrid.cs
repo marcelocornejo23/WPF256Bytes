@@ -1229,7 +1229,11 @@ namespace Wpf256.CustomControls
                 if (vis is DataGridRow)
                 {
                     var row = (DataGridRow)vis;
-                    row.DetailsVisibility = row.DetailsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+                    Edl256.dgRow obj = (Edl256.dgRow)row.Item;
+                    if (obj.IsValid & String.IsNullOrWhiteSpace(obj.Error))
+                    {
+                        row.DetailsVisibility = row.DetailsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+                    }
                     break;
                 }
         }
@@ -1242,7 +1246,11 @@ namespace Wpf256.CustomControls
                 if (vis is DataGridRow)
                 {
                     var row = (DataGridRow)vis;
-                    row.DetailsVisibility = row.DetailsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+                    Edl256.dgRow obj = (Edl256.dgRow)row.Item;
+                    if (obj.IsValid & String.IsNullOrWhiteSpace(obj.Error))
+                    {
+                        row.DetailsVisibility = row.DetailsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+                    }
                     break;
                 }
         }

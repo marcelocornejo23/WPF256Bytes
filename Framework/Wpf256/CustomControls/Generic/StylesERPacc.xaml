@@ -97,8 +97,6 @@
         <Setter Property="col1Header" Value="descripcion"/>
         <Setter Property="col0Width" Value="60"/>
         <Setter Property="col1Width" Value="200"/>
-        <Setter Property="col3Width" Value="200"/>
-
     </Style>
 
 </ResourceDictionary>

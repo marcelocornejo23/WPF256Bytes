@@ -734,7 +734,7 @@ namespace Wpf256.CustomControls
                 Text = "";
             }
             eKey = e;
-            bool IsNumeric = BaseHelper.IsNumeric(Text.ToString().Trim());
+            bool IsNumeric = Text == null ? false : BaseHelper.IsNumeric(Text.ToString().Trim());
 
             #region Search
             if (!SearchByNumeric)

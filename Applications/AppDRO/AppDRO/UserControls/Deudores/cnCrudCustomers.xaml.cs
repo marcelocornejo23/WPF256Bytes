@@ -208,6 +208,9 @@ namespace AppDRO
                         case "grdTab3":
                             TabIsReadOnly = obj.FacTypes[Index].FacSalRO;
                             break;
+                        case "grdTab4":
+                            TabIsReadOnly = true;
+                            break;
                     }
                 }
             }
@@ -221,14 +224,91 @@ namespace AppDRO
         #region dtgFacTypes_RowDetailsVisibilityChanged
         private void dtgFacTypes_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
-            int ctrEn = 0;
-            foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
+            try
             {
-                ctrEn++;
-                Wpf256.ControlsHelper.SetCtrEnabled(FormAction, !dgp.IsReadOnly, ctrl, ctrEn);
+                Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
+                int ctrEn = 0;
+                foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
+                {
+                    ctrEn++;
+                    Wpf256.ControlsHelper.SetCtrEnabled(FormAction, !dgp.IsReadOnly, ctrl, ctrEn);
+                }
+                dgp.IsReadOnly = dgp.RowDetailVisible;
             }
-            dgp.IsReadOnly = dgp.RowDetailVisible;
+            catch { }
+        }
+        #endregion
+
+        #region dtgFacTypes_SelectionChanged
+        private void dtgFacTypes_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            dtgSetControls();
+        }
+        private void dtgSetControls()
+        {
+            EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
+            foreach (Wpf256.CustomControls.bcTabItem tab in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcTabItem>(dtgFacTypes))
+            {
+                TabIsReadOnly = false;
+                int Index = dtgFacTypes.SelectedIndex;
+                if (Index > -1 & Index < obj.FacTypes.Count)
+                {
+                    switch (tab.Name)
+                    {
+                        case "grdTab0":
+                            TabIsReadOnly = obj.FacTypes[Index].FacComRO;
+                            break;
+                        case "grdTab1":
+                            TabIsReadOnly = obj.FacTypes[Index].FacAccRO;
+                            break;
+                        case "grdTab2":
+                            TabIsReadOnly = obj.FacTypes[Index].FacDocRO;
+                            break;
+                        case "grdTab3":
+                            TabIsReadOnly = obj.FacTypes[Index].FacSalRO;
+                            break;
+                        case "grdTab4":
+                            TabIsReadOnly = true;
+                            break;
+                    }
+                }
+                foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(tab))
+                {
+                    ctrl.SetLblForeground(ctrl.lblForeground);
+                    string tooltip = null;
+                    string ctrlname = ctrl.Name.ToLower();
+                    if (TabIsReadOnly)
+                    {
+                        ctrl.IsEnabled = false;
+                    }
+                    else
+                    {
+                        if ((_FormAction == Wpf256.Forms.Action.Insert || _FormAction == Wpf256.Forms.Action.Update))
+                        {
+                            ctrl.IsEnabled = true;
+                        }
+                        if (ctrl.IsEnabled)
+                        {
+                            tooltip = "";
+                            if ((_FormAction == Wpf256.Forms.Action.Insert || _FormAction == Wpf256.Forms.Action.Update))
+                            {
+                                if (ctrl.cntIsRequired)
+                                {
+                                    ctrl.SetLblForeground(Brushes.Red);
+                                    tooltip = "Este Campo es Obligatorio";
+                                }
+                            }
+                            if (!String.IsNullOrEmpty(ctrl.cntTipNote))
+                            {
+                                if (tooltip.Length > 0)
+                                    tooltip = tooltip + Environment.NewLine;
+                                tooltip = tooltip + ctrl.cntTipNote;
+                            }
+                        }
+                    }
+                    ctrl.ToolTip = string.IsNullOrEmpty(tooltip) ? null : tooltip;
+                }
+            }
         }
         #endregion
 
@@ -315,40 +395,6 @@ namespace AppDRO
         public override void Debug()
         {
             EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
-        }
-
-        private void dtgFacTypes_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
-            foreach (Wpf256.CustomControls.bcTabItem tab in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcTabItem>(dtgFacTypes))
-            {
-                TabIsReadOnly = false;
-                int Index = dtgFacTypes.SelectedIndex;
-                if (Index > -1 & Index < obj.FacTypes.Count)
-                {
-                    switch (tab.Name)
-                    {
-                        case "grdTab0":
-                            TabIsReadOnly = obj.FacTypes[Index].FacComRO;
-                            break;
-                        case "grdTab1":
-                            TabIsReadOnly = obj.FacTypes[Index].FacAccRO;
-                            break;
-                        case "grdTab2":
-                            TabIsReadOnly = obj.FacTypes[Index].FacDocRO;
-                            break;
-                        case "grdTab3":
-                            TabIsReadOnly = obj.FacTypes[Index].FacSalRO;
-                            break;
-                    }
-                }
-                foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(tab))
-                {
-                    string ctrlname = ctrl.Name.ToLower();
-                    if (TabIsReadOnly)
-                        ctrl.IsEnabled = false;
-                }
-            }
         }
     }
 }

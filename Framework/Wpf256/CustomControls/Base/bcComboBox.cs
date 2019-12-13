@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -549,6 +548,14 @@ namespace Wpf256.CustomControls
                 ResetSearch();
                 return;
             }
+            if(IsPreLoaded & Items.Count==0)
+            {
+                AddHeader();
+                foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
+                {
+                    Items.Add(oEntity);
+                }
+            }
             bool SearchError = false;
             Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
             if (!IsReadOnly & myBinding != null)
@@ -705,7 +712,7 @@ namespace Wpf256.CustomControls
                     IsValFocus = false;
                     //IsDropDownOpen = Items.Count > FirstItem + 1 ? true : false;
                     //lo saque porque cuando queda un item hacia un parpadeo en dropdownlist
-                    bool IsNumeric = BaseHelper.IsNumeric(Text.ToString().Trim());
+                    bool IsNumeric = Text == null ? false : BaseHelper.IsNumeric(Text.ToString().Trim());
                     if (IsNumericSearch & IsNumeric & e.Key != System.Windows.Input.Key.Enter)
                     {
                         // no se abre cuando voy ingresando numeros
@@ -714,7 +721,7 @@ namespace Wpf256.CustomControls
                     {
                         IsDropDownOpen = Items.Count > FirstItem ? true : false;
                     }
-                     
+
 
                     if (Items.Count == FirstItem + 1 & Text != null)
                     {
@@ -1045,7 +1052,7 @@ namespace Wpf256.CustomControls
         #region ResetSearch
         private void ResetSearch()
         {
-            if(IsDropDownOpen)
+            if (IsDropDownOpen)
             {
                 IsDropDownOpen = false;
             }
