@@ -24,7 +24,7 @@ namespace AppERP
                 {
                     val.SelectedValuePath = "IdStr";
                     val.DisplayMemberPath = "Name";
-                    if (val.SearchText != null)
+                    if (!String.IsNullOrEmpty(val.SearchText))
                     {
                         List<EdlERP.enAccount> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
                         foreach (EdlERP.enAccount oEntity in oEntities.OrderBy(x => x.Name))

@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <my:ccCboBankCtaRep Grid.Row="1" x:Name="BankID" 
-            Style="{DynamicResource gerBankAccountStyle}"/>
+            Style="{DynamicResource repCboBankAccountStyle}"/>
         <cc:ccLblDatePicker Grid.Row="2" x:Name="DateIni" 
             Key="Desde:" valBinding="True"
             Style="{DynamicResource wpfDateStyle}"/>

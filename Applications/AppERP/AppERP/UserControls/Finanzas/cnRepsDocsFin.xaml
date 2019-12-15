@@ -24,8 +24,8 @@
             cntMargin="235,0,0,0"
             Style="{DynamicResource wpfDateNowStyle}"/>
         <my:ccCboBankCtaRep Grid.Row="2" x:Name="BankID" 
-            Style="{DynamicResource gerBankAccountStyle}"/>
-        <my:ccCboCashRep Grid.Row="3" x:Name="CashID" 
-            Style="{DynamicResource gerCashStyle}"/>        
+            Style="{DynamicResource repCboBankAccountStyle}"/>
+        <my:ccCboCash Grid.Row="3" x:Name="CashID" 
+            Style="{DynamicResource repCboCashStyle}"/>        
     </Grid>
 </ui:cnReps>

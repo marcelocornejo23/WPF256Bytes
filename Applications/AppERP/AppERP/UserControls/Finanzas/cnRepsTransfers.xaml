@@ -19,7 +19,7 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <my:ccCboBankCtaRep Grid.Row="1" x:Name="BankID" 
-            Style="{DynamicResource gerBankAccountStyle}"/>        
+            Style="{DynamicResource repCboBankAccountStyle}"/>        
         <my:ccCboCustomers Grid.Row="2" x:Name="CustomerID" 
             valBinding="true" 
             Style="{DynamicResource gerCustomerStyle}"/>

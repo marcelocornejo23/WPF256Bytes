@@ -22,7 +22,7 @@ namespace AppDRO
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    if (val.SearchText != null)
+                    if (!String.IsNullOrEmpty(val.SearchText))
                     {
                         List<EdlDRO.AlfaBeta.enDrug> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
                         foreach (EdlDRO.AlfaBeta.enDrug oEntity in oEntities.OrderBy(x => x.Name))

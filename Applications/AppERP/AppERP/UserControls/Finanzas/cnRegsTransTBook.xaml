@@ -17,7 +17,7 @@
         </Grid.RowDefinitions>
 
         <my:ccCboBankCtaRep Grid.Row="0" x:Name="BankID" 
-            Style="{DynamicResource gerBankAccountStyle}"/>
+            Style="{DynamicResource repCboBankAccountStyle}"/>
         <cc:ccLblDatePicker Grid.Row="0" x:Name="DateIni" 
             Key="Desde:" valBinding="True"
             cntMargin="400,0,0,0"

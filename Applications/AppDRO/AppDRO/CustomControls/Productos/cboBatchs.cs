@@ -22,7 +22,7 @@ namespace AppDRO
                 Wpf256.CustomControls.bcComboMul val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboMul;
                 if (val != null)
                 {
-                    if (val.SearchText != null)
+                    if (!String.IsNullOrEmpty(val.SearchText))
                     {
                         List<EdlDRO.enBatch> oEntities = oBrl.GetList(val.SearchText, val.SearchByID,
                             SearchParentID, Wpf256.bcApplication._UserLog);
