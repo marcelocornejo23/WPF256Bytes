@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace App256.Clipper
 {
-    #region Invoices
+    #region Invoice
     public class enInvoice
     {
         public int InvTypeID { get; set; }

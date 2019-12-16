@@ -101,10 +101,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="wsAfipCAE\AfipCAE.cs" />
+    <Compile Include="wsAfipCAE\enInvoice.cs" />
     <Compile Include="Afip\brAfipCae.cs" />
     <Compile Include="Clipper\enFactura.cs" />
     <Compile Include="UserControls\ucTesting1.xaml.cs">
       <DependentUpon>ucTesting1.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ucTesting0.xaml.cs">
+      <DependentUpon>ucTesting0.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\ucTesting9.xaml.cs">
       <DependentUpon>ucTesting9.xaml</DependentUpon>
@@ -157,6 +162,10 @@
     <Page Include="UserControls\ucTesting1.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\ucTesting0.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\ucTesting9.xaml">
       <Generator>MSBuild:Compile</Generator>
