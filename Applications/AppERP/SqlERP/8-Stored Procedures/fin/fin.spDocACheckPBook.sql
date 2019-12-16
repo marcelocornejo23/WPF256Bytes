@@ -76,6 +76,7 @@ Begin
 			From [fin].[vCheckPBook] a
 			Where a.BankID=@BankID and a.DepoDate<dateadd(dd,1,@Date)
 				and a.BankDate Is Null
+				and a.Amount>0
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
