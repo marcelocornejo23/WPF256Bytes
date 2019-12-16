@@ -36,8 +36,12 @@ Begin
 				Left Outer Join Deleted d On i.DocID=d.DocID
 					and i.DocIDD=d.DocIDD
 					and i.DocIDC=d.DocIDC
+				Left Outer Join [clp].[AccRel] z On i.DocID=z.DocID
+					and i.DocIDD=z.DocIDD
+					and i.DocIDC=z.DocIDC
 				Where i.Amount<>d.Amount
 					and d.RetVal=1
+					and z.DocID is null
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
