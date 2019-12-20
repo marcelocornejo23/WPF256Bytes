@@ -149,6 +149,21 @@ namespace AppERP
         }
         #endregion
 
+        #region CustPayID_ValueChanged
+        private void CustPayID_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            if (CustPayID.IsEnabled)
+            {
+                EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
+                obj.CustPayName = "";
+                if (!string.IsNullOrEmpty(CustPayID.DisplayValue))
+                {
+                    obj.CustPayName = CustPayID.DisplayValue;
+                }
+            }
+        }
+        #endregion
+
         #region ItemDetail
         public override void ItemDetailShow()
         {

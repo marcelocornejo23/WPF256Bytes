@@ -88,7 +88,6 @@ namespace Wpf256.CustomControls
             remove { RemoveHandler(ValueChangedEvent, value); }
         }
         #endregion
-
         public bcComboBox()
         {
             IsEditable = true;
@@ -410,6 +409,7 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region OnSelectionChanged
+        public bool RaiseValueChanged = true;
         private void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             /// fuerza el disparo del evento cboTextChanged en ParentControl 
@@ -432,7 +432,8 @@ namespace Wpf256.CustomControls
                 }
                 ctr.DisplayValue = displayvalue;
             }
-            RaiseEvent(new RoutedEventArgs(ValueChangedEvent));
+            if(RaiseValueChanged)
+                RaiseEvent(new RoutedEventArgs(ValueChangedEvent));
         }
         #endregion
 
@@ -1401,11 +1402,13 @@ namespace Wpf256.CustomControls
                         Edl256.edComboBox oEnt = (Edl256.edComboBox)_oItems.Where(x => x.IdInt.ToString() == id || x.IdStr == id).First();
                         if (oEnt != null)
                         {
+                            RaiseValueChanged = false;
                             Items.Add(oEnt);
                             SetSelectedItems(Items.Count - 1);
                             string entityname = ctrlName.Replace("ID", "Name");
                             string valuename = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], entityname);
                             Text = valuename;
+                            RaiseValueChanged = true;
                         }
                     }
                 }

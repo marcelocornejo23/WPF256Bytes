@@ -150,6 +150,21 @@ namespace AppERP
         }
         #endregion
 
+        #region SuppPayID_ValueChanged
+        private void SuppPayID_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            if (SuppPayID.IsEnabled)
+            {
+                EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+                obj.SuppPayName = "";
+                if (!string.IsNullOrEmpty(SuppPayID.DisplayValue))
+                {
+                    obj.SuppPayName = SuppPayID.DisplayValue;
+                }
+            }
+        }
+        #endregion
+
         #region ItemDetail
         public override void ItemDetailShow()
         {

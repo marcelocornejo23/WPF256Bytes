@@ -26,7 +26,7 @@ namespace BrlERP.Acreedores
                         ComprobanteNumero = item.DocNum,
                         FechaEmision = item.DocDate,
                         EntidadCodigo = item.SupplierID,
-                        EntidadRazonSocial = item.SuppPayName,
+                        EntidadRazonSocial = string.IsNullOrEmpty(item.SuppPayName) ? item.SupplierName : item.SuppPayName,
                         EntidadCondicionIva = item.IvaName,
                         EntidadCuit = item.Cuit,
                         EntidadDomicilio = item.Address,

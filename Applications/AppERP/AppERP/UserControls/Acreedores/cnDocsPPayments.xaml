@@ -94,6 +94,7 @@
                     Key="Ctas:" lblWidth="30" valBinding="true" 
                     valWidth="260" cntMargin="0,0,0,0" 
                     cntIsRequired="True" 
+                    HandlerValueChanged="SuppPayID_ValueChanged"
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource gesSupplierStyle}"/>                
                 <cc:ccButton  Grid.Row="1" x:Name="btnSearch"  

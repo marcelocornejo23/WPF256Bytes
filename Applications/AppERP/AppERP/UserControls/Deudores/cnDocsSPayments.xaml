@@ -105,6 +105,7 @@
                     Key="Ctas:" lblWidth="30" valBinding="true" 
                     valWidth="260" cntMargin="0,0,0,0" 
                     cntIsRequired="True"
+                    HandlerValueChanged="CustPayID_ValueChanged"
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource gesCustomerStyle}"/>
                 <cc:ccButton  Grid.Row="2" x:Name="btnSearch"  

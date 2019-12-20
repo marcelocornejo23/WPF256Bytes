@@ -8,11 +8,35 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using Wpf256.CustomControls;
 
 namespace AppERP
 {
     public class ccCboSSubAccounts : Wpf256.CustomControls.ccLblComboMul
     {
+        #region OnApplyTemplate
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+            bcComboBox val = this.Template.FindName("cbo", this) as bcComboBox;
+            if (val != null)
+            {
+                val.ValueChanged += Val_ValueChanged;
+            }
+        }
+        #endregion
+
+        #region val_ValueChanged
+        private void Val_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            bcComboBox val = this.Template.FindName("cbo", this) as bcComboBox;
+            if (val.SelectedIndex != -1)
+            {
+                RaiseEvent(new RoutedEventArgs(HandlerValueChangedEvent));
+            }
+        }
+        #endregion
+
         List<EdlERP.Deudores.cmSubAccount> oEntities;
 
         #region UpdList
