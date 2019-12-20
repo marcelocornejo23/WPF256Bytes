@@ -19,7 +19,7 @@ namespace BrlERP.Finanzas
                     string cajaEfectivo = "Efectivo:";
                     foreach (EdlERP.Finanzas.dgCashsBook valor in item.CashsBook)
                     {
-                        if (valor.Amount > 0)
+                        if (valor.CashID != 0 & valor.Amount > 0)
                         {
                             cajaEfectivo = valor.CashName.TrimEnd() + ":";
                             break;
@@ -145,7 +145,14 @@ namespace BrlERP.Finanzas
                     #region Efectivo
                     foreach (EdlERP.Finanzas.dgCashsBook valor in item.CashsBook)
                     {
-                        Comprobante.TotalEfectivo += valor.Amount;
+                        if (valor.CashID == 0)
+                        {
+                            Comprobante.TotalAjuste = valor.Amount;
+                        }
+                        else
+                        {
+                            Comprobante.TotalEfectivo += valor.Amount;
+                        }
                     }
                     #endregion
 

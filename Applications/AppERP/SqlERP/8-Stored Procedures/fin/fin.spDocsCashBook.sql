@@ -121,13 +121,15 @@ Begin
 			CurrencyName=isnull(c.Name,''),
 			AccountName=isnull(d.Name,''),
 			Amount=case when @DocTyp='RE' then isnull(e.AmountVar,0)
-				else isnull(f.AmountVar,0) end
+				when @DocTyp='OP' then isnull(f.AmountVar,0)
+				else isnull(g.AmountVar,0) end
 			From [dbo].[Parameters] a
 			Left Outer Join [fin].[Currencies] c On c.CurrencyID=1
 			Left Outer Join [acc].[Accounts] d On d.AccountID=a.AccVarID
 			Left Outer Join [sal].[Payments] e On @DocTyp='RE' and e.DocID=@DocID
 			Left Outer Join [pur].[Payments] f On @DocTyp='OP' and f.DocID=@DocID
-			Where @DocTyp In ('RE','OP')
+			Left Outer Join [fin].[PaymentsVarE] g On @DocTyp='PG' and g.DocID=@DocID
+			Where @DocTyp In ('RE','OP','PG')
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

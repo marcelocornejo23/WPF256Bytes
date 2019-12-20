@@ -745,6 +745,12 @@ namespace EdlERP.Finanzas
             string ErrorMsg = "";
             switch (ColumnName)
             {
+                case "CashID":
+                    if(CashName=="AJUSTE")
+                    {
+                        CashID = 0;
+                    }
+                    break;
                 case "Amount":
                     if (Amount < 0 & CashID != 0)
                         ErrorMsg = "EL IMPORTE DEBE TENER UN VALOR POSITIVO";

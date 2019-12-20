@@ -167,7 +167,7 @@ namespace AppERP
                         item.ObservacionesCabecera,
                         item.ObservacionesPie,
                         item.TotalValores,
-                        0,
+                        item.TotalAjuste,
                         item.TotalEfectivo,
                         0,
                         0,

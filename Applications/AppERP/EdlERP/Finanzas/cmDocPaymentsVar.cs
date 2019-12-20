@@ -114,6 +114,7 @@ namespace EdlERP.Finanzas
         #region SetTotal
         public override void SetTotal()
         {
+            AmountVar = CashsBook.Where(x => x.CashID == 0).Sum(x => x.Amount);
             Amount = SumChecTTot + SumChecPTot + SumTranTTot + SumTranPTot + SumCashsTot;
             UpdEntry();
         }
