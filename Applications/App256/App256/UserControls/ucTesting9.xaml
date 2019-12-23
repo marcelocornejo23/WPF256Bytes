@@ -25,5 +25,8 @@
         <Button Grid.Row="2" x:Name="btnCOT" Margin="0,-5,0,10"
             Width="150" Height="20" Content="COT" 
             Click="btnCOT_Click" />
+        <Button Grid.Row="3" x:Name="btnTask" Margin="0,-5,0,10"
+            Width="150" Height="20" Content="TASK" 
+            Click="btnTask_Click" />        
     </Grid>
 </ui:bcChildWindow>

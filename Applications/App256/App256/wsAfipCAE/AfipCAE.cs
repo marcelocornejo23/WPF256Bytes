@@ -8,86 +8,8 @@ namespace App256
 {
     public class AfipCAE
     {
-        #region Process
-        //public void Process(List<Clipper.enInvoice> Invoices)
-        //{
-        //    try
-        //    {
-        //        int index = -1;
-        //        foreach (EDL.enInvoice item in Invoices)
-        //        {
-        //            index++;
-        //            if (item.Cai == "")
-        //            {
-        //                EdlSRV.ServiceLog SrvLog = new EdlSRV.ServiceLog();
-        //                SrvLog.ServiceID = Program.Service.ServiceID;
-        //                SrvLog.Params = item.Doc + item.DocLet + Bdl256.fnHelper.StrZero(item.DocPto, 5) + Bdl256.fnHelper.StrZero(item.DocNum, 8) + Environment.NewLine +
-        //                    "CLIENTE: " + Bdl256.fnHelper.StrZero(item.CustomerID, 5) + Environment.NewLine +
-        //                    "CUIT: " + item.Cuit + Environment.NewLine +
-        //                    "FECHA: " + item.DocDate.ToShortDateString() + Environment.NewLine +
-        //                    "IMPORTE PERIB: " + item.AmountPIBr.ToString() + Environment.NewLine +
-        //                    "IMPORTE TOTAL: " + item.Amount.ToString();
-        //                SrvLog.Msg = "";
-        //                SrvLog.Response = "";
-        //                SrvLog.ProcOk = true;
-
-        //                WslAfipFElect.enRespuestaCAE RetVal = GetCAE(item);
-        //                if (RetVal.Autorizado)
-        //                {
-        //                    if (string.IsNullOrEmpty(RetVal.CAE.Trim()))
-        //                    {
-        //                        SrvLog.ProcOk = false;
-        //                        SrvLog.Response = "NO SE OBTUVO EL CAE PARA ESTE COMPROBANTE";
-        //                    }
-        //                    else
-        //                    {
-        //                        item.Cai = RetVal.CAE;
-        //                        item.CaiExp = Bdl256.fnHelper.ConvertToYYYYMMDDDateTime(RetVal.CAEVto);
-        //                        Invoices[index].CbteNro = RetVal.CbteNro;
-        //                        Invoices[index].PtoVta = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipPtoVta"));
-        //                        Invoices[index].CbteTipo = RetVal.CbteTipo;
-        //                        SrvLog.Response = "CAE: " + item.Cai + Environment.NewLine +
-        //                            "CAEVTO: " + RetVal.CAEVto + Environment.NewLine +
-        //                            "CBTENRO: " + Bdl256.fnHelper.StrZero(item.CbteNro, 8) + Environment.NewLine +
-        //                            "CBTETIPO: " + Bdl256.fnHelper.StrZero(item.CbteTipo, 3);
-        //                    }
-        //                }
-        //                else
-        //                {
-        //                    SrvLog.ProcOk = false;
-        //                    if (RetVal.Errores != null)
-        //                    {
-        //                        SrvLog.Response = "ERRORES: " + Environment.NewLine;
-        //                        foreach (WslAfipFElect.enRespuestaError err in RetVal.Errores)
-        //                        {
-        //                            SrvLog.Response = SrvLog.Response + err.Code + " " + err.Msg + Environment.NewLine;
-        //                        }
-        //                    }
-        //                    if (RetVal.Observaciones != null)
-        //                    {
-        //                        SrvLog.Response = SrvLog.Response + "OBSERVACIONES: " + Environment.NewLine;
-        //                        foreach (WslAfipFElect.enRespuestaObs obs in RetVal.Observaciones)
-        //                        {
-        //                            SrvLog.Response = SrvLog.Response + obs.Obs + Environment.NewLine;
-        //                        }
-        //                    }
-        //                }
-
-        //                BrlSRV.brServices oBiz = new BrlSRV.brServices();
-        //                oBiz.UpdServiceLog(Program.Service, SrvLog, Program._UserLog);
-        //                Program._SendMail = true;
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        throw ex;
-        //    }
-        //}
-        #endregion
-
         #region GetCAE
-        private WslAfipFElect.enRespuestaCAE GetCAE(CAE.enEmisor Emisor, CAE.enInvoice Invoice)
+        public WslAfipFElect.enRespuestaCAE GetCAE(CAE.enEmisor Emisor, CAE.enInvoice Invoice)
         {
             WslAfipFElect.enRespuestaCAE RetVal = new WslAfipFElect.enRespuestaCAE();
             try
@@ -106,11 +28,11 @@ namespace App256
 
                 WslAfipFElect.enFacturas Facturas = new WslAfipFElect.enFacturas();
                 Facturas.Cab.CantReg = 1;
-                Facturas.Cab.PtoVta = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipPtoVta"));
+                Facturas.Cab.PtoVta = Emisor.DocPto;
                 Brl256.brAfipFCE oBiz = new Brl256.brAfipFCE();
                 if (Emisor.FCE)
                 {
-                    Facturas.Cab.FCE = oBiz.GetValid(Invoice.Cuit.ToString(), Invoice.DocDate, Invoice.Amount, "WS");
+                    Facturas.Cab.FCE = Invoice.FCE;
                 }
                 #region TipoComprobante
                 Facturas.Cab.CbteTipo = GetCbteTipo(Facturas.Cab.FCE, Invoice.DocLet, Invoice.Doc);

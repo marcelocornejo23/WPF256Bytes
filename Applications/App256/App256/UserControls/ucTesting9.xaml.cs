@@ -17,6 +17,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Xml;
 using System.Xml.Serialization;
+using Microsoft.Win32.TaskScheduler;
 
 namespace App256
 {
@@ -28,6 +29,38 @@ namespace App256
             DataContext = new App256.cmTesting8();
             InitializeComponent();
         }
+
+        #region btnTask
+        private void btnTask_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                using (TaskService ts = new TaskService())
+                {
+                    // Create a new task definition and assign properties
+                    TaskDefinition td = ts.NewTask();
+                    td.RegistrationInfo.Description = "TASK TESTING";
+
+                    // Create a trigger that will fire the task at this time every other day
+
+                    td.Triggers.Add(new DailyTrigger { DaysInterval = 2 });
+
+                    // Create an action that will launch Notepad whenever the trigger fires
+                    td.Actions.Add(new ExecAction("notepad.exe", "c:\\test.log", null));
+
+                    // Register the task in the root folder
+                    ts.RootFolder.RegisterTaskDefinition(@"Test", td);
+
+                    // Remove the task we just created
+                    ts.RootFolder.DeleteTask("Test");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+        #endregion
 
         #region btnCOT
         private void btnCOT_Click(object sender, RoutedEventArgs e)

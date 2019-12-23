@@ -29,18 +29,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <cc:ccLblCheckBox Grid.Row="1" x:Name="Testing" 
-            cntTabOrder="2" Key="Testing:"
-            cntMargin="0,0,0,10" lblWidth="40"
-            valBinding="True"      
-            Style="{DynamicResource wpfActiveStyle}"/>
-
-        <cc:ccLblTextBox Grid.Row="1" x:Name="CuitEmisor" 
-            Key="Emisor:" cntMargin="50,0,0,10"
-            lblWidth="50"  valBinding="True"     
-            Style="{DynamicResource accCuitStyle}"/>
-
-        <cc:ccLblTextBox Grid.Row="3" x:Name="DocL" 
+        <cc:ccLblTextBox Grid.Row="3" x:Name="DocLet" 
             Key="Comprobante:" valWidth="20" valBinding="True"
             txtTextAlignment="Center" txtMaxLength="1"
             Style="{DynamicResource LbvTextBoxStyle}"/>

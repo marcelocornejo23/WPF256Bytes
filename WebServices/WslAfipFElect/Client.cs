@@ -1,6 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Security;
+using System.Text;
+using System.Xml;
+using System.Xml.Serialization;
 
 namespace WslAfipFElect
 {
@@ -214,7 +218,13 @@ namespace WslAfipFElect
                 FECAERequest.FeDetReq[0].CbteHasta = LastCbte.CbteNro + 1;
                 try
                 {
+                    var serxml = new System.Xml.Serialization.XmlSerializer(FECAERequest.GetType());
+                    var ms = new MemoryStream();
+                    serxml.Serialize(ms, FECAERequest);
+                    string xml = Encoding.UTF8.GetString(ms.ToArray());
+                    //string XmlRequest = SerializeObjectToXML(FECAERequest);
                     objRetVal = ws.FECAESolicitar(Auth, FECAERequest);
+                    //string XmlResponse = SerializeObjectToXML(objRetVal);
                     if (objRetVal.Errors != null)
                     {
                         throw new Exception(objRetVal.Errors[0].Msg);
@@ -1025,5 +1035,31 @@ namespace WslAfipFElect
         #endregion
 
         #endregion
+
+        public static string SerializeObjectToXML(object obj)
+        {
+            try
+            {
+                string xmlText;
+                Type objectType = obj.GetType();
+                XmlSerializer xmlSerializer = new XmlSerializer(objectType);
+                System.IO.MemoryStream memoryStream = new MemoryStream();
+                using (XmlTextWriter xmlTextWriter =
+                    new XmlTextWriter(memoryStream, Encoding.UTF8) { Formatting = System.Xml.Formatting.Indented })
+                {
+                    xmlSerializer.Serialize(xmlTextWriter, obj);
+                    memoryStream = (MemoryStream)xmlTextWriter.BaseStream;
+                    xmlText = new UTF8Encoding().GetString(memoryStream.ToArray());
+                    memoryStream.Dispose();
+                    xmlText = xmlText.Replace("utf-8", "ISO-8859-1");
+                    return xmlText;
+                }
+            }
+            catch (Exception e)
+            {
+                System.Diagnostics.Debug.Write(e.ToString());
+                return null;
+            }
+        }
     }
 }

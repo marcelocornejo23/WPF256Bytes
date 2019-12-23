@@ -9,24 +9,22 @@ namespace App256.CAE
     #region enEmisor
     public class enEmisor
     {
-        public enEmisor()
-        {
-            
-            IvaID = 4;
-        }
         public bool Testing { get; set; }
+        public int DocPto { get; set; }
         public bool FCE { get; set; }
         public string Cuit { get; set; }
         public int IvaID { get; set; }
         public string Cbu { get; set; }
         public string CbuAlias { get; set; }
         public string CertificatePath { get; set; }
+        public string CertificatePathTest { get; set; }
     }
     #endregion
 
     #region Invoice
     public class enInvoice
     {
+        public bool FCE { get; set; }
         public int InvTypeID { get; set; }
         public int FacTypeID { get; set; }
         public int DocTypeID { get; set; }
@@ -51,8 +49,8 @@ namespace App256.CAE
         public string NoteFooter { get; set; }
         public string CreUser { get; set; }
         public DateTime CreDate { get; set; }
-        public string Cai { get; set; }
-        public DateTime CaiExp { get; set; }
+        public string Cae { get; set; }
+        public DateTime CaeVto { get; set; }
         public int CbteTipo { get; set; }
         public int CbteNro { get; set; }
         public int PtoVta { get; set; }
