@@ -1,0 +1,78 @@
+﻿IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'ProdClips' AND TABLE_SCHEMA = 'stt')
+    DROP TABLE  [stt].[ProdClips]
+GO
+
+CREATE TABLE [stt].[ProdClips](
+	[ProductID] [pro].[ProductID] NOT NULL,
+	[Name] [varchar](80) NOT NULL,
+	[LaboratoryID] [alf].[LaboratoryID] NOT NULL,
+	[DrugID] [alf].[DrugID] NOT NULL,
+	[PTypeID] [alf].[DrugID] NOT NULL
+ CONSTRAINT [PK_stt.ProdClips] PRIMARY KEY CLUSTERED 
+([ProductID] ASC, [Name] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
+IF EXISTS(SELECT 1 from sys.views where name='vInvDesProds' and type='v')
+	DROP VIEW [sal].[vInvDesProds]
+GO
+
+Create View [sal].[vInvDesProds]
+As
+	Select z.*,
+		Price=z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
+			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice),
+		TPrice=(z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
+			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end),
+		TAverageCost=z.AverageCost*(z.Quantity/z.Units),
+		TRent=((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
+			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))-z.AverageCost)*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end),
+		TUnits=(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end)
+		From [sal].[InvDesProds] z
+		Left Outer Join [sal].[Invoices] y On z.DocID=y.DocID
+GO
+
+IF EXISTS(SELECT 1 from sys.views where name='vProdClips' and type='v')
+	DROP VIEW [sal].[vProdClips]
+GO
+
+Create View [sal].[vProdClips]
+As
+	Select a.ProductID,a.Name,a.LaboratoryID,a.DrugID,a.PTypeID,
+		LaboratoryName=isnull(b.name,''),
+		DrugName=isnull(c.name,''),
+		PTypeName=isnull(d.name,'')
+		From [stt].[ProdClips] a
+		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+		Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
+GO
+
+
+Delete From [stt].[ProdClips]
+Insert Into [stt].[ProdClips]
+	(ProductID,Name,LaboratoryID,DrugID,PTypeID)
+	Select a.ProductID,a.ProdDesc,
+		LaboratoryID=isnull(b.LaboratoryID,0),
+		DrugID=isnull(b.DrugID,0),
+		PTypeID=isnull(b.PTypeID,0)
+	From sal.InvDesProds a
+	Left Outer Join pro.Products b On a.ProductID=b.ProductID
+	Left Outer Join stt.ProdClips z On a.ProductID=z.ProductID
+		and a.ProdDesc=z.Name
+	Where z.ProductID is null and a.Units=1
+	Group By a.ProductID,a.ProdDesc,
+		b.ProductID,b.LaboratoryID,b.DrugID,b.PTypeID
+Update [stt].[ProdClips]
+	Set LaboratoryID=z.LaboratoryID,DrugID=z.DrugID
+	From [stt].[ProdClips] y,
+	(Select productid,laboratoryid,drugid
+		From sal.InvDesProds
+		Group By productid,laboratoryid,drugid) z
+	Where y.ProductID=z.ProductID and
+		(y.LaboratoryID=0 or y.DrugID=0)
+GO

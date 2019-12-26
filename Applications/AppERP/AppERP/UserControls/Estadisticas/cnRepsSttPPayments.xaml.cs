@@ -559,7 +559,7 @@ namespace AppERP
                         foreach (EdlERP.Estadisticas.rpSttMen item in SortedList1.Where(x => x.TOT > 0))
                         {
                             dt1.AdddtMonthlyRow(item.PeriodOrd + item.ParentName, item.ParentName,
-                                item.EntityID != "" ? item.EntityID + item.EntityName : item.EntityName,
+                                item.EntityID != "" ? item.EntityID + " " +item.EntityName : item.EntityName,
                                 item.EntityDet, item.PeriodNom,
                                 item.ENE, item.FEB, item.MAR, item.ABR, item.MAY, item.JUN,
                                 item.JUL, item.AGO, item.SEP, item.OCT, item.NOV, item.DIC,
@@ -821,7 +821,7 @@ namespace AppERP
                         foreach (EdlERP.Estadisticas.rpSttWek item in SortedList2.Where(x => x.TOT > 0))
                         {
                             dt2.AdddtWeekRow(item.PeriodOrd + item.ParentName, item.ParentName,
-                                item.EntityID != "" ? item.EntityID + item.EntityName : item.EntityName,
+                                item.EntityID != "" ? item.EntityID + " " +item.EntityName : item.EntityName,
                                 item.EntityDet, item.PeriodNom,
                                 item.S01, item.S02, item.S03, item.S04, item.S05, item.TOT, decimals);
                         }
@@ -1107,7 +1107,7 @@ namespace AppERP
                         foreach (EdlERP.Estadisticas.rpSttWed item in SortedList3.Where(x => x.TOT > 0))
                         {
                             dt3.AdddtWeedRow(item.PeriodOrd + item.ParentName, item.ParentName,
-                                item.EntityID != "" ? item.EntityID + item.EntityName : item.EntityName,
+                                item.EntityID != "" ? item.EntityID + " " +item.EntityName : item.EntityName,
                                 item.EntityDet, item.PeriodNom,
                                 item.LUN, item.MAR, item.MIE, item.JUE, item.VIE, item.SAB, item.TOT, decimals);
                         }
@@ -1705,7 +1705,7 @@ namespace AppERP
                         foreach (EdlERP.Estadisticas.rpSttDay item in SortedList4.Where(x => x.TOT > 0))
                         {
                             dt4.AdddtDaysRow(item.PeriodOrd + item.ParentName, item.ParentName,
-                                item.EntityID != "" ? item.EntityID + item.EntityName : item.EntityName,
+                                item.EntityID != "" ? item.EntityID + " " +item.EntityName : item.EntityName,
                                 item.EntityDet, item.PeriodNom,
                                 item.D01, item.D02, item.D03, item.D04, item.D05, item.D06, item.D07, item.D08, item.D09, item.D10,
                                 item.D11, item.D12, item.D13, item.D14, item.D15, item.D16, item.D17, item.D18, item.D19, item.D20,

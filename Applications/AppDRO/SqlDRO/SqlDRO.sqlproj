@@ -120,6 +120,7 @@
     <Folder Include="8-Stored Procedures\snt\erp" />
     <Folder Include="7-Functions\sal" />
     <Folder Include="7-Functions\pro" />
+    <Folder Include="8-Stored Procedures\stt" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -258,6 +259,8 @@
     <None Include="8-Stored Procedures\sal\sal.spInvTypes.sql" />
     <None Include="8-Stored Procedures\pur\pur.spInvTypes.sql" />
     <None Include="4-Triggers\sal\sal.trCustomers.sql" />
+    <None Include="8-Stored Procedures\stt\stt.spProducts.sql" />
+    <None Include="8-Stored Procedures\stt\stt.spRepSProducts.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

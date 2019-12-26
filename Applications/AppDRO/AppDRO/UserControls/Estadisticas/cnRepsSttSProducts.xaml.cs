@@ -45,7 +45,7 @@ namespace AppDRO
             {
                 EdlDRO.Estadisticas.rfSProducts obj = (EdlDRO.Estadisticas.rfSProducts)_oEntContext;
                 BrlDRO.Estadisticas.brRepSProducts oBiz = new BrlDRO.Estadisticas.brRepSProducts();
-                int decimals = 2;
+                int decimals = obj.STypes == 2 ? 0 : 2;
                 switch (obj.Report)
                 {
                     case 0:
@@ -62,6 +62,343 @@ namespace AppDRO
                         List<EdlERP.Estadisticas.rpSttSum> oCol0 = new List<EdlERP.Estadisticas.rpSttSum>();
                         switch (obj.Groups)
                         {
+                            case 0:
+                                #region PRODUCTOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = "",
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.LaboratoryName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.DrugName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().DrugName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.PTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().PTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().CustomerName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().InvTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().SPersonName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().CustTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().ProvinceName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 1:
+                                #region LABORATORIOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 1:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = "",
+                                                EntityName = y.First().LaboratoryName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.DrugName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().DrugName,
+                                                EntityName = y.First().LaboratoryName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.PTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().PTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().LaboratoryName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().LaboratoryName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().LaboratoryName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 2:
+                                #region DROGAS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 2:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = "",
+                                                EntityName = y.First().DrugName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.LaboratoryName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityName = y.First().DrugName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.PTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().PTypeName,
+                                                EntityName = y.First().DrugName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().DrugName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().DrugName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().DrugName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().DrugName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().DrugName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 3:
+                                #region TIPOS DE PRODUCTOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 3:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = "",
+                                                EntityName = y.First().PTypeName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.LaboratoryName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityName = y.First().PTypeName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.DrugName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().DrugName,
+                                                EntityName = y.First().PTypeName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().PTypeName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().PTypeName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().PTypeName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().PTypeName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().PTypeName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
                             case 4:
                                 #region CLIENTES
                                 switch (obj.Orders)
@@ -518,6 +855,739 @@ namespace AppDRO
                         List<EdlERP.Estadisticas.rpSttMen> oCol1 = new List<EdlERP.Estadisticas.rpSttMen>();
                         switch (obj.Groups)
                         {
+                            case 0:
+                                #region PRODUCTOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = "",
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.LaboratoryName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.DrugName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().DrugName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.PTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().PTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.CustomerName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.InvTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.SPersonName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.CustTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.ProvinceName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 1:
+                                #region LABORATORIOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 1:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = "",
+                                                EntityName = y.First().LaboratoryName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.DrugName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().DrugName,
+                                                EntityName = y.First().LaboratoryName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.PTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().PTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.CustomerName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().LaboratoryName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.InvTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.SPersonName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().LaboratoryName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.CustTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.ProvinceName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().LaboratoryName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 2:
+                                #region DROGAS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 2:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = "",
+                                                EntityName = y.First().DrugName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.LaboratoryName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityName = y.First().DrugName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.PTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().PTypeName,
+                                                EntityName = y.First().DrugName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.CustomerName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().DrugName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.InvTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().DrugName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.SPersonName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().DrugName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.CustTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().DrugName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.ProvinceName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().DrugName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 3:
+                                #region TIPOS DE PRODUCTOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 3:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = "",
+                                                EntityName = y.First().PTypeName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.LaboratoryName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityName = y.First().PTypeName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.DrugName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().DrugName,
+                                                EntityName = y.First().PTypeName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.CustomerName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().PTypeName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.InvTypeName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().PTypeName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.SPersonName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().PTypeName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.CustTypeName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().PTypeName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol1 = obj.SttMen.GroupBy(x => new { x.YeaNum, x.ProvinceName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttMen
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().PTypeName,
+                                                ENE = y.Sum(z => z.ENE),
+                                                FEB = y.Sum(z => z.FEB),
+                                                MAR = y.Sum(z => z.MAR),
+                                                ABR = y.Sum(z => z.ABR),
+                                                MAY = y.Sum(z => z.MAY),
+                                                JUN = y.Sum(z => z.JUN),
+                                                JUL = y.Sum(z => z.JUL),
+                                                AGO = y.Sum(z => z.AGO),
+                                                SEP = y.Sum(z => z.SEP),
+                                                OCT = y.Sum(z => z.OCT),
+                                                NOV = y.Sum(z => z.NOV),
+                                                DIC = y.Sum(z => z.DIC)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
                             case 4:
                                 #region CLIENTES
                                 switch (obj.Orders)
@@ -1440,7 +2510,7 @@ namespace AppDRO
                         foreach (EdlERP.Estadisticas.rpSttMen item in SortedList1.Where(x => x.TOT > 0))
                         {
                             dt1.AdddtMonthlyRow(item.PeriodOrd + item.ParentName, item.ParentName,
-                                item.EntityID != "" ? item.EntityID + item.EntityName : item.EntityName,
+                                item.EntityID != "" ? item.EntityID + " " + item.EntityName : item.EntityName,
                                 item.EntityDet, item.PeriodNom,
                                 item.ENE, item.FEB, item.MAR, item.ABR, item.MAY, item.JUN,
                                 item.JUL, item.AGO, item.SEP, item.OCT, item.NOV, item.DIC,
@@ -1464,6 +2534,541 @@ namespace AppDRO
                         List<EdlERP.Estadisticas.rpSttWek> oCol2 = new List<EdlERP.Estadisticas.rpSttWek>();
                         switch (obj.Groups)
                         {
+                            case 0:
+                                #region PRODUCTOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = "",
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.LaboratoryName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.DrugName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().DrugName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.PTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().PTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustomerName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.InvTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.SPersonName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.ProvinceName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 1:
+                                #region LABORATORIOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 1:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = "",
+                                                EntityName = y.First().LaboratoryName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.DrugName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().DrugName,
+                                                EntityName = y.First().LaboratoryName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.PTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().PTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustomerName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().LaboratoryName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.InvTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.SPersonName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().LaboratoryName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.ProvinceName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().LaboratoryName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 2:
+                                #region DROGAS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 2:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = "",
+                                                EntityName = y.First().DrugName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.LaboratoryName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityName = y.First().DrugName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.PTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().PTypeName,
+                                                EntityName = y.First().DrugName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustomerName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().DrugName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.InvTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().DrugName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.SPersonName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().DrugName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().DrugName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.ProvinceName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().DrugName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 3:
+                                #region TIPOS DE PRODUCTOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 3:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = "",
+                                                EntityName = y.First().PTypeName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.LaboratoryName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityName = y.First().PTypeName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.DrugName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().DrugName,
+                                                EntityName = y.First().PTypeName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustomerName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().PTypeName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.InvTypeName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().PTypeName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.SPersonName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().PTypeName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustTypeName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().PTypeName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol2 = obj.SttWek.GroupBy(x => new { x.YeaNum, x.MesNum, x.ProvinceName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWek
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().PTypeName,
+                                                S01 = y.Sum(z => z.S01),
+                                                S02 = y.Sum(z => z.S02),
+                                                S03 = y.Sum(z => z.S03),
+                                                S04 = y.Sum(z => z.S04),
+                                                S05 = y.Sum(z => z.S05)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
                             case 4:
                                 #region CLIENTES
                                 switch (obj.Orders)
@@ -2137,7 +3742,7 @@ namespace AppDRO
                         foreach (EdlERP.Estadisticas.rpSttWek item in SortedList2.Where(x => x.TOT > 0))
                         {
                             dt2.AdddtWeekRow(item.PeriodOrd + item.ParentName, item.ParentName,
-                                item.EntityID != "" ? item.EntityID + item.EntityName : item.EntityName,
+                                item.EntityID != "" ? item.EntityID + " " +item.EntityName : item.EntityName,
                                 item.EntityDet, item.PeriodNom,
                                 item.S01, item.S02, item.S03, item.S04, item.S05, item.TOT, decimals);
                         }
@@ -2159,6 +3764,607 @@ namespace AppDRO
                         List<EdlERP.Estadisticas.rpSttWed> oCol3 = new List<EdlERP.Estadisticas.rpSttWed>();
                         switch (obj.Groups)
                         {
+                            case 0:
+                                #region PRODUCTOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = "",
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.LaboratoryName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.DrugName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().DrugName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.PTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().PTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.CustomerName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.InvTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.SPersonName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.CustTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.ProvinceName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 1:
+                                #region LABORATORIOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 1:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = "",
+                                                EntityName = y.First().LaboratoryName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.DrugName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().DrugName,
+                                                EntityName = y.First().LaboratoryName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.PTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().PTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.CustomerName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().LaboratoryName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.InvTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.SPersonName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().LaboratoryName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.CustTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.ProvinceName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().LaboratoryName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 2:
+                                #region DROGAS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 2:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = "",
+                                                EntityName = y.First().DrugName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.LaboratoryName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityName = y.First().DrugName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.PTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().PTypeName,
+                                                EntityName = y.First().DrugName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.CustomerName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().DrugName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.InvTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().DrugName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.SPersonName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().DrugName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.CustTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().DrugName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.ProvinceName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().DrugName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 3:
+                                #region TIPOS DE PRODUCTOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 3:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = "",
+                                                EntityName = y.First().PTypeName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.LaboratoryName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityName = y.First().PTypeName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.DrugName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().DrugName,
+                                                EntityName = y.First().PTypeName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.CustomerName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().PTypeName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.InvTypeName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().PTypeName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.SPersonName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().PTypeName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.CustTypeName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().PTypeName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol3 = obj.SttWed.GroupBy(x => new { x.YeaNum, x.MesNum, x.SemNum, x.ProvinceName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttWed
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                SemNum = y.First().SemNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().PTypeName,
+                                                LUN = y.Sum(z => z.LUN),
+                                                MAR = y.Sum(z => z.MAR),
+                                                MIE = y.Sum(z => z.MIE),
+                                                JUE = y.Sum(z => z.JUE),
+                                                VIE = y.Sum(z => z.VIE),
+                                                SAB = y.Sum(z => z.SAB)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
                             case 4:
                                 #region CLIENTES
                                 switch (obj.Orders)
@@ -2914,7 +5120,7 @@ namespace AppDRO
                         foreach (EdlERP.Estadisticas.rpSttWed item in SortedList3.Where(x => x.TOT > 0))
                         {
                             dt3.AdddtWeedRow(item.PeriodOrd + item.ParentName, item.ParentName,
-                                item.EntityID != "" ? item.EntityID + item.EntityName : item.EntityName,
+                                item.EntityID != "" ? item.EntityID + " " +item.EntityName : item.EntityName,
                                 item.EntityDet, item.PeriodNom,
                                 item.LUN, item.MAR, item.MIE, item.JUE, item.VIE, item.SAB, item.TOT, decimals);
                         }
@@ -2936,6 +5142,1399 @@ namespace AppDRO
                         List<EdlERP.Estadisticas.rpSttDay> oCol4 = new List<EdlERP.Estadisticas.rpSttDay>();
                         switch (obj.Groups)
                         {
+                            case 0:
+                                #region PRODUCTOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = "",
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.LaboratoryName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.DrugName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().DrugName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.PTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().PTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustomerName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.InvTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.SPersonName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.ProvinceName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 1:
+                                #region LABORATORIOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 1:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = "",
+                                                EntityName = y.First().LaboratoryName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.DrugName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().DrugName,
+                                                EntityName = y.First().LaboratoryName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.PTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().PTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustomerName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().LaboratoryName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.InvTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.SPersonName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().LaboratoryName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustTypeName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().LaboratoryName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.ProvinceName, x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().LaboratoryName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 2:
+                                #region DROGAS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 2:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = "",
+                                                EntityName = y.First().DrugName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.LaboratoryName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityName = y.First().DrugName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 3:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.PTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().PTypeName,
+                                                EntityName = y.First().DrugName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustomerName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().DrugName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.InvTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().DrugName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.SPersonName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().DrugName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustTypeName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().DrugName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.ProvinceName, x.DrugName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().DrugName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
+                            case 3:
+                                #region TIPOS DE PRODUCTOS
+                                switch (obj.Orders)
+                                {
+                                    case 0:
+                                    case 3:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = "",
+                                                EntityName = y.First().PTypeName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 1:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.LaboratoryName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityName = y.First().PTypeName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 2:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.DrugName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().DrugName,
+                                                EntityName = y.First().PTypeName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 4:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustomerName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustomerName,
+                                                EntityName = y.First().PTypeName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 5:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.InvTypeName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().InvTypeName,
+                                                EntityName = y.First().PTypeName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 6:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.SPersonName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().SPersonName,
+                                                EntityName = y.First().PTypeName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 7:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.CustTypeName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().CustTypeName,
+                                                EntityName = y.First().PTypeName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                    case 8:
+                                        oCol4 = obj.SttDay.GroupBy(x => new { x.YeaNum, x.MesNum, x.ProvinceName, x.PTypeName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttDay
+                                            {
+                                                YeaNum = y.First().YeaNum,
+                                                MesNum = y.First().MesNum,
+                                                ParentName = y.First().ProvinceName,
+                                                EntityName = y.First().PTypeName,
+                                                D01 = y.Sum(z => z.D01),
+                                                D02 = y.Sum(z => z.D02),
+                                                D03 = y.Sum(z => z.D03),
+                                                D04 = y.Sum(z => z.D04),
+                                                D05 = y.Sum(z => z.D05),
+                                                D06 = y.Sum(z => z.D06),
+                                                D07 = y.Sum(z => z.D07),
+                                                D08 = y.Sum(z => z.D08),
+                                                D09 = y.Sum(z => z.D09),
+                                                D10 = y.Sum(z => z.D10),
+                                                D11 = y.Sum(z => z.D11),
+                                                D12 = y.Sum(z => z.D12),
+                                                D13 = y.Sum(z => z.D13),
+                                                D14 = y.Sum(z => z.D14),
+                                                D15 = y.Sum(z => z.D15),
+                                                D16 = y.Sum(z => z.D16),
+                                                D17 = y.Sum(z => z.D17),
+                                                D18 = y.Sum(z => z.D18),
+                                                D19 = y.Sum(z => z.D19),
+                                                D20 = y.Sum(z => z.D20),
+                                                D21 = y.Sum(z => z.D21),
+                                                D22 = y.Sum(z => z.D22),
+                                                D23 = y.Sum(z => z.D23),
+                                                D24 = y.Sum(z => z.D24),
+                                                D25 = y.Sum(z => z.D25),
+                                                D26 = y.Sum(z => z.D26),
+                                                D27 = y.Sum(z => z.D27),
+                                                D28 = y.Sum(z => z.D28),
+                                                D29 = y.Sum(z => z.D29),
+                                                D30 = y.Sum(z => z.D30),
+                                                D31 = y.Sum(z => z.D31)
+                                            }).ToList();
+                                        break;
+                                }
+                                break;
+                            #endregion
                             case 4:
                                 #region CLIENTES
                                 switch (obj.Orders)
@@ -4675,7 +8274,7 @@ namespace AppDRO
                         foreach (EdlERP.Estadisticas.rpSttDay item in SortedList4.Where(x => x.TOT > 0))
                         {
                             dt4.AdddtDaysRow(item.PeriodOrd + item.ParentName, item.ParentName,
-                                item.EntityID != "" ? item.EntityID + item.EntityName : item.EntityName,
+                                item.EntityID != "" ? item.EntityID + " " +item.EntityName : item.EntityName,
                                 item.EntityDet, item.PeriodNom,
                                 item.D01, item.D02, item.D03, item.D04, item.D05, item.D06, item.D07, item.D08, item.D09, item.D10,
                                 item.D11, item.D12, item.D13, item.D14, item.D15, item.D16, item.D17, item.D18, item.D19, item.D20,
