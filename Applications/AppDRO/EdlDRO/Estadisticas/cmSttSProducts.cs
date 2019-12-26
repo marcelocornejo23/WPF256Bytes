@@ -15,10 +15,12 @@ namespace EdlDRO.Estadisticas
         private int _spersonid;
         private int _custtypeid;
         private int _provinceid;
+        private int _groupcustid;
         private int _productid;
         private int _laboratoryid;
         private int _drugid;
         private int _ptypeid;
+        private int _groupprodid;
         #endregion
 
         #region Properties
@@ -72,6 +74,16 @@ namespace EdlDRO.Estadisticas
                 IsParamsChanged = true;
             }
         }
+        public int GroupCustID
+        {
+            get { return _groupcustid; }
+            set
+            {
+                _groupcustid = value;
+                RaisePropertyChanged("GroupCustID");
+                IsParamsChanged = true;
+            }
+        }
         public int ProductID
         {
             get { return _productid; }
@@ -109,6 +121,16 @@ namespace EdlDRO.Estadisticas
             {
                 _ptypeid = value;
                 RaisePropertyChanged("PTypeID");
+                IsParamsChanged = true;
+            }
+        }
+        public int GroupProdID
+        {
+            get { return _groupprodid; }
+            set
+            {
+                _groupprodid = value;
+                RaisePropertyChanged("GroupProdID");
                 IsParamsChanged = true;
             }
         }

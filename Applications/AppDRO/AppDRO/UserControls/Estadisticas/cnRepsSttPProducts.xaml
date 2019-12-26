@@ -42,7 +42,7 @@
             Key="Tipo de Proveedor:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <erp:ccCboSupplierGroups Grid.Row="6" x:Name="SuppGroupID" 
+        <erp:ccCboSupplierGroups Grid.Row="6" x:Name="GroupSuppID" 
             Key="Grupo de Proveedor:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
@@ -61,7 +61,7 @@
             Key="Tipo de Producto:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <dro:ccCboProductGroups Grid.Row="11" x:Name="ProdGroupID" 
+        <dro:ccCboProductGroups Grid.Row="11" x:Name="GroupProdID" 
             Key="Grupo de Producto:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>

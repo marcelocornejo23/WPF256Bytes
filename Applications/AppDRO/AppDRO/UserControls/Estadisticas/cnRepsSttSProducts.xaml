@@ -49,7 +49,7 @@
         <erp:ccCboProvinces Grid.Row="5" x:Name="ProvinceID" 
             Key="Provincia:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <erp:ccCboCustomerGroups Grid.Row="6" x:Name="CustGroupID" 
+        <erp:ccCboCustomerGroups Grid.Row="6" x:Name="GroupCustID" 
             Key="Grupo de Cliente:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
@@ -68,7 +68,7 @@
             Key="Tipo de Producto:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <dro:ccCboProductGroups Grid.Row="11" x:Name="ProdGroupID" 
+        <dro:ccCboProductGroups Grid.Row="11" x:Name="GroupProdID" 
             Key="Grupo de Producto:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>

@@ -24,80 +24,26 @@ namespace DalDRO.Estadisticas
                 switch (Report)
                 {
                     case 0:
-                        switch(STypes)
-                        {
-                            case 0:
-                                SpName = "[stt].[uspRepSInvProdsVSum]";
-                                break;
-                            case 1:
-                                SpName = "[stt].[uspRepSInvProdsRSum]";
-                                break;
-                            case 2:
-                                SpName = "[stt].[uspRepSInvProdsUSum]";
-                                break;
-                        }
+                        SpName = "[stt].[uspRepSInvProdsSum]";
                         break;
                     case 1:
-                        switch (STypes)
-                        {
-                            case 0:
-                                SpName = "[stt].[uspRepSInvProdsVMen]";
-                                break;
-                            case 1:
-                                SpName = "[stt].[uspRepSInvProdsRMen]";
-                                break;
-                            case 2:
-                                SpName = "[stt].[uspRepSInvProdsUMen]";
-                                break;
-                        }
+                        SpName = "[stt].[uspRepSInvProdsMen]";
                         break;
                     case 2:
-                        switch (STypes)
-                        {
-                            case 0:
-                                SpName = "[stt].[uspRepSInvProdsVWek]";
-                                break;
-                            case 1:
-                                SpName = "[stt].[uspRepSInvProdsRWek]";
-                                break;
-                            case 2:
-                                SpName = "[stt].[uspRepSInvProdsUWek]";
-                                break;
-                        }
+                        SpName = "[stt].[uspRepSInvProdsWek]";
                         break;
                     case 3:
-                        switch (STypes)
-                        {
-                            case 0:
-                                SpName = "[stt].[uspRepSInvProdsVWed]";
-                                break;
-                            case 1:
-                                SpName = "[stt].[uspRepSInvProdsRWed]";
-                                break;
-                            case 2:
-                                SpName = "[stt].[uspRepSInvProdsUWed]";
-                                break;
-                        }
+                        SpName = "[stt].[uspRepSInvProdVWed]";
                         break;
                     case 4:
-                        switch (STypes)
-                        {
-                            case 0:
-                                SpName = "[stt].[uspRepSInvProdsVDay]";
-                                break;
-                            case 1:
-                                SpName = "[stt].[uspRepSInvProdsRDay]";
-                                break;
-                            case 2:
-                                SpName = "[stt].[uspRepSInvProdsUDay]";
-                                break;
-                        }
+                        SpName = "[stt].[uspRepSInvProdsDay]";
                         break;
                 }
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
                 SqlCommand oCmd = new SqlCommand(SpName, oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@STypes", SqlDbType.Int).Value = STypes;
                 oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
                 oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;
                 oCmd.Parameters.Add("@SPersonID", SqlDbType.Int).Value = SPersonID;
