@@ -26,11 +26,11 @@ namespace AppERP
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Estadisticas.rfDeudores();
-            ReportTypes.Add(new Edl256.edReportType { Name = "REPORTE RESUMEN", VerticalOrientation = true });
-            ReportTypes.Add(new Edl256.edReportType { Name = "REPORTE MENSUAL", VerticalOrientation = false });
-            ReportTypes.Add(new Edl256.edReportType { Name = "REPORTE SEMANAL", VerticalOrientation = true });
-            ReportTypes.Add(new Edl256.edReportType { Name = "REPORTE DIARIO SEMANAL", VerticalOrientation = true });
-            ReportTypes.Add(new Edl256.edReportType { Name = "REPORTE DIARIO MENSUAL", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "RESUMEN", VerticalOrientation = true });
+            ReportTypes.Add(new Edl256.edReportType { Name = "MENSUAL", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "SEMANAL", VerticalOrientation = true });
+            ReportTypes.Add(new Edl256.edReportType { Name = "DIARIO SEMANAL", VerticalOrientation = true });
+            ReportTypes.Add(new Edl256.edReportType { Name = "DIARIO MENSUAL", VerticalOrientation = false });
             ReportSTypes = "VENTAS,RENTABILIDAD";
             ReportSTypes = "VENTAS";
             ReportOrders = "CLIENTES,TIPOS DE VENTA,VENDEDORES,TIPOS DE CLIENTES,PROVINCIAS";

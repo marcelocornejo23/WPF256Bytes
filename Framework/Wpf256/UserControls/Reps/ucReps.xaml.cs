@@ -30,6 +30,7 @@ namespace Wpf256
         public bool _ReportFormVerticalVisible = false;
         public bool _ReportFormHorizontalVisible = false;
         public List<Edl256.edReportType> ReportTypes = new List<Edl256.edReportType>();
+        private string ReportName = "";
         public ucReps()
         {
             Loaded += OnLoaded;
@@ -60,6 +61,11 @@ namespace Wpf256
         {
             try
             {
+                ReportName = Report.DisplayValue;
+                if (STypes.Visibility == Visibility.Visible)
+                {
+                    ReportName += " " + STypes.DisplayValue;
+                }
                 Edl256.cmReps obj = (Edl256.cmReps)DataContext;
                 obj.VerticalOrientation = ReportTypes[Report.SelectedIndex].VerticalOrientation;
                 if (RepTarget.SelectedIndex == 2 & !obj.FileTXT & !obj.FileXLS & !obj.FilePDF)
@@ -84,7 +90,7 @@ namespace Wpf256
                 }
                 if (oDT.Rows.Count == 0)
                 {
-                    CustomControls.TaskDialog.Show(Report.DisplayValue, "NO EXISTEN DATOS PARA ESTE REPORTE");
+                    CustomControls.TaskDialog.Show(ReportName, "NO EXISTEN DATOS PARA ESTE REPORTE");
                 }
                 else
                 {
@@ -245,7 +251,7 @@ namespace Wpf256
             }
             catch (Exception exCmd)
             {
-                CustomControls.TaskDialog.ShowException("REPORTE DE " + Report.DisplayValue, exCmd);
+                CustomControls.TaskDialog.ShowException("REPORTE " + ReportName, exCmd);
             }
             finally
             {
@@ -281,7 +287,7 @@ namespace Wpf256
                                 rv.ViewerCore.PreviewMouseDoubleClick += ViewerCore_PreviewMouseDoubleClick;
                                 rv.ViewerCore.MouseDoubleClick += ViewerCore_MouseDoubleClick;
                                 rv.ViewerCore.MouseLeftButtonDown += ViewerCore_MouseLeftButtonDown;
-                                ti.Header = Report.DisplayValue;
+                                ti.Header = ReportName;
                                 rv.ViewerCore.EnableDrillDown = false;
                                 rv.ViewerCore.ReportSource = oCR;
                                 rv.ViewerCore.Focusable = true;
@@ -294,7 +300,7 @@ namespace Wpf256
             }
             catch (Exception exCmd)
             {
-                CustomControls.TaskDialog.ShowException("REPORTE DE " + Report.DisplayValue, exCmd);
+                CustomControls.TaskDialog.ShowException("REPORTE " + ReportName, exCmd);
             }
         }
 
@@ -348,11 +354,15 @@ namespace Wpf256
         #region ReportValueChanged
         private void Report_ValueChanged(object sender, RoutedEventArgs e)
         {
+            ReportName = Report.DisplayValue;
+            if (STypes.Visibility == Visibility.Visible)
+            {
+                ReportName += " " + STypes.DisplayValue;
+            }
             Edl256.cmReps obj = (Edl256.cmReps)DataContext;
             obj.Report = Report.SelectedIndex;
-            //Convert.ToInt32(Report.SelectedValue.ToString());
-            obj.FileName = Report.DisplayValue.Replace(" ", "_");
-            obj.EmailSubject = Report.DisplayValue;
+            obj.FileName = ReportName.Replace(" ", "_");
+            obj.EmailSubject = ReportName;
             string PrnForm = ReportTypes[Report.SelectedIndex].PrintForm;
             PrnTrays.UpdList(PrnForm);
             foreach (cnReps rep in ControlsHelper.FindVisualChildren<cnReps>(this))
@@ -522,12 +532,12 @@ namespace Wpf256
                     string RepParams = GetRepParams();
                     oCF = cf;
                     oCR = rc;
-                    Wpf256.ReportHelper.Build(oCR, obj.VerticalOrientation, dt, "REPORTE " + Report.DisplayValue, RepParams);
+                    Wpf256.ReportHelper.Build(oCR, obj.VerticalOrientation, dt, ReportName, RepParams);
                 }
             }
             catch (Exception exCmd)
             {
-                CustomControls.TaskDialog.ShowException("REPORTE " + Report.DisplayValue, exCmd);
+                CustomControls.TaskDialog.ShowException(ReportName, exCmd);
             }
         }
         #endregion

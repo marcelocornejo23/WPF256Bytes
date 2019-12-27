@@ -23,19 +23,19 @@ namespace Wpf256
                 oCR.SetDataSource((DataTable)dt);
                 List<Reports.rpSetting> colSetting = new List<Reports.rpSetting>();
                 Reports.rpSetting objSetting = new Reports.rpSetting();
-                objSetting.ImgHeader = VerticalOrientation ? BaseHelper.StringToByteArray(System.Configuration.ConfigurationManager.AppSettings["imgReportVHeader"]):
+                objSetting.ImgHeader = VerticalOrientation ? BaseHelper.StringToByteArray(System.Configuration.ConfigurationManager.AppSettings["imgReportVHeader"]) :
                     BaseHelper.StringToByteArray(System.Configuration.ConfigurationManager.AppSettings["imgReportHHeader"]);
-                objSetting.ImgFooter = VerticalOrientation ? BaseHelper.StringToByteArray(System.Configuration.ConfigurationManager.AppSettings["imgReportVFooter"]):
+                objSetting.ImgFooter = VerticalOrientation ? BaseHelper.StringToByteArray(System.Configuration.ConfigurationManager.AppSettings["imgReportVFooter"]) :
                     BaseHelper.StringToByteArray(System.Configuration.ConfigurationManager.AppSettings["imgReportHFooter"]);
                 objSetting.CompanyName = System.Configuration.ConfigurationManager.AppSettings["companyname"];
                 objSetting.AppName = System.Configuration.ConfigurationManager.AppSettings["appname"];
-                objSetting.ReportTitle = ReportTitle;
+                objSetting.ReportTitle = "REPORTE " + ReportTitle;
                 objSetting.ReportParams = Params;
                 colSetting.Add(objSetting);
                 foreach (CrystalDecisions.CrystalReports.Engine.Section sct in (oCR).ReportDefinition.Sections)
                 {
-                    if (sct.Kind == AreaSectionKind.PageHeader || sct.Kind == AreaSectionKind.PageFooter || 
-                        sct.Kind == AreaSectionKind.GroupFooter || sct.Kind == AreaSectionKind.GroupHeader || 
+                    if (sct.Kind == AreaSectionKind.PageHeader || sct.Kind == AreaSectionKind.PageFooter ||
+                        sct.Kind == AreaSectionKind.GroupFooter || sct.Kind == AreaSectionKind.GroupHeader ||
                         sct.Kind == AreaSectionKind.ReportFooter)
                     {
                         foreach (ReportObject robj in sct.ReportObjects)

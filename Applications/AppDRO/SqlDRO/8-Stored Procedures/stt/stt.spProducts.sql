@@ -50,6 +50,15 @@ As
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 		Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
+	Union
+	Select a.ProductID,Name=rtrim(a.Name)+' '+rtrim(a.Detail),a.LaboratoryID,a.DrugID,a.PTypeID,
+		LaboratoryName=isnull(b.name,''),
+		DrugName=isnull(c.name,''),
+		PTypeName=isnull(d.name,'')
+		From [pro].[Products] a
+		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+		Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
 GO
 
 
@@ -64,7 +73,7 @@ Insert Into [stt].[ProdClips]
 	Left Outer Join pro.Products b On a.ProductID=b.ProductID
 	Left Outer Join stt.ProdClips z On a.ProductID=z.ProductID
 		and a.ProdDesc=z.Name
-	Where z.ProductID is null and a.Units=1
+	Where z.ProductID is null and b.ProductID is null
 	Group By a.ProductID,a.ProdDesc,
 		b.ProductID,b.LaboratoryID,b.DrugID,b.PTypeID
 Update [stt].[ProdClips]
@@ -76,3 +85,4 @@ Update [stt].[ProdClips]
 	Where y.ProductID=z.ProductID and
 		(y.LaboratoryID=0 or y.DrugID=0)
 GO
+
