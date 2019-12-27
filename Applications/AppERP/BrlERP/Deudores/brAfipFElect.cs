@@ -184,11 +184,6 @@ namespace BrlERP.Deudores
                         }
                         Det.FchVtoPago = FchVtoPago;
                         Facturas.Cab.FCE = true;
-                        Det.Opcionales.Add(new WslAfipFElect.enFacturaOpcionales()
-                        {
-                            Id = "22",
-                            Valor = "S"
-                        });
                     }
                     else
                     {
@@ -232,7 +227,7 @@ namespace BrlERP.Deudores
                     {
                         WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
                         Opc1.Id = "22";
-                        Opc1.Valor = "S";
+                        Opc1.Valor = "N";
                         Det.Opcionales.Add(Opc1);
                     }
                 }
