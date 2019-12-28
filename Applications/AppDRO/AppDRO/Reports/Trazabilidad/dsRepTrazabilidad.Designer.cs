@@ -710,7 +710,7 @@ namespace AppDRO.Reports.Trazabilidad {
                         string DocPto, 
                         string DocNum, 
                         System.DateTime DocDate, 
-                        int TransNum, 
+                        long TransNum, 
                         System.DateTime CreDate, 
                         string Convenio, 
                         string f_evento, 
@@ -840,7 +840,7 @@ namespace AppDRO.Reports.Trazabilidad {
                 base.Columns.Add(this.columnDocNum);
                 this.columnDocDate = new global::System.Data.DataColumn("DocDate", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDocDate);
-                this.columnTransNum = new global::System.Data.DataColumn("TransNum", typeof(int), null, global::System.Data.MappingType.Element);
+                this.columnTransNum = new global::System.Data.DataColumn("TransNum", typeof(long), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTransNum);
                 this.columnCreDate = new global::System.Data.DataColumn("CreDate", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCreDate);
@@ -902,7 +902,7 @@ namespace AppDRO.Reports.Trazabilidad {
                 this.columnh_evento.MaxLength = 5;
                 this.columnid_evento.MaxLength = 3;
                 this.columnevento.MaxLength = 100;
-                this.columnErrMsg.MaxLength = 250;
+                this.columnErrMsg.MaxLength = 8000;
                 this.columnState.MaxLength = 1;
                 this.columnOperadorID.MaxLength = 5;
                 this.columnOperador.MaxLength = 50;
@@ -1449,10 +1449,10 @@ namespace AppDRO.Reports.Trazabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public int TransNum {
+            public long TransNum {
                 get {
                     try {
-                        return ((int)(this[this.tabledtTransacInfDet.TransNumColumn]));
+                        return ((long)(this[this.tabledtTransacInfDet.TransNumColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'TransNum\' in table \'dtTransacInfDet\' is DBNull.", e);

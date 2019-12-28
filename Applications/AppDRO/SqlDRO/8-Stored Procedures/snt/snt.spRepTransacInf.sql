@@ -194,7 +194,7 @@ GO
 
 Create Procedure [snt].[uspRepTransacInfTra]
 (
-	@TransNum int,
+	@TransNum bigint,
 	@UserLog varchar(20)
 )
 As

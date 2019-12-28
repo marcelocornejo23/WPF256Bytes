@@ -38,7 +38,7 @@
                 </xs:simpleType>
               </xs:element>
               <xs:element name="DocDate" msprop:Generator_ColumnVarNameInTable="columnDocDate" msprop:Generator_ColumnPropNameInRow="DocDate" msprop:Generator_ColumnPropNameInTable="DocDateColumn" msprop:Generator_UserColumnName="DocDate" type="xs:dateTime" minOccurs="0" />
-              <xs:element name="TransNum" msprop:Generator_ColumnVarNameInTable="columnTransNum" msprop:Generator_ColumnPropNameInRow="TransNum" msprop:Generator_ColumnPropNameInTable="TransNumColumn" msprop:Generator_UserColumnName="TransNum" type="xs:int" minOccurs="0" />
+              <xs:element name="TransNum" msprop:Generator_ColumnVarNameInTable="columnTransNum" msprop:Generator_ColumnPropNameInRow="TransNum" msprop:Generator_ColumnPropNameInTable="TransNumColumn" msprop:Generator_UserColumnName="TransNum" type="xs:long" minOccurs="0" />
               <xs:element name="CreDate" msprop:Generator_ColumnVarNameInTable="columnCreDate" msprop:Generator_ColumnPropNameInRow="CreDate" msprop:Generator_ColumnPropNameInTable="CreDateColumn" msprop:Generator_UserColumnName="CreDate" type="xs:dateTime" minOccurs="0" />
               <xs:element name="Convenio" msprop:Generator_ColumnVarNameInTable="columnConvenio" msprop:Generator_ColumnPropNameInRow="Convenio" msprop:Generator_ColumnPropNameInTable="ConvenioColumn" msprop:Generator_UserColumnName="Convenio" minOccurs="0">
                 <xs:simpleType>
@@ -78,7 +78,7 @@
               <xs:element name="ErrMsg" msprop:Generator_ColumnVarNameInTable="columnErrMsg" msprop:Generator_ColumnPropNameInRow="ErrMsg" msprop:Generator_ColumnPropNameInTable="ErrMsgColumn" msprop:Generator_UserColumnName="ErrMsg" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
-                    <xs:maxLength value="250" />
+                    <xs:maxLength value="8000" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
