@@ -45,6 +45,13 @@ namespace Wpf256.CustomControls
             get { return (CornerRadius)base.GetValue(cntCornerRadiusProperty); }
             set { SetValue(cntCornerRadiusProperty, value); }
         }
+        public static DependencyProperty cntIsReadOnlyProperty =
+            DependencyProperty.Register("cntIsReadOnly", typeof(bool), typeof(bcDataGrid), new PropertyMetadata(false));
+        public bool cntIsReadOnly
+        {
+            get { return (bool)GetValue(cntIsReadOnlyProperty); }
+            set { SetValue(cntIsReadOnlyProperty, value); }
+        }
         #endregion
 
         #region Setting

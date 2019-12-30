@@ -33,11 +33,11 @@ namespace Wpf256
                 foreach (Wpf256.CustomControls.bcDataGrid ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(this))
                 {
                     string grdName = ctrl.Name;
-                    ctrl.SetCtrls(FormAction, !ctrlsEnabled);
+                    ctrl.SetCtrls(FormAction, ctrl.cntIsReadOnly ? ctrl.cntIsReadOnly : !ctrlsEnabled);
                     foreach (Wpf256.CustomControls.bcDataGrid dtg in ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcDataGrid>(ctrl))
                     {
                         //rowdetailstemplate que contienen datagrid dtgAppEmail cnCrudCustomers
-                        dtg.SetCtrls(FormAction, !ctrlsEnabled);
+                        dtg.SetCtrls(FormAction, ctrl.cntIsReadOnly ? ctrl.cntIsReadOnly : !ctrlsEnabled);
                     }
                 }
                 int ctrls = 0;

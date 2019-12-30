@@ -163,7 +163,7 @@
                         <cc:ccLblTextBox Grid.Row="2" x:Name="InvNum" 
                             cntTabOrder="11" valBinding="True"
                             cntMargin="160,0,0,0" cntKeyQuery="Factura"
-                            cntIsGridQuery="true" cntIsRequired="True"               
+                            cntIsGridQuery="true"            
                             Style="{DynamicResource genDocNumStyle}"/>
                         <cc:ccButton  Grid.Row="2" x:Name="btnSearch"  
                             Content="BUSCAR" Height="22"
@@ -221,7 +221,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccDataGrid x:Name="dtgOrders" Grid.Row="0"
-                    Width="465" Height="300" IsReadOnly="True"
+                    Width="465" Height="300" cntIsReadOnly="True" 
                     Style="{DynamicResource DataGridStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding ProdDesc}"
