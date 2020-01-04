@@ -48,11 +48,11 @@ namespace AppERP
         {
             EdlERP.rfCheck obj = (EdlERP.rfCheck)_oEntContext;
             BankID.IsEnabled = obj.Report == 2 || obj.Report == 3 || obj.Report == 4 ? true : false;
-            BankID.Visibility = obj.Report == 2 || obj.Report == 3 || obj.Report == 4 || obj.Report == 6 || obj.Report == 8 ? Visibility.Visible : Visibility.Collapsed;
-            CustomerID.IsEnabled = obj.Report == 0 || obj.Report == 1 || obj.Report == 5 || obj.Report == 9 || obj.Report == 10 ? true : false;
-            CustomerID.Visibility = obj.Report == 0 || obj.Report == 1 || obj.Report == 5 || obj.Report == 9 || obj.Report == 10 ? Visibility.Visible : Visibility.Collapsed;
-            SupplierID.IsEnabled = obj.Report == 7 ? true : false;
-            SupplierID.Visibility = obj.Report == 7 ? Visibility.Visible : Visibility.Collapsed;
+            BankID.Visibility = obj.Report == 2 || obj.Report == 3 || obj.Report == 4 || obj.Report == 6 || obj.Report == 9 ? Visibility.Visible : Visibility.Collapsed;
+            CustomerID.IsEnabled = obj.Report == 0 || obj.Report == 1 || obj.Report == 5 || obj.Report == 10 || obj.Report == 11 ? true : false;
+            CustomerID.Visibility = obj.Report == 0 || obj.Report == 1 || obj.Report == 5 || obj.Report == 10 || obj.Report == 11 ? Visibility.Visible : Visibility.Collapsed;
+            SupplierID.IsEnabled = obj.Report == 7 || obj.Report == 8 ? true : false;
+            SupplierID.Visibility = obj.Report == 7 || obj.Report == 8 ? Visibility.Visible : Visibility.Collapsed;
         }
         #endregion
 
