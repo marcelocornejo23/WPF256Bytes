@@ -8,6 +8,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[fin].[uspRepCheckPSupp]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [fin].[uspRepCheckPSupp]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[fin].[uspRepCheckPSReg]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [fin].[uspRepCheckPSReg]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[fin].[uspRepCheckPVarE]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [fin].[uspRepCheckPVarE]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -107,6 +110,38 @@ Begin
 			Left Outer Join [pur].[vPayments] b On a.DocID=b.DocID
 			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
+				and substring(a.Doc,1,2)='OP'
+				and (@SupplierID=0 or b.SupplierID=@SupplierID)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Procedure [fin].[uspRepCheckPSReg]
+(
+	@SupplierID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.BankID,a.BankName,a.BanKAccount,a.CityName,a.ProvCode,
+			a.CreDate,a.CheckDate,a.CheckNum,a.Amount,
+			EntityID=b.SupplierID,EntityName=b.SupplierName,
+			EntityCityName=b.CityName,EntityProvCode=b.ProvCode,a.Doc,
+			DocB=case when a.DocIDB=0 or z.DocTyp is null then ''
+				else z.DocTyp+z.DocLet+
+				Right('00000'+Convert(varchar(5),z.DocPto),5)+
+				Right('00000000'+Convert(varchar(8),z.DocNum),8) end
+			From [fin].[vCheckPBook] a
+			Left Outer Join [pur].[vPayments] b On a.DocID=b.DocID
+			Left Outer Join [fin].[BankStatements] z On a.DocIDB=z.DocID
+			Where a.CreDate>=@DateIni and a.CreDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)='OP'
 				and (@SupplierID=0 or b.SupplierID=@SupplierID)
 	End Try

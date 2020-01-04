@@ -33,7 +33,8 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS EMITIDAS POR VENCIMIENTO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS EMITIDAS POR REGISTRO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS EMITIDAS POR BANCOS" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS EMITIDAS POR PROVEEDORES" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS PROVEEDORES POR VENCIMIENTO" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS PROVEEDORES POR REGISTRO" });
             InitializeComponent();
         }
 
@@ -43,7 +44,7 @@ namespace AppERP
             EdlERP.rfTransfer obj = (EdlERP.rfTransfer)_oEntContext;
             CustomerID.IsEnabled = obj.Report == 1 || obj.Report == 2 || obj.Report == 3 ? true : false;
             SPersonID.IsEnabled = obj.Report == 1 || obj.Report == 2 || obj.Report == 3 ? true : false;
-            SupplierID.IsEnabled = obj.Report == 7 ? true : false;
+            SupplierID.IsEnabled = obj.Report == 7 || obj.Report ==8 ? true : false;
             CustomerID.Visibility = CustomerID.IsEnabled ? Visibility.Visible : Visibility.Collapsed;
             SPersonID.Visibility = SPersonID.IsEnabled ? Visibility.Visible : Visibility.Collapsed;
             SupplierID.Visibility = SupplierID.IsEnabled ? Visibility.Visible : Visibility.Collapsed;
@@ -187,7 +188,7 @@ namespace AppERP
                         break;
                     #endregion
                     case 7:
-                        #region Emitidas por Proveedor
+                        #region Proveedor Vencimiento
                         List<EdlERP.rpTransPSupp> oCol7 = oBiz.RepTransPSupp(obj.BankID, obj.SupplierID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList7 = oCol7.OrderBy(x => x.SupplierName).ThenBy(x=>x.SupplierID).ThenBy(x=>x.DocDate);
@@ -200,6 +201,22 @@ namespace AppERP
                                 Wpf256.BaseHelper.StrZero(item.SupplierID, 5),item.SupplierName);
                         }
                         FormRep.BuildReport(new Reports.Finanzas.rpTransPBook(), dt7, oCF);
+                        break;
+                    #endregion
+                    case 8:
+                        #region Proveedor Registro
+                        List<EdlERP.rpTransPSupp> oCol8 = oBiz.RepTransPSReg(obj.BankID, obj.SupplierID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList8 = oCol8.OrderBy(x => x.SupplierName).ThenBy(x => x.SupplierID).ThenBy(x => x.RegDate);
+                        Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable dt8 = new Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable();
+                        foreach (EdlERP.rpTransPSupp item in SortedList8)
+                        {
+                            Description = item.BankName;
+                            dt8.AdddtTransPBookRow(item.RegDate, item.DocDate, item.Amount, Description, item.TTypeName,
+                                item.DocI, item.DocO, OrdFecReg,
+                                Wpf256.BaseHelper.StrZero(item.SupplierID, 5), item.SupplierName);
+                        }
+                        FormRep.BuildReport(new Reports.Finanzas.rpTransPBook(), dt8, oCF);
                         break;
                         #endregion
                 }

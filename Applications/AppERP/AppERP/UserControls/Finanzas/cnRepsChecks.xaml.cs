@@ -33,7 +33,10 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES EMITIDOS POR EMISION" });
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES RECIBIDOS EN COBRANZAS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES RECIBIDOS EN ING.VARIOS" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES EMITIDOS EN PAGOS" });
+
+            ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES PROVEEDORES POR VENCIMIENTO" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES PROVEEDORES POR REGISTRO" });
+
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES EMITIDOS EN PAGOS VARIOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES RECHAZADOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES RECHAZADOS ND PENDIENTE" });
@@ -230,6 +233,27 @@ namespace AppERP
                         break;
                     #endregion
                     case 8:
+                        #region CheckPSReg
+                        List<EdlERP.rpCheckBook> oColB = oBiz.RepCheckPSReg(obj.SupplierID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedListB = oColB.OrderBy(x => x.EntityName).ThenBy(x => x.CreDate);
+                        foreach (EdlERP.rpCheckBook item in SortedListB)
+                        {
+                            string entityname = item.EntityName.Trim() + "     " + item.EntityProvCode + " " + item.EntityCityName.Trim();
+                            dt.AdddtChecksRow(item.CreDate, item.CheckDate,
+                                item.CheckNum,
+                                item.BankName,
+                                item.Amount,
+                                Wpf256.BaseHelper.StrZero(item.EntityID, 5),
+                                entityname,
+                                item.DocI,
+                                item.DocO, OrdFecReg);
+                        }
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Comprobante2", MaxLength = 0, Format = "X" });
+                        FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
+                        break;
+                    #endregion
+                    case 9:
                         #region CheckPVarE
                         List<EdlERP.rpCheckBook> oCol6 = oBiz.RepCheckPVarE(
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
@@ -249,7 +273,7 @@ namespace AppERP
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
-                    case 9:
+                    case 10:
                         #region CheckTRech
                         List<EdlERP.rpCheckBook> oCol7 = oBiz.RepCheckTRech(obj.CustomerID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
@@ -269,7 +293,7 @@ namespace AppERP
                         FormRep.BuildReport(new Reports.Finanzas.rpCheckBook(), dt, oCF);
                         break;
                     #endregion
-                    case 10:
+                    case 11:
                         #region CheckTRPen
                         List<EdlERP.rpCheckBook> oCol8 = oBiz.RepCheckTRPen(obj.CustomerID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);

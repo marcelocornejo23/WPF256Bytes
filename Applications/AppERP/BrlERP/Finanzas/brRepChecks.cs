@@ -122,6 +122,46 @@ namespace BrlERP
         }
         #endregion
 
+        #region RepCheckPSReg
+        public List<EdlERP.rpCheckBook> RepCheckPSReg(int SupplierID,
+            DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
+            try
+            {
+                DalERP.daRepChecks oDal = new DalERP.daRepChecks();
+                DataTable dt = oDal.RepCheckPSReg(SupplierID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.rpCheckBook oEntity = new EdlERP.rpCheckBook();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
+                    oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.BankAccount = dr["BankAccount"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                    oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                    oEntity.EntityCityName = dr["EntityCityName"].ToString().Trim();
+                    oEntity.EntityProvCode = dr["EntityProvCode"].ToString().Trim();
+                    oEntity.DocI = dr["Doc"].ToString().Trim();
+                    oEntity.DocO = dr["DocB"].ToString().Trim();
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+
         #region RepCheckPVarE
         public List<EdlERP.rpCheckBook> RepCheckPVarE(
             DateTime DateIni, DateTime DateEnd, string UserLog)

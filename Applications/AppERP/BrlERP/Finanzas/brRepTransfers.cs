@@ -192,5 +192,44 @@ namespace BrlERP
             return oCollection;
         }
         #endregion
+
+        #region RepTransPSReg
+        public List<EdlERP.rpTransPSupp> RepTransPSReg(int BankID, int SupplierID,
+            DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.rpTransPSupp> oCollection = new List<EdlERP.rpTransPSupp>();
+            try
+            {
+                DalERP.daRepTransfers oDal = new DalERP.daRepTransfers();
+                DataTable dt = oDal.RepTransPSReg(BankID, SupplierID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.rpTransPSupp oEntity = new EdlERP.rpTransPSupp();
+                    oEntity.DocDate = (DateTime)dr["DocDate"];
+                    oEntity.RegDate = (DateTime)dr["RegDate"];
+                    oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
+                    oEntity.BankName = dr["BankName"].ToString().Trim();
+                    oEntity.Currency = dr["Currency"].ToString().Trim();
+                    oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.Description = dr["Description"].ToString().Trim();
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.DocI = dr["Doc"].ToString().Trim();
+                    oEntity.DocO = dr["DocB"].ToString().Trim();
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
     }
 }
