@@ -583,6 +583,7 @@ namespace EdlERP.General
         public int DocID { get; set; }
         public string DocVal { get; set; }
         public DateTime ValDate { get; set; }
+        public DateTime PagDate { get; set; }
         public decimal Amount { get; set; }
         public decimal Imputado { get; set; }
     }
@@ -600,6 +601,7 @@ namespace EdlERP.General
         private DateTime _docdate;
         private DateTime _expdate;
         private string _docval;
+        private DateTime _pagdate;
         private DateTime _valdate;
         private decimal _amount;
 
@@ -632,7 +634,7 @@ namespace EdlERP.General
                 _docdate = value;
                 RaisePropertyChanged("DocDate");
                 RaisePropertyChanged("DaysExp");
-                RaisePropertyChanged("DaysPay");
+                RaisePropertyChanged("DaysVal");
             }
         }
         public DateTime ExpDate
@@ -657,12 +659,23 @@ namespace EdlERP.General
             {
                 _valdate = value;
                 RaisePropertyChanged("ValDate");
-                RaisePropertyChanged("DaysPay");
+                RaisePropertyChanged("DaysVal");
+            }
+        }
+
+        public DateTime PagDate
+        {
+            get { return _pagdate; }
+            set
+            {
+                _pagdate = value;
+                RaisePropertyChanged("PagDate");
+                RaisePropertyChanged("DaysVal");
             }
         }
         public int DaysVal
         {
-            get { return Convert.ToInt32((ValDate - DocDate).TotalDays); }
+            get { return Convert.ToInt32(((ValDate < PagDate ? PagDate : ValDate) - DocDate).TotalDays); }
         }
         public string DocVal
         {
@@ -690,7 +703,7 @@ namespace EdlERP.General
                 int RetVal = 0;
                 if (DocInv.Substring(0, 2) == "FC" || DocInv.Substring(0, 2) == "ND")
                 {
-                    RetVal = Convert.ToInt32((ValDate - DocDate).TotalDays) - Convert.ToInt32((ExpDate - DocDate).TotalDays);
+                    RetVal = Convert.ToInt32(((ValDate < PagDate ? PagDate : ValDate) - DocDate).TotalDays) - Convert.ToInt32((ExpDate - DocDate).TotalDays);
                 }
                 return RetVal;
             }
@@ -703,7 +716,7 @@ namespace EdlERP.General
                 if (DocInv.Substring(0, 2) == "FC" || DocInv.Substring(0, 2) == "ND")
                 {
                     int plazo = Convert.ToInt32((ExpDate - DocDate).TotalDays);
-                    int pagos = Convert.ToInt32((ValDate - DocDate).TotalDays);
+                    int pagos = Convert.ToInt32(((ValDate < PagDate ? PagDate : ValDate) - DocDate).TotalDays);
                     RetVal = pagos <= plazo ? "" : pagos <= plazo + LimCredDay ? "yellow" : "red";
                 }
                 return RetVal;

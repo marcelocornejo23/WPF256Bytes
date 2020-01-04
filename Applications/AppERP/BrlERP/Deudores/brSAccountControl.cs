@@ -226,6 +226,7 @@ namespace BrlERP.Deudores
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr1["DocID"]);
                     oEntity.DocVal = dr1["DocVal"].ToString().Trim();
                     oEntity.ValDate = Bdl256.fnHelper.ConvertToDateTime(dr1["ValDate"]);
+                    oEntity.PagDate = Bdl256.fnHelper.ConvertToDateTime(dr1["PagDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr1["Amount"]);
                     oColVal.Add(oEntity);
                 }
@@ -252,6 +253,7 @@ namespace BrlERP.Deudores
                             ExpDate = item.ExpDate,
                             DocVal = vals.DocVal,
                             ValDate = vals.ValDate,
+                            PagDate = vals.PagDate,
                             Amount = valor
                         });
                         if (item.Amount == item.Imputado)

@@ -29,7 +29,7 @@
                         Header="CODIGO" Width="40" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding DocInv}" 
-                        Header="COMPROBANTE" Width="122" IsReadOnly="True"
+                        Header="COMPROBANTE" Width="110" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
                         Header="FEC.FAC" Width="60" IsReadOnly="True"
@@ -43,13 +43,16 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FEC.VTO" Width="60" IsReadOnly="True"
+                        Header="FEC.VTO" Width="50" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding DocVal}" 
-                        Header="VALOR" Width="121" IsReadOnly="True"
+                        Header="VALOR" Width="103" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding PagDate, StringFormat=\{0:dd/MM/yy\}}" 
+                        Header="FEC.PAG" Width="50" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
                 <DataGridTextColumn Binding="{Binding ValDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FEC.VAL" Width="60" IsReadOnly="True"
+                        Header="FEC.VAL" Width="50" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <cc:dgTemplateColumn Header="PAGO" Width="40">
                     <DataGridTemplateColumn.CellTemplate>

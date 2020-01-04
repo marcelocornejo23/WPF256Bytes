@@ -253,14 +253,15 @@ Create Procedure [sal].[uspGetRegsAccountControlVal]
 As
 Begin
 	Begin Try
-		Select a.DocID,DocVal='CHEQUE-'+d.CheckNum,ValDate=d.CheckDate,d.Amount
+		Select a.DocID,DocVal='CHEQUE-'+d.CheckNum,ValDate=d.CheckDate,
+			PagDate=a.DocDate,d.Amount
 		From [sal].[Payments] a
 		Left Outer Join [fin].[CheckTBook] d On a.DocID=d.DocIDI
 		Where a.CustomerID=@CustomerID
 			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 			and a.Amount>0 and d.DocIDI is not null
 		Union
-		Select a.DocID,DocVal='EFECTIVO',ValDate=d.DocDate,d.Amount
+		Select a.DocID,DocVal='EFECTIVO',ValDate=d.DocDate,PagDate=a.DocDate,d.Amount
 		From [sal].[Payments] a
 		Left Outer Join [fin].[CashBook] d On a.DocID=d.DocID
 		Where a.CustomerID=@CustomerID
@@ -268,14 +269,15 @@ Begin
 			and a.Amount>0 and d.DocID is not null
 		Union
 		Select a.DocID,DocVal='TRANSFER'+case when d.Note<>'' then '-'+d.Note else '' end,
-			ValDate=d.BankDate,d.Amount
+			ValDate=d.BankDate,PagDate=a.DocDate,d.Amount
 		From [sal].[Payments] a
 		Left Outer Join [fin].[TransTBook] d On a.DocID=d.DocIDO
 		Where a.CustomerID=@CustomerID
 			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 			and a.Amount>0 and d.DocIDO is not null
 		Union
-		Select a.DocID,DocVal=isnull(e.ShortName,'IMPUESTO'),ValDate=a.DocDate,Amount=d.AmountTax
+		Select a.DocID,DocVal=isnull(e.ShortName,'IMPUESTO'),ValDate=a.DocDate,
+			PagDate=a.DocDate,Amount=d.AmountTax
 		From [sal].[Payments] a
 		Left Outer Join [acc].[TaxBook] d On a.DocID=d.DocID
 		Left Outer Join [acc].[Taxes] e On d.TaxID=e.TaxID
