@@ -307,7 +307,7 @@ namespace Wpf256
                     case "tbPrinter":
                         bool enabled = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Init
                             || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0);
-                        btnEnabled = enabled;
+                        btnEnabled = FormAction == Wpf256.Forms.Action.Insert ? false : enabled;
                         foreach (CustomControls.ccCboPrinterTrays cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterTrays>(this))
                         {
                             if (cbo.Name == "PrnTrayName")
@@ -608,6 +608,7 @@ namespace Wpf256
                             // es necesario en docs pero no en crud
                             if (cnChild._IsCnDocs & cnChild.FormAction == Wpf256.Forms.Action.Insert)
                             {
+                                _ItemCount = 0;
                                 cnChild.ItemSearch();
                             }
                             cnChild.FormAction = Wpf256.Forms.Action.Init;

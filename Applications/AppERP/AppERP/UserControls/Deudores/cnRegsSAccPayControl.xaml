@@ -20,7 +20,7 @@
                     Style="{DynamicResource DataGridBaseStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding PayDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FEC.REC" Width="60" IsReadOnly="True"
+                        Header="FEC.REC" Width="54" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding PayNum, StringFormat='{}{0:00000000;;#}'}"
                         Header="RECIBO" Width="60" IsReadOnly="True"  
@@ -32,7 +32,7 @@
                         Header="COMPROBANTE" Width="110" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FEC.FAC" Width="60" IsReadOnly="True"
+                        Header="FEC.FAC" Width="54" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <cc:dgTemplateColumn Header="PLAZO" Width="40">
                     <DataGridTemplateColumn.CellTemplate>
@@ -43,16 +43,16 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FEC.VTO" Width="50" IsReadOnly="True"
+                        Header="FEC.VTO" Width="54" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding DocVal}" 
                         Header="VALOR" Width="103" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding PagDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FEC.PAG" Width="50" IsReadOnly="True"
+                        Header="FEC.PAG" Width="54" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
                 <DataGridTextColumn Binding="{Binding ValDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FEC.VAL" Width="50" IsReadOnly="True"
+                        Header="FEC.VAL" Width="54" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <cc:dgTemplateColumn Header="PAGO" Width="40">
                     <DataGridTemplateColumn.CellTemplate>
