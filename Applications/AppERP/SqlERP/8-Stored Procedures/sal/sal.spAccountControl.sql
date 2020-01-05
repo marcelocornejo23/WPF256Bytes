@@ -292,3 +292,56 @@ Begin
 	End Catch
 End	
 GO
+
+--usaria esta version si quiero tener en cuenta la fecha del recibo provisorio
+--Create Procedure [sal].[uspGetRegsAccountControlVal]
+--(
+--	@CustomerID int,
+--	@DateIni char(8),@DateEnd char(8),
+--	@UserLog varchar(20)
+--)
+--As
+--Begin
+--	Begin Try
+--		Select a.DocID,DocVal='CHEQUE-'+d.CheckNum,ValDate=d.CheckDate,
+--			PagDate=case when a.PrvDate<>'20010101' then a.PrvDate else a.DocDate end,d.Amount
+--		From [sal].[Payments] a
+--		Left Outer Join [fin].[CheckTBook] d On a.DocID=d.DocIDI
+--		Where a.CustomerID=@CustomerID
+--			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+--			and a.Amount>0 and d.DocIDI is not null
+--		Union
+--		Select a.DocID,DocVal='EFECTIVO',ValDate=d.DocDate,
+--			PagDate=case when a.PrvDate<>'20010101' then a.PrvDate else a.DocDate end,d.Amount
+--		From [sal].[Payments] a
+--		Left Outer Join [fin].[CashBook] d On a.DocID=d.DocID
+--		Where a.CustomerID=@CustomerID
+--			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+--			and a.Amount>0 and d.DocID is not null
+--		Union
+--		Select a.DocID,DocVal='TRANSFER'+case when d.Note<>'' then '-'+d.Note else '' end,
+--			ValDate=d.BankDate,
+--			PagDate=case when a.PrvDate<>'20010101' then a.PrvDate else a.DocDate end,d.Amount
+--		From [sal].[Payments] a
+--		Left Outer Join [fin].[TransTBook] d On a.DocID=d.DocIDO
+--		Where a.CustomerID=@CustomerID
+--			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+--			and a.Amount>0 and d.DocIDO is not null
+--		Union
+--		Select a.DocID,DocVal=isnull(e.ShortName,'IMPUESTO'),ValDate=a.DocDate,
+--			PagDate=case when a.PrvDate<>'20010101' then a.PrvDate else a.DocDate end,
+--			Amount=d.AmountTax
+--		From [sal].[Payments] a
+--		Left Outer Join [acc].[TaxBook] d On a.DocID=d.DocID
+--		Left Outer Join [acc].[Taxes] e On d.TaxID=e.TaxID
+--		Where a.CustomerID=@CustomerID
+--			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+--			and a.Amount>0 and d.DocID is not null
+--	End Try
+--	Begin Catch
+--		Declare @ErrorID int,@RaisError bit=1
+--		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+--		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+--	End Catch
+--End	
+--GO
