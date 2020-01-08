@@ -25,7 +25,7 @@ Begin
 					Insert Into #FindNums Values (@Contador)
 				Select @Contador=@Contador+1
 			End
-		Select DocDate=isnull((Select Top 1 DocDate From [sal].[Invoices] 
+		Select DocDate=isnull((Select Top 1 Convert(date,DocDate) From [sal].[Invoices] 
 			Where DocPto=@DocPto and (@CbteTipo=0 or  CbteTipo=@CbteTipo)
 				and DocNum<a.DocNum Order By DocNum Desc),'19000101'),
 			Doc=case when @CbteTipo in (1,201,6,206,11,211,19) then 'FC'
