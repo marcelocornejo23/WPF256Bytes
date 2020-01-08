@@ -2548,7 +2548,7 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnImporteHaber);
                 this.columnSubdiario.MaxLength = 10;
                 this.columnAsiento.MaxLength = 8;
-                this.columnDescripcion.MaxLength = 80;
+                this.columnDescripcion.MaxLength = 200;
                 this.columnCuentaCodigo.MaxLength = 7;
                 this.columnCuentaNombre.MaxLength = 40;
             }
@@ -2884,7 +2884,7 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnImporte);
                 this.columnAsiento.MaxLength = 8;
                 this.columnSubdiario.MaxLength = 10;
-                this.columnDescripcion.MaxLength = 80;
+                this.columnDescripcion.MaxLength = 200;
                 this.columnCuentaCodigo.MaxLength = 7;
                 this.columnCuentaNombre.MaxLength = 40;
             }
