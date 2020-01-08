@@ -2105,7 +2105,7 @@ namespace AppERP.Reports.Finanzas {
                 base.Columns.Add(this.columnEntidadID);
                 this.columnEntidad = new global::System.Data.DataColumn("Entidad", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEntidad);
-                this.columnDescripcion.MaxLength = 250;
+                this.columnDescripcion.MaxLength = 300;
                 this.columnTipo.MaxLength = 30;
                 this.columnComprobante1.MaxLength = 16;
                 this.columnComprobante2.MaxLength = 16;

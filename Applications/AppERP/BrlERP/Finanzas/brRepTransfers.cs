@@ -175,7 +175,6 @@ namespace BrlERP
                     oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
@@ -214,7 +213,6 @@ namespace BrlERP
                     oEntity.Currency = dr["Currency"].ToString().Trim();
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
