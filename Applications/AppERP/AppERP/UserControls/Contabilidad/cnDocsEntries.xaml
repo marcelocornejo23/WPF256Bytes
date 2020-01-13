@@ -69,7 +69,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
-                                <erp:dgCboAccounts x:Name="cbo" dtgRowReset="True"
+                                <erp:dgCboAccountsEntry x:Name="cbo" dtgRowReset="True"
                                         Style="{DynamicResource accdgAccountsStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>

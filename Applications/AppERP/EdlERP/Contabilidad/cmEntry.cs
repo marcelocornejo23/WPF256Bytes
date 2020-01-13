@@ -44,6 +44,8 @@ namespace EdlERP
         private string _accountname;
         private decimal _amountdeb;
         private decimal _amounthab;
+        private decimal _amount;
+        private bool _isdebit;
 
         #region Validation Unique
         public int EntryID
@@ -85,6 +87,8 @@ namespace EdlERP
             set
             {
                 _amountdeb = value;
+                _amount = _amountdeb > 0 ? _amountdeb : _amounthab;
+                _isdebit = _amountdeb > 0 ? true : false;
                 RaisePropertyChanged("IsDebit");
                 RaisePropertyChanged("Amount");
             }
@@ -95,6 +99,8 @@ namespace EdlERP
             set
             {
                 _amounthab = value;
+                _amount = _amountdeb > 0 ? _amountdeb : _amounthab;
+                _isdebit = _amountdeb > 0 ? true : false;
                 RaisePropertyChanged("IsDebit");
                 RaisePropertyChanged("Amount");
             }
@@ -102,11 +108,21 @@ namespace EdlERP
 
         public decimal Amount
         {
-            get { return _amountdeb > 0 ? _amountdeb : _amounthab; }
+            get { return _amount; }
+            set
+            {
+                _amount = _amountdeb > 0 ? _amountdeb : _amounthab;
+                RaisePropertyChanged("Amount");
+            }
         }
         public bool IsDebit
         {
-            get { return _amountdeb > 0 ? true : false; }
+            get { return _isdebit; }
+            set
+            {
+                _isdebit = _amountdeb > 0 ? true : false;
+                RaisePropertyChanged("IsDebit");
+            }
         }
     }
     #endregion

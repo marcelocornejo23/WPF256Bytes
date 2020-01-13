@@ -48,7 +48,7 @@ namespace AppERP
         public override void ItemDetailShow()
         {
             EdlERP.cmDocEntries obj = (EdlERP.cmDocEntries)_oEntContext;
-            if (obj.DocID != 0)
+            if (obj.EntryID != 0)
             {
                 BrlERP.brDocsEntries oBrl = new BrlERP.brDocsEntries();
                 try

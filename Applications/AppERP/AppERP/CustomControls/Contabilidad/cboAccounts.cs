@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -118,6 +119,61 @@ namespace AppERP
             try
             {
                 EdlERP.Finanzas.dgExpenses obj = (EdlERP.Finanzas.dgExpenses)dgParent.Items[dgParent.SelectedIndex];
+                obj.AccountID = oEntity.ValStr0;
+                obj.AccountName = oEntity.ValStr1;
+            }
+            catch { }
+        }
+        #endregion
+    }
+
+    public class dgCboAccountsEntry : Wpf256.CustomControls.dgComboMul
+    {
+        #region SetValueDisplayPath
+        public override void SetValueDisplayPath()
+        {
+            SelectedValuePath = "IdStr";
+            DisplayMemberPath = "Name";
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList()
+        {
+            BrlERP.brAccounts oBrl = new BrlERP.brAccounts();
+            try
+            {
+                List<EdlERP.enAccount> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.Where(x => x.Active).OrderBy(x => x.Name).ToList();
+                foreach (EdlERP.enAccount oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdStr = oEntity.AccountID.ToString(),
+                        Name = oEntity.Name.ToString(),
+                        Active = oEntity.Active,
+                        ValStr0 = oEntity.AccountID.ToString(),
+                        ValStr1 = oEntity.Name.ToString(),
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            try
+            {
+                EdlERP.dgEntriesDetail obj = (EdlERP.dgEntriesDetail)dgParent.Items[dgParent.SelectedIndex];
                 obj.AccountID = oEntity.ValStr0;
                 obj.AccountName = oEntity.ValStr1;
             }
