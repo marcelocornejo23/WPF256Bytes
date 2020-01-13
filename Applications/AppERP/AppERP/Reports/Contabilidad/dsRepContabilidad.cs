@@ -4,6 +4,10 @@
 
     partial class dsRepContabilidad
     {
+        partial class dtMayorDataTable
+        {
+        }
+
         partial class dtRetencionesDataTable
         {
         }

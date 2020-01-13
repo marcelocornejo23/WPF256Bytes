@@ -108,11 +108,19 @@ namespace AppERP
                             obj.DateIni, obj.DateEnd, obj.Report == 2 ? false : true, Wpf256.bcApplication._UserLog);
                         var SortedList2 = oCol2.OrderBy(x => x.AccountID).ThenBy(x => x.EntDate).ThenBy(x => x.EntryID);
                         Reports.Contabilidad.dsRepContabilidad.dtMayorDataTable dt2 = new Reports.Contabilidad.dsRepContabilidad.dtMayorDataTable();
+                        decimal saldo = 0;
+                        string accountid = "xxxxxxx";
                         foreach (EdlERP.rpCtasMayor item in SortedList2)
                         {
+                            if (item.AccountID != accountid)
+                            {
+                                accountid = item.AccountID;
+                                saldo = 0;
+                            }
+                            saldo = saldo + item.AmountDeb - item.AmountHab;
                             dt2.AdddtMayorRow(item.EntDate, Wpf256.BaseHelper.StrZero(item.EntryID, 8, true),
                                 item.SubDiaName, item.Description,
-                                item.AccountID, item.AccountName, item.Amount);
+                                item.AccountID, item.AccountName, item.AmountDeb, item.AmountHab, saldo);
                         }
                         FormRep.BuildReport(new Reports.Contabilidad.rpCtasMayor(), dt2, oCF);
                         break;
@@ -125,7 +133,7 @@ namespace AppERP
                         Reports.Contabilidad.dsRepContabilidad.dtSaldosDataTable dt4 = new Reports.Contabilidad.dsRepContabilidad.dtSaldosDataTable();
                         foreach (EdlERP.rpCtasSaldos item in SortedList4)
                         {
-                            dt4.AdddtSaldosRow(item.AccountID, item.AccountName, item.AmountDeb, item.AmountHab, item.AmountSal);
+                            dt4.AdddtSaldosRow(item.AccountID, item.AccountName, item.AmountDeb, item.AmountHab, item.AmountSalDeu, item.AmountSalAcr);
                         }
                         FormRep.BuildReport(new Reports.Contabilidad.rpCtasSaldos(), dt4, oCF);
                         break;

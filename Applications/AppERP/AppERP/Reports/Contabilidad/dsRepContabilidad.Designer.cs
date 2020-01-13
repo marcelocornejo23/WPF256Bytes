@@ -2696,7 +2696,11 @@ namespace AppERP.Reports.Contabilidad {
             
             private global::System.Data.DataColumn columnCuentaNombre;
             
-            private global::System.Data.DataColumn columnImporte;
+            private global::System.Data.DataColumn columnImporteDebe;
+            
+            private global::System.Data.DataColumn columnImporteHaber;
+            
+            private global::System.Data.DataColumn columnImporteSaldo;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
@@ -2781,9 +2785,25 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn ImporteColumn {
+            public global::System.Data.DataColumn ImporteDebeColumn {
                 get {
-                    return this.columnImporte;
+                    return this.columnImporteDebe;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ImporteHaberColumn {
+                get {
+                    return this.columnImporteHaber;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ImporteSaldoColumn {
+                get {
+                    return this.columnImporteSaldo;
                 }
             }
             
@@ -2824,7 +2844,7 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtMayorRow AdddtMayorRow(System.DateTime Fecha, string Asiento, string Subdiario, string Descripcion, string CuentaCodigo, string CuentaNombre, decimal Importe) {
+            public dtMayorRow AdddtMayorRow(System.DateTime Fecha, string Asiento, string Subdiario, string Descripcion, string CuentaCodigo, string CuentaNombre, decimal ImporteDebe, decimal ImporteHaber, decimal ImporteSaldo) {
                 dtMayorRow rowdtMayorRow = ((dtMayorRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Fecha,
@@ -2833,7 +2853,9 @@ namespace AppERP.Reports.Contabilidad {
                         Descripcion,
                         CuentaCodigo,
                         CuentaNombre,
-                        Importe};
+                        ImporteDebe,
+                        ImporteHaber,
+                        ImporteSaldo};
                 rowdtMayorRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtMayorRow);
                 return rowdtMayorRow;
@@ -2862,7 +2884,9 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnDescripcion = base.Columns["Descripcion"];
                 this.columnCuentaCodigo = base.Columns["CuentaCodigo"];
                 this.columnCuentaNombre = base.Columns["CuentaNombre"];
-                this.columnImporte = base.Columns["Importe"];
+                this.columnImporteDebe = base.Columns["ImporteDebe"];
+                this.columnImporteHaber = base.Columns["ImporteHaber"];
+                this.columnImporteSaldo = base.Columns["ImporteSaldo"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2880,8 +2904,12 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnCuentaCodigo);
                 this.columnCuentaNombre = new global::System.Data.DataColumn("CuentaNombre", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCuentaNombre);
-                this.columnImporte = new global::System.Data.DataColumn("Importe", typeof(decimal), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnImporte);
+                this.columnImporteDebe = new global::System.Data.DataColumn("ImporteDebe", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteDebe);
+                this.columnImporteHaber = new global::System.Data.DataColumn("ImporteHaber", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteHaber);
+                this.columnImporteSaldo = new global::System.Data.DataColumn("ImporteSaldo", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteSaldo);
                 this.columnAsiento.MaxLength = 8;
                 this.columnSubdiario.MaxLength = 10;
                 this.columnDescripcion.MaxLength = 200;
@@ -3028,7 +3056,9 @@ namespace AppERP.Reports.Contabilidad {
             
             private global::System.Data.DataColumn columnImporteHaber;
             
-            private global::System.Data.DataColumn columnImporteSaldo;
+            private global::System.Data.DataColumn columnImporteSaldoDeudor;
+            
+            private global::System.Data.DataColumn columnImporteSaldoAcreedor;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
@@ -3097,9 +3127,17 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public global::System.Data.DataColumn ImporteSaldoColumn {
+            public global::System.Data.DataColumn ImporteSaldoDeudorColumn {
                 get {
-                    return this.columnImporteSaldo;
+                    return this.columnImporteSaldoDeudor;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ImporteSaldoAcreedorColumn {
+                get {
+                    return this.columnImporteSaldoAcreedor;
                 }
             }
             
@@ -3140,14 +3178,15 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtSaldosRow AdddtSaldosRow(string CuentaCodigo, string CuentaNombre, decimal ImporteDebe, decimal ImporteHaber, decimal ImporteSaldo) {
+            public dtSaldosRow AdddtSaldosRow(string CuentaCodigo, string CuentaNombre, decimal ImporteDebe, decimal ImporteHaber, decimal ImporteSaldoDeudor, decimal ImporteSaldoAcreedor) {
                 dtSaldosRow rowdtSaldosRow = ((dtSaldosRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         CuentaCodigo,
                         CuentaNombre,
                         ImporteDebe,
                         ImporteHaber,
-                        ImporteSaldo};
+                        ImporteSaldoDeudor,
+                        ImporteSaldoAcreedor};
                 rowdtSaldosRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtSaldosRow);
                 return rowdtSaldosRow;
@@ -3174,7 +3213,8 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnCuentaNombre = base.Columns["CuentaNombre"];
                 this.columnImporteDebe = base.Columns["ImporteDebe"];
                 this.columnImporteHaber = base.Columns["ImporteHaber"];
-                this.columnImporteSaldo = base.Columns["ImporteSaldo"];
+                this.columnImporteSaldoDeudor = base.Columns["ImporteSaldoDeudor"];
+                this.columnImporteSaldoAcreedor = base.Columns["ImporteSaldoAcreedor"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3188,8 +3228,10 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnImporteDebe);
                 this.columnImporteHaber = new global::System.Data.DataColumn("ImporteHaber", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporteHaber);
-                this.columnImporteSaldo = new global::System.Data.DataColumn("ImporteSaldo", typeof(decimal), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnImporteSaldo);
+                this.columnImporteSaldoDeudor = new global::System.Data.DataColumn("ImporteSaldoDeudor", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteSaldoDeudor);
+                this.columnImporteSaldoAcreedor = new global::System.Data.DataColumn("ImporteSaldoAcreedor", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteSaldoAcreedor);
                 this.columnCuentaCodigo.MaxLength = 7;
                 this.columnCuentaNombre.MaxLength = 40;
             }
@@ -6213,17 +6255,49 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public decimal Importe {
+            public decimal ImporteDebe {
                 get {
                     try {
-                        return ((decimal)(this[this.tabledtMayor.ImporteColumn]));
+                        return ((decimal)(this[this.tabledtMayor.ImporteDebeColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Importe\' in table \'dtMayor\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteDebe\' in table \'dtMayor\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtMayor.ImporteColumn] = value;
+                    this[this.tabledtMayor.ImporteDebeColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal ImporteHaber {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtMayor.ImporteHaberColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteHaber\' in table \'dtMayor\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtMayor.ImporteHaberColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal ImporteSaldo {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtMayor.ImporteSaldoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteSaldo\' in table \'dtMayor\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtMayor.ImporteSaldoColumn] = value;
                 }
             }
             
@@ -6301,14 +6375,38 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsImporteNull() {
-                return this.IsNull(this.tabledtMayor.ImporteColumn);
+            public bool IsImporteDebeNull() {
+                return this.IsNull(this.tabledtMayor.ImporteDebeColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetImporteNull() {
-                this[this.tabledtMayor.ImporteColumn] = global::System.Convert.DBNull;
+            public void SetImporteDebeNull() {
+                this[this.tabledtMayor.ImporteDebeColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsImporteHaberNull() {
+                return this.IsNull(this.tabledtMayor.ImporteHaberColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetImporteHaberNull() {
+                this[this.tabledtMayor.ImporteHaberColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsImporteSaldoNull() {
+                return this.IsNull(this.tabledtMayor.ImporteSaldoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetImporteSaldoNull() {
+                this[this.tabledtMayor.ImporteSaldoColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -6392,17 +6490,33 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public decimal ImporteSaldo {
+            public decimal ImporteSaldoDeudor {
                 get {
                     try {
-                        return ((decimal)(this[this.tabledtSaldos.ImporteSaldoColumn]));
+                        return ((decimal)(this[this.tabledtSaldos.ImporteSaldoDeudorColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteSaldo\' in table \'dtSaldos\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteSaldoDeudor\' in table \'dtSaldos\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtSaldos.ImporteSaldoColumn] = value;
+                    this[this.tabledtSaldos.ImporteSaldoDeudorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal ImporteSaldoAcreedor {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtSaldos.ImporteSaldoAcreedorColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteSaldoAcreedor\' in table \'dtSaldos\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtSaldos.ImporteSaldoAcreedorColumn] = value;
                 }
             }
             
@@ -6456,14 +6570,26 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public bool IsImporteSaldoNull() {
-                return this.IsNull(this.tabledtSaldos.ImporteSaldoColumn);
+            public bool IsImporteSaldoDeudorNull() {
+                return this.IsNull(this.tabledtSaldos.ImporteSaldoDeudorColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public void SetImporteSaldoNull() {
-                this[this.tabledtSaldos.ImporteSaldoColumn] = global::System.Convert.DBNull;
+            public void SetImporteSaldoDeudorNull() {
+                this[this.tabledtSaldos.ImporteSaldoDeudorColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsImporteSaldoAcreedorNull() {
+                return this.IsNull(this.tabledtSaldos.ImporteSaldoAcreedorColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetImporteSaldoAcreedorNull() {
+                this[this.tabledtSaldos.ImporteSaldoAcreedorColumn] = global::System.Convert.DBNull;
             }
         }
         

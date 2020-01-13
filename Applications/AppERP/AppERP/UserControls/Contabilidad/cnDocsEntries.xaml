@@ -25,25 +25,25 @@
             Key="Descripcion:" lblWidth="60"
             cntTabOrder="1" cntMargin="10,0,0,0"
             txtMaxLength="100"    
-            valWidth="270" txtCharacterCasing="Upper" 
+            valWidth="330" txtCharacterCasing="Upper" 
             cntIsRequired="true"     
             valBinding="True"      
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="EntryID" 
             cntTabOrder="4" valBinding="True"
-            cntMargin="370,0,0,0" 
+            cntMargin="430,0,0,0" 
             Key="Asiento:" lblWidth="50"
-            cntIsGridQuery="true" cntIsRequired="True"               
+            cntIsGridQuery="true" cntIsReadOnly="True"              
             Style="{DynamicResource genDocIDStyle}"/>
 
-        <erp:ccCboSubDialys Grid.Row="1" x:Name="SubDialyID" 
+        <erp:ccCboSubDialys Grid.Row="1" x:Name="SubDiaID" 
             Key="SubDiario:" cntTabOrder="1" lblWidth="60"
             valBinding="true" cntIsRequired="true" 
-            valWidth="270" cntMargin="10,0,0,0"  
+            valWidth="200" cntMargin="10,0,0,0"  
             Style="{DynamicResource LbvComboBoxStyle}"/>        
         <cc:ccLblDatePicker Grid.Row="1" x:Name="EntDate" 
             Key="Fecha:" lblWidth="50"
-            cntTabOrder="5" cntMargin="355,0,0,0"
+            cntTabOrder="5" cntMargin="415,0,0,0"
             valBinding="True"
             cntIsGridQuery="true" cntIsRequired="True"                  
             Style="{DynamicResource wpfDateStyle}"/>
@@ -53,28 +53,28 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ccDataGrid x:Name="dtgEntriesDetail" Grid.Row="0" 
-                Width="465" Height="140"
+            <cc:ceDataGrid x:Name="dtgEntriesDetail" Grid.Row="0" 
+                Width="537" Height="140"
                 Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="230">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding AccountName}" 
+                    <DataGridTextColumn Binding="{Binding AccountID}" 
+                            Header="CODIGO" Width="60" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="240">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding AccountName}" 
                                 Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <erp:dgCboAccounts Style="{DynamicResource ComboBoxGridStyle}"  
-                                IsReadOnly="True" cboParentName="AccountName"
-                                SelectedValuePath="IdStr" DisplayMemberPath="Name"
-                                SelectedValue="{Binding Path=AccountID, Mode=TwoWay, 
-                                    UpdateSourceTrigger=PropertyChanged}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="DEBE" Width="100">
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <erp:dgCboAccounts x:Name="cbo" dtgRowReset="True"
+                                        Style="{DynamicResource accdgAccountsStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="DEBE" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding AmountDeb, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
@@ -101,13 +101,13 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 </DataGrid.Columns>
-        </cc:ccDataGrid>
+        </cc:ceDataGrid>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SumDeb" 
-                valWidth="100" cntMargin="250,0,0,0" valBinding="True"
+                valWidth="100" cntMargin="315,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0.00;;#"              
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SumHab" 
-                valWidth="100" cntMargin="350,0,0,0" valBinding="True"
+                valWidth="100" cntMargin="415,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
         </Grid>

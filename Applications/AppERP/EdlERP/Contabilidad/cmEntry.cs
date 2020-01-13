@@ -201,7 +201,8 @@ namespace EdlERP
         public string Description { get; set; }
         public string AccountID { get; set; }
         public string AccountName { get; set; }
-        public decimal Amount { get; set; }
+        public decimal AmountDeb { get; set; }
+        public decimal AmountHab { get; set; }
     }
     #endregion
 
@@ -212,7 +213,8 @@ namespace EdlERP
         public string AccountName { get; set; }
         public decimal AmountDeb { get; set; }
         public decimal AmountHab { get; set; }
-        public decimal AmountSal { get; set; }
+        public decimal AmountSalDeu { get; set; }
+        public decimal AmountSalAcr { get; set; }
     }
     #endregion
 

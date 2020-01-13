@@ -96,7 +96,9 @@ namespace BrlERP
                     oEntity.Description = dr["EntDesc"].ToString().Trim();
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
-                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    decimal Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.AmountDeb = Amount > 0 ? Amount : 0;
+                    oEntity.AmountHab = Amount < 0 ? Amount*-1 : 0;
                     oCollection.Add(oEntity);
                 }
             }
@@ -126,7 +128,9 @@ namespace BrlERP
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.AmountDeb = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeb"]);
                     oEntity.AmountHab = Bdl256.fnHelper.ConvertToDecimal(dr["AmountHab"]);
-                    oEntity.AmountSal = oEntity.AmountDeb - oEntity.AmountHab;
+                    decimal saldo = oEntity.AmountDeb - oEntity.AmountHab;
+                    oEntity.AmountSalDeu = saldo > 0 ? saldo : 0;
+                    oEntity.AmountSalAcr = saldo < 0 ? saldo * -1 : 0;
                     oCollection.Add(oEntity);
                 }
             }
