@@ -3524,7 +3524,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnImporteHaber = new global::System.Data.DataColumn("ImporteHaber", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporteHaber);
                 this.columnCuentaCodigo.MaxLength = 7;
-                this.columnCuentaNombre.MaxLength = 50;
+                this.columnCuentaNombre.MaxLength = 60;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3787,7 +3787,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnCuentaNombre = new global::System.Data.DataColumn("CuentaNombre", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCuentaNombre);
                 this.columnCuentaCodigo.MaxLength = 7;
-                this.columnCuentaNombre.MaxLength = 50;
+                this.columnCuentaNombre.MaxLength = 60;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

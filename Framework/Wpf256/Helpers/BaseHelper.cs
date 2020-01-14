@@ -46,14 +46,14 @@ namespace Wpf256
         public static string AccountFormat(string AccountID, string AccountName, bool Entries)
         {
             string RetVal = AccountName;
-            int zeros = 0;
+            int zeros = 1;
             for (int i = 0; i < AccountID.Length; i++)
             {
                 if ((Convert.ToChar(AccountID[i])) == '0')
                     zeros++;
             }
-            zeros = 6 - zeros;
-            if (zeros < 6)
+            zeros = 7 - zeros;
+            if (zeros < 7)
             {
                 for (int i = 0; i < zeros; i++)
                 {

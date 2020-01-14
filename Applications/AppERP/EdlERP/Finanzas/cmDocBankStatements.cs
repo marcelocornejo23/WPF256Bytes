@@ -1574,67 +1574,13 @@ namespace EdlERP.Finanzas
                 }
             }
             return oValBook;
-            //            Select C_BANKBOOK
-            //Scan
-            //    Do Case
-
-            //        Case(typeid = 1 Or typeid = 5 Or typeid = 8 Or typeid = 9) And amountcre> 0
-
-            //            Thisform.SetAccount(lcAccBankID, lcAccBankNa, lcAccPCreID, lcAccPCreNa, amountcre)
-
-
-            //        Case(typeid = 1 Or typeid = 5 Or typeid = 8 Or typeid = 9) And amountdeb> 0
-
-            //            Thisform.SetAccount(lcAccCheRID, lcAccCheRNa, lcAccBankID, lcAccBankNa, amountdeb)
-
-
-            //        Case(typeid = 2 Or typeid = 4) And amountcre> 0
-
-            //            Thisform.SetAccount(lcAccBankID, lcAccBankNa, lcAccPDebID, lcAccPDebNa, amountcre)
-
-
-            //        Case(typeid = 2 Or typeid = 4) And amountdeb> 0
-
-            //            Thisform.SetAccount(lcAccPDebID, lcAccPDebNa, lcAccBankID, lcAccBankNa, amountdeb)
-
-
-            //        Case typeid = 3
-
-            //            Thisform.SetAccount(lcAccBankID, lcAccBankNa, lcAccPTraID, lcAccPTraNa, amountcre)
-
-
-
-            //        Case typeid = 6 And amountdeb> 0
-
-            //            Thisform.SetAccount(AccountID, accname, lcAccBankID, lcAccBankNa, amountdeb)
-
-
-            //        Case typeid = 7 And amountdeb> 0
-
-            //            Thisform.SetAccount(lcAccIvaBID, lcAccIvaBNa, lcAccBankID, lcAccBankNa, amountdeb)
-
-            //    Endcase
-            //Endscan
-            //Select C_ENTRIES
-            //Scan
-            //    Do Case
-            //        Case debe > haber And haber> 0
-
-            //            Replace debe With debe-haber,haber With 0
-
-            //        Case haber> debe And debe> 0
-
-            //            Replace haber With haber-debe,debe With 0
-
-            //    Endcase
-            //Endscan
         }
         private void AccEntry(string AccDebID, string AccDebName, string AccCreID, string AccCreName, decimal Amount, List<enTaxBook> oValBook)
         {
             int index = -1;
             for (int i = 0; i < oValBook.Count; i++)
             {
-                if (oValBook[i].AccountID == AccDebID)
+                if (oValBook[i].AccountID == AccDebID & oValBook[i].IsDebit==true)
                 {
                     index = i;
                     break;
@@ -1654,7 +1600,7 @@ namespace EdlERP.Finanzas
             index = -1;
             for (int i = 0; i < oValBook.Count; i++)
             {
-                if (oValBook[i].AccountID == AccCreID)
+                if (oValBook[i].AccountID == AccCreID & oValBook[i].IsDebit == false)
                 {
                     index = i;
                     break;
