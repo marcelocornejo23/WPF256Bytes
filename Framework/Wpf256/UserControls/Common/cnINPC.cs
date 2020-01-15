@@ -717,6 +717,7 @@ namespace Wpf256
                 {
                     _oEntCollection.RemoveAt(Index);
                     Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                    _oEntCollection.Clear();
                     Flag = true;
                 }
             }

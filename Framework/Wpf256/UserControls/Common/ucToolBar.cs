@@ -484,11 +484,17 @@ namespace Wpf256
                                 Flag = cnChild.ItemDelete(_ItemIndex);
                                 if (Flag)
                                 {
-                                    _ItemCount--;
-                                    if (_ItemIndex > _ItemCount - 1)
-                                        _ItemIndex = _ItemCount - 1;
-                                    if (_ItemCount > 0)
-                                        Flag = cnChild.ItemShow(_ItemIndex);
+                                    cnChild.QueryClose();
+                                    cnChild.FormAction = Wpf256.Forms.Action.Init;
+                                    _ItemCount = 0;
+                                    _ItemIndex = 0;
+                                    SetCtrEnabled(cnChild.FormAction, false);
+                                    SetBtnEnabled(cnChild.FormAction);
+                                    //_ItemCount--;
+                                    //if (_ItemIndex > _ItemCount - 1)
+                                    //    _ItemIndex = _ItemCount - 1;
+                                    //if (_ItemCount > 0)
+                                    //    Flag = cnChild.ItemShow(_ItemIndex);
                                 }
                             }
                         }

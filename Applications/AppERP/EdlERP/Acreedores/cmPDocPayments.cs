@@ -69,8 +69,11 @@ namespace EdlERP.Acreedores
             SetAccRel();
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
-                SetRetGanancias();
-                SetRetIngBrutos();
+                if (SumChecTTot + SumChecPTot + SumTranPTot + SumTaxesTot + SumCashsTot > 0)
+                {
+                    SetRetGanancias();
+                    SetRetIngBrutos();
+                }
                 AmountVar = CashsBook.Where(x => x.CashID == 0).Sum(x => x.Amount);
                 Amount = SumChecTTot + SumChecPTot + SumTranPTot + SumTaxesTot + SumCashsTot;
                 AmountDif = Amount - Invoices.Sum(x => x.AmountPag);
