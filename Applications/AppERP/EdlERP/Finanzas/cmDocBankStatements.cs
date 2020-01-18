@@ -1115,6 +1115,8 @@ namespace EdlERP.Finanzas
         public string AccPDebName = "";
         public string AccPTraID = "";
         public string AccPTraName = "";
+        public string AccPTreID = "";
+        public string AccPTreName = "";
         public decimal IvaTasa = 0;
         public decimal IdcTasa = 0;
         #endregion
@@ -1554,6 +1556,11 @@ namespace EdlERP.Finanzas
                             AccEntry(AccCheID, AccCheName, AccDeuID, AccDeuName, item.AmountDeb, oValBook);
                         break;
                     case 2:
+                        if (item.AmountCre > 0)
+                            AccEntry(AccDeuID, AccDeuName, AccPTreID, AccPTreName, item.AmountCre, oValBook);
+                        else
+                            AccEntry(AccPTreID, AccPTreName, AccDeuID, AccDeuName, item.AmountDeb, oValBook);
+                        break;
                     case 4:
                         if (item.AmountCre > 0)
                             AccEntry(AccDeuID, AccDeuName, AccPDebID, AccPDebName, item.AmountCre, oValBook);

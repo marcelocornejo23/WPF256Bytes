@@ -22,6 +22,8 @@ namespace EdlERP
         public string AccPCreName { get; set; }
         public string AccPTraID { get; set; }
         public string AccPTraName { get; set; }
+        public string AccPTreID { get; set; }
+        public string AccPTreName { get; set; }
         public int CurrencyID { get; set; }
         public string CurrencyName { get; set; }
         public string Currency { get; set; }
@@ -57,6 +59,8 @@ namespace EdlERP
         private string _accpcrename;
         private string _accptraid;
         private string _accptraname;
+        private string _accptreid;
+        private string _accptrename;
         private string _currencyname;
         private string _currency;
         private string _provcode;
@@ -188,6 +192,16 @@ namespace EdlERP
         {
             get { return _accptraname; }
             set { _accptraname = value; RaisePropertyChanged("AccPTraName"); }
+        }
+        public string AccPTreID
+        {
+            get { return _accptreid; }
+            set { _accptreid = value; RaisePropertyChanged("AccPTreID"); }
+        }
+        public string AccPTreName
+        {
+            get { return _accptrename; }
+            set { _accptrename = value; RaisePropertyChanged("AccPTreName"); }
         }
         public string CurrencyName
         {

@@ -18,6 +18,7 @@ CREATE TABLE [fin].[BankAccounts](
 	[AccPDebID] [acc].[AccountID] NOT NULL,
 	[AccPCreID] [acc].[AccountID] NOT NULL,
 	[AccPTraID] [acc].[AccountID] NOT NULL,
+	[AccPTreID] [acc].[AccountID] NOT NULL,
 	[Idc] [bit] NOT NULL default(0),
 	[SirCreb] [bit] NOT NULL default(0),
 	[Hsa] [tinyint] NOT NULL default(0),

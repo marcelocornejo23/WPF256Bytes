@@ -88,6 +88,8 @@ namespace AppERP
                 obj.AccPDebName = oBankAccount.AccPDebName;
                 obj.AccPTraID = oBankAccount.AccPTraID;
                 obj.AccPTraName = oBankAccount.AccPTraName;
+                obj.AccPTreID = oBankAccount.AccPTreID;
+                obj.AccPTreName = oBankAccount.AccPTreName;
                 obj.Idc = (bool)oBankAccount.Idc;
                 obj.CurrencyID = oBankAccount.CurrencyID;
                 btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
@@ -107,6 +109,8 @@ namespace AppERP
             obj.AccPDebName = oEntity.AccPDebName;
             obj.AccPTraID = oEntity.AccPTraID;
             obj.AccPTraName = oEntity.AccPTraName;
+            obj.AccPTreID = oEntity.AccPTreID;
+            obj.AccPTreName = oEntity.AccPTreName;
             obj.Idc = (bool)oEntity.Idc;
             obj.BankID = oEntity.BankID;
             obj.BankName = oEntity.Name;

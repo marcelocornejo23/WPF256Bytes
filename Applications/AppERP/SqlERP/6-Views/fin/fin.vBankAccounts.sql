@@ -17,6 +17,7 @@ As
 		a.accpdebid,AccPDebName=isnull(f.Name,''),
 		a.accpcreid,AccPCreName=isnull(g.Name,''),
 		a.accptraid,AccPTraName=isnull(h.Name,''),
+		a.accptreid,AccPTreName=isnull(i.Name,''),
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [fin].[BankAccounts] a
 		Left Outer Join [fin].[Currencies] b On a.currencyid=b.currencyid
@@ -26,4 +27,5 @@ As
 		Left Outer Join [acc].[Accounts] f On a.AccPDebID=f.AccountID
 		Left Outer Join [acc].[Accounts] g On a.AccPCreID=g.AccountID
 		Left Outer Join [acc].[Accounts] h On a.AccPTraID=h.AccountID
+		Left Outer Join [acc].[Accounts] i On a.AccPTreID=h.AccountID
 GO

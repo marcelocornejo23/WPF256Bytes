@@ -78,7 +78,8 @@ Begin
 			aliascbu,cbu,currencyid,currencyname,currency,
 			btypeid,btypename,accountid,accountname,
 			accpdebid,accpdebname,accpcreid,accpcrename,sircreb,
-			accptraid,accptraname,hsa,idc,upduser,upddate,creuser,credate' 
+			accptraid,accptraname,accptreid,accptrename,
+			hsa,idc,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -129,15 +130,15 @@ Begin
 			Insert Into [fin].[BankAccounts]
 				(Name,Active,CBU,AliasCBU,BankAccount,CurrencyID,
 					BTypeID,Hsa,Idc,SirCreb,CityID,
-					AccountID,AccPDebID,AccPCreID,AccPTraID,CreUser)
+					AccountID,AccPDebID,AccPCreID,AccPTraID,AccPTreID,CreUser)
 				Select Name,Active,CBU,AliasCBU,BankAccount,CurrencyID,
 					BTypeID,Hsa,Idc,SirCreb,CityID,
-					AccountID,AccPDebID,AccPCreID,AccPTraID,@UserLog
+					AccountID,AccPDebID,AccPCreID,AccPTraID,AccPTreID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,CBU char(22),AliasCBU char(20),
 					BankAccount char(15),Hsa tinyint,Idc bit,SirCreb bit,
 					CurrencyID tinyint,BTypeID tinyint,AccountID char(7),CityID int,
-					AccPDebID char(7),AccPCreID char(7),AccPTraID char(7))
+					AccPDebID char(7),AccPCreID char(7),AccPTraID char(7),AccPTreID char(7))
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Declare @EntityID int=(Select BankID 
 				From OpenXml (@iDoc,@XmlPath,2) With (BankID int))	
@@ -180,7 +181,7 @@ Begin
 					AliasCBU=x.AliasCBU,BankAccount=x.BankAccount,
 					CurrencyID=x.CurrencyID,BTypeID=x.BTypeID,
 					Hsa=x.Hsa,Idc=x.Idc,SirCreb=x.SirCreb,
-					CityID=x.CityID,
+					CityID=x.CityID,AccPTreID=x.AccPTreID,
 					AccountID=x.AccountID,AccPDebID=x.AccPDebID,
 					AccPCreID=x.AccPCreID,AccPTraID=x.AccPTraID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
@@ -188,7 +189,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (BankID int,Name varchar(50),Active bit,CBU char(22),
 					BankAccount char(15),Hsa tinyint,Idc bit,SirCreb bit,
-					CurrencyID tinyint,
+					CurrencyID tinyint,AccPTreID char(7),
 					BTypeID tinyint,AccountID char(7),CityID int,AliasCBU char(20),
 					AccPDebID char(7),AccPCreID char(7),AccPTraID char(7)) x
 				Where a.BankID=x.BankID	
@@ -234,7 +235,7 @@ Begin
 					AliasCBU=x.AliasCBU,BankAccount=x.BankAccount,
 					CurrencyID=x.CurrencyID,BTypeID=x.BTypeID,
 					Hsa=x.Hsa,Idc=x.Idc,SirCreb=x.SirCreb,
-					CityID=x.CityID,
+					CityID=x.CityID,AccPTreID=x.AccPTreID,
 					AccountID=x.AccountID,AccPDebID=x.AccPDebID,
 					AccPCreID=x.AccPCreID,AccPTraID=x.AccPTraID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
@@ -243,7 +244,7 @@ Begin
 					With (BankID int,Name varchar(50),Active bit,CBU char(22),
 					BankAccount char(15),Hsa tinyint,Idc bit,SirCreb bit,
 					CurrencyID tinyint,	BTypeID tinyint,AccountID char(7),
-					CityID int,AliasCBU char(20),
+					CityID int,AliasCBU char(20),AccPTreID char(7),
 					AccPDebID char(7),AccPCreID char(7),AccPTraID char(7)) x
 				Where a.BankID=x.BankID	
 			Set @Flag=@@Rowcount
@@ -384,12 +385,12 @@ Begin
 			PostalCode=isnull(b.PostalCode,''),
 			ProvCode=isnull(c.ProvCode,''),
 			Currency=isnull(d.Currency,''),
-			AccountID=a.AccPDebID,AccountName=isnull(e.Name,'')
+			AccountID=a.AccPTreID,AccountName=isnull(e.Name,'')
 			From [fin].[BankAccounts] a
 			Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 			Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
 			Left Outer Join [fin].[Currencies] d On d.CurrencyID=a.CurrencyID
-			Left Outer Join [acc].[Accounts] e On e.AccountID=a.AccPDebID
+			Left Outer Join [acc].[Accounts] e On e.AccountID=a.AccPTreID
 			Where (@BankID=0 or a.BankID=@BankID) and a.BTypeID in (1,2,3)
 	End Try
 	Begin Catch

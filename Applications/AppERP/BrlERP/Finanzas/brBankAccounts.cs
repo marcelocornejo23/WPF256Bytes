@@ -61,6 +61,8 @@ namespace BrlERP
                     oEntity.AccPCreName = dr["AccPCreName"].ToString().Trim();
                     oEntity.AccPTraID = dr["AccPTraID"].ToString().Trim();
                     oEntity.AccPTraName = dr["AccPTraName"].ToString().Trim();
+                    oEntity.AccPTreID = dr["AccPTreID"].ToString().Trim();
+                    oEntity.AccPTreName = dr["AccPTreName"].ToString().Trim();
                     oEntity.CurrencyID = Convert.ToInt32(dr["CurrencyID"].ToString());
                     oEntity.Hsa = Convert.ToInt32(dr["Hsa"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
@@ -120,6 +122,8 @@ namespace BrlERP
                     oEntity.AccPCreName = dr["AccPCreName"].ToString().Trim();
                     oEntity.AccPTraID = dr["AccPTraID"].ToString().Trim();
                     oEntity.AccPTraName = dr["AccPTraName"].ToString().Trim();
+                    oEntity.AccPTreID = dr["AccPTreID"].ToString().Trim();
+                    oEntity.AccPTreName = dr["AccPTreName"].ToString().Trim();
                     oEntity.CBU = dr["CBU"].ToString().Trim();
                     oEntity.AliasCBU = dr["AliasCBU"].ToString().Trim();
                     oEntity.BankAccount = dr["BankAccount"].ToString().Trim();
@@ -253,6 +257,8 @@ namespace BrlERP
                     oEntity.AccPCreName = dr["AccPCreName"].ToString().Trim();
                     oEntity.AccPTraID = dr["AccPTraID"].ToString().Trim();
                     oEntity.AccPTraName = dr["AccPTraName"].ToString().Trim();
+                    oEntity.AccPTreID = dr["AccPTreID"].ToString().Trim();
+                    oEntity.AccPTreName = dr["AccPTreName"].ToString().Trim();
                     oEntity.CBU = dr["CBU"].ToString().Trim();
                     oEntity.AliasCBU = dr["AliasCBU"].ToString().Trim();
                     oEntity.BankAccount = dr["BankAccount"].ToString().Trim();

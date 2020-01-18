@@ -34,7 +34,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>                        
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="BankID" 
                                 cntTabOrder="1" cntMargin="50,0,0,0"
@@ -123,6 +124,12 @@
                         valWidth="200"
                         cntIsRequired="true" cntMargin="50,0,0,0"
                         Style="{DynamicResource accAccountStyle}"/>
+                    <erp:ccCboAccounts Grid.Row="15" x:Name="AccPTreID" 
+                        Key="Transf. Emitidas:" cntTabOrder="12"
+                        valBinding="true" 
+                        valWidth="200"
+                        cntIsRequired="true" cntMargin="50,0,0,0"
+                        Style="{DynamicResource accAccountStyle}"/>                    
                 </Grid>                    
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab1" Header="Datos Adicionales" Width="230"
