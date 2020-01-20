@@ -1557,15 +1557,15 @@ namespace EdlERP.Finanzas
                         break;
                     case 2:
                         if (item.AmountCre > 0)
-                            AccEntry(AccDeuID, AccDeuName, AccPTreID, AccPTreName, item.AmountCre, oValBook);
-                        else
-                            AccEntry(AccPTreID, AccPTreName, AccDeuID, AccDeuName, item.AmountDeb, oValBook);
-                        break;
-                    case 4:
-                        if (item.AmountCre > 0)
                             AccEntry(AccDeuID, AccDeuName, AccPDebID, AccPDebName, item.AmountCre, oValBook);
                         else
                             AccEntry(AccPDebID, AccPDebName, AccDeuID, AccDeuName, item.AmountDeb, oValBook);
+                        break;
+                    case 4:
+                        if (item.AmountCre > 0)
+                            AccEntry(AccDeuID, AccDeuName, AccPTreID, AccPTreName, item.AmountCre, oValBook);
+                        else
+                            AccEntry(AccPTreID, AccPTreName, AccDeuID, AccDeuName, item.AmountDeb, oValBook);
                         break;
                     case 3:
                         AccEntry(AccDeuID, AccDeuName, AccPTraID, AccPTraName, item.AmountCre, oValBook);
