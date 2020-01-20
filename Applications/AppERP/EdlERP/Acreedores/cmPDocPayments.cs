@@ -69,7 +69,7 @@ namespace EdlERP.Acreedores
             SetAccRel();
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
-                if (SumChecTTot + SumChecPTot + SumTranPTot + SumTaxesTot + SumCashsTot > 0)
+                if (SumChecTTot + SumChecPTot + SumTranPTot + SumTaxesTot + SumCashsTot > 0 || SumAmountPag>0)
                 {
                     SetRetGanancias();
                     SetRetIngBrutos();
@@ -91,9 +91,14 @@ namespace EdlERP.Acreedores
                 SubDiaID = 2;
                 EntDate = DocDate;
                 EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 5) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(SupplierID, 5) + ") " + SupplierName;
-                if (DocTyp != "" & Amount != 0)
+                if (DocTyp != "")
                 {
-                    SetEntry(DocTyp, Amount, 0, null, ValEntry());
+                    if (Amount != 0)
+                        SetEntry(DocTyp, Amount, 0, null, ValEntry());
+                    else
+                    {
+                        EntriesDetail.Clear();
+                    }
                 }
             }
         }
