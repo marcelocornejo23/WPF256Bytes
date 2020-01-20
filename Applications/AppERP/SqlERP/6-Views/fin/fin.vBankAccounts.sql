@@ -27,5 +27,5 @@ As
 		Left Outer Join [acc].[Accounts] f On a.AccPDebID=f.AccountID
 		Left Outer Join [acc].[Accounts] g On a.AccPCreID=g.AccountID
 		Left Outer Join [acc].[Accounts] h On a.AccPTraID=h.AccountID
-		Left Outer Join [acc].[Accounts] i On a.AccPTreID=h.AccountID
+		Left Outer Join [acc].[Accounts] i On a.AccPTreID=i.AccountID
 GO
