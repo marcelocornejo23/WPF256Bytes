@@ -241,7 +241,7 @@ namespace DalERP.Finanzas
         #endregion
 
         #region GetChecT
-        public DataTable GetChecT(int BankID, int CityID, 
+        public DataTable GetChecT(string Doc, int BankID, int CityID, 
             string CheckNum, int CurrencyID, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -251,6 +251,7 @@ namespace DalERP.Finanzas
                 SqlCommand oCmd = new SqlCommand("[fin].[uspGetCheckTBook]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("Doc", SqlDbType.Char,2).Value = Doc;
                 oCmd.Parameters.Add("BankID", SqlDbType.Int).Value = BankID;
                 oCmd.Parameters.Add("CityID", SqlDbType.Int).Value = CityID;
                 oCmd.Parameters.Add("CheckNum", SqlDbType.Char, 8).Value = CheckNum;

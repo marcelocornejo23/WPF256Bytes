@@ -322,7 +322,7 @@ namespace AppERP
                     {
                         obj.Detail[dtgParent.SelectedIndex].CustomerID = obj.CustomerID;
                         BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
-                        EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(obj.Detail[dtgParent.SelectedIndex].BankID,
+                        EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(obj.DocTyp, obj.Detail[dtgParent.SelectedIndex].BankID,
                             obj.Detail[dtgParent.SelectedIndex].CityID,
                             obj.Detail[dtgParent.SelectedIndex].CheckNum,
                             obj.Detail[dtgParent.SelectedIndex].CurrencyID,

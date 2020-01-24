@@ -78,16 +78,31 @@ namespace AppERP
                             objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = false;
                             objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = "";
                             BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
-                            EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(objDoc.ChecTBook[dtgDetail.SelectedIndex].BankID,
+                            EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(objDoc.DocTyp, objDoc.ChecTBook[dtgDetail.SelectedIndex].BankID,
                                 objDoc.ChecTBook[dtgDetail.SelectedIndex].CityID,
                                 objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckNum,
                                 objDoc.ChecTBook[dtgDetail.SelectedIndex].CurrencyID,
                                 Wpf256.bcApplication._UserLog);
-                            if (!String.IsNullOrEmpty(oChe.CheckNum))
+                            if (objDoc.DocTyp == "OP" || objDoc.DocTyp == "PG" || objDoc.DocTyp == "DP")
                             {
-                                objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = true;
-                                objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
-                                //dtgDetail.ValidErrorMsg = "ESTE CHEQUE YA FUE REGISTRADO EN EL COMPROBANTE " + oChe.MsgInvalid;
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].TBankID = oChe.TBankID;
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckNum = oChe.CheckNum;
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckDate = oChe.CheckDate;
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].Amount= oChe.Amount;
+                                if (!String.IsNullOrEmpty(oChe.MsgInvalid))
+                                {
+                                    objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = true;
+                                    objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                                }
+                            }
+                            else
+                            {
+                                if (!String.IsNullOrEmpty(oChe.CheckNum))
+                                {
+                                    objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = true;
+                                    objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                                    //dtgDetail.ValidErrorMsg = "ESTE CHEQUE YA FUE REGISTRADO EN EL COMPROBANTE " + oChe.MsgInvalid;
+                                }
                             }
                         }
                     }
@@ -119,15 +134,30 @@ namespace AppERP
                             objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = false;
                             objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = "";
                             BrlERP.Finanzas.brFincBase oBiz = new BrlERP.Finanzas.brFincBase();
-                            EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(objDoc.ChecTBook[dtgDetail.SelectedIndex].BankID,
+                            EdlERP.Finanzas.dgChecTBook oChe = oBiz.GetChecT(objDoc.DocTyp, objDoc.ChecTBook[dtgDetail.SelectedIndex].BankID,
                                 objDoc.ChecTBook[dtgDetail.SelectedIndex].CityID,
                                 objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckNum,
                                 objDoc.ChecTBook[dtgDetail.SelectedIndex].CurrencyID,
                                 Wpf256.bcApplication._UserLog);
-                            if (!String.IsNullOrEmpty(oChe.CheckNum))
+                            if (objDoc.DocTyp == "OP" || objDoc.DocTyp == "PG" || objDoc.DocTyp == "DP")
                             {
-                                objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = true;
-                                objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].TBankID = oChe.TBankID;
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckNum = oChe.CheckNum;
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].CheckDate = oChe.CheckDate;
+                                objDoc.ChecTBook[dtgDetail.SelectedIndex].Amount = oChe.Amount;
+                                if (!String.IsNullOrEmpty(oChe.MsgInvalid))
+                                {
+                                    objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = true;
+                                    objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                                }
+                            }
+                            else
+                            {
+                                if (!String.IsNullOrEmpty(oChe.CheckNum))
+                                {
+                                    objDoc.ChecTBook[dtgDetail.SelectedIndex].IsInvalid = true;
+                                    objDoc.ChecTBook[dtgDetail.SelectedIndex].MsgInvalid = oChe.MsgInvalid;
+                                }
                             }
                         }
                     }

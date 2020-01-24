@@ -132,7 +132,7 @@ GO
 
 Create Procedure [fin].[uspGetCheckTBook] 
 (
-	@BankID int,@CityID int,
+	@Doc char(2),@BankID int,@CityID int,
 	@CheckNum char(8),@CurrencyID int,
 	@UserLog varchar(20)
 )	
@@ -146,7 +146,7 @@ Begin
 			a.CheckNum,a.CheckDate,a.Amount,a.Hsa,a.Own,
 			a.AccountID,a.AccountName,
 			a.CurrencyID,a.Currency,a.CurrencyName,
-			MsgInvalid=DocI,
+			MsgInvalid=case when @Doc='OP' or @Doc='DP' or @Doc='PG' then DocO else DocI end,
 			CustomerID=case when isnull(f.CustomerID,0)=0 
 				then a.CustomerID else f.CustomerID end
 			From [fin].[vCheckTBook] a

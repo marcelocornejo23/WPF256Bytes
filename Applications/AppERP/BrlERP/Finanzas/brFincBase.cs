@@ -194,14 +194,14 @@ namespace BrlERP.Finanzas
         #endregion
 
         #region GetChecT
-        public EdlERP.Finanzas.dgChecTBook GetChecT(int BankID, int CityID, string CheckNum, int CurrencyID, string UserLog)
+        public EdlERP.Finanzas.dgChecTBook GetChecT(string Doc, int BankID, int CityID, string CheckNum, int CurrencyID, string UserLog)
         {
             EdlERP.Finanzas.dgChecTBook oEntity = new EdlERP.Finanzas.dgChecTBook();
             DalERP.Finanzas.daFincBase oDal = new DalERP.Finanzas.daFincBase();
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgChecTBook>();
-                DataTable dt = oDal.GetChecT(BankID, CityID, CheckNum, CurrencyID, UserLog);
+                DataTable dt = oDal.GetChecT(Doc, BankID, CityID, CheckNum, CurrencyID, UserLog);
                 if(dt.Rows.Count>0)
                 {
                     DataRow dr = dt.Rows[0];
