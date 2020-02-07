@@ -47,6 +47,7 @@
   <ItemGroup>
     <Compile Include="ClipperSql.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="daUpdDBF.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\Framework\Bdl256\Bdl256.csproj">

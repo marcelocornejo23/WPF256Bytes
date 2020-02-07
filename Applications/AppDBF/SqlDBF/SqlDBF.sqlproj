@@ -67,6 +67,8 @@
     <Folder Include="4-DBF-Sp" />
     <Folder Include="9-Data" />
     <Folder Include="5-Triggers" />
+    <Folder Include="7-UpdDBF" />
+    <Folder Include="8-UpdSQL" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.01.db.sql" />
@@ -110,6 +112,7 @@
     <None Include="5-Triggers\tr.Contabilidad.sql" />
     <None Include="5-Triggers\tr.ProveedoresRUP.sql" />
     <None Include="5-Triggers\tr.Proveedores.sql" />
+    <None Include="7-UpdDBF\01-GetValoresPendientes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.02.db.sql" />

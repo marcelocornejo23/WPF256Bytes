@@ -215,16 +215,13 @@ namespace SrvDBF
             string Errors = "";
             try
             {
-                Errors += ClipperToSql("ASPBOS", "[dbf].[uspUpdproASPBOS]");
+                //Errors += ClipperToSql("ASPBOS", "[dbf].[uspUpdproASPBOS]");
                 //Errors += ClipperToSql("PROBOS", "[dbf].[uspUpdproPROBOS]");
                 //Errors += ClipperToSql("RUPBOS", "[dbf].[uspUpdproRUPBOS]");
-                Errors += ClipperToSql("CTPBOS", "[dbf].[uspUpdproCTPBOS]");
-
+                //Errors += ClipperToSql("CTPBOS", "[dbf].[uspUpdproCTPBOS]");
                 Errors += ClipperToSql("ASCBOS", "[dbf].[uspUpdcliASCBOS]");
                 Errors += ClipperToSql("CTCBOS", "[dbf].[uspUpdcliCTCBOS]");
-
                 //Errors += ClipperToSql("CHEBOS", "[dbf].[uspUpdfinCHEBOS]");
-
                 //Errors += ClipperToSql("VENBOS", "[dbf].[uspUpdvenVENBOS]");
                 //Errors += ClipperToSql("CLIBOS", "[dbf].[uspUpdcliCLIBOS]");
                 //Errors += ClipperToSql("RUBBOS", "[dbf].[uspUpdcliRUBBOS]");
@@ -255,6 +252,7 @@ namespace SrvDBF
         }
         #endregion
 
+        #region GetDBFPath
         public static string GetDBFPath()
         {
             string sqlconstr = "";
@@ -265,5 +263,6 @@ namespace SrvDBF
                 sqlconstr = System.Configuration.ConfigurationManager.AppSettings["DBFPath"];
             return sqlconstr;
         }
+        #endregion
     }
 }
