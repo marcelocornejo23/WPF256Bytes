@@ -42,12 +42,14 @@ namespace UpdDBF
                 BrlDBF.brUpdDBF oBrl = new BrlDBF.brUpdDBF();
 
                 Errors += oBrl.UpdCliBos(PathDBF, _UserLog);
+                Errors += oBrl.UpdSqlBos(PathDBF, _UserLog);
+                Errors += oBrl.UpdRecBos(PathDBF, _UserLog);
 
-                ProcessStartInfo oDos = new ProcessStartInfo();
-                oDos.UseShellExecute = true;
-                oDos.FileName = "CSQLCLIP.EXE";
-                oDos.WorkingDirectory = PathDBF;
-                System.Diagnostics.Process.Start(oDos);
+                //ProcessStartInfo oDos = new ProcessStartInfo();
+                //oDos.UseShellExecute = true;
+                //oDos.FileName = "CSQLCLIP.EXE";
+                //oDos.WorkingDirectory = PathDBF;
+                //System.Diagnostics.Process.Start(oDos);
 
                 #region Notificar Log Sin Novedades
                 SrvLog.Msg = String.IsNullOrEmpty(Errors) ? Result : "PROCESO EJECUTADO CON ERRORES" + Environment.NewLine + Environment.NewLine + Errors;

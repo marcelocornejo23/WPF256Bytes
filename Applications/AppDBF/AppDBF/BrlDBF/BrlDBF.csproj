@@ -53,6 +53,10 @@
       <Project>{c7219317-b07a-405c-9d6f-459c9958e447}</Project>
       <Name>Bdl256</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\..\..\Framework\Brl256\Brl256.csproj">
+      <Project>{ef3e80d6-7431-4248-9ac6-1e4d29d64f9c}</Project>
+      <Name>Brl256</Name>
+    </ProjectReference>
     <ProjectReference Include="..\DalDBF\DalDBF.csproj">
       <Project>{13042762-3843-4bd9-898f-6b079762b3b4}</Project>
       <Name>DalDBF</Name>
