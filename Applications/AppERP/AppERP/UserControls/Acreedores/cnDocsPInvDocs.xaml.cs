@@ -57,6 +57,19 @@ namespace AppERP
                 def.CaiExp = new DateTime(2001, 01, 01);
                 _oNewContext = def;
             }
+            else
+            {
+                if(FormAction == Wpf256.Forms.Action.Update)
+                {
+                    EdlERP.Acreedores.cmDocInvDocs obj = (EdlERP.Acreedores.cmDocInvDocs)_oEntContext;
+                    #region Impuestos
+                    if (obj.SupplierID != 0)
+                    {
+                        SetTaxes(obj);
+                    }
+                    #endregion
+                }
+            }
         }
         #endregion
 
@@ -65,7 +78,7 @@ namespace AppERP
         {
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
             EdlERP.Acreedores.cmDocInvDocs obj = (EdlERP.Acreedores.cmDocInvDocs)_oEntContext;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 if (oSupplier.Name != null)
                 {
@@ -212,6 +225,13 @@ namespace AppERP
             }
             else
             {
+                if (FormAction == Wpf256.Forms.Action.Update)
+                {
+                    if(obj.Taxes.Count==0)
+                    {
+                        obj.Taxes = _Taxes;
+                    }
+                }
                 List<EdlERP.enTaxBook> _TaxBook = new List<EdlERP.enTaxBook>();
                 _TaxBook.AddRange(obj.TaxBook);
                 obj.TaxBook.Clear();

@@ -303,7 +303,7 @@ namespace BrlDRO.Deudores
                 BrlERP.brVarParams oPar = new BrlERP.brVarParams();
                 List<EdlERP.cmVarParams> ColVarParams = oPar.GetVarParams("Clipper", UserLog);
                 string Path = ColVarParams.Where(x => x.ParamName == "PathData").First().ParamValue.ToString();
-                string SQLDBF = Path + "SQLBOS";
+                string SQLDBF = Path + "SQLCTCBOS";
                 string sBase = SQLDBF;
                 string CMDDelete = "DELETE FROM " + SQLDBF;
                 string CMDBase = "INSERT INTO " + SQLDBF + " (CODCLI,DOCTIP,DOCPTO,DOCNUM,DOCFEC,IMPTOT,IMPPIB,TMPNUM,CANTIP,CANNUM,CANFEC,NOTDES,RETVAL) VALUES (";
