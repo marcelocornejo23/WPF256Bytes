@@ -132,7 +132,7 @@ namespace BrlDRO.Deudores
                 BrlERP.brVarParams oPar = new BrlERP.brVarParams();
                 List<EdlERP.cmVarParams> ColVarParams = oPar.GetVarParams("Clipper", UserLog);
                 string Path = ColVarParams.Where(x => x.ParamName == "PathData").First().ParamValue.ToString();
-                string SQLDBF = Path + "SQLRECBOS";
+                string SQLDBF = Path + "SQLREC";
                 string sBase = SQLDBF;
                 string CMDBase = "INSERT INTO " + SQLDBF + " (RECIBO,CODCLI,CODCLID,DOCTIPD,DOCPTOD,DOCNUMD,CODCLIC,DOCTIPC,DOCPTOC,DOCNUMC,IMPPAG,DOCID,DOCIDD,DOCIDC,RETVAL) VALUES (";
                 string sConn = "Driver={Microsoft dBASE Driver (*.dbf)};DriverID=277;Dbq=" +
@@ -187,7 +187,7 @@ namespace BrlDRO.Deudores
                 BrlERP.brVarParams oPar = new BrlERP.brVarParams();
                 List<EdlERP.cmVarParams> ColVarParams = oPar.GetVarParams("Clipper", UserLog);
                 string Path = ColVarParams.Where(x => x.ParamName == "PathData").First().ParamValue.ToString();
-                string SQLDBF = Path + "SQLRECBOS";
+                string SQLDBF = Path + "SQLREC";
                 string sBase = SQLDBF;
                 string CMDDelete = "DELETE FROM " + SQLDBF + " WHERE RETVAL=1";
                 string sConn = "Driver={Microsoft dBASE Driver (*.dbf)};DriverID=277;Dbq=" +
