@@ -16,7 +16,7 @@ namespace DalDBF
             DataTable dt = new DataTable();
             try
             {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetSRVBDConnectionString());
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
                 SqlCommand oCmd = new SqlCommand("[dbf].[uspGetClientesValoresPend]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
@@ -54,7 +54,7 @@ namespace DalDBF
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetDocsInvClipper]", oCon);
+                SqlCommand oCmd = new SqlCommand("[dbf].[uspGetDocsInvClipper]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@Condition", SqlDbType.VarChar, 8000).Value = Condition;
@@ -92,7 +92,7 @@ namespace DalDBF
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspUpdInvoicesPago]", oCon);
+                SqlCommand oCmd = new SqlCommand("[dbf].[uspUpdInvoicesPago]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
@@ -134,7 +134,7 @@ namespace DalDBF
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetInvoicesPago]", oCon);
+                SqlCommand oCmd = new SqlCommand("[dbf].[uspGetInvoicesPago]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

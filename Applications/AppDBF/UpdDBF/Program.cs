@@ -41,8 +41,8 @@ namespace UpdDBF
                 string PathDBF = GetDBFPath();
                 BrlDBF.brUpdDBF oBrl = new BrlDBF.brUpdDBF();
 
-                Errors += oBrl.UpdCliBos(PathDBF, _UserLog);
-                Errors += oBrl.UpdSqlBos(PathDBF, _UserLog);
+                //Errors += oBrl.UpdCliBos(PathDBF, _UserLog);
+                //Errors += oBrl.UpdCtcBos(PathDBF, _UserLog);
                 Errors += oBrl.UpdRecBos(PathDBF, _UserLog);
 
                 //ProcessStartInfo oDos = new ProcessStartInfo();

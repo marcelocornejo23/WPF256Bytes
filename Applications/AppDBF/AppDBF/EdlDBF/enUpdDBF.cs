@@ -15,7 +15,9 @@ namespace EdlDBF
     #region enDocNCClipper
     public class enDocNCClipper 
     {
+        public int DocID;
         public int CustomerID;
+        public string DocLet;
         public string Doc;
         public int DocPto;
         public int DocNum;

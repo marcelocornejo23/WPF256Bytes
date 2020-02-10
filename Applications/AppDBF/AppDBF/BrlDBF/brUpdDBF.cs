@@ -15,7 +15,7 @@ namespace BrlDBF
             string RetVal = "";
             try
             {
-                string SQLDBF = Path + "SQLCLIBOS";
+                string SQLDBF = Path + "SQLCLI";
                 string sBase = SQLDBF;
 
                 #region GetDataFromSQL
@@ -36,26 +36,43 @@ namespace BrlDBF
                 string CMDBase = "INSERT INTO " + SQLDBF + " (COD,CRV) VALUES (";
                 string sConn = "Driver={Microsoft dBASE Driver (*.dbf)};DriverID=277;Dbq=" +
                     System.IO.Path.GetDirectoryName(sBase);
-                using (System.Data.Odbc.OdbcConnection dbConn = new System.Data.Odbc.OdbcConnection(sConn))
+                string dbCmd = "";
+                int codini = 0;
+                int codend = 500;
+                for (int i = 0; i < 10; i++)
                 {
-                    try
+                    using (System.Data.Odbc.OdbcConnection dbConn = new System.Data.Odbc.OdbcConnection(sConn))
                     {
-                        dbConn.Open();
-                        System.Data.Odbc.OdbcCommand oDel = new System.Data.Odbc.OdbcCommand(CMDDelete, dbConn);
-                        oDel.ExecuteNonQuery();
-                        foreach (EdlDBF.enUpdCliBos item in oCollection)
+                        try
                         {
-                            string dbCmd = CMDBase +
-                                item.COD.ToString() + "," +
-                                item.CRV.ToString().Replace(",", ".") + ")";
-                            System.Data.Odbc.OdbcCommand oCmd = new System.Data.Odbc.OdbcCommand(dbCmd, dbConn);
-                            oCmd.ExecuteNonQuery();
+                            if (codend == 500)
+                            {
+                                dbConn.Open();
+                                System.Data.Odbc.OdbcCommand oDel = new System.Data.Odbc.OdbcCommand(CMDDelete, dbConn);
+                                oDel.ExecuteNonQuery();
+                                dbConn.Close();
+                            }
+
+                            dbConn.Open();
+                            foreach (EdlDBF.enUpdCliBos item in oCollection)
+                            {
+                                if (item.COD >= codini & item.COD < codend)
+                                {
+                                    dbCmd = CMDBase +
+                                        item.COD.ToString() + "," +
+                                        item.CRV.ToString().Replace(",", ".") + ")";
+                                    System.Data.Odbc.OdbcCommand oCmd = new System.Data.Odbc.OdbcCommand(dbCmd, dbConn);
+                                    oCmd.ExecuteNonQuery();
+                                }
+                            }
+                            dbConn.Close();
+                            codini += 500;
+                            codend += 500;
                         }
-                        dbConn.Close();
-                    }
-                    catch (Exception ex)
-                    {
-                        throw ex;
+                        catch (Exception ex)
+                        {
+                            throw ex;
+                        }
                     }
                 }
                 #endregion
@@ -68,8 +85,8 @@ namespace BrlDBF
         }
         #endregion
 
-        #region UpdSqlBos
-        public string UpdSqlBos(string Path, string UserLog)
+        #region UpdCtcBos
+        public string UpdCtcBos(string Path, string UserLog)
         {
             string RetVal = "";
             DateTime DateIni = DateTime.ParseExact("20181031", "yyyyMMdd", null);
@@ -79,28 +96,40 @@ namespace BrlDBF
             DalDBF.daUpdDBF oDal = new DalDBF.daUpdDBF();
             try
             {
-                string SQLDBF = Path + "SQLCTCBOS";
+                string SQLDBF = Path + "SQLCTC";
                 string sBase = SQLDBF;
 
                 #region GetData
                 string Condition = "DocDate>='" + Bdl256.fnHelper.DateToYYYYMMDD(DateIni)
                     + "' and DocDate<dateadd(dd,1,'" + Bdl256.fnHelper.DateToYYYYMMDD(DateEnd) + "')";
-                DataTable dt = oDal.GetDocsInvClipper(Condition, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDBF.enDocNCClipper oEntity = new EdlDBF.enDocNCClipper();
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
-                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
-                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
-                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    oEntity.AmountPIBr = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPIBr"]);
-                    oEntity.StdDoc = dr["StdDoc"].ToString().Trim();
-                    oEntity.TmpNum = Bdl256.fnHelper.ConvertToInt32(dr["TmpNum"]);
-                    oCollection.Add(oEntity);
-                }
+                GetInvoices(oCollection, Condition, UserLog);
                 #endregion
+
+                List<EdlDBF.enDocClipper> Invoices = GetDocClipper(Path, Bdl256.fnHelper.DateToMM_DD_YYYY(DateIni),
+                    Bdl256.fnHelper.DateToMM_DD_YYYY(DateEnd), UserLog);
+                Condition = "";
+                foreach (EdlDBF.enDocNCClipper item in oCollection)
+                {
+                    bool IsFound = false;
+                    foreach (EdlDBF.enDocClipper clip in Invoices)
+                    {
+                        if (item.CustomerID == clip.CustomerID & item.Doc == clip.Doc & item.DocLet == clip.DocLet & item.DocPto == clip.DocPto & item.DocNum == clip.DocNum)
+                        {
+                            IsFound = true;
+                            break;
+                        }
+                    }
+                    if (!IsFound)
+                    {
+                        Condition += item.DocID.ToString().Trim() + ",";
+                    }
+                }
+                if (!String.IsNullOrEmpty(Condition))
+                {
+                    Condition = "DocID In (" + Condition.Substring(0, Condition.Length - 1) + ")";
+                }
+                GetInvoices(oCollection, Condition, UserLog);
+
 
                 #region SetCollection
                 foreach (EdlDBF.enDocNCClipper item in oCollection)
@@ -181,6 +210,91 @@ namespace BrlDBF
             }
             return RetVal;
         }
+
+        #region GetInvoices
+        private void GetInvoices(List<EdlDBF.enDocNCClipper> oEntities, string Condition, string UserLog)
+        {
+            try
+            {
+                oEntities.Clear();
+                DalDBF.daUpdDBF oDal = new DalDBF.daUpdDBF();
+                DataTable dt = oDal.GetDocsInvClipper(Condition, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDBF.enDocNCClipper oEntity = new EdlDBF.enDocNCClipper();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
+                    oEntity.Doc = dr["Doc"].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.AmountPIBr = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPIBr"]);
+                    oEntity.StdDoc = dr["StdDoc"].ToString().Trim();
+                    oEntity.TmpNum = Bdl256.fnHelper.ConvertToInt32(dr["TmpNum"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+        #region GetDocClipper
+        private List<EdlDBF.enDocClipper> GetDocClipper(string Path, string DateIni, string DateEnd, string UserLog)
+        {
+            List<EdlDBF.enDocClipper> Invoices = new List<EdlDBF.enDocClipper>();
+            try
+            {
+                string CTC = Path + "CTCBOS";
+                string CLI = Path + "CLIBOS";
+                string sBase = CTC;
+                string sSelect = "";
+                sSelect = "SELECT a.com,a.suc,a.nro,a.fec,a.cod,a.imp,a.tmp " +
+                    "FROM " + CTC + " a " +
+                    "WHERE a.Com<>'RE' and fec>=#" + DateIni + "# and fec<=#" + DateEnd + "#";
+
+                string sConn = "Driver={Microsoft dBASE Driver (*.dbf)};DriverID=277;Dbq=" +
+                    System.IO.Path.GetDirectoryName(sBase);
+
+                using (System.Data.Odbc.OdbcConnection dbConn = new System.Data.Odbc.OdbcConnection(sConn))
+                {
+                    try
+                    {
+                        dbConn.Open();
+                        System.Data.Odbc.OdbcDataAdapter da = new System.Data.Odbc.OdbcDataAdapter(sSelect, dbConn);
+                        DataTable dt = new DataTable();
+                        da.Fill(dt);
+                        foreach (DataRow dr in dt.Rows)
+                        {
+                            EdlDBF.enDocClipper Invoice = new EdlDBF.enDocClipper();
+                            Invoice.DocLet = "C";
+                            Invoice.Doc = dr["COM"].ToString().Trim();
+                            Invoice.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["SUC"]);
+                            Invoice.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["NRO"]);
+                            Invoice.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["FEC"]);
+                            Invoice.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["COD"]);
+                            Invoice.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["IMP"]);
+                            Invoice.TmpNum = Bdl256.fnHelper.ConvertToInt32(dr["TMP"]);
+                            Invoices.Add(Invoice);
+                        }
+                        dbConn.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        throw ex;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Invoices;
+        }
+        #endregion        
         #endregion
 
         #region UpdRecBos
@@ -189,7 +303,7 @@ namespace BrlDBF
             string RetVal = "";
             try
             {
-                string SQLDBF = Path + "SQLRECBOS";
+                string SQLDBF = Path + "SQLREC";
                 string sBase = SQLDBF;
                 List<EdlDBF.enSQLREClipper> oSQLClip = new List<EdlDBF.enSQLREClipper>();
 
@@ -259,10 +373,6 @@ namespace BrlDBF
                 catch (Exception ex)
                 {
                     throw ex;
-                }
-                finally
-                {
-                    oDal = null;
                 }
                 #endregion
 
