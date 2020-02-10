@@ -158,7 +158,7 @@ namespace AppDRO
                 {
                     ProcessStartInfo oDos = new ProcessStartInfo();
                     oDos.UseShellExecute = true;
-                    oDos.FileName = "CSQLCLIP.EXE";
+                    oDos.FileName = "CSQLCTC.EXE";
                     oDos.WorkingDirectory = Path;
                     System.Diagnostics.Process.Start(oDos);
                 }

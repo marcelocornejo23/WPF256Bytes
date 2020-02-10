@@ -82,7 +82,7 @@ namespace BrlDRO.Deudores
                 BrlERP.brVarParams oPar = new BrlERP.brVarParams();
                 List<EdlERP.cmVarParams> ColVarParams = oPar.GetVarParams("Clipper", UserLog);
                 string Path = ColVarParams.Where(x => x.ParamName == "PathData").First().ParamValue.ToString();
-                string CTC = Path + "SQLREBOS";
+                string CTC = Path + "SQLREC";
                 string sBase = CTC;
                 string sSelect = "";
                 sSelect = "SELECT * FROM " + CTC + " WHERE RETVAL=1";
