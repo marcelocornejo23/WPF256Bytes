@@ -41,16 +41,18 @@ namespace UpdDBF
                 string PathDBF = GetDBFPath();
                 BrlDBF.brUpdDBF oBrl = new BrlDBF.brUpdDBF();
 
-                //Errors += oBrl.UpdCliBos(PathDBF, _UserLog);
-                //Errors += oBrl.UpdCtcBos(PathDBF, _UserLog);
+                Errors += oBrl.UpdCliBos(PathDBF, _UserLog);
+                Errors += oBrl.UpdCtcBos(PathDBF, _UserLog);
                 Errors += oBrl.UpdRecBos(PathDBF, _UserLog);
 
-                //ProcessStartInfo oDos = new ProcessStartInfo();
-                //oDos.UseShellExecute = true;
-                //oDos.FileName = "CSQLCLIP.EXE";
-                //oDos.WorkingDirectory = PathDBF;
-                //System.Diagnostics.Process.Start(oDos);
-
+                if (!Service.Testing)
+                {
+                    ProcessStartInfo oDos = new ProcessStartInfo();
+                    oDos.UseShellExecute = true;
+                    oDos.FileName = "CSQLUPD.EXE";
+                    oDos.WorkingDirectory = System.Configuration.ConfigurationManager.AppSettings.Get("SRVPath");
+                    System.Diagnostics.Process.Start(oDos);
+                }
                 #region Notificar Log Sin Novedades
                 SrvLog.Msg = String.IsNullOrEmpty(Errors) ? Result : "PROCESO EJECUTADO CON ERRORES" + Environment.NewLine + Environment.NewLine + Errors;
                 SrvLog.Response = "";
