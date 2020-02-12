@@ -127,9 +127,12 @@ namespace BrlDBF
                 if (!String.IsNullOrEmpty(Condition))
                 {
                     Condition = "DocID In (" + Condition.Substring(0, Condition.Length - 1) + ")";
+                    GetInvoices(oCollection, Condition, UserLog);
                 }
-                GetInvoices(oCollection, Condition, UserLog);
-
+                else
+                {
+                    oCollection.Clear();
+                }
 
                 #region SetCollection
                 foreach (EdlDBF.enDocNCClipper item in oCollection)
