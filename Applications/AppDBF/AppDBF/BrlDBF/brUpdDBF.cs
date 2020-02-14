@@ -89,7 +89,8 @@ namespace BrlDBF
         public string UpdCtcBos(string Path, string UserLog)
         {
             string RetVal = "";
-            DateTime DateIni = DateTime.ParseExact("20181031", "yyyyMMdd", null);
+            //DateTime DateIni = DateTime.ParseExact("20181031", "yyyyMMdd", null);
+            DateTime DateIni = DateTime.ParseExact("20200101", "yyyyMMdd", null);
             DateTime DateEnd = DateTime.Now;
             List<EdlDBF.enSQLClipper> oSQLClip = new List<EdlDBF.enSQLClipper>();
             List<EdlDBF.enDocNCClipper> oCollection = new List<EdlDBF.enDocNCClipper>();
