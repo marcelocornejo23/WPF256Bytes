@@ -45,6 +45,10 @@ namespace UpdDBF
                 Errors += oBrl.UpdCtcBos(PathDBF, _UserLog);
                 Errors += oBrl.UpdRecBos(PathDBF, _UserLog);
 
+                BrlDBF.brUpdSQL oBrs = new BrlDBF.brUpdSQL();
+                Errors += oBrs.UpdCliSql(PathDBF, _UserLog);
+                Errors += oBrs.UpdFinSql(PathDBF, _UserLog);
+
                 if (!Service.Testing)
                 {
                     ProcessStartInfo oDos = new ProcessStartInfo();

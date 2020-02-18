@@ -20,6 +20,7 @@ Begin
 				Where a.DocIDO=0 and a.StdID<>'R'
 					and b.DocID is not null
 				Group By b.CustomerID) b On a.CustomerID=b.CustomerID
+			Where isnull(b.Amount,0)>0
 	End Try
 	Begin Catch
 		Set @Flag=-1
