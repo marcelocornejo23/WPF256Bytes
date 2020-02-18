@@ -115,12 +115,14 @@ Begin
 	Begin Try
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
-			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
+			FinDate=case when b.FinDate is null then a.ExpDate else b.FinDate end,
+			TolDate=dateadd(dd,d.DaysTol,case when b.FinDate is null then a.ExpDate else b.FinDate end),
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [dbo].[Parameters] d On d.ParameterID=1
 		Where a.CustomerID=@CustomerID
 			and substring(a.Doc,3,1)<>'X'
 			and substring(a.Doc,1,2) In ('FC','ND')
@@ -128,7 +130,7 @@ Begin
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
-			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
+			FinDate=a.ExpDate,TolDate=a.ExpDate,
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [sal].[Accounts] a
@@ -141,11 +143,14 @@ Begin
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
-			FinDate=a.ExpDate,DiscFinc=0,
+			FinDate=a.ExpDate,
+			TolDate=dateadd(dd,d.DaysTol,a.ExpDate),
+			DiscFinc=0,
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[AdjustmentsAcc] b On a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On a.CustomerID=c.CustomerID
+		Left Outer Join [dbo].[Parameters] d On d.ParameterID=1
 		Where a.CustomerID=@CustomerID
 			and substring(a.Doc,3,1)='X' 
 			and substring(a.Doc,1,2) In ('FC','ND')
@@ -153,7 +158,7 @@ Begin
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
-			FinDate=a.ExpDate,DiscFinc=0,
+			FinDate=a.ExpDate,TolDate=a.ExpDate,DiscFinc=0,
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[AdjustmentsAcc] b On b.Doc='NC' and a.DocID=b.DocID
@@ -165,7 +170,7 @@ Begin
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
 			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
-			FinDate='19000101',	DiscFinc=0,
+			FinDate=a.ExpDate,TolDate=a.ExpDate,DiscFinc=0,
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[Payments] b On a.DocID=b.DocID

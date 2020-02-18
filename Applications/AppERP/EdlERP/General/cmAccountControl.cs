@@ -287,6 +287,7 @@ namespace EdlERP.General
         private DateTime _expdate;
         private DateTime _docdate;
         private DateTime _findate;
+        private DateTime _toldate;
         private decimal _discfinc;
         private decimal _amountdoc;
         private decimal _amountpay;
@@ -335,7 +336,28 @@ namespace EdlERP.General
                 _expdate = value;
                 RaisePropertyChanged("ExpDate");
                 RaisePropertyChanged("DaysExp");
+                RaisePropertyChanged("DaysCre");
+            }
+        }
+        public DateTime FinDate
+        {
+            get { return _findate; }
+            set
+            {
+                _findate = value;
+                RaisePropertyChanged("FinDate");
+                RaisePropertyChanged("DaysCre");
+            }
+        }
+        public DateTime TolDate
+        {
+            get { return _toldate; }
+            set
+            {
+                _toldate = value;
+                RaisePropertyChanged("TolDate");
                 RaisePropertyChanged("DaysExd");
+                RaisePropertyChanged("DaysTol");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -344,6 +366,37 @@ namespace EdlERP.General
             get
             {
                 return Convert.ToInt32((ExpDate - DocDate).TotalDays);
+            }
+        }
+        public int DaysCre
+        {
+            get
+            {
+                return Convert.ToInt32((FinDate - ExpDate).TotalDays);
+            }
+        }
+        public int DaysTol
+        {
+            get
+            {
+                return Convert.ToInt32((TolDate - FinDate).TotalDays);
+            }
+        }
+
+        public string DaysPlz
+        {
+            get
+            {
+                string RetVal = DaysExp > 0 ? DaysExp.ToString("###") : "";
+                if (string.IsNullOrEmpty(RetVal))
+                    RetVal = DaysCre > 0 ? DaysCre.ToString("###") : "";
+                else
+                    RetVal = RetVal + (DaysCre > 0 ? "+" + DaysCre.ToString("###") : "");
+                if (string.IsNullOrEmpty(RetVal))
+                    RetVal = DaysTol > 0 ? DaysTol.ToString("###") : "";
+                else
+                    RetVal = RetVal + (DaysTol > 0 ? "+" + DaysTol.ToString("###") : "");
+                return RetVal;
             }
         }
         public int DaysVal
@@ -357,7 +410,7 @@ namespace EdlERP.General
                 int RetVal = 0;
                 if (Doc.Substring(0, 2) == "FC" || Doc.Substring(0, 2) == "ND")
                 {
-                    RetVal = Convert.ToInt32((DateTime.Now - DocDate).TotalDays) - Convert.ToInt32((ExpDate - DocDate).TotalDays);
+                    RetVal = Convert.ToInt32((DateTime.Now - DocDate).TotalDays) - Convert.ToInt32((TolDate - DocDate).TotalDays);
                 }
                 return RetVal;
             }
@@ -369,17 +422,12 @@ namespace EdlERP.General
                 string RetVal = "";
                 if (Doc.Substring(0, 2) == "FC" || Doc.Substring(0, 2) == "ND")
                 {
-                    int plazo = Convert.ToInt32((ExpDate - DocDate).TotalDays);
+                    int plazo = Convert.ToInt32((TolDate - DocDate).TotalDays);
                     int pagos = Convert.ToInt32((DateTime.Now - DocDate).TotalDays);
                     RetVal = pagos <= plazo ? "" : pagos <= plazo + LimCredDay ? "yellow" : "red";
                 }
                 return RetVal;
             }
-        }
-        public DateTime FinDate
-        {
-            get { return _findate; }
-            set { _findate = value; RaisePropertyChanged("FinDate"); }
         }
         public decimal DiscFinc
         {

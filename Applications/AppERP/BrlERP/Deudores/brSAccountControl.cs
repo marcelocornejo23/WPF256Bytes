@@ -291,6 +291,7 @@ namespace BrlERP.Deudores
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
                     oEntity.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FinDate"]);
+                    oEntity.TolDate = Bdl256.fnHelper.ConvertToDateTime(dr["TolDate"]);
                     oEntity.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
                     oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);

@@ -89,7 +89,6 @@ namespace AppERP
                         DaysExp.IsEnabled = true;
                         LimCredDay.IsEnabled = true;
                         LimCredInv.IsEnabled = true;
-                        LimCredVal.IsEnabled = true;
                         Note.IsEnabled = true;
                     }
                 }

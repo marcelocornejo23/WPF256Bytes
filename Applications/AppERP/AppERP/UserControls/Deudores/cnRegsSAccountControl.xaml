@@ -54,13 +54,8 @@
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                 
                 <cc:ccLblTextBox Grid.Row="0" x:Name="LimCredInv" 
-                        Key="Límite Facturacion Pendiente de Pago:"     
+                        Key="Límite de Crédito Global:"     
                         cntTabOrder="3" lblWidth="220"
-                        valBinding="True" cntMargin="100,0,0,0"     
-                        Style="{DynamicResource wpfAmount2DecStyle}"/>
-                <cc:ccLblTextBox Grid.Row="1" x:Name="LimCredVal" 
-                        Key="Valores Pendientes de Acreditacion:"     
-                        cntTabOrder="5" lblWidth="220"
                         valBinding="True" cntMargin="100,0,0,0"     
                         Style="{DynamicResource wpfAmount2DecStyle}"/>
             </Grid>
@@ -275,6 +270,11 @@
                         <DataGridTextColumn Binding="{Binding EntityID, StringFormat='{}{0:00000;;#}'}"
                         Header="CODIGO" Width="40" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+
+                        <DataGridTextColumn Binding="{Binding DaysPlz}" 
+                        Header="PLAZO" Width="60" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+
                         <DataGridTextColumn Binding="{Binding Doc}" 
                         Header="COMPROBANTE" Width="112" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
