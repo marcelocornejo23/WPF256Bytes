@@ -60,6 +60,8 @@ namespace BrlERP
                     oEntity.AccSirID = dp["AccSirID"].ToString().Trim();
                     oEntity.AccSirName = dp["AccSirName"].ToString().Trim();
                     oEntity.SirTasa = Bdl256.fnHelper.ConvertToDecimal(dp["SirTasa"]);
+                    oEntity.DaysTol = Bdl256.fnHelper.ConvertToInt32(dp["DaysTol"]);
+                    oEntity.PercExp = Bdl256.fnHelper.ConvertToDecimal(dp["PercExp"]);
                 }
                 DalERP.daDocNums oDan = new DalERP.daDocNums();
                 dt = oDan.GetList(DocTyp);
@@ -179,6 +181,8 @@ namespace BrlERP
                     oEntity.IvaTasa = Bdl256.fnHelper.ConvertToDecimal(dr["IvaTasa"]);
                     oEntity.IdcTasa = Bdl256.fnHelper.ConvertToDecimal(dr["IdcTasa"]);
                     oEntity.SirTasa = Bdl256.fnHelper.ConvertToDecimal(dr["SirTasa"]);
+                    oEntity.DaysTol = Bdl256.fnHelper.ConvertToInt32(dr["DaysTol"]);
+                    oEntity.PercExp = Bdl256.fnHelper.ConvertToDecimal(dr["PercExp"]);
                 }
             }
             catch (Exception ex)

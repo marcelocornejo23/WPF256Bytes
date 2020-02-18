@@ -474,7 +474,7 @@
                         valBinding="True" 
                         Style="{DynamicResource LblCheckBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="9" x:Name="LimCredInv" 
-                        Key="Facturacion Pendiente de Pago:"     
+                        Key="Limite de Credito Global:"     
                         cntTabOrder="3" lblWidth="220"
                         valBinding="True" cntMargin="120,0,0,0"     
                         Style="{DynamicResource wpfAmount2DecStyle}"/>
@@ -483,11 +483,6 @@
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="10" x:Name="LimCredVal" 
-                        Key="Valores Pendientes de Acreditacion:"     
-                        cntTabOrder="5" lblWidth="220"
-                        valBinding="True" cntMargin="120,0,0,0"     
-                        Style="{DynamicResource wpfAmount2DecStyle}"/>
                     <cc:ccLblTextBox Grid.Row="12" x:Name="NoteInv" 
                         cntTabOrder="18" Key="Nota al Pie en Facturas:"
                         valBinding="true" lblWidth="140" 

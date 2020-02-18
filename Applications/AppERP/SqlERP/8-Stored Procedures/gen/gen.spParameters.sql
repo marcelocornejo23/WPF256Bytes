@@ -10,6 +10,7 @@ CREATE TABLE [dbo].[Parameters](
 	[IvaTasaID] [acc].[IvaTasaID] NOT NULL,
 	[IvaTasa] [smallmoney] NOT NULL,
 	[IdcTasa] [smallmoney] NOT NULL,
+	[SirTasa] [smallmoney] NOT NULL,
 	[AccDeuID] [acc].[AccountID] NOT NULL,
 	[AccAcrID] [acc].[AccountID] NOT NULL,
 	[AccVarID] [acc].[AccountID] NOT NULL,
@@ -20,6 +21,8 @@ CREATE TABLE [dbo].[Parameters](
 	[BExpCdpID] [int] Default(0),
 	[BExpCdtID] [int] Default(0),
 	[BExpIdcID] [int] Default(0),
+	[DaysTol] [int] Default(0),
+	[PercExp] [smallmoney] NOT NULL,
 	[wsAfipFElect] [bit] NOT NULL DEFAULT(0),
  CONSTRAINT [PK_dbo.Parameters] PRIMARY KEY CLUSTERED 
 (	[ParameterID] ASC
@@ -55,7 +58,7 @@ Begin
 		a.AccIbaID,AccIbaName=isnull(e.Name,''),
 		a.AccChrID,AccChrName=isnull(f.Name,''),
 		a.AccSirID,AccSirName=isnull(g.Name,''),
-		BExpCdpID,BExpCdtID,BExpIdcID
+		BExpCdpID,BExpCdtID,BExpIdcID,a.DaysTol,a.PercExp
 		From [dbo].[Parameters] a
 		Left Outer Join [acc].[Taxes] b On b.Name='IVA DEBITO FISCAL'
 		Left Outer Join [acc].[Taxes] c On c.Name='IVA CREDITO FISCAL'
@@ -87,6 +90,7 @@ Begin
 		Select Top 1 a.SRVFileName,a.SRVFilePath,
 			a.IvaTasaID,a.IvaTasa,a.wsAfipFElect,a.SirTasa,
 			IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,
+			a.DaysTol,a.PercExp,
 			a.AccDeuID,AccDeuName=isnull(f.Name,''),
 			a.AccAcrID,AccAcrName=isnull(g.Name,''),
 			a.AccCheID,AccCheName=isnull(d.Name,''),
@@ -142,7 +146,8 @@ Begin
 					IvaTasa=x.IvaTasa,IdcTasa=x.IdcTasa,
 					SirTasa=x.SirTasa,
 					BExpCdpID=x.BExpCdpID,BExpCdtID=x.BExpCdtID,
-					BExpIdcID=x.BExpIdcID
+					BExpIdcID=x.BExpIdcID,
+					DaysTol=x.DaysTol,PercExp=x.PercExp
 				From [dbo].[Parameters] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (AccDeuID char(7),AccAcrID char(7),
@@ -152,7 +157,8 @@ Begin
 						AccChrID char(7),AccSirID char(7),
 						IvaTasa smallmoney,IdcTasa smallmoney,
 						SirTasa smallmoney,
-						BExpCdpID int,BExpCdtID int,BExpIdcID int) x
+						BExpCdpID int,BExpCdtID int,BExpIdcID int,
+						DaysTol int,PercExp smallmoney) x
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

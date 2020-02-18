@@ -32,6 +32,9 @@ namespace EdlERP
         public string AccSirName { get; set; }
         public decimal SirTasa { get; set; }
 
+        public int DaysTol { get; set; }
+        public decimal PercExp { get; set; }
+
         public List<enDocNum> DocNums = new List<enDocNum>();
         public List<enIvaTasa> IvaTasas = new List<enIvaTasa>();
         public List<enTaxes> Taxes = new List<enTaxes>();
@@ -67,6 +70,8 @@ namespace EdlERP
         private decimal _ivatasa;
         private decimal _idctasa;
         private decimal _sirtasa;
+        private int _daystol;
+        private decimal _percexp;
         public string AccDeuID
         {
             get { return _accdeuid; }
@@ -196,6 +201,16 @@ namespace EdlERP
         {
             get { return _sirtasa; }
             set { _sirtasa = value; RaisePropertyChanged("SirTasa"); }
+        }
+        public int DaysTol
+        {
+            get { return _daystol; }
+            set { _daystol = value; RaisePropertyChanged("DaysTol"); }
+        }
+        public decimal PercExp
+        {
+            get { return _percexp; }
+            set { _percexp = value; RaisePropertyChanged("PercExp"); }
         }
     }
     #endregion
