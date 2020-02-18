@@ -1,4 +1,5 @@
-﻿<ui:cnRegs x:Class="AppERP.cnRegsSAccountControl"
+﻿
+<ui:cnRegs x:Class="AppERP.cnRegsSAccountControl"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -199,20 +200,20 @@
                 </Grid.RowDefinitions>
                 <cc:bcTextBlock Grid.Row="0" 
                     Background="Black" Foreground="White"
-                    Text="CHEQUES PENDIENTES DE ACREDITACION" Width="547" 
+                    Text="CHEQUES PENDIENTES DE ACREDITACION" Width="477" 
                     TextAlignment="Center" Height="15" 
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>                
                 <cc:ccDataGrid x:Name="dtgCheques" Grid.Row="1"
-                    Width="547" Height="380"
+                    Width="477" Height="380"
                     CanUserAddRows="False" IsReadOnly="True"
                     Style="{DynamicResource DataGridBaseStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding BankName}" 
-                            Header="BANCO" Width="180" 
+                            Header="BANCO" Width="150" 
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding City}" 
-                            Header="PLAZA" Width="113" 
+                            Header="PLAZA" Width="73" 
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                        
                         <DataGridTextColumn Binding="{Binding FlagOwn}" 
                             Header="P" Width="20" 
@@ -238,11 +239,11 @@
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="QtyChecTTot"
-                    valWidth="55" cntMargin="373,0,0,0" valBinding="True"
+                    valWidth="55" cntMargin="303,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"             
                     Style="{DynamicResource LbvDGTotCenterStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumChecTTot" 
-                    valWidth="100" cntMargin="428,0,0,0" valBinding="True"
+                    valWidth="100" cntMargin="358,0,0,0" valBinding="True"
                     txtStringFormatDisabled="###,###,###.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>
@@ -255,12 +256,12 @@
                 </Grid.RowDefinitions>
                 <cc:bcTextBlock Grid.Row="0" x:Name="txt" 
                     Background="Black" Foreground="White"
-                    Text="C O M P R O B A N T E S   P E N D I E N T E S" Width="828" 
+                    Text="C O M P R O B A N T E S   P E N D I E N T E S" Width="898" 
                     TextAlignment="Center" Height="15" 
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="9" FontWeight="Bold"/>
                 <cc:ccDataGrid Grid.Row="1" x:Name="dtgPendientes" 
-                    Width="828" Height="380" 
+                    Width="898" Height="380" 
                     CanUserAddRows="False" IsReadOnly="True"
                     Style="{DynamicResource DataGridBaseStyle}">
                     <DataGrid.Columns>
@@ -272,7 +273,7 @@
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
 
                         <DataGridTextColumn Binding="{Binding DaysPlz}" 
-                        Header="PLAZO" Width="60" IsReadOnly="True"
+                        Header="PLAZO" Width="70" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
 
                         <DataGridTextColumn Binding="{Binding Doc}" 
@@ -333,19 +334,19 @@
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountDoc" 
-                    valWidth="98" cntMargin="311,0,0,0" valBinding="True"
+                    valWidth="98" cntMargin="380,0,0,0" valBinding="True"
                     txtStringFormatDisabled="###,###,###.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountPar" 
-                    valWidth="98" cntMargin="409,0,0,0" valBinding="True"
+                    valWidth="98" cntMargin="478,0,0,0" valBinding="True"
                     txtStringFormatDisabled="###,###,###.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountSal" 
-                    valWidth="98" cntMargin="507,0,0,0" valBinding="True"
+                    valWidth="98" cntMargin="576,0,0,0" valBinding="True"
                     txtStringFormatDisabled="###,###,###.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountFin" 
-                    valWidth="98" cntMargin="605,0,0,0" valBinding="True"
+                    valWidth="98" cntMargin="674,0,0,0" valBinding="True"
                     txtStringFormatDisabled="###,###,###.00;;#"     
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>

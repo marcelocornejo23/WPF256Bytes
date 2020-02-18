@@ -108,7 +108,7 @@ namespace AppERP
                     {
                         int Result = oBrl.UpdData(_oEntContext, Wpf256.bcApplication._UserLog);
                         Wpf256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
-                        AfterUpdItem();
+                        //AfterUpdItem();
                     }
                     Flag = true;
                 }
