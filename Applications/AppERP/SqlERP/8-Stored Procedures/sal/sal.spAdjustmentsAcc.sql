@@ -114,14 +114,14 @@ Begin
 			Update [sal].[AdjustmentsAcc]
 				Set InvTypeID=x.InvTypeID,DocLet=x.DocLet,Doc=x.Doc,
 					DocPto=x.DocPto,DocNum=x.DocNum,
-					customerid=x.customerid,DocDate=x.DocDate,
+					CustomerID=x.CustomerID,DocDate=x.DocDate,
 					Amount=x.Amount,StdID=x.StdID,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[AdjustmentsAcc] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (InvTypeID tinyint,DocID int,DocLet char(1),Doc char(2),
 						DocPto int,DocNum int,DocDate smalldatetime,
-						customerid int,Amount money,
+						CustomerID int,Amount money,
 						Note varchar(250),StdID char(1)) x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
