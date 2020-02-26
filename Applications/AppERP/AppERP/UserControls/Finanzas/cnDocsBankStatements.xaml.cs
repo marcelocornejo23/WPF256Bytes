@@ -93,6 +93,16 @@ namespace AppERP
                 obj.Idc = (bool)oBankAccount.Idc;
                 obj.CurrencyID = oBankAccount.CurrencyID;
                 btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
+                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                obj.IvaTasa = par.IvaTasa;
+                obj.IdcTasa = par.IdcTasa;
+                obj.BExpCdpID = par.BExpCdpID;
+                obj.BExpCdtID = par.BExpCdtID;
+                obj.BExpIdcID = par.BExpIdcID;
+                obj.AccCheID = par.AccCheID;
+                obj.AccCheName = par.AccCheName;
+                obj.AccIbaID = par.AccIbaID;
+                obj.AccIbaName = par.AccIbaName;
             }
         }
         #endregion

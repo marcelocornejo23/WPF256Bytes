@@ -27,7 +27,7 @@ namespace AppERP
             EdlERP.cmRegEntries def = new EdlERP.cmRegEntries();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            def.SubDiaID = 3;
+            //def.SubDiaID = 3;
             def.DateIni = DateTime.Now;
             //DateTime.ParseExact("20180101", "yyyyMMdd", null);
             def.DateEnd = DateTime.Now;
@@ -128,7 +128,10 @@ namespace AppERP
             }
             catch (Exception exCmd)
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                Dispatcher.Invoke(() =>
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                });
                 Init();
             }
             finally
@@ -190,6 +193,11 @@ namespace AppERP
             EdlERP.cmRegEntries obj = (EdlERP.cmRegEntries)_oEntContext;
             if (obj.SumDeb != obj.SumHab)
                 RetVal = "NO SE CUMPLE LA PARTIDA DOBLE";
+            else
+            {
+                if (obj.SumDeb != obj.SumAmount)
+                    RetVal = "NO COINCIDEN ASIENTOS CON VALOR DE COMPROBANTES";
+            }
             return RetVal;
         }
         #endregion
@@ -197,7 +205,6 @@ namespace AppERP
         public override void Debug()
         {
             EdlERP.cmRegEntries obj = (EdlERP.cmRegEntries)_oEntContext;
-            int a = 1;
         }
     }
 }

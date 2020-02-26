@@ -12,77 +12,19 @@ namespace BrlERP
         #region SetEntries
         public void SetEntries(EdlERP.cmRegEntries oRegEntries, string UserLog)
         {
+            int subdiaid = oRegEntries.SubDiaID;
             string dateini = Bdl256.fnHelper.DateToYYYYMMDD(oRegEntries.DateIni);
             string dateend = Bdl256.fnHelper.DateToYYYYMMDD(oRegEntries.DateEnd);
-            List<EdlERP.enRegDocEntry> oCollection = new List<EdlERP.enRegDocEntry>();
-            oCollection.AddRange(RegEntries(oRegEntries.SubDiaID, dateini, dateend, UserLog));
-            bool IsDebit = false;
-            int DocID = 0;
-            foreach (EdlERP.enRegDocEntry item in oCollection)
-            {
-                if (DocID != item.DocID)
-                {
-                    string entdesc = "";
-                    decimal amount = 0;
-                    decimal amountvar = oCollection.Where(x => x.DocID == item.DocID).Sum(x => x.AmountTax);
-                    decimal amountdeb = item.Amount;
-                    decimal amounthab = item.Amount - amountvar;
-                    switch (item.SubDiaID)
-                    {
-                        case 3:
-                            entdesc = item.Doc + item.DocLet + Bdl256.fnHelper.StrZero(item.DocPto, 5) + Bdl256.fnHelper.StrZero(item.DocNum, 8) +
-                                " (" + Bdl256.fnHelper.StrZero(item.EntityID, 5) + ") " + item.EntityName;
-                            amount = item.Doc == "NC" ? item.Amount * -1 : item.Amount;
-                            IsDebit = item.Doc == "NC" ? true : false;
-                            break;
-                    }
-                    oRegEntries.Entries.Add(new EdlERP.dgRegEntries()
-                    {
-                        DocID = item.DocID,
-                        EntDate = item.EntDate,
-                        EntDesc = entdesc,
-                        SubDiaID = item.SubDiaID,
-                        SubDiaName = item.SubDiaName,
-                        Amount = amount
-                    });
-                    if (amountdeb > 0)
-                    {
-                        oRegEntries.EntriesDetail.Add(new EdlERP.dgRegEntriesDetail()
-                        {
-                            DocID = item.DocID,
-                            AccountID = item.AccDeuID,
-                            AccountName = item.AccDeuName,
-                            Amount = amountdeb,
-                            IsDebit = !IsDebit
-                        });
-                    }
-                    if (amounthab > 0)
-                    {
-                        oRegEntries.EntriesDetail.Add(new EdlERP.dgRegEntriesDetail()
-                        {
-                            DocID = item.DocID,
-                            AccountID = item.AccAcrID,
-                            AccountName = item.AccAcrName,
-                            Amount = amounthab,
-                            IsDebit = IsDebit
-                        });
-                    }
-                    DocID = item.DocID;
-                }
-                if (item.AmountTax > 0)
-                {
-                    oRegEntries.EntriesDetail.Add(new EdlERP.dgRegEntriesDetail()
-                    {
-                        DocID = item.DocID,
-                        AccountID = item.TaxAccID,
-                        AccountName = item.TaxAccName,
-                        Amount = item.AmountTax,
-                        IsDebit = IsDebit
-                    });
-                }
-            }
+            string doctyp = "  ";
+
+            List<EdlERP.dgRegEntries> oHeader = EntriesHeader(subdiaid, doctyp, dateini, dateend, UserLog);
+            List<EdlERP.dgRegEntriesDetail> oDetail = EntriesDetail(subdiaid, doctyp, dateini, dateend, UserLog);
+
+            oRegEntries.Entries.AddRange(EntriesHeader(subdiaid, doctyp, dateini, dateend, UserLog));
+            oRegEntries.EntriesDetail.AddRange(EntriesDetail(subdiaid, doctyp, dateini, dateend, UserLog));
+
             var query =
-                from account in oRegEntries.EntriesDetail
+                from account in oDetail
                 group account by account.DocID into accountGroup
                 select new
                 {
@@ -93,49 +35,46 @@ namespace BrlERP
 
             foreach (var rec in query)
             {
-                foreach (EdlERP.dgRegEntries item in oRegEntries.Entries)
+                foreach (EdlERP.dgRegEntries item in oHeader)
                 {
                     if (rec.DocID == item.DocID)
                     {
                         item.AmountDeb = rec.AmountDeb;
                         item.AmountHab = rec.AmountHab;
+                        if (item.DocTyp == "CB")
+                        {
+                            item.Amount = item.AmountDeb;
+                        }
                         break;
                     }
                 }
             }
+
+            oRegEntries.ResetList();
+            oRegEntries.Entries.AddRange(oHeader.OrderByDescending(x => x.Flag).ThenBy(x => x.EntDate).ThenBy(x => x.DocID).ToList());
+            oRegEntries.EntriesDetail.AddRange(oDetail.OrderBy(x => x.DocID).ThenByDescending(x => x.IsDebit).ThenBy(x => x.AccountID).ToList());
         }
         #endregion
 
-        #region RegEntries
-        public List<EdlERP.enRegDocEntry> RegEntries(int SubDiaID,
+        #region EntriesHeader
+        public List<EdlERP.dgRegEntries> EntriesHeader(int SubDiaID, string DocTyp,
             string DateIni, string DateEnd, string UserLog)
         {
-            List<EdlERP.enRegDocEntry> oCollection = new List<EdlERP.enRegDocEntry>();
+            List<EdlERP.dgRegEntries> oCollection = new List<EdlERP.dgRegEntries>();
             try
             {
                 DalERP.daRegEntries oDal = new DalERP.daRegEntries();
-                DataTable dt = oDal.RegEntries(SubDiaID, DateIni, DateEnd, UserLog);
+                DataTable dt = oDal.EntriesHeader(SubDiaID, DocTyp, DateIni, DateEnd, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.enRegDocEntry oEntity = new EdlERP.enRegDocEntry();
+                    EdlERP.dgRegEntries oEntity = new EdlERP.dgRegEntries();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.EntDate = Bdl256.fnHelper.ConvertToDateTime(dr["EntDate"]);
+                    oEntity.EntDesc = dr["EntDesc"].ToString().Trim();
                     oEntity.SubDiaID = Bdl256.fnHelper.ConvertToInt32(dr["SubDiaID"]);
                     oEntity.SubDiaName = dr["SubDiaName"].ToString().Trim();
-                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
-                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
-                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    oEntity.EntDate = Bdl256.fnHelper.ConvertToDateTime(dr["EntDate"]);
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
-                    oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                    oEntity.AccDeuID = dr["AccDeuID"].ToString().Trim();
-                    oEntity.AccDeuName = dr["AccDeuName"].ToString().Trim();
-                    oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
-                    oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
-                    oEntity.TaxAccID = dr["TaxAccID"].ToString().Trim();
-                    oEntity.TaxAccName = dr["TaxAccName"].ToString().Trim();
-                    oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                     oCollection.Add(oEntity);
                 }
             }
@@ -143,7 +82,35 @@ namespace BrlERP
             {
                 throw ex;
             }
-            return oCollection.OrderBy(x => x.EntDate).ThenBy(x => x.DocID).ToList();
+            return oCollection;
+        }
+        #endregion
+
+        #region EntriesDetail
+        public List<EdlERP.dgRegEntriesDetail> EntriesDetail(int SubDiaID, string DocTyp,
+            string DateIni, string DateEnd, string UserLog)
+        {
+            List<EdlERP.dgRegEntriesDetail> oCollection = new List<EdlERP.dgRegEntriesDetail>();
+            try
+            {
+                DalERP.daRegEntries oDal = new DalERP.daRegEntries();
+                DataTable dt = oDal.EntriesDetail(SubDiaID, DocTyp, DateIni, DateEnd, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.dgRegEntriesDetail oEntity = new EdlERP.dgRegEntriesDetail();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.IsDebit = Bdl256.fnHelper.ConvertToBool(dr["IsDebit"]);
+                    oEntity.AccountID = dr["AccountID"].ToString().Trim();
+                    oEntity.AccountName = dr["AccountName"].ToString().Trim();
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
         }
         #endregion
 

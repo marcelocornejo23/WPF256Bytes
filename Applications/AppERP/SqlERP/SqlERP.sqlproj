@@ -321,6 +321,8 @@
     <None Include="8-Stored Procedures\stt\stt.spRepPInvoices.sql" />
     <None Include="8-Stored Procedures\pur\pur.spRepPayments.sql" />
     <None Include="8-Stored Procedures\fin\fin.spRepTransPBook.sql" />
+    <None Include="7-Functions\acc.ufnRegEntriesHeader.sql" />
+    <None Include="7-Functions\acc.ufnRegEntriesDetail.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

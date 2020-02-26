@@ -83,8 +83,8 @@ namespace AppERP
             obj.Entity = oBankAccount;
             if (oBankAccount.Name != null)
             {
-                obj.AccDeuID = oBankAccount.AccountID;
-                obj.AccDeuName = oBankAccount.AccountName;
+                obj.AccDeuID = oBankAccount.AccPCreID;
+                obj.AccDeuName = oBankAccount.AccPCreName;
                 obj.BankName = oBankAccount.Name;
                 obj.BankAccount = oBankAccount.BankAccount;
                 obj.BTypeName = oBankAccount.BTypeName;

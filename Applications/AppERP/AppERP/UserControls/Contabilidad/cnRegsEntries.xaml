@@ -33,10 +33,6 @@
                         CellStyle="{DynamicResource DataGridAlignToRightTotalDisabledCellStyle}"/>
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
-                <!--<cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
-                    lblWidth="0" cntMargin="0,0,10,0"   
-                    valWidth="60" valBinding="True"      
-                    Style="{DynamicResource LbvTextBoxStyle}"/>-->
             </Grid>
         </DataTemplate>
     </UserControl.Resources>    
@@ -76,7 +72,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="770" Height="500" 
+            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="773" Height="460" 
                 IsReadOnly="True"
                 MouseDoubleClick="dtgParent_MouseDoubleClick" 
                 RowDetailsTemplate="{StaticResource EntryDetailTemplate}" 

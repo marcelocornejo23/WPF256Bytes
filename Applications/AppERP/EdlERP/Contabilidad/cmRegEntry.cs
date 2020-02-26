@@ -91,6 +91,7 @@ namespace EdlERP
     public class dgRegEntries : Edl256.dgRow
     {
         private int _docid;
+        private string _doctyp;
         private DateTime _entdate;
         private string _entdesc;
         private int _subdiaid;
@@ -102,6 +103,11 @@ namespace EdlERP
         {
             get { return _docid; }
             set { _docid = value; RaisePropertyChanged("DocID"); }
+        }
+        public string DocTyp
+        {
+            get { return _doctyp; }
+            set { _doctyp = value; RaisePropertyChanged("DocTyp"); }
         }
         public DateTime EntDate
         {
@@ -160,7 +166,7 @@ namespace EdlERP
                 string RetVal = "";
                 decimal amount = Amount < 0 ? Amount * -1 : Amount;
                 if (amount != AmountDeb || amount != AmountHab)
-                    RetVal = "red";
+                    RetVal = "yellow";
                 else
                     RetVal= AmountDeb != AmountHab ? "red" : "";
                 return RetVal;
@@ -209,27 +215,4 @@ namespace EdlERP
     }
     #endregion
 
-    #region enRegDocEntry
-    public class enRegDocEntry
-    {
-        public int DocID;
-        public string Doc;
-        public string DocLet;
-        public int DocPto;
-        public int DocNum;
-        public decimal Amount;
-        public DateTime EntDate;
-        public int EntityID;
-        public string EntityName;
-        public string AccDeuID;
-        public string AccDeuName;
-        public string AccAcrID;
-        public string AccAcrName;
-        public string TaxAccID;
-        public string TaxAccName;
-        public decimal AmountTax;
-        public int SubDiaID;
-        public string SubDiaName;
-    }
-    #endregion
 }

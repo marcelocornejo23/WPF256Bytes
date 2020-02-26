@@ -1,38 +1,64 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspGetRegSubialy]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspGetRegSubialy]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspUpdRegSubialy]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspUpdRegSubialy]
+	OBJECT_ID(N'[acc].[uspGetRegEntriesHeader]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspGetRegEntriesHeader]
 GO
 
-Create Procedure [acc].[uspGetRegSubialy]
+Create Procedure [acc].[uspGetRegEntriesHeader]
 (
-	@SubDiaID int,
+	@SubDiaID int,@DocTyp char(2),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
-		Select a.DocID,a.Doc,a.DocLet,a.DocPto,a.DocNum,a.Amount,
-			EntDate=a.DocDate,EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
-			AccDeuID=b.accdeuid,b.AccDeuName,
-			AccAcrID=case when h.AccountID is not null then h.AccountID else b.accacrid end,
-			AccAcrName=case when h.Name is null then h.Name else b.AccAcrName end,
-			TaxAccID=isnull(d.AccountID,''),TaxAccName=isnull(e.Name,''),
-			AmountTax=isnull(c.AmountTax,0),f.SubDiaID,SubDiaName=f.Name
-		From [sal].[Invoices] a
-		Left Outer Join [sal].[vCustomers] b On a.CustomerID=b.CustomerID
-		Left Outer Join [acc].[TaxBook] c On a.DocID=c.DocID
-		Left Outer Join [acc].[Taxes] d On c.TaxID=d.TaxID
-		Left Outer Join [acc].[Accounts] e On d.AccountID=e.AccountID
-		Left Outer Join [acc].[SubDialy] f On f.SubDiaID=3
-		--Left Outer Join [sal].[FacTypes] g On a.FacTypeID=g.FacTypeID
-		Left Outer Join [acc].[Accounts] h On case when a.DocTypeID=2 then 
-			(Select AccCheID From [dbo].[Parameters]) else b.AccAcrID end=h.AccountID
-		Where (@SubDiaID=3 or @SubDiaID=0) and
-			a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+		Select DocID,DocTyp,EntDate,EntDesc,SubDiaID,SubDiaName,Amount
+			From [acc].[ufnGetEntriesHeaderFC](@DateIni,@DateEnd)
+			Where (@SubDiaID=1 or @SubDiaID=0) 
+		Union
+		Select DocID,DocTyp,EntDate,EntDesc,SubDiaID,SubDiaName,Amount
+			From [acc].[ufnGetEntriesHeaderFV](@DateIni,@DateEnd)
+			Where (@SubDiaID=3 or @SubDiaID=0) 
+		Union
+		Select DocID,DocTyp,EntDate,EntDesc,SubDiaID,SubDiaName,Amount
+			From [acc].[ufnGetEntriesHeaderRE](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='RE' or @DocTyp='  ')
+		Union
+		Select DocID,DocTyp,EntDate,EntDesc,SubDiaID,SubDiaName,Amount
+			From [acc].[ufnGetEntriesHeaderOP](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='OP' or @DocTyp='  ')
+		Union
+		Select DocID,DocTyp,EntDate,EntDesc,SubDiaID,SubDiaName,Amount
+			From [acc].[ufnGetEntriesHeaderPG](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='PG' or @DocTyp='  ')
+		Union
+		Select DocID,DocTyp,EntDate,EntDesc,SubDiaID,SubDiaName,Amount
+			From [acc].[ufnGetEntriesHeaderIV](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='IV' or @DocTyp='  ')
+		Union
+		Select DocID,DocTyp,EntDate,EntDesc,SubDiaID,SubDiaName,Amount
+			From [acc].[ufnGetEntriesHeaderDP](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='DP' or @DocTyp='  ')
+		Union
+		Select DocID,DocTyp,EntDate,EntDesc,SubDiaID,SubDiaName,Amount
+			From [acc].[ufnGetEntriesHeaderTB](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='TB' or @DocTyp='  ')
+		Union
+		Select DocID,DocTyp,EntDate,EntDesc,SubDiaID,SubDiaName,Amount
+			From [acc].[ufnGetEntriesHeaderTC](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='TC' or @DocTyp='  ')
+		Union
+		Select DocID,DocTyp,EntDate,EntDesc,SubDiaID,SubDiaName,Amount
+			From [acc].[ufnGetEntriesHeaderCB](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='CB' or @DocTyp='  ')
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -42,7 +68,82 @@ Begin
 End	
 GO
 
-Create Procedure [acc].[uspUpdRegSubialy]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspGetRegEntriesDetail]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspGetRegEntriesDetail]
+GO
+
+Create Procedure [acc].[uspGetRegEntriesDetail]
+(
+	@SubDiaID int,@DocTyp char(2),
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select DocID,AccountID,AccountName,IsDebit,Amount
+			From [acc].[ufnGetEntriesDetailFC](@DateIni,@DateEnd)
+			Where (@SubDiaID=1 or @SubDiaID=0) 
+		Union
+		Select DocID,AccountID,AccountName,IsDebit,Amount
+			From [acc].[ufnGetEntriesDetailFV](@DateIni,@DateEnd)
+			Where (@SubDiaID=3 or @SubDiaID=0) 
+		Union
+		Select DocID,AccountID,AccountName,IsDebit,Amount
+			From [acc].[ufnGetEntriesDetailRE](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='RE' or @DocTyp='  ')
+		Union
+		Select DocID,AccountID,AccountName,IsDebit,Amount
+			From [acc].[ufnGetEntriesDetailOP](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='OP' or @DocTyp='  ')
+		Union
+		Select DocID,AccountID,AccountName,IsDebit,Amount
+			From [acc].[ufnGetEntriesDetailPG](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='PG' or @DocTyp='  ')
+		Union
+		Select DocID,AccountID,AccountName,IsDebit,Amount
+			From [acc].[ufnGetEntriesDetailIV](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='IV' or @DocTyp='  ')
+		Union
+		Select DocID,AccountID,AccountName,IsDebit,Amount
+			From [acc].[ufnGetEntriesDetailDP](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='DP' or @DocTyp='  ')
+		Union
+		Select DocID,AccountID,AccountName,IsDebit,Amount
+			From [acc].[ufnGetEntriesDetailTB](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='TB' or @DocTyp='  ')
+		Union
+		Select DocID,AccountID,AccountName,IsDebit,Amount
+			From [acc].[ufnGetEntriesDetailTC](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='TC' or @DocTyp='  ')
+		Union
+		Select DocID,AccountID,AccountName,IsDebit,Amount
+			From [acc].[ufnGetEntriesDetailCB](@DateIni,@DateEnd)
+			Where (@SubDiaID=2 or @SubDiaID=0) 
+				and (@DocTyp='CB' or @DocTyp='  ')
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[acc].[uspUpdRegEntries]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [acc].[uspUpdRegEntries]
+GO
+
+Create Procedure [acc].[uspUpdRegEntries]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathEntries varchar(100),

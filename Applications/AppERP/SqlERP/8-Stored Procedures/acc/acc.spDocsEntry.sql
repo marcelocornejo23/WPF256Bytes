@@ -90,14 +90,14 @@ Begin
 					@EntDesc=@DocTyp+DocLet+
 						Right('00000'+Convert(varchar(5),DocPto),5)+
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
-					' '+substring(Note,1,84)
+					' '+substring(Description,1,84)
 					From [fin].[PaymentsVarE] Where DocID=@DocID
 			If @DocTyp='IV'
 				Select @SubDiaID=2,@EntDate=DocDate,
 					@EntDesc=@DocTyp+DocLet+
 						Right('00000'+Convert(varchar(5),DocPto),5)+
 						Right('00000000'+Convert(varchar(8),DocNum),8)+
-					' '+substring(Note,1,84)
+					' '+substring(Description,1,84)
 					From [fin].[PaymentsVarI] Where DocID=@DocID
 			If @DocTyp='CB'
 				Select @SubDiaID=2,@EntDate=DocDate,

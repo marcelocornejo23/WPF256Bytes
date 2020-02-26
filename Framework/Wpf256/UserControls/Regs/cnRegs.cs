@@ -107,9 +107,16 @@ namespace Wpf256
             {
                 Dispatcher.Invoke(() =>
                 {
-                    pgbEnd();
-                    CustomControls.TaskDialog.ShowException("PROCESO FINALIZADO CON ERRORES",exCmd);
+                    if (exCmd.Message.Contains("The calling thread must be STA, because many UI components require this"))
+                    {
+
+                    }
+                    else
+                    {
+                        CustomControls.TaskDialog.ShowException("PROCESO FINALIZADO CON ERRORES", exCmd);
+                    }
                     ShowErr = true;
+                    pgbEnd();
                 });
                 ErrMsg = exCmd.Message;
             }
@@ -149,7 +156,7 @@ namespace Wpf256
                 }
                 else
                 {
-                    if(!ShowErr)
+                    if (!ShowErr)
                         CustomControls.TaskDialog.ShowWarning("PROCESO FINALIZADO CON ERRORES");
                     ucr.btnEnabled(true, true, ErrMsg);
                 }
@@ -203,7 +210,7 @@ namespace Wpf256
                         List<Edl256.dgRow> obj = ctrl.ItemsSource.Cast<Edl256.dgRow>().ToList();
                         for (int i = 0; i < obj.Count; i++)
                         {
-                            if (obj[i].UniqueID.Replace("0", "").Replace("*","") != "")
+                            if (obj[i].UniqueID.Replace("0", "").Replace("*", "") != "")
                             {
                                 IsEmpty = false;
                                 break;

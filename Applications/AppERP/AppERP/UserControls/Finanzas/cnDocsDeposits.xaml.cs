@@ -92,8 +92,8 @@ namespace AppERP
             btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
             if (oBankAccount.Name != null)
             {
-                obj.AccDeuID = oBankAccount.AccountID;
-                obj.AccDeuName = oBankAccount.AccountName;
+                obj.AccDeuID = oBankAccount.AccPCreID;
+                obj.AccDeuName = oBankAccount.AccPCreName;
                 obj.BankName = oBankAccount.Name;
                 obj.CurrencyID = oBankAccount.CurrencyID;
                 obj.BankAccount = oBankAccount.BankAccount;
