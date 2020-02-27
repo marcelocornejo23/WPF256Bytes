@@ -49,7 +49,7 @@ namespace AppERP
                     dt.AdddtCtrlNumsInvRow(item.DocDate, Wpf256.BaseHelper.StrZero(item.CbteTipo, 3) + "-" + item.Doc + "-" +
                         Wpf256.BaseHelper.StrZero(item.DocPto, 5) + "-" + Wpf256.BaseHelper.StrZero(item.DocNum, 8));
                 }
-                FormRep.BuildReport(new Reports.Deudores.rpSPaymentsDet(), dt, oCF);
+                FormRep.BuildReport(new Reports.Deudores.rpCtrlNumsInv(), dt, oCF);
             }
             catch (Exception exCmd)
             {
