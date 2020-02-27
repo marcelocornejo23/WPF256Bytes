@@ -94,6 +94,7 @@
     <Compile Include="Deudores\daDocTypes.cs" />
     <Compile Include="Deudores\daSalesPersons.cs" />
     <Compile Include="Deudores\daSFacTypes.cs" />
+    <Compile Include="Deudores\daSRepCtrlNumsInv.cs" />
     <Compile Include="Deudores\daSRepInvDocs.cs" />
     <Compile Include="Deudores\daSInvoices.cs" />
     <Compile Include="Deudores\daSInvTypes.cs" />

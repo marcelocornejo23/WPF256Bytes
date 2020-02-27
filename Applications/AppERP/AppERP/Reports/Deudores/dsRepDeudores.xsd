@@ -537,6 +537,20 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
+        <xs:element name="dtCtrlNumsInv" msprop:Generator_TableClassName="dtCtrlNumsInvDataTable" msprop:Generator_TableVarName="tabledtCtrlNumsInv" msprop:Generator_RowChangedName="dtCtrlNumsInvRowChanged" msprop:Generator_TablePropName="dtCtrlNumsInv" msprop:Generator_RowDeletingName="dtCtrlNumsInvRowDeleting" msprop:Generator_RowChangingName="dtCtrlNumsInvRowChanging" msprop:Generator_RowEvHandlerName="dtCtrlNumsInvRowChangeEventHandler" msprop:Generator_RowDeletedName="dtCtrlNumsInvRowDeleted" msprop:Generator_RowClassName="dtCtrlNumsInvRow" msprop:Generator_UserTableName="dtCtrlNumsInv" msprop:Generator_RowEvArgName="dtCtrlNumsInvRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="DocDate" msprop:Generator_ColumnVarNameInTable="columnDocDate" msprop:Generator_ColumnPropNameInRow="DocDate" msprop:Generator_ColumnPropNameInTable="DocDateColumn" msprop:Generator_UserColumnName="DocDate" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Doc" msprop:Generator_ColumnVarNameInTable="columnDoc" msprop:Generator_ColumnPropNameInRow="Doc" msprop:Generator_ColumnPropNameInTable="DocColumn" msprop:Generator_UserColumnName="Doc" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="21" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
       </xs:choice>
     </xs:complexType>
   </xs:element>

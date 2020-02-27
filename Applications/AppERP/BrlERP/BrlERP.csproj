@@ -104,6 +104,7 @@
     <Compile Include="Deudores\brSFacTypes.cs" />
     <Compile Include="Deudores\brSInvCheck.cs" />
     <Compile Include="Deudores\brSInvDocs.cs" />
+    <Compile Include="Deudores\brSRepCtrlNumsInv.cs" />
     <Compile Include="Deudores\brSRepInvDocs.cs" />
     <Compile Include="Deudores\brSInvoices.cs" />
     <Compile Include="Deudores\brSInvTypes.cs" />

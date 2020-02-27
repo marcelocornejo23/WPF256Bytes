@@ -293,6 +293,12 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Deudores\rpCtrlNumsInv.cs">
+      <DependentUpon>rpCtrlNumsInv.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\Estadisticas\rpSttDay.cs">
       <DependentUpon>rpSttDay.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -603,6 +609,9 @@
     </Compile>
     <Compile Include="UserControls\Deudores\cnDocsSInvDocs.xaml.cs">
       <DependentUpon>cnDocsSInvDocs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRepsCtrlNumsInv.xaml.cs">
+      <DependentUpon>cnRepsCtrlNumsInv.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Estadisticas\cnRepsSttPInvoices.xaml.cs">
       <DependentUpon>cnRepsSttPInvoices.xaml</DependentUpon>
@@ -1100,6 +1109,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Deudores\cnDocsSInvDocs.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRepsCtrlNumsInv.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1665,6 +1678,10 @@
     <EmbeddedResource Include="Reports\Deudores\rpCustomersCom.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpCustomersCom.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Deudores\rpCtrlNumsInv.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpCtrlNumsInv.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Estadisticas\rpSttDay.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
