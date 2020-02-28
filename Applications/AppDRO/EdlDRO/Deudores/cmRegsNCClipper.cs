@@ -15,7 +15,7 @@ namespace EdlDRO.Deudores
         private int _ncdocnum;
         private string _nccai;
         private DateTime _nccaiexp;
-        private int _tmpnum;
+        //private int _tmpnum;
         public int ItemNum
         {
             get { return _itemnum; }
@@ -52,11 +52,11 @@ namespace EdlDRO.Deudores
             get { return _flag2; }
             set { _flag2 = value; RaisePropertyChanged("Flag2"); }
         }
-        public int TmpNum
-        {
-            get { return _tmpnum; }
-            set { _tmpnum = value; RaisePropertyChanged("TmpNum"); }
-        }
+        //public int TmpNum
+        //{
+        //    get { return _tmpnum; }
+        //    set { _tmpnum = value; RaisePropertyChanged("TmpNum"); }
+        //}
     }
     #endregion
 

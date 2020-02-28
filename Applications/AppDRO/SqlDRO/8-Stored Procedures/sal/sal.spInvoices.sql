@@ -100,7 +100,7 @@ Begin
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
 					DiscountG,DiscFinc,Cai,CaiExp,StdDocID,StdID,AsocDocID,
 					Note,NoteHeader,NoteFooter,Copies,CreUser,
-					WorkID,StockID,EventTypeID,LogAgentID,TemplateID,Printed)
+					WorkID,StockID,EventTypeID,LogAgentID,TemplateID,Printed,TmpPto,TmpNum)
 				Select @DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
 					CustomerID,CustPayID,DocDate,ExpDate,FinDate,DiscExp,DiscFin,
 					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
@@ -112,7 +112,8 @@ Begin
 					Note,NoteHeader,NoteFooter,Copies,@UserLog,
 					isnull(WorkID,0),isnull(StockID,0),isnull(EventTypeID,0),
 					isnull(LogAgentID,0),isnull(TemplateID,0),
-					Printed=case when StdDocID>0 then 0 else 1 end
+					Printed=case when StdDocID>0 then 0 else 1 end,
+					TmpPto=case when TmpNum>0 then 9 else 0 end,TmpNum
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,DocTypeID tinyint,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
@@ -128,7 +129,8 @@ Begin
 						Cai char(14),CaiExp smalldatetime,Note varchar(250),StdID char(1),
 						NoteHeader varchar(250),NoteFooter varchar(250),StdDocID int,
 						Copies tinyint,Concepto int,PerSerIni date,PerSerEnd date,
-						WorkID int,StockID int,EventTypeID int,LogAgentID int,TemplateID int)				
+						WorkID int,StockID int,EventTypeID int,LogAgentID int,TemplateID int,
+						TmpNum int)				
 			Set @RetVal=Convert(char(12),@DocID)+Convert(char(8),@DocNum)
 			Exec sp_xml_removedocument @iDoc
 			Exec [acc].[uspUpdDocsEntry] 'FV',@DocID,@XmlPathEntry,@XmlEntity,@UserLog
@@ -188,7 +190,8 @@ Begin
 					UpdUser=@UserLog,UpdDate=GETDATE(),
 					WorkID=isnull(x.WorkID,0),StockID=isnull(x.StockID,0),
 					EventTypeID=isnull(x.EventTypeID,0),
-					LogAgentID=isnull(x.LogAgentID,0),TemplateID=isnull(x.TemplateID,0)
+					LogAgentID=isnull(x.LogAgentID,0),TemplateID=isnull(x.TemplateID,0),
+					TmpPto=case when x.TmpNum>0 then 9 else 0 end,TmpNum=x.TmpNum
 				From [sal].[Invoices] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,DocTypeID tinyint,
@@ -206,7 +209,8 @@ Begin
 						NoteHeader varchar(250),NoteFooter varchar(250),
 						Copies tinyint,StdID char(1),StdDocID int,Closed bit,
 						Concepto int,PerSerIni date,PerSerEnd date,
-						WorkID int,StockID int,EventTypeID int,LogAgentID int,TemplateID int)  x
+						WorkID int,StockID int,EventTypeID int,LogAgentID int,TemplateID int,
+						TmpNum int)  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
