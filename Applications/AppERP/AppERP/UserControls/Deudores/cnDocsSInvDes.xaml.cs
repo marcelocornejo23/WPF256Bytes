@@ -485,6 +485,11 @@ namespace AppERP
                 try
                 {
                     EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
+
+                    BrlERP.Deudores.brAfipFElect oBrl = new BrlERP.Deudores.brAfipFElect();
+                    obj.CbteTipo = oBrl.GetCbteTipo(obj.FCE == null ? false : (bool)obj.FCE, obj.DocLet, obj.Doc);
+                    oBrl = null;
+
                     //AQUI SE CARGAN LOS DATOS DE UNA FACTURA AUTORIZADA//
                     //obj.Cai = "69419007632803";
                     //obj.CaiExp = obj.DocDate.AddDays(10);

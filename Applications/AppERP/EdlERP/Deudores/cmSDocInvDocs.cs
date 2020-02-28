@@ -84,7 +84,6 @@ namespace EdlERP.Deudores
     #region cmDocInvDocs
     public class cmDocInvDocs : cmInvoice
     {
-
         #region Detail
         public Edl256.FullObservableCollection<dgInvDocDetail> Detail = new Edl256.FullObservableCollection<dgInvDocDetail>();
         public cmDocInvDocs()

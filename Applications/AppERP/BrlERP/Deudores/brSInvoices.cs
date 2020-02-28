@@ -102,6 +102,7 @@ namespace BrlERP.Deudores
                     oEntity.ObsAdicionales4 = dr["ObsAdicionales4"].ToString().Trim();
                     oEntity.ObsAdicionales5 = dr["ObsAdicionales5"].ToString().Trim();
                     oEntity.ObsAdicionales6 = dr["ObsAdicionales6"].ToString().Trim();
+                    oEntity.TmpNum = Bdl256.fnHelper.ConvertToInt32(dr["TmpNum"]);
                     oEntities.Add(oEntity);
                 }
             }

@@ -548,6 +548,13 @@ namespace EdlERP.Deudores
         }
         #endregion
 
+        private int _tmpnum;
+        public int TmpNum
+        {
+            get { return _tmpnum; }
+            set { _tmpnum = value; RaisePropertyChanged("TmpNum"); }
+        }
+
         private int _spersonid;
         private decimal _persale;
         private decimal _perpaid;

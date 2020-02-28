@@ -524,6 +524,11 @@ namespace AppERP
                 try
                 {
                     EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
+
+                    BrlERP.Deudores.brAfipFElect oBrl = new BrlERP.Deudores.brAfipFElect();
+                    obj.CbteTipo = oBrl.GetCbteTipo(obj.FCE == null ? false : (bool)obj.FCE, obj.DocLet, obj.Doc);
+                    oBrl = null;
+
                     if (String.IsNullOrEmpty(obj.Cai))
                     {
                         BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
