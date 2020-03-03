@@ -41,7 +41,19 @@ namespace AppERP
             {
                 EdlERP.Deudores.rpCtrlNumsInv obj = (EdlERP.Deudores.rpCtrlNumsInv)_oEntContext;
                 BrlERP.Deudores.brRepCtrlNumsInv oBiz = new BrlERP.Deudores.brRepCtrlNumsInv();
-                List<EdlERP.Deudores.enCtrlNumsInv> oCol = oBiz.RepData(obj.DateIni, obj.DateEnd, obj.CbteTipo, obj.DocPto, Wpf256.bcApplication._UserLog);
+                List<EdlERP.Deudores.enCtrlNumsInv> oCol011 = oBiz.RepData(obj.DateIni, obj.DateEnd, 011, obj.DocPto, Wpf256.bcApplication._UserLog);
+                List<EdlERP.Deudores.enCtrlNumsInv> oCol012 = oBiz.RepData(obj.DateIni, obj.DateEnd, 012, obj.DocPto, Wpf256.bcApplication._UserLog);
+                List<EdlERP.Deudores.enCtrlNumsInv> oCol013 = oBiz.RepData(obj.DateIni, obj.DateEnd, 013, obj.DocPto, Wpf256.bcApplication._UserLog);
+                List<EdlERP.Deudores.enCtrlNumsInv> oCol211 = oBiz.RepData(obj.DateIni, obj.DateEnd, 211, obj.DocPto, Wpf256.bcApplication._UserLog);
+                //List<EdlERP.Deudores.enCtrlNumsInv> oCol212 = oBiz.RepData(obj.DateIni, obj.DateEnd, 212, obj.DocPto, Wpf256.bcApplication._UserLog);
+                //List<EdlERP.Deudores.enCtrlNumsInv> oCol213 = oBiz.RepData(obj.DateIni, obj.DateEnd, 213, obj.DocPto, Wpf256.bcApplication._UserLog);
+                List<EdlERP.Deudores.enCtrlNumsInv> oCol = new List<EdlERP.Deudores.enCtrlNumsInv>();
+                oCol.AddRange(oCol011);
+                oCol.AddRange(oCol012);
+                oCol.AddRange(oCol013);
+                oCol.AddRange(oCol211);
+                //oCol.AddRange(oCol212);
+                //oCol.AddRange(oCol213);
                 var SortedList=oCol.OrderBy(x => x.DocDate).ThenBy(x=>x.CbteTipo).ThenBy(x => x.DocNum);
                 Reports.Deudores.dsRepDeudores.dtCtrlNumsInvDataTable dt = new Reports.Deudores.dsRepDeudores.dtCtrlNumsInvDataTable();
                 foreach (EdlERP.Deudores.enCtrlNumsInv item in SortedList)
