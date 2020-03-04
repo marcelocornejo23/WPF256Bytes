@@ -1305,7 +1305,7 @@ namespace EdlERP.Finanzas
         #region SetCashs
         public void SetCashs(dgCashsSumm obj)
         {
-            BankBRemove(obj.TBankID, obj.Item);
+            BankBRemove(obj.TBankID, 5, obj.Item);
             if (obj.Acre)
             {
                 BankBSumm.Add(new dgBankBSumm()
@@ -1340,7 +1340,7 @@ namespace EdlERP.Finanzas
         #region SetChecT
         public void SetChecT(dgChecTSumm obj)
         {
-            BankBRemove(obj.TBankID, obj.Item);
+            BankBRemove(obj.TBankID, 1, obj.Item);
             if (obj.Acre)
             {
                 BankBSumm.Add(new dgBankBSumm()
@@ -1375,7 +1375,7 @@ namespace EdlERP.Finanzas
         #region SetChecP
         public void SetChecP(dgChecPSumm obj)
         {
-            BankBRemove(obj.TBankID, obj.Item);
+            BankBRemove(obj.TBankID, 2, obj.Item);
             if (obj.Acre)
             {
                 BankBSumm.Add(new dgBankBSumm()
@@ -1410,7 +1410,7 @@ namespace EdlERP.Finanzas
         #region SetTranP
         public void SetTranP(dgTranPSumm obj)
         {
-            BankBRemove(obj.TBankID, obj.Item);
+            BankBRemove(obj.TBankID, 4, obj.Item);
             if (obj.Acre)
             {
                 BankBSumm.Add(new dgBankBSumm()
@@ -1445,7 +1445,7 @@ namespace EdlERP.Finanzas
         #region SetTranF
         public void SetTranF(dgTranFSumm obj)
         {
-            BankBRemove(obj.TBankID, obj.Item);
+            BankBRemove(obj.TBankID, 9, obj.Item);
             if (obj.Acre)
             {
                 BankBSumm.Add(new dgBankBSumm()
@@ -1487,7 +1487,7 @@ namespace EdlERP.Finanzas
             }
             if (obj.IsValid)
             {
-                BankBRemove(obj.TBankID, obj.Item);
+                BankBRemove(obj.TBankID, 3, obj.Item);
                 BankBSumm.Add(new dgBankBSumm()
                 {
                     TBankID = obj.TBankID,
@@ -1505,9 +1505,9 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region BankBRemove
-        public void BankBRemove(int TBankID, int Item)
+        public void BankBRemove(int TBankID, int TypeID, int Item)
         {
-            var toRemove = BankBSumm.Where(x => x.TBankID == TBankID & x.Item == Item).ToList();
+            var toRemove = BankBSumm.Where(x => x.TBankID == TBankID & x.TypeID == TypeID & x.Item == Item).ToList();
             foreach (var item in toRemove)
                 BankBSumm.Remove(item);
         }
@@ -1587,7 +1587,7 @@ namespace EdlERP.Finanzas
             int index = -1;
             for (int i = 0; i < oValBook.Count; i++)
             {
-                if (oValBook[i].AccountID == AccDebID & oValBook[i].IsDebit==true)
+                if (oValBook[i].AccountID == AccDebID & oValBook[i].IsDebit == true)
                 {
                     index = i;
                     break;

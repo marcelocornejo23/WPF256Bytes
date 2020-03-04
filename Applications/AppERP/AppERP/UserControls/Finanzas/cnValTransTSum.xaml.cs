@@ -50,7 +50,7 @@ namespace AppERP
         private void dtgDetail_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
             EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
-            obj.BankBRemove(obj.TranTSumm[dtgDetail.SelectedIndex].TBankID, obj.TranTSumm[dtgDetail.SelectedIndex].Item);
+            obj.BankBRemove(obj.TranTSumm[dtgDetail.SelectedIndex].TBankID, 3, obj.TranTSumm[dtgDetail.SelectedIndex].Item);
             obj.TranTSumm.RemoveAt(dtgDetail.SelectedIndex);
             obj.ItemsList();
         }
