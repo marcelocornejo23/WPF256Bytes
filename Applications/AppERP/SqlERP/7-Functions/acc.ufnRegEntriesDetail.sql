@@ -362,6 +362,19 @@ Return
 		and a.Amount>0
 	Group By a.DocID,c.AccountID,c.Name
 
+	--importe de ajuste
+	Union
+	Select a.DocID,
+		AccountID=c.AccountID,AccountName=c.Name,
+		IsDebit=0,Amount=a.AmountVar
+	From [fin].[PaymentsVarE] a
+	Left Outer Join [dbo].[Parameters] b On b.ParameterID=1
+	Left Outer Join [acc].[Accounts] c On b.AccVarID=c.AccountID
+	Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+		and a.StdID<>'A'
+		and a.Amount>0
+		and a.AmountVar<>0
+
 	--efectivo
 	Union
 	Select a.DocID,
