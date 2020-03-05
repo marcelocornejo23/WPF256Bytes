@@ -111,6 +111,7 @@ Begin
 						and substring(convert(char(4),datepart(year,DocDate)),3,2)=z.YDocDate
 						and x.CbteTipo=z.CbteTipo
 					Where z.DocID Is Null and rtrim(x.Cai)<>'' and x.Repeat=0
+						and x.DocPto<>2
 
 			Insert Into [256DRO].[sal].[Invoices]
 				(DocID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
@@ -130,7 +131,7 @@ Begin
 					PayTypeID=case when x.CbteTipo>200 then 1 else w.PayTypeID end,
 					PayMethID=case when x.CbteTipo>200 then 98 else w.PayMethID end,w.DaysVal,
 					ExpDate=dateadd(dd,w.DaysExp,x.DocDate),
-					FinDate=dateadd(dd,case when w.DaysFin>0 then w.DaysFin else w.DaysExp end,x.DocDate),
+					FinDate=dateadd(dd,w.DaysExp+case when x.Doc='NC' then 0 else isnull(x.DaysTol,0) end,x.DocDate),
 
 					x.Concepto,x.Amount,x.AmountPIBr,x.DiscFinc,x.Cai,x.CaiExp,x.AmountCost,
 					x.Note,x.NoteHeader,x.NoteFooter,x.CreUser,CreDate=getdate(),
@@ -141,7 +142,7 @@ Begin
 					From OpenXml (@iDoc,@XmlPathInvoices,2) 
 					With (InvTypeID tinyint,DocTypeID tinyint,CbteTipo int,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
-						DocDate smalldatetime,CustomerID int,CustPayID int,
+						DocDate smalldatetime,CustomerID int,CustPayID int,DaysTol int,
 						Amount money,AmountPIBr money,DiscFinc smallmoney,AmountCost money,
 						Cai char(14),CaiExp smalldatetime,Note varchar(250),
 						NoteHeader varchar(250),NoteFooter varchar(250),Concepto int,
@@ -155,6 +156,7 @@ Begin
 					Left Outer Join [256DRO].[sal].[vCustomers] w On x.CustomerID=w.CustomerID
 					Where z.DocID Is Not Null and y.DocID Is Null
 						 and x.Repeat=0 and rtrim(x.Cai)<>''
+						 and x.DocPto<>2
 			Set @Flag=@@Rowcount
 
 			Update [256DRO].[sal].[Accounts]
@@ -291,13 +293,18 @@ Begin
 					Group By a.DisID,b.DocTypeID,b.FacTypeID) z
 				Where y.DocID=z.DisID
 
-			-- Percepciones Ingresos Brutos Entre Rios 
+			-- Percepciones Ingresos Brutos 
 			Insert Into [256DRO].[acc].[TaxBook]
 				(DocID,TaxID,Tasa,AmountGrav,AmountTax,Coeficiente)
-				Select a.DocID,TaxID=5,Tasa=round(a.AmountPIBr*100/(a.Amount-a.AmountPIBr),2),
+				Select a.DocID,TaxID=isnull(e.TaxID,5),
+					Tasa=round(a.AmountPIBr*100/(a.Amount-a.AmountPIBr),2),
 					(a.Amount-a.AmountPIBr),a.AmountPIBr,0
 					From [256DRO].[sal].[Invoices] a
 					Left Outer Join [256DRO].[acc].[TaxBook] b On a.DocID=b.DocID
+					Left Outer Join [256DRO].[sal].[Customers] c On a.CustomerID=c.CustomerID
+					Left Outer Join [256DRO].[gen].[Cities] d On c.CityID=d.CityID
+					Left Outer Join [256DRO].[acc].[Taxes] e On e.TaxGroupID=1 
+						and e.TaxTypeID=3 and e.ProvinceID=d.ProvinceID
 					Where a.AmountPIbr>0 and b.DocID Is Null
 
 			Exec sp_xml_removedocument @idoc
@@ -318,6 +325,6 @@ End
 Return @Flag
 GO
 
-GO
+
 
 

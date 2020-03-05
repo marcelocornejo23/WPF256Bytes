@@ -36,6 +36,7 @@ namespace FacEClip.EDL
         public long Cuit { get; set; }
         public int IvaID { get; set; }
         public int DaysExp { get; set; }
+        public int DaysTol { get; set; }
         public decimal Amount { get; set; }
         public decimal AmountPIBr { get; set; }
         public decimal DiscFinc { get; set; }

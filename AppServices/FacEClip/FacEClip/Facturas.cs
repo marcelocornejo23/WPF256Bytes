@@ -33,7 +33,7 @@ namespace FacEClip
                 string sBase = CTC;
                 string sSelect = "";
                 sSelect = "SELECT a.com,a.suc,a.nro,a.fec,a.fve,a.cod,a.imp,a.pib,a.fop,a.hor,a.ope,a.pcn," +
-                    "a.mot,a.pfi,a.pag,a.pan,a.cos,a.ven,a.des,a.gra," +
+                    "a.mot,a.pfi,a.pag,a.pan,a.cos,a.ven,a.des,a.gra,a.vth," +
                     "b.nom,b.dom,b.loc,b.cpo,b.prv,b.cui,b.iva " +
                     "FROM " + CTC + " a " +
                     "LEFT OUTER JOIN " + CLI + " b On a.cod=b.cod " +
@@ -76,6 +76,7 @@ namespace FacEClip
                             Invoice.NoteFooter = "";
                             Invoice.InvTypeID = 99;
                             Invoice.FacTypeID = 1;
+                            Invoice.DaysTol = Bdl256.fnHelper.ConvertToInt32(dr["VTH"]);
                             string motm = dr["MOT"].ToString().Trim();
                             switch (motm)
                             {
@@ -121,7 +122,7 @@ namespace FacEClip
                                     Invoice.AsocDoc = "FC";
                                     Invoice.AsocDocPto = 3;
                                     Invoice.AsocCbteTipo = 211;
-                                    Invoice.AsocCbteFch = Bdl256.fnHelper.ConvertToDateTime(dr["FVE"]);
+                                    Invoice.AsocCbteFch = Bdl256.fnHelper.ConvertToDateTime(dr["FOP"]);
                                     Invoice.ExpDate = Invoice.DocDate;
                                 }
                             }

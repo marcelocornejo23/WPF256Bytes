@@ -147,7 +147,7 @@ namespace FacEClip
                 {
                     WslAfipFElect.enFacturaTributos Trib = new WslAfipFElect.enFacturaTributos();
                     Trib.Id = 7;
-                    Trib.Desc = "PERCEPCION INGRESOS BRUTOS ENTRE RIOS";
+                    Trib.Desc = "PERCEPCION INGRESOS BRUTOS";
                     Trib.BaseImp = Invoice.Amount - Invoice.AmountPIBr;
                     Trib.Importe = Invoice.AmountPIBr;
                     Trib.Alic = Math.Round(Trib.Importe * 100 / Trib.BaseImp, 2);
