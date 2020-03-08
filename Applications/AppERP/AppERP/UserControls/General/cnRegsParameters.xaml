@@ -76,11 +76,11 @@
         <cc:ccLblTextBox Grid.Row="13" x:Name="IdcTasa" 
             Key="Tasa Impuesto Deb/Cred:" 
             lblWidth="200" valBinding="True" 
-            Style="{DynamicResource wpfAmount2DecStyle}"/>
+            Style="{DynamicResource wpfAmount3DecStyle}"/>
         <cc:ccLblTextBox Grid.Row="14" x:Name="SirTasa" 
             Key="Tasa SirCreb:" 
             lblWidth="200" valBinding="True" 
-            Style="{DynamicResource wpfAmount2DecStyle}"/>
+            Style="{DynamicResource wpfAmount3DecStyle}"/>
         <cc:ccLblTextBox Grid.Row="15" x:Name="DaysTol" 
             Key="Tolerancia (Dias):" 
             valBinding="True" valWidth="30" txtMaxLength="3"

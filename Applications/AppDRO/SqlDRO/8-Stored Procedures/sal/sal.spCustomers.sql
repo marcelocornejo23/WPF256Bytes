@@ -23,7 +23,7 @@ Begin
 			a.CityID,a.CityName,a.ProvCode,a.ProvinceID,a.ProvinceName,
 			a.InvTypeID,a.SPersonID,a.CustTypeID,
 			a.PayTypeID,a.PayMethID,a.DaysExp,a.FDiscount,a.PListID,
-			a.LimCredInv,a.LimCredVal,a.LimCredDay,
+			a.LimCredInv,a.LimCredDay,LimCredVal=isnull(sum(z.Amount),0),
 			InvTypeName=isnull(b.Name,''),SPersonName=isnull(c.Name,''),
 			CustTypeName=isnull(d.Name,''),FilComName=isnull(e.Name,''),
 			FilPayName=isnull(f.Name,''),PayTypeName=isnull(g.Name,''),
@@ -48,11 +48,14 @@ Begin
 			Left Outer Join [sal].[vFacComDaysExp] i On a.DaysExp=i.DaysExp
 			Left Outer Join [sal].[vFacComFDiscount] j On Convert(int,a.FDiscount)=j.FDiscount
 			Left Outer Join [sal].[PriceList] k On a.PListID=k.PListID
+			Left Outer Join [256DRO].[sal].[Payments] y On a.CustomerID=y.CustomerID
+			Left Outer Join [256DRO].[fin].[CheckTBook] z On y.DocID=z.DocIDI
+				and z.DocIDO=0 and z.StdID<>'R'
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
 				and (@InvTypeID=0 or a.CustomerID In 
-					(Select CustomerID From [sal].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
+					(Select EntityID From [sal].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
 					 or (@InvTypeID=100 and b.Name Is Null))
 				and (@CustTypeID=0 or @CustTypeID=a.CustTypeID or (@CustTypeID=100 and d.Name Is Null))
 				and (@SPersonID=0 or @SPersonID=a.SPersonID or (@SPersonID=100 and c.Name Is Null))
@@ -74,6 +77,12 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.Enabled=1
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
+			Group By a.CustomerID,a.Name,a.Active,
+				a.CityID,a.CityName,a.ProvCode,a.ProvinceID,a.ProvinceName,
+				a.InvTypeID,a.SPersonID,a.CustTypeID,
+				a.PayTypeID,a.PayMethID,a.DaysExp,a.FDiscount,a.PListID,
+				a.LimCredInv,a.LimCredDay,b.Name,c.Name,d.Name,e.Name,
+				f.Name,g.Name,h.Name,i.Name,j.Name,k.Name
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

@@ -30,7 +30,13 @@ namespace AppERP
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            Init();
+            //if (bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth >= 1600)
+            //    dtgParent.Width = 1560;
+            //else
+            //    dtgParent.Width = 1200;
+            
+
+                Init();
         }
         #endregion
 

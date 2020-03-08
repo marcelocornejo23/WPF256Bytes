@@ -16,7 +16,9 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1" Margin="10,0,10,0"
-            Width="1560" Height="500" CanUserAddRows="False" CanUserDeleteRows="False"
+            Width="1210" Height="500" 
+            FrozenColumnCount="2" HorizontalScrollBarVisibility="Visible"
+            CanUserAddRows="False" CanUserDeleteRows="False"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding ProvinceName}" 

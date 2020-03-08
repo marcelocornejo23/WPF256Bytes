@@ -422,7 +422,7 @@ namespace EdlERP.Contabilidad
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteTipo", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaPercepcion", MaxLength = 10, Format = "ddMMyyyy" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoSujeto", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 5, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoPercibido", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoRegimen", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
         }
@@ -457,6 +457,9 @@ namespace EdlERP.Contabilidad
                     break;
                 case "904": //cordoba
                     RetVal = 15;
+                    break;
+                case "914": //misiones
+                    RetVal = 22;
                     break;
                 case "919": //san luis
                     RetVal = 209;
@@ -511,7 +514,7 @@ namespace EdlERP.Contabilidad
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteTipo", MaxLength = 1 });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaRetencion", MaxLength = 10, Format = "ddMMyyyy" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoSujeto", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 5, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "MontoRetenido", MaxLength = 12, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoRegimen", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
         }
@@ -521,6 +524,9 @@ namespace EdlERP.Contabilidad
             int RetVal = 0;
             switch (Juridisccion)
             {
+                case "914": //misiones
+                    RetVal = 13;
+                    break;
                 case "921": //santa fe
                     RetVal = 515;
                     break;

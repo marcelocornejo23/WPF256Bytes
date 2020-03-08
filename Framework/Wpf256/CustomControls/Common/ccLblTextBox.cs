@@ -40,7 +40,15 @@ namespace Wpf256.CustomControls
                 if (valBinding)
                 {
                     Binding myBinding = new Binding();
-                    myBinding.Path = new PropertyPath(this.Name);
+                    /// se utiliza para poder usar la misma fuente de datos en mas de un cursor 
+                    /// en el mismo formulario, ej: 1_Name, 2_Name, x_Name
+                    //if(this.Name.Substring(1, 1) == "_")
+                    //{
+                    //    int a = 1;
+                    //}
+                    string pathName = this.Name.Substring(1, 1) == "_" ? this.Name.Substring(2, this.Name.Length - 2) : this.Name;
+                    myBinding.Path = new PropertyPath(pathName);
+                    //myBinding.Path = new PropertyPath(this.Name);
                     myBinding.Mode = BindingMode.TwoWay;
                     try
                     {
