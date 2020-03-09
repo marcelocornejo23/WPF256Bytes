@@ -35,6 +35,7 @@ Begin
 			Where (a.SubDiaID=@SubDiaID Or @SubDiaID=0) and
 				a.EntDate>=@DateIni and a.EntDate<dateadd(dd,1,@DateEnd)
 				and b.AccountID Is Not Null
+				and a.StdID<>'A'
 			Group By a.SubDiaID,d.Name,b.AccountID,c.Name
 	End Try
 	Begin Catch
@@ -64,6 +65,7 @@ Begin
 			Left Outer Join [acc].[SubDialy] d On a.SubDiaID=d.SubDiaID
 			Where (a.SubDiaID=@SubDiaID Or @SubDiaID=0) and
 				a.EntDate>=@DateIni and a.EntDate<dateadd(dd,1,@DateEnd)
+				and a.StdID<>'A'
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -92,7 +94,9 @@ Begin
 					Left Outer Join [acc].[EntriesDetail] b On a.EntryID=b.EntryID
 					Left Outer Join [acc].[Accounts] c On b.AccountID=c.AccountID
 					Where ((b.AccountID>=@AccountIni and b.AccountID<=@AccountEnd) 
-						or @AccountIni='') and a.EntDate<@DateIni 
+						or @AccountIni='') 
+						and a.EntDate<@DateIni 
+						and a.StdID<>'A'
 					Group By b.AccountID,c.Name
 					Union
 					Select a.SubDiaID,SubDiaName=isnull(d.Name,''),
@@ -104,8 +108,10 @@ Begin
 						Left Outer Join [acc].[Accounts] c On b.AccountID=c.AccountID
 						Left Outer Join [acc].[SubDialy] d On a.SubDiaID=d.SubDiaID
 						Where ((b.AccountID>=@AccountIni and b.AccountID<=@AccountEnd) 
-							or @AccountIni='') and 
-							a.EntDate>=@DateIni and a.EntDate<dateadd(dd,1,@DateEnd)
+							or @AccountIni='') 
+							and a.EntDate>=@DateIni 
+							and a.EntDate<dateadd(dd,1,@DateEnd)
+							and a.StdID<>'A'
 			End
 		Else
 			Select a.SubDiaID,SubDiaName=isnull(d.Name,''),
@@ -117,8 +123,10 @@ Begin
 				Left Outer Join [acc].[Accounts] c On b.AccountID=c.AccountID
 				Left Outer Join [acc].[SubDialy] d On a.SubDiaID=d.SubDiaID
 				Where ((b.AccountID>=@AccountIni and b.AccountID<=@AccountEnd) 
-					or @AccountIni='') and 
-					a.EntDate>=@DateIni and a.EntDate<dateadd(dd,1,@DateEnd)
+					or @AccountIni='') 
+					and a.EntDate>=@DateIni 
+					and a.EntDate<dateadd(dd,1,@DateEnd)
+					and a.StdID<>'A'
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -144,8 +152,10 @@ Begin
 			Left Outer Join [acc].[EntriesDetail] b On a.EntryID=b.EntryID
 			Left Outer Join [acc].[Accounts] c On b.AccountID=c.AccountID
 			Where ((b.AccountID>=@AccountIni and b.AccountID<=@AccountEnd) 
-				or @AccountIni='') and 
-				a.EntDate>=@DateIni and a.EntDate<dateadd(dd,1,@DateEnd)
+				or @AccountIni='') 
+				and a.EntDate>=@DateIni 
+				and a.EntDate<dateadd(dd,1,@DateEnd)
+				and a.StdID<>'A'
 			Group By b.AccountID,c.Name
 	End Try
 	Begin Catch
@@ -174,6 +184,7 @@ Begin
 				From [acc].[Entries] a
 				Left Outer Join [acc].[EntriesDetail] b On a.EntryID=b.EntryID
 				Where a.EntDate>=@DateIni and a.EntDate<dateadd(dd,1,@DateEnd)
+					and a.StdID<>'A'
 				Group By b.AccountID) z On y.AccountID=z.AccountID
 			Where y.Active=1
 	End Try

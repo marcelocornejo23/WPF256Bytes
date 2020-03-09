@@ -1,37 +1,4 @@
-﻿IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'Parameters' AND TABLE_SCHEMA = 'dbo')
-    DROP TABLE  [dbo].[Parameters]
-GO
-
-CREATE TABLE [dbo].[Parameters](
-	[ParameterID] [tinyint] IDENTITY(1,1) NOT NULL,
-	[SRVFileName] [varchar](100) NOT NULL DEFAULT(''),
-	[SRVFilePath] [varchar](100) NOT NULL DEFAULT(''),
-	[IvaTasaID] [acc].[IvaTasaID] NOT NULL,
-	[IvaTasa] [smallmoney] NOT NULL,
-	[IdcTasa] [smallmoney] NOT NULL,
-	[SirTasa] [smallmoney] NOT NULL,
-	[AccDeuID] [acc].[AccountID] NOT NULL,
-	[AccAcrID] [acc].[AccountID] NOT NULL,
-	[AccVarID] [acc].[AccountID] NOT NULL,
-	[AccIbaID] [acc].[AccountID] NOT NULL,
-	[AccCheID] [acc].[AccountID] NOT NULL,
-	[AccSirID] [acc].[AccountID] NOT NULL,
-	[AccChrID] [acc].[AccountID] NOT NULL,
-	[BExpCdpID] [int] Default(0),
-	[BExpCdtID] [int] Default(0),
-	[BExpIdcID] [int] Default(0),
-	[DaysTol] [int] Default(0),
-	[PercExp] [smallmoney] NOT NULL,
-	[wsAfipFElect] [bit] NOT NULL DEFAULT(0),
- CONSTRAINT [PK_dbo.Parameters] PRIMARY KEY CLUSTERED 
-(	[ParameterID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[gen].[uspGetParameters]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [gen].[uspGetParameters]
 GO
@@ -55,17 +22,27 @@ Begin
 		a.IvaTasaID,a.IvaTasa,a.AccDeuID,a.AccAcrID,a.wsAfipFElect,
 		IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,a.SirTasa,
 		a.AccCheID,AccCheName=isnull(d.Name,''),
+		a.AccVarID,AccVarName=isnull(h.Name,''),
 		a.AccIbaID,AccIbaName=isnull(e.Name,''),
-		a.AccChrID,AccChrName=isnull(f.Name,''),
-		a.AccSirID,AccSirName=isnull(g.Name,''),
+		a.AccIdcID,AccIdcName=isnull(i.Name,''),
+		a.AccCdtID,AccCdtName=isnull(j.Name,''),
+		a.AccCdpID,AccCdpName=isnull(k.Name,''),
+		a.AccChrID,AccChrName=isnull(l.Name,''),
+		a.AccSirID,AccSirName=isnull(m.Name,''),
+		a.AccCrgID,AccCrgName=isnull(n.Name,''),
 		BExpCdpID,BExpCdtID,BExpIdcID,a.DaysTol,a.PercExp
 		From [dbo].[Parameters] a
 		Left Outer Join [acc].[Taxes] b On b.Name='IVA DEBITO FISCAL'
 		Left Outer Join [acc].[Taxes] c On c.Name='IVA CREDITO FISCAL'
 		Left Outer Join [acc].[Accounts] d On a.AccCheID=d.AccountID
 		Left Outer Join [acc].[Accounts] e On a.AccIbaID=e.AccountID
-		Left Outer Join [acc].[Accounts] f On a.AccChrID=f.AccountID
-		Left Outer Join [acc].[Accounts] g On a.AccSirID=g.AccountID
+		Left Outer Join [acc].[Accounts] h On a.AccVarID=h.AccountID
+		Left Outer Join [acc].[Accounts] i On a.AccIdcID=i.AccountID
+		Left Outer Join [acc].[Accounts] j On a.AccCdtID=j.AccountID
+		Left Outer Join [acc].[Accounts] k On a.AccCdpID=k.AccountID
+		Left Outer Join [acc].[Accounts] l On a.AccChrID=l.AccountID
+		Left Outer Join [acc].[Accounts] m On a.AccSirID=m.AccountID
+		Left Outer Join [acc].[Accounts] n On a.AccCrgID=n.AccountID
 		Left Outer Join [gen].[AppDocs] z On z.DocTyp=@Condition
 		Where a.ParameterID=1
 End	
@@ -101,6 +78,7 @@ Begin
 			a.AccCdpID,AccCdpName=isnull(k.Name,''),
 			a.AccChrID,AccChrName=isnull(l.Name,''),
 			a.AccSirID,AccSirName=isnull(m.Name,''),
+			a.AccCrgID,AccCrgName=isnull(n.Name,''),
 			a.BExpCdpID,a.BExpCdtID,a.BExpIdcID
 			From [dbo].[Parameters] a
 			Left Outer Join [acc].[Taxes] b On b.Name='IVA DEBITO FISCAL'
@@ -115,6 +93,7 @@ Begin
 			Left Outer Join [acc].[Accounts] k On a.AccCdpID=k.AccountID
 			Left Outer Join [acc].[Accounts] l On a.AccChrID=l.AccountID
 			Left Outer Join [acc].[Accounts] m On a.AccSirID=m.AccountID
+			Left Outer Join [acc].[Accounts] n On a.AccCrgID=n.AccountID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -144,7 +123,7 @@ Begin
 					AccIbaID=x.AccIbaID,AccIdcID=x.AccIdcID,
 					AccChrID=x.AccChrID,AccSirID=x.AccSirID,
 					IvaTasa=x.IvaTasa,IdcTasa=x.IdcTasa,
-					SirTasa=x.SirTasa,
+					SirTasa=x.SirTasa,AccCrgID=x.AccCrgID,
 					BExpCdpID=x.BExpCdpID,BExpCdtID=x.BExpCdtID,
 					BExpIdcID=x.BExpIdcID,
 					DaysTol=x.DaysTol,PercExp=x.PercExp
@@ -156,7 +135,7 @@ Begin
 						AccIbaID char(7),AccIdcID char(7),
 						AccChrID char(7),AccSirID char(7),
 						IvaTasa smallmoney,IdcTasa smallmoney,
-						SirTasa smallmoney,
+						SirTasa smallmoney,AccCrgID char(7),
 						BExpCdpID int,BExpCdtID int,BExpIdcID int,
 						DaysTol int,PercExp smallmoney) x
 			Exec sp_xml_removedocument @iDoc
