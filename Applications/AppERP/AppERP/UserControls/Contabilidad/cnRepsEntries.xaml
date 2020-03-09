@@ -27,8 +27,9 @@
             Key="Cta. Inicial:" valBinding="true" valWidth="250"
             RaiseValueChanged="AccIniID_RaiseValueChanged"        
             Style="{DynamicResource accAccountStyle}"/>
-        <my:ccCboAccounts Grid.Row="3" x:Name="AccEndID" 
+        <my:ccCboAccRep Grid.Row="3" x:Name="AccEndID" 
             Key="Cta. Final:" valBinding="true" valWidth="250"
+            RaiseValueChanged="AccEndID_RaiseValueChanged"                           
             Style="{DynamicResource accAccountStyle}"/>        
         <cc:ccLblDatePicker Grid.Row="4" x:Name="DateIni" 
             Key="Desde:" valBinding="True"

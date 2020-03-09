@@ -46,7 +46,7 @@ namespace EdlERP.Finanzas
                 EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 5) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(CashID, 5) + ") " + CashName;
                 if (DocTyp != "" & Amount != 0)
                 {
-                    SetEntry(DocTyp, Amount, 0, null, ValEntry());
+                    SetEntry(DocTyp, Amount, 0, 0, null, ValEntry());
                 }
             }
         }

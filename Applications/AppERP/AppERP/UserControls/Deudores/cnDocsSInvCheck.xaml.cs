@@ -105,8 +105,18 @@ namespace AppERP
             EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
             if (oEntity.Name != null)
             {
-                obj.AccAcrID = par.AccCheID;
-                obj.AccAcrName = par.AccCheName;
+                if (obj.DocTypeID == 2)
+                {
+                    obj.AccAcrID = par.AccChrID;
+                    obj.AccAcrName = par.AccChrName;
+                }
+                else
+                {
+                    obj.AccAcrID = par.AccCheID;
+                    obj.AccAcrName = par.AccCheName;
+                }
+                obj.AccNgrID = par.AccCrgID;
+                obj.AccNgrName = par.AccCrgName;
                 obj.CustomerID = oEntity.CustomerID;
                 obj.CustomerName = oEntity.Name;
                 obj.CustPayID = oEntity.CustomerID;
@@ -164,6 +174,25 @@ namespace AppERP
             }
             PerSerIni.cntIsRequired = IsRequired;
             PerSerEnd.cntIsRequired = IsRequired;
+        }
+        #endregion
+
+        #region DocTypeValueChanged
+        private void DocTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
+            if (obj.DocTypeID == 2)
+            {
+                obj.AccAcrID = par.AccChrID;
+                obj.AccAcrName = par.AccChrName;
+            }
+            else
+            {
+                obj.AccAcrID = par.AccCheID;
+                obj.AccAcrName = par.AccCheName;
+            }
+            obj.UpdEntry();
         }
         #endregion
 
@@ -238,11 +267,8 @@ namespace AppERP
 
                 if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
                 {
-                    obj.AccAcrID = FacTipoID.oEntity.AccAcrID;
-                    obj.AccAcrName = FacTipoID.oEntity.AccAcrName;
                     obj.AccDeuID = FacTipoID.oEntity.AccDeuID;
                     obj.AccDeuName = FacTipoID.oEntity.AccDeuName;
-
                     obj.DiscountG = FacTipoID.oEntity.DiscountG;
                     obj.PayTypeID = FacTipoID.oEntity.PayTypeID;
                     obj.PayMethID = FacTipoID.oEntity.PayMethID;

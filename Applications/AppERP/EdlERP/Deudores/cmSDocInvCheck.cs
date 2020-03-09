@@ -243,7 +243,8 @@ namespace EdlERP.Deudores
                 if (AmountGrav > 0)
                     IvaTasas = Detail.Where(x => x.IvaTasa > 0).GroupBy(g => g.IvaTasa).Count();
                 else IvaTasas = 0;
-                AmountNGra = Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
+                // suma valores de los cheques
+                AmountNGra = Detail.Select(x => x.Amount).Sum();
                 if (Edl256.Helper.ConvertToBool(InEdition))
                 {
                     List<enTaxBook> oTaxes = new List<enTaxBook>();
@@ -352,6 +353,22 @@ namespace EdlERP.Deudores
                 AmountDiscG = Math.Round(ZumTotal * DiscountG / 100, 2);
                 SubTotal = ZumTotal - Math.Round(ZumTotal * DiscountG / 100, 2);
                 return ZumTotal;
+            }
+        }
+        #endregion
+
+        #region UpdEntry
+        public override void UpdEntry()
+        {
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                SubDiaID = 3;
+                EntDate = DocDate;
+                EntDesc = Doc + DocLet + Edl256.Helper.StrZero(DocPto, 5) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(CustomerID, 5) + ") " + CustomerName;
+                if (Doc != "" & Amount != 0 & TaxBook != null)
+                {
+                    SetEntry(Doc, Amount, Amount - AmountNGra- TaxBook.Where(x => !String.IsNullOrEmpty(x.AccountID)).Sum(x => x.AmountTax), AmountNGra, TaxBook);
+                }
             }
         }
         #endregion

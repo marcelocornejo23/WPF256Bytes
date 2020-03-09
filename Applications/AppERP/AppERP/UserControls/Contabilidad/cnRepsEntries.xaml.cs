@@ -120,7 +120,8 @@ namespace AppERP
                             saldo = saldo + item.AmountDeb - item.AmountHab;
                             dt2.AdddtMayorRow(item.EntDate, Wpf256.BaseHelper.StrZero(item.EntryID, 8, true),
                                 item.SubDiaName, item.Description,
-                                item.AccountID, item.AccountName, item.AmountDeb, item.AmountHab, saldo);
+                                item.AccountID, item.AccountName, item.AmountDeb, item.AmountHab, saldo, 
+                                item.AmountDeb-item.AmountHab);
                         }
                         FormRep.BuildReport(new Reports.Contabilidad.rpCtasMayor(), dt2, oCF);
                         break;
@@ -164,7 +165,14 @@ namespace AppERP
         private void AccIniID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlERP.rfEntry obj = (EdlERP.rfEntry)_oEntContext;
+            if (String.IsNullOrEmpty(obj.AccIniID)) obj.AccIniID = "";
             obj.AccEndID = obj.AccIniID;
+        }
+
+        private void AccEndID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlERP.rfEntry obj = (EdlERP.rfEntry)_oEntContext;
+            if (String.IsNullOrEmpty(obj.AccEndID)) obj.AccEndID = "";
         }
     }
 }

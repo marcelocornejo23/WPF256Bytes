@@ -182,6 +182,8 @@ namespace EdlERP
         public string AccDeuName;
         public string AccAcrID;
         public string AccAcrName;
+        public string AccNgrID;
+        public string AccNgrName;
 
         public Edl256.FullObservableCollection<enEntriesDetail> EntriesDetail = new Edl256.FullObservableCollection<enEntriesDetail>();
         public cmDocEntry()
@@ -206,7 +208,7 @@ namespace EdlERP
 
         #region SetEntry
         public virtual void UpdEntry() { }
-        public void SetEntry(string Doc, decimal AmountDeu, decimal AmountAcr, List<enTaxBook> oTaxBook, List<enTaxBook> oValBook = null)
+        public void SetEntry(string Doc, decimal AmountDeu, decimal AmountAcr, decimal AmountNgr, List<enTaxBook> oTaxBook, List<enTaxBook> oValBook = null)
         {
             if (oTaxBook != null || oValBook != null)
             {
@@ -234,6 +236,17 @@ namespace EdlERP
                         IsDebit = isdebit,
                         AlternationIndex = isdebit ? 1 : 0,
                         Amount = AmountAcr
+                    });
+                }
+                if (AmountNgr > 0)
+                {
+                    oEntriesDetail.Add(new EdlERP.enEntriesDetail
+                    {
+                        AccountID = AccNgrID,
+                        AccountName = AccNgrName,
+                        IsDebit = isdebit,
+                        AlternationIndex = isdebit ? 1 : 0,
+                        Amount = AmountNgr
                     });
                 }
 

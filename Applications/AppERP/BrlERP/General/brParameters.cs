@@ -59,6 +59,8 @@ namespace BrlERP
                     oEntity.AccIbaName = dp["AccIbaName"].ToString().Trim();
                     oEntity.AccSirID = dp["AccSirID"].ToString().Trim();
                     oEntity.AccSirName = dp["AccSirName"].ToString().Trim();
+                    oEntity.AccCrgID = dp["AccCrgID"].ToString().Trim();
+                    oEntity.AccCrgName = dp["AccCrgName"].ToString().Trim();
                     oEntity.SirTasa = Bdl256.fnHelper.ConvertToDecimal(dp["SirTasa"]);
                     oEntity.DaysTol = Bdl256.fnHelper.ConvertToInt32(dp["DaysTol"]);
                     oEntity.PercExp = Bdl256.fnHelper.ConvertToDecimal(dp["PercExp"]);
@@ -159,6 +161,7 @@ namespace BrlERP
                     oEntity.AccAcrID = dr["AccAcrID"].ToString().Trim();
                     oEntity.AccCheID = dr["AccCheID"].ToString().Trim();
                     oEntity.AccChrID = dr["AccChrID"].ToString().Trim();
+                    oEntity.AccCrgID = dr["AccCrgID"].ToString().Trim();
                     oEntity.AccVarID = dr["AccVarID"].ToString().Trim();
                     oEntity.AccIdcID = dr["AccIdcID"].ToString().Trim();
                     oEntity.AccIbaID = dr["AccIbaID"].ToString().Trim();
@@ -169,6 +172,7 @@ namespace BrlERP
                     oEntity.AccAcrName = dr["AccAcrName"].ToString().Trim();
                     oEntity.AccCheName = dr["AccCheName"].ToString().Trim();
                     oEntity.AccChrName = dr["AccChrName"].ToString().Trim();
+                    oEntity.AccCrgName = dr["AccCrgName"].ToString().Trim();
                     oEntity.AccVarName = dr["AccVarName"].ToString().Trim();
                     oEntity.AccIdcName = dr["AccIdcName"].ToString().Trim();
                     oEntity.AccIbaName = dr["AccIbaName"].ToString().Trim();

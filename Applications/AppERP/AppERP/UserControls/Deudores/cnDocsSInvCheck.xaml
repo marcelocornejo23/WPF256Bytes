@@ -302,6 +302,7 @@
                 Key="Tipo:" lblWidth="30" 
                 valBinding="true" cntMargin="230,5,0,0" 
                 valWidth="200" cntIsRequired="true"
+                RaiseValueChanged="DocTypeID_RaiseValueChanged"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotal" 
                 valWidth="100" cntMargin="765,0,0,0" valBinding="True"

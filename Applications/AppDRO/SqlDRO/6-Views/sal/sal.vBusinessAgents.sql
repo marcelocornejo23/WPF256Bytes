@@ -4,7 +4,7 @@ GO
 
 Create View [sal].[vBusinessAgents]
 As
-	Select a.BAgentID,a.name,a.active,
+	Select a.BAgentID,a.name,a.active,a.enabled,
 		a.BAgentTypeID,BAgentTypeName=isnull(c.Name,''),
 		a.note,a.upduser,a.upddate,a.creuser,a.credate
 		From [sal].[BusinessAgents] a

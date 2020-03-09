@@ -138,7 +138,7 @@ namespace EdlERP.Finanzas
                             AccountName = y.First().AccountName,
                             AmountTax = y.Sum(z => z.Amount)
                         }).ToList();
-                    SetEntry(DocTyp, 0, 0, oTaxBook, ValEntry());
+                    SetEntry(DocTyp, 0, 0, 0, oTaxBook, ValEntry());
                 }
             }
         }

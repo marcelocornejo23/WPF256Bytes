@@ -30,6 +30,8 @@ namespace EdlERP
         public string AccIbaName { get; set; }
         public string AccSirID { get; set; }
         public string AccSirName { get; set; }
+        public string AccCrgID { get; set; }
+        public string AccCrgName { get; set; }
         public decimal SirTasa { get; set; }
 
         public int DaysTol { get; set; }
@@ -54,6 +56,7 @@ namespace EdlERP
         private string _accidcid;
         private string _acccdtid;
         private string _acccdpid;
+        private string _acccrgid;
         private string _accdeuname;
         private string _accacrname;
         private string _accchename;
@@ -64,6 +67,7 @@ namespace EdlERP
         private string _accidcname;
         private string _acccdtname;
         private string _acccdpname;
+        private string _acccrgname;
         private int _bexpcdtid;
         private int _bexpcdpid;
         private int _bexpidcid;
@@ -122,6 +126,11 @@ namespace EdlERP
             get { return _acccdpid; }
             set { _acccdpid = value; RaisePropertyChanged("AccCdpID"); }
         }
+        public string AccCrgID
+        {
+            get { return _acccrgid; }
+            set { _acccrgid = value; RaisePropertyChanged("AccCrgID"); }
+        }
         public string AccDeuName
         {
             get { return _accdeuname; }
@@ -171,6 +180,11 @@ namespace EdlERP
         {
             get { return _acccdpname; }
             set { _acccdpname = value; RaisePropertyChanged("AccCdpName"); }
+        }
+        public string AccCrgName
+        {
+            get { return _acccrgname; }
+            set { _acccrgname = value; RaisePropertyChanged("AccCrgName"); }
         }
         public int BExpCdtID
         {

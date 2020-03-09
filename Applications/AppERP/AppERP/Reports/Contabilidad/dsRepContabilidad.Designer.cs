@@ -2702,6 +2702,8 @@ namespace AppERP.Reports.Contabilidad {
             
             private global::System.Data.DataColumn columnImporteSaldo;
             
+            private global::System.Data.DataColumn columnImporteAcumulado;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtMayorDataTable() {
@@ -2809,6 +2811,14 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ImporteAcumuladoColumn {
+                get {
+                    return this.columnImporteAcumulado;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -2844,7 +2854,7 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtMayorRow AdddtMayorRow(System.DateTime Fecha, string Asiento, string Subdiario, string Descripcion, string CuentaCodigo, string CuentaNombre, decimal ImporteDebe, decimal ImporteHaber, decimal ImporteSaldo) {
+            public dtMayorRow AdddtMayorRow(System.DateTime Fecha, string Asiento, string Subdiario, string Descripcion, string CuentaCodigo, string CuentaNombre, decimal ImporteDebe, decimal ImporteHaber, decimal ImporteSaldo, decimal ImporteAcumulado) {
                 dtMayorRow rowdtMayorRow = ((dtMayorRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Fecha,
@@ -2855,7 +2865,8 @@ namespace AppERP.Reports.Contabilidad {
                         CuentaNombre,
                         ImporteDebe,
                         ImporteHaber,
-                        ImporteSaldo};
+                        ImporteSaldo,
+                        ImporteAcumulado};
                 rowdtMayorRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtMayorRow);
                 return rowdtMayorRow;
@@ -2887,6 +2898,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnImporteDebe = base.Columns["ImporteDebe"];
                 this.columnImporteHaber = base.Columns["ImporteHaber"];
                 this.columnImporteSaldo = base.Columns["ImporteSaldo"];
+                this.columnImporteAcumulado = base.Columns["ImporteAcumulado"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2910,6 +2922,8 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnImporteHaber);
                 this.columnImporteSaldo = new global::System.Data.DataColumn("ImporteSaldo", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporteSaldo);
+                this.columnImporteAcumulado = new global::System.Data.DataColumn("ImporteAcumulado", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteAcumulado);
                 this.columnAsiento.MaxLength = 8;
                 this.columnSubdiario.MaxLength = 10;
                 this.columnDescripcion.MaxLength = 200;
@@ -6303,6 +6317,22 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public decimal ImporteAcumulado {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtMayor.ImporteAcumuladoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteAcumulado\' in table \'dtMayor\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtMayor.ImporteAcumuladoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsFechaNull() {
                 return this.IsNull(this.tabledtMayor.FechaColumn);
             }
@@ -6407,6 +6437,18 @@ namespace AppERP.Reports.Contabilidad {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetImporteSaldoNull() {
                 this[this.tabledtMayor.ImporteSaldoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsImporteAcumuladoNull() {
+                return this.IsNull(this.tabledtMayor.ImporteAcumuladoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetImporteAcumuladoNull() {
+                this[this.tabledtMayor.ImporteAcumuladoColumn] = global::System.Convert.DBNull;
             }
         }
         

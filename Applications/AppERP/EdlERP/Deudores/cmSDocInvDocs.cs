@@ -206,7 +206,7 @@ namespace EdlERP.Deudores
                 EntDesc = Doc + DocLet + Edl256.Helper.StrZero(DocPto, 5) + Edl256.Helper.StrZero(DocNum, 8) + " (" + Edl256.Helper.StrZero(CustomerID, 5) + ") " + CustomerName;
                 if (Doc != "" & Amount != 0 & TaxBook != null)
                 {
-                    SetEntry(Doc, Amount, Amount - TaxBook.Where(x => !String.IsNullOrEmpty(x.AccountID)).Sum(x => x.AmountTax), TaxBook);
+                    SetEntry(Doc, Amount, Amount - TaxBook.Where(x => !String.IsNullOrEmpty(x.AccountID)).Sum(x => x.AmountTax), 0, TaxBook);
                 }
             }
         }

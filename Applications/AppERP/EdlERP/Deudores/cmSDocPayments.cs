@@ -337,7 +337,7 @@ namespace EdlERP.Deudores
                 if (DocTyp != "")
                 {
                     if (Amount != 0)
-                        SetEntry(DocTyp, Amount, 0, null, ValEntry());
+                        SetEntry(DocTyp, Amount, 0, 0, null, ValEntry());
                     else
                     {
                         EntriesDetail.Clear();
