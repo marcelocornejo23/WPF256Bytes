@@ -323,6 +323,8 @@
     <None Include="8-Stored Procedures\fin\fin.spRepTransPBook.sql" />
     <None Include="7-Functions\acc.ufnRegEntriesHeader.sql" />
     <None Include="7-Functions\acc.ufnRegEntriesDetail.sql" />
+    <None Include="6-Views\sal\sal.vLimCredDocs.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spRepCtrlLimCred.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
@@ -821,5 +823,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Scripts Copados\DropBinDefault.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbLimCredDocs.sql" />
   </ItemGroup>
 </Project>

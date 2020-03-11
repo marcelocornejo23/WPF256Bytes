@@ -257,6 +257,12 @@
     <Compile Include="Reports\Deudores\dsRepDeudores.cs">
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Reports\Deudores\rpCtrlLimCred.cs">
+      <DependentUpon>rpCtrlLimCred.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\Deudores\rpDocRecibo.cs">
       <DependentUpon>rpDocRecibo.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -609,6 +615,9 @@
     </Compile>
     <Compile Include="UserControls\Deudores\cnDocsSInvDocs.xaml.cs">
       <DependentUpon>cnDocsSInvDocs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Deudores\cnRepsCtrlLimCred.xaml.cs">
+      <DependentUpon>cnRepsCtrlLimCred.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Deudores\cnRepsCtrlNumsInv.xaml.cs">
       <DependentUpon>cnRepsCtrlNumsInv.xaml</DependentUpon>
@@ -1109,6 +1118,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Deudores\cnDocsSInvDocs.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Deudores\cnRepsCtrlLimCred.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1654,6 +1667,10 @@
     <EmbeddedResource Include="Reports\Contabilidad\rpSubDiarioR.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSubDiarioR.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Deudores\rpCtrlLimCred.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpCtrlLimCred.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Deudores\rpDocRecibo.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+
+namespace BrlERP.Deudores
+{
+    public class brRepCtrlLimCred
+    {
+        #region RepData
+        public List<EdlERP.Deudores.enCtrlLimCred> RepData(DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.Deudores.enCtrlLimCred> Comprobantes = new List<EdlERP.Deudores.enCtrlLimCred>();
+            try
+            {
+                DalERP.Deudores.daRepCtrlLimCred oDal = new DalERP.Deudores.daRepCtrlLimCred();
+                DataTable dt = oDal.RepData(Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Deudores.enCtrlLimCred Entity = new EdlERP.Deudores.enCtrlLimCred();
+                    Entity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    Entity.Doc = dr["Doc"].ToString().Trim();
+                    Entity.DocLet = dr["DocLet"].ToString().Trim();
+                    Entity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    Entity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    Entity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    Entity.CustomerName = dr["CustomerName"].ToString().Trim();
+                    Entity.AmountInv = Bdl256.fnHelper.ConvertToDecimal(dr["AmountInv"]);
+                    Entity.AmountVal = Bdl256.fnHelper.ConvertToDecimal(dr["AmountVal"]);
+                    Entity.AmountPen = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPen"]);
+                    Entity.AmountCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountCre"]);
+                    Entity.AmountPev = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPev"]);
+                    Entity.AmountExc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountExc"]);
+                    Entity.AmountCreVen = Bdl256.fnHelper.ConvertToDecimal(dr["AmountCreVen"]);
+                    Entity.AmountExcVen = Bdl256.fnHelper.ConvertToDecimal(dr["AmountExcVen"]);
+                    Comprobantes.Add(Entity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Comprobantes;
+        }
+        #endregion
+    }
+}

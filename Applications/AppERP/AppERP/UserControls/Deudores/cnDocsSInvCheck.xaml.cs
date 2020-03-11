@@ -107,16 +107,16 @@ namespace AppERP
             {
                 if (obj.DocTypeID == 2)
                 {
-                    obj.AccAcrID = par.AccChrID;
-                    obj.AccAcrName = par.AccChrName;
+                    obj.AccNgrID = par.AccChrID;
+                    obj.AccNgrName = par.AccChrName;
                 }
                 else
                 {
-                    obj.AccAcrID = par.AccCheID;
-                    obj.AccAcrName = par.AccCheName;
+                    obj.AccNgrID = par.AccCheID;
+                    obj.AccNgrName = par.AccCheName;
                 }
-                obj.AccNgrID = par.AccCrgID;
-                obj.AccNgrName = par.AccCrgName;
+                obj.AccAcrID = par.AccCrgID;
+                obj.AccAcrName = par.AccCrgName;
                 obj.CustomerID = oEntity.CustomerID;
                 obj.CustomerName = oEntity.Name;
                 obj.CustPayID = oEntity.CustomerID;
@@ -184,13 +184,13 @@ namespace AppERP
             EdlERP.Deudores.cmDocInvCheck obj = (EdlERP.Deudores.cmDocInvCheck)_oEntContext;
             if (obj.DocTypeID == 2)
             {
-                obj.AccAcrID = par.AccChrID;
-                obj.AccAcrName = par.AccChrName;
+                obj.AccNgrID = par.AccChrID;
+                obj.AccNgrName = par.AccChrName;
             }
             else
             {
-                obj.AccAcrID = par.AccCheID;
-                obj.AccAcrName = par.AccCheName;
+                obj.AccNgrID = par.AccCheID;
+                obj.AccNgrName = par.AccCheName;
             }
             obj.UpdEntry();
         }

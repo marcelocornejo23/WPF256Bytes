@@ -73,7 +73,37 @@ Return
 	Left Outer Join [acc].[Accounts] c On b.AccAcrID=c.AccountID
 	Left Outer Join [acc].[TaxBook] d On a.DocID=d.DocID
 	Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+		and a.DocTypeID not in (2,3)
 	Group By a.DocID,a.Doc,a.Amount,c.AccountID,c.Name
+
+	----importe grabado nd cheques rechazados
+	Union
+	Select a.DocID,
+		AccountID=c.AccountID,AccountName=c.Name,
+		IsDebit=0,
+		Amount=a.Amount-isnull(sum(d.AmountTax),0)-a.AmountNgra
+	From [sal].[Invoices] a
+	Left Outer Join [dbo].[Parameters] b On b.ParameterID=1
+	Left Outer Join [acc].[Accounts] c On b.AccCrgID=c.AccountID
+	Left Outer Join [acc].[TaxBook] d On a.DocID=d.DocID
+	Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+		and a.Doc='ND' and a.DocTypeID in (2,3)
+	Group By a.DocID,a.Doc,a.Amount,a.AmountNGra,c.AccountID,c.Name
+	Having a.Amount-isnull(sum(d.AmountTax),0)-a.AmountNgra>0
+
+	----importe no grabado nd cheques rechazados
+	Union
+	Select a.DocID,
+		AccountID=c.AccountID,AccountName=c.Name,
+		IsDebit=0,
+		Amount=a.AmountNgra
+	From [sal].[Invoices] a
+	Left Outer Join [dbo].[Parameters] b On b.ParameterID=1
+	Left Outer Join [acc].[Accounts] c On case when a.DocTypeID=2 then b.AccChrID else b.AccCheID end=c.AccountID
+	Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+		and a.Doc='ND' and a.DocTypeID in (2,3)
+		and a.AmountNgra>0
+	Group By a.DocID,a.Doc,a.AmountNGra,c.AccountID,c.Name
 	
 	--impuestos
 	Union
