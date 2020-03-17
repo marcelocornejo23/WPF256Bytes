@@ -163,7 +163,7 @@ namespace AppDRO
                         Tax.AmountGrav = item.Amount - item.AmountPIBr;
                         Tax.AmountTax = item.AmountPIBr;
                         Tax.Tasa = Math.Round(Tax.AmountTax * 100 / Tax.AmountGrav, 2);
-                        Tax.TaxName = "PERCEPCION INGRESOS BRUTOS ENTRE RIOS";
+                        Tax.TaxName = "PERCEPCION INGRESOS BRUTOS";
                         Tax.ShortName = "";
                         Tax.AccountID = "";
                         Tax.AccountName = "";

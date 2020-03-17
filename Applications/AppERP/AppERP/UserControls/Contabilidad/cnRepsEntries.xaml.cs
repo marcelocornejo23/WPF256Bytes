@@ -90,7 +90,7 @@ namespace AppERP
                         #region SubDiario Listado
                         List<EdlERP.rpSubDiariosL> oCol1 = oBiz.RepSubDiariosL(obj.Report, obj.SubDiaID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList1 = oCol1.OrderBy(x => x.SubDiaID).ThenBy(x => x.EntryID).ThenByDescending(x => x.IsDebit).ThenBy(x => x.AccountID);
+                        var SortedList1 = oCol1.OrderBy(x => x.SubDiaID).ThenBy(x => x.EntDate).ThenBy(x => x.EntryID).ThenByDescending(x => x.IsDebit).ThenBy(x => x.AccountID);
                         Reports.Contabilidad.dsRepContabilidad.dtSubdiarioListadoDataTable dt1 = new Reports.Contabilidad.dsRepContabilidad.dtSubdiarioListadoDataTable();
                         foreach (EdlERP.rpSubDiariosL item in SortedList1)
                         {
