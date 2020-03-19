@@ -25,7 +25,7 @@ namespace AppERP
             EdlERP.Deudores.rpCtrlNumsInv def = new EdlERP.Deudores.rpCtrlNumsInv();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-        _oEntContext = new EdlERP.Deudores.rpCtrlNumsInv();
+            _oEntContext = new EdlERP.Deudores.rpCtrlNumsInv();
             EdlERP.Deudores.rpCtrlNumsInv obj = (EdlERP.Deudores.rpCtrlNumsInv)_oEntContext;
             obj.DateIni = DateTime.ParseExact("20181101", "yyyyMMdd", null);
             obj.CbteTipo = 11;

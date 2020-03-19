@@ -51,6 +51,7 @@
     <Compile Include="Deudores\cmSCtrlLimCred.cs" />
     <Compile Include="Deudores\cmSCtrlNumsInv.cs" />
     <Compile Include="Deudores\cmSDocInvDocs.cs" />
+    <Compile Include="Deudores\enLimCreDocs.cs" />
     <Compile Include="Estadisticas\cmSttAcreedores.cs" />
     <Compile Include="Estadisticas\cmSttRepBase.cs" />
     <Compile Include="Estadisticas\cmSttDeudores.cs" />

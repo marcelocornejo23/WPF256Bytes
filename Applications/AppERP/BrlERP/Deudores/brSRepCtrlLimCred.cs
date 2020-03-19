@@ -47,5 +47,24 @@ namespace BrlERP.Deudores
             return Comprobantes;
         }
         #endregion
+
+        #region UpdData
+        public int UpdData(List<EdlERP.Deudores.enLimCreDocs> oCollection, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                DalERP.Deudores.daRepCtrlLimCred oDal = new DalERP.Deudores.daRepCtrlLimCred();
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfEnLimCreDocs/enLimCreDocs";
+                Flag = oDal.UpdData(XmlPath, XmlCollection, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Flag;
+        }
+        #endregion
     }
 }
