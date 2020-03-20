@@ -25,7 +25,6 @@ namespace AppERP
         {
             Edl256.cmReps def = new Edl256.cmReps();
             Wpf256.InpcHelper.ResetProperties(def);
-            def.DateIni = DateTime.Now;
             _oDefContext = def;
             _oEntContext = new Edl256.cmReps();
             Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
@@ -40,6 +39,10 @@ namespace AppERP
             try
             {
                 Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
+                if(obj.DateIni < DateTime.ParseExact("20200101", "yyyyMMdd", null))
+                {
+                    obj.DateIni = DateTime.ParseExact("20200101", "yyyyMMdd", null);
+                }
                 BrlERP.Deudores.brRepCtrlLimCred oBiz = new BrlERP.Deudores.brRepCtrlLimCred();
 
                 List<EdlERP.Deudores.enLimCreDocs> Invoices = GetDocClipper(Bdl256.fnHelper.DateToMM_DD_YYYY(obj.DateIni),
