@@ -11,14 +11,14 @@ namespace BrlERP.Deudores
     public class brRepCtrlLimCred
     {
         #region RepData
-        public List<EdlERP.Deudores.enCtrlLimCred> RepData(DateTime DateIni, DateTime DateEnd, string UserLog)
+        public List<EdlERP.Deudores.enCtrlLimCred> RepData(DateTime DateIni, DateTime DateEnd, int CustomerID, string UserLog)
         {
             List<EdlERP.Deudores.enCtrlLimCred> Comprobantes = new List<EdlERP.Deudores.enCtrlLimCred>();
             try
             {
                 DalERP.Deudores.daRepCtrlLimCred oDal = new DalERP.Deudores.daRepCtrlLimCred();
                 DataTable dt = oDal.RepData(Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), CustomerID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Deudores.enCtrlLimCred Entity = new EdlERP.Deudores.enCtrlLimCred();

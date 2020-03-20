@@ -10,7 +10,7 @@ namespace DalERP.Deudores
     public class daRepCtrlLimCred
     {
         #region RepData
-        public DataTable RepData(string DateIni, string DateEnd, string UserLog)
+        public DataTable RepData(string DateIni, string DateEnd, int CustomerID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -21,6 +21,7 @@ namespace DalERP.Deudores
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
+                oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

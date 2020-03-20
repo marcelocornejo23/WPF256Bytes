@@ -27,6 +27,9 @@
             Key="Hasta:" valBinding="True"
             cntMargin="235,0,0,0"
             Style="{DynamicResource wpfDateNowStyle}"/>
+        <my:ccCboCustomers Grid.Row="1" x:Name="CustomerID" 
+            valBinding="true" 
+            Style="{DynamicResource gerCustomerStyle}"/>        
     </Grid>
 </ui:cnReps>
 

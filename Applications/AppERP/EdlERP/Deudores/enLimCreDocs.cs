@@ -24,4 +24,26 @@ namespace EdlERP.Deudores
         public string UpdUser { get; set; }
     }
     #endregion
+
+    #region rpLimCreDocs
+    public class rpLimCreDocs : Edl256.cmReps
+    {
+        #region Fields
+        private int _customerid;
+        #endregion
+
+        #region Properties
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set
+            {
+                _customerid = value;
+                RaisePropertyChanged("CustomerID");
+                IsParamsChanged = true;
+            }
+        }
+        #endregion
+    }
+    #endregion
 }

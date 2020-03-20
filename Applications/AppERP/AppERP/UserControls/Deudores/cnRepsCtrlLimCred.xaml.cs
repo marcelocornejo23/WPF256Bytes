@@ -23,11 +23,11 @@ namespace AppERP
     {
         public cnRepsCtrlLimCred()
         {
-            Edl256.cmReps def = new Edl256.cmReps();
+            EdlERP.Deudores.rpLimCreDocs def = new EdlERP.Deudores.rpLimCreDocs();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new Edl256.cmReps();
-            Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
+            _oEntContext = new EdlERP.Deudores.rpLimCreDocs();
+            EdlERP.Deudores.rpLimCreDocs obj = (EdlERP.Deudores.rpLimCreDocs)_oEntContext;
             obj.DateIni = DateTime.Now;
             ReportTypes.Add(new Edl256.edReportType { Name = "CONTROL LIMITE DE CREDITO", VerticalOrientation = false });
             InitializeComponent();
@@ -38,7 +38,7 @@ namespace AppERP
         {
             try
             {
-                Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
+                EdlERP.Deudores.rpLimCreDocs obj = (EdlERP.Deudores.rpLimCreDocs)_oEntContext;
                 if(obj.DateIni < DateTime.ParseExact("20200101", "yyyyMMdd", null))
                 {
                     obj.DateIni = DateTime.ParseExact("20200101", "yyyyMMdd", null);
@@ -50,7 +50,7 @@ namespace AppERP
                 int Flag = oBiz.UpdData(Invoices, Wpf256.bcApplication._UserLog);
 
 
-                List<EdlERP.Deudores.enCtrlLimCred> oCol = oBiz.RepData(obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                List<EdlERP.Deudores.enCtrlLimCred> oCol = oBiz.RepData(obj.DateIni, obj.DateEnd, obj.CustomerID, Wpf256.bcApplication._UserLog);
                 var SortedList=oCol.OrderBy(x => x.CustomerName).ThenBy(x=>x.CustomerID).ThenBy(x=>x.DocDate).ThenBy(x => x.DocNum);
                 Reports.Deudores.dsRepDeudores.dtCtrlLimCredDataTable dt = new Reports.Deudores.dsRepDeudores.dtCtrlLimCredDataTable();
                 foreach (EdlERP.Deudores.enCtrlLimCred item in SortedList)
