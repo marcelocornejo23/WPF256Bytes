@@ -9,7 +9,7 @@ GO
 Create Procedure [sal].[uspRepCtrlLimCred]
 (
 	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
+	@CustomerID int,@UserLog varchar(20)
 )
 As
 Begin
@@ -17,6 +17,7 @@ Begin
 		Select *
 			From [sal].[vLimCredDocs] a
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
