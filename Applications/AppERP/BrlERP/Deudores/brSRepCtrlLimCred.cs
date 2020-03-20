@@ -34,6 +34,7 @@ namespace BrlERP.Deudores
                     Entity.AmountPen = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPen"]);
                     Entity.AmountCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountCre"]);
                     Entity.AmountPev = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPev"]);
+                    Entity.PerTol = Bdl256.fnHelper.ConvertToDecimal(dr["PerTol"]);
                     Entity.AmountExc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountExc"]);
                     Entity.AmountCreVen = Bdl256.fnHelper.ConvertToDecimal(dr["AmountCreVen"]);
                     Entity.AmountExcVen = Bdl256.fnHelper.ConvertToDecimal(dr["AmountExcVen"]);

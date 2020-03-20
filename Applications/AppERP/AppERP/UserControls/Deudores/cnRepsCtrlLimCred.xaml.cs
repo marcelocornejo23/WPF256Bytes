@@ -28,7 +28,9 @@ namespace AppERP
             def.DateIni = DateTime.Now;
             _oDefContext = def;
             _oEntContext = new Edl256.cmReps();
-            ReportTypes.Add(new Edl256.edReportType { Name = "CONTROL LIMITE DE CREDITO" });
+            Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
+            obj.DateIni = DateTime.Now;
+            ReportTypes.Add(new Edl256.edReportType { Name = "CONTROL LIMITE DE CREDITO", VerticalOrientation = false });
             InitializeComponent();
         }
 
