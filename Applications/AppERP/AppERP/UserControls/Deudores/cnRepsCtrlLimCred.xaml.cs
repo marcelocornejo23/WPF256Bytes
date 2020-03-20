@@ -45,9 +45,14 @@ namespace AppERP
                 }
                 BrlERP.Deudores.brRepCtrlLimCred oBiz = new BrlERP.Deudores.brRepCtrlLimCred();
 
-                List<EdlERP.Deudores.enLimCreDocs> Invoices = GetDocClipper(Bdl256.fnHelper.DateToMM_DD_YYYY(obj.DateIni),
-                    Bdl256.fnHelper.DateToMM_DD_YYYY(obj.DateEnd), Wpf256.bcApplication._UserLog);
-                int Flag = oBiz.UpdData(Invoices, Wpf256.bcApplication._UserLog);
+
+                try
+                {
+                    List<EdlERP.Deudores.enLimCreDocs> Invoices = GetDocClipper(Bdl256.fnHelper.DateToMM_DD_YYYY(obj.DateIni),
+                        Bdl256.fnHelper.DateToMM_DD_YYYY(obj.DateEnd), Wpf256.bcApplication._UserLog);
+                    int Flag = oBiz.UpdData(Invoices, Wpf256.bcApplication._UserLog);
+                }
+                catch { }
 
 
                 List<EdlERP.Deudores.enCtrlLimCred> oCol = oBiz.RepData(obj.DateIni, obj.DateEnd, obj.CustomerID, Wpf256.bcApplication._UserLog);
