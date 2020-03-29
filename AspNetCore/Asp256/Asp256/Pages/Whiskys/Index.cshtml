@@ -1,0 +1,69 @@
+﻿@page
+@model Asp256.Pages.Whiskys.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2>Index</h2>
+<p>
+    <img src="~/images/islaywhisky.jpg" alt="ASP.NET" class="img-responsive" />
+</p>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.vWhisky[0].Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vWhisky[0].Country)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vWhisky[0].Region)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vWhisky[0].TypeName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vWhisky[0].Age)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.vWhisky[0].DistilleryName)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.vWhisky) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Country)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Region)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TypeName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Age)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DistilleryName)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

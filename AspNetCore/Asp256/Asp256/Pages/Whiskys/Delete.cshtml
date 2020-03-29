@@ -1,0 +1,46 @@
+﻿@page
+@model Asp256.Pages.Whiskys.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Whisky</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Whisky.Name)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Whisky.Name)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Whisky.Country)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Whisky.Country)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Whisky.Region)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Whisky.Region)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Whisky.TypeName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Whisky.TypeName)
+        </dd>
+    </dl>
+    
+    <form method="post">
+        <input type="hidden" asp-for="Whisky.ID" />
+        <input type="submit" value="Delete" class="btn btn-default" /> |
+        <a asp-page="./Index">Back to List</a>
+    </form>
+</div>
