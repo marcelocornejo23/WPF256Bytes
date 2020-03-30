@@ -62,25 +62,41 @@
   <ItemGroup>
     <Folder Include="Properties" />
     <Folder Include="0-Data Base" />
-    <Folder Include="1-User Defined Types" />
     <Folder Include="2-Tables" />
-    <Folder Include="3-Check Constraint" />
-    <Folder Include="4-Triggers Foreing Key" />
-    <Folder Include="5-Indexes" />
     <Folder Include="6-Views" />
-    <Folder Include="7-Functions" />
-    <Folder Include="8-Stored Procedures" />
     <Folder Include="9-Data" />
     <Folder Include="2-Tables\AspNet" />
     <Folder Include="2-Tables\Whisky" />
+    <Folder Include="6-Views\Whisky" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="2-Tables\AspNet\RoleClaims.sql" />
-    <None Include="2-Tables\AspNet\Roles.sql" />
-    <None Include="2-Tables\AspNet\UserClaims.sql" />
-    <None Include="2-Tables\AspNet\UserLogins.sql" />
-    <None Include="2-Tables\AspNet\UserRoles.sql" />
-    <None Include="2-Tables\AspNet\Users.sql" />
-    <None Include="2-Tables\AspNet\UserTokens.sql" />
+    <None Include="2-Tables\AspNet\dbo.tbRoleClaims.sql" />
+    <None Include="2-Tables\AspNet\dbo.tbRoles.sql" />
+    <None Include="2-Tables\AspNet\dbo.tbUserClaims.sql" />
+    <None Include="2-Tables\AspNet\dbo.tbUserLogins.sql" />
+    <None Include="2-Tables\AspNet\dbo.tbUserRoles.sql" />
+    <None Include="2-Tables\AspNet\dbo.tbUsers.sql" />
+    <None Include="2-Tables\AspNet\dbo.tbUserTokens.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbCountries.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbRegions.sql" />
+    <None Include="6-Views\Whisky\dbo.vRegions.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbTypes.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbBarrels.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbDescriptors.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbCereals.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbDistilleries.sql" />
+    <None Include="6-Views\Whisky\dbo.vDistilleries.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbColors.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbWhiskyMashBills.sql" />
+    <None Include="6-Views\Whisky\dbo.vWhiskyMashBills.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbWhiskyBlended.sql" />
+    <None Include="6-Views\Whisky\dbo.vWhiskyBlended.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbWhiskyTasteNotesNose.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbWhiskyTasteNotesMouth.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbWhiskyTasteNotesFinish.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbWhiskys.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbProcesses.sql" />
+    <None Include="2-Tables\Whisky\dbo.tbWhiskyProcessNotes.sql" />
+    <None Include="6-Views\Whisky\dbo.vWhiskys.sql" />
   </ItemGroup>
 </Project>
