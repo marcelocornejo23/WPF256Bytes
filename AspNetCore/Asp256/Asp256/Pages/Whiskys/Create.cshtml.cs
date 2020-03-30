@@ -25,7 +25,7 @@ namespace Asp256.Pages.Whiskys
         public void PopulateDistilleriesDropDownList(ApplicationDbContext _context,
             object selectedDistillery = null)
         {
-            var distilleriesQuery = from d in _context.Distillery
+            var distilleriesQuery = from d in _context.Distilleries
                                     orderby d.Name // Sort by name.
                                     select d;
 

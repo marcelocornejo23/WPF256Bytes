@@ -23,7 +23,7 @@ namespace Asp256.Pages.Distilleries
 
         public async Task OnGetAsync()
         {
-            Distillery = await _context.Distillery.ToListAsync();
+            Distillery = await _context.Distilleries.ToListAsync();
         }
     }
 }

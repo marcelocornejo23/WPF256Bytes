@@ -34,7 +34,7 @@ namespace Asp256.Pages.Distilleries
                 return Page();
             }
 
-            _context.Distillery.Add(Distillery);
+            _context.Distilleries.Add(Distillery);
             await _context.SaveChangesAsync();
 
             return RedirectToPage("./Index");

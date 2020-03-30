@@ -28,6 +28,6 @@ namespace Asp256.Data
 
         public DbSet<Asp256.Models.Whisky.vWhisky> vWhisky { get; set; }
 
-        public DbSet<Asp256.Models.Whisky.Distillery> Distillery { get; set; }
+        public DbSet<Asp256.Models.Whisky.Distillery> Distilleries { get; set; }
     }
 }

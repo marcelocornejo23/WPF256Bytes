@@ -29,7 +29,7 @@ namespace Asp256.Pages.Distilleries
                 return NotFound();
             }
 
-            Distillery = await _context.Distillery.FirstOrDefaultAsync(m => m.DistilleryID == id);
+            Distillery = await _context.Distilleries.FirstOrDefaultAsync(m => m.DistilleryID == id);
 
             if (Distillery == null)
             {
@@ -45,11 +45,11 @@ namespace Asp256.Pages.Distilleries
                 return NotFound();
             }
 
-            Distillery = await _context.Distillery.FindAsync(id);
+            Distillery = await _context.Distilleries.FindAsync(id);
 
             if (Distillery != null)
             {
-                _context.Distillery.Remove(Distillery);
+                _context.Distilleries.Remove(Distillery);
                 await _context.SaveChangesAsync();
             }
 

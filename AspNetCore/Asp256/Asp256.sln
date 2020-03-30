@@ -5,6 +5,8 @@ VisualStudioVersion = 15.0.28307.421
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Asp256", "Asp256\Asp256.csproj", "{F701B630-E3B6-4986-95AB-A8F845EE7236}"
 EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlASP", "SqlASP\SqlASP.sqlproj", "{5E11F71C-EE33-4FD4-9BD6-ABC258531B94}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,12 @@ Global
 		{F701B630-E3B6-4986-95AB-A8F845EE7236}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F701B630-E3B6-4986-95AB-A8F845EE7236}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F701B630-E3B6-4986-95AB-A8F845EE7236}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E11F71C-EE33-4FD4-9BD6-ABC258531B94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E11F71C-EE33-4FD4-9BD6-ABC258531B94}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E11F71C-EE33-4FD4-9BD6-ABC258531B94}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{5E11F71C-EE33-4FD4-9BD6-ABC258531B94}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E11F71C-EE33-4FD4-9BD6-ABC258531B94}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E11F71C-EE33-4FD4-9BD6-ABC258531B94}.Release|Any CPU.Deploy.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -23,12 +31,15 @@ Global
 		SolutionGuid = {F50754C8-E7D3-461B-98DD-260B78AA0FA8}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 2
+		SccNumberOfProjects = 3
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
 		SccProjectUniqueName1 = Asp256\\Asp256.csproj
 		SccProjectName1 = Asp256
 		SccLocalPath1 = Asp256
+		SccProjectUniqueName2 = SqlASP\\SqlASP.sqlproj
+		SccProjectName2 = SqlASP
+		SccLocalPath2 = SqlASP
 	EndGlobalSection
 EndGlobal
