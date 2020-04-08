@@ -123,8 +123,8 @@ namespace BrlERP.Deudores
                 Det.CbteDesde = 1;
                 Det.CbteHasta = 1;
                 Det.ImpTotal = Invoice.Amount;
-                Det.ImpTotConc = Invoice.AmountNGra;
-                Det.ImpNeto = Invoice.DocLet == "C" ? Invoice.AmountExen : Invoice.AmountGrav;
+                Det.ImpTotConc = Invoice.DocLet == "C" ? 0 : Invoice.AmountNGra;
+                Det.ImpNeto = Invoice.DocLet == "C" ? Invoice.AmountExen + Invoice.AmountNGra: Invoice.AmountGrav;
                 Det.ImpIVA = Invoice.AmountIva;
                 Det.ImpTrib = Invoice.AmountOTri + Invoice.AmountPMun + Invoice.AmountPIBr + Invoice.AmountPMun + Invoice.AmountIInt;
                 Det.ImpOpEx = Invoice.DocLet == "C" ? 0 : Invoice.AmountExen;

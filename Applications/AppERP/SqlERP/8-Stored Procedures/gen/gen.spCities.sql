@@ -327,7 +327,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[gen].[vCities]'
 		Set @Columns='CityID,name,active,enabled,
-			provinceid,provcode,provincename,
+			provinceid,provcode,provincename,postalenabled,
 			postalcode,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

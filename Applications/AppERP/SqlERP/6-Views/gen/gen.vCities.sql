@@ -6,7 +6,7 @@ GO
 
 Create View [gen].[vCities]
 As
-Select a.CityID,a.Name,a.ProvinceID,b.ProvCode,ProvinceName=b.name,
+Select a.CityID,a.Name,a.ProvinceID,b.ProvCode,ProvinceName=b.name,a.PostalEnabled,
 	a.Active,a.Enabled,a.PostalCode,a.UpdUser,a.UpdDate,a.CreUser,a.CreDate
 	From [gen].[Cities] a
 	Left Outer Join [gen].[Provinces] b On a.ProvinceID=b.ProvinceID

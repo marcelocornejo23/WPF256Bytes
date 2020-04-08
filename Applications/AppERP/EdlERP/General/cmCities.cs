@@ -25,7 +25,7 @@ namespace EdlERP
         private int _provinceid;
         private string _provcode;
         private string _postalcode;
-        private bool _postalenabled=true;
+        private bool? _postalenabled=true;
         private bool? _active;
         private bool? _enabled;
         private string _provincename;
@@ -56,7 +56,7 @@ namespace EdlERP
             get { return _postalcode; }
             set { _postalcode = value; RaisePropertyChanged("PostalCode"); }
         }
-        public bool PostalEnabled
+        public bool? PostalEnabled
         {
             get { return _postalenabled; }
             set { _postalenabled = value; RaisePropertyChanged("PostalEnabled"); }
