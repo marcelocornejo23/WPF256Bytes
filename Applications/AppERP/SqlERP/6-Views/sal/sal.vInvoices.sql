@@ -31,6 +31,8 @@ As
 			else c.postalcode end,c.provincename,
 		address=rtrim(b.addressstreet)+' '+rtrim(b.addressnumber)+
 			case when b.addressfloor=0 then '' else +rtrim(b.addressfloor) end,
+		ObsAdicionales1='',ObsAdicionales2='',ObsAdicionales3='',
+		ObsAdicionales4='',ObsAdicionales5='',ObsAdicionales6='',
 		a.AsocDocID,AsocDoc=isnull(g.Doc,''),AsocDocLet=isnull(g.DocLet,''),
 		AsocDocPto=isnull(g.DocPto,0),AsocDocNum=isnull(g.DocNum,0),
 		AsocCbteTipo=isnull(g.CbteTipo,0),AsocCbteFch=g.DocDate,
