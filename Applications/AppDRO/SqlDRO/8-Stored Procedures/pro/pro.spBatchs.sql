@@ -1,4 +1,32 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[pro].[uspGetDocsBatchs]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pro].[uspGetDocsBatchs]
+GO
+
+Create Procedure [pro].[uspGetDocsBatchs] 
+	(
+		@ProductID int,@Batch varchar(20),
+		@ExpDate char(4),@UserLog varchar(20)
+	)
+As
+--Exec pro.uspGetDocsBatchs '2010',1,3195,'marcelo'
+Begin
+	Begin Try
+		Select * From [pro].[vBatchs]
+		Where ProductID=@ProductID
+			and (len(@Batch)=0 or Substring(Batch,1,len(@Batch))=@Batch)
+			and ExpDate>=@ExpDate
+			and Enabled=1
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pro].[uspGetBatchs]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pro].[uspGetBatchs]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
