@@ -65,15 +65,29 @@ namespace AppDRO
         }
         #endregion
 
+        #region Properties
+        public static DependencyProperty cboAllowAddNewProperty =
+            DependencyProperty.Register("cboAllowAddNew", typeof(bool), typeof(dgCboBatchs), new PropertyMetadata(false));
+        public bool cboAllowAddNew
+        {
+            get { return (bool)GetValue(cboAllowAddNewProperty); }
+            set { SetValue(cboAllowAddNewProperty, value); }
+        }
+        #endregion
+
         #region GetList
         public override void GetList()
         {
             BrlDRO.brBatchs oBrl = new BrlDRO.brBatchs();
             try
             {
-                EdlDRO.dgProductDetail obj = (EdlDRO.dgProductDetail)dgParent.Items[dgParent.SelectedIndex];
-                List<EdlDRO.enBatch> oEntities = oBrl.GetList(SearchText, SearchByID,
-                            obj.ProductID, Wpf256.bcApplication._UserLog);
+                EdlDRO.dgProdStoDetail obj = (EdlDRO.dgProdStoDetail)dgParent.Items[dgParent.SelectedIndex];
+               List<EdlDRO.enBatch> oEntities = oBrl.GetDocsList(obj.ProductID, obj.Batch, obj.ExpDate, 
+                    Wpf256.bcApplication._UserLog);
+                if(cboAllowAddNew)
+                {
+                    _oItems.Add(new Edl256.edComboBox() { ValLog0 = true });
+                }
                 var SortedList = oEntities.OrderBy(x => x.Batch).ToList();
                 foreach (EdlDRO.enBatch oEntity in SortedList)
                 {
@@ -83,10 +97,11 @@ namespace AppDRO
                         Name = oEntity.Batch.ToString(),
                         Active = oEntity.Active,
                         ValStr0 = oEntity.BatchName.ToString(),
-                        ValStr1 = Wpf256.BaseHelper.ConvertToDD_MM_YY(oEntity.VtoDate),
+                        ValStr1 = oEntity.ExpDate.ToString(),
                         ValStr2 = oEntity.Description.ToString(),
-                        ValStr3 = oEntity.ExpDate.ToString(),
-                        ValDte0 = oEntity.VtoDate
+                        ValStr3 = Wpf256.BaseHelper.ConvertToDD_MM_YY(oEntity.VtoDate),
+                        ValDte0 = oEntity.VtoDate,
+                        ValLog0 = false
                     });
                 }
             }
@@ -106,8 +121,9 @@ namespace AppDRO
         {
             EdlDRO.dgProdStoDetail obj = (EdlDRO.dgProdStoDetail)dgParent.Items[dgParent.SelectedIndex];
             obj.Batch = oEntity.Name;
-            obj.ExpDate = oEntity.ValStr3;
+            obj.ExpDate = oEntity.ValStr1;
             obj.VtoDate = oEntity.ValDte0;
+            obj.AddNewBatch = oEntity.ValLog0;
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion

@@ -289,8 +289,8 @@ namespace EdlDRO.Compras
                     if (ProductID == 0)
                         ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
                     break;
-                case "BatchID":
-                    if (BatchID == 0)
+                case "Batch":
+                    if (String.IsNullOrWhiteSpace(Batch))
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
             }

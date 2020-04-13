@@ -43,6 +43,40 @@ namespace BrlDRO
             return oEntities;
         }
         #endregion
+
+        #region GetDocsList
+        public List<EdlDRO.enBatch> GetDocsList(int ProductID, string Batch, string ExpDate, string UserLog)
+        {
+            List<EdlDRO.enBatch> oEntities = new List<EdlDRO.enBatch>();
+            try
+            {
+                DalDRO.daBatchs oDal = new DalDRO.daBatchs();
+                DataTable dt = oDal.GetDocsList(ProductID, Batch, ExpDate, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enBatch oEntity = new EdlDRO.enBatch();
+                    oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
+                    oEntity.Batch = dr["Batch"].ToString().Trim();
+                    oEntity.BatchName = dr["Batch"].ToString().Trim();
+                    oEntity.VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
+                    oEntity.ExpDate = dr["ExpDate"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.Troquel = dr["Troquel"].ToString().Trim();
+                    oEntity.BarCode = dr["BarCode"].ToString().Trim();
+                    oEntity.Gtin = dr["Gtin"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
     }
 
     public class brCrudBatchs : Brl256.brINPC

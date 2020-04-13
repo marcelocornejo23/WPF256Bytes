@@ -31,7 +31,8 @@
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridColumnHeaderStyle}"/>
         <Setter Property="MinRowHeight" Value="20"/>
         <Setter Property="CellStyle" Value="{StaticResource DatagridCellStyle}"/>
-        <Setter Property="MinColumnWidth" Value="5"/>
+        <!--<Setter Property="MinColumnWidth" Value="5"/>-->
+        <Setter Property="MinColumnWidth" Value="0"/>
         <Setter Property="IsTabStop" Value="True"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="EnableColumnVirtualization" Value="True"/>

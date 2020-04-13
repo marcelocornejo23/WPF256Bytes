@@ -9,7 +9,8 @@ Create Procedure [pro].[uspGetDocsBatchs]
 		@ExpDate char(4),@UserLog varchar(20)
 	)
 As
---Exec pro.uspGetDocsBatchs '2010',1,3195,'marcelo'
+--Exec pro.uspGetDocsBatchs 3195,'','2010','marcelo'
+--Exec pro.uspGetDocsBatchs 3195,'','','marcelo'
 Begin
 	Begin Try
 		Select * From [pro].[vBatchs]

@@ -170,7 +170,7 @@
         <Setter Property="col3Width" Value="120"/>
     </Style>
 
-    <Style x:Key="prodgBatchStyle" TargetType="{x:Type cc:dgComboMul}" 
+    <Style x:Key="prodgBatchFullStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="False"/>
@@ -184,6 +184,19 @@
         <Setter Property="col0Width" Value="130"/>
         <Setter Property="col1Width" Value="55"/>
         <Setter Property="col2Width" Value="200"/>
+    </Style>
+
+    <Style x:Key="prodgBatchStyle" TargetType="{x:Type cc:dgComboMul}" 
+        BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="False"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=BatchID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="DisplayMemberPath" Value="Name"/>
+        <Setter Property="cboParentName" Value=""/>
+        <Setter Property="col0Header" Value="lote"/>
+        <Setter Property="col1Header" Value="vto"/>
+        <Setter Property="col0Width" Value="140"/>
+        <Setter Property="col1Width" Value="35"/>
     </Style>
 
     <Style x:Key="prodgProductFullStyle" TargetType="{x:Type cc:dgComboMul}" 

@@ -801,8 +801,9 @@ namespace EdlDRO
     public class dgProdStoDetail : dgProductDetail
     {
         #region Lote
+        public bool AddNewBatch;
         private int _batchid;
-        private string _batch;
+        private string _batch = "";
         private DateTime _vtodate;
         private string _expdate = "";
         public int BatchID
