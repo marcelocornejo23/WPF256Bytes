@@ -25,6 +25,10 @@ namespace Edl256
             RetVal = tSpan.Days;
             return RetVal;
         }
+        public static string DateToYYYYMM(DateTime Date)
+        {
+            return StrZero(Date.Year, 4) + StrZero(Date.Month, 2);
+        }
         public static DateTime FirstDayOfMonth(DateTime value)
         {
             return new DateTime(value.Year, value.Month, 1);

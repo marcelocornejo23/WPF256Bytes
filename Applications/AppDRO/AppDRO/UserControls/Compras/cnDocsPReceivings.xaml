@@ -309,7 +309,7 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                     <DataGridTemplateColumn.CellEditingTemplate>
                                         <DataTemplate>
-                                            <dro:dgCboBatchs x:Name="cbo" cboAllowAddNew="True" cboMinLengthToSearch="0"
+                                            <dro:dgCboBatchs x:Name="cbo" 
                                                 Style="{DynamicResource prodgBatchStyle}"/>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellEditingTemplate>

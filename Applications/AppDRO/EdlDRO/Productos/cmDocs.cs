@@ -17,13 +17,19 @@ namespace EdlDRO
     /// dice que falla por que la clase base y la derivada tienen el mismo nombre
     /// por eso EdlDRO.cmDocs lo cambie a EdlDRO.cmDroDocs
     /// </summary>
-    public class cmDroDocs: Edl256.cmDocs
+    public class cmDroDocs : Edl256.cmDocs
     {
         private int _stockid;
+        private DateTime _minexpdate = DateTime.ParseExact("20010101", "yyyyMMdd", null);
         public int StockID
         {
             get { return _stockid; }
             set { _stockid = value; RaisePropertyChanged("StockID"); }
+        }
+        public DateTime MinExpDate
+        {
+            get { return _minexpdate; }
+            set { _minexpdate = value; RaisePropertyChanged("MinExpDate"); }
         }
     }
 }

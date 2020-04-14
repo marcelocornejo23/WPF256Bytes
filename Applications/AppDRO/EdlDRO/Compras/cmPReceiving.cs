@@ -304,7 +304,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                return ProductID.ToString() + "*" + BatchID.ToString() + Batch;
+                return ProductID.ToString() + "*" + Batch;
             }
         }
         #endregion

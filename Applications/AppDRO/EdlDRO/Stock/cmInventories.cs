@@ -139,7 +139,7 @@ namespace EdlDRO
         {
             get
             {
-                return ProductID.ToString() + "*" + BatchID.ToString();
+                return ProductID.ToString() + "*" + Batch;
             }
         }
         #endregion

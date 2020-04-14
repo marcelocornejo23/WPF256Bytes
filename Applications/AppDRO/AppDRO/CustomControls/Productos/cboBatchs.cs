@@ -65,30 +65,33 @@ namespace AppDRO
         }
         #endregion
 
-        #region Properties
-        public static DependencyProperty cboAllowAddNewProperty =
-            DependencyProperty.Register("cboAllowAddNew", typeof(bool), typeof(dgCboBatchs), new PropertyMetadata(false));
-        public bool cboAllowAddNew
-        {
-            get { return (bool)GetValue(cboAllowAddNewProperty); }
-            set { SetValue(cboAllowAddNewProperty, value); }
-        }
-        #endregion
-
         #region GetList
         public override void GetList()
         {
             BrlDRO.brBatchs oBrl = new BrlDRO.brBatchs();
             try
             {
+                EdlDRO.cmDroDocs objParent = (EdlDRO.cmDroDocs)ucParent._oEntContext;
+                bool AllowAddNew = false;
+                int StockID = objParent.StockID;
+                string Batch = SearchText;
+                string ExpDate = Edl256.Helper.DateToYYYYMM(objParent.MinExpDate);
+                if (objParent.DocTyp == "IN" || objParent.DocTyp == "IC")
+                {
+                    AllowAddNew = true;
+                }
+                if (objParent.DocTyp == "IN" || objParent.DocTyp == "IC" || objParent.DocTyp == "OD")
+                {
+                    StockID = 0;
+                }
                 EdlDRO.dgProdStoDetail obj = (EdlDRO.dgProdStoDetail)dgParent.Items[dgParent.SelectedIndex];
-               List<EdlDRO.enBatch> oEntities = oBrl.GetDocsList(obj.ProductID, obj.Batch, obj.ExpDate, 
-                    Wpf256.bcApplication._UserLog);
-                if(cboAllowAddNew)
+                List<EdlDRO.enBatch> oEntities = oBrl.GetDocsList(obj.ProductID, Batch, ExpDate, StockID,
+                     Wpf256.bcApplication._UserLog);
+                if (AllowAddNew)
                 {
                     _oItems.Add(new Edl256.edComboBox() { ValLog0 = true });
                 }
-                var SortedList = oEntities.OrderBy(x => x.Batch).ToList();
+                var SortedList = oEntities.OrderByDescending(x => x.ExpDate).ThenBy(x => x.Batch).ToList();
                 foreach (EdlDRO.enBatch oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()

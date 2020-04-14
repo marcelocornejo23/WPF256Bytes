@@ -17,6 +17,7 @@ namespace EdlDRO
         public string Troquel { get; set; }
         public string BarCode { get; set; }
         public string Gtin { get; set; }
+        public int QtySto { get; set; }
 
         private string _productname;
         private string _detail;
@@ -74,6 +75,7 @@ namespace EdlDRO
         private string _troquel;
         private string _barcode;
         private string _gtin;
+        private int _qtysto;
 
 
         [Edl256.Help(HelpText = "PrimaryKey")]
@@ -165,6 +167,11 @@ namespace EdlDRO
         {
             get { return _gtin; }
             set { _gtin = value; RaisePropertyChanged("Gtin"); }
+        }
+        public int QtySto
+        {
+            get { return _qtysto; }
+            set { _qtysto = value; RaisePropertyChanged("StockID"); }
         }
     }
     #endregion

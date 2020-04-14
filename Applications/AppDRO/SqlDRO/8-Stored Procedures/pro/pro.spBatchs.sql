@@ -6,18 +6,34 @@ GO
 Create Procedure [pro].[uspGetDocsBatchs] 
 	(
 		@ProductID int,@Batch varchar(20),
-		@ExpDate char(4),@UserLog varchar(20)
+		@ExpDate char(4),@StockID int,
+		@UserLog varchar(20)
 	)
 As
---Exec pro.uspGetDocsBatchs 3195,'','2010','marcelo'
---Exec pro.uspGetDocsBatchs 3195,'','','marcelo'
+--Exec pro.uspGetDocsBatchs 3195,'','2010',0,'marcelo'
+--Exec pro.uspGetDocsBatchs 3195,'','',1,'marcelo'
 Begin
 	Begin Try
-		Select * From [pro].[vBatchs]
-		Where ProductID=@ProductID
-			and (len(@Batch)=0 or Substring(Batch,1,len(@Batch))=@Batch)
-			and ExpDate>=@ExpDate
-			and Enabled=1
+		If @StockID=0
+			Select a.BatchID,a.Batch,a.VtoDate,a.ExpDate,
+				a.ProductID,a.ProductName,a.Detail,a.Active,
+				a.Gtin,a.BarCode,a.Troquel,QtySto=0 
+			From [pro].[vBatchs] a
+			Where a.ProductID=@ProductID
+				and (len(@Batch)=0 or Substring(a.Batch,1,len(@Batch))=@Batch)
+				and a.ExpDate>=@ExpDate
+				and a.Enabled=1
+		Else
+			Select a.BatchID,a.Batch,a.VtoDate,a.ExpDate,
+				a.ProductID,a.ProductName,a.Detail,a.Active,
+				a.Gtin,a.BarCode,a.Troquel,QtySto=isnull(b.Units,0)
+			From [pro].[vBatchs] a
+			Left Outer Join [sto].[ProductBatchs] b On a.BatchID=b.BatchID
+				and b.StockID=@StockID
+			Where a.ProductID=@ProductID
+				and (len(@Batch)=0 or Substring(a.Batch,1,len(@Batch))=@Batch)
+				and a.ExpDate>=@ExpDate
+				and isnull(b.Units,0)>0		
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -26,6 +42,7 @@ Begin
 	End Catch
 End
 GO
+
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pro].[uspGetBatchs]') AND type in (N'P', N'PC'))

@@ -54,6 +54,7 @@ namespace AppDRO
                 def.Priority = 3;
                 def.RemLet = "R";
                 def.InvLet = bcApplication.IvaID == 1 ? "A" : "C";
+                def.MinExpDate = DateTime.Now;
                 _oNewContext = def;
             }
         }
@@ -123,6 +124,7 @@ namespace AppDRO
             EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
             if (obj.DocID != 0)
             {
+                obj.MinExpDate = obj.CreDate;
                 BrlDRO.Compras.brDocsReceivings oBrl = new BrlDRO.Compras.brDocsReceivings();
                 try
                 {

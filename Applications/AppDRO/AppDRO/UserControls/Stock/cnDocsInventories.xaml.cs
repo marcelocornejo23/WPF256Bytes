@@ -49,6 +49,7 @@ namespace AppDRO
                 def.DocTyp = "IN";
                 def.StockID = 1;
                 def.DocDate = DateTime.Now;
+                def.MinExpDate = DateTime.Now;
                 _oNewContext = def;
             }
         }
@@ -60,6 +61,7 @@ namespace AppDRO
             EdlDRO.cmDocInventories obj = (EdlDRO.cmDocInventories)_oEntContext;
             if (obj.DocID != 0)
             {
+                obj.MinExpDate = obj.CreDate;
                 BrlDRO.brDocsInventories oBrl = new BrlDRO.brDocsInventories();
                 try
                 {

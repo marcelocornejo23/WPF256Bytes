@@ -45,13 +45,13 @@ namespace BrlDRO
         #endregion
 
         #region GetDocsList
-        public List<EdlDRO.enBatch> GetDocsList(int ProductID, string Batch, string ExpDate, string UserLog)
+        public List<EdlDRO.enBatch> GetDocsList(int ProductID, string Batch, string ExpDate, int StockID, string UserLog)
         {
             List<EdlDRO.enBatch> oEntities = new List<EdlDRO.enBatch>();
             try
             {
                 DalDRO.daBatchs oDal = new DalDRO.daBatchs();
-                DataTable dt = oDal.GetDocsList(ProductID, Batch, ExpDate, UserLog);
+                DataTable dt = oDal.GetDocsList(ProductID, Batch, ExpDate, StockID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enBatch oEntity = new EdlDRO.enBatch();
