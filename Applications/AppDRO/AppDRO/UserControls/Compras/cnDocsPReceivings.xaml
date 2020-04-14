@@ -273,8 +273,8 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0" DataGridColumEdit="dtgDetail_DataGridColumEdit" DataGridCellValue="dtgDetail_DataGridCellValue"
-                                           DataGridBeginEdit="DtgDetail_DataGridBeginEdit" DataGridCellValid="DtgDetail_DataGridCellValid"
+                            <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0" 
+                                DataGridColumnEdit="dtgDetail_DataGridColumnEdit"
                                 Width="710" Height="300" 
                                 UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                                 Style="{DynamicResource DataGridEditErrorStyle}">

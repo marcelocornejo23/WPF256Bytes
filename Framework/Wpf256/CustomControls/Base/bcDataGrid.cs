@@ -99,12 +99,12 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region RoutedEvents
-        public static readonly RoutedEvent DataGridColumEditEvent = EventManager.RegisterRoutedEvent("DataGridColumEdit", RoutingStrategy.Bubble,
+        public static readonly RoutedEvent DataGridColumnEditEvent = EventManager.RegisterRoutedEvent("DataGridColumnEdit", RoutingStrategy.Bubble,
             typeof(RoutedEventHandler), typeof(bcDataGrid));
-        public event RoutedEventHandler DataGridColumEdit
+        public event RoutedEventHandler DataGridColumnEdit
         {
-            add { AddHandler(DataGridColumEditEvent, value); }
-            remove { RemoveHandler(DataGridColumEditEvent, value); }
+            add { AddHandler(DataGridColumnEditEvent, value); }
+            remove { RemoveHandler(DataGridColumnEditEvent, value); }
         }
         #endregion
 
@@ -302,7 +302,7 @@ namespace Wpf256.CustomControls
         {
             SettingColumnEdit = true;
             cboEntity = oEntity;
-            RaiseEvent(new RoutedEventArgs(DataGridColumEditEvent));
+            RaiseEvent(new RoutedEventArgs(DataGridColumnEditEvent));
             GetFirstColumnEditable();
         }
         #endregion
@@ -811,7 +811,7 @@ namespace Wpf256.CustomControls
                 if ((CurrentCell.Column.DisplayIndex == cntColSetColumnEdit || SettingColumnEdit) & SelectedIndex > -1 & Items.Count > SelectedIndex + 1)
                 {
                     cboEntity = null;
-                    RaiseEvent(new RoutedEventArgs(DataGridColumEditEvent));
+                    RaiseEvent(new RoutedEventArgs(DataGridColumnEditEvent));
                     GetFirstColumnEditable();
                 }
             }

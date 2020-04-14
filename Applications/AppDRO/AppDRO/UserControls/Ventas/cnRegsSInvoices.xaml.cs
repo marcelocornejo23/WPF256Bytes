@@ -333,8 +333,8 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgProducts_DataGridColumEdit
-        private void dtgProducts_DataGridColumEdit(object sender, RoutedEventArgs e)
+        #region dtgProducts_DataGridColumnEdit
+        private void dtgProducts_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
             EdlDRO.Ventas.dgWorkOrderProduct obj;
             Edl256.edComboBox cbo = dtgProducts.cboEntity;

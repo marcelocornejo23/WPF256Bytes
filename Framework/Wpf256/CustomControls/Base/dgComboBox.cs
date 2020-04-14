@@ -26,7 +26,7 @@ namespace Wpf256.CustomControls
         /// </summary>
         /// -- cboSetDataGridColumnEdit, si se establece como true (ej prodgProductFullStyle) significa que el valor de este
         ///     control se utilizara para ejecutar el metodo SetDataGridColumnEdit del datagrid que a su vez llamara al 
-        ///     evento DataGridColumEditEvent y determinara si la propiedad readonly en el resto de las columnas del grid
+        ///     evento DataGridColumnEditEvent y determinara si la propiedad readonly en el resto de las columnas del grid
         /// -- cboIsPreLoaded, carga todos los elementos de la coleccion, recomendado para colecciones menores 1000 elementos
         ///     GetList se carga desde el evento GotFocus una unica vez, de lo contrario se cargara en el evento KeyUp
         ///     cuando se detecte que debe actualizarce la busqueda, en el caso de Productos IsPreLoaded=false y la 
@@ -501,6 +501,21 @@ namespace Wpf256.CustomControls
                     if (SelectedIndex > -1)
                         ValueChanged();
                     IsValueChanged = false;
+                    if (cboSetDataGridColumnEdit)
+                    {
+                        if (Items.Count > 0)
+                            oEntity = (Edl256.edComboBox)Items[Items.Count - 1];
+                        else
+                            oEntity = new Edl256.edComboBox();
+                        dgParent.SetDataGridColumnEdit(oEntity);
+                        dgParent.IsEnabledKeyEnterMoveFocus = true;
+                        //dgParent.MoveFocusNavigation(e);
+                        if (dgParent.CurrentColumn.DisplayIndex == dgParent.FirstColumnEditable &
+                            dgParent.CurrentColumn.DisplayIndex == dgParent.LastColumnEditable)
+                        {
+                            ControlsHelper.SendKey(Key.Enter);
+                        }
+                    }
                 }
                 else
                 {

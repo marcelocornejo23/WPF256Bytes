@@ -164,7 +164,7 @@ namespace AppDRO
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
-            int x= obj.EventTypeID;
+            int x = obj.EventTypeID;
             //GetPenOrd();
         }
         public void GetPenOrd()
@@ -196,91 +196,19 @@ namespace AppDRO
         }
         #endregion
 
-        private void dtgDetail_DataGridColumEdit(object sender, RoutedEventArgs e)
+        #region dtgDetail_DataGridColumnEdit
+        private void dtgDetail_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
-            //EdlDRO.dgProdStoDetail obj = (EdlDRO.dgProdStoDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            //if(obj.ProductID!=0 & obj.AddNewBatch)
-            //{
-            //    dtgDetail.Columns[3].Visibility = Visibility.Collapsed;
-            //    dtgDetail.Columns[4].Visibility = Visibility.Visible;
-            //    dtgDetail.Columns[4].IsReadOnly = false;
-            //    dtgDetail.Columns[5].IsReadOnly = false;
-            //}
-            //else
-            //{
-            //    dtgDetail.Columns[3].Visibility = Visibility.Visible;
-            //    dtgDetail.Columns[4].Visibility = Visibility.Collapsed;
-            //    dtgDetail.Columns[4].IsReadOnly = true;
-            //    dtgDetail.Columns[5].IsReadOnly = true;
-            //}
+            EdlDRO.Compras.dgReceivingDetail obj = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            dtgDetail.Columns[4].IsReadOnly = obj.BatchID == 0 ? false : true;
+            dtgDetail.Columns[5].IsReadOnly = obj.BatchID == 0 ? false : true;
+            DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);
+            DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 4);
+            cell.IsTabStop = obj.BatchID != 0 ? false : true;
+            cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 5);
+            cell.IsTabStop = obj.BatchID != 0 ? false : true;
         }
-
-        private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
-        {
-            //EdlDRO.dgProdStoDetail obj = (EdlDRO.dgProdStoDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            //if (obj.ProductID != 0 & obj.AddNewBatch)
-            //{
-            //    dtgDetail.Columns[3].Visibility = Visibility.Collapsed;
-            //    dtgDetail.Columns[4].Visibility = Visibility.Visible;
-            //    dtgDetail.Columns[4].IsReadOnly = false;
-            //    dtgDetail.Columns[5].IsReadOnly = false;
-            //}
-            //else
-            //{
-            //    dtgDetail.Columns[3].Visibility = Visibility.Visible;
-            //    dtgDetail.Columns[4].Visibility = Visibility.Collapsed;
-            //    dtgDetail.Columns[4].IsReadOnly = true;
-            //    dtgDetail.Columns[5].IsReadOnly = true;
-            //}
-        }
-
-        private void DtgDetail_DataGridBeginEdit(object sender, RoutedEventArgs e)
-        {
-            //try
-            //{
-            //    if (dtgDetail.CurrentCell.Column.DisplayIndex == 4 & dtgDetail.Columns[4].IsReadOnly == true)
-            //    {
-            //        Wpf256.ControlsHelper.SendKey(Key.Tab);
-            //        //dtgDetail.MoveFocusNavigation(e);
-            //    }
-            //}
-            //catch { }
-        }
-
-        private void DtgDetail_DataGridCellValid(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                dtgDetail.Columns[4].IsReadOnly = false;
-                dtgDetail.Columns[5].IsReadOnly = false;
-                EdlDRO.Compras.dgReceivingDetail obj = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-                if (obj.BatchID != 0)
-                {
-                    dtgDetail.Columns[4].IsReadOnly = true;
-                    dtgDetail.Columns[5].IsReadOnly = true;
-                    if (dtgDetail.CurrentCell.Column.DisplayIndex == 4)
-                    {
-                        //Wpf256.ControlsHelper.SendKey(Key.Enter);
-
-                        //Wpf256.ControlsHelper.SendKey(Key.Tab);
-                        
-                        //DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);
-
-                        //TextBox txt = ((ContentPresenter)(dtgDetail.Columns[6].GetCellContent(row))).Content as TextBox;
-                        //txt.Focus();
-
-                        //DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 6);
-                        //foreach (Wpf256.CustomControls.dgTextBoxInteger txt in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.dgTextBoxInteger>(cell))
-                        //{
-                        //    txt.Focus();
-                        //}
-
-                        //                        cell.Focus();
-                    }
-                }
-            }
-            catch { }
-        }
+        #endregion
     }
 }
 

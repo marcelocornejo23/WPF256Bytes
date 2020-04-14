@@ -128,7 +128,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgViewL" Grid.Row="0" Width="1515" Height="500" 
-                        DataGridColumEdit="dtgViewL_DataGridColumEdit" cntColSetColumnEdit="2"
+                        DataGridColumnEdit="dtgViewL_DataGridColumnEdit" cntColSetColumnEdit="2"
                         CanUserAddRows="False" CanUserResizeColumns="True"
                         FrozenColumnCount="4" ScrollViewer.HorizontalScrollBarVisibility="Visible"
                         Style="{DynamicResource DataGridEditErrorStyle}">

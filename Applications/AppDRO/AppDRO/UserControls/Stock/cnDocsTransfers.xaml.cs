@@ -133,8 +133,8 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgDetail_DataGridColumEdit
-        private void dtgDetail_DataGridColumEdit(object sender, RoutedEventArgs e)
+        #region dtgDetail_DataGridColumnEdit
+        private void dtgDetail_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
             EdlDRO.dgTransfersDetail obj;
             Edl256.edComboBox cbo = dtgDetail.cboEntity;

@@ -167,8 +167,8 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgViewL_DataGridColumEdit
-        private void dtgViewL_DataGridColumEdit(object sender, RoutedEventArgs e)
+        #region dtgViewL_DataGridColumnEdit
+        private void dtgViewL_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgViewL, dtgViewL.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgViewL, row, 2);
@@ -176,8 +176,8 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgViewD_DataGridColumEdit
-        private void dtgViewD_DataGridColumEdit(object sender, RoutedEventArgs e)
+        #region dtgViewD_DataGridColumnEdit
+        private void dtgViewD_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
             EdlDRO.dgProdInfDetail obj;
             Edl256.edComboBox cbo = dtgViewD.cboEntity;

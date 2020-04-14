@@ -340,8 +340,8 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgViewL_DataGridColumEdit
-        private void dtgViewL_DataGridColumEdit(object sender, RoutedEventArgs e)
+        #region dtgViewL_DataGridColumnEdit
+        private void dtgViewL_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {

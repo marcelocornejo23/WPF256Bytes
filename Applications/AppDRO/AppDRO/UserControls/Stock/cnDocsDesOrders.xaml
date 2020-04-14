@@ -101,7 +101,7 @@
                         Width="1000" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                         DataGridCellValid="dtgDetail_DataGridCellValid"  
-                        DataGridColumEdit="dtgDetail_DataGridColumEdit"                                   
+                        DataGridColumnEdit="dtgDetail_DataGridColumnEdit"                                   
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"

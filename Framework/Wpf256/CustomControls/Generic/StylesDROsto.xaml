@@ -190,6 +190,7 @@
         BasedOn="{StaticResource ComboMulGridStyle}">
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="False"/>
+        <Setter Property="cboSetDataGridColumnEdit" Value="True"/>        
         <Setter Property="SelectedValue" Value="{Binding Path=BatchID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
