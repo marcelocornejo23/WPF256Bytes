@@ -49,9 +49,10 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select SuppTypeID,Name
+		Select SuppTypeID,Name,Active
 			From [pur].[SupplierTypes]
-			Where SuppTypeID Not In (Select SuppTypeID From [pur].[ufnGetUserSTypRestrictions](@UserLog))
+			Where Enabled=1 
+				and SuppTypeID Not In (Select SuppTypeID From [pur].[ufnGetUserSTypRestrictions](@UserLog))
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -74,7 +75,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Declare @Filter varchar(200)=' and SuppTypeID Not In (Select SuppTypeID From [pur].[ufnGetUserSTypRestrictions]('''+@UserLog+'''))'
 		Set @Source='[pur].[SupplierTypes]'
-		Set @Columns='SuppTypeID,name,
+		Set @Columns='SuppTypeID,name,active,enabled,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
@@ -123,10 +124,10 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[SupplierTypes]
-				(Name,CreUser)
-				Select Name,@UserLog
+				(Name,Active,CreUser)
+				Select Name,Active,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30))
+					With (Name char(30),Active bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -159,11 +160,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pur].[SupplierTypes]
-				Set Name=x.Name,
+				Set Name=x.Name,Active=x.Active,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[SupplierTypes] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (SuppTypeID int,Name char(30)) x
+					With (SuppTypeID int,Name char(30),Active bit) x
 				Where a.SuppTypeID=x.SuppTypeID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -213,3 +214,38 @@ End
 Return @Flag
 GO
 
+Create Procedure [pur].[uspActCrudSupplierTypes] 
+	(
+		@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@Active bit,@Enabled bit,@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Update [pur].[SupplierTypes] 
+			Set Active=case when @Active is null then Active else @Active end,
+				Enabled=case when @Enabled is null then Enabled else @Enabled end,
+			UpdUser=@UserLog,UpdDate=getdate() 
+			From [pur].[SupplierTypes]
+			Where SuppTypeID In (Select SuppTypeID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (SuppTypeID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

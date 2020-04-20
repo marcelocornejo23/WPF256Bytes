@@ -10,6 +10,7 @@ namespace EdlERP
     {
         public int CustTypeID { get; set; }
         public string Name { get; set; }
+        public bool Active { get; set; }
     }
     #endregion
 
@@ -18,6 +19,8 @@ namespace EdlERP
     {
         private int _custtypeid;
         private string _name;
+        private bool? _active;
+        private bool? _enabled;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int CustTypeID
@@ -29,6 +32,29 @@ namespace EdlERP
         {
             get { return _name; }
             set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public bool? Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public bool? Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
         }
     }
     #endregion

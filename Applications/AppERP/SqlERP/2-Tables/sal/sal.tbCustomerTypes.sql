@@ -6,6 +6,8 @@ GO
 CREATE TABLE [sal].[CustomerTypes](
 	[CustTypeID] [sal].[CustTypeID] IDENTITY(1,1) NOT NULL,
 	[Name] [char](30) NOT NULL,
+	[Active] [dbo].[Active],
+	[Enabled] [bit] NOT NULL default(1),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

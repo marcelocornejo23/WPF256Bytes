@@ -22,6 +22,7 @@ namespace BrlERP
                     EdlERP.enSupplierType oEntity = new EdlERP.enSupplierType();
                     oEntity.SuppTypeID = Convert.ToInt32(dr["SuppTypeID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -79,6 +80,8 @@ namespace BrlERP
                     EdlERP.cmSupplierType oEntity = new EdlERP.cmSupplierType();
                     oEntity.SuppTypeID = Convert.ToInt32(dr["SuppTypeID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
+                    oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

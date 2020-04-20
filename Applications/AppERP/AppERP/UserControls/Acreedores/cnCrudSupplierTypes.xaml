@@ -7,7 +7,7 @@
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:local="clr-namespace:AppERP"          
              mc:Ignorable="d" cntEmptyCondition="SuppTypeID NOT IN (999)"
-             cntPrimaryKey="SuppTypeID" cntEvalEnable="False"     
+             cntPrimaryKey="SuppTypeID" cntAllowBtnState="True"     
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
         <Grid.RowDefinitions>
@@ -19,6 +19,12 @@
                     valWidth="25" txtMaxLength="2"
                     txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
                     Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" 
+                    cntTabOrder="2" 
+                    cntMargin="240,0,10,0"
+                    valBinding="True"    
+                    cntIsGridQuery="true"                             
+                    Style="{DynamicResource wpfActiveStyle}"/>        
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
                     Key="Nombre:" cntTabOrder="2"
                     cntIsGridQuery="true" lblWidth="50" cntMargin="0,0,10,0"     

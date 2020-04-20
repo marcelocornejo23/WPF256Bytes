@@ -17,6 +17,7 @@ namespace DalERP
             spAddData = "[sal].[uspAddCrudCustomerTypes]";
             spUpdData = "[sal].[uspUpdCrudCustomerTypes]";
             spDelData = "[sal].[uspDelCrudCustomerTypes]";
+            spActData = "[sal].[uspActCrudCustomerTypes]";
         }
     }
 

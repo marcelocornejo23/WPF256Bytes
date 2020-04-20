@@ -72,8 +72,24 @@ namespace EdlERP
         {
             get
             {
-                return EntryID.ToString() + "*" + AccountID;
+                //return EntryID.ToString() + "*" + AccountID;
+                return EntryID.ToString();
             }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "AccountID":
+                    if (String.IsNullOrWhiteSpace(AccountID))
+                        ErrorMsg = "DEBE ESPECIFICAR LA CUENTA CONTABLE";
+                    break;
+            }
+            return ErrorMsg;
         }
         #endregion
         public string AccountName

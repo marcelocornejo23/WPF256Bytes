@@ -44,9 +44,10 @@ Begin
 			Set @RetVal=Convert(char(12),(@EntryID))
 			Insert Into [acc].[EntriesDetail]
 				(EntryID,AccountID,IsDebit,Amount)
-				Select @EntryID,AccountID,IsDebit,Amount
+				Select @EntryID,AccountID,IsDebit,Amount=sum(Amount)
 					From OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (AccountID char(7),IsDebit bit,Amount money)
+					Group By AccountID,IsDebit
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
@@ -92,9 +93,10 @@ Begin
 			Delete From [acc].[EntriesDetail] Where EntryID=@EntryID
 			Insert Into [acc].[EntriesDetail]
 				(EntryID,AccountID,IsDebit,Amount)
-				Select @EntryID,AccountID,IsDebit,Amount
+				Select @EntryID,AccountID,IsDebit,Amount=sum(Amount)
 					From OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (AccountID char(7),IsDebit bit,Amount money)
+					Group By AccountID,IsDebit
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
