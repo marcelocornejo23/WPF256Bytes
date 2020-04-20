@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace EdlDRO.Compras
 {
     #region enReceiving
-    public class enReceiving: Edl256.enDocs
+    public class enReceiving : Edl256.enDocs
     {
         public int SupplierID { get; set; }
         public string SupplierName { get; set; }
@@ -269,10 +269,10 @@ namespace EdlDRO.Compras
                 if (DocID > 0 & ProductID != 0)
                 {
                     retval = _qtyrem != _qtying ? "E" :
-                        _qtydev > 0 ? "Q" : 
-                        _qtying>_qtyser? "V":
-                        _retained? "D" :
-                        _controlled? "P": " ";
+                        _qtydev > 0 ? "Q" :
+                        _qtying > _qtyser ? "V" :
+                        _retained ? "D" :
+                        _controlled ? "P" : " ";
                 }
                 return retval;
             }
@@ -292,6 +292,27 @@ namespace EdlDRO.Compras
                 case "Batch":
                     if (String.IsNullOrWhiteSpace(Batch))
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
+                    break;
+                case "ExpDate":
+                    if (String.IsNullOrWhiteSpace(ExpDate))
+                        ErrorMsg = "DEBE ESPECIFICAR EL VENCIMIENTO (AA/MM)";
+                    else
+                    {
+                        if (ExpDate.Length != 4)
+                            ErrorMsg = "VENCIMIENTO INVALIDO";
+                        else
+                        {
+                            try
+                            {
+                                DateTime expdate = DateTime.ParseExact("20" + ExpDate + "01", "yyyyMMdd", null);
+                            }
+                            catch
+                            {
+                                ErrorMsg = "VENCIMIENTO INVALIDO";
+                            }
+
+                        }
+                    }
                     break;
             }
             return ErrorMsg;
@@ -333,7 +354,7 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("OrdID");
             }
         }
-       public int ProductID
+        public int ProductID
         {
             get { return _productid; }
             set
@@ -481,19 +502,19 @@ namespace EdlDRO.Compras
         }
         public int SumQtyRem
         {
-            get { return Detail.Where(x => x.ProductID!=0).Select(x => x.QtyRem).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyRem).Sum(); }
         }
         public int SumQtyIng
         {
-            get { return Detail.Where(x => x.ProductID!=0).Select(x => x.QtyIng).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyIng).Sum(); }
         }
         public int SumQtyDev
         {
-            get { return Detail.Where(x => x.ProductID!=0).Select(x => x.QtyDev).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDev).Sum(); }
         }
         public int SumQtySer
         {
-            get { return Detail.Where(x => x.ProductID!=0).Select(x => x.QtySer).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtySer).Sum(); }
         }
         #endregion
 
@@ -508,19 +529,19 @@ namespace EdlDRO.Compras
         }
         public int SurQtyRem
         {
-            get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.QtyRem).Sum(); }
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyRem).Sum(); }
         }
         public int SurQtyIng
         {
-            get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.QtyIng).Sum(); }
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyIng).Sum(); }
         }
         public int SurQtyDev
         {
-            get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.QtyDev).Sum(); }
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyDev).Sum(); }
         }
         public int SurQtySer
         {
-            get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.QtySer).Sum(); }
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtySer).Sum(); }
         }
         #endregion
 
@@ -533,14 +554,14 @@ namespace EdlDRO.Compras
         }
         public int SubQtySer
         {
-            get { return Series.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
+            get { return Series.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
         }
         public string FlagSNT
         {
             get
             {
                 string retval = "";
-                int totser = Series.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum();
+                int totser = Series.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum();
                 int totinf = Series.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.SNTInf).Select(x => x.Quantity).Sum();
                 int tottra = Series.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.TransNum > 0).Select(x => x.Quantity).Sum();
                 if (totser > 0)
@@ -570,15 +591,15 @@ namespace EdlDRO.Compras
         }
         public int SubQtyOrd
         {
-            get { return Orders.Where(x => x.ProductID!=0).Select(x => x.QtyOrd).Sum(); }
+            get { return Orders.Where(x => x.ProductID != 0).Select(x => x.QtyOrd).Sum(); }
         }
         public int SubQtyIng
         {
-            get { return Orders.Where(x => x.ProductID!=0).Select(x => x.QtyIng).Sum(); }
+            get { return Orders.Where(x => x.ProductID != 0).Select(x => x.QtyIng).Sum(); }
         }
         public int SubQtyFal
         {
-            get { return Orders.Where(x => x.ProductID!=0).Select(x => x.QtyFal).Sum(); }
+            get { return Orders.Where(x => x.ProductID != 0).Select(x => x.QtyFal).Sum(); }
         }
         #endregion
 

@@ -31,6 +31,7 @@ namespace BrlDRO
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                    oEntity.ExpMinMonth = Bdl256.fnHelper.ConvertToInt32(dr["ExpMinMonth"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -160,6 +161,7 @@ namespace BrlDRO
                     oEntity.SizeLength = Bdl256.fnHelper.ConvertToInt32(dr["SizeLength"]);
                     oEntity.SizeWeight = Bdl256.fnHelper.ConvertToInt32(dr["SizeWeight"]);
                     oEntity.SizeWidth = Bdl256.fnHelper.ConvertToInt32(dr["SizeWidth"]);
+                    oEntity.ExpMinMonth = Bdl256.fnHelper.ConvertToInt32(dr["ExpMinMonth"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

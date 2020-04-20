@@ -91,6 +91,7 @@ namespace AppDRO
                         ValLog0 = oEntity.SNTInf,
                         ValLog1 = oEntity.Serialized,
                         ValLog2 = oEntity.Labelled,
+                        ValInt5 = oEntity.ExpMinMonth
                     });
                 }
             }
@@ -118,6 +119,7 @@ namespace AppDRO
             obj.SNTInf = oEntity.ValLog0;
             obj.Serialized = oEntity.ValLog1;
             obj.Labelled = oEntity.ValLog2;
+            obj.ExpMinMonth = oEntity.ValInt5;
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion

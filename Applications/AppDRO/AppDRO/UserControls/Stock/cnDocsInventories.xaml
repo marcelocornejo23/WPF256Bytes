@@ -86,9 +86,13 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-                        Width="710" Height="300"
+                        Width="710" Height="300" DataGridColumnEdit="dtgDetail_DataGridColumnEdit"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                         Style="{DynamicResource DataGridEditErrorStyle}">
+                        <cc:ceDataGrid.Resources>
+                            <cc:BindingProxy x:Key="TargetProxyEditing" Data="{Binding Path=cntIsEditing, ElementName=cntForm}"/>
+                            <cc:BindingProxy x:Key="SourceProxyBatch" Data="{Binding Path=Text, ElementName=dgBatch, Mode=TwoWay}"/>
+                        </cc:ceDataGrid.Resources>
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                         Header="Nº" Width="30" IsReadOnly="True" 
@@ -109,21 +113,46 @@
                             <DataGridTextColumn Binding="{Binding Detail}"
                                 Header="PRESENTACION" Width="190" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <cc:dgTemplateColumn Header="LOTE" Width="140" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="LOTE" Width="140">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding Batch}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                        <TextBlock Text="{Binding Batch, ValidatesOnDataErrors=True, ValidatesOnExceptions=True}" 
+                                                Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboBatchs x:Name="cbo" Style="{DynamicResource prodgBatchStyle}"/>
+                                        <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" CharacterCasing="Upper" x:Name="dgBatch">
+                                            <TextBox.Text>
+                                                <Binding Path="Batch" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                    <Binding.ValidationRules>
+                                                        <cc:StringIsNullOrEmptyValidationRule CheckOnlyIsFormEditing="False"
+                                                                ErrorMessage="DEBE INGRESAR EL NUMERO DE LOTE" >
+                                                            <cc:CheckerIsFormEditingValue Value="{Binding Data, Source={StaticResource TargetProxyEditing}}" 
+                                                                    BindingToTrigger="{Binding Data, Source={StaticResource SourceProxyBatch}}"/>
+                                                        </cc:StringIsNullOrEmptyValidationRule>
+                                                    </Binding.ValidationRules>
+                                                </Binding>
+                                            </TextBox.Text>
+                                        </cc:dgTextBox>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>                            
-                            <DataGridTextColumn Binding="{Binding ExpDate}"
-                                Header="VTO" Width="35" IsReadOnly="True"
-                                CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                            </cc:dgTemplateColumn>
+
+                            <cc:dgTemplateColumn Header="VTO" Width="35">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding ExpDate}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgTextBoxInteger MaxLength="4"   
+                                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                                    Text="{Binding Path=ExpDate, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="CANTIDAD" Width="55">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>

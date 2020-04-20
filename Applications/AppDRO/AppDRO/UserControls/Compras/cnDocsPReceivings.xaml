@@ -278,7 +278,11 @@
                                 Width="710" Height="300" 
                                 UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                                 Style="{DynamicResource DataGridEditErrorStyle}">
-                                <DataGrid.Columns>
+                            <cc:ceDataGrid.Resources>
+                                <cc:BindingProxy x:Key="TargetProxyEditing" Data="{Binding Path=cntIsEditing, ElementName=cntForm}"/>
+                                <cc:BindingProxy x:Key="SourceProxyBatch" Data="{Binding Path=Text, ElementName=dgBatch, Mode=TwoWay}"/>
+                            </cc:ceDataGrid.Resources>
+                            <DataGrid.Columns>
                                     <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                         Header="Nº" Width="30" IsReadOnly="True" 
                                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
@@ -315,12 +319,31 @@
                                     </DataGridTemplateColumn.CellEditingTemplate>
                                 </cc:dgTemplateColumn>
 
-                                <DataGridTextColumn Header="LOTE" Width="140"
-                                    Binding="{Binding Batch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
-                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
-                                </DataGridTextColumn>
-
+                                <cc:dgTemplateColumn Header="LOTE" Width="140">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Batch, ValidatesOnDataErrors=True, ValidatesOnExceptions=True}" 
+                                                Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                    <DataGridTemplateColumn.CellEditingTemplate>
+                                        <DataTemplate>
+                                            <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" CharacterCasing="Upper" x:Name="dgBatch">
+                                                <TextBox.Text>
+                                                    <Binding Path="Batch" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                        <Binding.ValidationRules>
+                                                            <cc:StringIsNullOrEmptyValidationRule CheckOnlyIsFormEditing="False"
+                                                                ErrorMessage="DEBE INGRESAR EL NUMERO DE LOTE" >
+                                                            <cc:CheckerIsFormEditingValue Value="{Binding Data, Source={StaticResource TargetProxyEditing}}" 
+                                                                    BindingToTrigger="{Binding Data, Source={StaticResource SourceProxyBatch}}"/>
+                                                            </cc:StringIsNullOrEmptyValidationRule>
+                                                        </Binding.ValidationRules>
+                                                    </Binding>
+                                                </TextBox.Text>
+                                            </cc:dgTextBox>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellEditingTemplate>
+                                </cc:dgTemplateColumn>
 
                                 <cc:dgTemplateColumn Header="VTO" Width="35">
                                     <DataGridTemplateColumn.CellTemplate>

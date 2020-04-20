@@ -25,6 +25,7 @@ namespace EdlDRO
         }
         public int QtyDisp { get; set; }
         public int DStoSeg { get; set; }
+        public int ExpMinMonth { get; set; }
     }
     #endregion
 
@@ -99,7 +100,7 @@ namespace EdlDRO
         private bool? _priceunit;
         private decimal _tasaiva;
         private decimal _tasaimpint;
-
+        private int _expminmonth;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int ProductID
@@ -545,6 +546,11 @@ namespace EdlDRO
             get { return _tasaimpint; }
             set { _tasaimpint = value; RaisePropertyChanged("TasaImpInt"); }
         }
+        public int ExpMinMonth
+        {
+            get { return _expminmonth; }
+            set { _expminmonth = value; RaisePropertyChanged("ExpMinMonth"); }
+        }
     }
     #endregion
 
@@ -571,6 +577,7 @@ namespace EdlDRO
         private string _laboratoryname;
         private int _drugid;
         private string _drugname;
+        private int _expminmonth;
 
         #region Validation Unique
         public virtual void UpdateProductID() { }
@@ -792,6 +799,11 @@ namespace EdlDRO
         {
             get { return _drugname; }
             set { _drugname = value; RaisePropertyChanged("DrugName"); }
+        }
+        public int ExpMinMonth
+        {
+            get { return _expminmonth; }
+            set { _expminmonth = value; RaisePropertyChanged("ExpMinMonth"); }
         }
         #endregion
     }

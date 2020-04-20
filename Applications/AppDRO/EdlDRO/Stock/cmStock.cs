@@ -21,6 +21,7 @@ namespace EdlDRO
         private string _name;
         private bool? _active;
         private bool? _enabled;
+        private int _expminmonth;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int StockID
@@ -42,6 +43,11 @@ namespace EdlDRO
         {
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public int ExpMinMonth
+        {
+            get { return _expminmonth; }
+            set { _expminmonth = value; RaisePropertyChanged("ExpMinMonth"); }
         }
         public string Flag
         {

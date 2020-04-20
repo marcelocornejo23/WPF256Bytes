@@ -211,6 +211,23 @@ namespace AppDRO
             cell.IsTabStop = obj.BatchID != 0 ? false : true;
         }
         #endregion
+
+        #region ValidFormSave
+        public override string ValidFormSave()
+        {
+            string RetVal = "";
+            //EdlERP.cmDocEntries obj = (EdlERP.cmDocEntries)_oEntContext;
+            //decimal amountdeb = 0;
+            //decimal amounthab = 0;
+            //foreach (EdlERP.dgEntriesDetail item in obj.Detail)
+            //{
+            //    amountdeb += item.AmountDeb;
+            //    amounthab += item.AmountHab;
+            //}
+            //if (amountdeb != amounthab) RetVal = "NO COINCIDE LA PARTIDA DOBLE";
+            return RetVal;
+        }
+        #endregion
     }
 }
 

@@ -40,7 +40,7 @@ Begin
 				a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 				a.DrugID,DrugName=isnull(c.name,''),a.Active,
 				a.BarCode,a.Troquel,a.Gtin,
-				a.SNTInf,a.Serialized,a.Labelled,a.HTypeID
+				a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
 				From [pro].[Products] a
 				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -54,7 +54,7 @@ Begin
 						a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
 						a.BarCode,a.Troquel,a.Gtin,
-						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID
+						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -65,7 +65,7 @@ Begin
 						a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
 						a.BarCode,a.Troquel,a.Gtin,
-						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID
+						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -110,7 +110,7 @@ Begin
 					AverageCost,EspecialCost,EspecialCostDate,Discontinued,
 					TempLack,Labelled,Serialized,Imported,PTypeID,
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
-					PriceUnit,TasaIva,TasaImpInt,CreUser)
+					PriceUnit,TasaIva,TasaImpInt,ExpMinMonth,CreUser)
 				Select Name,Detail,Active,Troquel,BarCode,Gtin,
 					Certificate,AlfaBetaID,LaboratoryID,DrugID,
 					DosageID,AMethID,TClassID,MUnitID,CTypeID,
@@ -121,7 +121,7 @@ Begin
 					AverageCost,EspecialCost,EspecialCostDate,Discontinued,
 					TempLack,Labelled,Serialized,Imported,PTypeID,
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
-					PriceUnit,TasaIva,TasaImpInt,@UserLog
+					PriceUnit,TasaIva,TasaImpInt,ExpMinMonth,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Detail varchar(50),Active bit,
 						Troquel char(7),BarCode char(13),Gtin char(14),
@@ -136,7 +136,7 @@ Begin
 						LastCost money,LastCostDate date,PTypeID int,
 						AverageCost money,EspecialCost money,EspecialCostDate date,
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,
-						Imported bit,
+						Imported bit,ExpMinMonth int,
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
 						PriceUnit bit,TasaIva smallmoney,TasaImpInt smallmoney)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
@@ -192,7 +192,7 @@ Begin
 					Labelled=x.Labelled,Serialized=x.Serialized,Imported=x.Imported,
 					SizeHeight=x.SizeHeight,SizeLength=x.SizeLength,
 					SizeWeight=x.SizeWeight,SizeWidth=x.SizeWidth,
-					PriceUnit=x.PriceUnit,
+					PriceUnit=x.PriceUnit,ExpMinMonth=x.ExpMinMonth,
 					TasaIva=x.TasaIva,TasaImpInt=x.TasaImpInt,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[Products] a,
@@ -207,7 +207,7 @@ Begin
 						UnitPack int,AnexoID int,SNTInf bit,IvaTasaID int,
 						PriceList bit,PPrice money,PPriceDate date,
 						UPrice money,UPriceDate date,
-						LastCost money,LastCostDate date,
+						LastCost money,LastCostDate date,ExpMinMonth int,
 						EspecialCost money,EspecialCostDate date,HTypeID int,
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,Imported bit,
 						SizeHeight int,	SizeLength int,SizeWeight int,SizeWidth int,
@@ -362,7 +362,7 @@ Begin
 			AverageCost,EspecialCost,EspecialCostDate,Discontinued,TempLack,Labelled,Serialized,
 			Imported,SizeHeight,SizeLength,SizeWeight,SizeWidth,PTypeID,
 			laboratoryname,drugname,dosagename,dosageunit,munitname,priceunit,
-			codelab,codedis,tasaiva,tasaimpint,HTypeID,
+			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

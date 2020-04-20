@@ -58,10 +58,10 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sto].[Stocks]
-				(Name,Active,CreUser)
-				Select Name,Active,@UserLog
+				(Name,Active,ExpMinMonth,CreUser)
+				Select Name,Active,ExpMinMonth,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),Active bit)
+					With (Name char(30),Active bit,ExpMinMonth int)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -95,10 +95,12 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [sto].[Stocks]
 				Set Name=x.Name,Active=x.Active,
+					ExpMinMonth=x.ExpMinMonth,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sto].[Stocks] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (StockID int,Name char(30),Active bit) x
+					With (StockID int,Name char(30),Active bit,
+						ExpMinMonth int) x
 				Where a.StockID=x.StockID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -195,7 +197,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[sto].[Stocks]'
-		Set @Columns='StockID,name,active,enabled,
+		Set @Columns='StockID,name,active,enabled,expminmonth,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

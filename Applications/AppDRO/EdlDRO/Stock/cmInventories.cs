@@ -125,9 +125,30 @@ namespace EdlDRO
                     if (ProductID == 0)
                         ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
                     break;
-                case "BatchID":
-                    if (BatchID == 0)
+                case "Batch":
+                    if (String.IsNullOrWhiteSpace(Batch))
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
+                    break;
+                case "ExpDate":
+                    if (String.IsNullOrWhiteSpace(ExpDate))
+                        ErrorMsg = "DEBE ESPECIFICAR EL VENCIMIENTO (AA/MM)";
+                    else
+                    {
+                        if (ExpDate.Length != 4)
+                            ErrorMsg = "VENCIMIENTO INVALIDO";
+                        else
+                        {
+                            try
+                            {
+                                DateTime expdate = DateTime.ParseExact("20" + ExpDate + "01", "yyyyMMdd", null);
+                            }
+                            catch
+                            {
+                                ErrorMsg = "VENCIMIENTO INVALIDO";
+                            }
+
+                        }
+                    }
                     break;
             }
             return ErrorMsg;

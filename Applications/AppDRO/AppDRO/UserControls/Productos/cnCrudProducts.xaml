@@ -224,6 +224,11 @@
                                 Key="Tipo de Iva:" cntTabOrder="3"
                                 valBinding="true" 
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="16" x:Name="ExpMinMonth" 
+                                cntTabOrder="11"
+                                valBinding="true"
+                                cntIsRequired="true"  
+                                Style="{DynamicResource proExpMinMonthStyle}"/>                    
                     <cc:ccLblTextBox Grid.Row="16" x:Name="UnitItem" 
                                 cntTabOrder="11"
                                 valBinding="true"

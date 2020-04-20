@@ -107,6 +107,20 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region dtgDetail_DataGridColumnEdit
+        private void dtgDetail_DataGridColumnEdit(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.dgInventoriesDetail obj = (EdlDRO.dgInventoriesDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            dtgDetail.Columns[4].IsReadOnly = obj.BatchID == 0 ? false : true;
+            dtgDetail.Columns[5].IsReadOnly = obj.BatchID == 0 ? false : true;
+            DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);
+            DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 4);
+            cell.IsTabStop = obj.BatchID != 0 ? false : true;
+            cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 5);
+            cell.IsTabStop = obj.BatchID != 0 ? false : true;
+        }
+        #endregion
     }
 }
 
