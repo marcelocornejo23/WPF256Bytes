@@ -64,6 +64,8 @@ namespace BrlERP
                     oEntity.SirTasa = Bdl256.fnHelper.ConvertToDecimal(dp["SirTasa"]);
                     oEntity.DaysTol = Bdl256.fnHelper.ConvertToInt32(dp["DaysTol"]);
                     oEntity.PercExp = Bdl256.fnHelper.ConvertToDecimal(dp["PercExp"]);
+                    oEntity.ValDateMin = Bdl256.fnHelper.ConvertToDateTime(dp["ValDateMin"]);
+                    oEntity.ValDateMax = Bdl256.fnHelper.ConvertToDateTime(dp["ValDateMax"]);
                 }
                 DalERP.daDocNums oDan = new DalERP.daDocNums();
                 dt = oDan.GetList(DocTyp);
@@ -187,6 +189,8 @@ namespace BrlERP
                     oEntity.SirTasa = Bdl256.fnHelper.ConvertToDecimal(dr["SirTasa"]);
                     oEntity.DaysTol = Bdl256.fnHelper.ConvertToInt32(dr["DaysTol"]);
                     oEntity.PercExp = Bdl256.fnHelper.ConvertToDecimal(dr["PercExp"]);
+                    oEntity.ValDateMin = Bdl256.fnHelper.ConvertToDateTime(dr["ValDateMin"]);
+                    oEntity.ValDateMax = Bdl256.fnHelper.ConvertToDateTime(dr["ValDateMax"]);
                 }
             }
             catch (Exception ex)

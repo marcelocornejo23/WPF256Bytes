@@ -37,6 +37,9 @@ namespace EdlERP
         public int DaysTol { get; set; }
         public decimal PercExp { get; set; }
 
+        public DateTime ValDateMin { get; set; }
+        public DateTime ValDateMax { get; set; }
+
         public List<enDocNum> DocNums = new List<enDocNum>();
         public List<enIvaTasa> IvaTasas = new List<enIvaTasa>();
         public List<enTaxes> Taxes = new List<enTaxes>();
@@ -76,6 +79,8 @@ namespace EdlERP
         private decimal _sirtasa;
         private int _daystol;
         private decimal _percexp;
+        private DateTime _valdatemin;
+        private DateTime _valdatemax;
         public string AccDeuID
         {
             get { return _accdeuid; }
@@ -225,6 +230,16 @@ namespace EdlERP
         {
             get { return _percexp; }
             set { _percexp = value; RaisePropertyChanged("PercExp"); }
+        }
+        public DateTime ValDateMin
+        {
+            get { return _valdatemin; }
+            set { _valdatemin = value; RaisePropertyChanged("ValDateMin"); }
+        }
+        public DateTime ValDateMax
+        {
+            get { return _valdatemax; }
+            set { _valdatemax = value; RaisePropertyChanged("ValDateMax"); }
         }
     }
     #endregion

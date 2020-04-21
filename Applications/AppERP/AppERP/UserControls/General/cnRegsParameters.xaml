@@ -29,6 +29,9 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <erp:ccCboAccounts Grid.Row="2" x:Name="AccDeuID" 
             Key="Cuenta Deudora:" lblWidth="200"
@@ -94,7 +97,15 @@
         <cc:ccLblTextBox Grid.Row="17" x:Name="PercExp" 
             Key="% Credito Vencido:" 
             lblWidth="200" valBinding="True" 
-            Style="{DynamicResource wpfAmount2DecStyle}"/>        
+            Style="{DynamicResource wpfAmount2DecStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="18" x:Name="ValDateMin" 
+            Key="Valores Fecha(Mín):" lblWidth="200"
+            valBinding="True"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="19" x:Name="ValDateMax" 
+            Key="Valores Fecha(Máx):" lblWidth="200"
+            valBinding="True" 
+            Style="{DynamicResource wpfDateStyle}"/>        
     </Grid>
 </ui:cnRegs>
   

@@ -23,6 +23,8 @@ CREATE TABLE [dbo].[Parameters](
 	[BExpIdcID] [int] Default(0),
 	[DaysTol] [int] Default(0),
 	[PercExp] [smallmoney] NOT NULL,
+	[ValDateMin] datetime NULL,
+	[ValDateMax] datetime NULL,
 	[wsAfipFElect] [bit] NOT NULL DEFAULT(0),
  CONSTRAINT [PK_dbo.Parameters] PRIMARY KEY CLUSTERED 
 (	[ParameterID] ASC

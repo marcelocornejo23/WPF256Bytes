@@ -54,7 +54,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgEntriesDetail" Grid.Row="0" 
-                Width="537" Height="320"
+                Width="537" Height="400"
                 Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding AccountID}" 
