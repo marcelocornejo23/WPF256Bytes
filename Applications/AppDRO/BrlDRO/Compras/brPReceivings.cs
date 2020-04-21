@@ -226,5 +226,34 @@ namespace BrlDRO.Compras
             return Flag;
         }
         #endregion
+
+        #region GetProductBatchs
+        public List<EdlDRO.Stock.enProductBatchs> GetProductBatchs(List<EdlDRO.Stock.enProductsID> oCollection, string UserLog)
+        {
+            List<EdlDRO.Stock.enProductBatchs> oEntities = new List<EdlDRO.Stock.enProductBatchs>();
+            DalDRO.daInventories oDal = new DalDRO.daInventories();
+            try
+            {
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfEnProductsID/enProductsID";
+                DataTable dt = oDal.GetProductBatchs(XmlPath, XmlCollection, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Stock.enProductBatchs oEntity = new EdlDRO.Stock.enProductBatchs();
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
+                    oEntity.Batch = dr["Batch"].ToString().Trim();
+                    oEntity.ExpDate = dr["ExpDate"].ToString().Trim();
+                    oEntity.VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
     }
 }
