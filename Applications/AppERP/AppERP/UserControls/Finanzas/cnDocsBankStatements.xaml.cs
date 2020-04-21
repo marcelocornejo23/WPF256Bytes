@@ -62,6 +62,8 @@ namespace AppERP
             def.AccCheName = par.AccCheName;
             def.AccIbaID = par.AccIbaID;
             def.AccIbaName = par.AccIbaName;
+            def.ValDateMin = par.ValDateMin;
+            def.ValDateMax = par.ValDateMax;
             _oDefContext = def;
             _oNewContext = def;
             if (FormAction == Wpf256.Forms.Action.Update)
@@ -103,6 +105,8 @@ namespace AppERP
                 obj.AccCheName = par.AccCheName;
                 obj.AccIbaID = par.AccIbaID;
                 obj.AccIbaName = par.AccIbaName;
+                obj.ValDateMin = par.ValDateMin;
+                obj.ValDateMax = par.ValDateMax;
             }
         }
         #endregion
@@ -193,12 +197,34 @@ namespace AppERP
                 obj.SetTotal();
                 if (obj.AmountSRB == 0)
                     RetVal = "NO HA INGRESADO NINGUN VALOR";
+                else
+                {
+                    foreach (EdlERP.Finanzas.dgTranTSumm item in obj.TranTSumm)
+                    {
+                        if (item.BankDate.Year > obj.ValDateMax.Year)
+                        {
+                            RetVal = "SE REGISTRARON VALORES QUE SUPERAN LA FECHA MAXIMA";
+                            break;
+                        }
+                    }
+                }
             }
             catch (Exception ex)
             {
                 RetVal = ex.Message;
             }
             return RetVal;
+        }
+        private void ValDateControl()
+        {
+            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+            foreach (EdlERP.Finanzas.dgTranTSumm item in obj.TranTSumm)
+            {
+                if (item.BankDate.Year > obj.ValDateMax.Year)
+                {
+                    item.BankDate = item.BankDate.AddYears((item.BankDate.Year - obj.ValDateMax.Year) * -1);
+                }
+            }
         }
         #endregion
 

@@ -1119,6 +1119,8 @@ namespace EdlERP.Finanzas
         public string AccPTreName = "";
         public decimal IvaTasa = 0;
         public decimal IdcTasa = 0;
+        public DateTime ValDateMin;
+        public DateTime ValDateMax;
         #endregion
         public cmDocBankStatements()
         {
