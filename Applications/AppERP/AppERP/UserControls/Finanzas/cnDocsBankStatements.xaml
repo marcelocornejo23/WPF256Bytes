@@ -226,6 +226,11 @@
                 ChildTop="True" Width="465" PopType="2"           
                 Height="20" PopPlacementMode="Top"                                    
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <cc:ccButton x:Name="btnSetDate"  
+                Content="CORREGIR" ToolTip="Correcion"         
+                Width="90" Margin="80,0,15,0" IsEnabled="False"
+                Click="btnSetDate_Click" Height="20"
+                Style="{DynamicResource ButtonStyle}"/>
             <cc:ccPopupExpander Margin="0,0,5,0"
                 CntMain="AppERP.cnTotFAmountDoc,AppERP"     
                 ChildTop="True" PopType="1"          

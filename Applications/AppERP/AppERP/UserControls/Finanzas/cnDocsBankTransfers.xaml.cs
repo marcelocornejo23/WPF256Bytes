@@ -56,6 +56,10 @@ namespace AppERP
             def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
+            if (FormAction == Wpf256.Forms.Action.Update)
+            {
+                btnSetDate.IsEnabled = true;
+            }
         }
         public override void SetParameters()
         {
@@ -90,6 +94,10 @@ namespace AppERP
                 obj.BTypeName = oBankAccount.BTypeName;
                 obj.CBU = oBankAccount.CBU;
                 obj.Currency = oBankAccount.Currency;
+                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                obj.ValDateMin = par.ValDateMin;
+                obj.ValDateMax = par.ValDateMax;
+                btnSetDate.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
             }
         }
         #endregion
@@ -247,6 +255,17 @@ namespace AppERP
                 obj.SetTotal();
                 if (obj.Amount == 0)
                     RetVal = "NO HA INGRESADO NINGUN VALOR";
+                else
+                {
+                    foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
+                    {
+                        if (item.DocDate.Year > obj.ValDateMax.Year)
+                        {
+                            RetVal = "SE REGISTRARON VALORES QUE SUPERAN LA FECHA MAXIMA";
+                            break;
+                        }
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -256,6 +275,19 @@ namespace AppERP
         }
         #endregion
 
+        #region btnSetDate
+        private void btnSetDate_Click(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Finanzas.cmDocBankTransfer obj = (EdlERP.Finanzas.cmDocBankTransfer)_oEntContext;
+            foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
+            {
+                if (item.DocDate.Year > obj.ValDateMax.Year)
+                {
+                    item.DocDate = item.DocDate.AddYears((item.DocDate.Year - obj.ValDateMax.Year) * -1);
+                }
+            }
+        }
+        #endregion
         public override void Debug()
         {
             EdlERP.Finanzas.cmDocBankTransfer obj = (EdlERP.Finanzas.cmDocBankTransfer)_oEntContext;

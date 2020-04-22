@@ -70,6 +70,7 @@ namespace AppERP
             {
                 EntityID.SetCtrEnabled(false);
                 btnSearch.IsEnabled = true;
+                btnSetDate.IsEnabled = true;
             }
         }
         #endregion
@@ -95,6 +96,7 @@ namespace AppERP
                 obj.Idc = (bool)oBankAccount.Idc;
                 obj.CurrencyID = oBankAccount.CurrencyID;
                 btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
+                btnSetDate.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
                 EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
                 obj.IvaTasa = par.IvaTasa;
                 obj.IdcTasa = par.IdcTasa;
@@ -215,17 +217,6 @@ namespace AppERP
             }
             return RetVal;
         }
-        private void ValDateControl()
-        {
-            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
-            foreach (EdlERP.Finanzas.dgTranTSumm item in obj.TranTSumm)
-            {
-                if (item.BankDate.Year > obj.ValDateMax.Year)
-                {
-                    item.BankDate = item.BankDate.AddYears((item.BankDate.Year - obj.ValDateMax.Year) * -1);
-                }
-            }
-        }
         #endregion
 
         #region AfterAddItem
@@ -267,6 +258,19 @@ namespace AppERP
         }
         #endregion
 
+        #region btnSetDate
+        private void btnSetDate_Click(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+            foreach (EdlERP.Finanzas.dgTranTSumm item in obj.TranTSumm)
+            {
+                if (item.BankDate.Year > obj.ValDateMax.Year)
+                {
+                    item.BankDate = item.BankDate.AddYears((item.BankDate.Year - obj.ValDateMax.Year) * -1);
+                }
+            }
+        }
+        #endregion
         public override void Debug()
         {
             EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;

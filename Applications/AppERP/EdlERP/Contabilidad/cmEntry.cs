@@ -73,7 +73,8 @@ namespace EdlERP
             get
             {
                 //return EntryID.ToString() + "*" + AccountID;
-                return EntryID.ToString() + "*" + AccountID + "*" +IsDebit.ToString() + "*" + Amount.ToString();
+                //return EntryID.ToString() + "*" + AccountID + "*" +IsDebit.ToString() + "*" + Amount.ToString();
+                return EntryID.ToString() + "*" + Index.ToString();
             }
         }
         #endregion

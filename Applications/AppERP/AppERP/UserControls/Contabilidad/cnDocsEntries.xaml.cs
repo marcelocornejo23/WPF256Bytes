@@ -120,6 +120,11 @@ namespace AppERP
             return Flag;
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlERP.cmDocEntries obj = (EdlERP.cmDocEntries)_oEntContext;
+        }
     }
 }
 
