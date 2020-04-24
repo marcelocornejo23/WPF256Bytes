@@ -197,6 +197,15 @@ Begin
 						Amount money,Note varchar(250)) 
 					Where TBankID=0 and Amount>0
 
+			Update [fin].[BankBook]
+				Set BankDate=z.BankDate
+				From [fin].[BankBook] y,
+				OpenXml (@iDoc,@XmlPathTranT,2)
+					With (TBankID int,BankDate date) z
+				Where y.DocID=@DocID
+					and y.TBankID=z.TBankID and y.TypeID=3
+					and y.BankDate<>z.BankDate
+
 			Set @Flag=@@Rowcount
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 		Commit Transaction

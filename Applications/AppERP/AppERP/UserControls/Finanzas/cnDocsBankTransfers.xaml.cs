@@ -259,9 +259,9 @@ namespace AppERP
                 {
                     foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
                     {
-                        if (item.DocDate.Year > obj.ValDateMax.Year)
+                        if (item.DocDate.Year != obj.ValDateMax.Year)
                         {
-                            RetVal = "SE REGISTRARON VALORES QUE SUPERAN LA FECHA MAXIMA";
+                            RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (AÑO " + item.DocDate.Year.ToString() + ")";
                             break;
                         }
                     }
@@ -281,9 +281,9 @@ namespace AppERP
             EdlERP.Finanzas.cmDocBankTransfer obj = (EdlERP.Finanzas.cmDocBankTransfer)_oEntContext;
             foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
             {
-                if (item.DocDate.Year > obj.ValDateMax.Year)
+                if (item.DocDate.Year != obj.ValDateMax.Year)
                 {
-                    item.DocDate = item.DocDate.AddYears((item.DocDate.Year - obj.ValDateMax.Year) * -1);
+                    item.DocDate = new DateTime(obj.ValDateMax.Year, item.DocDate.Month, item.DocDate.Day);
                 }
             }
         }
