@@ -1022,6 +1022,11 @@ namespace EdlERP.Finanzas
         }
         #endregion
 
+        #region OtherProperties
+        public DateTime ValDateMin;
+        public DateTime ValDateMax;
+        #endregion
+
         #region Detail
         public Edl256.FullObservableCollection<dgChecTBook> ChecTBook = new Edl256.FullObservableCollection<dgChecTBook>();
         public Edl256.FullObservableCollection<dgChecPBook> ChecPBook = new Edl256.FullObservableCollection<dgChecPBook>();

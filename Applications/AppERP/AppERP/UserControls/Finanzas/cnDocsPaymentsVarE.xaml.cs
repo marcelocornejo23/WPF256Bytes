@@ -54,19 +54,29 @@ namespace AppERP
             }
             def.DocTyp = "PG";
             def.DocLet = "X";
+            def.ValDateMin = par.ValDateMin;
+            def.ValDateMax = par.ValDateMax;
             _oDefContext = def;
             _oNewContext = def;
+            if (FormAction == Wpf256.Forms.Action.Update)
+            {
+                btnSetDate.IsEnabled = true;
+            }
         }
         public override void SetParameters()
         {
             try
             {
+                EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
                 if (FormAction == Wpf256.Forms.Action.Insert)
                 {
-                    EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
                     BrlERP.Finanzas.brFincBase oBrl = new BrlERP.Finanzas.brFincBase();
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                 }
+                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                obj.ValDateMin = par.ValDateMin;
+                obj.ValDateMax = par.ValDateMax;
+                btnSetDate.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
             }
             catch (Exception ex)
             {
@@ -238,6 +248,25 @@ namespace AppERP
                 {
                     if (obj.Amount != obj.SumAmountExp)
                         RetVal = "LA SUMA DE LOS VALORES INGRESADOS DEBE SER IGUAL A LA SUMA DE LOS CONCEPTOS IMPUTADOS";
+                    else
+                    {
+                        foreach (EdlERP.Finanzas.dgChecPBook item in obj.ChecPBook)
+                        {
+                            if (item.CheckDate.Year != obj.ValDateMax.Year)
+                            {
+                                RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (AÑO " + item.CheckDate.Year.ToString() + ")";
+                                break;
+                            }
+                        }
+                        foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
+                        {
+                            if (item.DocDate.Year != obj.ValDateMax.Year)
+                            {
+                                RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (AÑO " + item.DocDate.Year.ToString() + ")";
+                                break;
+                            }
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -268,6 +297,26 @@ namespace AppERP
         }
         #endregion
 
+        #region btnSetDate
+        private void btnSetDate_Click(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
+            foreach (EdlERP.Finanzas.dgChecPBook item in obj.ChecPBook)
+            {
+                if (item.CheckDate.Year != obj.ValDateMax.Year)
+                {
+                    item.CheckDate = new DateTime(obj.ValDateMax.Year, item.CheckDate.Month, item.CheckDate.Day);
+                }
+            }
+            foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
+            {
+                if (item.DocDate.Year != obj.ValDateMax.Year)
+                {
+                    item.DocDate = new DateTime(obj.ValDateMax.Year, item.DocDate.Month, item.DocDate.Day);
+                }
+            }
+        }
+        #endregion
         public override void Debug()
         {
             EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;

@@ -28,8 +28,6 @@ namespace EdlERP.Finanzas
         public string BTypeName;
         #endregion
 
-        public DateTime ValDateMin;
-        public DateTime ValDateMax;
         public cmDocBankTransfer()
         {
             Entity = new EdlERP.cmBankAccount();
