@@ -16,8 +16,8 @@
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="SuppTypeID" 
                     cntTabOrder="1" lblWidth="50" cntMargin="0,0,10,0" 
-                    valWidth="25" txtMaxLength="2"
-                    txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
+                    valWidth="30" txtMaxLength="3"
+                    txtStringFormatEnabled="###" txtStringFormatDisabled="000;;###"   
                     Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
         <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" 
                     cntTabOrder="2" 
