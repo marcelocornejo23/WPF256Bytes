@@ -116,6 +116,7 @@ namespace AppDRO
         {
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
             obj.OwnCarrier = CarrierID.oEntity.OwnCarrier;
+            obj.PreDispatch = CarrierID.oEntity.PreDispatch;
             if (obj.CarrierID == 999)
             {
                 obj.DirDispatch = true;
@@ -128,7 +129,7 @@ namespace AppDRO
                 CarrierZoneID.IsEnabled = true;
                 obj.DirDispatch = CarrierID.oEntity.DirDispatch;
             }
-            bool DeliveryPerson = obj.OwnCarrier ? true : obj.DirDispatch ? false : true;
+            bool DeliveryPerson = obj.OwnCarrier ? true : obj.PreDispatch ? false : obj.DirDispatch ? false : true;
             DPersonID.IsEnabled = DeliveryPerson;
             DPersonID.cntIsRequiredChanged(DeliveryPerson);
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);

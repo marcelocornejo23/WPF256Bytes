@@ -67,7 +67,7 @@
                         Binding="{Binding LogAgentName}"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Header="PCIA" Width="25"
-                        Binding="{Binding ProvinceID}"
+                        Binding="{Binding ProvCode}"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <DataGridTextColumn Header="LOCALIDAD" Width="130"
                         Binding="{Binding CityName}"

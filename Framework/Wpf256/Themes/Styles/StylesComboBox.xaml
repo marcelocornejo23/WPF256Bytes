@@ -139,6 +139,11 @@
                 <Setter Property="Background" Value="Green"/>
                 <Setter Property="Foreground" Value="Green" />
             </DataTrigger>
+            <!--naranja-->
+            <DataTrigger Binding="{Binding Flag}" Value="O">
+                <Setter Property="Background" Value="Orange"/>
+                <Setter Property="Foreground" Value="Orange" />
+            </DataTrigger>            
         </Style.Triggers>
     </Style>
 
@@ -636,7 +641,12 @@
             <DataTrigger Binding="{Binding Flag}" Value="G">
                 <Setter Property="Background" Value="Green"/>
                 <Setter Property="Foreground" Value="Green" />
-            </DataTrigger>            
+            </DataTrigger>
+            <!--naranja-->
+            <DataTrigger Binding="{Binding Flag}" Value="O">
+                <Setter Property="Background" Value="Orange"/>
+                <Setter Property="Foreground" Value="Orange" />
+            </DataTrigger>
         </Style.Triggers>
     </Style>
 

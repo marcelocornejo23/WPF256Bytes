@@ -58,10 +58,17 @@ namespace EdlDRO
                     retval = "R";
                 else
                 {
-                    if (_carrierid == 0 || _carrierid == 999)
-                        retval = "D";
+                    if (_dcarrierid != 0)
+                    {
+                        retval = "O";
+                    }
                     else
-                        retval = _dirdispatch ? "G" : "Y";
+                    {
+                        if (_carrierid == 0 || _carrierid == 999)
+                            retval = "D";
+                        else
+                            retval = _dirdispatch ? "G" : "Y";
+                    }
                 }
                 return retval;
             }
@@ -72,6 +79,16 @@ namespace EdlDRO
             {
                 bool retval = false;
                 if (_carrierid==999)
+                    retval = true;
+                return retval;
+            }
+        }
+        public bool PreDispatch
+        {
+            get
+            {
+                bool retval = false;
+                if (_dcarrierid != 0)
                     retval = true;
                 return retval;
             }

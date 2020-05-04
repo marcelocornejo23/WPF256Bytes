@@ -18,6 +18,7 @@ namespace EdlDRO
         private string _dpersonname;
         private bool _owncarrier;
         private bool _dirdispatch;
+        private bool _predispatch;
         private int _boxes;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
@@ -65,6 +66,11 @@ namespace EdlDRO
         {
             get { return _dirdispatch; }
             set { _dirdispatch = value; RaisePropertyChanged("DirDispatch"); }
+        }
+        public bool PreDispatch
+        {
+            get { return _predispatch; }
+            set { _predispatch = value; RaisePropertyChanged("PreDispatch"); }
         }
         public int Boxes
         {
