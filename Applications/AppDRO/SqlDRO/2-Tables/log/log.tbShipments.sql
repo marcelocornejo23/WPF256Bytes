@@ -18,6 +18,8 @@ CREATE TABLE [log].[Shipments](
 	[CarrierID] [log].[CarrierID] NOT NULL,
 	[CarrierZoneID] [log].[CarrierZoneID] NOT NULL,
 	[DPersonID] [log].[DPersonID] NOT NULL,
+	[DCarrierID] [log].[CarrierID] NOT NULL,
+	[PackID] [log].[PackID] NOT NULL,
 	[FilUser] [dbo].[UpdUser],
 	[FilDate] [dbo].[UpdDate],
 	[UpdUser] [dbo].[CreUser],

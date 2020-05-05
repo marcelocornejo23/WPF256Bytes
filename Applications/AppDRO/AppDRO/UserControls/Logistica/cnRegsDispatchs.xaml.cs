@@ -75,6 +75,26 @@ namespace AppDRO
         {
             string RetVal = "";
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
+
+            if (obj.DCarrierID != 0)
+            {
+                bool ColdType1 = false;
+                bool ColdType2 = false;
+                bool ColdType3 = false;
+                bool LargeVolume = false;
+                for (int i = 0; i < obj.PackagesDetail.Count; i++)
+                {
+                    if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
+                        RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
+                    if (obj.PackagesDetail[i].LargeVolume) LargeVolume = true;
+                    if (obj.PackagesDetail[i].ColdType == 1) ColdType1 = true;
+                    if (obj.PackagesDetail[i].ColdType == 2) ColdType2 = true;
+                    if (obj.PackagesDetail[i].ColdType == 3) ColdType3 = true;
+                }
+                obj.Package.ColdType = ColdType3 || (ColdType1 & ColdType2) ? 3 : ColdType2 ? 2 : 1;
+                obj.Package.LargeVolume = LargeVolume;
+            }
+
             for (int i = 0; i < obj.PackagesDetail.Count; i++)
             {
                 if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
@@ -83,7 +103,7 @@ namespace AppDRO
             if (RetVal != "")
                 RetVal = "LOS SIGUIENTES ENVIOS TIENEN DESPACHOS PARCIALES" + Environment.NewLine + Environment.NewLine + RetVal;
             else
-                if (obj.SumPacFal > 0 & obj.CarrierID!=999)
+                if (obj.SumPacFal > 0 & obj.CarrierID != 999)
                 RetVal = "*QUEDAN ENVIOS PENDIENTE DE DESPACHO";
             return RetVal;
         }
@@ -115,6 +135,44 @@ namespace AppDRO
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
+            obj.DCarrierID = CarrierID.oEntity.DCarrierID;
+            obj.DCarrierName = CarrierID.oEntity.DCarrierName;
+            obj.CarrierID = CarrierID.oEntity.CarrierID;
+
+            if (obj.DCarrierID != 0)
+            {
+                obj.Package.CarrierID = CarrierID.oEntity.DCarrierID;
+                obj.Package.CarrierName = CarrierID.oEntity.DCarrierName;
+                obj.Package.LogAgentID = CarrierID.oEntity.CarrierID;
+                obj.Package.LogAgentName = CarrierID.oEntity.Name;
+                obj.Package.EntityName = CarrierID.oEntity.Name;
+                obj.Package.Address = CarrierID.oEntity.Address;
+                obj.Package.PostalCode = CarrierID.oEntity.PostalCode;
+                obj.Package.CityID = CarrierID.oEntity.CityID;
+                obj.Package.CityName = CarrierID.oEntity.CityName;
+                obj.Package.ProvCode = CarrierID.oEntity.ProvCode;
+            }
+
+
+            CarrierZoneID.UpdList(obj.Package.LogAgentID, true);
+            CarrierZoneID.IsEnabled = true;
+            BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
+            try
+            {
+                EdlDRO.enCarrierZone DCarrierZone = new EdlDRO.enCarrierZone();
+                oBrl.GetCarrierZone(DCarrierZone, obj.DCarrierID, obj.Package.ProvinceID, obj.Package.CityID, "T", obj.Package.LogAgentID);
+                if (DCarrierZone.CarrierZoneID != 0)
+                {
+                    obj.DCarrierZoneID = DCarrierZone.CarrierZoneID;
+                    obj.DCarrierZone = DCarrierZone.Name;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+
+
             obj.OwnCarrier = CarrierID.oEntity.OwnCarrier;
             obj.PreDispatch = CarrierID.oEntity.PreDispatch;
             if (obj.CarrierID == 999)
@@ -146,7 +204,7 @@ namespace AppDRO
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-            if ((obj.CarrierID != 0 & obj.CarrierZoneID != 0) || obj.CarrierID==999)
+            if ((obj.CarrierID != 0 & obj.CarrierZoneID != 0) || obj.CarrierID == 999)
             {
                 BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
                 try
@@ -215,13 +273,13 @@ namespace AppDRO
                         break;
                     }
                 }
-                if(dtgPackagesBoxCod.ValidErrorMsg!="")
+                if (dtgPackagesBoxCod.ValidErrorMsg != "")
                 {
                     EdlDRO.dgPackRen PackRen = new EdlDRO.dgPackRen();
                     obj.PackagesReEnt.Add(new EdlDRO.dgPackRen()
                     {
-                        PackCode=PackCode,
-                        LogAgentName= dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, ""),
+                        PackCode = PackCode,
+                        LogAgentName = dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, ""),
                         Note = dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, "")
                     });
                 }

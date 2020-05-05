@@ -81,7 +81,35 @@ namespace EdlDRO
     #endregion
     public class cmDispatch : cmShipment
     {
+        #region Properties
+        private int _dcarrierid;
+        private string _dcarriername;
+        private int _dcarrierzoneid;
+        private string _dcarrierzone;
+        public int DCarrierID
+        {
+            get { return _dcarrierid; }
+            set { _dcarrierid = value; RaisePropertyChanged("DCarrierID"); }
+        }
+        public string DCarrierName
+        {
+            get { return _dcarriername; }
+            set { _dcarriername = value; RaisePropertyChanged("DCarrierName"); }
+        }
+        public int DCarrierZoneID
+        {
+            get { return _dcarrierzoneid; }
+            set { _dcarrierzoneid = value; RaisePropertyChanged("DCarrierZoneID"); }
+        }
+        public string DCarrierZone
+        {
+            get { return _dcarrierzone; }
+            set { _dcarrierzone = value; RaisePropertyChanged("DCarrierZone"); }
+        }
+        #endregion
+
         #region Packages
+        public cmPackage Package = new cmPackage();
         public Edl256.FullObservableCollection<dgPackage> PackagesDetail = new Edl256.FullObservableCollection<dgPackage>();
         public Edl256.FullObservableCollection<dgPackCod> PackagesBoxCod = new Edl256.FullObservableCollection<dgPackCod>();
         public Edl256.FullObservableCollection<dgPackRen> PackagesReEnt = new Edl256.FullObservableCollection<dgPackRen>();
