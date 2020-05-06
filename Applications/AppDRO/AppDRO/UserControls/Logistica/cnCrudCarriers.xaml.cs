@@ -148,6 +148,11 @@ namespace AppDRO
             ItemDetailShow();
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlDRO.cmCrudCarrier obj = (EdlDRO.cmCrudCarrier)_oEntContext;
+        }
     }
 }
 

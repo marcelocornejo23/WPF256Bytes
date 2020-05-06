@@ -59,6 +59,7 @@ namespace AppDRO
                 btnSearch.IsEnabled = false;
                 dtgPackagesBoxCod.IsEnabled = false;
                 PrintDoc.IsEnabled = false;
+                Copies.IsEnabled = false;
                 PrintLabel.IsEnabled = false;
                 Boxes.IsEnabled = false;
                 btnPanel.IsEnabled = false;
@@ -228,6 +229,7 @@ namespace AppDRO
                         dtgPackagesBoxCod.IsEnabled = true;
                         dtgPackagesBoxCod.SelectedIndex = 0;
                         PrintDoc.IsEnabled = true;
+                        Copies.IsEnabled = true;
                         PrintLabel.IsEnabled = obj.DCarrierID != 0 ? true : false; ;
                         Boxes.IsEnabled = obj.DCarrierID != 0 ? true : false; 
                         btnPanel.IsEnabled = true;

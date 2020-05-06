@@ -154,6 +154,7 @@ namespace BrlDRO
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.ShortName = dr["ShortName"].ToString().Trim();
+                    oEntity.DCarrierID = Bdl256.fnHelper.ConvertToInt32(dr["DCarrierID"]);
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.AddressStreet = dr["AddressStreet"].ToString().Trim();

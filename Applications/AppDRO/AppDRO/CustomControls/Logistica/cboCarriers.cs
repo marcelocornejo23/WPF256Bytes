@@ -59,7 +59,7 @@ namespace AppDRO
                 {
                     foreach (EdlDRO.enCarrier oEntity in oEntities.OrderBy(x => x.Name))
                     {
-                        if (oEntity.DCarrierID == 0 & oEntity.Active)
+                        if (oEntity.DCarrierID == 0)
                         {
                             val._oItems.Add(new Edl256.edComboBox()
                             {
