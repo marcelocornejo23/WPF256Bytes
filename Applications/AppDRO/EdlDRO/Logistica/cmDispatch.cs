@@ -113,6 +113,7 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgPackage> PackagesDetail = new Edl256.FullObservableCollection<dgPackage>();
         public Edl256.FullObservableCollection<dgPackCod> PackagesBoxCod = new Edl256.FullObservableCollection<dgPackCod>();
         public Edl256.FullObservableCollection<dgPackRen> PackagesReEnt = new Edl256.FullObservableCollection<dgPackRen>();
+        public Edl256.FullObservableCollection<dgPackBox> PackagesBoxes = new Edl256.FullObservableCollection<dgPackBox>();
         public cmDispatch()
         {
             PackagesDetail.CollectionChanged += PendPackages_CollectionChanged;
@@ -169,6 +170,7 @@ namespace EdlDRO
             if (PackagesDetail != null) PackagesDetail.Clear();
             if (PackagesBoxCod != null) PackagesBoxCod.Clear();
             if (PackagesReEnt != null) PackagesReEnt.Clear();
+            if (PackagesBoxes != null) PackagesBoxes.Clear();
         }
         #endregion
     }

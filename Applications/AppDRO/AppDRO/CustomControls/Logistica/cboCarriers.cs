@@ -99,18 +99,19 @@ namespace AppDRO
         public override void ValueChanged(object sender, RoutedEventArgs e)
         {
             Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+            int Index = val.SelectedIndex - val.FirstItem;
             int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
             oEntity.CarrierID = EntityID;
-            oEntity.Name = EntityID == 0 ? "" : val._oItems[val.SelectedIndex].Name.ToString();
-            oEntity.DCarrierID = EntityID == 0 ? 0 : Convert.ToInt32(val._oItems[val.SelectedIndex].ValStr1.ToString());
-            oEntity.DCarrierName = EntityID == 0 ? "" : val._oItems[val.SelectedIndex].ValStr2.ToString();
-            oEntity.Address = EntityID == 0 ? "" : val._oItems[val.SelectedIndex].ValStr3.ToString();
-            oEntity.PostalCode = EntityID == 0 ? "" : val._oItems[val.SelectedIndex].ValStr4.ToString();
-            oEntity.CityID = EntityID == 0 ? 0 : Convert.ToInt32(val._oItems[val.SelectedIndex].ValStr5.ToString());
-            oEntity.CityName = EntityID == 0 ? "" : val._oItems[val.SelectedIndex].ValStr6.ToString();
-            oEntity.ProvCode = EntityID == 0 ? "" : val._oItems[val.SelectedIndex].ValStr7.ToString();
-            oEntity.OwnCarrier = EntityID == 0 ? false : val._oItems[val.SelectedIndex - 1].ValStr8.ToString() == "X" ? true : false;
-            oEntity.DirDispatch = EntityID == 0 ? false : val._oItems[val.SelectedIndex - 1].ValStr9.ToString() == "X" ? true : false;
+            oEntity.Name = EntityID == 0 ? "" : val._oItems[Index].Name.ToString();
+            oEntity.DCarrierID = EntityID == 0 ? 0 : Convert.ToInt32(val._oItems[Index].ValStr1.ToString());
+            oEntity.DCarrierName = EntityID == 0 ? "" : val._oItems[Index].ValStr2.ToString();
+            oEntity.Address = EntityID == 0 ? "" : val._oItems[Index].ValStr3.ToString();
+            oEntity.PostalCode = EntityID == 0 ? "" : val._oItems[Index].ValStr4.ToString();
+            oEntity.CityID = EntityID == 0 ? 0 : Convert.ToInt32(val._oItems[Index].ValStr5.ToString());
+            oEntity.CityName = EntityID == 0 ? "" : val._oItems[Index].ValStr6.ToString();
+            oEntity.ProvCode = EntityID == 0 ? "" : val._oItems[Index].ValStr7.ToString();
+            oEntity.OwnCarrier = EntityID == 0 ? false : val._oItems[Index].ValStr8.ToString() == "X" ? true : false;
+            oEntity.DirDispatch = EntityID == 0 ? false : val._oItems[Index].ValStr9.ToString() == "X" ? true : false;
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion

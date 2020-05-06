@@ -9,6 +9,7 @@ namespace EdlDRO
     #region cmPackage
     public class cmPackage : Edl256.cmCRUD
     {
+        #region Fields
         private int _packid;
         private int _carrierid;
         private string _carriername;
@@ -36,7 +37,9 @@ namespace EdlDRO
         private string _note;
         private string _state;
         private int _reentry;
+        #endregion
 
+        #region Properties
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int PackID
         {
@@ -173,6 +176,78 @@ namespace EdlDRO
             get { return _reentry; }
             set { _reentry = value; RaisePropertyChanged("ReEntry"); }
         }
+        #endregion
+
+        #region Others
+        public bool Urgent;
+        public string ServiceTypeName;
+        public string ServiceCode;
+        public string PackCode
+        {
+            get
+            {
+                string retval = "";
+                if (ShipTypeID != 0 & PackID != 0)
+                    retval = Edl256.Helper.StrZero(ShipTypeID, 1) +
+                        Edl256.Helper.StrZero(PackID, 9);
+                return retval;
+            }
+        }
+        public string ServicePriority
+        {
+            get
+            {
+                string retval = Urgent ? "URGENTE" : "NORMAL";
+                return retval;
+            }
+        }
+        public string ShipPriority
+        {
+            get
+            {
+                string retval = "";
+                switch (Priority)
+                {
+                    case 1:
+                        retval = "URGENTE";
+                        break;
+                    case 2:
+                        retval = "IMPORTANTE";
+                        break;
+                    case 3:
+                        retval = "ALTA";
+                        break;
+                    case 4:
+                        retval = "MEDIA";
+                        break;
+                    default:
+                        retval = "BAJA";
+                        break;
+                }
+                return retval;
+            }
+        }
+        public string ColdTypeName
+        {
+            get
+            {
+                string retval = "";
+                switch (ColdType)
+                {
+                    case 1:
+                        retval = "NATURAL";
+                        break;
+                    case 2:
+                        retval = "FRIO";
+                        break;
+                    case 3:
+                        retval = "MIXTO";
+                        break;
+                }
+                return retval;
+            }
+        }
+        #endregion
     }
     #endregion
 
@@ -619,17 +694,13 @@ namespace EdlDRO
         public DateTime ShipDate;
         public string ProvinceName;
         public int RouteOrd;
-        public bool Urgent;
-        public string ServiceTypeName;
-        public string ServiceCode;
         public string Docs;
         public int DocsCount;
         public int DPersonID;
         public string DPersonName;
 
-        private int _boxdes;
-
         #region Properties
+        private int _boxdes;
         public int BoxDes
         {
             get { return _boxdes; }
@@ -641,74 +712,6 @@ namespace EdlDRO
                 RaisePropertyChanged("Flag");
             }
         }
-        #endregion
-
-        #region Calculate
-        public string PackCode
-        {
-            get
-            {
-                string retval = "";
-                if (ShipTypeID != 0 & PackID != 0)
-                    retval = Edl256.Helper.StrZero(ShipTypeID, 1) +
-                        Edl256.Helper.StrZero(PackID, 9);
-                return retval;
-            }
-        }
-        public string ServicePriority
-        {
-            get
-            {
-                string retval = Urgent?"URGENTE":"NORMAL";
-                return retval;
-            }
-        }
-        public string ShipPriority
-        {
-            get
-            {
-                string retval = "";
-                switch (Priority)
-                {
-                    case 1:
-                        retval = "URGENTE";
-                        break;
-                    case 2:
-                        retval = "IMPORTANTE";
-                        break;
-                    case 3:
-                        retval = "ALTA";
-                        break;
-                    case 4:
-                        retval = "MEDIA";
-                        break;
-                    default:
-                        retval = "BAJA";
-                        break;
-                }
-                return retval;
-            }
-        }
-        public string ColdTypeName
-        {
-            get
-            {
-                string retval = "";
-                switch (ColdType)
-                {
-                    case 1:
-                        retval = "NATURAL";
-                        break;
-                    case 2:
-                        retval = "FRIO";
-                        break;
-                    case 3:
-                        retval = "MIXTO";
-                        break;
-                }
-                return retval;
-            }
-        }
         public int BoxFal
         {
             get
@@ -718,6 +721,7 @@ namespace EdlDRO
             }
         }
         #endregion
+
     }
     #endregion
 }

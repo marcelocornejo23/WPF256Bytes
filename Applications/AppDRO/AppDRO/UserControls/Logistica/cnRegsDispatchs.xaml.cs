@@ -78,10 +78,13 @@ namespace AppDRO
 
             if (obj.DCarrierID != 0)
             {
+                obj.Package.ShipTypeID = 9;
+                obj.Package.Boxes = obj.Boxes;
                 bool ColdType1 = false;
                 bool ColdType2 = false;
                 bool ColdType3 = false;
                 bool LargeVolume = false;
+                int Priority = 9;
                 for (int i = 0; i < obj.PackagesDetail.Count; i++)
                 {
                     if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
@@ -90,9 +93,11 @@ namespace AppDRO
                     if (obj.PackagesDetail[i].ColdType == 1) ColdType1 = true;
                     if (obj.PackagesDetail[i].ColdType == 2) ColdType2 = true;
                     if (obj.PackagesDetail[i].ColdType == 3) ColdType3 = true;
+                    if (obj.PackagesDetail[i].Priority > Priority) Priority = obj.PackagesDetail[i].Priority;
                 }
                 obj.Package.ColdType = ColdType3 || (ColdType1 & ColdType2) ? 3 : ColdType2 ? 2 : 1;
                 obj.Package.LargeVolume = LargeVolume;
+                obj.Package.Priority = Priority;
             }
 
             for (int i = 0; i < obj.PackagesDetail.Count; i++)
@@ -137,8 +142,6 @@ namespace AppDRO
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
             obj.DCarrierID = CarrierID.oEntity.DCarrierID;
             obj.DCarrierName = CarrierID.oEntity.DCarrierName;
-            obj.CarrierID = CarrierID.oEntity.CarrierID;
-
             if (obj.DCarrierID != 0)
             {
                 obj.Package.CarrierID = CarrierID.oEntity.DCarrierID;
@@ -190,6 +193,10 @@ namespace AppDRO
             bool DeliveryPerson = obj.OwnCarrier ? true : obj.PreDispatch ? false : obj.DirDispatch ? false : true;
             DPersonID.IsEnabled = DeliveryPerson;
             DPersonID.cntIsRequiredChanged(DeliveryPerson);
+            DPersonID.Visibility = obj.DCarrierID != 0 ? Visibility.Collapsed : Visibility.Visible;
+            DCarrierName.Visibility = obj.DCarrierID != 0 ? Visibility.Visible : Visibility.Collapsed;
+            PrintLabel.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
+            Boxes.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
             {
@@ -221,8 +228,8 @@ namespace AppDRO
                         dtgPackagesBoxCod.IsEnabled = true;
                         dtgPackagesBoxCod.SelectedIndex = 0;
                         PrintDoc.IsEnabled = true;
-                        PrintLabel.IsEnabled = true;
-                        Boxes.IsEnabled = true;
+                        PrintLabel.IsEnabled = obj.DCarrierID != 0 ? true : false; ;
+                        Boxes.IsEnabled = obj.DCarrierID != 0 ? true : false; 
                         btnPanel.IsEnabled = true;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgPackagesBoxCod, 0, 0);
                         if (FirstCell != null) FirstCell.Focus();

@@ -91,6 +91,7 @@
     <Compile Include="Logistica\brCarriers.cs" />
     <Compile Include="Logistica\brCarrierZones.cs" />
     <Compile Include="Logistica\brDeliveryPerson.cs" />
+    <Compile Include="Logistica\brPackages.cs" />
     <Compile Include="Logistica\brPanelGroups.cs" />
     <Compile Include="Logistica\brSchedules.cs" />
     <Compile Include="Logistica\brServiceTypes.cs" />

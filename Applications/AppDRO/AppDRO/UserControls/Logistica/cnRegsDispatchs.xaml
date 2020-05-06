@@ -28,7 +28,7 @@
             </Grid.RowDefinitions>
             <dro:ccCboDispatchCarriers Grid.Row="0" x:Name="CarrierID" 
                 valBinding="true" cntIsRequired="true"
-                valWidth="200" cntMargin="-35,0,0,0"
+                valWidth="200" cntMargin="-35,0,0,0" 
                 RaiseValueChanged="CarrierID_RaiseValueChanged"
                 Style="{DynamicResource logDCarrierStyle}"/>
             <dro:ccCboCarrierZones Grid.Row="0" x:Name="CarrierZoneID" 
@@ -41,6 +41,12 @@
                 valBinding="true" 
                 valWidth="170" cntMargin="565,0,0,0" 
                 Style="{DynamicResource RbvComboBoxStyle}"/>
+            <cc:ccLblTextBox Grid.Row="0" x:Name="DCarrierName" 
+                Key="Transporte:" lblWidth="70"
+                cntIsEnabled="False"
+                valBinding="true" Visibility="Collapsed"
+                valWidth="170" cntMargin="565,0,0,0"                              
+                Style="{DynamicResource LbvTextBoxStyle}"/>            
             <Grid Grid.Row="1" Margin="10,5,10,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>

@@ -69,6 +69,18 @@ Insert Into [log].[ServiceTypes]
 	(ServiceTypeID,Name,ServiceCode,ShipTypeID,ColdType,Urgent) Values (25,'VARIOS-NORMAL','VARIOSNOR',5,1,0)
 Insert Into [log].[ServiceTypes]
 	(ServiceTypeID,Name,ServiceCode,ShipTypeID,ColdType,Urgent) Values (26,'VARIOS-URGENTE','VARIOSURG',5,1,1)
+Insert Into [log].[ServiceTypes]
+	(ServiceTypeID,Name,ServiceCode,ShipTypeID,ColdType,Urgent) Values (27,'COMISIONISTAS-SIN FRIO-NORMAL','COMSFNOR',9,1,0)
+Insert Into [log].[ServiceTypes]
+	(ServiceTypeID,Name,ServiceCode,ShipTypeID,ColdType,Urgent) Values (28,'COMISIONISTAS-CON FRIO-NORMAL','COMCFNOR',9,2,0)
+Insert Into [log].[ServiceTypes]
+	(ServiceTypeID,Name,ServiceCode,ShipTypeID,ColdType,Urgent) Values (29,'COMISIONISTAS-MIXTO-NORMAL','COMMXNOR',9,3,0)
+Insert Into [log].[ServiceTypes]
+	(ServiceTypeID,Name,ServiceCode,ShipTypeID,ColdType,Urgent) Values (30,'COMISIONISTAS-SIN FRIO-URGENTE','COMSFURG',9,1,1)
+Insert Into [log].[ServiceTypes]
+	(ServiceTypeID,Name,ServiceCode,ShipTypeID,ColdType,Urgent) Values (31,'COMISIONISTAS-CON FRIO-URGENTE','COMCFURG',9,2,1)
+Insert Into [log].[ServiceTypes]
+	(ServiceTypeID,Name,ServiceCode,ShipTypeID,ColdType,Urgent) Values (32,'COMISIONISTAS-MIXTO-URGEMTE','COMMXURG',9,3,1)
 Set Identity_Insert [log].[ServiceTypes] Off	
 GO
 
