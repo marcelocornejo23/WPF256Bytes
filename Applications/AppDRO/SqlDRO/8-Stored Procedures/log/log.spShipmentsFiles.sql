@@ -20,18 +20,6 @@ Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 	Where b.ShipTypeID<>9
 	Group By a.ShipID,a.UpdDate,a.FilDate,
 		c.CarrierID,c.CarrierName
-Union
-Select DispatchID=ltrim(str(e.CarrierID))+'-'+ltrim(str(a.ShipID)),
-	a.ShipID,a.UpdDate,e.CarrierID,e.CarrierName,f.FilDate
-	From [log].[Shipments] a
-	Left Outer Join [log].[ShipmentsBoxes] b On a.ShipID=b.ShipID
-	Left Outer Join [log].[Packages] c On b.PackID=c.PackID
-	Left Outer Join [log].[PreDispatchsBoxes] d On c.PackID=d.PackID
-	Left Outer Join [log].[vPackages] e On d.SendID=e.PackID
-	Left Outer Join [log].[PreShipments] f On c.PackID=f.PackID
-	Where b.ShipTypeID=9
-	Group By a.ShipID,a.UpdDate,f.FilDate,
-		e.CarrierID,e.CarrierName
 GO
 
 Create Procedure [log].[uspGetShipmentsFilesSum]
@@ -74,30 +62,6 @@ Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 		c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
 		c.ColdType,c.Priority,c.DeliveryPayment,c.LargeVolume,
 		c.NotDispatch,c.ServiceCode,c.ServiceTypeName
-Union
-Select DispatchID=ltrim(str(e.CarrierID))+'-'+ltrim(str(a.ShipID)),
-	a.ShipID,ShipDate=a.UpdDate,
-	e.CarrierID,e.CarrierName,CarrierZoneName=isnull(g.Name,''),
-	e.ShipTypeID,e.PackID,e.UpdDate,
-	e.LogAgentID,e.LogAgentName,e.EntityName,
-	e.ProvCode,e.ProvinceName,e.CityName,e.PostalCode,e.Address,
-	e.ColdType,e.Priority,e.DeliveryPayment,e.LargeVolume,
-	e.NotDispatch,e.ServiceCode,e.ServiceTypeName,
-	c.ReEntry,Boxes=count(d.PackCode)
-	From [log].[Shipments] a
-	Left Outer Join [log].[ShipmentsBoxes] b On a.ShipID=b.ShipID
-	Left Outer Join [log].[Packages] c On b.PackID=c.PackID
-	Left Outer Join [log].[PreDispatchsBoxes] d On c.PackID=d.PackID
-	Left Outer Join [log].[vPackages] e On d.SendID=e.PackID
-	Left Outer Join [log].[PreShipments] f On e.PackID=f.PackID
-	Left Outer Join [log].[CarrierZones] g On f.CarrierZoneID=g.CarrierZoneID
-	Where b.ShipTypeID=9
-	Group By a.ShipID,a.UpdDate,e.ShipTypeID,e.PackID,e.UpdDate,
-		e.CarrierID,e.CarrierName,g.Name,c.ReEntry,
-		e.LogAgentID,e.LogAgentName,e.EntityName,
-		e.ProvCode,e.ProvinceName,e.CityName,e.PostalCode,e.Address,
-		e.ColdType,e.Priority,e.DeliveryPayment,e.LargeVolume,
-		e.NotDispatch,e.ServiceCode,e.ServiceTypeName
 GO
 
 

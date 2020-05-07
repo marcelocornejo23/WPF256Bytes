@@ -184,26 +184,6 @@ Insert Into log.Packages
 			a.ColdType,a.LargeVolume
 GO
 
-Insert Into log.PreDispatchsBoxes
-	(PackID,PackCode)
-	Select c.PackID,PackCode=str(a.ShipTypeID,1)+
-		Right('000000000'+Convert(varchar(9),a.PackID),9)+
-		Right('000'+Convert(varchar(3),d.BoxNum),3)
-		From log.Packages a
-		Left Outer Join log.Carriers b On a.CarrierID=b.CarrierID
-		Left Outer Join log.Packages c On c.ShipTypeID=9
-			and b.DCarrierID=c.CarrierID
-			and a.CarrierID=c.LogAgentID 
-			and Convert(varchar(8),a.UpdDate,112)=c.UpdDate
-			and a.DeliveryPayment=c.DeliveryPayment
-			and a.NotDispatch=c.NotDispatch
-			and a.ColdType=c.ColdType and a.LargeVolume=c.LargeVolume
-		Left Outer Join log.PackagesBoxes d On a.PackID=d.PackID
-		Where b.DCarrierID<>0 and a.UpdDate<'20170101'
-		Group By c.PackID,a.ShipTypeID,a.PackID,d.BoxNum
-		Order By c.PackID,a.PackID
-GO
-
 Insert Into log.Shipments
 	(CarrierID,UpdDate,DPersonID,CarrierZoneID)
 	Select a.CarrierID,UpdDate=Convert(varchar(8),a.UpdDate,112),
@@ -262,7 +242,6 @@ Select count(a.packid),sum(a.boxes)
 		From log.Packages a
 		Left Outer Join log.Carriers b On a.CarrierID=b.CarrierID
 		Where b.DCarrierID<>0 and a.UpdDate<'20170101'
-Select * From log.PreDispatchsBoxes
 
 Select count(a.packid),sum(a.boxes)
 	From log.Packages a

@@ -172,7 +172,7 @@ Begin
 			Set Active=case when @Active is null then Active else @Active end,
 				Enabled=case when @Enabled is null then Enabled else @Enabled end,
 			UpdUser=@UserLog,UpdDate=getdate() 
-			From [sal].[BusinessAgent]
+			From [sal].[BusinessAgents]
 			Where BAgentID In (Select BAgentID From 
 				OpenXml (@iDoc,@XmlPath,2) 
 				With (BAgentID int))

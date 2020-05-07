@@ -1,8 +1,4 @@
-﻿IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_log.PreDispatchsBoxes_Packages')
-	ALTER TABLE [log].[PreDispatchsBoxes] DROP CONSTRAINT [FK_log.PreDispatchsBoxes_Packages]
-IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_log.PreDispatchsReEnt_Packages')
-	ALTER TABLE [log].[PreDispatchsReEnt] DROP CONSTRAINT [FK_log.PreDispatchsReEnt_Packages]
-IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_log.PackagesBoxes_Packages')
+﻿IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_log.PackagesBoxes_Packages')
 	ALTER TABLE [log].[PackagesBoxes] DROP CONSTRAINT [FK_log.PackagesBoxes_Packages]
 IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_log.PackagesDetail_Packages')
 	ALTER TABLE [log].[PackagesDetail] DROP CONSTRAINT [FK_log.PackagesDetail_Packages]

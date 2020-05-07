@@ -2,9 +2,6 @@
 GO
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (33,01,'PreDespachos','AppDRO','ucRegs','cnRegsPreDispatchs','BoxOpen','')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (33,02,'Despachos','AppDRO','ucRegs','cnRegsDispatchs','Parcel','')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu,Parameter)
@@ -27,9 +24,6 @@ Insert Into dbo.Menu
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (33,09,'Tablero de Control','AppDRO','ucCont','cnContLogistics','Panel','')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (33,10,'Reportes de PreDespachos','AppDRO','ucReps','cnRepsPreDispatchs','Report','')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (33,11,'Reportes de Despachos','AppDRO','ucReps','cnRepsDispatchs','Report','')

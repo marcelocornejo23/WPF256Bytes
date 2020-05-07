@@ -29,14 +29,6 @@ namespace AppDRO
             //Wpf256.cnChildForm cnChild = Wpf256.ControlsHelper.FindParentcnChildForm(this);
             //if (cnChild != null)
             //{
-            //    if (cnChild.FormID.Contains("PreDispatch"))
-            //    {
-            //        EdlDRO.cmPreDispatch obj = (EdlDRO.cmPreDispatch)cnChild._oEntContext;
-            //        if (obj != null)
-            //            dtgPackagesReEnt.ItemsSource = obj.PackagesReEnt;
-            //    }
-            //    else
-            //    {
             //        if (cnChild.FormID.Contains("Dispatch"))
             //        {
             //            EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)cnChild._oEntContext;
@@ -49,7 +41,6 @@ namespace AppDRO
             //            if (obj != null)
             //                dtgPackagesReEnt.ItemsSource = obj.PackagesReEnt;
             //        }
-            //    }
             //}
         }
         #endregion
@@ -62,7 +53,7 @@ namespace AppDRO
             //{
             //    if (cnChild.FormID.Contains("PreDispatch"))
             //    {
-            //        EdlDRO.cmPreDispatch obj = (EdlDRO.cmPreDispatch)cnChild._oEntContext;
+            //        EdlDRO.cmXPXrXeDispatch obj = (EdlDRO.cmXPXrXeDispatch)cnChild._oEntContext;
             //        #region Packages
             //        if (obj != null)
             //        {

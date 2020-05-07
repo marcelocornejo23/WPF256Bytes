@@ -1,52 +1,9 @@
 ﻿IF EXISTS(SELECT 1 from sys.views where name='vReEntries' and type='v')
 	DROP VIEW [log].[vReEntries]
-IF EXISTS(SELECT 1 from sys.views where name='vPreDispatchs' and type='v')
-	DROP VIEW [log].[vPreDispatchs]
-IF EXISTS(SELECT 1 from sys.views where name='vPreDispatchsDetail' and type='v')
-	DROP VIEW [log].[vPreDispatchsDetail]
-IF EXISTS(SELECT 1 from sys.views where name='vPreShipments' and type='v')
-	DROP VIEW [log].[vPreShipments]
 IF EXISTS(SELECT 1 from sys.views where name='vShipmentsDetail' and type='v')
 	DROP VIEW [log].[vShipmentsDetail]
 IF EXISTS(SELECT 1 from sys.views where name='vShipments' and type='v')
 	DROP VIEW [log].[vShipments]
-GO
-
-
-Create View [log].[vPreDispatchs]
-As
-Select a.PackID,a.UpdDate,a.DCarrierID,a.DCarrierName,
-	a.CarrierID,a.CarrierName,
-	a.NotDispatch,a.LogAgentName,a.EntityName,a.ReEntry,
-	a.Boxes,a.ColdType,a.Urgent,a.Priority,
-	a.DeliveryPayment,a.LargeVolume,a.ServiceTypeName
-	From [log].[vPackages] a
-	Where a.DCarrierID<>0 and a.State=' '  
-GO
-
-Create View [log].[vPreDispatchsDetail]
-As
-	Select PackID,SendID,Boxes=count(PackCode)
-		From [log].[PreDispatchsBoxes]
-		Group By PackID,SendID
-GO
-
-Create View [log].[vPreShipments]
-As
-Select ShipID=a.PackID,ShipDate=a.UpdDate,c.ShipTypeID,
-	c.PackID,c.UpdDate,RouteOrd=0,
-	c.CarrierID,c.CarrierName,
-	d.CarrierZoneID,CarrierZoneName=isnull(e.Name,''),
-	c.NotDispatch,c.LogAgentName,c.EntityName,c.ReEntry,
-	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
-	c.AddressNote,c.Note,b.Boxes,c.ColdType,c.Urgent,c.Priority,
-	c.DeliveryPayment,c.LargeVolume,c.ServiceTypeName,c.ServiceCode
-	From [log].[Packages] a
-	Left Outer Join [log].[vPreDispatchsDetail] b On a.PackID=b.PackID
-	Left Outer Join [log].[vPackages] c On b.SendID=c.PackID
-	Left Outer Join [log].[PreShipments] d On a.PackID=d.PackID
-	Left Outer Join [log].[CarrierZones] e On d.CarrierZoneID=e.CarrierZoneID
-	Where a.ShipTypeID=9
 GO
 
 Create View [log].[vShipmentsDetail]

@@ -59,8 +59,10 @@ namespace AppDRO
                 btnSearch.IsEnabled = false;
                 dtgPackagesBoxCod.IsEnabled = false;
                 PrintDoc.IsEnabled = false;
+                PrintDoc.UpdList(PrintDoc.cboParameter);
                 Copies.IsEnabled = false;
                 PrintLabel.IsEnabled = false;
+                PrintLabel.UpdList(PrintLabel.cboParameter);
                 Boxes.IsEnabled = false;
                 btnPanel.IsEnabled = false;
             }
@@ -145,6 +147,7 @@ namespace AppDRO
             obj.DCarrierName = CarrierID.oEntity.DCarrierName;
             if (obj.DCarrierID != 0)
             {
+                obj.Package.ShipTypeID = 9; // predespacho a comisionistas
                 obj.Package.CarrierID = CarrierID.oEntity.DCarrierID;
                 obj.Package.CarrierName = CarrierID.oEntity.DCarrierName;
                 obj.Package.LogAgentID = CarrierID.oEntity.CarrierID;
@@ -155,28 +158,25 @@ namespace AppDRO
                 obj.Package.CityID = CarrierID.oEntity.CityID;
                 obj.Package.CityName = CarrierID.oEntity.CityName;
                 obj.Package.ProvCode = CarrierID.oEntity.ProvCode;
-            }
-
-
-            CarrierZoneID.UpdList(obj.Package.LogAgentID, true);
-            CarrierZoneID.IsEnabled = true;
-            BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
-            try
-            {
-                EdlDRO.enCarrierZone DCarrierZone = new EdlDRO.enCarrierZone();
-                oBrl.GetCarrierZone(DCarrierZone, obj.DCarrierID, obj.Package.ProvinceID, obj.Package.CityID, "T", obj.Package.LogAgentID);
-                if (DCarrierZone.CarrierZoneID != 0)
+                BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
+                try
                 {
-                    obj.DCarrierZoneID = DCarrierZone.CarrierZoneID;
-                    obj.DCarrierZone = DCarrierZone.Name;
+                    obj.Package.CarrierZoneName = "";
+                    EdlDRO.enCarrierZone DCarrierZone = new EdlDRO.enCarrierZone();
+                    oBrl.GetCarrierZone(DCarrierZone, obj.DCarrierID, obj.Package.ProvinceID, obj.Package.CityID, "T", obj.Package.LogAgentID);
+                    if (DCarrierZone.CarrierZoneID != 0)
+                    {
+                        obj.Package.CarrierZoneID = DCarrierZone.CarrierZoneID;
+                        obj.Package.CarrierZoneName = DCarrierZone.Name;
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
             }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
-
-
+            CarrierZoneID.UpdList(obj.Package.LogAgentID, true);
+            CarrierZoneID.IsEnabled = true;
             obj.OwnCarrier = CarrierID.oEntity.OwnCarrier;
             obj.PreDispatch = CarrierID.oEntity.PreDispatch;
             if (obj.CarrierID == 999)

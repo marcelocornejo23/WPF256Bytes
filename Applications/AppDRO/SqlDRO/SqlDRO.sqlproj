@@ -653,8 +653,6 @@
     <None Include="2-Tables\pro\pro.tbProdLaboratories.sql" />
     <None Include="9-Data\99-Data\91.proProducts.sql" />
     <None Include="5-Indexes\log.inPackages.sql" />
-    <None Include="2-Tables\log\log.tbPreDispatchs.sql" />
-    <None Include="4-Triggers\log\log.trPreDispatchs.sql" />
     <None Include="8-Stored Procedures\log\log.spShipmentsFiles.sql" />
     <None Include="8-Stored Procedures\snt\snt.spRegTransacInf.sql" />
   </ItemGroup>

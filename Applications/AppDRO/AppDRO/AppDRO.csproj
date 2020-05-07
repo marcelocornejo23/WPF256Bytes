@@ -247,12 +247,6 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Logistica\rpPreDispatchs.cs">
-      <DependentUpon>rpPreDispatchs.rpt</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
-      <DesignTime>True</DesignTime>
-    </Compile>
     <Compile Include="Reports\Productos\dsRepProductos.cs">
       <DependentUpon>dsRepProductos.xsd</DependentUpon>
     </Compile>
@@ -520,17 +514,11 @@
     <Compile Include="UserControls\Logistica\cnRegsDispatchs.xaml.cs">
       <DependentUpon>cnRegsDispatchs.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Logistica\cnRegsPreDispatchs.xaml.cs">
-      <DependentUpon>cnRegsPreDispatchs.xaml</DependentUpon>
-    </Compile>
     <Compile Include="UserControls\Logistica\cnRegsReEntries.xaml.cs">
       <DependentUpon>cnRegsReEntries.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Logistica\cnRepsDispatchs.xaml.cs">
       <DependentUpon>cnRepsDispatchs.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\Logistica\cnRepsPreDispatchs.xaml.cs">
-      <DependentUpon>cnRepsPreDispatchs.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Logistica\ucPanelReEntry.xaml.cs">
       <DependentUpon>ucPanelReEntry.xaml</DependentUpon>
@@ -1058,19 +1046,11 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Logistica\cnRegsPreDispatchs.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="UserControls\Logistica\cnRegsReEntries.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\Logistica\cnRepsDispatchs.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="UserControls\Logistica\cnRepsPreDispatchs.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1421,10 +1401,6 @@
     <EmbeddedResource Include="Reports\Logistica\rpPenDispatchs.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpPenDispatchs.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Logistica\rpPreDispatchs.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpPreDispatchs.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Trazabilidad\rpTransacErrDet.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

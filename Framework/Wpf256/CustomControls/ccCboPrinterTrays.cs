@@ -42,7 +42,7 @@ namespace Wpf256.CustomControls
                 {
                     bool IsEnabledPDFPrinter = false;
                     val._oItems.Clear();
-                    if (PrintFormName == "GENERAL" && !String.IsNullOrEmpty(PDFPrinter()))
+                    if (PrintFormName == "GENERAL" && !String.IsNullOrEmpty(PDFPrinter()))  // ojo que si PdfPrinter="NO" la carga igual
                     {
                         IsEnabledPDFPrinter = true;
                         val._oItems.Add(new Edl256.edComboBox()
