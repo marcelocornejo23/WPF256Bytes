@@ -288,7 +288,7 @@ namespace AppDRO
                     i++;
                     pgpUpdate(i);
                 }
-                obj.ShipmentFileSum[Index].ErrorMsg=GenFiles(obj.ShipmentFileSum[Index], new Reports.Logistica.rpPreDispatchs(), dtc, dte, oCF, "DESPACHOS");
+                obj.ShipmentFileSum[Index].ErrorMsg=GenFiles(obj.ShipmentFileSum[Index], new Reports.Logistica.rpDispatchs(), dtc, dte, oCF, "DESPACHOS");
             }
             catch (Exception ex)
             {
