@@ -82,10 +82,32 @@ namespace EdlDRO
     public class cmDispatch : cmShipment
     {
         #region Properties
+        private int _scarrierid;
+        private int _scarrierzoneid;
         private int _dcarrierid;
         private string _dcarriername;
-        private int _dcarrierzoneid;
-        private string _dcarrierzone;
+        private int _copies;
+        private int _boxes;
+        public int SCarrierID
+        {
+            get { return _scarrierid; }
+            set
+            {
+                _scarrierid = value;
+                RaisePropertyChanged("SCarrierID");
+                CarrierID = value;
+            }
+        }
+        public int SCarrierZoneID
+        {
+            get { return _scarrierzoneid; }
+            set
+            {
+                _scarrierzoneid = value;
+                RaisePropertyChanged("SCarrierZoneID");
+                CarrierZoneID = value;
+            }
+        }
         public int DCarrierID
         {
             get { return _dcarrierid; }
@@ -96,15 +118,15 @@ namespace EdlDRO
             get { return _dcarriername; }
             set { _dcarriername = value; RaisePropertyChanged("DCarrierName"); }
         }
-        public int DCarrierZoneID
+        public int Copies
         {
-            get { return _dcarrierzoneid; }
-            set { _dcarrierzoneid = value; RaisePropertyChanged("DCarrierZoneID"); }
+            get { return _copies; }
+            set { _copies = value; RaisePropertyChanged("Copies"); }
         }
-        public string DCarrierZone
+        public int Boxes
         {
-            get { return _dcarrierzone; }
-            set { _dcarrierzone = value; RaisePropertyChanged("DCarrierZone"); }
+            get { return _boxes; }
+            set { _boxes = value; RaisePropertyChanged("Boxes"); }
         }
         #endregion
 

@@ -91,22 +91,35 @@ GO
 
 
 Create Procedure [log].[uspGetCarriersDispatch]
+(
+	@Filter bit, @UserLog varchar(20)
+)
 As
 Begin
-	Select a.CarrierID,a.Name,a.Active,a.OwnCarrier,a.DirDispatch,
-		a.DCarrierID,DCarrierName=isnull(c.Name,''),
-		Address=rtrim(a.AddressStreet)+
-		case when a.AddressNumber='' then '' else ' Nº '+a.AddressNumber end+
-		case when a.AddressFloor=0 then '' else ' Piso '+
-		Right('00'+Convert(varchar(2),a.AddressFloor),2) end,
-		a.CityID,a.PostalCode,
-		CityName=isnull(b.Name,''),ProvCode=isnull(b.provcode,'')
-		From [log].[Carriers] a
-		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
-		Left Outer Join [log].[Carriers] c On a.DCarrierID=c.CarrierID
-		Where a.CarrierID in (Select CarrierID From [log].[Packages]
-			Where State=' ' Group By CarrierID)
-			and a.Enabled=1
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.CarrierID,a.Name,a.Active,a.OwnCarrier,a.DirDispatch,
+			a.DCarrierID,DCarrierName=isnull(c.Name,''),
+			Address=rtrim(a.AddressStreet)+
+			case when a.AddressNumber='' then '' else ' Nº '+a.AddressNumber end+
+			case when a.AddressFloor=0 then '' else ' Piso '+
+			Right('00'+Convert(varchar(2),a.AddressFloor),2) end,
+			a.CityID,a.PostalCode,
+			CityName=isnull(b.Name,''),ProvCode=isnull(b.provcode,'')
+			From [log].[Carriers] a
+			Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+			Left Outer Join [log].[Carriers] c On a.DCarrierID=c.CarrierID
+			Where (@Filter=0 or a.CarrierID in (Select CarrierID From [log].[Packages]
+				Where State=' ' Group By CarrierID))
+				and a.Enabled=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
 GO
 

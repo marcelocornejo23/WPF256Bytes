@@ -26,15 +26,17 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <dro:ccCboDispatchCarriers Grid.Row="0" x:Name="CarrierID" 
+            <dro:ccCboDispatchCarriers Grid.Row="0" x:Name="SCarrierID" 
+                Key="Facturado a:"
                 valBinding="true" cntIsRequired="true"
                 valWidth="200" cntMargin="-35,0,0,0" 
-                RaiseValueChanged="CarrierID_RaiseValueChanged"
+                RaiseValueChanged="SCarrierID_RaiseValueChanged"
                 Style="{DynamicResource logDCarrierStyle}"/>
-            <dro:ccCboCarrierZones Grid.Row="0" x:Name="CarrierZoneID" 
+            <dro:ccCboCarrierZones Grid.Row="0" x:Name="SCarrierZoneID" 
                 Key="Zona de Reparto:" cntTabOrder="1"
                 valBinding="true" cntIsRequired="true" 
                 valWidth="200" cntMargin="260,0,0,0" 
+                RaiseValueChanged="SCarrierZoneID_RaiseValueChanged"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
             <dro:ccCboDeliveryPerson Grid.Row="0" x:Name="DPersonID" 
                 Key="Repartidor:" lblWidth="70"
@@ -45,9 +47,30 @@
                 Key="Transporte:" lblWidth="70"
                 cntIsEnabled="False"
                 valBinding="true" Visibility="Collapsed"
-                valWidth="170" cntMargin="565,0,0,0"                              
-                Style="{DynamicResource LbvTextBoxStyle}"/>            
-            <Grid Grid.Row="1" Margin="10,5,10,0">
+                valWidth="170" cntMargin="565,0,0,0"
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+
+            <dro:ccCboDispatchCarriers Grid.Row="1" x:Name="CarrierID" 
+                Key="Transporte:" 
+                cboParameter="TODOS" cboActiveOnly="true"
+                valBinding="true" cntIsRequired="true"
+                valWidth="200" cntMargin="-35,0,0,0" 
+                RaiseValueChanged="CarrierID_RaiseValueChanged"
+                Style="{DynamicResource logDCarrierStyle}"/>
+            <dro:ccCboCarrierZones Grid.Row="1" x:Name="CarrierZoneID" 
+                Key="Zona de Reparto:" cntTabOrder="1"
+                valBinding="true" cntIsRequired="true" 
+                valWidth="200" cntMargin="260,0,0,0" 
+                Style="{DynamicResource RbvComboBoxStyle}"/>
+            <dro:ccCboDispatchDCarriers Grid.Row="1" x:Name="DCarrierID" 
+                Key="Transporte:" lblWidth="70"
+                valBinding="true"
+                valWidth="170" cntMargin="565,0,0,0" 
+                RaiseValueChanged="DCarrierID_RaiseValueChanged"
+                Style="{DynamicResource logDCarrierStyle}"/>
+
+
+            <Grid Grid.Row="2" Margin="10,5,10,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -153,11 +176,23 @@
                 cntMargin="0,0,0,0"           
                 Style="{DynamicResource wpfDateStyle}"/>
             <cc:ccButton Grid.Row="0" x:Name="btnSearch" 
-                Content="BUSCAR" ToolTip="Buscar"  
+                Content="BUSCAR" ToolTip="Buscar"  Height="20"
                 Click="btnSearch_Click" HorizontalAlignment="Right"
                 Width="70" Margin="0,0,10,0"
-                Style="{DynamicResource ButtonStyle}"/>            
-            <Grid Grid.Row="1" Margin="10,5,10,10">
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrintDoc" 
+                Key="Planilla:" cboParameter="GENERAL"
+                cntIsRequired="true" 
+                valWidth="200" cntMargin="-20,0,0,0"
+                Style="{DynamicResource wpfPrinterTrayStyle}"/>
+            <cc:ccLblSpinner Grid.Row="1" x:Name="Copies" 
+                Key="Copias:" cntTabOrder="5" cntMargin="255,0,0,0"
+                valBinding="true" lblWidth="35" 
+                valWidth="25" txtMaxLength="2"
+                txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
+                cntIsRequired="true"                         
+                Style="{DynamicResource LbvSpinnerStyle}"/>
+            <Grid Grid.Row="2" Margin="10,5,10,10">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -198,18 +233,6 @@
                     </cc:ceDataGrid>
                 </Grid>
             </Grid>
-            <cc:ccCboPrinterTrays Grid.Row="2" x:Name="PrintDoc" 
-                Key="Planilla:" cboParameter="GENERAL"
-                cntIsRequired="true" 
-                valWidth="200" cntMargin="-20,0,0,0"
-                Style="{DynamicResource wpfPrinterTrayStyle}"/>
-            <cc:ccLblSpinner Grid.Row="2" x:Name="Copies" 
-                Key="Copias:" cntTabOrder="5" cntMargin="255,0,0,0"
-                valBinding="true" lblWidth="35" 
-                valWidth="25" txtMaxLength="2"
-                txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
-                cntIsRequired="true"                         
-                Style="{DynamicResource LbvSpinnerStyle}"/>
             <cc:ccCboPrinterTrays Grid.Row="3" x:Name="PrintLabel" 
                 Key="Etiquetas:" cboParameter="ETIQDESP"
                 cntIsRequired="true" 

@@ -15,6 +15,21 @@ namespace AppDRO
     {
         List<EdlDRO.enCarrierZone> oEntities;
 
+        #region ValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccCboCarrierZones));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+
+        public override void ValueChanged(object sender, RoutedEventArgs e)
+        {
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+
         #region UpdList
         public void UpdList(int EntityID, bool UpdList)
         {
@@ -60,6 +75,29 @@ namespace AppDRO
         public override void GetList(object sender, RoutedEventArgs e)
         {
             UpdList(0, false);
+        }
+        #endregion
+
+        #region SetIndex
+        public void SetIndex(int EntityID)
+        {
+            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+            if (val != null)
+            {
+                val.UpdList();
+                int index = -1;
+                int counter = -1;
+                foreach (Edl256.edComboBox item in val.Items)
+                {
+                    counter++;
+                    if (item.IdInt == EntityID & !String.IsNullOrEmpty(item.Name))
+                    {
+                        index = counter;
+                        break;
+                    }
+                }
+                val.SelectedIndex = index;
+            }
         }
         #endregion
     }

@@ -39,13 +39,13 @@ namespace BrlDRO
         #endregion
 
         #region GetCarriersDispatch
-        public List<EdlDRO.enCarrier> GetCarriersDispatch()
+        public List<EdlDRO.enCarrier> GetCarriersDispatch(string cboParameter, string UserLog)
         {
             List<EdlDRO.enCarrier> oEntities = new List<EdlDRO.enCarrier>();
             try
             {
                 DalDRO.daCarriers oDal = new DalDRO.daCarriers();
-                DataTable dt = oDal.GetCarriersDispatch();
+                DataTable dt = oDal.GetCarriersDispatch(String.IsNullOrEmpty(cboParameter) ? true : false, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enCarrier oEntity = new EdlDRO.enCarrier();
@@ -74,7 +74,7 @@ namespace BrlDRO
 
         #region GetCarrierZone
         public void GetCarrierZone(EdlDRO.enCarrierZone oEntity, int CarrierID,
-            int ProvinceID,int CityID, string LogType, int LogAgentID)
+            int ProvinceID, int CityID, string LogType, int LogAgentID)
         {
             DalDRO.daCarriers oDal = new DalDRO.daCarriers();
             try

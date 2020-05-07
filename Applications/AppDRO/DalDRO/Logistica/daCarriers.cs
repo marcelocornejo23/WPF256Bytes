@@ -21,7 +21,7 @@ namespace DalDRO
         }
 
         #region GetCarriersDispatch
-        public DataTable GetCarriersDispatch()
+        public DataTable GetCarriersDispatch(bool Filter, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -30,6 +30,8 @@ namespace DalDRO
                 SqlCommand oCmd = new SqlCommand("[log].[uspGetCarriersDispatch]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@Filter", SqlDbType.Bit).Value = Filter;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
                     oCon.Open();

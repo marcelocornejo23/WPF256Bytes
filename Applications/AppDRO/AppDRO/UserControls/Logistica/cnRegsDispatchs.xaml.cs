@@ -53,8 +53,11 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
-                CarrierID.IsEnabled = true;
+                SCarrierID.IsEnabled = true;
+                SCarrierZoneID.IsEnabled = false;
+                CarrierID.IsEnabled = false;
                 CarrierZoneID.IsEnabled = false;
+                DCarrierID.IsEnabled = false;
                 DPersonID.IsEnabled = false;
                 btnSearch.IsEnabled = false;
                 dtgPackagesBoxCod.IsEnabled = false;
@@ -139,12 +142,51 @@ namespace AppDRO
         }
         #endregion
 
+        #region SCarrierID_RaiseValueChanged
+        private void SCarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
+            CarrierID.SetIndex(obj.CarrierID);
+            obj.DCarrierID = CarrierID.oEntity.DCarrierID;
+            obj.DCarrierName = CarrierID.oEntity.DCarrierName;
+            DCarrierID.SetIndex(obj.DCarrierID);
+            SCarrierZoneID.UpdList(obj.Package.LogAgentID, true);
+            SCarrierZoneID.IsEnabled = true;
+            if (obj.SCarrierID == 999)
+            {
+                SCarrierZoneID.cntIsRequiredChanged(false);
+            }
+            else
+            {
+                SCarrierZoneID.cntIsRequiredChanged(true);
+                SCarrierZoneID.UpdList(obj.CarrierID, true);
+                SCarrierZoneID.IsEnabled = true;
+            }
+
+
+            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+            if (chw != null)
+            {
+                Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                ucr.btnEnabled(true, true);
+            }
+            btnSearch.IsEnabled = true;
+        }
+        #endregion
+
+        #region SCarrierZoneID_RaiseValueChanged
+        private void SCarrierZoneID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
+            CarrierZoneID.SetIndex(obj.CarrierZoneID);
+        }
+        #endregion
+
         #region CarrierID_RaiseValueChanged
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
             obj.DCarrierID = CarrierID.oEntity.DCarrierID;
-            obj.DCarrierName = CarrierID.oEntity.DCarrierName;
             if (obj.DCarrierID != 0)
             {
                 obj.Package.ShipTypeID = 9; // predespacho a comisionistas
@@ -158,27 +200,12 @@ namespace AppDRO
                 obj.Package.CityID = CarrierID.oEntity.CityID;
                 obj.Package.CityName = CarrierID.oEntity.CityName;
                 obj.Package.ProvCode = CarrierID.oEntity.ProvCode;
-                BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
-                try
-                {
-                    obj.Package.CarrierZoneName = "";
-                    EdlDRO.enCarrierZone DCarrierZone = new EdlDRO.enCarrierZone();
-                    oBrl.GetCarrierZone(DCarrierZone, obj.DCarrierID, obj.Package.ProvinceID, obj.Package.CityID, "T", obj.Package.LogAgentID);
-                    if (DCarrierZone.CarrierZoneID != 0)
-                    {
-                        obj.Package.CarrierZoneID = DCarrierZone.CarrierZoneID;
-                        obj.Package.CarrierZoneName = DCarrierZone.Name;
-                    }
-                }
-                catch (Exception exCmd)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                }
             }
             CarrierZoneID.UpdList(obj.Package.LogAgentID, true);
             CarrierZoneID.IsEnabled = true;
             obj.OwnCarrier = CarrierID.oEntity.OwnCarrier;
             obj.PreDispatch = CarrierID.oEntity.PreDispatch;
+            obj.Copies = obj.OwnCarrier || obj.PreDispatch ? 1 : 2;
             if (obj.CarrierID == 999)
             {
                 obj.DirDispatch = true;
@@ -188,7 +215,7 @@ namespace AppDRO
             {
                 CarrierZoneID.cntIsRequiredChanged(true);
                 CarrierZoneID.UpdList(obj.CarrierID, true);
-                CarrierZoneID.IsEnabled = true;
+                CarrierZoneID.IsEnabled = CarrierID.IsEnabled;
                 obj.DirDispatch = CarrierID.oEntity.DirDispatch;
             }
             bool DeliveryPerson = obj.OwnCarrier ? true : obj.PreDispatch ? false : obj.DirDispatch ? false : true;
@@ -196,15 +223,35 @@ namespace AppDRO
             DPersonID.cntIsRequiredChanged(DeliveryPerson);
             DPersonID.Visibility = obj.DCarrierID != 0 ? Visibility.Collapsed : Visibility.Visible;
             DCarrierName.Visibility = obj.DCarrierID != 0 ? Visibility.Visible : Visibility.Collapsed;
+            DCarrierID.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
             PrintLabel.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
             Boxes.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
-            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-            if (chw != null)
+        }
+        #endregion
+
+        #region DCarrierID_RaiseValueChanged
+        private void DCarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
+            obj.DCarrierID = DCarrierID.oEntity.CarrierID;
+            obj.Package.CarrierID = DCarrierID.oEntity.CarrierID;
+            obj.Package.CarrierName = DCarrierID.oEntity.Name;
+            BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
+            try
             {
-                Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                ucr.btnEnabled(true, true);
+                obj.Package.CarrierZoneName = "";
+                EdlDRO.enCarrierZone DCarrierZone = new EdlDRO.enCarrierZone();
+                oBrl.GetCarrierZone(DCarrierZone, obj.DCarrierID, obj.Package.ProvinceID, obj.Package.CityID, "T", obj.Package.LogAgentID);
+                if (DCarrierZone.CarrierZoneID != 0)
+                {
+                    obj.Package.CarrierZoneID = DCarrierZone.CarrierZoneID;
+                    obj.Package.CarrierZoneName = DCarrierZone.Name;
+                }
             }
-            btnSearch.IsEnabled = true;
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         #endregion
 
@@ -223,15 +270,21 @@ namespace AppDRO
                         Wpf256.CustomControls.TaskDialog.Show("REGISTRO DE PREDESPACHOS", "NO EXISTEN ENVIOS PENDIENTES DE DESPACHOS");
                     else
                     {
-                        CarrierID.IsEnabled = false;
-                        CarrierZoneID.IsEnabled = false;
+                        SCarrierID.IsEnabled = false;
+                        SCarrierZoneID.IsEnabled = false;
                         btnSearch.IsEnabled = false;
+                        if (UserLevelID == 1)
+                        {
+                            CarrierID.IsEnabled = true;
+                            CarrierZoneID.IsEnabled = true;
+                            DCarrierID.IsEnabled = obj.DCarrierID != 0 ? true : false;
+                        }
                         dtgPackagesBoxCod.IsEnabled = true;
                         dtgPackagesBoxCod.SelectedIndex = 0;
                         PrintDoc.IsEnabled = true;
                         Copies.IsEnabled = true;
                         PrintLabel.IsEnabled = obj.DCarrierID != 0 ? true : false; ;
-                        Boxes.IsEnabled = obj.DCarrierID != 0 ? true : false; 
+                        Boxes.IsEnabled = obj.DCarrierID != 0 ? true : false;
                         btnPanel.IsEnabled = true;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgPackagesBoxCod, 0, 0);
                         if (FirstCell != null) FirstCell.Focus();
@@ -317,6 +370,11 @@ namespace AppDRO
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
+        }
     }
 }
 
