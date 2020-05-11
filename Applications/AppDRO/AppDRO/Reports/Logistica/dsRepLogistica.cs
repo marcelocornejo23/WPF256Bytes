@@ -1,1 +1,3 @@
-﻿
+﻿namespace AppDRO.Reports.Logistica
+{
+}

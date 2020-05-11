@@ -60,10 +60,11 @@ namespace BrlDRO
                 EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)oEntity;
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
+                string XmlPathPackage = XmlPath + "/Package";
                 string XmlPathPackagesBoxCod = XmlPath + "/PackagesBoxCod/dgPackCod";
                 string XmlPathPackagesReEnt = XmlPath + "/PackagesReEnt/dgPackRen";
-                RetVal = oDal.UpdShipments(XmlPath, XmlEntity, XmlPathPackagesBoxCod,
-                    XmlPathPackagesReEnt, UserLog);
+                RetVal = oDal.UpdShipments(XmlPath, XmlEntity, XmlPathPackage,
+                    XmlPathPackagesBoxCod, XmlPathPackagesReEnt, UserLog);
             }
             catch (Exception ex)
             {

@@ -235,14 +235,14 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>dsRepLogistica.xsd</DependentUpon>
     </Compile>
-    <Compile Include="Reports\Logistica\rpDispatchs.cs">
-      <DependentUpon>rpDispatchs.rpt</DependentUpon>
+    <Compile Include="Reports\Logistica\rpPenDispatchs.cs">
+      <DependentUpon>rpPenDispatchs.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Logistica\rpPenDispatchs.cs">
-      <DependentUpon>rpPenDispatchs.rpt</DependentUpon>
+    <Compile Include="Reports\Logistica\rpTransPBook.cs">
+      <DependentUpon>rpTransPBook.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1394,13 +1394,13 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpDocOrdPago.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Logistica\rpDispatchs.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpDispatchs.cs</LastGenOutput>
-    </EmbeddedResource>
     <EmbeddedResource Include="Reports\Logistica\rpPenDispatchs.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpPenDispatchs.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Logistica\rpTransPBook.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpTransPBook.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Trazabilidad\rpTransacErrDet.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

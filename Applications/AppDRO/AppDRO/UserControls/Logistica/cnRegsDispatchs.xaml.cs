@@ -131,7 +131,8 @@ namespace AppDRO
                 pgbUpdate(5);
                 BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
                 RetVal = oBrl.UpdShipments(obj, Wpf256.bcApplication._UserLog);
-                obj.ShipID = Wpf256.BaseHelper.ConvertToInt32(RetVal);
+                obj.ShipID = Wpf256.BaseHelper.ConvertToInt32(RetVal.Substring(0,10));
+                obj.Package.PackID = Wpf256.BaseHelper.ConvertToInt32(RetVal.Substring(10, 10));
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -368,6 +369,13 @@ namespace AppDRO
                     }
                 }
             }
+        }
+        #endregion
+
+        #region PrinterDoc
+        private void PrinterDoc()
+        {
+
         }
         #endregion
 

@@ -49,7 +49,7 @@ namespace DalDRO
         #endregion
 
         #region UpdShipments
-        public string UpdShipments(string XmlPath, string XmlEntity,
+        public string UpdShipments(string XmlPath, string XmlEntity, string XmlPathPackage,
             string XmlPathPackagesBoxCod, string XmlPathPackagesReEnt,
             string UserLog)
         {
@@ -63,6 +63,7 @@ namespace DalDRO
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
+                oCmd.Parameters.Add("@XmlPathPackage", SqlDbType.VarChar).Value = XmlPathPackage;
                 oCmd.Parameters.Add("@XmlPathPackagesBoxCod", SqlDbType.VarChar).Value = XmlPathPackagesBoxCod;
                 oCmd.Parameters.Add("@XmlPathPackagesReEnt", SqlDbType.VarChar).Value = XmlPathPackagesReEnt;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

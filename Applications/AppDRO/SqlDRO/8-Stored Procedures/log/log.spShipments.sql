@@ -95,7 +95,7 @@ GO
 
 Create Procedure [log].[uspUpdShipments]
 (
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),@XmlPathPackage varchar(100),
 		@XmlPathPackagesBoxCod varchar(100),@XmlPathPackagesReEnt varchar(100),
 		@UserLog varchar(20),@RetVal Varchar(20) output
 )
@@ -107,26 +107,49 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+			Declare @PackID int=0
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			If (Select Boxes From OpenXml (@iDoc,@XmlPath,2) With (Boxes int))>0
+				Begin
+					Insert Into [log].[Packages]
+						(CarrierID,ServiceTypeID,ShipTypeID,Boxes,EntityName,
+							LogAgentID,LogAgentName,Address,CityID,PostalCode,AddressNote,
+							Priority,DeliveryPayment,NotDispatch,ColdType,LargeVolume,
+							Note,UpdUser)
+						Select CarrierID,ServiceTypeID,ShipTypeID,Boxes,EntityName,
+							LogAgentID,LogAgentName,Address,CityID,PostalCode,isnull(AddressNote,''),
+							Priority,DeliveryPayment,NotDispatch,ColdType,LargeVolume,
+							isnull(Note,''),@UserLog
+							From OpenXml (@iDoc,@XmlPathPackage,2) 
+							With (CarrierID int,ServiceTypeID int,
+								ShipTypeID int,Boxes int,EntityName varchar(60),
+								LogAgentID int,LogAgentName varchar(60),Address varchar(100),
+								CityID int,PostalCode varchar(8),AddressNote varchar(200),
+								Priority int,DeliveryPayment bit,NotDispatch bit,
+								ColdType int,LargeVolume bit,Note varchar(250))
+					Set @PackID=(Select Scope_Identity())
+				End
+
 			Insert Into [log].[Shipments]
-				(CarrierID,CarrierZoneID,DPersonID,UpdUser)
-				Select CarrierID,CarrierZoneID,DPersonID,@UserLog
+				(CarrierID,CarrierZoneID,DPersonID,DCarrierID,PackID,UpdUser)
+				Select CarrierID,CarrierZoneID,DPersonID,DCarrierID,@PackID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (CarrierID int,CarrierZoneID int,DPersonID int)
-			Declare @EntityID int=(Select Scope_Identity())
-			Set @RetVal=Convert(varchar(20),@EntityID)
+					With (CarrierID int,CarrierZoneID int,DPersonID int,DCarrierID int)
+			Declare @ShipID int=(Select Scope_Identity())
+			Set @RetVal=Right('0000000000'+Convert(varchar(10),@ShipID),10)+
+						Right('0000000000'+Convert(varchar(10),@PackID),10)
 
 			Insert Into [log].[ShipmentsBoxes]
 				(ShipID,PackCode)
-				Select @EntityID,x.PackCode
+				Select @ShipID,x.PackCode
 					From OpenXml (@iDoc,@XmlPathPackagesBoxCod,2) 
 					With (PackCode varchar(13)) x
 					Where x.PackCode is not null
 
 			Insert Into [log].[ShipmentsReEnt]
 				(ShipID,PackCode,Note)
-				Select @EntityID,x.PackCode,x.Note
+				Select @ShipID,x.PackCode,x.Note
 					From OpenXml (@iDoc,@XmlPathPackagesReEnt,2) 
 					With (PackCode varchar(13),Note varchar(250)) x
 						Where x.PackCode is not null
