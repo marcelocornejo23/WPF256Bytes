@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AppERP.Reports.Finanzas {
+namespace AppDRO.Reports.Logistica {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace AppERP.Reports.Finanzas {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpTransPBook : ReportClass {
+    public class rpDispatchs : ReportClass {
         
-        public rpTransPBook() {
+        public rpDispatchs() {
         }
         
         public override string ResourceName {
             get {
-                return "rpTransPBook.rpt";
+                return "rpDispatchs.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppERP.Reports.Finanzas {
         
         public override string FullResourceName {
             get {
-                return "AppERP.Reports.Finanzas.rpTransPBook.rpt";
+                return "AppDRO.Reports.Logistica.rpDispatchs.rpt";
             }
             set {
                 // Do nothing
@@ -106,9 +106,9 @@ namespace AppERP.Reports.Finanzas {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpTransPBook : Component, ICachedReport {
+    public class CachedrpDispatchs : Component, ICachedReport {
         
-        public CachedrpTransPBook() {
+        public CachedrpDispatchs() {
         }
         
         [Browsable(false)]
@@ -145,7 +145,7 @@ namespace AppERP.Reports.Finanzas {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpTransPBook rpt = new rpTransPBook();
+            rpDispatchs rpt = new rpDispatchs();
             rpt.Site = this.Site;
             return rpt;
         }
