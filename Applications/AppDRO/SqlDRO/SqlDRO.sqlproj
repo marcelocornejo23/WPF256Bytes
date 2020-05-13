@@ -121,6 +121,7 @@
     <Folder Include="7-Functions\sal" />
     <Folder Include="7-Functions\pro" />
     <Folder Include="8-Stored Procedures\stt" />
+    <Folder Include="z-DocsOperativos" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -262,6 +263,7 @@
     <None Include="8-Stored Procedures\stt\stt.spProducts.sql" />
     <None Include="8-Stored Procedures\stt\stt.spRepSProducts.sql" />
     <None Include="8-Stored Procedures\sto\sto.spProductBatchs.sql" />
+    <None Include="z-DocsOperativos\33-sal.DispatchNotes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

@@ -40,54 +40,17 @@ namespace AppDRO
                 BrlDRO.brRepShipments oBiz = new BrlDRO.brRepShipments();
                 switch (obj.Report)
                 {
-                    case 1:
-                        #region PenDispactchs
-                        List<EdlDRO.rpPackage> oCol0 = oBiz.RepPenDispatchs(obj.CarrierID, obj.CarrierZoneID,
-                            Wpf256.bcApplication._UserLog);
-                        var SortedList0 = oCol0.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).
-                            ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
-                        Reports.Logistica.dsRepLogistica.dtPenDispatchsDataTable dt0 = new Reports.Logistica.dsRepLogistica.dtPenDispatchsDataTable();
-                        foreach (EdlDRO.rpPackage oEnt in SortedList0)
-                        {
-                            dt0.AdddtPenDispatchsRow(oEnt.CarrierName,
-                                oEnt.CarrierZoneName,
-                                oEnt.PackCode,
-                                oEnt.UpdDate,
-                                oEnt.LogAgentName,
-                                oEnt.EntityName,
-                                oEnt.ProvCode,
-                                oEnt.CityName,
-                                oEnt.PostalCode,
-                                oEnt.Address,
-                                oEnt.ShipPriority,
-                                oEnt.ColdTypeName,
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.DeliveryPayment),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.LargeVolume),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.NotDispatch),
-                                oEnt.ReEntry,
-                                oEnt.Boxes,
-                                oEnt.BoxDes,
-                                oEnt.BoxFal);
-                        }
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Bultos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "BultosDespachados", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "BultosFaltantes", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "GuiaFecha", MaxLength = 8, DecimalPrecision = 0, Format = "D" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Reingresos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
-                        FormRep.BuildReport(new Reports.Logistica.rpPenDispatchs(), dt0, oCF);
-                        break;
-                    #endregion
                     case 0:
                         #region Shipments
-                        List<EdlDRO.rpPackage> oCol1 = oBiz.RepShipments(obj.ShipID, obj.CarrierID, obj.CarrierZoneID,
+                        List<EdlDRO.rpPackage> oCol0 = oBiz.RepShipments(obj.ShipID, obj.CarrierID, obj.CarrierZoneID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList1 = oCol1.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
+                        var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
                             ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).
                             ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
-                        Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dt1 = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
-                        foreach (EdlDRO.rpPackage oEnt in SortedList1)
+                        Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dt0 = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
+                        foreach (EdlDRO.rpPackage oEnt in SortedList0)
                         {
-                            dt1.AdddtShipmentsRow(Wpf256.BaseHelper.StrZero(oEnt.ShipID, 9),
+                            dt0.AdddtShipmentsRow(Wpf256.BaseHelper.StrZero(oEnt.ShipID, 9),
                                 oEnt.ShipDate,
                                 oEnt.DPersonName,
                                 oEnt.CarrierName,
@@ -118,9 +81,46 @@ namespace AppDRO
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Bultos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Reingresos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "CompCantidad", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
-                        FormRep.BuildReport(new Reports.Logistica.rpTest(), dt1, oCF);
+                        FormRep.BuildReport(new Reports.Logistica.rpDispatchs(), dt0, oCF);
                         break;
-                        #endregion
+                    #endregion
+                    case 1:
+                        #region PenDispactchs
+                        List<EdlDRO.rpPackage> oCol1 = oBiz.RepPenDispatchs(obj.CarrierID, obj.CarrierZoneID,
+                            Wpf256.bcApplication._UserLog);
+                        var SortedList1 = oCol1.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).
+                            ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
+                        Reports.Logistica.dsRepLogistica.dtPenDispatchsDataTable dt1 = new Reports.Logistica.dsRepLogistica.dtPenDispatchsDataTable();
+                        foreach (EdlDRO.rpPackage oEnt in SortedList1)
+                        {
+                            dt1.AdddtPenDispatchsRow(oEnt.CarrierName,
+                                oEnt.CarrierZoneName,
+                                oEnt.PackCode,
+                                oEnt.UpdDate,
+                                oEnt.LogAgentName,
+                                oEnt.EntityName,
+                                oEnt.ProvCode,
+                                oEnt.CityName,
+                                oEnt.PostalCode,
+                                oEnt.Address,
+                                oEnt.ShipPriority,
+                                oEnt.ColdTypeName,
+                                Wpf256.BaseHelper.BoolToString((bool)oEnt.DeliveryPayment),
+                                Wpf256.BaseHelper.BoolToString((bool)oEnt.LargeVolume),
+                                Wpf256.BaseHelper.BoolToString((bool)oEnt.NotDispatch),
+                                oEnt.ReEntry,
+                                oEnt.Boxes,
+                                oEnt.BoxDes,
+                                oEnt.BoxFal);
+                        }
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Bultos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "BultosDespachados", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "BultosFaltantes", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "GuiaFecha", MaxLength = 8, DecimalPrecision = 0, Format = "D" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "Reingresos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+                        FormRep.BuildReport(new Reports.Logistica.rpPenDispatchs(), dt1, oCF);
+                        break;
+                    #endregion
                 }
             }
             catch (Exception exCmd)

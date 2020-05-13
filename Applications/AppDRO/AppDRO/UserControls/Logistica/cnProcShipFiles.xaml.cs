@@ -241,14 +241,14 @@ namespace AppDRO
                 }
                 int i = 0;
                 Reports.Logistica.dsRepLogistica.dtEspShipmentsDataTable dte = new Reports.Logistica.dsRepLogistica.dtEspShipmentsDataTable();
-                Reports.Logistica.dsRepLogistica.dtPreShipmentsDataTable dtc = new Reports.Logistica.dsRepLogistica.dtPreShipmentsDataTable();
+                Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dtc = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
                 foreach (EdlDRO.dgShipmentFileDet oEnt in SortedList)
                 {
                     if (obj.ShipmentFileSum[Index].FilePdf || obj.ShipmentFileSum[Index].FileXls ||
                         (obj.ShipmentFileSum[Index].FileTxt & !obj.ShipmentFileSum[Index].FileEsp))
                     {
-                        dtc.AdddtPreShipmentsRow(Wpf256.BaseHelper.StrZero(oEnt.ShipID, 9),
-                            oEnt.ShipDate,
+                        dtc.AdddtShipmentsRow(Wpf256.BaseHelper.StrZero(oEnt.ShipID, 9),
+                            oEnt.ShipDate,"",
                             oEnt.CarrierName,
                             oEnt.CarrierZoneName,
                             oEnt.PackCode,

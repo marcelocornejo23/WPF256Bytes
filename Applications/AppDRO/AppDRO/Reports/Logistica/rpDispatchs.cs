@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AppDRO.Reports.Productos {
+namespace AppDRO.Reports.Logistica {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace AppDRO.Reports.Productos {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpxDispatchs : ReportClass {
+    public class rpDispatchs : ReportClass {
         
-        public rpxDispatchs() {
+        public rpDispatchs() {
         }
         
         public override string ResourceName {
             get {
-                return "rpxDispatchs.rpt";
+                return "rpDispatchs.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppDRO.Reports.Productos {
         
         public override string FullResourceName {
             get {
-                return "AppDRO.Reports.Productos.rpxDispatchs.rpt";
+                return "AppDRO.Reports.Logistica.rpDispatchs.rpt";
             }
             set {
                 // Do nothing
@@ -106,9 +106,9 @@ namespace AppDRO.Reports.Productos {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpxDispatchs : Component, ICachedReport {
+    public class CachedrpDispatchs : Component, ICachedReport {
         
-        public CachedrpxDispatchs() {
+        public CachedrpDispatchs() {
         }
         
         [Browsable(false)]
@@ -145,7 +145,7 @@ namespace AppDRO.Reports.Productos {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpxDispatchs rpt = new rpxDispatchs();
+            rpDispatchs rpt = new rpDispatchs();
             rpt.Site = this.Site;
             return rpt;
         }
