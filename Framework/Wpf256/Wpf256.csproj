@@ -155,6 +155,12 @@
     <Compile Include="KeyBindings.xaml.cs">
       <DependentUpon>KeyBindings.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Reports\rpGeneralVHeadEm.cs">
+      <DependentUpon>rpGeneralVHeadEm.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="UserControls\Docs\ucDocDet.cs" />
     <Compile Include="UserControls\Docs\ucDocExp.cs" />
     <Compile Include="UserControls\Menu\cnRegsKeyBindings.xaml.cs">
@@ -365,6 +371,10 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <AppDesigner Include="Properties\" />
+    <EmbeddedResource Include="Reports\rpGeneralVHeadEm.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpGeneralVHeadEm.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\rpGeneralVHeader.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpGeneralVHeader.cs</LastGenOutput>
