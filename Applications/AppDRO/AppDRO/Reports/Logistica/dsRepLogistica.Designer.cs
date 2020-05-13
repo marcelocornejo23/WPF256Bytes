@@ -30,6 +30,8 @@ namespace AppDRO.Reports.Logistica {
         
         private dtEspShipmentsDataTable tabledtEspShipments;
         
+        private dtPreShipmentsDataTable tabledtPreShipments;
+        
         private global::System.Data.SchemaSerializationMode _schemaSerializationMode = global::System.Data.SchemaSerializationMode.IncludeSchema;
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -66,6 +68,9 @@ namespace AppDRO.Reports.Logistica {
                 }
                 if ((ds.Tables["dtEspShipments"] != null)) {
                     base.Tables.Add(new dtEspShipmentsDataTable(ds.Tables["dtEspShipments"]));
+                }
+                if ((ds.Tables["dtPreShipments"] != null)) {
+                    base.Tables.Add(new dtPreShipmentsDataTable(ds.Tables["dtPreShipments"]));
                 }
                 this.DataSetName = ds.DataSetName;
                 this.Prefix = ds.Prefix;
@@ -112,6 +117,16 @@ namespace AppDRO.Reports.Logistica {
         public dtEspShipmentsDataTable dtEspShipments {
             get {
                 return this.tabledtEspShipments;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+        [global::System.ComponentModel.Browsable(false)]
+        [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
+        public dtPreShipmentsDataTable dtPreShipments {
+            get {
+                return this.tabledtPreShipments;
             }
         }
         
@@ -191,6 +206,9 @@ namespace AppDRO.Reports.Logistica {
                 if ((ds.Tables["dtEspShipments"] != null)) {
                     base.Tables.Add(new dtEspShipmentsDataTable(ds.Tables["dtEspShipments"]));
                 }
+                if ((ds.Tables["dtPreShipments"] != null)) {
+                    base.Tables.Add(new dtPreShipmentsDataTable(ds.Tables["dtPreShipments"]));
+                }
                 this.DataSetName = ds.DataSetName;
                 this.Prefix = ds.Prefix;
                 this.Namespace = ds.Namespace;
@@ -242,6 +260,12 @@ namespace AppDRO.Reports.Logistica {
                     this.tabledtEspShipments.InitVars();
                 }
             }
+            this.tabledtPreShipments = ((dtPreShipmentsDataTable)(base.Tables["dtPreShipments"]));
+            if ((initTable == true)) {
+                if ((this.tabledtPreShipments != null)) {
+                    this.tabledtPreShipments.InitVars();
+                }
+            }
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -258,6 +282,8 @@ namespace AppDRO.Reports.Logistica {
             base.Tables.Add(this.tabledtShipments);
             this.tabledtEspShipments = new dtEspShipmentsDataTable();
             base.Tables.Add(this.tabledtEspShipments);
+            this.tabledtPreShipments = new dtPreShipmentsDataTable();
+            base.Tables.Add(this.tabledtPreShipments);
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -275,6 +301,12 @@ namespace AppDRO.Reports.Logistica {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
         private bool ShouldSerializedtEspShipments() {
+            return false;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+        private bool ShouldSerializedtPreShipments() {
             return false;
         }
         
@@ -341,6 +373,9 @@ namespace AppDRO.Reports.Logistica {
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
         public delegate void dtEspShipmentsRowChangeEventHandler(object sender, dtEspShipmentsRowChangeEvent e);
+        
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+        public delegate void dtPreShipmentsRowChangeEventHandler(object sender, dtPreShipmentsRowChangeEvent e);
         
         /// <summary>
         ///Represents the strongly named DataTable class.
@@ -1845,6 +1880,618 @@ namespace AppDRO.Reports.Logistica {
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
                 attribute2.Name = "tableTypeName";
                 attribute2.FixedValue = "dtEspShipmentsDataTable";
+                type.Attributes.Add(attribute2);
+                type.Particle = sequence;
+                global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
+                if (xs.Contains(dsSchema.TargetNamespace)) {
+                    global::System.IO.MemoryStream s1 = new global::System.IO.MemoryStream();
+                    global::System.IO.MemoryStream s2 = new global::System.IO.MemoryStream();
+                    try {
+                        global::System.Xml.Schema.XmlSchema schema = null;
+                        dsSchema.Write(s1);
+                        for (global::System.Collections.IEnumerator schemas = xs.Schemas(dsSchema.TargetNamespace).GetEnumerator(); schemas.MoveNext(); ) {
+                            schema = ((global::System.Xml.Schema.XmlSchema)(schemas.Current));
+                            s2.SetLength(0);
+                            schema.Write(s2);
+                            if ((s1.Length == s2.Length)) {
+                                s1.Position = 0;
+                                s2.Position = 0;
+                                for (; ((s1.Position != s1.Length) 
+                                            && (s1.ReadByte() == s2.ReadByte())); ) {
+                                    ;
+                                }
+                                if ((s1.Position == s1.Length)) {
+                                    return type;
+                                }
+                            }
+                        }
+                    }
+                    finally {
+                        if ((s1 != null)) {
+                            s1.Close();
+                        }
+                        if ((s2 != null)) {
+                            s2.Close();
+                        }
+                    }
+                }
+                xs.Add(dsSchema);
+                return type;
+            }
+        }
+        
+        /// <summary>
+        ///Represents the strongly named DataTable class.
+        ///</summary>
+        [global::System.Serializable()]
+        [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
+        public partial class dtPreShipmentsDataTable : global::System.Data.TypedTableBase<dtPreShipmentsRow> {
+            
+            private global::System.Data.DataColumn columnDespachoNro;
+            
+            private global::System.Data.DataColumn columnDespachoFecha;
+            
+            private global::System.Data.DataColumn columnTransporte;
+            
+            private global::System.Data.DataColumn columnZonaReparto;
+            
+            private global::System.Data.DataColumn columnGuiaNro;
+            
+            private global::System.Data.DataColumn columnGuiaFecha;
+            
+            private global::System.Data.DataColumn columnAgente;
+            
+            private global::System.Data.DataColumn columnEntidad;
+            
+            private global::System.Data.DataColumn columnDirProvincia;
+            
+            private global::System.Data.DataColumn columnDirLocalidad;
+            
+            private global::System.Data.DataColumn columnDirCodPostal;
+            
+            private global::System.Data.DataColumn columnDirCalleNro;
+            
+            private global::System.Data.DataColumn columnPrioridad;
+            
+            private global::System.Data.DataColumn columnCadenaDeFrio;
+            
+            private global::System.Data.DataColumn columnContraReembolso;
+            
+            private global::System.Data.DataColumn columnVolumenGrande;
+            
+            private global::System.Data.DataColumn columnRetiraEnDespacho;
+            
+            private global::System.Data.DataColumn columnReingresos;
+            
+            private global::System.Data.DataColumn columnBultos;
+            
+            private global::System.Data.DataColumn columnTipoDeServicio;
+            
+            private global::System.Data.DataColumn columnPrioridadServicio;
+            
+            private global::System.Data.DataColumn columnOperatoria;
+            
+            private global::System.Data.DataColumn columnCompCantidad;
+            
+            private global::System.Data.DataColumn columnComprobantes;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public dtPreShipmentsDataTable() {
+                this.TableName = "dtPreShipments";
+                this.BeginInit();
+                this.InitClass();
+                this.EndInit();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            internal dtPreShipmentsDataTable(global::System.Data.DataTable table) {
+                this.TableName = table.TableName;
+                if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
+                    this.CaseSensitive = table.CaseSensitive;
+                }
+                if ((table.Locale.ToString() != table.DataSet.Locale.ToString())) {
+                    this.Locale = table.Locale;
+                }
+                if ((table.Namespace != table.DataSet.Namespace)) {
+                    this.Namespace = table.Namespace;
+                }
+                this.Prefix = table.Prefix;
+                this.MinimumCapacity = table.MinimumCapacity;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected dtPreShipmentsDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+                    base(info, context) {
+                this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DespachoNroColumn {
+                get {
+                    return this.columnDespachoNro;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DespachoFechaColumn {
+                get {
+                    return this.columnDespachoFecha;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TransporteColumn {
+                get {
+                    return this.columnTransporte;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ZonaRepartoColumn {
+                get {
+                    return this.columnZonaReparto;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn GuiaNroColumn {
+                get {
+                    return this.columnGuiaNro;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn GuiaFechaColumn {
+                get {
+                    return this.columnGuiaFecha;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn AgenteColumn {
+                get {
+                    return this.columnAgente;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn EntidadColumn {
+                get {
+                    return this.columnEntidad;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DirProvinciaColumn {
+                get {
+                    return this.columnDirProvincia;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DirLocalidadColumn {
+                get {
+                    return this.columnDirLocalidad;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DirCodPostalColumn {
+                get {
+                    return this.columnDirCodPostal;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DirCalleNroColumn {
+                get {
+                    return this.columnDirCalleNro;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn PrioridadColumn {
+                get {
+                    return this.columnPrioridad;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CadenaDeFrioColumn {
+                get {
+                    return this.columnCadenaDeFrio;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ContraReembolsoColumn {
+                get {
+                    return this.columnContraReembolso;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn VolumenGrandeColumn {
+                get {
+                    return this.columnVolumenGrande;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn RetiraEnDespachoColumn {
+                get {
+                    return this.columnRetiraEnDespacho;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ReingresosColumn {
+                get {
+                    return this.columnReingresos;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn BultosColumn {
+                get {
+                    return this.columnBultos;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TipoDeServicioColumn {
+                get {
+                    return this.columnTipoDeServicio;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn PrioridadServicioColumn {
+                get {
+                    return this.columnPrioridadServicio;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn OperatoriaColumn {
+                get {
+                    return this.columnOperatoria;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CompCantidadColumn {
+                get {
+                    return this.columnCompCantidad;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn ComprobantesColumn {
+                get {
+                    return this.columnComprobantes;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            [global::System.ComponentModel.Browsable(false)]
+            public int Count {
+                get {
+                    return this.Rows.Count;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public dtPreShipmentsRow this[int index] {
+                get {
+                    return ((dtPreShipmentsRow)(this.Rows[index]));
+                }
+            }
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public event dtPreShipmentsRowChangeEventHandler dtPreShipmentsRowChanging;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public event dtPreShipmentsRowChangeEventHandler dtPreShipmentsRowChanged;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public event dtPreShipmentsRowChangeEventHandler dtPreShipmentsRowDeleting;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public event dtPreShipmentsRowChangeEventHandler dtPreShipmentsRowDeleted;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void AdddtPreShipmentsRow(dtPreShipmentsRow row) {
+                this.Rows.Add(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public dtPreShipmentsRow AdddtPreShipmentsRow(
+                        string DespachoNro, 
+                        System.DateTime DespachoFecha, 
+                        string Transporte, 
+                        string ZonaReparto, 
+                        string GuiaNro, 
+                        System.DateTime GuiaFecha, 
+                        string Agente, 
+                        string Entidad, 
+                        string DirProvincia, 
+                        string DirLocalidad, 
+                        string DirCodPostal, 
+                        string DirCalleNro, 
+                        string Prioridad, 
+                        string CadenaDeFrio, 
+                        string ContraReembolso, 
+                        string VolumenGrande, 
+                        string RetiraEnDespacho, 
+                        int Reingresos, 
+                        int Bultos, 
+                        string TipoDeServicio, 
+                        string PrioridadServicio, 
+                        string Operatoria, 
+                        int CompCantidad, 
+                        string Comprobantes) {
+                dtPreShipmentsRow rowdtPreShipmentsRow = ((dtPreShipmentsRow)(this.NewRow()));
+                object[] columnValuesArray = new object[] {
+                        DespachoNro,
+                        DespachoFecha,
+                        Transporte,
+                        ZonaReparto,
+                        GuiaNro,
+                        GuiaFecha,
+                        Agente,
+                        Entidad,
+                        DirProvincia,
+                        DirLocalidad,
+                        DirCodPostal,
+                        DirCalleNro,
+                        Prioridad,
+                        CadenaDeFrio,
+                        ContraReembolso,
+                        VolumenGrande,
+                        RetiraEnDespacho,
+                        Reingresos,
+                        Bultos,
+                        TipoDeServicio,
+                        PrioridadServicio,
+                        Operatoria,
+                        CompCantidad,
+                        Comprobantes};
+                rowdtPreShipmentsRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowdtPreShipmentsRow);
+                return rowdtPreShipmentsRow;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public override global::System.Data.DataTable Clone() {
+                dtPreShipmentsDataTable cln = ((dtPreShipmentsDataTable)(base.Clone()));
+                cln.InitVars();
+                return cln;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override global::System.Data.DataTable CreateInstance() {
+                return new dtPreShipmentsDataTable();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            internal void InitVars() {
+                this.columnDespachoNro = base.Columns["DespachoNro"];
+                this.columnDespachoFecha = base.Columns["DespachoFecha"];
+                this.columnTransporte = base.Columns["Transporte"];
+                this.columnZonaReparto = base.Columns["ZonaReparto"];
+                this.columnGuiaNro = base.Columns["GuiaNro"];
+                this.columnGuiaFecha = base.Columns["GuiaFecha"];
+                this.columnAgente = base.Columns["Agente"];
+                this.columnEntidad = base.Columns["Entidad"];
+                this.columnDirProvincia = base.Columns["DirProvincia"];
+                this.columnDirLocalidad = base.Columns["DirLocalidad"];
+                this.columnDirCodPostal = base.Columns["DirCodPostal"];
+                this.columnDirCalleNro = base.Columns["DirCalleNro"];
+                this.columnPrioridad = base.Columns["Prioridad"];
+                this.columnCadenaDeFrio = base.Columns["CadenaDeFrio"];
+                this.columnContraReembolso = base.Columns["ContraReembolso"];
+                this.columnVolumenGrande = base.Columns["VolumenGrande"];
+                this.columnRetiraEnDespacho = base.Columns["RetiraEnDespacho"];
+                this.columnReingresos = base.Columns["Reingresos"];
+                this.columnBultos = base.Columns["Bultos"];
+                this.columnTipoDeServicio = base.Columns["TipoDeServicio"];
+                this.columnPrioridadServicio = base.Columns["PrioridadServicio"];
+                this.columnOperatoria = base.Columns["Operatoria"];
+                this.columnCompCantidad = base.Columns["CompCantidad"];
+                this.columnComprobantes = base.Columns["Comprobantes"];
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            private void InitClass() {
+                this.columnDespachoNro = new global::System.Data.DataColumn("DespachoNro", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDespachoNro);
+                this.columnDespachoFecha = new global::System.Data.DataColumn("DespachoFecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDespachoFecha);
+                this.columnTransporte = new global::System.Data.DataColumn("Transporte", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTransporte);
+                this.columnZonaReparto = new global::System.Data.DataColumn("ZonaReparto", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnZonaReparto);
+                this.columnGuiaNro = new global::System.Data.DataColumn("GuiaNro", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnGuiaNro);
+                this.columnGuiaFecha = new global::System.Data.DataColumn("GuiaFecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnGuiaFecha);
+                this.columnAgente = new global::System.Data.DataColumn("Agente", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnAgente);
+                this.columnEntidad = new global::System.Data.DataColumn("Entidad", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnEntidad);
+                this.columnDirProvincia = new global::System.Data.DataColumn("DirProvincia", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDirProvincia);
+                this.columnDirLocalidad = new global::System.Data.DataColumn("DirLocalidad", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDirLocalidad);
+                this.columnDirCodPostal = new global::System.Data.DataColumn("DirCodPostal", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDirCodPostal);
+                this.columnDirCalleNro = new global::System.Data.DataColumn("DirCalleNro", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDirCalleNro);
+                this.columnPrioridad = new global::System.Data.DataColumn("Prioridad", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPrioridad);
+                this.columnCadenaDeFrio = new global::System.Data.DataColumn("CadenaDeFrio", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCadenaDeFrio);
+                this.columnContraReembolso = new global::System.Data.DataColumn("ContraReembolso", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnContraReembolso);
+                this.columnVolumenGrande = new global::System.Data.DataColumn("VolumenGrande", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnVolumenGrande);
+                this.columnRetiraEnDespacho = new global::System.Data.DataColumn("RetiraEnDespacho", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnRetiraEnDespacho);
+                this.columnReingresos = new global::System.Data.DataColumn("Reingresos", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnReingresos);
+                this.columnBultos = new global::System.Data.DataColumn("Bultos", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnBultos);
+                this.columnTipoDeServicio = new global::System.Data.DataColumn("TipoDeServicio", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTipoDeServicio);
+                this.columnPrioridadServicio = new global::System.Data.DataColumn("PrioridadServicio", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPrioridadServicio);
+                this.columnOperatoria = new global::System.Data.DataColumn("Operatoria", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnOperatoria);
+                this.columnCompCantidad = new global::System.Data.DataColumn("CompCantidad", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCompCantidad);
+                this.columnComprobantes = new global::System.Data.DataColumn("Comprobantes", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobantes);
+                this.columnDespachoNro.MaxLength = 9;
+                this.columnTransporte.MaxLength = 50;
+                this.columnZonaReparto.MaxLength = 50;
+                this.columnGuiaNro.MaxLength = 10;
+                this.columnAgente.MaxLength = 60;
+                this.columnEntidad.MaxLength = 60;
+                this.columnDirProvincia.MaxLength = 2;
+                this.columnDirLocalidad.MaxLength = 30;
+                this.columnDirCodPostal.MaxLength = 8;
+                this.columnDirCalleNro.MaxLength = 100;
+                this.columnPrioridad.MaxLength = 10;
+                this.columnCadenaDeFrio.MaxLength = 10;
+                this.columnContraReembolso.MaxLength = 1;
+                this.columnVolumenGrande.MaxLength = 1;
+                this.columnRetiraEnDespacho.MaxLength = 1;
+                this.columnTipoDeServicio.MaxLength = 30;
+                this.columnPrioridadServicio.MaxLength = 10;
+                this.columnOperatoria.MaxLength = 10;
+                this.columnComprobantes.MaxLength = 8000;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public dtPreShipmentsRow NewdtPreShipmentsRow() {
+                return ((dtPreShipmentsRow)(this.NewRow()));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
+                return new dtPreShipmentsRow(builder);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override global::System.Type GetRowType() {
+                return typeof(dtPreShipmentsRow);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanged(e);
+                if ((this.dtPreShipmentsRowChanged != null)) {
+                    this.dtPreShipmentsRowChanged(this, new dtPreShipmentsRowChangeEvent(((dtPreShipmentsRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanging(e);
+                if ((this.dtPreShipmentsRowChanging != null)) {
+                    this.dtPreShipmentsRowChanging(this, new dtPreShipmentsRowChangeEvent(((dtPreShipmentsRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleted(e);
+                if ((this.dtPreShipmentsRowDeleted != null)) {
+                    this.dtPreShipmentsRowDeleted(this, new dtPreShipmentsRowChangeEvent(((dtPreShipmentsRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleting(e);
+                if ((this.dtPreShipmentsRowDeleting != null)) {
+                    this.dtPreShipmentsRowDeleting(this, new dtPreShipmentsRowChangeEvent(((dtPreShipmentsRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void RemovedtPreShipmentsRow(dtPreShipmentsRow row) {
+                this.Rows.Remove(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(global::System.Xml.Schema.XmlSchemaSet xs) {
+                global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
+                global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
+                dsRepLogistica ds = new dsRepLogistica();
+                global::System.Xml.Schema.XmlSchemaAny any1 = new global::System.Xml.Schema.XmlSchemaAny();
+                any1.Namespace = "http://www.w3.org/2001/XMLSchema";
+                any1.MinOccurs = new decimal(0);
+                any1.MaxOccurs = decimal.MaxValue;
+                any1.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any1);
+                global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
+                any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                any2.MinOccurs = new decimal(1);
+                any2.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any2);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute1.Name = "namespace";
+                attribute1.FixedValue = ds.Namespace;
+                type.Attributes.Add(attribute1);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute2.Name = "tableTypeName";
+                attribute2.FixedValue = "dtPreShipmentsDataTable";
                 type.Attributes.Add(attribute2);
                 type.Particle = sequence;
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
@@ -3444,6 +4091,693 @@ namespace AppDRO.Reports.Logistica {
         }
         
         /// <summary>
+        ///Represents strongly named DataRow class.
+        ///</summary>
+        public partial class dtPreShipmentsRow : global::System.Data.DataRow {
+            
+            private dtPreShipmentsDataTable tabledtPreShipments;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            internal dtPreShipmentsRow(global::System.Data.DataRowBuilder rb) : 
+                    base(rb) {
+                this.tabledtPreShipments = ((dtPreShipmentsDataTable)(this.Table));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string DespachoNro {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.DespachoNroColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DespachoNro\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.DespachoNroColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public System.DateTime DespachoFecha {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtPreShipments.DespachoFechaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DespachoFecha\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.DespachoFechaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Transporte {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.TransporteColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Transporte\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.TransporteColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string ZonaReparto {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.ZonaRepartoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ZonaReparto\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.ZonaRepartoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string GuiaNro {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.GuiaNroColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'GuiaNro\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.GuiaNroColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public System.DateTime GuiaFecha {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtPreShipments.GuiaFechaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'GuiaFecha\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.GuiaFechaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Agente {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.AgenteColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Agente\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.AgenteColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Entidad {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.EntidadColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Entidad\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.EntidadColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string DirProvincia {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.DirProvinciaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DirProvincia\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.DirProvinciaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string DirLocalidad {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.DirLocalidadColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DirLocalidad\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.DirLocalidadColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string DirCodPostal {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.DirCodPostalColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DirCodPostal\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.DirCodPostalColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string DirCalleNro {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.DirCalleNroColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DirCalleNro\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.DirCalleNroColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Prioridad {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.PrioridadColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Prioridad\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.PrioridadColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string CadenaDeFrio {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.CadenaDeFrioColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CadenaDeFrio\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.CadenaDeFrioColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string ContraReembolso {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.ContraReembolsoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ContraReembolso\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.ContraReembolsoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string VolumenGrande {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.VolumenGrandeColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'VolumenGrande\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.VolumenGrandeColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string RetiraEnDespacho {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.RetiraEnDespachoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'RetiraEnDespacho\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.RetiraEnDespachoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int Reingresos {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtPreShipments.ReingresosColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Reingresos\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.ReingresosColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int Bultos {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtPreShipments.BultosColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Bultos\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.BultosColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TipoDeServicio {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.TipoDeServicioColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TipoDeServicio\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.TipoDeServicioColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string PrioridadServicio {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.PrioridadServicioColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PrioridadServicio\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.PrioridadServicioColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Operatoria {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.OperatoriaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Operatoria\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.OperatoriaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public int CompCantidad {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtPreShipments.CompCantidadColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CompCantidad\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.CompCantidadColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Comprobantes {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPreShipments.ComprobantesColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Comprobantes\' in table \'dtPreShipments\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPreShipments.ComprobantesColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDespachoNroNull() {
+                return this.IsNull(this.tabledtPreShipments.DespachoNroColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDespachoNroNull() {
+                this[this.tabledtPreShipments.DespachoNroColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDespachoFechaNull() {
+                return this.IsNull(this.tabledtPreShipments.DespachoFechaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDespachoFechaNull() {
+                this[this.tabledtPreShipments.DespachoFechaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTransporteNull() {
+                return this.IsNull(this.tabledtPreShipments.TransporteColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTransporteNull() {
+                this[this.tabledtPreShipments.TransporteColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsZonaRepartoNull() {
+                return this.IsNull(this.tabledtPreShipments.ZonaRepartoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetZonaRepartoNull() {
+                this[this.tabledtPreShipments.ZonaRepartoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsGuiaNroNull() {
+                return this.IsNull(this.tabledtPreShipments.GuiaNroColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetGuiaNroNull() {
+                this[this.tabledtPreShipments.GuiaNroColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsGuiaFechaNull() {
+                return this.IsNull(this.tabledtPreShipments.GuiaFechaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetGuiaFechaNull() {
+                this[this.tabledtPreShipments.GuiaFechaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsAgenteNull() {
+                return this.IsNull(this.tabledtPreShipments.AgenteColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetAgenteNull() {
+                this[this.tabledtPreShipments.AgenteColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsEntidadNull() {
+                return this.IsNull(this.tabledtPreShipments.EntidadColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetEntidadNull() {
+                this[this.tabledtPreShipments.EntidadColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDirProvinciaNull() {
+                return this.IsNull(this.tabledtPreShipments.DirProvinciaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDirProvinciaNull() {
+                this[this.tabledtPreShipments.DirProvinciaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDirLocalidadNull() {
+                return this.IsNull(this.tabledtPreShipments.DirLocalidadColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDirLocalidadNull() {
+                this[this.tabledtPreShipments.DirLocalidadColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDirCodPostalNull() {
+                return this.IsNull(this.tabledtPreShipments.DirCodPostalColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDirCodPostalNull() {
+                this[this.tabledtPreShipments.DirCodPostalColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDirCalleNroNull() {
+                return this.IsNull(this.tabledtPreShipments.DirCalleNroColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDirCalleNroNull() {
+                this[this.tabledtPreShipments.DirCalleNroColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsPrioridadNull() {
+                return this.IsNull(this.tabledtPreShipments.PrioridadColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetPrioridadNull() {
+                this[this.tabledtPreShipments.PrioridadColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCadenaDeFrioNull() {
+                return this.IsNull(this.tabledtPreShipments.CadenaDeFrioColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCadenaDeFrioNull() {
+                this[this.tabledtPreShipments.CadenaDeFrioColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsContraReembolsoNull() {
+                return this.IsNull(this.tabledtPreShipments.ContraReembolsoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetContraReembolsoNull() {
+                this[this.tabledtPreShipments.ContraReembolsoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsVolumenGrandeNull() {
+                return this.IsNull(this.tabledtPreShipments.VolumenGrandeColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetVolumenGrandeNull() {
+                this[this.tabledtPreShipments.VolumenGrandeColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsRetiraEnDespachoNull() {
+                return this.IsNull(this.tabledtPreShipments.RetiraEnDespachoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetRetiraEnDespachoNull() {
+                this[this.tabledtPreShipments.RetiraEnDespachoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsReingresosNull() {
+                return this.IsNull(this.tabledtPreShipments.ReingresosColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetReingresosNull() {
+                this[this.tabledtPreShipments.ReingresosColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsBultosNull() {
+                return this.IsNull(this.tabledtPreShipments.BultosColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetBultosNull() {
+                this[this.tabledtPreShipments.BultosColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTipoDeServicioNull() {
+                return this.IsNull(this.tabledtPreShipments.TipoDeServicioColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTipoDeServicioNull() {
+                this[this.tabledtPreShipments.TipoDeServicioColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsPrioridadServicioNull() {
+                return this.IsNull(this.tabledtPreShipments.PrioridadServicioColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetPrioridadServicioNull() {
+                this[this.tabledtPreShipments.PrioridadServicioColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsOperatoriaNull() {
+                return this.IsNull(this.tabledtPreShipments.OperatoriaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetOperatoriaNull() {
+                this[this.tabledtPreShipments.OperatoriaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCompCantidadNull() {
+                return this.IsNull(this.tabledtPreShipments.CompCantidadColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCompCantidadNull() {
+                this[this.tabledtPreShipments.CompCantidadColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsComprobantesNull() {
+                return this.IsNull(this.tabledtPreShipments.ComprobantesColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetComprobantesNull() {
+                this[this.tabledtPreShipments.ComprobantesColumn] = global::System.Convert.DBNull;
+            }
+        }
+        
+        /// <summary>
         ///Row event argument class
         ///</summary>
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
@@ -3531,6 +4865,40 @@ namespace AppDRO.Reports.Logistica {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtEspShipmentsRow Row {
+                get {
+                    return this.eventRow;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataRowAction Action {
+                get {
+                    return this.eventAction;
+                }
+            }
+        }
+        
+        /// <summary>
+        ///Row event argument class
+        ///</summary>
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+        public class dtPreShipmentsRowChangeEvent : global::System.EventArgs {
+            
+            private dtPreShipmentsRow eventRow;
+            
+            private global::System.Data.DataRowAction eventAction;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public dtPreShipmentsRowChangeEvent(dtPreShipmentsRow row, global::System.Data.DataRowAction action) {
+                this.eventRow = row;
+                this.eventAction = action;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public dtPreShipmentsRow Row {
                 get {
                     return this.eventRow;
                 }
