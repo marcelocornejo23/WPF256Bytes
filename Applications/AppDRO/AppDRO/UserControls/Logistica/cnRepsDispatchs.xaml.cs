@@ -118,7 +118,7 @@ namespace AppDRO
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Bultos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Reingresos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "CompCantidad", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
-                        FormRep.BuildReport(new Reports.Logistica.rpDispatchs(), dt1, oCF);
+                        FormRep.BuildReport(new Reports.Logistica.rpTest(), dt1, oCF);
                         break;
                         #endregion
                 }
