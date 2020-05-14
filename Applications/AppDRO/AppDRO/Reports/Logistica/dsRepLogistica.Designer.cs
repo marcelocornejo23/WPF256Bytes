@@ -349,6 +349,8 @@ namespace AppDRO.Reports.Logistica {
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
         public partial class dtPenDispatchsDataTable : global::System.Data.TypedTableBase<dtPenDispatchsRow> {
             
+            private global::System.Data.DataColumn columnTransporteZone;
+            
             private global::System.Data.DataColumn columnTransporte;
             
             private global::System.Data.DataColumn columnZonaReparto;
@@ -418,6 +420,14 @@ namespace AppDRO.Reports.Logistica {
             protected dtPenDispatchsDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn TransporteZoneColumn {
+                get {
+                    return this.columnTransporteZone;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -610,6 +620,7 @@ namespace AppDRO.Reports.Logistica {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtPenDispatchsRow AdddtPenDispatchsRow(
+                        string TransporteZone, 
                         string Transporte, 
                         string ZonaReparto, 
                         string GuiaNro, 
@@ -631,6 +642,7 @@ namespace AppDRO.Reports.Logistica {
                         int BultosFaltantes) {
                 dtPenDispatchsRow rowdtPenDispatchsRow = ((dtPenDispatchsRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
+                        TransporteZone,
                         Transporte,
                         ZonaReparto,
                         GuiaNro,
@@ -672,6 +684,7 @@ namespace AppDRO.Reports.Logistica {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
+                this.columnTransporteZone = base.Columns["TransporteZone"];
                 this.columnTransporte = base.Columns["Transporte"];
                 this.columnZonaReparto = base.Columns["ZonaReparto"];
                 this.columnGuiaNro = base.Columns["GuiaNro"];
@@ -696,6 +709,8 @@ namespace AppDRO.Reports.Logistica {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             private void InitClass() {
+                this.columnTransporteZone = new global::System.Data.DataColumn("TransporteZone", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTransporteZone);
                 this.columnTransporte = new global::System.Data.DataColumn("Transporte", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTransporte);
                 this.columnZonaReparto = new global::System.Data.DataColumn("ZonaReparto", typeof(string), null, global::System.Data.MappingType.Element);
@@ -734,6 +749,7 @@ namespace AppDRO.Reports.Logistica {
                 base.Columns.Add(this.columnBultosDespachados);
                 this.columnBultosFaltantes = new global::System.Data.DataColumn("BultosFaltantes", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnBultosFaltantes);
+                this.columnTransporteZone.MaxLength = 6;
                 this.columnTransporte.MaxLength = 50;
                 this.columnZonaReparto.MaxLength = 50;
                 this.columnGuiaNro.MaxLength = 10;
@@ -1901,6 +1917,22 @@ namespace AppDRO.Reports.Logistica {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string TransporteZone {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtPenDispatchs.TransporteZoneColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TransporteZone\' in table \'dtPenDispatchs\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtPenDispatchs.TransporteZoneColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string Transporte {
                 get {
                     try {
@@ -2201,6 +2233,18 @@ namespace AppDRO.Reports.Logistica {
                 set {
                     this[this.tabledtPenDispatchs.BultosFaltantesColumn] = value;
                 }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsTransporteZoneNull() {
+                return this.IsNull(this.tabledtPenDispatchs.TransporteZoneColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetTransporteZoneNull() {
+                this[this.tabledtPenDispatchs.TransporteZoneColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

@@ -158,7 +158,9 @@ namespace BrlDRO
                     oEntity.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
+                    oEntity.CarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierZoneID"]);
                     oEntity.CarrierZoneName = dr["CarrierZoneName"].ToString().Trim();
                     oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
                     oEntity.BoxDes = Bdl256.fnHelper.ConvertToInt32(dr["BoxDes"]);

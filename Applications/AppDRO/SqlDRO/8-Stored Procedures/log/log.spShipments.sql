@@ -75,8 +75,8 @@ Begin
 				case when d.CarrierZoneID is not null then d.CarrierZoneID 
 					when e.CarrierZoneID is not null then e.CarrierZoneID else 0 end
 			Where @CarrierID=0 OR (a.CarrierID=@CarrierID 
-				and case when d.CarrierZoneID is not null then d.CarrierZoneID 
-					when e.CarrierZoneID is not null then e.CarrierZoneID else 0 end=@CarrierZoneID
+				and (@CarrierZoneID=0 or case when d.CarrierZoneID is not null then d.CarrierZoneID 
+					when e.CarrierZoneID is not null then e.CarrierZoneID else 0 end=@CarrierZoneID)
 				and (a.State=' ' or a.State='P'))
 			Group By a.ShipTypeID,a.PackID,a.UpdDate,a.Boxes,a.CarrierID,
 				a.ColdType,a.EntityName,a.LogAgentName,a.LogAgentID,

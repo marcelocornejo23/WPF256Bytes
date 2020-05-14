@@ -15,6 +15,13 @@
         <xs:element name="dtPenDispatchs" msprop:Generator_TableClassName="dtPenDispatchsDataTable" msprop:Generator_TableVarName="tabledtPenDispatchs" msprop:Generator_RowChangedName="dtPenDispatchsRowChanged" msprop:Generator_TablePropName="dtPenDispatchs" msprop:Generator_RowDeletingName="dtPenDispatchsRowDeleting" msprop:Generator_RowChangingName="dtPenDispatchsRowChanging" msprop:Generator_RowEvHandlerName="dtPenDispatchsRowChangeEventHandler" msprop:Generator_RowDeletedName="dtPenDispatchsRowDeleted" msprop:Generator_RowClassName="dtPenDispatchsRow" msprop:Generator_UserTableName="dtPenDispatchs" msprop:Generator_RowEvArgName="dtPenDispatchsRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
+              <xs:element name="TransporteZone" msprop:Generator_ColumnVarNameInTable="columnTransporteZone" msprop:Generator_ColumnPropNameInRow="TransporteZone" msprop:Generator_ColumnPropNameInTable="TransporteZoneColumn" msprop:Generator_UserColumnName="TransporteZone" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="6" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
               <xs:element name="Transporte" msprop:Generator_ColumnVarNameInTable="columnTransporte" msprop:Generator_ColumnPropNameInRow="Transporte" msprop:Generator_ColumnPropNameInTable="TransporteColumn" msprop:Generator_UserColumnName="Transporte" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">

@@ -93,7 +93,8 @@ namespace AppDRO
                         Reports.Logistica.dsRepLogistica.dtPenDispatchsDataTable dt1 = new Reports.Logistica.dsRepLogistica.dtPenDispatchsDataTable();
                         foreach (EdlDRO.rpPackage oEnt in SortedList1)
                         {
-                            dt1.AdddtPenDispatchsRow(oEnt.CarrierName,
+                            dt1.AdddtPenDispatchsRow(Wpf256.BaseHelper.StrZero(oEnt.CarrierID, 3) + Wpf256.BaseHelper.StrZero(oEnt.CarrierZoneID, 3),
+                                oEnt.CarrierName,
                                 oEnt.CarrierZoneName,
                                 oEnt.PackCode,
                                 oEnt.UpdDate,
@@ -120,7 +121,7 @@ namespace AppDRO
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Reingresos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
                         FormRep.BuildReport(new Reports.Logistica.rpPenDispatchs(), dt1, oCF);
                         break;
-                    #endregion
+                        #endregion
                 }
             }
             catch (Exception exCmd)
@@ -141,7 +142,7 @@ namespace AppDRO
             DateEnd.IsEnabled = obj.Report == 0 & obj.ShipID == 0 ? true : false;
         }
         #endregion
- 
+
         #region ShipID_ValueChanged
         private void ShipID_ValueChanged(object sender, RoutedEventArgs e)
         {
