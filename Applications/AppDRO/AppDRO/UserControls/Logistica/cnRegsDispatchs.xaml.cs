@@ -81,40 +81,59 @@ namespace AppDRO
         {
             string RetVal = "";
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-            if (obj.DCarrierID != 0)
-            {
-                obj.Package.ShipTypeID = 9;
-                obj.Package.Boxes = obj.Boxes;
-                bool ColdType1 = false;
-                bool ColdType2 = false;
-                bool ColdType3 = false;
-                bool LargeVolume = false;
-                int Priority = 9;
-                for (int i = 0; i < obj.PackagesDetail.Count; i++)
-                {
-                    if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
-                        RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
-                    if (obj.PackagesDetail[i].LargeVolume) LargeVolume = true;
-                    if (obj.PackagesDetail[i].ColdType == 1) ColdType1 = true;
-                    if (obj.PackagesDetail[i].ColdType == 2) ColdType2 = true;
-                    if (obj.PackagesDetail[i].ColdType == 3) ColdType3 = true;
-                    if (obj.PackagesDetail[i].Priority > Priority) Priority = obj.PackagesDetail[i].Priority;
-                }
-                obj.Package.ColdType = ColdType3 || (ColdType1 & ColdType2) ? 3 : ColdType2 ? 2 : 1;
-                obj.Package.LargeVolume = LargeVolume;
-                obj.Package.Priority = Priority;
-            }
-
-            for (int i = 0; i < obj.PackagesDetail.Count; i++)
-            {
-                if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
-                    RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
-            }
-            if (RetVal != "")
-                RetVal = "LOS SIGUIENTES ENVIOS TIENEN DESPACHOS PARCIALES" + Environment.NewLine + Environment.NewLine + RetVal;
+            if (obj.Copies != 0 & String.IsNullOrEmpty(obj.PrinterDoc))
+                RetVal = "DEBE SELECCIONAR LA IMPRESORA PARA IMPRIMIR LA PLANILLA";
             else
-                if (obj.SumPacFal > 0 & obj.CarrierID != 999)
-                RetVal = "*QUEDAN ENVIOS PENDIENTE DE DESPACHO";
+            {
+                if (obj.DCarrierID != 0)
+                {
+                    if (obj.Boxes == 0)
+                    {
+                        RetVal = "DEBE ESPECIFICAR LA CANTIDAD DE BULTOS DEL CONSOLIDADO";
+                    }
+                    else
+                    {
+                        if (String.IsNullOrEmpty(obj.PrinterLab))
+                            RetVal = "DEBE SELECCIONAR LA IMPRESORA PARA IMPRIMIR LAS ETIQUETAS DE DESPACHO";
+                        else
+                        {
+                            obj.Package.ShipTypeID = 9;
+                            obj.Package.Boxes = obj.Boxes;
+                            bool ColdType1 = false;
+                            bool ColdType2 = false;
+                            bool ColdType3 = false;
+                            bool LargeVolume = false;
+                            int Priority = 9;
+                            for (int i = 0; i < obj.PackagesDetail.Count; i++)
+                            {
+                                if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
+                                    RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
+                                if (obj.PackagesDetail[i].LargeVolume) LargeVolume = true;
+                                if (obj.PackagesDetail[i].ColdType == 1) ColdType1 = true;
+                                if (obj.PackagesDetail[i].ColdType == 2) ColdType2 = true;
+                                if (obj.PackagesDetail[i].ColdType == 3) ColdType3 = true;
+                                if (obj.PackagesDetail[i].Priority > Priority) Priority = obj.PackagesDetail[i].Priority;
+                            }
+                            obj.Package.ColdType = ColdType3 || (ColdType1 & ColdType2) ? 3 : ColdType2 ? 2 : 1;
+                            obj.Package.LargeVolume = LargeVolume;
+                            obj.Package.Priority = Priority;
+                        }
+                    }
+                }
+                if (String.IsNullOrEmpty(RetVal))
+                {
+                    for (int i = 0; i < obj.PackagesDetail.Count; i++)
+                    {
+                        if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
+                            RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
+                    }
+                    if (RetVal != "")
+                        RetVal = "LOS SIGUIENTES ENVIOS TIENEN DESPACHOS PARCIALES" + Environment.NewLine + Environment.NewLine + RetVal;
+                    else
+                        if (obj.SumPacFal > 0 & obj.CarrierID != 999)
+                        RetVal = "*QUEDAN ENVIOS PENDIENTE DE DESPACHO";
+                }
+            }
             return RetVal;
         }
         #endregion
