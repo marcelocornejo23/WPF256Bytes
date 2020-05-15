@@ -87,7 +87,6 @@ namespace EdlDRO
         private int _dcarrierid;
         private string _dcarriername;
         private int _copies;
-        private int _boxes;
         private string _printerdoc;
         private string _printerlab;
         public int SCarrierID
@@ -138,7 +137,7 @@ namespace EdlDRO
         #endregion
 
         #region Packages
-        public cmPackage Package = new cmPackage();
+        public rpPackage Package = new rpPackage();
         public Edl256.FullObservableCollection<dgPackage> PackagesDetail = new Edl256.FullObservableCollection<dgPackage>();
         public Edl256.FullObservableCollection<dgPackCod> PackagesBoxCod = new Edl256.FullObservableCollection<dgPackCod>();
         public Edl256.FullObservableCollection<dgPackRen> PackagesReEnt = new Edl256.FullObservableCollection<dgPackRen>();

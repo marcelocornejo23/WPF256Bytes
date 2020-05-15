@@ -247,6 +247,7 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Logistica\zplPackage.cs" />
     <Compile Include="Reports\Productos\dsRepProductos.cs">
       <DependentUpon>dsRepProductos.xsd</DependentUpon>
     </Compile>

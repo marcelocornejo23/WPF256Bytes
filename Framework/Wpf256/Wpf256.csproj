@@ -152,6 +152,7 @@
     <Compile Include="Helpers\KeyBindingsHelper.cs" />
     <Compile Include="Helpers\ReportHelper.cs" />
     <Compile Include="Helpers\ScreenHelper..cs" />
+    <Compile Include="Helpers\ZPLHelper.cs" />
     <Compile Include="KeyBindings.xaml.cs">
       <DependentUpon>KeyBindings.xaml</DependentUpon>
     </Compile>

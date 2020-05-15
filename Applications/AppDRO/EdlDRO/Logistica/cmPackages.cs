@@ -694,7 +694,7 @@ namespace EdlDRO
         public DateTime ShipDate;
         public string ProvinceName;
         public int RouteOrd;
-        public string Docs;
+        public string Docs="";
         public int DocsCount;
         public int DPersonID;
         public string DPersonName;
