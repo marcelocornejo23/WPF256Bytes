@@ -147,6 +147,7 @@ namespace Wpf256
                         if (OkMsg)
                             CustomControls.TaskDialog.Show("PROCESO FINALIZADO SATISFACTORIAMENTE");
                     }
+                    PrintDoc();
                     if (InitAfterProcess)
                     {
                         ucr.Init();
@@ -242,6 +243,10 @@ namespace Wpf256
         public virtual string ValidBeginProcess() { return ""; }
         #endregion
 
+        #region PrintDoc
+        public virtual void PrintDoc() { }
+        #endregion
+
         #region PrintReport
         public CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
         public void PrintReport(ReportClass rc, DataTable dt, string PrnTrayName, int PrnCopies)
@@ -251,9 +256,12 @@ namespace Wpf256
                 if (dt.Rows.Count != 0)
                 {
                     Wpf256.ReportHelper.Build(rc, true, dt, "", "");
-                    oCR.PrintOptions.NoPrinter = false;
-                    oCR.PrintOptions.PrinterName = PrnTrayName;
-                    oCR.PrintToPrinter(PrnCopies, false, 0, 0);
+                    //oCR.PrintOptions.NoPrinter = false;
+                    //oCR.PrintOptions.PrinterName = PrnTrayName;
+                    //oCR.PrintToPrinter(PrnCopies, false, 0, 0);
+                    rc.PrintOptions.NoPrinter = false;
+                    rc.PrintOptions.PrinterName = PrnTrayName;
+                    rc.PrintToPrinter(PrnCopies, false, 0, 0);
                 }
             }
             catch (Exception exCmd)

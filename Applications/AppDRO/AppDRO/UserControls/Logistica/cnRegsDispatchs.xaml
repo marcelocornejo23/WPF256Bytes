@@ -180,9 +180,9 @@
                 Click="btnSearch_Click" HorizontalAlignment="Right"
                 Width="70" Margin="0,0,10,0"
                 Style="{DynamicResource ButtonStyle}"/>
-            <cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrintDoc" 
+            <cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrinterDoc" 
                 Key="Planilla:" cboParameter="GENERAL"
-                cntIsRequired="true" 
+                valBinding="True"
                 valWidth="200" cntMargin="-20,0,0,0"
                 Style="{DynamicResource wpfPrinterTrayStyle}"/>
             <cc:ccLblSpinner Grid.Row="1" x:Name="Copies" 
@@ -190,7 +190,6 @@
                 valBinding="true" lblWidth="35" 
                 valWidth="25" txtMaxLength="2"
                 txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
-                cntIsRequired="true"                         
                 Style="{DynamicResource LbvSpinnerStyle}"/>
             <Grid Grid.Row="2" Margin="10,5,10,10">
                 <Grid.RowDefinitions>
@@ -233,9 +232,9 @@
                     </cc:ceDataGrid>
                 </Grid>
             </Grid>
-            <cc:ccCboPrinterTrays Grid.Row="3" x:Name="PrintLabel" 
+            <cc:ccCboPrinterTrays Grid.Row="3" x:Name="PrinterLab" 
                 Key="Etiquetas:" cboParameter="ETIQDESP"
-                cntIsRequired="true" 
+                valBinding="True"
                 valWidth="200" cntMargin="-20,0,0,0"
                 Style="{DynamicResource wpfPrinterTrayStyle}"/>
             <cc:ccLblSpinner Grid.Row="3" x:Name="Boxes" 

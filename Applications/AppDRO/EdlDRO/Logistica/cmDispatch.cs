@@ -88,6 +88,8 @@ namespace EdlDRO
         private string _dcarriername;
         private int _copies;
         private int _boxes;
+        private string _printerdoc;
+        private string _printerlab;
         public int SCarrierID
         {
             get { return _scarrierid; }
@@ -123,10 +125,15 @@ namespace EdlDRO
             get { return _copies; }
             set { _copies = value; RaisePropertyChanged("Copies"); }
         }
-        public int Boxes
+        public string PrinterDoc
         {
-            get { return _boxes; }
-            set { _boxes = value; RaisePropertyChanged("Boxes"); }
+            get { return _printerdoc; }
+            set { _printerdoc = value; RaisePropertyChanged("PrinterDoc"); }
+        }
+        public string PrinterLab
+        {
+            get { return _printerlab; }
+            set { _printerlab = value; RaisePropertyChanged("PrinterLab"); }
         }
         #endregion
 

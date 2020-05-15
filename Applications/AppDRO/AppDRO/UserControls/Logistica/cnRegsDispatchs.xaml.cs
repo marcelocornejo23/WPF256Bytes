@@ -54,6 +54,7 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
+                EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
                 SCarrierID.IsEnabled = true;
                 SCarrierZoneID.IsEnabled = false;
                 CarrierID.IsEnabled = false;
@@ -62,11 +63,9 @@ namespace AppDRO
                 DPersonID.IsEnabled = false;
                 btnSearch.IsEnabled = false;
                 dtgPackagesBoxCod.IsEnabled = false;
-                PrintDoc.IsEnabled = false;
-                PrintDoc.UpdList(PrintDoc.cboParameter);
+                PrinterDoc.IsEnabled = false;
                 Copies.IsEnabled = false;
-                PrintLabel.IsEnabled = false;
-                PrintLabel.UpdList(PrintLabel.cboParameter);
+                PrinterLab.IsEnabled = false;
                 Boxes.IsEnabled = false;
                 btnPanel.IsEnabled = false;
             }
@@ -82,7 +81,6 @@ namespace AppDRO
         {
             string RetVal = "";
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-
             if (obj.DCarrierID != 0)
             {
                 obj.Package.ShipTypeID = 9;
@@ -134,10 +132,6 @@ namespace AppDRO
                 RetVal = oBrl.UpdShipments(obj, Wpf256.bcApplication._UserLog);
                 obj.ShipID = Wpf256.BaseHelper.ConvertToInt32(RetVal.Substring(0,10));
                 obj.Package.PackID = Wpf256.BaseHelper.ConvertToInt32(RetVal.Substring(10, 10));
-                if(obj.ShipID!=0 & obj.Copies>0)
-                {
-                    PrinterDoc();
-                }
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -230,7 +224,7 @@ namespace AppDRO
             DPersonID.Visibility = obj.DCarrierID != 0 ? Visibility.Collapsed : Visibility.Visible;
             DCarrierName.Visibility = obj.DCarrierID != 0 ? Visibility.Visible : Visibility.Collapsed;
             DCarrierID.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
-            PrintLabel.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
+            PrinterLab.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
             Boxes.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
         }
         #endregion
@@ -264,6 +258,8 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
+            PrinterDoc.UpdList(PrinterDoc.cboParameter);
+            PrinterLab.UpdList(PrinterLab.cboParameter);
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
             if ((obj.CarrierID != 0 & obj.CarrierZoneID != 0) || obj.CarrierID == 999)
             {
@@ -287,9 +283,9 @@ namespace AppDRO
                         }
                         dtgPackagesBoxCod.IsEnabled = true;
                         dtgPackagesBoxCod.SelectedIndex = 0;
-                        PrintDoc.IsEnabled = true;
+                        PrinterDoc.IsEnabled = true;
                         Copies.IsEnabled = true;
-                        PrintLabel.IsEnabled = obj.DCarrierID != 0 ? true : false; ;
+                        PrinterLab.IsEnabled = obj.DCarrierID != 0 ? true : false; ;
                         Boxes.IsEnabled = obj.DCarrierID != 0 ? true : false;
                         btnPanel.IsEnabled = true;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgPackagesBoxCod, 0, 0);
@@ -377,46 +373,49 @@ namespace AppDRO
         }
         #endregion
 
-        #region PrinterDoc
-        private void PrinterDoc()
+        #region PrintDoc
+        public override void PrintDoc()
         {
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-            BrlDRO.brRepShipments oBiz = new BrlDRO.brRepShipments();
-            List<EdlDRO.rpPackage> oCol0 = oBiz.RepShipments(obj.ShipID, 0,0,
-                DateTime.Now, DateTime.Now, Wpf256.bcApplication._UserLog);
-            var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
-                ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).
-                ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
-            Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dt0 = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
-            foreach (EdlDRO.rpPackage oEnt in SortedList0)
+            if (obj.ShipID != 0 & obj.Copies > 0)
             {
-                dt0.AdddtShipmentsRow(Wpf256.BaseHelper.StrZero(oEnt.ShipID, 9),
-                    oEnt.ShipDate,
-                    oEnt.DPersonName,
-                    oEnt.CarrierName,
-                    oEnt.CarrierZoneName,
-                    oEnt.PackCode,
-                    oEnt.UpdDate,
-                    oEnt.LogAgentName,
-                    oEnt.EntityName,
-                    oEnt.ProvCode,
-                    oEnt.CityName,
-                    oEnt.PostalCode,
-                    oEnt.Address,
-                    oEnt.ShipPriority,
-                    oEnt.ColdTypeName,
-                    Wpf256.BaseHelper.BoolToString((bool)oEnt.DeliveryPayment),
-                    Wpf256.BaseHelper.BoolToString((bool)oEnt.LargeVolume),
-                    Wpf256.BaseHelper.BoolToString((bool)oEnt.NotDispatch),
-                    oEnt.ReEntry,
-                    oEnt.Boxes,
-                    oEnt.ServiceTypeName,
-                    oEnt.ShipPriority,
-                    oEnt.ServiceCode,
-                    oEnt.DocsCount,
-                    oEnt.Docs);
+                BrlDRO.brRepShipments oBiz = new BrlDRO.brRepShipments();
+                List<EdlDRO.rpPackage> oCol0 = oBiz.RepShipments(obj.ShipID, 0, 0,
+                    DateTime.Now, DateTime.Now, Wpf256.bcApplication._UserLog);
+                var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
+                    ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).
+                    ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
+                Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dt0 = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
+                foreach (EdlDRO.rpPackage oEnt in SortedList0)
+                {
+                    dt0.AdddtShipmentsRow(Wpf256.BaseHelper.StrZero(oEnt.ShipID, 9),
+                        oEnt.ShipDate,
+                        oEnt.DPersonName,
+                        oEnt.CarrierName,
+                        oEnt.CarrierZoneName,
+                        oEnt.PackCode,
+                        oEnt.UpdDate,
+                        oEnt.LogAgentName,
+                        oEnt.EntityName,
+                        oEnt.ProvCode,
+                        oEnt.CityName,
+                        oEnt.PostalCode,
+                        oEnt.Address,
+                        oEnt.ShipPriority,
+                        oEnt.ColdTypeName,
+                        Wpf256.BaseHelper.BoolToString((bool)oEnt.DeliveryPayment),
+                        Wpf256.BaseHelper.BoolToString((bool)oEnt.LargeVolume),
+                        Wpf256.BaseHelper.BoolToString((bool)oEnt.NotDispatch),
+                        oEnt.ReEntry,
+                        oEnt.Boxes,
+                        oEnt.ServiceTypeName,
+                        oEnt.ShipPriority,
+                        oEnt.ServiceCode,
+                        oEnt.DocsCount,
+                        oEnt.Docs);
+                }
+                PrintReport(new Reports.Logistica.rpDispatchs(), dt0, obj.PrinterDoc, obj.Copies);
             }
-            PrintReport(new Reports.Logistica.rpDispatchs(), dt0, PrintDoc.DisplayValue, obj.Copies);
         }
         #endregion
 
