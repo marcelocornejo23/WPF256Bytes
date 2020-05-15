@@ -12,6 +12,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using CrystalDecisions.CrystalReports.Engine;
+using CrystalDecisions.ReportAppServer.ClientDoc;
+using CrystalDecisions.Shared;
 
 namespace Wpf256
 {
@@ -237,6 +240,27 @@ namespace Wpf256
             return MsgEmpty;
         }
         public virtual string ValidBeginProcess() { return ""; }
+        #endregion
+
+        #region PrintReport
+        public CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
+        public void PrintReport(ReportClass rc, DataTable dt, string PrnTrayName, int PrnCopies)
+        {
+            try
+            {
+                if (dt.Rows.Count != 0)
+                {
+                    Wpf256.ReportHelper.Build(rc, true, dt, "", "");
+                    oCR.PrintOptions.NoPrinter = false;
+                    oCR.PrintOptions.PrinterName = PrnTrayName;
+                    oCR.PrintToPrinter(PrnCopies, false, 0, 0);
+                }
+            }
+            catch (Exception exCmd)
+            {
+                CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
         #endregion
     }
 }

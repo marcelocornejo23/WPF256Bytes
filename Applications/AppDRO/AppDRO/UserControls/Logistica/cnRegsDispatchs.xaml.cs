@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Data;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
@@ -133,6 +134,10 @@ namespace AppDRO
                 RetVal = oBrl.UpdShipments(obj, Wpf256.bcApplication._UserLog);
                 obj.ShipID = Wpf256.BaseHelper.ConvertToInt32(RetVal.Substring(0,10));
                 obj.Package.PackID = Wpf256.BaseHelper.ConvertToInt32(RetVal.Substring(10, 10));
+                if(obj.ShipID!=0 & obj.Copies>0)
+                {
+                    PrinterDoc();
+                }
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -375,7 +380,43 @@ namespace AppDRO
         #region PrinterDoc
         private void PrinterDoc()
         {
-
+            EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
+            BrlDRO.brRepShipments oBiz = new BrlDRO.brRepShipments();
+            List<EdlDRO.rpPackage> oCol0 = oBiz.RepShipments(obj.ShipID, 0,0,
+                DateTime.Now, DateTime.Now, Wpf256.bcApplication._UserLog);
+            var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
+                ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).
+                ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
+            Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dt0 = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
+            foreach (EdlDRO.rpPackage oEnt in SortedList0)
+            {
+                dt0.AdddtShipmentsRow(Wpf256.BaseHelper.StrZero(oEnt.ShipID, 9),
+                    oEnt.ShipDate,
+                    oEnt.DPersonName,
+                    oEnt.CarrierName,
+                    oEnt.CarrierZoneName,
+                    oEnt.PackCode,
+                    oEnt.UpdDate,
+                    oEnt.LogAgentName,
+                    oEnt.EntityName,
+                    oEnt.ProvCode,
+                    oEnt.CityName,
+                    oEnt.PostalCode,
+                    oEnt.Address,
+                    oEnt.ShipPriority,
+                    oEnt.ColdTypeName,
+                    Wpf256.BaseHelper.BoolToString((bool)oEnt.DeliveryPayment),
+                    Wpf256.BaseHelper.BoolToString((bool)oEnt.LargeVolume),
+                    Wpf256.BaseHelper.BoolToString((bool)oEnt.NotDispatch),
+                    oEnt.ReEntry,
+                    oEnt.Boxes,
+                    oEnt.ServiceTypeName,
+                    oEnt.ShipPriority,
+                    oEnt.ServiceCode,
+                    oEnt.DocsCount,
+                    oEnt.Docs);
+            }
+            PrintReport(new Reports.Logistica.rpDispatchs(), dt0, PrintDoc.DisplayValue, obj.Copies);
         }
         #endregion
 
