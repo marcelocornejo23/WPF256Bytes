@@ -443,7 +443,7 @@ namespace AppDRO
                     for (int i = 0; i < obj.Package.Boxes; i++)
                     {
                         string zplcommand = pkg.CreateZplCommand(obj.Package, i + 1);
-                        //pkg.SendDataByPrinterName(zplcommand, obj.PrinterLab);
+                        pkg.SendDataByPrinterName(zplcommand, obj.PrinterLab);
                     }
                 }
             }

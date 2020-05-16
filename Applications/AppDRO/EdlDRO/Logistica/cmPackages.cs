@@ -28,14 +28,14 @@ namespace EdlDRO
         private string _cityname;
         private int _provinceid;
         private string _provcode;
-        private string _addressnote;
+        private string _addressnote="";
         private int _priority;
         private bool? _deliverypayment;
         private bool? _notdispatch;
         private int _coldtype;
         private bool? _largevolume;
-        private string _note;
-        private string _state;
+        private string _note="";
+        private string _state="";
         private int _reentry;
         #endregion
 
@@ -180,8 +180,8 @@ namespace EdlDRO
 
         #region Others
         public bool Urgent;
-        public string ServiceTypeName;
-        public string ServiceCode;
+        public string ServiceTypeName="";
+        public string ServiceCode="";
         public string PackCode
         {
             get

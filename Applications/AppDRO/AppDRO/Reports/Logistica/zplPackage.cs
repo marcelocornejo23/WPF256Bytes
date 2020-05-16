@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace AppDRO.Reports.Logistica
 {
-    public class zplPackage: Wpf256.ZPLHelper
+    public class zplPackage : Wpf256.ZPLHelper
     {
         #region CreateZplCommand
         public override string CreateZplCommand(Edl256.cmBaseINPC Label, int CopNum)
@@ -32,7 +32,7 @@ namespace AppDRO.Reports.Logistica
                 string sGuia = obj.PackCode;
                 string sDestino = obj.LogAgentName;
                 string sDomicilio = obj.Address;
-                string sLocalidad = obj.ProvinceID + " " + obj.CityName.Trim() + (String.IsNullOrEmpty(obj.PostalCode) ? "" : " (CP: " + obj.PostalCode + ")");
+                string sLocalidad = obj.ProvCode + " " + obj.CityName.Trim() + (String.IsNullOrEmpty(obj.PostalCode) ? "" : " (CP: " + obj.PostalCode + ")");
                 string sOperativa = obj.ServiceCode;
                 string sTransporte = obj.CarrierName.Trim();
                 int nSepTrans = ((30 - sTransporte.Length) / 2) * 26;
@@ -40,7 +40,7 @@ namespace AppDRO.Reports.Logistica
                 string sZona = obj.CarrierZoneName;
                 string sShipNote = obj.Note.Trim();
                 bool lShipNote = sShipNote.Length > 0 ? true : false;
-                bool? lContraReembolso = obj.DeliveryPayment;
+                bool lContraReembolso = obj.DeliveryPayment != null && obj.DeliveryPayment == true ? true : false;
                 bool lCold = obj.ColdType > 1 ? true : false;
                 string sDocsNum = obj.Docs;
                 // transporte

@@ -75,9 +75,12 @@ namespace Wpf256.CustomControls
                         // en caso de existir mas de un impresora, si el formulario indica que debe
                         // utilizarce la impresora de pdf, elige esta impresora, sino la proxima 
                         // siguiente de acuerdo a su ubicacion fisica
-                        if (val._oItems.Count >= val.FirstItem + 1 & IsEnabledPDFPrinter)
+                        if (val._oItems.Count >= val.FirstItem)
                         {
-                            Index = PdfPrinter == "YES" ? val.FirstItem : val.FirstItem + 1;
+                            if (IsEnabledPDFPrinter)
+                                Index = PdfPrinter == "YES" ? val.FirstItem : val.FirstItem + 1;
+                            else
+                                Index = val.FirstItem;
                         }
                     }
                     val.SelectedIndex = Index;
