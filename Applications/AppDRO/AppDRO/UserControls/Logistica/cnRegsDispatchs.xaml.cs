@@ -85,7 +85,19 @@ namespace AppDRO
                 RetVal = "DEBE SELECCIONAR LA IMPRESORA PARA IMPRIMIR LA PLANILLA";
             else
             {
-                if (obj.DCarrierID != 0)
+                for (int i = 0; i < obj.PackagesDetail.Count; i++)
+                {
+                    if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
+                        RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
+                }
+                if (RetVal != "")
+                    RetVal = "LOS SIGUIENTES ENVIOS TIENEN DESPACHOS PARCIALES" + Environment.NewLine + Environment.NewLine + RetVal;
+                else
+                {
+                    if (obj.SumPacFal > 0 & obj.CarrierID != 999)
+                        RetVal = "*QUEDAN ENVIOS PENDIENTE DE DESPACHO";
+                }
+                if ((String.IsNullOrEmpty(RetVal) || RetVal.Substring(0, 1) == "*") && obj.DCarrierID != 0)
                 {
                     if (obj.Boxes == 0)
                     {
@@ -97,41 +109,42 @@ namespace AppDRO
                             RetVal = "DEBE SELECCIONAR LA IMPRESORA PARA IMPRIMIR LAS ETIQUETAS DE DESPACHO";
                         else
                         {
-                            obj.Package.ShipTypeID = 9;
-                            obj.Package.Boxes = obj.Boxes;
-                            bool ColdType1 = false;
-                            bool ColdType2 = false;
-                            bool ColdType3 = false;
-                            bool LargeVolume = false;
-                            int Priority = 9;
-                            for (int i = 0; i < obj.PackagesDetail.Count; i++)
+                            try
                             {
-                                if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
-                                    RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
-                                if (obj.PackagesDetail[i].LargeVolume) LargeVolume = true;
-                                if (obj.PackagesDetail[i].ColdType == 1) ColdType1 = true;
-                                if (obj.PackagesDetail[i].ColdType == 2) ColdType2 = true;
-                                if (obj.PackagesDetail[i].ColdType == 3) ColdType3 = true;
-                                if (obj.PackagesDetail[i].Priority > Priority) Priority = obj.PackagesDetail[i].Priority;
+                                obj.Package.ShipTypeID = 9;
+                                obj.Package.Boxes = obj.Boxes;
+                                bool ColdType1 = false;
+                                bool ColdType2 = false;
+                                bool ColdType3 = false;
+                                bool LargeVolume = false;
+                                int Priority = 9;
+                                for (int i = 0; i < obj.PackagesDetail.Count; i++)
+                                {
+                                    if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
+                                        RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
+                                    if (obj.PackagesDetail[i].LargeVolume) LargeVolume = true;
+                                    if (obj.PackagesDetail[i].ColdType == 1) ColdType1 = true;
+                                    if (obj.PackagesDetail[i].ColdType == 2) ColdType2 = true;
+                                    if (obj.PackagesDetail[i].ColdType == 3) ColdType3 = true;
+                                    if (obj.PackagesDetail[i].Priority > Priority) Priority = obj.PackagesDetail[i].Priority;
+                                }
+                                obj.Package.ColdType = ColdType3 || (ColdType1 & ColdType2) ? 3 : ColdType2 ? 2 : 1;
+                                obj.Package.LargeVolume = LargeVolume;
+                                obj.Package.Priority = Priority;
+                                obj.Package.Urgent = Priority == 1 ? true : false;
+                                BrlDRO.brServiceTypes oBrl = new BrlDRO.brServiceTypes();
+                                EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(obj.Package.CarrierID, obj.Package.ShipTypeID,
+                                    obj.Package.ColdType, obj.Package.Urgent, Wpf256.bcApplication._UserLog);
+                                obj.Package.ServiceTypeID = oCod.ServiceTypeID;
+                                obj.Package.ServiceTypeName = oCod.Name;
+                                obj.Package.ServiceCode = oCod.ServiceCode;
                             }
-                            obj.Package.ColdType = ColdType3 || (ColdType1 & ColdType2) ? 3 : ColdType2 ? 2 : 1;
-                            obj.Package.LargeVolume = LargeVolume;
-                            obj.Package.Priority = Priority;
+                            catch (Exception exCmd)
+                            {
+                                throw (exCmd);
+                            }
                         }
                     }
-                }
-                if (String.IsNullOrEmpty(RetVal))
-                {
-                    for (int i = 0; i < obj.PackagesDetail.Count; i++)
-                    {
-                        if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
-                            RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
-                    }
-                    if (RetVal != "")
-                        RetVal = "LOS SIGUIENTES ENVIOS TIENEN DESPACHOS PARCIALES" + Environment.NewLine + Environment.NewLine + RetVal;
-                    else
-                        if (obj.SumPacFal > 0 & obj.CarrierID != 999)
-                        RetVal = "*QUEDAN ENVIOS PENDIENTE DE DESPACHO";
                 }
             }
             return RetVal;

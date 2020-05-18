@@ -1,4 +1,7 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[log].[uspGetServiceCode]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [log].[uspGetServiceCode]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[log].[uspGetServiceTypes]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [log].[uspGetServiceTypes]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -26,6 +29,35 @@ Begin
 	Begin Try
 		Select ServiceTypeID,Name
 			From [log].[ServiceTypes]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [log].[uspGetServiceCode]
+(
+	@CarrierID int,@ShipTypeID int,
+	@ColdType int,@Urgent bit,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.ServiceTypeID,ServiceTypeName=a.Name,
+			ServiceCode=case when b.ServiceCode is not null then 
+				b.ServiceCode else a.ServiceCode end
+			From [log].[ServiceTypes] a
+			Left Outer Join [log].[ServiceTypesCarr] b On b.CarrierID=@CarrierID
+				and a.ServiceTypeID=b.ServiceTypeID
+			Where a.ShipTypeID=@ShipTypeID and a.ColdType=@ColdType
+				and a.Urgent=@Urgent
 	End Try
 	Begin Catch
 		Set @Flag=-1

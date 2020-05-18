@@ -92,6 +92,7 @@ namespace Wpf256
             bool IsValid = true;
             string ValidRequired = "";
             string ValidBegin = "";
+            string ValidAlert = "";
             foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
             {
                 ValidRequired = cnp.ValidRequired();
@@ -109,7 +110,7 @@ namespace Wpf256
                     if (ValidBegin.Substring(0, 1) == "*")
                     {
                         IsValid = true;
-                        ValidBegin = ValidBegin.Substring(1, ValidBegin.Length - 1);
+                        ValidAlert = ValidBegin.Substring(1, ValidBegin.Length - 1);
                     }
                     else
                         CustomControls.TaskDialog.ShowWarning("NO PUEDE INICIARSE ESTE PROCESO", ValidBegin);
@@ -117,22 +118,45 @@ namespace Wpf256
             }
             if (IsValid)
             {
-                if (CustomControls.TaskDialog.ShowNoYes("DESEA EJECUTAR ESE PROCESO") == MessageBoxResult.Yes)
+                if (String.IsNullOrEmpty(ValidAlert))
                 {
-                    string RetVal = "";
-                    try
+                    if (CustomControls.TaskDialog.ShowNoYes("DESEA EJECUTAR ESE PROCESO") == MessageBoxResult.Yes)
                     {
-                        foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
+                        string RetVal = "";
+                        try
                         {
-                            cnp.Execute();
-                            break;
+                            foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
+                            {
+                                cnp.Execute();
+                                break;
+                            }
                         }
+                        catch (Exception exCmd)
+                        {
+                            RetVal = exCmd.Message;
+                        }
+                        btnEnabled(false, false);
                     }
-                    catch (Exception exCmd)
+                }
+                else
+                {
+                    if (CustomControls.TaskDialog.ShowNoYes(ValidAlert, "DESEA EJECUTAR ESE PROCESO") == MessageBoxResult.Yes)
                     {
-                        RetVal = exCmd.Message;
+                        string RetVal = "";
+                        try
+                        {
+                            foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
+                            {
+                                cnp.Execute();
+                                break;
+                            }
+                        }
+                        catch (Exception exCmd)
+                        {
+                            RetVal = exCmd.Message;
+                        }
+                        btnEnabled(false, false);
                     }
-                    btnEnabled(false, false);
                 }
             }
         }
