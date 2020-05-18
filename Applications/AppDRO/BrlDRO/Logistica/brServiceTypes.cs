@@ -32,32 +32,6 @@ namespace BrlDRO
             return oEntities;
         }
         #endregion
-
-        #region GetServiceCode
-        public EdlDRO.cmServiceType GetServiceCode(int CarrierID, int ShipTypeID,
-           int ColdType, bool Urgent, string UserLog)
-        {
-            EdlDRO.cmServiceType oEntity = new EdlDRO.cmServiceType();
-            try
-            {
-                DalDRO.daServiceTypes oDal = new DalDRO.daServiceTypes();
-                DataTable dt = oDal.GetServiceCode(CarrierID, ShipTypeID,
-                    ColdType, Urgent, UserLog);
-                if(dt.Rows.Count==1)
-                {
-                    DataRow dr = dt.Rows[0];
-                    oEntity.ServiceTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ServiceTypeID"]);
-                    oEntity.Name = dr["ServiceTypeName"].ToString().Trim();
-                    oEntity.ServiceCode = dr["ServiceCode"].ToString().Trim();
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntity;
-        }
-        #endregion
     }
 
     public class brCrudServiceTypes : Brl256.brINPC

@@ -2,9 +2,6 @@
 	OBJECT_ID(N'[log].[uspGetCarrierZones]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [log].[uspGetCarrierZones]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetCarrierZone]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetCarrierZone]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[log].[uspAddCrudCarrierZones]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [log].[uspAddCrudCarrierZones]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -43,45 +40,6 @@ Begin
 End	
 GO
 
-Create Procedure [log].[uspGetCarrierZone]
-	(
-		@CarrierID int,
-		@ProvinceID int,@CityID int,
-		@LogType char(1),@LogAgentID int
-	)
-As
-Begin
-	Declare @CarrierZoneID int=(Select a.CarrierZoneID
-		From [log].[CarrierZonesDetail]  a
-		Left Outer Join [log].[CarrierZones] b On a.CarrierZoneID=b.CarrierZoneID
-		Where a.LogType=@LogType
-			and a.LogAgentID=@LogAgentID
-			and b.CarrierID=@CarrierID and b.Active=1 and b.Enabled=1)
-	If @CarrierZoneID is null
-		Begin
-			Set @CarrierZoneID=(Select a.CarrierZoneID
-				From [log].[CarrierZonesDetail]  a
-				Left Outer Join [log].[CarrierZones] b On a.CarrierZoneID=b.CarrierZoneID
-				Where a.CityID=@CityID and a.CityID<>0 and a.LogAgentID=0
-					and b.CarrierID=@CarrierID and b.Active=1 and b.Enabled=1)
-			If @CarrierZoneID is null
-				Begin
-					Set @CarrierZoneID=(Select a.CarrierZoneID
-						From [log].[CarrierZonesDetail]  a
-						Left Outer Join [log].[CarrierZones] b On a.CarrierZoneID=b.CarrierZoneID
-						Where a.ProvinceID=@ProvinceID and a.ProvinceID<>0 and a.LogAgentID=0
-							and b.CarrierID=@CarrierID and b.Active=1 and b.Enabled=1)
-					If @CarrierZoneID is null
-						Set @CarrierZoneID=(Select Top 1 CarrierZoneID
-							From [log].[CarrierZones] 
-							Where CarrierID=@CarrierID and ZonDefault=1)
-				End
-		End
-	Select CarrierZoneID,Name
-		From [log].[CarrierZones]
-		Where CarrierZoneID=@CarrierZoneID and Enabled=1
-End	
-GO
 Create Procedure [log].[uspAddCrudCarrierZones]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),

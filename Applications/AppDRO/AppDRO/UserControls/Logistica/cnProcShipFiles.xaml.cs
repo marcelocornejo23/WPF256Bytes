@@ -218,7 +218,7 @@ namespace AppDRO
             try
             {
                 var SortedList = obj.ShipmentFileDet.Where(x => x.DispatchID == obj.ShipmentFileSum[Index].DispatchID).
-                    OrderBy(x => x.ProvinceID).ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
+                    OrderBy(x => x.ProvCode).ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
                 pgpBegin(SortedList.Count());
                 List<Edl256.dtColumnFormat> oCF = new List<Edl256.dtColumnFormat>();
                 oCF.Clear();

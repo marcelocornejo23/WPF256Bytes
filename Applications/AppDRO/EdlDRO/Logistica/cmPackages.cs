@@ -26,7 +26,6 @@ namespace EdlDRO
         private string _postalcode;
         private int _cityid;
         private string _cityname;
-        private int _provinceid;
         private string _provcode;
         private string _addressnote="";
         private int _priority;
@@ -120,11 +119,6 @@ namespace EdlDRO
         {
             get { return _cityname; }
             set { _cityname = value; RaisePropertyChanged("CityName"); }
-        }
-        public int ProvinceID
-        {
-            get { return _provinceid; }
-            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
         }
         public string ProvCode
         {
@@ -242,6 +236,31 @@ namespace EdlDRO
                         break;
                     case 3:
                         retval = "MIXTO";
+                        break;
+                }
+                return retval;
+            }
+        }
+        public string LogType
+        {
+            get
+            {
+                string retval = "";
+                switch (ShipTypeID)
+                {
+                    case 1:
+                    case 4:
+                        retval = "C";
+                        break;
+                    case 2:
+                    case 3:
+                        retval = "P";
+                        break;
+                    case 9:
+                        retval = "T";
+                        break;
+                    default:
+                        retval = " ";
                         break;
                 }
                 return retval;

@@ -132,7 +132,10 @@ namespace AppDRO
                                 obj.Package.LargeVolume = LargeVolume;
                                 obj.Package.Priority = Priority;
                                 obj.Package.Urgent = Priority == 1 ? true : false;
-                                BrlDRO.brServiceTypes oBrl = new BrlDRO.brServiceTypes();
+                                BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
+                                EdlDRO.enCarrierZone oZon = oBrl.GetCarrierZone(obj.Package.CarrierID, obj.Package.ProvCode, obj.Package.CityID, obj.Package.LogType, obj.Package.LogAgentID);
+                                obj.Package.CarrierZoneID = oZon.CarrierZoneID;
+                                obj.Package.CarrierZoneName = oZon.Name;
                                 EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(obj.Package.CarrierID, obj.Package.ShipTypeID,
                                     obj.Package.ColdType, obj.Package.Urgent, Wpf256.bcApplication._UserLog);
                                 obj.Package.ServiceTypeID = oCod.ServiceTypeID;
@@ -258,32 +261,6 @@ namespace AppDRO
             DCarrierID.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
             PrinterLab.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
             Boxes.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
-        }
-        #endregion
-
-        #region DCarrierID_RaiseValueChanged
-        private void DCarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-            obj.DCarrierID = DCarrierID.oEntity.CarrierID;
-            obj.Package.CarrierID = DCarrierID.oEntity.CarrierID;
-            obj.Package.CarrierName = DCarrierID.oEntity.Name;
-            BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
-            try
-            {
-                obj.Package.CarrierZoneName = "";
-                EdlDRO.enCarrierZone DCarrierZone = new EdlDRO.enCarrierZone();
-                oBrl.GetCarrierZone(DCarrierZone, obj.DCarrierID, obj.Package.ProvinceID, obj.Package.CityID, "T", obj.Package.LogAgentID);
-                if (DCarrierZone.CarrierZoneID != 0)
-                {
-                    obj.Package.CarrierZoneID = DCarrierZone.CarrierZoneID;
-                    obj.Package.CarrierZoneName = DCarrierZone.Name;
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
         }
         #endregion
 
@@ -417,7 +394,7 @@ namespace AppDRO
                     List<EdlDRO.rpPackage> oCol0 = oBiz.RepShipments(obj.ShipID, 0, 0,
                         DateTime.Now, DateTime.Now, Wpf256.bcApplication._UserLog);
                     var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
-                        ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).
+                        ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
                         ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
                     Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dt0 = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
                     foreach (EdlDRO.rpPackage oEnt in SortedList0)

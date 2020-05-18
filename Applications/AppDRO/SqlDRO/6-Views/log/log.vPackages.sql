@@ -17,7 +17,7 @@ As
 		a.ShipTypeID,ShipTypeName=f.Name,
 		b.DCarrierID,DCarrierName=isnull(g.Name,''),
 		a.EntityName,a.LogAgentID,a.LogAgentName,
-		f.ProvCode,f.ProvinceName,CityName=f.Name,
+		f.ProvinceID,f.ProvCode,f.ProvinceName,CityName=f.Name,
 		a.Address,a.PostalCode,a.AddressNote,
 		a.DeliveryPayment,a.NotDispatch,
 		a.UpdUser,a.UpdDate

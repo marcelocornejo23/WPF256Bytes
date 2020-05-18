@@ -45,7 +45,7 @@ namespace AppDRO
                         List<EdlDRO.rpPackage> oCol0 = oBiz.RepShipments(obj.ShipID, obj.CarrierID, obj.CarrierZoneID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
-                            ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).
+                            ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
                             ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
                         Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dt0 = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
                         foreach (EdlDRO.rpPackage oEnt in SortedList0)
@@ -88,7 +88,7 @@ namespace AppDRO
                         #region PenDispactchs
                         List<EdlDRO.rpPackage> oCol1 = oBiz.RepPenDispatchs(obj.CarrierID, obj.CarrierZoneID,
                             Wpf256.bcApplication._UserLog);
-                        var SortedList1 = oCol1.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).
+                        var SortedList1 = oCol1.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
                             ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
                         Reports.Logistica.dsRepLogistica.dtPenDispatchsDataTable dt1 = new Reports.Logistica.dsRepLogistica.dtPenDispatchsDataTable();
                         foreach (EdlDRO.rpPackage oEnt in SortedList1)

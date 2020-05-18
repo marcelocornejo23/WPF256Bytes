@@ -72,28 +72,6 @@ namespace BrlDRO
         }
         #endregion
 
-        #region GetCarrierZone
-        public void GetCarrierZone(EdlDRO.enCarrierZone oEntity, int CarrierID,
-            int ProvinceID, int CityID, string LogType, int LogAgentID)
-        {
-            DalDRO.daCarriers oDal = new DalDRO.daCarriers();
-            try
-            {
-                DataTable dt = oDal.GetCarrierZone(CarrierID, ProvinceID, CityID, LogType, LogAgentID);
-                if (dt.Rows.Count > 0)
-                {
-                    DataRow dr = dt.Rows[0];
-                    oEntity.CarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierZoneID"]);
-                    oEntity.Name = dr["Name"].ToString().Trim();
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
-
         #region GetCarriersCity
         public List<EdlDRO.enCarrierDestination> GetCarriersCity(int CityID, string UserLog)
         {

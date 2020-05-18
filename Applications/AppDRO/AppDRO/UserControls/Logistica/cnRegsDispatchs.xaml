@@ -66,7 +66,6 @@
                 Key="Transporte:" lblWidth="70"
                 valBinding="true"
                 valWidth="170" cntMargin="565,0,0,0" 
-                RaiseValueChanged="DCarrierID_RaiseValueChanged"
                 Style="{DynamicResource logDCarrierStyle}"/>
 
 

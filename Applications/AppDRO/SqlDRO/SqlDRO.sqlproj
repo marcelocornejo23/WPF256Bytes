@@ -264,6 +264,7 @@
     <None Include="8-Stored Procedures\stt\stt.spRepSProducts.sql" />
     <None Include="8-Stored Procedures\sto\sto.spProductBatchs.sql" />
     <None Include="z-DocsOperativos\33-sal.DispatchNotes.sql" />
+    <None Include="8-Stored Procedures\log\log.spPackages.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
