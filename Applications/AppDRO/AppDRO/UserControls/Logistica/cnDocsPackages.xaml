@@ -51,9 +51,9 @@
             </Grid.RowDefinitions>
             <Grid Grid.Row="0" Background="DimGray">
                 <cc:bcTextBlock Text="     L U G A R  D E  E N T R E G A"
-                    Background="DimGray" Foreground="White" Height="15" 
+                    Background="DimGray" Foreground="White" Height="10" 
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
-                    FontSize="9" FontWeight="Bold"/>
+                    FontSize="7" FontWeight="Bold"/>
             </Grid>
             <cc:ccLblTextBox Grid.Row="1" x:Name="LogAgentName" 
                 Key="Destino:" cntTabOrder="4" 
@@ -108,9 +108,9 @@
             </Grid.RowDefinitions>
             <Grid Grid.Row="0" Background="DimGray">
                 <cc:bcTextBlock Text="     D E S P A C H A D O   P O R"
-                    Background="DimGray" Foreground="White" Height="15" 
+                    Background="DimGray" Foreground="White" Height="10" 
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
-                    FontSize="9" FontWeight="Bold"/>
+                    FontSize="7" FontWeight="Bold"/>
             </Grid>
             <dro:ccCboDispatchCarriers Grid.Row="1" x:Name="CarrierID" 
                 Key="Transporte:" lblWidth="60"
