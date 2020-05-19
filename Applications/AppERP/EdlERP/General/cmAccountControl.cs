@@ -723,7 +723,7 @@ namespace EdlERP.General
         }
         public int DaysVal
         {
-            get { return Convert.ToInt32(((ValDate < PagDate ? PagDate : ValDate) - DocDate).TotalDays); }
+            get { return Convert.ToInt32(((ValDate < PagDate ? (_docval.Contains("TRANSFER") ? ValDate : PagDate) : ValDate) - DocDate).TotalDays); }
         }
         public string DocVal
         {
@@ -751,7 +751,7 @@ namespace EdlERP.General
                 int RetVal = 0;
                 if (DocInv.Substring(0, 2) == "FC" || DocInv.Substring(0, 2) == "ND")
                 {
-                    RetVal = Convert.ToInt32(((ValDate < PagDate ? PagDate : ValDate) - DocDate).TotalDays) - Convert.ToInt32((ExpDate - DocDate).TotalDays);
+                    RetVal = Convert.ToInt32(((ValDate < PagDate ? (_docval.Contains("TRANSFER") ? ValDate : PagDate) : ValDate) - DocDate).TotalDays) - Convert.ToInt32((ExpDate - DocDate).TotalDays);
                 }
                 return RetVal;
             }
@@ -764,7 +764,7 @@ namespace EdlERP.General
                 if (DocInv.Substring(0, 2) == "FC" || DocInv.Substring(0, 2) == "ND")
                 {
                     int plazo = Convert.ToInt32((ExpDate - DocDate).TotalDays);
-                    int pagos = Convert.ToInt32(((ValDate < PagDate ? PagDate : ValDate) - DocDate).TotalDays);
+                    int pagos = Convert.ToInt32(((ValDate < PagDate ? (_docval.Contains("TRANSFER") ? ValDate : PagDate) : ValDate) - DocDate).TotalDays);
                     RetVal = pagos <= plazo ? "" : pagos <= plazo + LimCredDay ? "yellow" : "red";
                 }
                 return RetVal;

@@ -31,4 +31,14 @@
         <Setter Property="flagPath" Value="flag"/>
     </Style>
 
+    <Style x:Key="logPackIDStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="Key" Value="Nº de Envio:"/>
+        <Setter Property="cntKeyQuery" Value="Nº Envio"/>
+        <Setter Property="lblWidth" Value="60"/>
+        <Setter Property="valWidth" Value="65"/>
+        <Setter Property="txtMaxLength" Value="9"/>
+        <Setter Property="txtStringFormatEnabled" Value="#########"/>
+        <Setter Property="txtStringFormatDisabled" Value="000000000;;#########"/>
+    </Style>    
 </ResourceDictionary>

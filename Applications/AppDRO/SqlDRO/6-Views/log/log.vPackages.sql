@@ -14,7 +14,7 @@ As
 		a.ServiceTypeID,ServiceTypeName=c.Name,
 		ServiceCode=case when d.ServiceCode is not null 
 			then d.ServiceCode else c.ServiceCode end,
-		a.ShipTypeID,ShipTypeName=f.Name,
+		a.ShipTypeID,ShipTypeName=e.Name,
 		b.DCarrierID,DCarrierName=isnull(g.Name,''),
 		a.EntityName,a.LogAgentID,a.LogAgentName,
 		f.ProvinceID,f.ProvCode,f.ProvinceName,CityName=f.Name,
