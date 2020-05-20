@@ -374,9 +374,6 @@
     <Compile Include="UserControls\Estadisticas\cnRepsSttSProducts.xaml.cs">
       <DependentUpon>cnRepsSttSProducts.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Logistica\cnCrudPackages.xaml.cs">
-      <DependentUpon>cnCrudPackages.xaml</DependentUpon>
-    </Compile>
     <Compile Include="UserControls\Logistica\cnDocsPackages.xaml.cs">
       <DependentUpon>cnDocsPackages.xaml</DependentUpon>
     </Compile>
@@ -862,10 +859,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Estadisticas\cnRepsSttSProducts.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="UserControls\Logistica\cnCrudPackages.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

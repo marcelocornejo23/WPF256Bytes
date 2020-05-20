@@ -117,6 +117,14 @@ namespace Wpf256
             set { SetValue(cntAllowBtnReportProperty, value); }
         }
 
+        public static DependencyProperty cntPrinterInFormProperty =
+            DependencyProperty.Register("cntPrinterInForm", typeof(bool), typeof(cnChildToolBar), new UIPropertyMetadata(false));
+        public bool cntPrinterInForm
+        {
+            get { return (bool)base.GetValue(cntPrinterInFormProperty); }
+            set { SetValue(cntPrinterInFormProperty, value); }
+        }
+
         public static DependencyProperty cntAllowBtnAuditProperty =
             DependencyProperty.Register("cntAllowBtnAudit", typeof(bool), typeof(cnChildToolBar), new UIPropertyMetadata(false));
         public bool cntAllowBtnAudit

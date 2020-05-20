@@ -10,6 +10,7 @@
              mc:Ignorable="d" cntAllowBtnDelete="True" cntAllowBtnEdit="True"
              cntPrimaryKey="PackID" cntAllowBtnState="True" cntAllowBtnAudit="True"  
              cntQueryOrder="UpdDate Desc, PackID Desc" 
+             cntAllowBtnReport="True" cntPrinterInForm="True"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
         <Grid.RowDefinitions>
@@ -29,6 +30,7 @@
             valBinding="true" cntIsRequired="true" 
             valWidth="242" 
             cntMargin="0,0,0,0"  lblWidth="23"
+            RaiseValueChanged="ShipTypeID_RaiseValueChanged"
             Style="{DynamicResource LbvComboBoxStyle}"/>        
         <cc:ccLblTextBox Grid.Row="0" x:Name="PackID" 
             cntTabOrder="2" valBinding="True"
@@ -62,7 +64,7 @@
             </DataGrid.Columns>
         </cc:ceDataGrid>
 
-        <Grid Grid.Row="2" Margin="0,5,0,5">
+        <Grid Grid.Row="2" Margin="0,5,0,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -119,7 +121,7 @@
                 Style="{DynamicResource genPostalCode2Style}"/>
         </Grid>
 
-        <Grid Grid.Row="3" Margin="0,5,0,5">
+        <Grid Grid.Row="3" Margin="0,5,0,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -173,7 +175,7 @@
                 Style="{DynamicResource LbvTextBoxStyle}"/>
         </Grid>
 
-        <Grid Grid.Row="4" Margin="0,5,0,5">
+        <Grid Grid.Row="4" Margin="0,5,0,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -185,7 +187,7 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="7" FontWeight="Bold"/>
             </Grid>
-            <cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrinterLab" 
+            <cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrnTrayName" 
                 Key="Impresora:" cboParameter="ETIQDESP"
                 valBinding="True" lbl1Width="60"
                 valWidth="210" cntMargin="10,5,10,0"

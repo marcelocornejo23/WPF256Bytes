@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace EdlDRO
 {
     #region cmPackage
-    public class cmPackage : Edl256.cmCRUD
+    public class cmPackage : Edl256.cmDocs
     {
         #region Fields
         private int _packid;
@@ -33,8 +33,6 @@ namespace EdlDRO
         private bool? _notdispatch;
         private int _coldtype;
         private bool? _largevolume;
-        private string _note="";
-        private string _state="";
         private int _reentry;
         #endregion
 
@@ -154,16 +152,6 @@ namespace EdlDRO
         {
             get { return _largevolume; }
             set { _largevolume = value; RaisePropertyChanged("LargeVolume"); }
-        }
-        public string Note
-        {
-            get { return _note; }
-            set { _note = value; RaisePropertyChanged("Note"); }
-        }
-        public string State
-        {
-            get { return _state; }
-            set { _state = value; RaisePropertyChanged("State"); }
         }
         public int ReEntry
         {

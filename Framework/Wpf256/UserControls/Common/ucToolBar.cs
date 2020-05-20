@@ -174,7 +174,7 @@ namespace Wpf256
                         break;
                     case "tbReport":
                     case "tbRepDoc":
-                        tbBtn.Visibility = btnVisibilityReport;
+                        tbBtn.Visibility = cnChild.cntPrinterInForm ? Visibility.Collapsed : btnVisibilityReport;
                         break;
                     case "tbRepDocOther":
                         if (cnChild._IsPrintOtherDocs)
@@ -184,18 +184,19 @@ namespace Wpf256
                         break;
                     case "tbPrinter":
                         tbBtn.Visibility = btnVisibilityReport;
+                        Visibility prnVisibility = cnChild.cntPrinterInForm ? Visibility.Collapsed : btnVisibilityReport;
                         foreach (CustomControls.ccCboPrinterTrays cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterTrays>(this))
                         {
-                            if (cbo.Name == "PrnTrayName") cbo.Visibility = btnVisibilityReport;
+                            if (cbo.Name == "PrnTrayName") cbo.Visibility = prnVisibility;
                         }
                         foreach (CustomControls.ccCboPrinterCops cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterCops>(this))
                         {
-                            if (cbo.Name == "PrnDocCopie") cbo.Visibility = btnVisibilityReport;
+                            if (cbo.Name == "PrnDocCopie") cbo.Visibility = prnVisibility;
                         }
                         foreach (Separator sep in ControlsHelper.FindVisualChildren<Separator>(this))
                         {
                             if (sep.Name == "SepPrn") sep.Visibility = btnVisibilityReport;
-                            if (sep.Name == "SepAttachment") sep.Visibility = btnVisibilityAttachment;
+                            if (sep.Name == "SepAttachment") sep.Visibility = prnVisibility;
                         }
                         break;
                     case "tbContact":
@@ -308,22 +309,37 @@ namespace Wpf256
                         bool enabled = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Init
                             || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0);
                         btnEnabled = FormAction == Wpf256.Forms.Action.Insert ? false : enabled;
-                        foreach (CustomControls.ccCboPrinterTrays cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterTrays>(this))
+                        if (!cnChild.cntPrinterInForm)
                         {
-                            if (cbo.Name == "PrnTrayName")
+                            foreach (CustomControls.ccCboPrinterTrays cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterTrays>(this))
                             {
-                                cbo.IsEnabled = enabled;
-                                CustomControls.bcComboMul val = cbo.Template.FindName("cbo", cbo) as CustomControls.bcComboMul;
-                                val.SelectedIndex = enabled ? cbo.Index : -1;
+                                if (cbo.Name == "PrnTrayName")
+                                {
+                                    cbo.IsEnabled = enabled;
+                                    CustomControls.bcComboMul val = cbo.Template.FindName("cbo", cbo) as CustomControls.bcComboMul;
+                                    val.SelectedIndex = enabled ? cbo.Index : -1;
+                                }
+                            }
+                            foreach (CustomControls.ccCboPrinterCops cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterCops>(this))
+                            {
+                                if (cbo.Name == "PrnDocCopie")
+                                {
+                                    cbo.IsEnabled = enabled;
+                                    CustomControls.bcComboBox val = cbo.Template.FindName("cbo", cbo) as CustomControls.bcComboBox;
+                                    val.SelectedIndex = enabled ? cbo.Index : -1;
+                                }
                             }
                         }
-                        foreach (CustomControls.ccCboPrinterCops cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterCops>(this))
+                        else
                         {
-                            if (cbo.Name == "PrnDocCopie")
+                            foreach (CustomControls.ccCboPrinterTrays cbo in ControlsHelper.FindVisualChildren<CustomControls.ccCboPrinterTrays>(cnChild))
                             {
-                                cbo.IsEnabled = enabled;
-                                CustomControls.bcComboBox val = cbo.Template.FindName("cbo", cbo) as CustomControls.bcComboBox;
-                                val.SelectedIndex = enabled ? cbo.Index : -1;
+                                if (cbo.Name == "PrnTrayName")
+                                {
+                                    cbo.IsEnabled = enabled;
+                                    CustomControls.bcComboMul val = cbo.Template.FindName("cbo", cbo) as CustomControls.bcComboMul;
+                                    val.SelectedIndex = enabled ? cbo.Index : -1;
+                                }
                             }
                         }
                         break;
