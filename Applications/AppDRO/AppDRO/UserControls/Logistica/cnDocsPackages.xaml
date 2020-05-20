@@ -37,7 +37,7 @@
             Style="{DynamicResource logPackIDStyle}"/>
 
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="1"
-            Width="365" Height="60" Margin="25,0,10,0"
+            Width="365" Height="60" Margin="25,0,10,5"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <cc:dgTemplateColumn Header="NUMERO" Width="70">
@@ -75,9 +75,9 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <Grid Grid.Row="0" Background="DimGray">
+            <Grid Grid.Row="0" Background="LightGray">
                 <cc:bcTextBlock Text="     L U G A R  D E  E N T R E G A"
-                    Background="DimGray" Foreground="White" Height="10" 
+                    Background="LightGray" Foreground="White" Height="10" 
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="7" FontWeight="Bold"/>
             </Grid>
@@ -132,19 +132,66 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <Grid Grid.Row="0" Background="DimGray">
+            <Grid Grid.Row="0" Background="LightGray">
                 <cc:bcTextBlock Text="     D E S P A C H A D O   P O R"
-                    Background="DimGray" Foreground="White" Height="10" 
+                    Background="LightGray" Foreground="White" Height="10" 
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="7" FontWeight="Bold"/>
             </Grid>
             <dro:ccCboDispatchCarriers Grid.Row="1" x:Name="CarrierID" 
                 Key="Transporte:" lblWidth="60"
                 valBinding="true" cntIsRequired="true"
-                valWidth="210" cntMargin="10,5,10,0" 
+                valWidth="175" cntMargin="10,5,10,0" 
                 Style="{DynamicResource logDCarrierStyle}"/>
+            <dro:ccCboColdTypes Grid.Row="1" x:Name="ColdType" 
+                Key="Frio:" 
+                lblWidth="35" cntMargin="275,0,0,0"
+                valBinding="true" valWidth="80"
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboPriority Grid.Row="2" x:Name="Priority" 
+                valBinding="true" cntIsReadOnly="False"
+                cntIsRequired="True" lblWidth="60"
+                cntMargin="10,0,10,0" Key="Prioridad:"  
+                Style="{DynamicResource genPriorityStyle}"/>
+            <cc:ccLblCheckBox Grid.Row="2" x:Name="Urgent" 
+                Key="Urgente:" valBinding="True" 
+                cntMargin="95,0,0,0" lblWidth="70"    
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Row="2" x:Name="LargeVolume" 
+                Key="Gran Volumen:" valBinding="True" 
+                cntMargin="190,0,0,0" lblWidth="75"    
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Row="2" x:Name="DeliveryPayment" 
+                Key="Contrareembolso:" valBinding="True" 
+                cntMargin="290,0,0,0" lblWidth="85"    
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblTextBox Grid.Row="3" x:Name="Note" 
+                Key="Obs:" cntTabOrder="4" 
+                valWidth="320" lblWidth="60"
+                valBinding="True" txtCharacterCasing="Upper"
+                cntMargin="10,0,10,0"
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+        </Grid>
+
+        <Grid Grid.Row="4" Margin="0,5,0,5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Background="LightGray">
+                <cc:bcTextBlock Text="     E T I Q U E T A S"
+                    Background="LightGray" Foreground="White" Height="10" 
+                    HorizontalAlignment="Left" VerticalAlignment="Top" 
+                    FontSize="7" FontWeight="Bold"/>
+            </Grid>
+            <cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrinterLab" 
+                Key="Impresora:" cboParameter="ETIQDESP"
+                valBinding="True" lbl1Width="60"
+                valWidth="210" cntMargin="10,5,10,0"
+                Style="{DynamicResource wpfPrinterTrayStyle}"/>
             <cc:ccLblSpinner Grid.Row="1" x:Name="Boxes" 
-                Key="Bultos:" cntTabOrder="5" 
+                Key="Bultos:"
                 cntMargin="305,5,0,0"
                 valBinding="true" lblWidth="35" 
                 valWidth="30" txtMaxLength="3"
@@ -152,42 +199,6 @@
                 txtStringFormatDisabled="000;;###"
                 cntIsRequired="true"                         
                 Style="{DynamicResource LbvSpinnerStyle}"/>
-            <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
-                Key="Obs:" cntTabOrder="4" 
-                valWidth="320" lblWidth="60"
-                valBinding="True" txtCharacterCasing="Upper"
-                cntMargin="10,0,10,0"
-                Style="{DynamicResource LbvTextBoxStyle}"/>            
-            <dro:ccCboColdTypes Grid.Row="3" x:Name="ColdType" 
-                Key="Cadena Frio:" 
-                lblWidth="60" cntMargin="10,0,0,0"
-                valBinding="true" valWidth="80"
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="3" x:Name="DeliveryPayment" 
-                Key="Contrareembolso:" 
-                valBinding="True" 
-                cntMargin="170,0,0,0" lblWidth="90"    
-                Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="3" x:Name="LargeVolume" 
-                Key="Gran Volumen:" 
-                valBinding="True" 
-                cntMargin="295,0,0,0" lblWidth="80"    
-                Style="{DynamicResource LblCheckBoxStyle}"/>            
-            <erp:ccCboPriority Grid.Row="4" x:Name="Priority" 
-                valBinding="true"
-                cntIsRequired="True" lblWidth="60"
-                cntMargin="10,0,10,0" Key="Prioridad:"  
-                Style="{DynamicResource genPriorityStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="4" x:Name="NotDispatch" 
-                Key="Retirado:" lblWidth="60"   
-                valBinding="True" 
-                cntMargin="130,0,0,0" 
-                Style="{DynamicResource LblCheckBoxStyle}"/>            
-            <cc:ccLblTextBox Grid.Row="4" x:Name="ServiceCode" 
-                Key="Operativa:" lblWidth="70"
-                cntMargin="220,0,0,0"   
-                valWidth="100" valBinding="True"      
-                Style="{DynamicResource LbvTextBoxStyle}"/>
         </Grid>
     </Grid>
 </ui:cnDocs>
