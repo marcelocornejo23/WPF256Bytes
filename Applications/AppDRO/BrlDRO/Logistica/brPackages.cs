@@ -94,7 +94,7 @@ namespace BrlDRO
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
-                    oEntity.State = dr["State"].ToString().Trim();
+                    oEntity.StdID = dr["StdID"].ToString().Trim();
                     oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBoolean(dr["DeliveryPayment"]);
                     oEntity.NotDispatch = Bdl256.fnHelper.ConvertToBoolean(dr["NoteDispatch"]);
                     oEntity.LargeVolume = Bdl256.fnHelper.ConvertToBool(dr["LargeVolume"]);
