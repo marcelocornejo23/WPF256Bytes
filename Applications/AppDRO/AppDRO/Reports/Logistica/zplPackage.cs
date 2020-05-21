@@ -25,7 +25,7 @@ namespace AppDRO.Reports.Logistica
                 RetVal += " ^ LT0";     // label top, margen superior=0
                 RetVal += "^LL600";     // label length, 6cm
                 // datos
-                EdlDRO.rpPackage obj = (EdlDRO.rpPackage)Label;
+                EdlDRO.cmPackage obj = (EdlDRO.cmPackage)Label;
                 string sBultos = Edl256.Helper.StrZero(CopNum, 3) + "/" + Edl256.Helper.StrZero(obj.Boxes, 3);
                 string sBarCode = obj.PackCode + Edl256.Helper.StrZero(CopNum, 3);
                 string sPrioridad = Edl256.Helper.StrZero(obj.Priority, 1);

@@ -162,10 +162,12 @@ namespace EdlDRO
 
         #region Other
         public bool CarrierDeliveryPayment;
-        public bool CarrierLargeVolume;
+        public bool CarrierLargeVolumes;
+        public bool CarrierSignDispatchNotes;
         public bool Urgent;
         public string ServiceTypeName="";
         public string ServiceCode="";
+        public string Docs = "";
         public string PackCode
         {
             get
@@ -703,7 +705,6 @@ namespace EdlDRO
         public DateTime ShipDate;
         public string ProvinceName;
         public int RouteOrd;
-        public string Docs="";
         public int DocsCount;
         public int DPersonID;
         public string DPersonName;

@@ -106,7 +106,8 @@ Begin
 			case when a.AddressFloor=0 then '' else ' Piso '+
 			Right('00'+Convert(varchar(2),a.AddressFloor),2) end,
 			a.CityID,a.PostalCode,
-			CityName=isnull(b.Name,''),ProvCode=isnull(b.provcode,'')
+			CityName=isnull(b.Name,''),ProvCode=isnull(b.provcode,''),
+			a.DeliveryPayment,a.LargeVolumes,a.SignDispatchNotes,a.PickupRequest
 			From [log].[Carriers] a
 			Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 			Left Outer Join [log].[Carriers] c On a.DCarrierID=c.CarrierID

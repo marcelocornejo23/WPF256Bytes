@@ -137,7 +137,7 @@ namespace EdlDRO
         #endregion
 
         #region Packages
-        public rpPackage Package = new rpPackage();
+        public cmPackage Package = new cmPackage();
         public Edl256.FullObservableCollection<dgPackage> PackagesDetail = new Edl256.FullObservableCollection<dgPackage>();
         public Edl256.FullObservableCollection<dgPackCod> PackagesBoxCod = new Edl256.FullObservableCollection<dgPackCod>();
         public Edl256.FullObservableCollection<dgPackRen> PackagesReEnt = new Edl256.FullObservableCollection<dgPackRen>();

@@ -28,6 +28,7 @@ namespace AppDRO
             Wpf256.InpcHelper.ResetProperties(def);
             def.ShipTypeID = 5;
             _oDefContext = def;
+            _oNewContext = def;
             _oEntContext = new EdlDRO.cmPackage();
             _oBrl = new BrlERP.Acreedores.brDocsInvDes();
             InitializeComponent();
@@ -37,10 +38,11 @@ namespace AppDRO
         #region ShipTypeID
         private void ShipTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
+            EdlDRO.cmPackage obj = (EdlDRO.cmPackage)_oEntContext;
+            dtgDetail.Visibility = obj.ShipTypeID == 5 || obj.ShipTypeID == 0 ? Visibility.Collapsed : Visibility.Visible;
+            btnSearch.Visibility = obj.ShipTypeID == 5 || obj.ShipTypeID == 0 ? Visibility.Collapsed : Visibility.Visible;
             if (ShipTypeID.IsEnabled)
             {
-                EdlDRO.cmPackage obj = (EdlDRO.cmPackage)_oEntContext;
-                dtgDetail.Visibility = obj.ShipTypeID == 5 ? Visibility.Collapsed : Visibility.Visible;
                 bool enabled = obj.ShipTypeID == 5 ? true : false;
                 LogAgentName.IsEnabled = enabled;
                 EntityName.IsEnabled = enabled;
@@ -52,20 +54,41 @@ namespace AppDRO
                 LargeVolumes.IsEnabled = enabled;
                 ColdType.IsEnabled = enabled;
                 Priority.IsEnabled = enabled;
+                btnSearch.IsEnabled = enabled;
             }
+        }
+        #endregion
+
+        #region btnSearch
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+        #endregion
+
+        #region CityID
+        private void CityID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            int a = 1;
         }
         #endregion
 
         #region CarrierID
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-
+            EdlDRO.cmPackage obj = (EdlDRO.cmPackage)_oEntContext;
+            obj.CarrierDeliveryPayment = CarrierID.oEntity.DeliveryPayment;
+            obj.CarrierLargeVolumes = CarrierID.oEntity.LargeVolumes;
+            obj.CarrierSignDispatchNotes = CarrierID.oEntity.SignDispatchNotes;
         }
         #endregion
+
+        #region ItemPrint
         public override void ItemPrint(bool Preview, string OtherDocs = null)
         {
             int a = 1;
         }
+        #endregion
         public override void Debug()
         {
             EdlDRO.cmPackage obj = (EdlDRO.cmPackage)_oEntContext;
