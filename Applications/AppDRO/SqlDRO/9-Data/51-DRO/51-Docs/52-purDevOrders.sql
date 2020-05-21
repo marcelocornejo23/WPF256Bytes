@@ -3,7 +3,7 @@ GO
 Set Identity_Insert pur.DevOrders On
 Insert Into pur.DevOrders 
 	(DocID,StockID,DocDate,SupplierID,DOrdTypeID,EventTypeID,DocCauseID,SignDispatchNotes,
-		DeliveryPayment,Priority,NotDispatch,ColdType,LargeVolume,FixCarrier,CarrierID,IngDoc,IngID,
+		DeliveryPayment,Priority,NotDispatch,ColdType,LargeVolumes,FixCarrier,CarrierID,IngDoc,IngID,
 		Note,State,SttCauseID,SttNote,UpdUser,UpdDate,CreUser,CreDate)
 	Select a.DocNo,a.StockID,a.DocDate,a.SupplierID,
 		DOrdTypeID=case when a.DOrdTypeID=0 then 3 else a.DOrdTypeID end,

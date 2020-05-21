@@ -12,7 +12,7 @@ Set Identity_Insert sal.WorkOrders On
 Insert Into sal.WorkOrders
 	(WorkID,CustomerID,InvTypeID,FacTypeID,LogAgentID,PrepType,Fragile,
 		ShipTypeID,SignDispatchNotes,DeliveryPayment,Priority,NotDispatch,
-		ColdType,LargeVolume,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
+		ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 		ResID,ResUser,ResDate,PrnID,PrnUser,PrnDate,PreUser,PreDate,
 		UpdUser,UpdDate,CreUser,CreDate)
 	Select WorkID=a.jobid,a.CustomerID,InvTypeID=a.invtype,FacTypeID=a.InvType,

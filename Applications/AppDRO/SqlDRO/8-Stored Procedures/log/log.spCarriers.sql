@@ -111,7 +111,7 @@ Begin
 			Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 			Left Outer Join [log].[Carriers] c On a.DCarrierID=c.CarrierID
 			Where (@Filter=0 or a.CarrierID in (Select CarrierID From [log].[Packages]
-				Where State=' ' Group By CarrierID))
+				Where StdID=' ' Group By CarrierID))
 				and a.Enabled=1
 	End Try
 	Begin Catch

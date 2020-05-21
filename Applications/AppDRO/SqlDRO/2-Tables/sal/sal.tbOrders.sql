@@ -60,7 +60,7 @@ CREATE TABLE [sal].[Orders](
 	[Priority] [tinyint] NOT NULL,
 	[NotDispatch] [bit] NOT NULL DEFAULT(0),
 	[ColdType] [gen].[ColdType] NOT NULL DEFAULT(1),
-	[LargeVolume] [bit] NOT NULL DEFAULT(0),
+	[LargeVolumes] [bit] NOT NULL DEFAULT(0),
 	[FixCarrier] [bit] NOT NULL DEFAULT(0),
 	[CarrierID] [log].[CarrierID] NOT NULL,
 	[PrepType] [gen].[PrepType] NOT NULL,

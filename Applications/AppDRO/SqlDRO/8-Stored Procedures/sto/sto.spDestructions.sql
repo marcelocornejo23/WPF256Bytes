@@ -140,17 +140,17 @@ Begin
 			Insert Into [sto].[Destructions]
 				(DocLet,DocPto,DocNum,StockID,WareHID,DocDate,SupplierID,EventTypeID,
 					LogAgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
-					ColdType,LargeVolume,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
+					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 					Cai,CaiExp,Note,CreUser)
 				Select DocLet,DocPto,DocNum,StockID,WareHID,DocDate,SupplierID,EventTypeID,
 					LogAgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
-					ColdType,LargeVolume,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
+					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 					Cai,CaiExp,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocLet char(1),DocPto int,DocNum int,StockID int,WareHID int,
 						DocDate smalldatetime,SupplierID int,EventTypeID int,LogAgentID int,
 						ShipTypeID int,SignDispatchNotes bit,Priority int,NotDispatch bit,
-						ColdType int,LargeVolume bit,FixCarrier bit,CarrierID int,
+						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
 						PackID int,ShipID int,ShipDate datetime,Cai char(14),CaiExp date,
 						Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())								

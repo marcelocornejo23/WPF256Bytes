@@ -265,6 +265,7 @@
     <None Include="8-Stored Procedures\sto\sto.spProductBatchs.sql" />
     <None Include="z-DocsOperativos\33-sal.DispatchNotes.sql" />
     <None Include="8-Stored Procedures\log\log.spPackages.sql" />
+    <None Include="9-Data\99-Data\82-logTest2.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -708,7 +709,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="7-Functions\log\log.fnGetShipDocs.sql" />
-    <None Include="9-Data\99-Data\82-logTest2.sql" />
+    <None Include="9-Data\99-Data\83-logTest3.sql" />
     <None Include="6-Views\pur\pur.vQouteRequests.sql" />
     <None Include="8-Stored Procedures\pur\pur.spQuoteRequests.sql" />
     <None Include="2-Tables\snt\snt.tbEventGroups.sql" />

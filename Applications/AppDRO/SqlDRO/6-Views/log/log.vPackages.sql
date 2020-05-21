@@ -8,8 +8,8 @@ As
 	--	Right('000000000'+Convert(varchar(9),a.PackID),9)+
 	--	Right('000'+Convert(varchar(3),a.Boxes),3),
 	Select
-		a.PackID,a.Boxes,a.BoxGeneric,a.Note,a.State,a.ReEntry,
-		a.ColdType,a.LargeVolume,a.Priority,c.Urgent,
+		a.PackID,a.Boxes,a.BoxGeneric,a.Note,a.StdID,a.ReEntry,
+		a.ColdType,a.LargeVolumes,a.Priority,c.Urgent,
 		a.CarrierID,CarrierName=b.Name,
 		a.ServiceTypeID,ServiceTypeName=c.Name,
 		ServiceCode=case when d.ServiceCode is not null 

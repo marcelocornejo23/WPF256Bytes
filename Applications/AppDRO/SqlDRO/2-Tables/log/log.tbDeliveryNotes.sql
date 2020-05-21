@@ -52,7 +52,7 @@ CREATE TABLE [log].[DeliveryNotes](
 	[Priority] [tinyint] NOT NULL,
 	[NotDispatch] [bit] NOT NULL,
 	[ColdType] [gen].[ColdType] NOT NULL DEFAULT(1),
-	[LargeVolume] [bit] NOT NULL DEFAULT(0),
+	[LargeVolumes] [bit] NOT NULL DEFAULT(0),
 	[FixCarrier] [bit] NOT NULL,
 	[CarrierID] [log].[CarrierID] NOT NULL,
 	[PackID] [log].[PackID] NOT NULL DEFAULT(0),

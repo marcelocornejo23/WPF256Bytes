@@ -20,7 +20,7 @@ As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [log].[PreShipments]
+		Delete From [log].[Shipments]
 			Where PackID In (Select PackID From Deleted Where ShipTypeID=9)
 	End Try
 	Begin Catch
@@ -159,7 +159,7 @@ Begin
 	Begin Try
 		If Update(ShipID)
 			Update [log].[Packages]
-				Set State=case when z.BoxDes=0 then ' ' when z.BoxDes=y.Boxes then 'X'
+				Set StdID=case when z.BoxDes=0 then ' ' when z.BoxDes=y.Boxes then 'X'
 					else 'P' end
 				From [log].[Packages] y,
 				(Select a.PackID,BoxDes=sum(case when b.ShipID=0 then 0 else 1 end)

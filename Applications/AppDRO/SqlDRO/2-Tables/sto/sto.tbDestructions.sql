@@ -44,7 +44,7 @@ CREATE TABLE [sto].[Destructions](
 	[Priority] [tinyint] NOT NULL,
 	[NotDispatch] [bit] NOT NULL,
 	[ColdType] [gen].[ColdType] NOT NULL,
-	[LargeVolume] [bit] NOT NULL,
+	[LargeVolumes] [bit] NOT NULL,
 	[FixCarrier] [bit] NOT NULL,
 	[CarrierID] [log].[CarrierID] NOT NULL,
 	[PackID] [log].[PackID] NOT NULL DEFAULT(0),

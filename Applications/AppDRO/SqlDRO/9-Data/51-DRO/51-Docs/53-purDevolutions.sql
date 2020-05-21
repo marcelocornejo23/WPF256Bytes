@@ -4,7 +4,7 @@ Set Identity_Insert pur.Devolutions On
 Insert Into pur.Devolutions
 	(DocID,StockID,DocPto,DocNum,DocDate,SupplierID,EventTypeID,LogAgentID,
 		SignDispatchNotes,DeliveryPayment,Priority,NotDispatch,ColdType,
-		LargeVolume,FixCarrier,CarrierID,PackID,ShipID,Note,State,
+		LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,Note,State,
 		SttCauseID,SttNote,UpdUser,UpdDate,CreUser,CreDate)
 	Select DocID=a.DocNo,a.StockID,DocPto=0,DocNum=0,a.DocDate,a.SupplierID,
 		EventTypeID=b.EventCode,a.LogAgentID,SignDispatchNotes=0,DeliveryPayment=0,

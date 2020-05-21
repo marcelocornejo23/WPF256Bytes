@@ -48,7 +48,7 @@ Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 	c.ShipTypeID,c.PackID,c.UpdDate,
 	c.LogAgentID,c.LogAgentName,c.EntityName,
 	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
-	c.ColdType,c.Priority,c.DeliveryPayment,c.LargeVolume,
+	c.ColdType,c.Priority,c.DeliveryPayment,c.LargeVolumes,
 	c.NotDispatch,c.ServiceCode,c.ServiceTypeName,
 	c.ReEntry,Boxes=count(b.PackCode)
 	From [log].[Shipments] a
@@ -60,7 +60,7 @@ Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 		c.CarrierID,c.CarrierName,d.Name,c.ReEntry,
 		c.LogAgentID,c.LogAgentName,c.EntityName,
 		c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
-		c.ColdType,c.Priority,c.DeliveryPayment,c.LargeVolume,
+		c.ColdType,c.Priority,c.DeliveryPayment,c.LargeVolumes,
 		c.NotDispatch,c.ServiceCode,c.ServiceTypeName
 GO
 

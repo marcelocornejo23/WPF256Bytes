@@ -4,15 +4,15 @@ GO
 
 Create View [sal].[vWorkOrdersPen]
 As
-	Select a.WorkID,a.FacTypeID,FacTypeName=isnull(d.Name,''),
-		d.NoteDoc,d.RemCopies,d.RemCopDif,d.InvCopies,d.InvCopDif,
-		a.InvTypeID,InvTypeName=ISNULL(i.Name,''),d.StockID,d.DocTypeID,
+	Select a.WorkID,a.FacTypeID,FacTypeName=isnull(d.Name,''),a.FacItemID,
+		l.NoteDoc,l.RemCopies,l.RemCopDif,l.InvCopies,l.InvCopDif,
+		a.InvTypeID,InvTypeName=ISNULL(i.Name,''),b.StockID,l.DocTypeID,
 		a.CustomerID,CustomerName=e.name,CusCityName=e.CityName,CusAddress=e.addressstreet,
 			CusPostalCode=e.postalcode,CusCuit=e.cuit,CusIvaName=e.ivaname,
 		a.LogAgentID,LogAgentName=f.name,LogCityName=f.CityName,LogAddress=f.addressstreet,
 			LogPostalCode=f.postalcode,LogCuit=e.cuit,LogGln=e.Gln,
 		a.Priority,a.ColdType,a.ShipTypeID,a.CarrierID,CarrierName=ISNULL(g.Name,''),
-		a.Fragile,a.SignDispatchNotes,a.DeliveryPayment,a.NotDispatch,a.LargeVolume,
+		a.Fragile,a.SignDispatchNotes,a.DeliveryPayment,a.NotDispatch,a.LargeVolumes,
 		a.PrepType,a.PreDate,a.PreUser,b.DocID,
 		c.ProductID,QtyOrd=c.QtyRes,c.ExpDate,c.DecPrice,
 		ProductName=h.Name,Detail=h.Detail,c.UnitPrice,c.Disc1,c.Disc2,
@@ -27,8 +27,12 @@ As
 	Left Outer Join [pro].[Products] h On c.ProductID=h.ProductID
 	Left Outer Join [sal].[InvTypes] i On a.InvTypeID=i.InvTypeID
 	Left Outer Join [pro].[ConservationTemps] j On h.CTempID=j.CTempID
+	Left Outer Join [sal].[FacTypesEnt] k On a.FacTypeID=k.FacTypeID
+		and a.FacItemID=k.FacItemID
+	Left Outer Join [sal].[FacDocuments] l On k.FacDocID=l.FacDocID
 	Where a.UpdUser=''
 GO
+
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetWorkOrders]') AND type in (N'P', N'PC'))

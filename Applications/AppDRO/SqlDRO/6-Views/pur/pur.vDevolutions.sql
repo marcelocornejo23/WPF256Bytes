@@ -17,7 +17,7 @@ As
 		a.eventtypeid,a.logagentid,
 		a.doclet,a.docpto,a.docnum,a.cai,a.caiexp,
 		a.shiptypeid,a.signdispatchnotes,a.deliverypayment,
-		a.priority,a.notdispatch,a.coldtype,a.largevolume,
+		a.priority,a.notdispatch,a.coldtype,a.LargeVolumes,
 		a.fixcarrier,a.carrierid,a.packid,a.shipid,a.shipdate,
 		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.upduser,a.upddate,a.creuser,a.credate

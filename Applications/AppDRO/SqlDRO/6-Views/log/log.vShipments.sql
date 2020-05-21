@@ -23,7 +23,7 @@ Select a.ShipID,ShipDate=a.UpdDate,
 	c.NotDispatch,c.LogAgentName,c.EntityName,c.ReEntry,
 	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
 	c.AddressNote,c.Note,b.Boxes,c.ColdType,c.Urgent,c.Priority,
-	c.DeliveryPayment,c.LargeVolume,c.ServiceTypeName,c.ServiceCode,
+	c.DeliveryPayment,c.LargeVolumes,c.ServiceTypeName,c.ServiceCode,
 	RouteOrd=ISNULL(e.RouteOrd,0)
 	From [log].[Shipments] a
 	Left Outer Join [log].[vShipmentsDetail] b On a.ShipID=b.ShipID
