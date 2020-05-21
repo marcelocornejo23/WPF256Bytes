@@ -116,20 +116,19 @@ namespace AppDRO
                                 bool ColdType1 = false;
                                 bool ColdType2 = false;
                                 bool ColdType3 = false;
-                                bool LargeVolume = false;
+                                bool LargeVolumes = false;
                                 int Priority = 9;
                                 for (int i = 0; i < obj.PackagesDetail.Count; i++)
                                 {
                                     if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
                                         RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
-                                    if (obj.PackagesDetail[i].LargeVolume) LargeVolume = true;
-                                    if (obj.PackagesDetail[i].ColdType == 1) ColdType1 = true;
+                                    if (obj.PackagesDetail[i].LargeVolumes) ColdType1 = true;
                                     if (obj.PackagesDetail[i].ColdType == 2) ColdType2 = true;
                                     if (obj.PackagesDetail[i].ColdType == 3) ColdType3 = true;
                                     if (obj.PackagesDetail[i].Priority > Priority) Priority = obj.PackagesDetail[i].Priority;
                                 }
                                 obj.Package.ColdType = ColdType3 || (ColdType1 & ColdType2) ? 3 : ColdType2 ? 2 : 1;
-                                obj.Package.LargeVolume = LargeVolume;
+                                obj.Package.LargeVolumes = LargeVolumes;
                                 obj.Package.Priority = Priority;
                                 obj.Package.Urgent = Priority == 1 ? true : false;
                                 BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
@@ -415,7 +414,7 @@ namespace AppDRO
                             oEnt.ShipPriority,
                             oEnt.ColdTypeName,
                             Wpf256.BaseHelper.BoolToString((bool)oEnt.DeliveryPayment),
-                            Wpf256.BaseHelper.BoolToString((bool)oEnt.LargeVolume),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.LargeVolumes),
                             Wpf256.BaseHelper.BoolToString((bool)oEnt.NotDispatch),
                             oEnt.ReEntry,
                             oEnt.Boxes,

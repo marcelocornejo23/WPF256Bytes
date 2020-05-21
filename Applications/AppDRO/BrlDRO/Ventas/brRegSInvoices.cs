@@ -69,7 +69,7 @@ namespace BrlDRO
                         oWorkOrder.SignDispatchNotes = Bdl256.fnHelper.ConvertToBool(dr["SignDispatchNotes"]);
                         oWorkOrder.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
                         oWorkOrder.NotDispatch = Bdl256.fnHelper.ConvertToBool(dr["NotDispatch"]);
-                        oWorkOrder.LargeVolume = Bdl256.fnHelper.ConvertToBool(dr["LargeVolume"]);
+                        oWorkOrder.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
                         oWorkOrder.PreType = Bdl256.fnHelper.ConvertToInt32(dr["PrepType"]);
                         oWorkOrder.PreDate = Bdl256.fnHelper.ConvertToDateTime(dr["PreDate"]);
                         oWorkOrder.PreUser = dr["PreUser"].ToString().Trim();
@@ -116,7 +116,7 @@ namespace BrlDRO
                         oOrder.SignDispatchNotes = Bdl256.fnHelper.ConvertToBool(dr["SignDispatchNotes"]);
                         oOrder.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
                         oOrder.NotDispatch = Bdl256.fnHelper.ConvertToBool(dr["NotDispatch"]);
-                        oOrder.LargeVolume = Bdl256.fnHelper.ConvertToBool(dr["LargeVolume"]);
+                        oOrder.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
                     }
                     EdlDRO.Ventas.dgOrderDetail oOrdDetail = new EdlDRO.Ventas.dgOrderDetail();
                     oOrdDetail.DocID= Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);

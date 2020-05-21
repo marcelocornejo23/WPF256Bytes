@@ -47,7 +47,7 @@ namespace BrlDRO
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
                     oEntity.NotDispatch = Bdl256.fnHelper.ConvertToBool(dr["NotDispatch"]);
                     oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
-                    oEntity.LargeVolume = Bdl256.fnHelper.ConvertToBool(dr["LargeVolume"]);
+                    oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
                     oEntity.FixCarrier = Bdl256.fnHelper.ConvertToBool(dr["FixCarrier"]);
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);

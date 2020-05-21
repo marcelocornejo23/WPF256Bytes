@@ -36,7 +36,7 @@ namespace EdlDRO.Ventas
         private bool _signdispatchnotes;
         private bool _deliverypayment;
         private bool _notdispatch;
-        private bool _largevolume;
+        private bool _largevolumes;
         private int _carrierid;
         private int _packid;
         private string _preuser;
@@ -117,10 +117,10 @@ namespace EdlDRO.Ventas
             get { return _notdispatch; }
             set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
         }
-        public bool LargeVolume
+        public bool LargeVolumes
         {
-            get { return _largevolume; }
-            set { _largevolume = value; RaisePropertyChanged("LargeVolume"); }
+            get { return _largevolumes; }
+            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
         }
         public int CarrierID
         {

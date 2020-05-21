@@ -32,7 +32,7 @@ namespace EdlDRO
         private bool? _deliverypayment;
         private bool? _notdispatch;
         private int _coldtype;
-        private bool? _largevolume;
+        private bool? _largevolumes;
         private int _reentry;
         #endregion
 
@@ -148,10 +148,10 @@ namespace EdlDRO
             get { return _coldtype; }
             set { _coldtype = value; RaisePropertyChanged("ColdType"); }
         }
-        public bool? LargeVolume
+        public bool? LargeVolumes
         {
-            get { return _largevolume; }
-            set { _largevolume = value; RaisePropertyChanged("LargeVolume"); }
+            get { return _largevolumes; }
+            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
         }
         public int ReEntry
         {
@@ -160,7 +160,9 @@ namespace EdlDRO
         }
         #endregion
 
-        #region Others
+        #region Other
+        public bool CarrierDeliveryPayment;
+        public bool CarrierLargeVolume;
         public bool Urgent;
         public string ServiceTypeName="";
         public string ServiceCode="";
@@ -272,7 +274,7 @@ namespace EdlDRO
         private int _priority;
         private bool _deliverypayment;
         private bool _notdispatch;
-        private bool _largevolume;
+        private bool _largevolumes;
         private int _routeord;
         private int _reentry;
         private int _boxdes;
@@ -386,10 +388,10 @@ namespace EdlDRO
             get { return _notdispatch; }
             set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
         }
-        public bool LargeVolume
+        public bool LargeVolumes
         {
-            get { return _largevolume; }
-            set { _largevolume = value; RaisePropertyChanged("LargeVolume"); }
+            get { return _largevolumes; }
+            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
         }
         public int RouteOrd
         {

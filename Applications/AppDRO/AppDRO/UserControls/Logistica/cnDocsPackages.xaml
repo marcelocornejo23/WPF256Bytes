@@ -144,6 +144,7 @@
                 Key="Transporte:" lblWidth="60"
                 valBinding="true" cntIsRequired="true"
                 valWidth="175" cntMargin="10,5,10,0" 
+                RaiseValueChanged="CarrierID_RaiseValueChanged"
                 Style="{DynamicResource logDCarrierStyle}"/>
             <dro:ccCboColdTypes Grid.Row="1" x:Name="ColdType" 
                 Key="Frio:" 
@@ -159,7 +160,7 @@
                 Key="Urgente:" valBinding="True" 
                 cntMargin="95,0,0,0" lblWidth="70"    
                 Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="2" x:Name="LargeVolume" 
+            <cc:ccLblCheckBox Grid.Row="2" x:Name="LargeVolumes" 
                 Key="Gran Volumen:" valBinding="True" 
                 cntMargin="190,0,0,0" lblWidth="75"    
                 Style="{DynamicResource LblCheckBoxStyle}"/>

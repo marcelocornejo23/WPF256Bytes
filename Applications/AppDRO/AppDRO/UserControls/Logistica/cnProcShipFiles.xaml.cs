@@ -262,7 +262,7 @@ namespace AppDRO
                             oEnt.ShipPriority,
                             oEnt.ColdTypeName,
                             Wpf256.BaseHelper.BoolToString((bool)oEnt.DeliveryPayment),
-                            Wpf256.BaseHelper.BoolToString((bool)oEnt.LargeVolume),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.LargeVolumes),
                             Wpf256.BaseHelper.BoolToString((bool)oEnt.NotDispatch),
                             oEnt.ReEntry,
                             oEnt.Boxes,

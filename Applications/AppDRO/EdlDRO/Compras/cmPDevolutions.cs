@@ -108,7 +108,7 @@ namespace EdlDRO.Compras
         private int _priority;
         private bool _notdispatch;
         private int _coldtype;
-        private bool _largevolume;
+        private bool _largevolumes;
         private bool _fixcarrier;
         private int _carrierid;
         private int _packid;
@@ -149,10 +149,10 @@ namespace EdlDRO.Compras
             get { return _coldtype; }
             set { _coldtype = value; RaisePropertyChanged("ColdType"); }
         }
-        public bool LargeVolume
+        public bool LargeVolumes
         {
-            get { return _largevolume; }
-            set { _largevolume = value; RaisePropertyChanged("LargeVolume"); }
+            get { return _largevolumes; }
+            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
         }
         public bool FixCarrier
         {

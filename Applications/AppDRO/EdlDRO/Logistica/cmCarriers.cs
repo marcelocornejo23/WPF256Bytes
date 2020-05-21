@@ -16,6 +16,10 @@ namespace EdlDRO
         public int CityID { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }
+        public bool DeliveryPayment { get; set; }
+        public bool LargeVolumes { get; set; }
+        public bool PickupRequest { get; set; }
+        public bool SignDispatchNotes { get; set; }
 
         private int _carrierid;
         private int _dcarrierid;
