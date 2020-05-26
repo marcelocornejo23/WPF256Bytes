@@ -48,11 +48,21 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [log].[CarrierZones]
-				Set Active=x.Active,ZonDefault=x.ZonDefault,PickupTime=x.PickupTime
+				Set Active=x.Active,ZonDefault=x.ZonDefault,PickupTime=x.PickupTime,
+					UpdUser=@UserLog,UpdDate=getdate()
 				From [log].[CarrierZones] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CarrierZoneID int,Active bit,ZonDefault bit,PickupTime char(5)) x
-				Where a.CarrierID=@EntityID and a.CarrierZoneID=x.CarrierZoneID
+				Where a.CarrierZoneID=x.CarrierZoneID
+			Insert Into [log].[CarrierZones]
+				(Name,CarrierID,Active,ZoneDefault,PickupTime)
+				Select Name,@EntityID,Active,ZoneDefault,PickupTime
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (CarrierZoneID int,Name varchar(50),Active bit,
+					ZonDefault bit,PickupTime char(5)) x
+				Left Outer Join [log].[CarrierZones] y On @EntityID=y.CarrierID
+					and x.Name=y.Name
+				Where y.CarrierZoneID Is Null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
