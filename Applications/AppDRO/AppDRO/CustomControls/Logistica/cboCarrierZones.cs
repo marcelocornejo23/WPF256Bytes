@@ -33,10 +33,10 @@ namespace AppDRO
         #region UpdList
         public void UpdList(int EntityID, bool UpdList)
         {
-            BrlDRO.brCarrierZones oBrl = new BrlDRO.brCarrierZones();
+            BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
             try
             {
-                oEntities = oBrl.GetList(EntityID, Wpf256.bcApplication._UserLog);
+                oEntities = oBrl.GetCarrierZones(EntityID, Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

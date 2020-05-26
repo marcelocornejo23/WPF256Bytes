@@ -16,13 +16,15 @@ CREATE TABLE [log].[CarrierZones](
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
 	[PickupTime] [gen].[Hour] NOT NULL,
-	[UpdUser] [dbo].[UpdUser],
-	[UpdDate] [dbo].[UpdDate],
-	[CreUser] [dbo].[CreUser],
-	[CreDate] [dbo].[CreDate],
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_log.CarrierZones] PRIMARY KEY CLUSTERED 
 ([CarrierZoneID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
+ CONSTRAINT [UQ_log.CarrierZonesName] UNIQUE NONCLUSTERED 
+(	[CarrierZoneID] ASC, [Name] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_log.CarrierZones] UNIQUE NONCLUSTERED 

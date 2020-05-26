@@ -150,13 +150,28 @@
                         valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
                     <cc:ceDataGrid x:Name="dtgCarrierZones" Grid.Row="2" Margin="10,10,10,10" 
-                            Width="350" Height="80" CanUserAddRows="False"
-                            CanUserDeleteRows="False" cntIsRequired="False"
+                            Width="350" Height="80" cntIsRequired="True" 
+                            CanUserDeleteRows="True" CanUserAddRows="True"
                             Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Binding="{Binding CarrierZoneName}" 
-                                Header="ZONA" Width="200" IsReadOnly="True"
-                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <cc:dgTemplateColumn Header="ZONA" Width="200">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxUpperCaseStyle}" >
+                                            <TextBox.Text>
+                                                <Binding Path="Name" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                            </TextBox.Text>
+                                        </cc:dgTextBox>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
+
                             <DataGridCheckBoxColumn Binding="{Binding ZonDefault}" 
                                 Header="PRE" Width="40" IsReadOnly="False"/>
                             <DataGridTextColumn Header="HORA" Width="40"

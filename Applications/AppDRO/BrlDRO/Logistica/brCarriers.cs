@@ -76,6 +76,33 @@ namespace BrlDRO
         }
         #endregion
 
+        #region GetCarrierZones
+        public List<EdlDRO.enCarrierZone> GetCarrierZones(int EntityID, string UserLog)
+        {
+            List<EdlDRO.enCarrierZone> oEntities = new List<EdlDRO.enCarrierZone>();
+            try
+            {
+                DalDRO.daCarriers oDal = new DalDRO.daCarriers();
+                DataTable dt = oDal.GetCarrierZones(EntityID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enCarrierZone oEntity = new EdlDRO.enCarrierZone();
+                    oEntity.CarrierZoneID = Convert.ToInt32(dr["CarrierZoneID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.ZonDefault = Bdl256.fnHelper.ConvertToBool(dr["ZonDefault"]);
+                    oEntity.PickupTime = dr["PickupTime"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+
         #region GetCarriersCity
         public List<EdlDRO.enCarrierDestination> GetCarriersCity(int CityID, string UserLog)
         {
@@ -198,26 +225,26 @@ namespace BrlDRO
         }
         #endregion
 
-        #region GetCarrierZones
-        public void GetCarrierZones(Edl256.FullObservableCollection<EdlDRO.dgCarrierZone> oCollection, int EntityID, string UserLog)
+        #region GetCrudCarrierZones
+        public void GetCrudCarrierZones(Edl256.FullObservableCollection<EdlDRO.dgCarrierZone> oCollection, int EntityID, string UserLog)
         {
             DalDRO.daCarriers oDal = new DalDRO.daCarriers();
             try
             {
                 Edl256.FullObservableCollection<EdlDRO.dgCarrierZone> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgCarrierZone>();
-                DataTable dt = oDal.GetCarrierZones(EntityID, UserLog);
+                DataTable dt = oDal.GetCrudCarrierZones(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.dgCarrierZone oEntity = new EdlDRO.dgCarrierZone();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.CarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierZoneID"]);
-                    oEntity.CarrierZoneName = dr["Name"].ToString().Trim();
+                    oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.ZonDefault = Bdl256.fnHelper.ConvertToBool(dr["ZonDefault"]);
                     oEntity.PickupTime = dr["PickupTime"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.CarrierZoneName));
+                oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name));
             }
             catch (Exception ex)
             {

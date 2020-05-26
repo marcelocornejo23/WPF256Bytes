@@ -18,76 +18,13 @@ namespace EdlDRO
     }
     #endregion
 
-    #region cmCarrierZone
-    public class cmCarrierZone : Edl256.cmCRUD
-    {
-        private int _carrierzoneid;
-        private string _name;
-        private bool? _active;
-        private bool? _enabled;
-        private int _carrierid;
-        private bool? _zondefault;
-        private string _pickuptime;
-
-        [Edl256.Help(HelpText = "PrimaryKey")]
-        public int CarrierZoneID
-        {
-            get { return _carrierzoneid; }
-            set { _carrierzoneid = value; RaisePropertyChanged("CarrierZoneID"); }
-        }
-        public string Name
-        {
-            get { return _name; }
-            set { _name = value; RaisePropertyChanged("Name"); }
-        }
-        public bool? Active
-        {
-            get { return _active; }
-            set { _active = value; RaisePropertyChanged("Active"); }
-        }
-        public bool? Enabled
-        {
-            get { return _enabled; }
-            set { _enabled = value; RaisePropertyChanged("Enabled"); }
-        }
-        public string Flag
-        {
-            get
-            {
-                string retval = "";
-                if (!(bool)_enabled) retval = "darkslategray";
-                else
-                {
-                    if (_active != true) retval = "gray";
-                }
-                return retval;
-            }
-        }
-        public int CarrierID
-        {
-            get { return _carrierid; }
-            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
-        }
-        public bool? ZonDefault
-        {
-            get { return _zondefault; }
-            set { _zondefault = value; RaisePropertyChanged("ZonDefault"); }
-        }
-        public string PickupTime
-        {
-            get { return _pickuptime; }
-            set { _pickuptime = value; RaisePropertyChanged("PickupTime"); }
-        }
-    }
-    #endregion
-
     #region dgCarrierZone
     public class dgCarrierZone : Edl256.dgRowCrud
     {
         private int _carrierzoneid;
-        private string _carrierzonename;
-        private bool? _active;
-        private bool? _zondefault;
+        private string _name;
+        private bool _active;
+        private bool _zondefault;
         private string _pickuptime;
 
         #region Validation Unique
@@ -101,25 +38,46 @@ namespace EdlDRO
                 RaisePropertyChanged("UniqueID");
             }
         }
+        public string Name
+        {
+            get { return _name; }
+            set
+            {
+                _name = value;
+                RaisePropertyChanged("Name");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
         public override string UniqueID
         {
             get
             {
-                return CarrierZoneID.ToString();
+                return CarrierZoneID.ToString() + "*" + Name.ToString();
             }
         }
         #endregion
-        public string CarrierZoneName
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
         {
-            get { return _carrierzonename; }
-            set { _carrierzonename = value; RaisePropertyChanged("CarrierZoneName"); }
+
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "Name":
+                    if (string.IsNullOrEmpty(Name))
+                        ErrorMsg = "EL NOMBRE DE LA ZONA NO PUEDE QUEDAR VACIO";
+                    break;
+            }
+            return ErrorMsg;
         }
-        public bool? Active
+        #endregion
+        public bool Active
         {
             get { return _active; }
             set { _active = value; RaisePropertyChanged("Active"); }
         }
-        public bool? ZonDefault
+        public bool ZonDefault
         {
             get { return _zondefault; }
             set { _zondefault = value; RaisePropertyChanged("ZonDefault"); }

@@ -485,9 +485,6 @@
     <Compile Include="UserControls\Gerencia\cnProcUpdGral.xaml.cs">
       <DependentUpon>cnProcUpdGral.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Logistica\cnCrudCarrierZones.xaml.cs">
-      <DependentUpon>cnCrudCarrierZones.xaml</DependentUpon>
-    </Compile>
     <Compile Include="UserControls\Logistica\cnCrudBoxes.xaml.cs">
       <DependentUpon>cnCrudBoxes.xaml</DependentUpon>
     </Compile>
@@ -1009,10 +1006,6 @@
     <Page Include="UserControls\Gerencia\cnProcUpdGral.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
-    </Page>
-    <Page Include="UserControls\Logistica\cnCrudCarrierZones.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\Logistica\cnCrudBoxes.xaml">
       <SubType>Designer</SubType>

@@ -46,7 +46,7 @@ namespace AppDRO
             BrlDRO.brCrudCarriers oBrl = new BrlDRO.brCrudCarriers();
             try
             {
-                oBrl.GetCarrierZones(obj.CarrierZones, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetCrudCarrierZones(obj.CarrierZones, 0, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -92,7 +92,7 @@ namespace AppDRO
                     if (!Tab1Refresh)
                     {
                         Tab1Refresh = true;
-                        oBrl.GetCarrierZones(obj.CarrierZones, obj.CarrierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetCrudCarrierZones(obj.CarrierZones, obj.CarrierID, Wpf256.bcApplication._UserLog);
                     }
                     break;
             }
@@ -109,11 +109,6 @@ namespace AppDRO
                 try
                 {
                     EdlDRO.cmCrudCarrier objEnt = (EdlDRO.cmCrudCarrier)_oEntContext;
-                    if (objEnt.CarrierZones.Count > 0)
-                    {
-                        if (objEnt.CarrierZones[objEnt.CarrierZones.Count - 1].CarrierZoneID == 0)
-                            objEnt.CarrierZones.RemoveAt(objEnt.CarrierZones.Count - 1);
-                    }
                     if (Index > _oEntCollection.Count - 1)
                     {
                         _AddRetVal = oBrl.AddData(_oEntContext, Wpf256.bcApplication._UserLog);

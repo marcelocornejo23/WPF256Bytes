@@ -642,7 +642,6 @@
     <None Include="6-Views\log\log.vShipments.sql" />
     <None Include="8-Stored Procedures\log\log.spBoxTypes.sql" />
     <None Include="8-Stored Procedures\log\log.spSchedules.sql" />
-    <None Include="8-Stored Procedures\log\log.spCarrierZones.sql" />
     <None Include="8-Stored Procedures\log\log.spPanelGroups.sql" />
     <None Include="2-Tables\snt\snt.tbPanelGroups.sql" />
     <None Include="8-Stored Procedures\pur\pur.spPanelGroups.sql" />
@@ -651,7 +650,6 @@
     <None Include="8-Stored Procedures\log\log.spBoxes.sql" />
     <None Include="8-Stored Procedures\log\log.spServiceTypes.sql" />
     <None Include="9-Data\00-Menu\10-MenuDireccion.sql" />
-    <None Include="8-Stored Procedures\log\log.spCarrierZonesCarr.sql" />
     <None Include="8-Stored Procedures\log\log.spShipments.sql" />
     <None Include="2-Tables\pro\pro.tbProdDrugs.sql" />
     <None Include="2-Tables\pro\pro.tbProdLaboratories.sql" />
