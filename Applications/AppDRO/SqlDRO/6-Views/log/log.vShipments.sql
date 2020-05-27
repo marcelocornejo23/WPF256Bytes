@@ -36,10 +36,30 @@ GO
 
 Create View [log].[vReEntries]
 As
-	Select a.REntID,a.UpdDate,b.PackCode,c.PackID,c.EntityName,c.CarrierName
-		From [log].[ReEntries] a
-		Left Outer Join [log].[ReEntriesBoxes] b On a.REntID=b.REntID
-		Left Outer Join [log].[vPackages] c On b.PackID=c.PackID
+Select a.REntID,RenDate=a.UpdDate,
+	DPersonID=isnull(d.DPersonID,0),DPersonName=isnull(e.Name,''),
+	c.ShipTypeID,c.PackID,c.UpdDate,
+	c.CarrierID,c.CarrierName,
+	d.CarrierZoneID,CarrierZoneName=isnull(f.Name,''),
+	c.NotDispatch,c.LogAgentName,c.EntityName,c.ReEntry,
+	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
+	c.AddressNote,c.Note,c.Boxes,c.ColdType,c.Urgent,c.Priority,
+	c.DeliveryPayment,c.LargeVolumes,c.ServiceTypeName,c.ServiceCode
+	From [log].[ReEntries] a
+	Left Outer Join [log].[ReEntriesBoxes] b On a.REntID=b.REntID
+	Left Outer Join [log].[vPackages] c On b.PackID=c.PackID
+	Left Outer Join [log].[Shipments] d On b.ShipID=d.ShipID
+	Left Outer Join [log].[DeliveryPerson] e On d.DPersonID=e.DPersonID
+	Left Outer Join [log].[CarrierZones] f On d.CarrierZoneID=f.CarrierZoneID
+	Group By a.REntID,a.UpdDate,d.DPersonID,e.Name,
+		c.ShipTypeID,c.PackID,c.UpdDate,
+		c.CarrierID,c.CarrierName,
+		d.CarrierZoneID,f.Name,
+		c.NotDispatch,c.LogAgentName,c.EntityName,c.ReEntry,
+		c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
+		c.AddressNote,c.Note,c.Boxes,c.ColdType,c.Urgent,c.Priority,
+		c.DeliveryPayment,c.LargeVolumes,c.ServiceTypeName,c.ServiceCode
 GO
+
 
 

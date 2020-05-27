@@ -314,7 +314,7 @@ namespace EdlDRO
     public class cmDocPackage: cmPackage
     {
         #region Detail
-        new public Edl256.FullObservableCollection<dgPackDet> Detail = new Edl256.FullObservableCollection<dgPackDet>();
+        public Edl256.FullObservableCollection<dgPackDet> Detail = new Edl256.FullObservableCollection<dgPackDet>();
         public cmDocPackage()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;

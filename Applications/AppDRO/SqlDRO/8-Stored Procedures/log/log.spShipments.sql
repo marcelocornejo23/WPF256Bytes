@@ -1,4 +1,7 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[log].[uspRepReEntries]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [log].[uspRepReEntries]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[log].[uspRepShipments]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [log].[uspRepShipments]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -35,7 +38,7 @@ GO
 Create Procedure [log].[uspGetPenDispatchs]
 (
 	@CarrierID int,@CarrierZoneID int,
-	@UserLog varchar(20)
+	@ReEntries bit,@UserLog varchar(20)
 )
 As
 Begin
@@ -77,7 +80,8 @@ Begin
 			Where @CarrierID=0 OR (a.CarrierID=@CarrierID 
 				and (@CarrierZoneID=0 or case when d.CarrierZoneID is not null then d.CarrierZoneID 
 					when e.CarrierZoneID is not null then e.CarrierZoneID else 0 end=@CarrierZoneID)
-				and (a.State=' ' or a.State='P'))
+				and (a.StdID=' ' or a.StdID='P'))
+				and (@ReEntries=0 or a.ReEntry>0)
 			Group By a.ShipTypeID,a.PackID,a.UpdDate,a.Boxes,a.CarrierID,
 				a.ColdType,a.EntityName,a.LogAgentName,a.LogAgentID,
 				c.ProvCode,c.Name,a.Priority,a.DeliveryPayment,
@@ -238,8 +242,35 @@ Begin
 			(@ShipID=0 
 				and (a.CarrierID=@CarrierID or @CarrierID=0)
 				and (a.CarrierZoneID=@CarrierZoneID or @CarrierZoneID=0)
-				and a.UpdDate>=@DateIni 
-				and a.UpdDate<dateadd(dd,1,@DateEnd))
+				and a.ShipDate>=@DateIni 
+				and a.ShipDate<dateadd(dd,1,@DateEnd))
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [log].[uspRepReEntries]
+(
+  	@PackID int,
+	@CarrierID int,@CarrierZoneID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.*
+		From [log].[vReEntries] a
+		Where a.PackID=@PackID or 
+			(@PackID=0 
+				and (a.CarrierID=@CarrierID or @CarrierID=0)
+				and (a.CarrierZoneID=@CarrierZoneID or @CarrierZoneID=0)
+				and a.RenDate>=@DateIni 
+				and a.RenDate<dateadd(dd,1,@DateEnd))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

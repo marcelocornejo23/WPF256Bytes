@@ -16,6 +16,13 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="ShipID" 
+            Key="Nº de Envio:" valWidth="65"
+            valBinding="True" txtMaxLength="9"
+            txtStringFormatEnabled="0;;#"
+            txtStringFormatDisabled="0;;#"
+            ValueChanged="ShipID_ValueChanged"
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
         <dro:ccCboDispatchCarriers Grid.Row="1" x:Name="CarrierID" 
             valBinding="true" valWidth="250" 
             RaiseValueChanged="CarrierID_RaiseValueChanged"

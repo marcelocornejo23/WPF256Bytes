@@ -41,8 +41,8 @@ namespace AppDRO
                 switch (obj.Report)
                 {
                     case 0:
-                        #region Shipments
-                        List<EdlDRO.rpPackage> oCol0 = oBiz.RepShipments(obj.ShipID, obj.CarrierID, obj.CarrierZoneID,
+                        #region ReEntries
+                        List<EdlDRO.rpPackage> oCol0 = oBiz.RepReEntries(obj.ShipID, obj.CarrierID, obj.CarrierZoneID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
                             ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
@@ -86,7 +86,7 @@ namespace AppDRO
                     #endregion
                     case 1:
                         #region PenDispactchs
-                        List<EdlDRO.rpPackage> oCol1 = oBiz.RepPenDispatchs(obj.CarrierID, obj.CarrierZoneID,
+                        List<EdlDRO.rpPackage> oCol1 = oBiz.RepPenDispatchs(obj.CarrierID, obj.CarrierZoneID, true,
                             Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
                             ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
@@ -137,6 +137,17 @@ namespace AppDRO
             EdlDRO.rfDispatch obj = (EdlDRO.rfDispatch)_oEntContext;
             CarrierID.IsEnabled = obj.ShipID == 0 || obj.Report == 1 ? true : false;
             CarrierZoneID.IsEnabled = obj.ShipID == 0 || obj.Report == 1 ? true : false;
+            DateIni.IsEnabled = obj.Report == 0 & obj.ShipID == 0 ? true : false;
+            DateEnd.IsEnabled = obj.Report == 0 & obj.ShipID == 0 ? true : false;
+        }
+        #endregion
+
+        #region ShipID_ValueChanged
+        private void ShipID_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.rfDispatch obj = (EdlDRO.rfDispatch)_oEntContext;
+            CarrierID.IsEnabled = obj.ShipID == 0 ? true : false;
+            CarrierZoneID.IsEnabled = obj.ShipID == 0 ? true : false;
             DateIni.IsEnabled = obj.Report == 0 & obj.ShipID == 0 ? true : false;
             DateEnd.IsEnabled = obj.Report == 0 & obj.ShipID == 0 ? true : false;
         }

@@ -86,7 +86,7 @@ namespace AppDRO
                     #endregion
                     case 1:
                         #region PenDispactchs
-                        List<EdlDRO.rpPackage> oCol1 = oBiz.RepPenDispatchs(obj.CarrierID, obj.CarrierZoneID,
+                        List<EdlDRO.rpPackage> oCol1 = oBiz.RepPenDispatchs(obj.CarrierID, obj.CarrierZoneID, false, 
                             Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
                             ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);

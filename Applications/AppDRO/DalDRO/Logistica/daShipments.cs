@@ -10,7 +10,7 @@ namespace DalDRO
     public class daShipments
     {
         #region GetPenDispatchs
-        public DataTable GetPenDispatchs(int CarrierID, int CarrierZoneID, string UserLog)
+        public DataTable GetPenDispatchs(int CarrierID, int CarrierZoneID, bool ReEntries, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -21,6 +21,7 @@ namespace DalDRO
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("CarrierID", SqlDbType.Int).Value = CarrierID;
                 oCmd.Parameters.Add("CarrierZoneID", SqlDbType.Int).Value = CarrierZoneID;
+                oCmd.Parameters.Add("ReEntries", SqlDbType.Bit).Value = ReEntries;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -201,6 +202,49 @@ namespace DalDRO
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("ShipID", SqlDbType.Int).Value = ShipID;
+                oCmd.Parameters.Add("CarrierID", SqlDbType.Int).Value = CarrierID;
+                oCmd.Parameters.Add("CarrierZoneID", SqlDbType.Int).Value = CarrierZoneID;
+                oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
+                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
+        #region RepReEntries
+        public DataTable RepReEntries(int PackID, int CarrierID, int CarrierZoneID,
+            string DateIni, string DateEnd, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[log].[uspRepReEntries]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("PackID", SqlDbType.Int).Value = PackID;
                 oCmd.Parameters.Add("CarrierID", SqlDbType.Int).Value = CarrierID;
                 oCmd.Parameters.Add("CarrierZoneID", SqlDbType.Int).Value = CarrierZoneID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
