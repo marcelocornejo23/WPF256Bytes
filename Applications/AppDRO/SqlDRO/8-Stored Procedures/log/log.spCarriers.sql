@@ -91,7 +91,7 @@ Begin
 					ZonDefault bit,PickupTime char(5)) x
 				Left Outer Join [log].[CarrierZones] y On @EntityID=y.CarrierID
 					and x.Name=y.Name
-				Where y.CarrierZoneID Is Null
+				Where y.CarrierZoneID Is Null and len(rtrim(x.Name))>0
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

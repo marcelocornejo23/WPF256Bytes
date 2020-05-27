@@ -23,9 +23,9 @@ namespace EdlDRO
     {
         private int _carrierzoneid;
         private string _name;
-        private bool _active;
+        private bool _active=true;
         private bool _zondefault;
-        private string _pickuptime;
+        private string _pickuptime="";
 
         #region Validation Unique
         public int CarrierZoneID
@@ -58,19 +58,19 @@ namespace EdlDRO
         #endregion
 
         #region IDataErrorInfo
-        public override string CheckColumns(string ColumnName)
-        {
+        //public override string CheckColumns(string ColumnName)
+        //{
 
-            string ErrorMsg = "";
-            switch (ColumnName)
-            {
-                case "Name":
-                    if (string.IsNullOrEmpty(Name))
-                        ErrorMsg = "EL NOMBRE DE LA ZONA NO PUEDE QUEDAR VACIO";
-                    break;
-            }
-            return ErrorMsg;
-        }
+        //    string ErrorMsg = "";
+        //    switch (ColumnName)
+        //    {
+        //        case "Name":
+        //            if (string.IsNullOrEmpty(Name))
+        //                ErrorMsg = "EL NOMBRE DE LA ZONA NO PUEDE QUEDAR VACIO";
+        //            break;
+        //    }
+        //    return ErrorMsg;
+        //}
         #endregion
         public bool Active
         {
