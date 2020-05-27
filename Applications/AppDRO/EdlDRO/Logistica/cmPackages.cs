@@ -262,6 +262,85 @@ namespace EdlDRO
     }
     #endregion
 
+    #region dgPackDet
+    public class dgPackDet : Edl256.dgRow
+    {
+        private int _sendid;
+        private int _entityid;
+        private int _logagentid;
+        private string _description;
+
+        #region Properties
+        public int SendID
+        {
+            get { return _sendid; }
+            set
+            {
+                _sendid = value;
+                RaisePropertyChanged("SendID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int EntityID
+        {
+            get { return _entityid; }
+            set { _entityid = value; RaisePropertyChanged("EntityID"); }
+        }
+        public int LogAgentID
+        {
+            get { return _logagentid; }
+            set { _logagentid = value; RaisePropertyChanged("LogAgentID"); }
+        }
+        public String Description
+        {
+            get { return _description; }
+            set { _description = value; RaisePropertyChanged("Description"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return SendID.ToString();
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region cmDocPackage
+    public class cmDocPackage: cmPackage
+    {
+        #region Detail
+        new public Edl256.FullObservableCollection<dgPackDet> Detail = new Edl256.FullObservableCollection<dgPackDet>();
+        public cmDocPackage()
+        {
+            Detail.CollectionChanged += Detail_CollectionChanged;
+        }
+        private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Detail != null) Detail.Clear();
+        }
+        #endregion
+
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Detail.RemoveAt(currIndex);
+        }
+        #endregion
+    }
+    #endregion
+
     #region dgPackage
     public class dgPackage : Edl256.dgRowCrud
     {

@@ -83,7 +83,7 @@ namespace BrlDRO
             try
             {
                 DalDRO.daCarriers oDal = new DalDRO.daCarriers();
-                DataTable dt = oDal.GetCarrierZones(EntityID, UserLog);
+                DataTable dt = oDal.GetCrudCarrierZones(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enCarrierZone oEntity = new EdlDRO.enCarrierZone();

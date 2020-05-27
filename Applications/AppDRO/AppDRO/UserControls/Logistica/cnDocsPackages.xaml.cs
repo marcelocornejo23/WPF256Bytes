@@ -24,23 +24,23 @@ namespace AppDRO
         public cnDocsPackages()
         {
             _IsCnDocs = true;
-            EdlDRO.cmPackage def = new EdlDRO.cmPackage();
+            EdlDRO.cmDocPackage def = new EdlDRO.cmDocPackage();
             Wpf256.InpcHelper.ResetProperties(def);
             def.ShipTypeID = 5;
             _oDefContext = def;
             _oNewContext = def;
-            _oEntContext = new EdlDRO.cmPackage();
+            _oEntContext = new EdlDRO.cmDocPackage();
             _oBrl = new BrlERP.Acreedores.brDocsInvDes();
             InitializeComponent();
-            EdlDRO.cmPackage obj = (EdlDRO.cmPackage)_oEntContext;
+            EdlDRO.cmDocPackage obj = (EdlDRO.cmDocPackage)_oEntContext;
+            dtgDetail.ItemsSource = obj.Detail;
         }
 
         #region ShipTypeID
         private void ShipTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmPackage obj = (EdlDRO.cmPackage)_oEntContext;
+            EdlDRO.cmDocPackage obj = (EdlDRO.cmDocPackage)_oEntContext;
             dtgDetail.Visibility = obj.ShipTypeID == 5 || obj.ShipTypeID == 0 ? Visibility.Collapsed : Visibility.Visible;
-            btnSearch.Visibility = obj.ShipTypeID == 5 || obj.ShipTypeID == 0 ? Visibility.Collapsed : Visibility.Visible;
             if (ShipTypeID.IsEnabled)
             {
                 bool enabled = obj.ShipTypeID == 5 ? true : false;
@@ -54,17 +54,10 @@ namespace AppDRO
                 LargeVolumes.IsEnabled = enabled;
                 ColdType.IsEnabled = enabled;
                 Priority.IsEnabled = enabled;
-                btnSearch.IsEnabled = enabled;
             }
         }
         #endregion
 
-        #region btnSearch
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-        #endregion
 
         #region CityID
         private void CityID_RaiseValueChanged(object sender, RoutedEventArgs e)
@@ -76,7 +69,7 @@ namespace AppDRO
         #region CarrierID
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmPackage obj = (EdlDRO.cmPackage)_oEntContext;
+            EdlDRO.cmDocPackage obj = (EdlDRO.cmDocPackage)_oEntContext;
             obj.CarrierDeliveryPayment = CarrierID.oEntity.DeliveryPayment;
             obj.CarrierLargeVolumes = CarrierID.oEntity.LargeVolumes;
             obj.CarrierSignDispatchNotes = CarrierID.oEntity.SignDispatchNotes;
@@ -91,7 +84,7 @@ namespace AppDRO
         #endregion
         public override void Debug()
         {
-            EdlDRO.cmPackage obj = (EdlDRO.cmPackage)_oEntContext;
+            EdlDRO.cmDocPackage obj = (EdlDRO.cmDocPackage)_oEntContext;
         }
     }
 }

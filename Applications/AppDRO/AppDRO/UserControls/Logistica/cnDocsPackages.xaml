@@ -38,9 +38,9 @@
             cntIsGridQuery="true" cntIsRequired="True"
             Style="{DynamicResource logPackIDStyle}"/>
 
-        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="1" Visibility="Collapsed"
-            Width="365" Height="60" Margin="25,0,10,5"
-            Style="{DynamicResource DataGridStyle}">
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="1"
+            Width="365" Height="60" Margin="25,0,10,5" Visibility="Collapsed"
+            Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <cc:dgTemplateColumn Header="NUMERO" Width="70">
                     <DataGridTemplateColumn.CellTemplate>
@@ -58,17 +58,11 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridTextColumn Binding="{Binding Detail}"
+                <DataGridTextColumn Binding="{Binding Description}"
                     Header="TIPO DE COMPROBANTE" Width="275" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
-        <cc:ccButton Grid.Row="2" x:Name="btnSearch" 
-            Content="BUSCAR" ToolTip="Buscar"  
-            Height="15" FontSize="8" Visibility="Collapsed"
-            Click="btnSearch_Click" HorizontalAlignment="Left"
-            Width="70" Margin="25,0,0,0" IsEnabled="False"
-            Style="{DynamicResource ButtonStyle}"/>
 
         <Grid Grid.Row="3" Margin="0,5,0,0">
             <Grid.RowDefinitions>
